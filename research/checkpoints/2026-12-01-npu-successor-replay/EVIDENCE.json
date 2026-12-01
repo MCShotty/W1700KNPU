@@ -27,7 +27,71 @@
     "canonical_bind_verified": true,
     "compacted": false
   },
+  "fresh_attempt": {
+    "name": "successor-frame-c",
+    "frozen_source_commit": "a36dae4ed27b503436a0524412ea55e819c32790",
+    "active_source_lock_sha256": "e4ac1fd7f500649308cf37d99fde49a05677e2f89cda8f607eb5a0e91676d134",
+    "source_contract_sha256": "7487958579e1bd7238b16563cb0e61c7a1c49ed2c35457d17706f67c09fcc54a",
+    "four_module_producer_sha256": "659a962652b874dbaa62e711358a5d3442e157d7516e8695f1b759436f4b67bb",
+    "plan_sha256": "95204c38f23c52c35cb8c7e2e421cf0df0edc8e2915197db25c03c16341e3716",
+    "capsule_sha256": "140bfc064388aeb58c3103fe5b38ee5d655c699f926b68f3b69fbdb243b67972",
+    "prepared_sha256": "97890ab90cda3209da0afc97cee0d39ae288127584e7db80e6907da34e3f5222",
+    "started_sha256": "2282f241f79c270ee5f09d011b5f3ff64494e00bdead611bde491662c96dce87",
+    "wait_client_start_sha256": "0598c5e63e30b27432345a650aa85fd4fc32dcbb7e0d7aa6d712104edeb2ba21",
+    "invocation": "62658812af614424a7bda2b4f3ac4d73",
+    "qualified_runtime_inputs": 330,
+    "private_plan_inputs": 337,
+    "host_wait_pid": 10828,
+    "linux_wait_pid": 3122,
+    "linux_wait_start_ticks": 135691,
+    "service_main_pid": 3126,
+    "old_transcripts_used": false,
+    "live_observations": [
+      {
+        "utc": "2026-12-01T17:53:20+00:00",
+        "profile": 0,
+        "complete_records": 185,
+        "ordered_operations": 157,
+        "cpu_ns": 805146030000,
+        "oom_kills": 0,
+        "terminal_present": false,
+        "controller_present": false
+      },
+      {
+        "utc": "2026-12-01T17:58:31+00:00",
+        "profile": 0,
+        "complete_records": 185,
+        "ordered_operations": 157,
+        "cpu_ns": 1180972916000,
+        "oom_kills": 0,
+        "terminal_present": false,
+        "controller_present": false
+      }
+    ],
+    "world_admitted_at_observation": false
+  },
+  "linked_queue_allocation": {
+    "receipt": "QUEUE-ALLOC.json",
+    "sha256": "88e70bf3ad4ca11636aae07673d12b30aa84c990f5b7da9fafaa6032813289b7",
+    "cases": 18,
+    "negative_controls": 4,
+    "full_queue_setup": false,
+    "physical_retirement": false
+  },
+  "cleanup": {
+    "removed": ".local/npu-successor-sources-20261118/fit-board-check-BWG2pI6n/successor.dtb",
+    "retained": ".local/npu-coherent-window-20261118/next.dtb",
+    "identical_sha256": "8c12d9077057a9a1b598e86c4d6665d83238d0c4c027c0d4c83644d4318454bb",
+    "removed_payload_bytes": 24074,
+    "remaining_worktrees": 1
+  },
   "focused_tests_passed": 163,
+  "postchange_host_regressions": {
+    "npu_tests": 158,
+    "neighboring_host_and_fit_tests": 74,
+    "total": 232,
+    "separate_from_linked_allocator_cases": true
+  },
   "hardware": false,
   "flash": false
 }

@@ -1,5 +1,15 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-01 - Successor Recovery And Allocation Checks
+
+Retained interrupted B. C started from reset with a fresh plan and an
+attached Windows/WSL wait client; no board contact or baseline change.
+The linked mt76 allocator passed 18 checked, legacy, failure and busy
+scenarios; busy queues returned before calling the owner helper.
+Four negative controls verified the harness. Continue from
+C's own terminal receipts, never the partial B transcript.
+[Evidence and run handle](../research/checkpoints/2026-12-01-npu-successor-replay/REPORT.md).
+
 ## 2026-11-18 - Source Promotion After Module Link
 
 The clean private link and unchanged-input inventories passed. Source

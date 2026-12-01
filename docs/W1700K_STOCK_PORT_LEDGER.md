@@ -1,5 +1,22 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-01 - Recover Replay And Verify Linked Wi-Fi Allocation
+
+- B's last 89 ordered operations are not a terminal result. Verified its
+  337 inputs, retained the partial transcript, and restored the C-backed
+  scratch mounts by identity. The guest shutdown cause is unknown.
+- Added an attached WSL wait client; 163 focused tests passed. Fresh C
+  invocation `62658812` started against plan `95204c38` and the four-module
+  producer `659a9626`. Its first profile advanced under the 400 MiB cap;
+  no successful controller or terminal was present at the observation.
+- Executed the linked mt76 allocation and owner-helper paths: 18 modeled
+  cases passed and four incorrect expectations were rejected. The tested
+  held errors do not fall back to managed allocation. No full queue setup,
+  physical DMA retirement, successor FIT or board action.
+- Removed one unreferenced 24,074-byte temporary DTB after checking the
+  retained copy against its published hash. Nothing else was pruned.
+  [Replay evidence, allocation receipt and scope](../research/checkpoints/2026-12-01-npu-successor-replay/REPORT.md).
+
 ## 2026-11-18 - Link And Promote The Successor Stack
 
 - An independent one-job Kbuild link produced the four NPU/Wi-Fi modules

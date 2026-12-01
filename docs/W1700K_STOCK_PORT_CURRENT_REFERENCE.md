@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-01 - Successor Replay C And Linked Allocator
+
+The active lock remains `e4ac1fd7` and four-module producer `659a9626`.
+Fresh snapshot `140bfc06` and plan `95204c38` bind 337 inputs for a clean
+from-reset run. Invocation `62658812` started with the verified wait
+client; the first profile was still advancing at the checkpoint. B is
+interrupted, not resumable. The linked mt76 allocator passed 18 cases
+and rejected four wrong expectations. No world, successor FIT, board
+run or DMA retirement is established by either result.
+[Receipts and limits](../research/checkpoints/2026-12-01-npu-successor-replay/REPORT.md).
+
 ## 2026-11-18 - Linked Successor In The Canonical Source
 
 Lock `e4ac1fd7` now selects the combined source stack. Producer

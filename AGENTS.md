@@ -1,5 +1,14 @@
 # W1700KNPU Workspace
 
+## 2026-12-01 - Observe The Fresh Successor Replay
+
+Use `successor-frame-c` (plan `95204c38`, invocation `62658812`). Its
+foreground WSL wait client is intentional. Read its receipts and service
+state; do not restart a live run or reuse the interrupted B transcript.
+Only an independently verified terminal run admits the isolated successor
+world. Keep the disconnected board and sealed baseline untouched.
+[Pins, linked allocator checks and monitoring](research/checkpoints/2026-12-01-npu-successor-replay/REPORT.md).
+
 ## 2026-11-18 - Successor Sources Active, Modules Linked
 
 The coherent pool, queue ownership, frame, PPE and QDMA stack is active

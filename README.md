@@ -1,5 +1,13 @@
 # W1700K NPU and OpenWrt Workbench
 
+## 2026-12-01 - Successor Replay And Wi-Fi Allocation
+
+A fresh successor firmware replay started from reset after the November
+attempt was interrupted. Separately, the linked Wi-Fi allocator passed
+18 offline allocation and failure cases, including the 8-, 16-, 24- and
+208-byte descriptors. This is not a completed replay, a successor image
+or a board test. [Evidence and next steps](research/checkpoints/2026-12-01-npu-successor-replay/REPORT.md).
+
 ## 2026-11-18 - Successor Sources And Modules
 
 The combined DMA ownership stack is now in the active W1700K source lock.

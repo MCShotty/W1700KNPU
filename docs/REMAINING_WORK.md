@@ -1,5 +1,20 @@
 # Remaining W1700K Work
 
+## 2026-12-01 - Finish The Successor Replay Before Building
+
+1. Observe `successor-frame-c` (plan `95204c38`) through its terminal
+   receipt; independently verify all three profiles and 19,261 operations.
+   Its profile-0 prefix is not a pass. Keep interrupted B as evidence only.
+2. After replay passes, build the isolated successor world, verify its
+   selected 16 MiB pool DTB and the four pinned NPU/Wi-Fi modules plus the
+   Ethernet module from that build, then seal that FIT separately.
+3. The linked allocator's tested checked and legacy paths now pass offline.
+   Still qualify full queue setup, measured cold pool use and exhaustion,
+   actual DMA retirement and real-client Wi-Fi/offload. The board remains
+   disconnected; neither an offline replay nor an image seal authorizes a flash.
+
+[Receipts and qualification boundaries](../research/checkpoints/2026-12-01-npu-successor-replay/REPORT.md).
+
 ## 2026-11-18 - Replay And Build The Linked Successor
 
 The original FIT is sealed locally. The successor is active as `e4ac1fd7`

@@ -1,0 +1,224 @@
+{
+  "allocation_mutex_offset": 26984,
+  "board_contact": false,
+  "caller_device_mutex_offset": 2088,
+  "cases": [
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "ordinary-descriptor",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 8,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "wed-indication",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 208,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "npu-tx",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 24,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "npu-rx",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "txfree-event",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": true,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "txfree-other-queue",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "event-queue-wrong-flags",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "checked-closing",
+      "ndesc_after": 0,
+      "next_page_pool": false,
+      "provider_borrowed_event": null,
+      "provider_calls": 0,
+      "returned_errno": -108
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "held-provider-missing",
+      "ndesc_after": 0,
+      "next_page_pool": false,
+      "provider_borrowed_event": null,
+      "provider_calls": 0,
+      "returned_errno": -19
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "held-managed-refused",
+      "ndesc_after": 0,
+      "next_page_pool": false,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": -71
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "unexpected-positive-refused",
+      "ndesc_after": 0,
+      "next_page_pool": false,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": -71
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "provider-exhausted",
+      "ndesc_after": 0,
+      "next_page_pool": false,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": -12
+    },
+    {
+      "descriptor_bytes": 24,
+      "managed_descriptor_calls": 1,
+      "managed_entry_calls": 1,
+      "name": "legacy-provider-managed",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": false,
+      "provider_calls": 1,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 1,
+      "managed_entry_calls": 1,
+      "name": "non-npu-managed",
+      "ndesc_after": 32,
+      "next_page_pool": true,
+      "provider_borrowed_event": null,
+      "provider_calls": 0,
+      "returned_errno": null
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 1,
+      "managed_entry_calls": 0,
+      "name": "managed-no-descriptors",
+      "ndesc_after": 0,
+      "next_page_pool": false,
+      "provider_borrowed_event": null,
+      "provider_calls": 0,
+      "returned_errno": -12
+    },
+    {
+      "descriptor_bytes": 16,
+      "managed_descriptor_calls": 1,
+      "managed_entry_calls": 1,
+      "name": "managed-no-entries",
+      "ndesc_after": 0,
+      "next_page_pool": false,
+      "provider_borrowed_event": null,
+      "provider_calls": 0,
+      "returned_errno": -12
+    },
+    {
+      "descriptor_bytes": null,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "already-has-descriptors",
+      "ndesc_after": 7,
+      "next_page_pool": false,
+      "provider_borrowed_event": null,
+      "provider_calls": 0,
+      "returned_errno": -16
+    },
+    {
+      "descriptor_bytes": null,
+      "managed_descriptor_calls": 0,
+      "managed_entry_calls": 0,
+      "name": "already-has-entries",
+      "ndesc_after": 7,
+      "next_page_pool": false,
+      "provider_borrowed_event": null,
+      "provider_calls": 0,
+      "returned_errno": -16
+    }
+  ],
+  "full_queue_setup": false,
+  "kernel": "6.18.52",
+  "module_sha256": "7f998af4251212650700f5bf7ae5e366f061cfbecf293743d32a00ddd920286a",
+  "observed_descriptor_bytes": [
+    8,
+    16,
+    24,
+    208
+  ],
+  "physical_retirement": false,
+  "producer_sha256": "659a962652b874dbaa62e711358a5d3442e157d7516e8695f1b759436f4b67bb",
+  "provider_and_kernel_allocations_modeled": true,
+  "rejected_expectations": {
+    "aliased-mutex": "Recursive or wrong allocation mutex",
+    "held-falls-back": "Wrong number of managed allocations",
+    "wrong-event-owner": "Wrong provider owner, geometry or RX-event classification",
+    "wrong-tx-width": "Wrong compiled allocator argument or descriptor size"
+  },
+  "source_contract_sha256": "7487958579e1bd7238b16563cb0e61c7a1c49ed2c35457d17706f67c09fcc54a"
+}
