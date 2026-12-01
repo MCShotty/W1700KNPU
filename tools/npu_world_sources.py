@@ -5,11 +5,13 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 
+_MT7662_LINKS = {
+    'firmware/mt7662.bin':'mt7662_firmware_e3_v2.3.bin',
+    'firmware/mt7662_rom_patch.bin':'mt7662_patch_e3_hdr_v0.0.2_P69.bin',
+}
 PINNED_MT76_FIRMWARE_LINKS = {
-    '01367e60db433534ad0aa3d3b6c886de8cb7d44c': {
-        'firmware/mt7662.bin':'mt7662_firmware_e3_v2.3.bin',
-        'firmware/mt7662_rom_patch.bin':'mt7662_patch_e3_hdr_v0.0.2_P69.bin',
-    }
+    '01367e60db433534ad0aa3d3b6c886de8cb7d44c': _MT7662_LINKS,
+    '0936617dc529ff9da0385221d3fa6de732231177': _MT7662_LINKS,
 }
 
 

@@ -12,11 +12,13 @@ import stat
 import subprocess
 import sys
 
+from build_firmware import locked_build_path
+
 if not __debug__:
     raise RuntimeError('NPU isolated world validation requires Python assertions enabled')
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = ROOT / '.build/merged-openwrt'
+BUILD = locked_build_path(ROOT, json.loads((ROOT / 'firmware/source-lock.json').read_bytes()))
 WORK = ROOT / '.local/merge-nonoc-20260923'
 STORE = ROOT / '.local/npu-isolated-world'
 LINKER_PREFIX = ROOT / '.local/npu-barrier/lld/usr/lib/llvm-21'

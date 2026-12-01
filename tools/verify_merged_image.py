@@ -13,9 +13,10 @@ import tempfile
 
 from elftools.elf.elffile import ELFFile
 import npu_image
+from build_firmware import locked_build_path
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = ROOT / '.build/merged-openwrt'
+BUILD = locked_build_path(ROOT, json.loads((ROOT / 'firmware/source-lock.json').read_bytes()))
 OUT = ROOT / '.local/merge-nonoc-20260923/image-verification'
 CORE_OBJECT_NAMES = frozenset(name + '.o' for name in (
     'barrier', 'admission', 'control-v2', 'bootstrap', 'bootstrap-v2', 'cold-setup',
@@ -136,14 +137,14 @@ def bound_producer(root, receipt, expected_sha256):
     return linked
 
 
-def producer_input_root(workspace, selected):
+def producer_input_root(workspace, selected, build_directory=Path('.build/merged-openwrt')):
     if selected is None:
         return workspace
     # Both mounts name the same snapshot root, but only the workspace has
     # writable build/log overlays. A producer may pin the image being replaced.
     if (selected == workspace.resolve() or selected != selected.resolve(strict=True) or not selected.is_dir()
             or not selected.samefile(workspace) or any(not os.statvfs(path).f_flag & os.ST_RDONLY
-                for path in (selected, selected / '.build/merged-openwrt', selected / '.local/merge-nonoc-20260923'))):
+                for path in (selected, selected / build_directory, selected / '.local/merge-nonoc-20260923'))):
         raise ValueError('Producer view must be a read-only mount of the same source snapshot')
     for name in ('firmware/source-lock.json', 'firmware/build.config'):
         if sha(selected / name) != sha(workspace / name):
@@ -230,11 +231,29 @@ def save_comparison(directory, result):
         stream.write('\n')
 
 
-def module(path):
+def image_versions(root, build, lock):
+    kernel, mt76 = lock['kernel'], lock['mt76']
+    if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', kernel) or not re.fullmatch(r'[0-9a-f]{40}', mt76):
+        raise ValueError('Invalid kernel or mt76 pin')
+    files = {item['path']: item['sha256'] for item in lock['openwrt']['changed_files']}
+    recipe = 'package/kernel/mt76/Makefile'
+    if sha(build / recipe) != files[recipe] or sha(root / 'firmware/overlay/openwrt/version') != files['version']:
+        raise ValueError('Image version inputs differ from the source lock')
+    makefile = (build / recipe).read_text()
+    dates = re.findall(r'^PKG_SOURCE_DATE:=([0-9]{4}-[0-9]{2}-[0-9]{2})$', makefile, re.M)
+    if len(dates) != 1 or re.findall(r'^PKG_SOURCE_VERSION:=(.+)$', makefile, re.M) != [mt76]:
+        raise ValueError('Prepared mt76 recipe differs from its pin')
+    revision = (root / 'firmware/overlay/openwrt/version').read_text().strip()
+    if not re.fullmatch(r'r[0-9]+-merged-[0-9a-f]{10}', revision) or not lock['openwrt']['base'].startswith(revision.rsplit('-', 1)[1]):
+        raise ValueError('Revision does not identify the pinned carrier')
+    return kernel, revision, 'mt76-' + dates[0].replace('-', '.') + '~' + mt76[:8]
+
+
+def module(path, kernel):
     elf = ELFFile(io.BytesIO(path.read_bytes()))
     assert elf['e_machine'] == 'EM_AARCH64'
     info = elf.get_section_by_name('.modinfo').data().split(b'\0')
-    assert b'vermagic=6.18.52 SMP mod_unload aarch64' in info
+    assert ('vermagic=' + kernel + ' SMP mod_unload aarch64').encode() in info
     table = elf.get_section_by_name('.symtab')
     defined = {s.name for s in table.iter_symbols() if s['st_shndx'] != 'SHN_UNDEF'}
     imports = {s.name for s in table.iter_symbols() if s['st_shndx'] == 'SHN_UNDEF'}
@@ -344,7 +363,7 @@ def main():
         parser.error('--modules-only-image requires a pinned module producer')
     if args.frozen_producer_root and (not args.module_receipt or args.module_receipt.is_absolute()):
         parser.error('--frozen-producer-root requires a snapshot-relative pinned module receipt')
-    producer_root = producer_input_root(ROOT, args.frozen_producer_root)
+    producer_root = producer_input_root(ROOT, args.frozen_producer_root, BUILD.relative_to(ROOT))
     linked = bound_producer(producer_root, args.module_receipt, args.expected_producer_sha256) if args.module_receipt else None
     assert re.fullmatch(r'[a-z0-9][a-z0-9-]*', args.name), 'Invalid receipt name'
     OUT = OUT.parent / args.name
@@ -365,9 +384,11 @@ def main():
     rootfs_owners = verify_rootfs_ownership(rootfs)
     model, compatible = board_identity(dtb)
     lock = json.loads((ROOT / 'firmware/source-lock.json').read_bytes())
+    release, revision, mt76_directory = image_versions(ROOT, BUILD, lock)
     board = board_configuration(dtb, coherent_pool=expects_coherent_pool(lock))
     (OUT / 'board.dts').write_bytes(run(['dtc', '-I', 'dtb', '-O', 'dts', dtb]))
-    built_kernel = BUILD / 'build_dir/target-aarch64_cortex-a53_musl/linux-airoha_an7581/linux-6.18.52/arch/arm64/boot/Image'
+    platform = BUILD / 'build_dir/target-aarch64_cortex-a53_musl/linux-airoha_an7581'
+    built_kernel = platform / ('linux-' + release) / 'arch/arm64/boot/Image'
     assert gzip.decompress(kernel.read_bytes()) == built_kernel.read_bytes()
     root = OUT / 'rootfs'
     result = subprocess.run(['unsquashfs', '-no-xattrs', '-no-progress', '-d', str(root), str(rootfs),
@@ -387,11 +408,11 @@ def main():
                 'luci-app-w1700k-softether-server', 'luci-app-airoha-flowsense',
                 'luci-app-airoha-npu', 'luci-app-w1700k-fancontrol', 'luci-app-mlo', 'luci-app-wifi7')
     assert set(required) <= packages.keys(), sorted(set(required) - packages.keys())
-    assert packages['kernel'].startswith('6.18.52')
+    assert re.split(r'[~-]', packages['kernel'], maxsplit=1)[0] == release
     modules = {}
     for name in MODULE_NAMES:
-        path = root / 'lib/modules/6.18.52' / name
-        row, defined, imports = module(path)
+        path = root / 'lib/modules' / release / name
+        row, defined, imports = module(path, release)
         modules[name] = row
         verify_control_ownership(name, defined, imports)
         if name == 'mt7996e.ko':
@@ -404,9 +425,9 @@ def main():
                                       packaged_module_provenance=binding, full_image_verified=False, hardware=False))
             raise ValueError(f"Packaged modules differ from the qualified producer: {binding['mismatches']}")
     module_paths = list((root / 'lib/modules').glob('*/*.ko'))
-    assert all(p.parent.name == '6.18.52' for p in module_paths)
+    assert all(p.parent.name == release for p in module_paths)
     for path in module_paths:
-        module(path)
+        module(path, release)
     helper = root / 'usr/libexec/w1700k-release-helper'
     assert sha(helper) == sha(BUILD / 'files/usr/libexec/w1700k-release-helper')
     assert helper.stat().st_mode & 0o111 and not helper.stat().st_mode & 0o022
@@ -420,7 +441,7 @@ def main():
     for name, digest in pair_manifest['inputs'].items():
         source = (ROOT / name).resolve()
         assert source.is_relative_to(ROOT) and sha(source) == digest, ('changed-pair-input', name)
-    wifi_sources = BUILD / 'build_dir/target-aarch64_cortex-a53_musl/linux-airoha_an7581/mt76-2026.09.01~01367e60/firmware/mt7996'
+    wifi_sources = platform / mt76_directory / 'firmware/mt7996'
     wifi_firmware = {}
     for path in (root / 'lib/firmware/mediatek/mt7996').glob('*.bin'):
         assert sha(path) == sha(wifi_sources / path.name)
@@ -435,8 +456,8 @@ def main():
     data = json.loads(metadata.read_text())
     assert str(data['compat_version']) == '2.0'
     assert 'gemtek,w1700k-ubi' in data['new_supported_devices']
-    assert data['version']['revision'] == 'r36536-merged-288d79449f'
-    assert (root / 'etc/openwrt_version').read_text().strip() == 'r36536-merged-288d79449f'
+    assert data['version']['revision'] == revision
+    assert (root / 'etc/openwrt_version').read_text().strip() == revision
     assert sha(image) == image_hash
     receipt = dict(passed=True, image=str(image.relative_to(ROOT)), sha256=image_hash,
                    bytes=image.stat().st_size, components=components, model=model,

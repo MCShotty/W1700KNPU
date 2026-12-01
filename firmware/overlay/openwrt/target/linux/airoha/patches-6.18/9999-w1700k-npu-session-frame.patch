@@ -18,8 +18,7 @@
  	const size_t lease_offset = offsetof(struct airoha_npu_dma_lifetime, buffers);
  	struct npu_bootstrap_packet command = { .header = header, .api = api };
  	u32 plan[NPU_EN7581_7996_PLAN_REGIONS][2];
-@@ -2289,19 +2291,19 @@
- 		err = -EPROTO;
+@@ -2290,17 +2292,17 @@
  	else {
  		if (pinned) {
  			/* Cleanup owns the retained-list links independently of this lane. */
@@ -43,8 +42,7 @@
  	     memcmp(plan, priv->native_plan, sizeof(plan)) ||
  	     !airoha_npu_wlan_tail_lifetime_valid(priv)))
  		err = -EPROTO;
- 	if (err) {
-@@ -2979,9 +2981,14 @@
+@@ -2979,6 +2981,11 @@
  	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
  	if (!priv)
  		return -ENOMEM;
@@ -56,6 +54,3 @@
  	npu = &priv->npu;
  	mutex_init(&priv->wlan_session_lock);
  
- 	npu->dev = dev;
- 	npu->ops.ppe_init = airoha_npu_ppe_init;
- 	npu->ops.ppe_deinit = airoha_npu_ppe_deinit;

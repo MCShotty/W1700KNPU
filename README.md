@@ -1,5 +1,12 @@
 # W1700K NPU and OpenWrt Workbench
 
+## 2026-12-02 - December OpenWrt Upgrade
+
+The active checked build is `r38698-merged-59bcffd57f`: Linux 6.18.64
+and mt76 `0936617d`, with the stock CPU range and the project Wi-Fi/UI
+changes. Sources and configuration are prepared; the final firmware image
+has not been built or booted. [Official snapshot comparison and upgrade results](research/checkpoints/2026-12-02-openwrt-upgrade/REPORT.md).
+
 ## 2026-12-01 - Successor Replay And Wi-Fi Allocation
 
 A fresh successor firmware replay started from reset after the November

@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Upgrade OpenWrt And Compare The Shipped NPU
+
+- Compared the checksum-verified official W1700K FIT, its default rootfs,
+  radio ELF symbols, DTB and original MT7996 firmware. Stable 25.12.6
+  has no published Airoha target; the official board snapshot is r38665.
+- Promoted the December UBI2 source with stock 500-1200 MHz OPPs, kernel
+  6.18.64 and mt76 `0936617d`. Verified 100 OpenWrt and five LuCI files,
+  feed pins, configuration, checked raw pair, DTB and seven ARM64 objects.
+- Adopted upstream DMA fragment and shared-queue improvements, kept checked
+  ownership and blocked timer-only token retirement on that path. 235 host
+  tests and the separate 32-case MLO suite passed. No new FIT or board test;
+  the older 6.18.52 run is independent.
+  [Full comparison and receipts](../research/checkpoints/2026-12-02-openwrt-upgrade/REPORT.md).
+
 ## 2026-12-01 - Recover Replay And Verify Linked Wi-Fi Allocation
 
 - B's last 89 ordered operations are not a terminal result. Verified its

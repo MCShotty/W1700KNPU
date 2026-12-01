@@ -15,6 +15,33 @@ import npu_isolated_world as world
 import verify_merged_image as image
 
 
+class ImageVersionTests(unittest.TestCase):
+    def test_locked_recipe_and_version_select_paths_not_host_or_image(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recipe = root / 'package/kernel/mt76/Makefile'
+            version = root / 'firmware/overlay/openwrt/version'
+            for path in (recipe, version):
+                path.parent.mkdir(parents=True)
+            mt76 = 'f' * 40
+            version.write_text('r12345-merged-aaaaaaaaaa\n')
+            recipe.write_text(f'PKG_SOURCE_DATE:=2026-10-28\nPKG_SOURCE_VERSION:={mt76}\n')
+            lock = {'kernel': '6.18.64', 'mt76': mt76, 'openwrt': {'base': 'a' * 40, 'changed_files': [
+                {'path': 'version', 'sha256': image.sha(version)},
+                {'path': 'package/kernel/mt76/Makefile', 'sha256': image.sha(recipe)}]}}
+            self.assertEqual(image.image_versions(root, root, lock),
+                             ('6.18.64', 'r12345-merged-aaaaaaaaaa', 'mt76-2026.10.28~ffffffff'))
+            for field, wrong in (('kernel', '../escape'), ('mt76', 'd' * 40)):
+                with self.subTest(field=field), self.assertRaises(ValueError):
+                    image.image_versions(root, root, dict(lock, **{field: wrong}))
+            lock['openwrt']['base'] = 'b' * 40
+            with self.assertRaisesRegex(ValueError, 'pinned carrier'):
+                image.image_versions(root, root, lock)
+            recipe.write_text(recipe.read_text() + '# stale\n')
+            with self.assertRaisesRegex(ValueError, 'source lock'):
+                image.image_versions(root, root, lock)
+
+
 class DefaultConfigurationTests(unittest.TestCase):
     def setUp(self):
         self.types = {'ka': 'kernel', 'da': 'flat_dt', 'ra': 'filesystem',

@@ -2,7 +2,7 @@ diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Docu
 index c7644e6..c0916c3 100644
 --- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
 +++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
-@@ -41,21 +41,41 @@ properties:
+@@ -41,21 +41,41 @@
        - description: wlan irq line5
  
    memory-region:

@@ -36,6 +36,30 @@ sys.exit(int(os.environ.get('BUILD_TEST_OPENWRT_EXIT', '0')) if stage == 'openwr
 '''
 
 
+class LockedDestinationTests(unittest.TestCase):
+    def test_uses_locked_checkout_and_refuses_stale_revision(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'firmware').mkdir()
+            (root / 'firmware/source-lock.json').write_text(json.dumps({
+                'build_directory': '.build/new', 'openwrt': {'base': 'a' * 40}}))
+            with mock.patch.object(builder.subprocess, 'check_output', return_value='a' * 40 + '\n') as git:
+                self.assertEqual(builder.selected_build(root), root / '.build/new')
+                git.assert_called_once_with(['git', '-C', str(root / '.build/new'), 'rev-parse', 'HEAD'], text=True)
+            with mock.patch.object(builder.subprocess, 'check_output', return_value='b' * 40):
+                with self.assertRaisesRegex(ValueError, 'locked OpenWrt revision'):
+                    builder.selected_build(root)
+
+    def test_refuses_build_root_or_escape_before_git(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / 'firmware').mkdir()
+            for dest in ('.build', '../another-checkout'):
+                (root / 'firmware/source-lock.json').write_text(json.dumps({'build_directory': dest}))
+                with self.assertRaisesRegex(ValueError, 'under .build'):
+                    builder.selected_build(root)
+
+
 class HostToolsTests(unittest.TestCase):
     def setUp(self):
         for name in ('.local', '.build'):

@@ -6,7 +6,7 @@ build input; compilation is not a physical drain or recovery proof.
 ---
 --- a/drivers/clk/clk-en7523.c
 +++ b/drivers/clk/clk-en7523.c
-@@ -1034,14 +1034,12 @@
+@@ -1068,14 +1068,12 @@
  
  	/* For PCIC reset logic is inverted, 0:assert 1:deassert*/
  	if (addr == REG_NP_SCU_PCIC)
@@ -14,19 +14,18 @@ build input; compilation is not a physical drain or recovery proof.
 +		val = assert ? 0 : BIT(id % RST_NR_PER_BANK);
  	else
 -		val |= assert ? BIT(id % RST_NR_PER_BANK) : 0;
--
++		val = assert ? BIT(id % RST_NR_PER_BANK) : 0;
+ 
 -	regmap_update_bits(rst_data->map, addr, BIT(id % RST_NR_PER_BANK),
 -			   val);
 -
 -	return 0;
-+		val = assert ? BIT(id % RST_NR_PER_BANK) : 0;
-+
 +	return regmap_update_bits(rst_data->map, addr, BIT(id % RST_NR_PER_BANK),
 +				  val);
  }
  
  static int en7523_reset_assert(struct reset_controller_dev *rcdev,
-@@ -1063,12 +1061,15 @@
+@@ -1097,12 +1095,15 @@
  	u32 addr = rst_data->bank_ofs[id / RST_NR_PER_BANK];
  	bool inverted = false;
  	u32 val;
@@ -73,11 +72,9 @@ build input; compilation is not a physical drain or recovery proof.
 +CFLAGS_w1700k/rro-client.o := -I$(src)/w1700k/kernel-include
 --- a/drivers/net/ethernet/airoha/airoha_npu.c
 +++ b/drivers/net/ethernet/airoha/airoha_npu.c
-@@ -5,14 +5,22 @@
-  */
- 
+@@ -7,13 +7,20 @@
  #include <linux/devcoredump.h>
-+#include <linux/devm-helpers.h>
+ #include <linux/devm-helpers.h>
  #include <linux/firmware.h>
 +#include <linux/ioport.h>
 +#include <linux/mutex.h>
@@ -96,7 +93,7 @@ build input; compilation is not a physical drain or recovery proof.
  
  #define NPU_EN7581_FIRMWARE_DATA		"airoha/en7581_npu_data.bin"
  #define NPU_EN7581_FIRMWARE_RV32		"airoha/en7581_npu_rv32.bin"
-@@ -22,6 +30,20 @@
+@@ -23,6 +30,20 @@
  #define NPU_AN7583_FIRMWARE_RV32		"airoha/an7583_npu_rv32.bin"
  #define NPU_EN7581_FIRMWARE_RV32_MAX_SIZE	0x200000
  #define NPU_EN7581_FIRMWARE_DATA_MAX_SIZE	0x10000
@@ -117,11 +114,10 @@ build input; compilation is not a physical drain or recovery proof.
  #define NPU_DUMP_SIZE				512
  /*
   * Mailbox DMA payload size. Covers sizeof(struct ppe_mbox_data) (28) and
-@@ -122,6 +144,153 @@
- 	struct airoha_npu_fw fw_rv32;
+@@ -124,6 +145,153 @@
  	struct airoha_npu_fw fw_data;
  };
-+
+ 
 +struct airoha_npu_rro_owner {
 +	struct npu_rro_plan plan;
 +	struct npu_rro_lifetime journal;
@@ -268,10 +264,11 @@ build input; compilation is not a physical drain or recovery proof.
 +	       !upper_32_bits(res->start) && !upper_32_bits(res->end) &&
 +	       IS_ALIGNED(res->start, sizeof(u32));
 +}
- 
++
  #define MBOX_MSG_FUNC_ID	GENMASK(14, 11)
  #define MBOX_MSG_STATIC_BUF	BIT(5)
-@@ -171,10 +340,10 @@
+ #define MBOX_MSG_STATUS		GENMASK(4, 2)
+@@ -172,10 +340,10 @@
  				 u16 reply_len)
  {
  	struct airoha_npu_core *core = &npu->cores[0]; /* FIXME: core */
@@ -284,7 +281,7 @@ build input; compilation is not a physical drain or recovery proof.
  		return -EINVAL;
  
  	if (reply && reply_len > len)
-@@ -190,26 +359,57 @@
+@@ -191,26 +359,57 @@
  	 */
  	spin_lock_bh(&core->lock);
  
@@ -348,7 +345,7 @@ build input; compilation is not a physical drain or recovery proof.
  	spin_unlock_bh(&core->lock);
  
  	return ret;
-@@ -221,36 +421,707 @@
+@@ -222,36 +421,707 @@
  	return __airoha_npu_send_msg(npu, func_id, data, len, data, len);
  }
  
@@ -401,27 +398,24 @@ build input; compilation is not a physical drain or recovery proof.
  	if (ret)
  		return dev_err_probe(dev, ret == -ENOENT ? -EPROBE_DEFER : ret,
 -				     "failed to load %s\n", fw_name);
--
++				     "failed to load %s\n", image->name);
+ 
 -	if (fw->size > fw_max_size) {
 -		dev_err(dev, "%s: fw size too overlimit (%zu)\n",
 -			fw_name, fw->size);
 -		ret = -E2BIG;
 -		goto out;
--	}
--
--	memcpy_toio(addr, fw->data, fw->size);
--out:
--	release_firmware(fw);
-+				     "failed to load %s\n", image->name);
-+
 +	if (!fw->size || fw->size > image->max_size) {
 +		dev_err(dev, "%s: invalid fw size (%zu)\n",
 +			image->name, fw->size);
 +		ret = fw->size ? -E2BIG : -EINVAL;
 +		release_firmware(fw);
 +		return ret;
-+	}
-+
+ 	}
+ 
+-	memcpy_toio(addr, fw->data, fw->size);
+-out:
+-	release_firmware(fw);
 +	*result = fw;
 +	return 0;
 +}
@@ -1072,7 +1066,7 @@ build input; compilation is not a physical drain or recovery proof.
  	int ret;
  
  	ret = of_property_read_string_array(dev->of_node, "firmware-name",
-@@ -259,26 +1130,46 @@
+@@ -260,27 +1130,47 @@
  		return dev_err_probe(dev, -EINVAL,
  				     "invalid firmware-name property\n");
  
@@ -1080,24 +1074,21 @@ build input; compilation is not a physical drain or recovery proof.
 -				       NPU_EN7581_FIRMWARE_RV32_MAX_SIZE);
 -	if (ret)
 -		return ret;
--
++	if (!strcmp(fw_names[0], NPU_EN7581_7996_FIRMWARE_RV32))
++		priv->txbuf_min_size = NPU_EN7581_7996_TX_CHECK_SIZE;
+ 
 -	return airoha_npu_load_firmware(dev, base + REG_NPU_LOCAL_SRAM,
 -					fw_names[1],
 -					NPU_EN7581_FIRMWARE_DATA_MAX_SIZE);
--}
--
--static int airoha_npu_run_firmware(struct device *dev, void __iomem *base,
-+	if (!strcmp(fw_names[0], NPU_EN7581_7996_FIRMWARE_RV32))
-+		priv->txbuf_min_size = NPU_EN7581_7996_TX_CHECK_SIZE;
-+
 +	images.fw_rv32.name = fw_names[0];
 +	images.fw_rv32.max_size = NPU_EN7581_FIRMWARE_RV32_MAX_SIZE;
 +	images.fw_data.name = fw_names[1];
 +	images.fw_data.max_size = NPU_EN7581_FIRMWARE_DATA_MAX_SIZE;
 +
 +	return airoha_npu_load_firmware(priv, addr, base, &images);
-+}
-+
+ }
+ 
+-static int airoha_npu_run_firmware(struct device *dev, void __iomem *base,
 +static int airoha_npu_run_firmware(struct airoha_npu_priv *priv, void __iomem *base,
  				   struct resource *res)
  {
@@ -1105,8 +1096,7 @@ build input; compilation is not a physical drain or recovery proof.
  	const struct airoha_npu_soc_data *soc;
  	void __iomem *addr;
 -	int ret;
--
-+
+ 
 +	if (priv->dma_lifetime && priv->dma_lifetime->exposed)
 +		return -EBUSY;
 +	priv->firmware_loaded = false;
@@ -1121,7 +1111,7 @@ build input; compilation is not a physical drain or recovery proof.
  	soc = of_device_get_match_data(dev);
  	if (!soc)
  		return -EINVAL;
-+
+ 
 +	/* The probe publishes the backup address immediately after the code area. */
 +	if (!airoha_npu_memory_valid(res) ||
 +	    resource_size(res) < NPU_EN7581_FIRMWARE_RV32_MAX_SIZE + NPU_SRAM_BACKUP_SIZE)
@@ -1129,43 +1119,42 @@ build input; compilation is not a physical drain or recovery proof.
 +	priv->firmware_region.start = res->start;
 +	priv->firmware_region.end = res->end;
 +	priv->txbuf_min_size = 0;
- 
++
  	addr = devm_ioremap_resource(dev, res);
  	if (IS_ERR(addr))
-@@ -288,18 +1179,12 @@
+ 		return PTR_ERR(addr);
+@@ -289,18 +1179,12 @@
  	 * dts if available.
  	 */
  	if (of_find_property(dev->of_node, "firmware-name", NULL))
 -		return airoha_npu_load_firmware_from_dts(dev, addr, base);
--
++		return airoha_npu_load_firmware_from_dts(priv, addr, base);
+ 
 -	/* Load rv32 npu firmware */
 -	ret = airoha_npu_load_firmware(dev, addr, soc->fw_rv32.name,
 -				       soc->fw_rv32.max_size);
 -	if (ret)
 -		return ret;
--
++	if (!strcmp(soc->fw_rv32.name, NPU_EN7581_7996_FIRMWARE_RV32))
++		priv->txbuf_min_size = NPU_EN7581_7996_TX_CHECK_SIZE;
+ 
 -	/* Load data npu firmware */
 -	return airoha_npu_load_firmware(dev, base + REG_NPU_LOCAL_SRAM,
 -					soc->fw_data.name,
 -					soc->fw_data.max_size);
-+		return airoha_npu_load_firmware_from_dts(priv, addr, base);
-+
-+	if (!strcmp(soc->fw_rv32.name, NPU_EN7581_7996_FIRMWARE_RV32))
-+		priv->txbuf_min_size = NPU_EN7581_7996_TX_CHECK_SIZE;
-+
 +	return airoha_npu_load_firmware(priv, addr, base, soc);
  }
  
  static irqreturn_t airoha_npu_mbox_handler(int irq, void *npu_instance)
-@@ -489,6 +1374,69 @@
+@@ -490,10 +1374,49 @@
  				    enum airoha_npu_wlan_set_cmd func_id,
  				    void *data, int data_len, gfp_t gfp)
  {
 +	struct airoha_npu_priv *priv = container_of(npu, struct airoha_npu_priv, npu);
-+	struct wlan_mbox_data *wlan_data;
+ 	struct wlan_mbox_data *wlan_data;
 +	u32 ring_size, limit = 0;
-+	int err, len;
-+
+ 	int err, len;
+ 
 +	if (data_len < 0 || data_len > AIROHA_NPU_MBOX_SIZE - sizeof(*wlan_data) ||
 +	    (data_len && !data))
 +		return -EINVAL;
@@ -1198,66 +1187,26 @@ build input; compilation is not a physical drain or recovery proof.
 +		}
 +	}
 +
-+	len = sizeof(*wlan_data) + data_len;
+ 	len = sizeof(*wlan_data) + data_len;
 +	/* The MT7996 INODE wrapper reads four payload words unconditionally. */
 +	if (priv->txbuf_min_size == NPU_EN7581_7996_TX_CHECK_SIZE &&
 +	    func_id == WLAN_FUNC_SET_WAIT_INODE_TXRX_REG_ADDR &&
 +	    data_len < NPU_EN7581_7996_INODE_DATA_SIZE)
 +		len = sizeof(*wlan_data) + NPU_EN7581_7996_INODE_DATA_SIZE;
-+	wlan_data = kzalloc(len, gfp);
-+	if (!wlan_data)
-+		return -ENOMEM;
-+
-+	wlan_data->ifindex = ifindex;
-+	wlan_data->func_type = NPU_OP_SET;
-+	wlan_data->func_id = func_id;
+ 	wlan_data = kzalloc(len, gfp);
+ 	if (!wlan_data)
+ 		return -ENOMEM;
+@@ -501,7 +1424,8 @@
+ 	wlan_data->ifindex = ifindex;
+ 	wlan_data->func_type = NPU_OP_SET;
+ 	wlan_data->func_id = func_id;
+-	memcpy(wlan_data->d, data, data_len);
 +	if (data_len)
 +		memcpy(wlan_data->d, data, data_len);
-+
-+	err = airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
-+	kfree(wlan_data);
-+
-+	return err;
-+}
-+
-+static int airoha_npu_wlan_msg_get(struct airoha_npu *npu, int ifindex,
-+				   enum airoha_npu_wlan_get_cmd func_id,
-+				   void *data, int data_len, gfp_t gfp)
-+{
- 	struct wlan_mbox_data *wlan_data;
- 	int err, len;
  
-@@ -498,29 +1446,6 @@
- 		return -ENOMEM;
- 
- 	wlan_data->ifindex = ifindex;
--	wlan_data->func_type = NPU_OP_SET;
--	wlan_data->func_id = func_id;
--	memcpy(wlan_data->d, data, data_len);
--
--	err = airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
--	kfree(wlan_data);
--
--	return err;
--}
--
--static int airoha_npu_wlan_msg_get(struct airoha_npu *npu, int ifindex,
--				   enum airoha_npu_wlan_get_cmd func_id,
--				   void *data, int data_len, gfp_t gfp)
--{
--	struct wlan_mbox_data *wlan_data;
--	int err, len;
--
--	len = sizeof(*wlan_data) + data_len;
--	wlan_data = kzalloc(len, gfp);
--	if (!wlan_data)
--		return -ENOMEM;
--
--	wlan_data->ifindex = ifindex;
- 	wlan_data->func_type = NPU_OP_GET;
- 	wlan_data->func_id = func_id;
- 
-@@ -531,89 +1456,1065 @@
+ 	err = airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len);
+ 	kfree(wlan_data);
+@@ -532,89 +1456,1065 @@
  	return err;
  }
  
@@ -1265,12 +1214,11 @@ build input; compilation is not a physical drain or recovery proof.
 -airoha_npu_wlan_set_reserved_memory(struct airoha_npu *npu,
 -				    int ifindex, const char *name,
 -				    enum airoha_npu_wlan_set_cmd func_id)
--{
--	struct device *dev = npu->dev;
--	struct resource res;
 +static int airoha_npu_wlan_cmd_with_retry(struct airoha_npu *npu, int ifindex,
 +					  enum airoha_npu_wlan_set_cmd cmd, u32 val)
-+{
+ {
+-	struct device *dev = npu->dev;
+-	struct resource res;
 +	int err, attempt;
 +
 +	for (attempt = 0; attempt < 3; attempt++) {
@@ -1305,34 +1253,9 @@ build input; compilation is not a physical drain or recovery proof.
 +	unsigned int i;
  	int err;
 -	u32 val;
--
+ 
 -	err = of_reserved_mem_region_to_resource_byname(dev->of_node, name,
 -							&res);
--	if (err)
--		return err;
--
--	val = res.start;
--	return airoha_npu_wlan_msg_send(npu, ifindex, func_id, &val,
--					sizeof(val), GFP_KERNEL);
--}
--
--static int airoha_npu_wlan_cmd_with_retry(struct airoha_npu *npu, int ifindex,
--					  enum airoha_npu_wlan_set_cmd cmd,
--					  const char *name, int is_msg_send,
--					  u32 *val)
--{
--	int err = 0, retry_cnt = 3;
--
--	while (retry_cnt) {
--		if (is_msg_send)
--			err = airoha_npu_wlan_msg_send(npu, ifindex, cmd, val,
--						       sizeof(*val),
--						       GFP_KERNEL);
--		else
--			err = airoha_npu_wlan_set_reserved_memory(npu, ifindex,
--								  name, cmd);
--		if (!err)
-+
 +	if (!priv->checked_pair)
 +		return 0;
 +	if (!endpoint || type != 2 || upper_32_bits(base) || upper_32_bits(bytes) ||
@@ -1362,7 +1285,8 @@ build input; compilation is not a physical drain or recovery proof.
 +		goto hold;
 +	}
 +	err = airoha_npu_wlan_session_snapshot(priv, true);
-+	if (err)
+ 	if (err)
+-		return err;
 +		goto hold;
 +	npu_linux_control_snapshot(&priv->wlan_control, &snapshot);
 +	/* Enrollment precedes the first possibly effective BAR publication. */
@@ -1426,7 +1350,10 @@ build input; compilation is not a physical drain or recovery proof.
 +	}
 +	for (i = 0; i < ARRAY_SIZE(life->buffers); i++) {
 +		u64 other = life->buffers[i].addr & 0x3fffffffULL;
-+
+ 
+-	val = res.start;
+-	return airoha_npu_wlan_msg_send(npu, ifindex, func_id, &val,
+-					sizeof(val), GFP_KERNEL);
 +		if (life->buffers[i].buf &&
 +		    (life->tx_buffers[index].buf == life->buffers[i].buf ||
 +		     (base < other + AIROHA_NPU_MBOX_SIZE && other < base + bytes)))
@@ -1440,8 +1367,24 @@ build input; compilation is not a physical drain or recovery proof.
 +			return false;
 +	}
 +	return true;
-+}
-+
+ }
+ 
+-static int airoha_npu_wlan_cmd_with_retry(struct airoha_npu *npu, int ifindex,
+-					  enum airoha_npu_wlan_set_cmd cmd,
+-					  const char *name, int is_msg_send,
+-					  u32 *val)
+-{
+-	int err = 0, retry_cnt = 3;
+-
+-	while (retry_cnt) {
+-		if (is_msg_send)
+-			err = airoha_npu_wlan_msg_send(npu, ifindex, cmd, val,
+-						       sizeof(*val),
+-						       GFP_KERNEL);
+-		else
+-			err = airoha_npu_wlan_set_reserved_memory(npu, ifindex,
+-								  name, cmd);
+-		if (!err)
 +static bool airoha_npu_wlan_rx_event_valid(struct airoha_npu_priv *priv)
 +{
 +	struct airoha_npu_dma_lifetime *life = priv->dma_lifetime;
@@ -1602,10 +1545,6 @@ build input; compilation is not a physical drain or recovery proof.
  			break;
 -		mdelay(10);
 -		retry_cnt--;
--	}
--	mdelay(10);
--	if (!retry_cnt)
--		return err;
 +		/* Bind existing mailboxes and this allocation before queue exposure. */
 +		for (i = 0; i < ARRAY_SIZE(mailboxes); i++) {
 +			command.api = NPU_COLD_BIND_DMA_API + i;
@@ -1620,7 +1559,10 @@ build input; compilation is not a physical drain or recovery proof.
 +		err = npu_linux_control_cold_exchange(&priv->wlan_control, &command, &value);
 +		if (err)
 +			goto hold;
-+	}
+ 	}
+-	mdelay(10);
+-	if (!retry_cnt)
+-		return err;
 +	life->rx_serial = snapshot.client.base.serial;
 +	life->rx_published = true;
 +	*buf = allocated;
@@ -2149,9 +2091,9 @@ build input; compilation is not a physical drain or recovery proof.
 +	memcpy(regions, memory, sizeof(memory));
 +	*region_count = count;
 +
- 	return 0;
- }
- 
++	return 0;
++}
++
 +static int airoha_npu_wlan_prepare_request(struct airoha_npu_priv *priv)
 +{
 +	struct airoha_npu_core *core = &priv->npu.cores[0];
@@ -2197,9 +2139,9 @@ build input; compilation is not a physical drain or recovery proof.
 +	priv->native_plan[5][1] = AIROHA_NPU_MBOX_SIZE;
 +	priv->native_plan_ready = true;
 +
-+	return 0;
-+}
-+
+ 	return 0;
+ }
+ 
  static int airoha_npu_wlan_init_memory(struct airoha_npu *npu)
  {
 -	enum airoha_npu_wlan_set_cmd cmd = WLAN_FUNC_SET_WAIT_NPU_BAND0_ONCPU;
@@ -2220,51 +2162,34 @@ build input; compilation is not a physical drain or recovery proof.
 -					    &val);
 -	if (err)
 -		return err;
--
++	if (!priv->firmware_loaded)
++		return -EINVAL;
+ 
 -	cmd = WLAN_FUNC_SET_WAIT_TX_BUF_CHECK_ADDR;
 -	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "tx-bufid", 0, NULL);
 -	if (err)
 -		return err;
--
--	cmd = WLAN_FUNC_SET_WAIT_PKT_BUF_ADDR;
--	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "pkt", 0, NULL);
--	if (err)
--		return err;
--
--	cmd = WLAN_FUNC_SET_WAIT_TX_PKT_BUF_ADDR;
--	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "tx-pkt", 0, NULL);
--	if (err)
--		return err;
--
--	if (of_property_match_string(npu->dev->of_node, "memory-region-names",
--				     "ba") >= 0) {
--		cmd = WLAN_FUNC_SET_WAIT_DRAM_BA_NODE_ADDR;
--		err = airoha_npu_wlan_set_reserved_memory(npu, 0, "ba", cmd);
-+	if (!priv->firmware_loaded)
-+		return -EINVAL;
-+
 +	/* MT7996 uses the plan captured before either firmware image was copied.
 +	 * Other profiles retain their setup-time validation and optional WLAN use.
 +	 */
 +	if (!priv->txbuf_min_size) {
 +		err = airoha_npu_wlan_prepare_memory(priv, local, &count);
- 		if (err)
- 			return err;
--	}
--
--	cmd = WLAN_FUNC_SET_WAIT_IS_FORCE_TO_CPU;
--	return airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "force_to_cpu", 1,
--					      &val);
++		if (err)
++			return err;
 +		memory = local;
 +	}
 +	if (!count)
 +		return -EINVAL;
-+
+ 
+-	cmd = WLAN_FUNC_SET_WAIT_PKT_BUF_ADDR;
+-	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "pkt", 0, NULL);
 +	err = airoha_npu_wlan_cmd_with_retry(npu, 1,
 +					    WLAN_FUNC_SET_WAIT_NPU_BAND0_ONCPU, val);
-+	if (err)
-+		return err;
-+
+ 	if (err)
+ 		return err;
+ 
+-	cmd = WLAN_FUNC_SET_WAIT_TX_PKT_BUF_ADDR;
+-	err = airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "tx-pkt", 0, NULL);
 +	for (i = 0; i < count; i++) {
 +		val = memory[i].start;
 +		err = airoha_npu_wlan_cmd_with_retry(npu, 0, commands[i], val);
@@ -2285,8 +2210,8 @@ build input; compilation is not a physical drain or recovery proof.
 +	int err;
 +
 +	err = npu_linux_control_snapshot(&priv->wlan_control, &snapshot);
-+	if (err)
-+		return err;
+ 	if (err)
+ 		return err;
 +	if (snapshot.error || snapshot.closed ||
 +	    snapshot.client.boot_lo != lower_32_bits(priv->boot_identity) ||
 +	    snapshot.client.boot_hi != upper_32_bits(priv->boot_identity) ||
@@ -2296,7 +2221,11 @@ build input; compilation is not a physical drain or recovery proof.
 +	if (parked && (client->phase != NPU_CLIENT_PARKED ||
 +		       client->parked_mask != 0xff))
 +		return -EAGAIN;
-+
+ 
+-	if (of_property_match_string(npu->dev->of_node, "memory-region-names",
+-				     "ba") >= 0) {
+-		cmd = WLAN_FUNC_SET_WAIT_DRAM_BA_NODE_ADDR;
+-		err = airoha_npu_wlan_set_reserved_memory(npu, 0, "ba", cmd);
 +	return 0;
 +}
 +
@@ -2338,7 +2267,8 @@ build input; compilation is not a physical drain or recovery proof.
 +	}
 +	for (attempt = 0; attempt < 3 && !nonce; attempt++) {
 +		err = get_random_bytes_wait(&nonce, sizeof(nonce));
-+		if (err)
+ 		if (err)
+-			return err;
 +			goto hold;
 +	}
 +	if (!nonce) {
@@ -2377,7 +2307,7 @@ build input; compilation is not a physical drain or recovery proof.
 +		err = npu_linux_control_exchange(&priv->wlan_control, NPU_CONTROL_STATUS);
 +		if (err)
 +			goto hold;
-+	}
+ 	}
 +	err = airoha_npu_wlan_session_snapshot(priv, true);
 +	if (err == -EAGAIN)
 +		err = -ETIMEDOUT;
@@ -2389,21 +2319,23 @@ build input; compilation is not a physical drain or recovery proof.
 +	err = priv->wlan_session_error;
 +unlock:
 +	mutex_unlock(&priv->wlan_session_lock);
-+
+ 
+-	cmd = WLAN_FUNC_SET_WAIT_IS_FORCE_TO_CPU;
+-	return airoha_npu_wlan_cmd_with_retry(npu, 0, cmd, "force_to_cpu", 1,
+-					      &val);
 +	return err;
  }
  
  static u32 airoha_npu_wlan_queue_addr_get(struct airoha_npu *npu, int qid,
-@@ -632,10 +2533,14 @@
+@@ -633,10 +2533,14 @@
  
  static u32 airoha_npu_wlan_irq_status_get(struct airoha_npu *npu, int q)
  {
 -	u32 val;
--
++	u32 val = 0;
+ 
 -	regmap_read(npu->regmap, REG_IRQ_STATUS, &val);
 -	return val;
-+	u32 val = 0;
-+
 +	if (q < 0 || q > 1)
 +		return 0;
 +	if (regmap_read(npu->regmap, REG_IRQ_STATUS, &val))
@@ -2413,12 +2345,10 @@ build input; compilation is not a physical drain or recovery proof.
  }
  
  static void airoha_npu_wlan_irq_enable(struct airoha_npu *npu, int q)
-@@ -646,6 +2551,71 @@
- static void airoha_npu_wlan_irq_disable(struct airoha_npu *npu, int q)
- {
+@@ -649,6 +2553,71 @@
  	regmap_clear_bits(npu->regmap, REG_IRQ_RXDONE(q), NPU_IRQ_RX_MASK(q));
-+}
-+
+ }
+ 
 +static int airoha_npu_wlan_irq_read_checked(struct airoha_npu *npu, int q,
 +					  u32 *status)
 +{
@@ -2482,10 +2412,12 @@ build input; compilation is not a physical drain or recovery proof.
 +static int airoha_npu_wlan_irq_mask_checked(struct airoha_npu *npu, int q)
 +{
 +	return airoha_npu_wlan_irq_update_checked(npu, q, false);
- }
- 
++}
++
  struct airoha_npu *airoha_npu_get(struct device *dev)
-@@ -742,22 +2712,84 @@
+ {
+ 	struct platform_device *pdev;
+@@ -743,22 +2712,84 @@
  	.disable_locking	= true,
  };
  
@@ -2573,7 +2505,7 @@ build input; compilation is not a physical drain or recovery proof.
  
  	npu->dev = dev;
  	npu->ops.ppe_init = airoha_npu_ppe_init;
-@@ -765,23 +2797,58 @@
+@@ -766,23 +2797,58 @@
  	npu->ops.ppe_init_stats = airoha_npu_ppe_stats_setup;
  	npu->ops.ppe_flush_sram_entries = airoha_npu_ppe_flush_sram_entries;
  	npu->ops.ppe_foe_commit_entry = airoha_npu_foe_commit_entry;
@@ -2635,26 +2567,17 @@ build input; compilation is not a physical drain or recovery proof.
  	irq = platform_get_irq(pdev, 0);
  	if (irq < 0)
  		return irq;
-@@ -793,9 +2860,6 @@
- 
+@@ -795,9 +2861,6 @@
  	for (i = 0; i < ARRAY_SIZE(npu->cores); i++) {
  		struct airoha_npu_core *core = &npu->cores[i];
--
+ 
 -		spin_lock_init(&core->lock);
 -		core->npu = npu;
- 
+-
  		irq = platform_get_irq(pdev, i + 1);
  		if (irq < 0)
-@@ -805,8 +2869,6 @@
- 				       IRQF_SHARED, "airoha-npu-wdt", core);
- 		if (err)
- 			return err;
--
--		INIT_WORK(&core->wdt_work, airoha_npu_wdt_work);
- 	}
- 
- 	/* wlan IRQ lines */
-@@ -825,55 +2887,33 @@
+ 			return irq;
+@@ -829,37 +2892,25 @@
  	for (i = 0; i < ARRAY_SIZE(npu->cores); i++) {
  		struct airoha_npu_core *core = &npu->cores[i];
  
@@ -2664,13 +2587,11 @@ build input; compilation is not a physical drain or recovery proof.
 +					       &core->addr, GFP_KERNEL);
  		if (!core->buf)
  			return -ENOMEM;
--	}
--
--	err = airoha_npu_run_firmware(dev, base, &res);
 +		priv->dma_lifetime->buffers[i].buf = core->buf;
 +		priv->dma_lifetime->buffers[i].addr = core->addr;
-+	}
-+
+ 	}
+ 
+-	err = airoha_npu_run_firmware(dev, base, &res);
 +	err = airoha_npu_run_firmware(priv, base, &res);
  	if (err)
  		return err;
@@ -2691,39 +2612,20 @@ build input; compilation is not a physical drain or recovery proof.
 -	regmap_write(npu->regmap, REG_CR_BOOT_CONFIG, 0xff);
 -	regmap_write(npu->regmap, REG_CR_BOOT_TRIGGER, 0x1);
 -	msleep(100);
--
++	err = airoha_npu_start_firmware(priv, &res);
++	if (err)
++		return err;
+ 
 -	if (!airoha_npu_wlan_msg_get(npu, 0, WLAN_FUNC_GET_WAIT_NPU_VERSION,
 -				     &val, sizeof(val), GFP_KERNEL))
 -		dev_info(dev, "NPU fw version: %0d.%d\n",
 -			 (val >> 16) & 0xffff, val & 0xffff);
-+	err = airoha_npu_start_firmware(priv, &res);
-+	if (err)
-+		return err;
-+
 +	err = devm_add_action_or_reset(dev, airoha_npu_wlan_session_close, priv);
 +	if (err)
 +		return err;
  
  	platform_set_drvdata(pdev, npu);
  
- 	return 0;
--}
--
--static void airoha_npu_remove(struct platform_device *pdev)
--{
--	struct airoha_npu *npu = platform_get_drvdata(pdev);
--	int i;
--
--	for (i = 0; i < ARRAY_SIZE(npu->cores); i++)
--		cancel_work_sync(&npu->cores[i].wdt_work);
- }
- 
- static struct platform_driver airoha_npu_driver = {
- 	.probe = airoha_npu_probe,
--	.remove = airoha_npu_remove,
- 	.driver = {
- 		.name = "airoha-npu",
- 		.of_match_table = of_airoha_npu_match,
 --- a/include/linux/soc/airoha/airoha_offload.h
 +++ b/include/linux/soc/airoha/airoha_offload.h
 @@ -67,6 +67,7 @@
@@ -2792,7 +2694,7 @@ build input; compilation is not a physical drain or recovery proof.
  	} ops;
  #endif
  };
-@@ -214,10 +252,115 @@
+@@ -214,12 +252,117 @@
  #if (IS_BUILTIN(CONFIG_NET_AIROHA_NPU) || IS_MODULE(CONFIG_NET_AIROHA_NPU))
  struct airoha_npu *airoha_npu_get(struct device *dev);
  void airoha_npu_put(struct airoha_npu *npu);
@@ -2801,8 +2703,8 @@ build input; compilation is not a physical drain or recovery proof.
  static inline int airoha_npu_wlan_init_reserved_memory(struct airoha_npu *npu)
  {
  	return npu->ops.wlan_init_reserved_memory(npu);
-+}
-+
+ }
+ 
 +static inline int airoha_npu_wlan_bind_endpoint(struct airoha_npu *npu,
 +						struct device *endpoint,
 +						u64 base, u64 bytes, int type)
@@ -2905,9 +2807,11 @@ build input; compilation is not a physical drain or recovery proof.
 +	if (!npu->ops.wlan_rro_close)
 +		return -EOPNOTSUPP;
 +	return npu->ops.wlan_rro_close(npu, endpoint);
- }
- 
++}
++
  static inline int airoha_npu_wlan_send_msg(struct airoha_npu *npu,
+ 					   int ifindex,
+ 					   enum airoha_npu_wlan_set_cmd cmd,
 @@ -261,6 +404,49 @@
  {
  	npu->ops.wlan_disable_irq(npu, q);
@@ -2958,7 +2862,7 @@ build input; compilation is not a physical drain or recovery proof.
  #else
  static inline struct airoha_npu *airoha_npu_get(struct device *dev)
  {
-@@ -271,7 +457,90 @@
+@@ -271,11 +457,94 @@
  {
  }
  
@@ -2978,10 +2882,10 @@ build input; compilation is not a physical drain or recovery proof.
 +}
 +
  static inline int airoha_npu_wlan_init_reserved_memory(struct airoha_npu *npu)
-+{
-+	return -EOPNOTSUPP;
-+}
-+
+ {
+ 	return -EOPNOTSUPP;
+ }
+ 
 +static inline int airoha_npu_wlan_bind_endpoint(struct airoha_npu *npu,
 +						struct device *endpoint,
 +						u64 base, u64 bytes, int type)
@@ -3046,9 +2950,13 @@ build input; compilation is not a physical drain or recovery proof.
 +						 struct device *endpoint, struct device *dma_dev,
 +						 u32 count, u32 stride, void **buf,
 +						 dma_addr_t *addr)
- {
- 	return -EOPNOTSUPP;
- }
++{
++	return -EOPNOTSUPP;
++}
++
+ static inline int airoha_npu_wlan_send_msg(struct airoha_npu *npu,
+ 					   int ifindex,
+ 					   enum airoha_npu_wlan_set_cmd cmd,
 @@ -315,6 +584,35 @@
  static inline void airoha_npu_wlan_disable_irq(struct airoha_npu *npu, int q)
  {

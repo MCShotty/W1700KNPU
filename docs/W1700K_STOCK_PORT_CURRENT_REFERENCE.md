@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - December Carrier And Official Snapshot
+
+Current source is UBI2 `59bcffd57f`, kernel 6.18.64, mt76 `0936617d`
+and five updated feeds. The official W1700K FIT supplied the exact original
+RV32 pair; it is not our checked image. Seven ARM64 objects compiled and
+the non-boost DTB passed. A new producer, replay, world and board tests
+remain. [Pins and scope](../research/checkpoints/2026-12-02-openwrt-upgrade/REPORT.md).
+
 ## 2026-12-01 - Successor Replay C And Linked Allocator
 
 The active lock remains `e4ac1fd7` and four-module producer `659a9626`.

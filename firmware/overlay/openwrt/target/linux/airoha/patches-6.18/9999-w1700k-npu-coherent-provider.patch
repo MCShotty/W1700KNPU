@@ -23,7 +23,7 @@ index 8bd509a..4385592 100644
  #define NPU_EN7581_DMA_LIFETIME		1
  #define NPU_EN7581_PAIR_MAGIC		0x32504e57
  #define NPU_EN7581_PAIR_VERSION		2
-@@ -162,6 +167,15 @@ struct airoha_npu_rro_owner {
+@@ -162,6 +167,15 @@
  
  static_assert(sizeof(struct airoha_npu_rro_owner) <= 65536);
  
@@ -39,7 +39,7 @@ index 8bd509a..4385592 100644
  struct airoha_npu_dma_lifetime {
  	struct device *dev;
  	struct list_head retained;
-@@ -179,6 +193,9 @@ struct airoha_npu_dma_lifetime {
+@@ -179,6 +193,9 @@
  		dma_addr_t addr;
  		u32 bytes;
  	} rx_event;
@@ -49,7 +49,7 @@ index 8bd509a..4385592 100644
  	struct device *endpoint;
  	u64 boot_identity;
  	u32 nonce_lo, nonce_hi;
-@@ -190,6 +207,7 @@ struct airoha_npu_dma_lifetime {
+@@ -190,6 +207,7 @@
  	bool rx_attempted;
  	bool rx_published;
  	u32 rx_serial;
@@ -57,7 +57,7 @@ index 8bd509a..4385592 100644
  	bool exposed;
  	struct airoha_npu_rro_owner *rro;
  };
-@@ -241,15 +259,23 @@ static void airoha_npu_dma_cleanup(void *data)
+@@ -241,15 +259,23 @@
  	unsigned int i;
  
  	/* No physical retirement witness exists yet. Publication errors, detach
@@ -83,7 +83,7 @@ index 8bd509a..4385592 100644
  	for (i = 0; i < ARRAY_SIZE(life->buffers); i++)
  		if (life->buffers[i].buf)
  			dma_free_coherent(life->dev, AIROHA_NPU_MBOX_SIZE,
-@@ -264,6 +290,8 @@ static void airoha_npu_dma_cleanup(void *data)
+@@ -264,6 +290,8 @@
  				  life->rx_event.buf, life->rx_event.addr);
  	if (life->endpoint)
  		put_device(life->endpoint);
@@ -92,7 +92,7 @@ index 8bd509a..4385592 100644
  	put_device(life->dev);
  	kfree(life);
  }
-@@ -1788,6 +1816,97 @@ unlock:
+@@ -1788,6 +1816,97 @@
  	return err;
  }
  
@@ -190,7 +190,7 @@ index 8bd509a..4385592 100644
  static int airoha_npu_wlan_alloc_tx_buffers_session(struct airoha_npu *npu,
  						    struct device *endpoint,
  						    struct device *dma_dev,
-@@ -2772,6 +2891,78 @@ static int airoha_npu_start_firmware(struct airoha_npu_priv *priv,
+@@ -2772,6 +2891,78 @@
  	return 0;
  }
  
@@ -269,7 +269,7 @@ index 8bd509a..4385592 100644
  static int airoha_npu_probe(struct platform_device *pdev)
  {
  	struct device *dev = &pdev->dev;
-@@ -2838,6 +3029,13 @@ static int airoha_npu_probe(struct platform_device *pdev)
+@@ -2838,6 +3029,13 @@
  	if (err)
  		return err;
  
@@ -283,7 +283,7 @@ index 8bd509a..4385592 100644
  	/* Register work cleanup before IRQs, so devres stops producers first. */
  	for (i = 0; i < ARRAY_SIZE(npu->cores); i++) {
  		struct airoha_npu_core *core = &npu->cores[i];
-@@ -2880,10 +3078,6 @@ static int airoha_npu_probe(struct platform_device *pdev)
+@@ -2885,10 +3083,6 @@
  		npu->irqs[i] = irq;
  	}
  
@@ -294,11 +294,9 @@ index 8bd509a..4385592 100644
  	for (i = 0; i < ARRAY_SIZE(npu->cores); i++) {
  		struct airoha_npu_core *core = &npu->cores[i];
  
-diff --git a/include/linux/soc/airoha/airoha_offload.h b/include/linux/soc/airoha/airoha_offload.h
-index f998c8d..58c0465 100644
 --- a/include/linux/soc/airoha/airoha_offload.h
 +++ b/include/linux/soc/airoha/airoha_offload.h
-@@ -254,6 +254,21 @@ struct airoha_npu *airoha_npu_get(struct device *dev);
+@@ -254,6 +254,21 @@
  void airoha_npu_put(struct airoha_npu *npu);
  int airoha_npu_wlan_control(struct airoha_npu *npu, void *data, int len);
  

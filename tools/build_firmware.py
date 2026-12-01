@@ -105,9 +105,26 @@ def build_environment(host_tools):
     return env, provenance
 
 
+def locked_build_path(root, lock):
+    dest = (root / lock['build_directory']).resolve()
+    builds = (root / '.build').resolve()
+    if dest == builds or not dest.is_relative_to(builds):
+        raise ValueError('Locked build directory must be under .build')
+    return dest
+
+
+def selected_build(root):
+    lock = json.loads((root / 'firmware/source-lock.json').read_bytes())
+    dest = locked_build_path(root, lock)
+    head = subprocess.check_output(['git', '-C', str(dest), 'rev-parse', 'HEAD'], text=True).strip()
+    if head != lock['openwrt']['base']:
+        raise ValueError('Prepared checkout is not at the locked OpenWrt revision')
+    return dest
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--destination', type=Path, default=ROOT / '.build/merged-openwrt')
+    parser.add_argument('--destination', type=Path, help='Prepared checkout; defaults to the active source lock')
     parser.add_argument('--target', default='world')
     parser.add_argument('--jobs', type=int, default=8)
     parser.add_argument('--name', default='world')
@@ -116,7 +133,7 @@ def main():
     parser.add_argument('--host-tools', type=Path, action='append', default=[], metavar='PREFIX',
                         help='Prepend PREFIX/bin to both build stages; repeatable, workspace .local/.build only')
     args = parser.parse_args()
-    dest = args.destination.resolve()
+    dest = args.destination.resolve() if args.destination else selected_build(ROOT)
     assert dest.is_relative_to((ROOT / '.build').resolve()) and (dest / '.config').is_file()
     assert 1 <= args.jobs <= 32 and re.fullmatch('[a-z0-9/-]+', args.target)
     assert re.fullmatch('[a-z][a-z0-9-]*', args.name)

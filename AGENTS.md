@@ -1,5 +1,13 @@
 # W1700KNPU Workspace
 
+## 2026-12-02 - Build From The December Source Lock
+
+Use the lock-selected `.build/openwrt-ubi2-20261201` for the new 6.18.64
+sources. Keep the original checked firmware input hashes, 16 MiB pool,
+non-boost clock profile and protected September lower. Do not use the
+6.18.52 producer, live replay or baseline seal to qualify this build.
+[New sources, completed checks and remaining gates](research/checkpoints/2026-12-02-openwrt-upgrade/REPORT.md).
+
 ## 2026-12-01 - Observe The Fresh Successor Replay
 
 Use `successor-frame-c` (plan `95204c38`, invocation `62658812`). Its

@@ -1,5 +1,13 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-02 - Fresh December Checkout
+
+Prepared the 6.18.64 UBI2 checkout and checked it against the official
+W1700K snapshot. The checked pair rebuilt from official input bytes; the
+carrier's different v0.8 pair was rejected. The non-boost DTB and ARM64
+object checks passed; no sealed world or board action.
+[Evidence](../research/checkpoints/2026-12-02-openwrt-upgrade/REPORT.md).
+
 ## 2026-12-01 - Successor Recovery And Allocation Checks
 
 Retained interrupted B. C started from reset with a fresh plan and an

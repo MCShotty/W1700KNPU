@@ -1,0 +1,164 @@
+{
+  "official_sysupgrade": {
+    "configuration": "config-1",
+    "device_packages": [
+      "airoha-en7581-mt7996-npu-firmware",
+      "fitblk",
+      "kmod-hwmon-nct7802",
+      "kmod-mt7996-firmware",
+      "wpad-basic-mbedtls",
+      "rtl826x-firmware",
+      "rtl8261c-firmware"
+    ],
+    "fit_sha256": "e1bad20951e99ac91d40f1e4c6db9c71dc760b3a206a7ca0a920e57efe098587",
+    "hardware_tested": false,
+    "kernel": "6.18.64",
+    "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+    "modules": {
+      "mt76": {
+        "defined": {
+          "mt76_npu_alloc_queue_mem": false,
+          "mt76_npu_init": true,
+          "mt76_npu_net_setup_tc": true,
+          "mt76_npu_rx_poll": true,
+          "mt76_npu_rx_queue_init": true
+        },
+        "sha256": "3b5094f9af356a7cc93ca88a2bed897108f629f771689f4dd91123c152ffee30"
+      },
+      "mt7996e": {
+        "defined": {
+          "mt7996_npu_hw_init": true,
+          "mt7996_npu_hw_stop": true,
+          "mt7996_npu_rro_reset_join": false,
+          "mt7996_npu_rx_queues_init": true
+        },
+        "sha256": "1187e9685df1d2dfd82a7a18d14ba1a6d07438997dd627c83eeb4f0b0ce82280"
+      }
+    },
+    "npu_memory_names": [
+      "binary",
+      "pkt",
+      "tx-pkt",
+      "tx-bufid",
+      "ba"
+    ],
+    "npu_status": "okay",
+    "original_pair": {
+      "data": {
+        "bytes": 3084,
+        "matches_checked_original": true,
+        "sha256": "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1"
+      },
+      "rv32": {
+        "bytes": 122336,
+        "matches_checked_original": true,
+        "sha256": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643"
+      }
+    },
+    "revision": "r38665-43276866f7",
+    "txbufid_reg": "0 90c00000 0 6800"
+  },
+  "project_upgrade": {
+    "revision": "r38698-merged-59bcffd57f",
+    "board_release": "ubi2_2026.12.01_r38698-59bcffd57f",
+    "board_base": "59bcffd57fafec18bb3943818e08dae2f42d1b97",
+    "build_recipe": "b110c93e3702ad4c5ce05293198f34715296b4ac",
+    "kernel": "6.18.64",
+    "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
+    "module_build_directory": "mt76-2026.10.28~0936617d",
+    "source_lock_sha256": "9255774fe5234e0cfe8e73c5fcb763f0f034c5d6a002ab1613d2fd43a6b77db3",
+    "config_sha256": "32d28d93d374e9fec2482f824cde38f0d9983890217d487bc46277550d599058",
+    "feeds": {
+      "luci": "50e4585f1064f27edb054f7469d6751e3b5fef1b",
+      "packages": "76d86ee2c6bb0198674b80acf12d9d28f4301fa5",
+      "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+      "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+      "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+    },
+    "official_release_tag": "v25.12.6",
+    "stable_commit": "64900e756efa667774214f9c6b17c113222e01f7",
+    "published_commit": "43276866f7fd98951943de8110351b317e382f82",
+    "official_main": "83fbea0d3a05d2d5eed840e4a34a8e543e7a0e2e",
+    "official_head_delta": [
+      "target/linux/realtek/dts/rtl8382_d-link_dgs-1210-10p.dts",
+      "target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c"
+    ],
+    "preboost_commit": "237a0df50f423e780899e388f8372b5bc7c215b3",
+    "target_dtb_sha256": "af744be8b9321bd4b68f4d33a045f4e8ebb3788cab43f4aa8beef9fa3adc8fff",
+    "checked_pool_bytes": 16777216,
+    "cpu_opp_hz": [
+      500000000,
+      550000000,
+      600000000,
+      650000000,
+      700000000,
+      750000000,
+      800000000,
+      850000000,
+      900000000,
+      950000000,
+      1000000000,
+      1050000000,
+      1100000000,
+      1150000000,
+      1200000000
+    ],
+    "arm64_relocatable_objects": {
+      "airoha_npu.o": "e29452f5595432847b439148d8f4aa318327ad7c56acb5f9c5e8b2a720556fba",
+      "airoha-eth.o": "d15754ff98eb05d5b3a62c625443ce1f677315501aa834f20387c7abec1e6508",
+      "mt76.o": "f3d4f4ad0a382ff3a4c048ea1ae8322df4e988ebe3f4301fa6139cbef90971e9",
+      "mt76-connac-lib.o": "b7a2a0d236d9a9ca9e223c9a81d8cd59fe2de54018c2c98c57d0c06e7fb3d16d",
+      "mt7996e.o": "a83f8c485c6c40b69c825660c87c09ba48306a0042094e5b8729fd23a87d4bd2",
+      "airoha-cpufreq.o": "d8cc52831e201c2097f99d0321bc08c132f209f9d7e4eeb0764d29a55bc37ee5",
+      "airoha-cpu-pmdomain.o": "d362175df2830fad678555b602afef30f832c9065d3759dd0e8d6965f5e2c1b4"
+    },
+    "checked_pair": {
+      "code": {
+        "base": 2214592512,
+        "bytes": 1099244,
+        "sha256": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525"
+      },
+      "data": {
+        "base": 1049624576,
+        "bytes": 25728,
+        "sha256": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+      },
+      "hooks": 168,
+      "original_source": "official published sysupgrade FIT"
+    },
+    "carrier_v08_pair_rejected": {
+      "rv32": "7068a987bb95e89129a69de10d598f234a4400023eb23aacc8eb377e5f0fe0ea",
+      "data": "6fd9506e399ebb309801ac2ecc74d3e10fa66731afc828c76fde8a67b2153f49"
+    },
+    "source_differences": {
+      "typed_fragment_mapping": {
+        "prior_checked": false,
+        "official": true,
+        "upgraded": true
+      },
+      "per_netdev_bql_lock": {
+        "prior_checked": false,
+        "official": true,
+        "upgraded": true
+      },
+      "shared_lro_control": {
+        "prior_checked": true,
+        "official": true,
+        "upgraded": true
+      }
+    },
+    "covered": {
+      "openwrt_file_pins": 100,
+      "luci_file_pins": 5,
+      "wireless_compatibility_files": 21,
+      "host_tests": 235,
+      "mld_cases": 32,
+      "mld_assertions": 1195,
+      "luci_js_parse": 5
+    },
+    "full_world": false,
+    "final_kmods": false,
+    "image_sealed": false,
+    "hardware_tested": false
+  }
+}

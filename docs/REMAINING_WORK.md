@@ -1,5 +1,19 @@
 # Remaining W1700K Work
 
+## 2026-12-02 - Qualify Linux 6.18.64
+
+1. Freeze the new source lock with its own prepared sources and generate a
+   fresh checked module producer. The ARM64 object pass is not modpost or
+   an image. Do not reuse the 6.18.52 replay as evidence for this lock.
+2. Independently replay, build the isolated world, verify packaged modules,
+   selected non-boost DTB and checked firmware, then seal the new FIT.
+3. Hardware boot/recovery, cold-pool and DMA-retirement measurements and
+   real-client Wi-Fi/offload still require separate qualification. The
+   upstream shared-MAC userspace also needs transition/rollback parity
+   before replacing our retained MLO controller.
+
+[Comparison and evidence](../research/checkpoints/2026-12-02-openwrt-upgrade/REPORT.md).
+
 ## 2026-12-01 - Finish The Successor Replay Before Building
 
 1. Observe `successor-frame-c` (plan `95204c38`) through its terminal

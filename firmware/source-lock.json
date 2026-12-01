@@ -1,7 +1,7 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/merged-openwrt",
-  "builder_commit": "9449e4ca242ab30278df20940d6654ddc1c102e8",
+  "build_directory": ".build/openwrt-ubi2-20261201",
+  "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "component_sources": [
     {
       "destination": "target/linux/airoha/files-6.18/drivers/net/ethernet/airoha/w1700k/control-client.c",
@@ -223,36 +223,36 @@
   ],
   "feeds": {
     "luci": {
-      "commit": "d24568155976063c56ad001a0bd5d10ab4880f3e",
+      "commit": "50e4585f1064f27edb054f7469d6751e3b5fef1b",
       "dirty": true,
       "url": "https://github.com/openwrt/luci.git"
     },
     "packages": {
-      "commit": "4acd6e13fdbe85a1d5163145b9afacab418f3b75",
+      "commit": "76d86ee2c6bb0198674b80acf12d9d28f4301fa5",
       "dirty": false,
       "url": "https://github.com/openwrt/packages.git"
     },
     "routing": {
-      "commit": "4b9891b9136259f93294a424507ed24c5e8c1cbd",
+      "commit": "ea8633da9c461a9bdc62a0323439d31180762e03",
       "dirty": false,
       "url": "https://github.com/openwrt/routing.git"
     },
     "telephony": {
-      "commit": "5d68d53c160a325ea9d03fce393e051573bcc736",
+      "commit": "06feffc2c154993f555b43756ef7db6dd7e58225",
       "dirty": false,
       "url": "https://github.com/openwrt/telephony.git"
     },
     "video": {
-      "commit": "11dae3ae499f100cd5c33bf31dd53d5707ebf21c",
+      "commit": "cad79c97f6aa54949a9a5846a8fb69924bc034e8",
       "dirty": false,
       "url": "https://github.com/openwrt/video.git"
     }
   },
   "firmware_core": "RV32 components and checked MT7996 raw pair are built and packaged by tools/build_firmware.py; actual provider publication/retention is implemented, but physical containment/retirement,strict full setup and postgate remain incomplete",
-  "kernel": "6.18.52",
+  "kernel": "6.18.64",
   "last_router_tested_snapshot": "Daybreak21-WLAN-DMA-R1-20260905",
   "luci": {
-    "base": "d24568155976063c56ad001a0bd5d10ab4880f3e",
+    "base": "50e4585f1064f27edb054f7469d6751e3b5fef1b",
     "changed_files": [
       {
         "mode": "0o644",
@@ -262,12 +262,12 @@
       {
         "mode": "0o644",
         "path": "modules/luci-base/htdocs/luci-static/resources/network.js",
-        "sha256": "b2414d4ad6b7c4d1d78b437cead1c1bed12200c0d88a3f6475997fe5fa15e5fa"
+        "sha256": "607d9725cd95fa202a608235b4cd2111e18a018ffaed74958d8b729a5a78b4ab"
       },
       {
         "mode": "0o644",
         "path": "modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js",
-        "sha256": "9241e0549738d693d4b47b0af7651891c4ca776b3975e20ecd3b34a10c983ea2"
+        "sha256": "1ae4ea06951ad6a083a65ff50317dcf3e5ec7c4ed67f04f84207b292489eacbd"
       },
       {
         "mode": "0o644",
@@ -277,15 +277,15 @@
       {
         "mode": "0o644",
         "path": "modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js",
-        "sha256": "d6a676f950b4ffc2700d6b6c3da8e119becc38835c838a1c3fc6a915a2be3cad"
+        "sha256": "c4323a7f7865b6cd6000a9b8379eb54a1ccdba6b8031a784176a4bb7580e8b75"
       }
     ],
-    "local_head": "d24568155976063c56ad001a0bd5d10ab4880f3e",
+    "local_head": "50e4585f1064f27edb054f7469d6751e3b5fef1b",
     "url": "https://github.com/openwrt/luci.git"
   },
-  "mt76": "01367e60db433534ad0aa3d3b6c886de8cb7d44c",
+  "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
   "openwrt": {
-    "base": "288d79449f622a37c727cb12e81e85dba822aecb",
+    "base": "59bcffd57fafec18bb3943818e08dae2f42d1b97",
     "changed_files": [
       {
         "mode": "0o755",
@@ -335,7 +335,7 @@
       {
         "mode": "0o644",
         "path": "package/firmware/linux-firmware/Makefile",
-        "sha256": "1578c1ca50dc849af97320bc25d55bee665d46f248028db82e99be207068231a"
+        "sha256": "b72cfd3026d44361d89b548e24b17c4cbd1a40aa52276d0b125d1be8c86732d0"
       },
       {
         "mode": "0o644",
@@ -345,17 +345,17 @@
       {
         "mode": "0o644",
         "path": "package/kernel/mt76/Makefile",
-        "sha256": "689269b3fb6217aa591264bdae6a54aab5d1211e19851d41a5ed3bb12778233a"
+        "sha256": "c0975de38e1f6586edc87fced528c75360a933fc933e9c86d708f7385d08c822"
       },
       {
         "mode": "0o644",
         "path": "package/kernel/mt76/patches/900-w1700k-integrated-npu.patch",
-        "sha256": "73ccff87c6197d0bdd7cfcad0d9db6f73bb923833c1f079c87f1853d4661463c"
+        "sha256": "6cddf27d2254bf0adcff48345d10931572051c2ac76dba1b96bd7ce0dffa5ad1"
       },
       {
         "mode": "0o644",
         "path": "package/kernel/mt76/patches/901-w1700k-checked-dma-owner.patch",
-        "sha256": "7ea4850ed91c7032fd614011b3a8f158308439566090a1961a406db3b7874114"
+        "sha256": "b31dad9117cbb1058997b2912a74b4da6da17bd9b95c8523ee0624d22f763969"
       },
       {
         "mode": "0o755",
@@ -374,6 +374,16 @@
       },
       {
         "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc",
+        "sha256": "b06deab04b9fe8864c0ef0acaab210ee17303aee5d8212b13808c787a0613082"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/common.uc",
+        "sha256": "b58298dbf7305ad6c920bc935525ffaadf5ba2ecff7b12aed2b9219cf2ae42f0"
+      },
+      {
+        "mode": "0o644",
         "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc",
         "sha256": "79004ebbb01a637a824806c7254170d55ba7a418bb137f370a305b9b4c2a4a86"
       },
@@ -384,8 +394,33 @@
       },
       {
         "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/netifd.uc",
+        "sha256": "2a5f4c94d186d1be150c4bb8ba308810af41a4930fd1287636de3274595d7af6"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/supplicant.uc",
+        "sha256": "a95113f3ddf4028e7cdcff9460732ef86c332eb8c4dc12930bf01e1edd5e6a55"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/validate.uc",
+        "sha256": "2710fca796071133b30abedb28a8615ad0172af2b66a7c47580dde2f804eb4ee"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files/lib/netifd/hostapd.sh",
+        "sha256": "6032caa536ffe3876290741b2e7c285e1f07bad1b6a7b5e6f1e8d9c53cf3c334"
+      },
+      {
+        "mode": "0o644",
         "path": "package/network/config/wifi-scripts/files/lib/netifd/w1700k-mlo.uc",
         "sha256": "e98fe256b00b03144d9a199f5dcdfd4296a98b548691f635b380e49481584796"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files/lib/netifd/wireless-device.uc",
+        "sha256": "90c16deb0c5c3ba6777d93a9deba04e04a511e4160493c39fb747ac9e160c2d1"
       },
       {
         "mode": "0o644",
@@ -399,6 +434,11 @@
       },
       {
         "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc",
+        "sha256": "36da7b5286c98b8e82433c3656e2c4f02e12648ba7cb75899ab5546702b2ec1c"
+      },
+      {
+        "mode": "0o644",
         "path": "package/network/config/wifi-scripts/files/usr/share/hostap/common.uc",
         "sha256": "c0ff5780ba502d7d5781bad37f0ad8465ad17a5e2e2f25631696faf3adb1aeb5"
       },
@@ -409,8 +449,18 @@
       },
       {
         "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files/usr/share/hostap/wifi-detect.uc",
+        "sha256": "41480c68a0a18022b55498557a779db6300d064a8cab2f94979271298923731f"
+      },
+      {
+        "mode": "0o644",
         "path": "package/network/config/wifi-scripts/files/usr/share/ucode/wifi/mld-config.uc",
         "sha256": "16db8c275cd64607845ae9b7a6093d05e260dcad5266e3cd8b61d8918d1df1f2"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/files/usr/share/ucode/wifi/utils.uc",
+        "sha256": "02f22e89ae568259b1c935f9f7d1ab785cd20f1688a383388cf7262d682e279a"
       },
       {
         "mode": "0o644",
@@ -419,8 +469,13 @@
       },
       {
         "mode": "0o644",
+        "path": "package/network/services/hostapd/files/wpa_supplicant.uc",
+        "sha256": "25d7b0281498623ad5cc39453f2cbe668a41285c739986d08d7ea5ce92deb877"
+      },
+      {
+        "mode": "0o644",
         "path": "package/utils/ucode/Makefile",
-        "sha256": "0675c9241ae1e5a0d925f31650933cee0e0f4e4c65141baea44275916ab346cc"
+        "sha256": "93f585a5803bea508c392e5548531cb1f55f8413a62075180eeca2466d21b97a"
       },
       {
         "mode": "0o644",
@@ -428,67 +483,67 @@
         "sha256": "cde7d970a40624d2a0567b516588dab0f7ce5b5b4310c6bc9994be4e81706f39"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-npu/Makefile",
         "sha256": "8c3c83ba6863412b5d34b8488f11afccd6780049f7af86515a1a87ea81b6ca29"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-npu/htdocs/luci-static/resources/view/system/w1700k-npu.js",
         "sha256": "bba60db9b79ab9a81911f296eba641baa49b69e59908299837dd1db96821353c"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-npu/root/usr/share/luci/menu.d/luci-app-w1700k-npu.json",
         "sha256": "9608ed5049bae80d47db9f41cf4f2bcf4c7d07f095c44b2fa564bf145e96fbfd"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-npu/root/usr/share/rpcd/acl.d/luci-app-w1700k-npu.json",
         "sha256": "5fe17a7c0a3e641b243b274687f2bbd9b76b2b91c69a5c2a5ce96c9a98debeaf"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-softether-server/Makefile",
         "sha256": "1f61ce68e17bb84f968dc1f3c0b83ec1e6d064a84343442f2896a6dee086075f"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-softether-server/htdocs/luci-static/resources/view/services/w1700k-softether-server.js",
         "sha256": "1ddcf9c041eb3c83ee8e885c2bd4ce0e4f1dcc483cc138ec84bf741a088d6811"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-softether-server/root/usr/share/luci/menu.d/luci-app-w1700k-softether-server.json",
         "sha256": "29588cf8aeb7f4eb5ee942c62361733801eb6a4d0cd6a8c050ba7f92b96b6a05"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/luci-app-w1700k-softether-server/root/usr/share/rpcd/acl.d/luci-app-w1700k-softether-server.json",
         "sha256": "4be3ee0c9af9ee5cc927f813e0af837a5ea2205cd5df822a6df0a7d597b5d1f3"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/w1700k-npu-status/Makefile",
         "sha256": "c46cb9c805d0cbf0bb6179d7672d3c5a40ff0c4e8f09c7f9005be6d6d1b32bb9"
       },
       {
-        "mode": "0o777",
+        "mode": "0o755",
         "path": "package/w1700k/w1700k-npu-status/files/usr/sbin/w1700k-wlan-npu-capture",
         "sha256": "fc80f6c1270848c0cd4f210e54542cc3b5cbe63eb89ec89b82c06564e25e5bf9"
       },
       {
-        "mode": "0o777",
+        "mode": "0o755",
         "path": "package/w1700k/w1700k-npu-status/files/usr/sbin/w1700k-wlan-npu-mode",
         "sha256": "96cd1c44ce18e8c56717169784fcb008cd93834df743f10bd471e37bd69afffe"
       },
       {
-        "mode": "0o777",
+        "mode": "0o644",
         "path": "package/w1700k/w1700k-system-defaults/Makefile",
         "sha256": "40659540c0dd4cd3b0707952f6cad7a3c988852cdf1dd6a4d6e39e8b139ed076"
       },
       {
-        "mode": "0o777",
+        "mode": "0o755",
         "path": "package/w1700k/w1700k-system-defaults/files/etc/uci-defaults/99-w1700k-system-defaults",
         "sha256": "52634d506491420f56b8dbb203fed94a5d82949d6b4bbcd8ca91839873585a9f"
       },
@@ -514,13 +569,23 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/airoha/an7581/config-6.18",
+        "sha256": "c2272950af2a49eedb58fbec96bdc6db219ac987607886c3d0c03ab8c916bb64"
+      },
+      {
+        "mode": "0o644",
         "path": "target/linux/airoha/dts/an7581-npu-mt7996.dtsi",
         "sha256": "83cd7d8b494399ec218ce65810d8e17d08b930b9d1156a1591fef56f04d5a89d"
       },
       {
         "mode": "0o644",
         "path": "target/linux/airoha/dts/an7581-w1700k-ubi.dts",
-        "sha256": "a7f02878c37dc06a57bf76212c3100322ffa559134d0ea2c1803799b52506701"
+        "sha256": "9b22af460e65624820f417723535c1f45452ea76e4f775ca96e2cdef32091034"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/airoha/dts/an7581.dtsi",
+        "sha256": "3ccf029166280919b6eb543a6f0d0d1acac381e4f607005ce31771752c3e219f"
       },
       {
         "mode": "0o644",
@@ -680,49 +745,54 @@
       {
         "mode": "0o644",
         "path": "target/linux/airoha/image/an7581.mk",
-        "sha256": "5efd5fa97abf812846b373d1ac90f714f0e6e0a4717552f4a81fb835e00266f2"
+        "sha256": "10a80cd66f21a5fe331ecaa18407738678d2283c2aab58d6bea79ae160e5618d"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch",
+        "sha256": "bc9d1c3d77152e6f41c38a0d1398099487a9aaeb7c10ab30779bfc2bacb7f862"
       },
       {
         "mode": "0o644",
         "path": "target/linux/airoha/patches-6.18/999-w1700k-integrated-npu.patch",
-        "sha256": "aacc0ffccdd91a6f004e5e0a85d5e10be83ddf54f0efd0ea661c80087d4e15e6"
+        "sha256": "3720d8b45828bfe3177f2cb4336853fa9be85ab731b2b7d4497584a10275304f"
       },
       {
         "mode": "0o644",
         "path": "target/linux/airoha/patches-6.18/9999-w1700k-npu-coherent-pool-binding.patch",
-        "sha256": "a912534e1598fdd171c49946253871b880175998a775ea257b133e022f91914b"
+        "sha256": "6851e68a0c4dd0ca30a91c7885c401417ac95c020773fe2e2970aafcd958bcaf"
       },
       {
         "mode": "0o644",
         "path": "target/linux/airoha/patches-6.18/9999-w1700k-npu-coherent-provider.patch",
-        "sha256": "a5ba732798122aebc7d025becec20691a9d85290dc21641dfc794054bbfb9da7"
+        "sha256": "63c0ef2781365b4212cadfacf80816e4695ca53512c8c6c590f16051bb81b265"
       },
       {
         "mode": "0o644",
         "path": "target/linux/airoha/patches-6.18/9999-w1700k-npu-session-frame.patch",
-        "sha256": "aed46737314156571946d2e6d80129ea8516cf01e3f670eac6e05e0839092dcf"
+        "sha256": "afc7013b33c4a356cb130e69c1544a0b283d5107c5f49c97eb938fa70ab40bee"
       },
       {
         "mode": "0o644",
         "path": "target/linux/airoha/patches-6.18/9999-w1700k-ppe-table-owner.patch",
-        "sha256": "9fcd868793eee6392c95f2f4e6ee0655e330352de3bb0454d034aee5c62a8235"
+        "sha256": "9d3c6c925442263a81a9370c0871a52b31db41a85ba90dd34832710cc4678857"
       },
       {
         "mode": "0o644",
         "path": "target/linux/airoha/patches-6.18/9999-w1700k-qdma-owner.patch",
-        "sha256": "af37a9452873d9e3f03a63c8e8854b4dbc3bab3e4fddd7d3c5d57dd6030755bf"
+        "sha256": "0545ba83d47a236690419d90fa3fba04d656c7c99328e1c8a5a7f3d7da885b3e"
       },
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "6b502571e9516711d5f6a796663133f60dbf42207d0d5c7da1a7fd33ea384467"
+        "sha256": "a1063884ea284de324d71689292968528403eedcec68d1a1aee471361b146157"
       }
     ],
-    "local_head": "288d79449f622a37c727cb12e81e85dba822aecb",
+    "local_head": "59bcffd57fafec18bb3943818e08dae2f42d1b97",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "nonoc-merged-coherent-ppe-qdma-frame-20261118",
-  "upstream_release": "ubi2_2026.09.23_r36536-288d79449f",
+  "snapshot": "ubi2-20261201-checked-npu",
+  "upstream_release": "ubi2_2026.12.01_r38698-59bcffd57f",
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"
 }
