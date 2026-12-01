@@ -1,8 +1,13 @@
 """Exercise the successor replay's source selection and cross-stage bindings."""
+from contextlib import ExitStack
+import json
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import npu_replay_proof as proof
@@ -86,6 +91,92 @@ class SuccessorReplayTests(unittest.TestCase):
             self.assertEqual(proof.digest(root / 'dest/module'), expected)
             self.assertEqual(proof.digest(root / 'module'), canonical)
             self.assertFalse((root / 'dest/module').stat().st_mode & 0o222)
+
+
+class WaitClientTests(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory(prefix='successor-wait-test-')
+        self.addCleanup(directory.cleanup)
+        self.control = Path(directory.name) / 'control'
+        self.control.mkdir()
+        self.output = self.control.parent / 'output'
+        self.name = 'wait-fixture'
+        self.unit = replay.locations(self.name)[2]
+        self.pin = 'a' * 64
+        self.boot = 'test-boot'
+        self.plan = {'boot': self.boot, 'launcher_sha256': proof.digest(replay.ROOT / proof.REPLAY_LAUNCHER)}
+
+    def client_row(self):
+        return dict(plan=self.pin, boot=self.boot, unit=self.unit, linux_client_pid=73, linux_client_start_ticks=456)
+
+    def mock_dispatch(self, stack):
+        stack.enter_context(patch.dict(os.environ, WSL_DISTRO_NAME='Ubuntu', WSL_INTEROP='/run/WSL/1_interop'))
+        stack.enter_context(patch.object(replay, 'load_plan', return_value=(self.control, self.output, self.unit, self.plan)))
+        stack.enter_context(patch.object(replay, 'unit_state', return_value={'ActiveState': 'inactive', 'MainPID': '0'}))
+        stack.enter_context(patch.object(replay, 'scratch_mount'))
+        return stack.enter_context(patch.object(replay.subprocess, 'run', return_value=SimpleNamespace(returncode=0)))
+
+    def test_native_client_waits_with_original_limits_and_stop_hook(self):
+        argv = replay.dispatch_command(self.name, self.pin, self.unit, '/run/WSL/1_interop')
+        self.assertEqual(argv[:3], ['systemd-run', '--user', '--wait'])
+        self.assertFalse({'--no-block', '--scope'} & set(argv))
+        self.assertTrue({'MemorySwapMax=0', 'Restart=no', 'MemoryMax=419430400', 'Nice=19'} <= set(argv))
+        self.assertIn('ExecStopPost=/usr/bin/python3 -u -B ' + str(replay.ROOT / proof.REPLAY_LAUNCHER) +
+                      f' terminal --name {self.name} --plan-sha256 {self.pin}', argv)
+        with self.assertRaisesRegex(ValueError, 'interop'):
+            replay.dispatch_command(self.name, self.pin, self.unit, '')
+
+    def test_exited_client_or_pid_reuse_never_counts_as_attached(self):
+        proc = self.control.parent / 'proc/73'
+        proc.mkdir(parents=True)
+        (proc / 'exe').symlink_to('/usr/bin/python3')
+        (proc / 'cwd').symlink_to(replay.ROOT)
+        args = ['/usr/bin/python3', '-u', '-B', proof.REPLAY_LAUNCHER, 'dispatch', '--name', self.name,
+                '--plan-sha256', self.pin]
+        (proc / 'cmdline').write_bytes(b'\0'.join(map(os.fsencode, args)) + b'\0')
+        (proc / 'stat').write_text('73 (python3) S ' + '0 ' * 18 + '456')
+        replay.save(self.control / 'wait-client-start.json', self.client_row())
+        check = lambda: replay.verify_wait_client(self.control, self.name, self.pin, self.unit, self.boot,
+                                                  procfs=proc.parent)
+        check()
+        (proc / 'stat').write_text('73 (python3) S ' + '0 ' * 18 + '789')
+        with self.assertRaisesRegex(ValueError, 'matching live'):
+            check()
+        (proc / 'stat').write_text('73 (python3) Z ' + '0 ' * 18 + '456')
+        with self.assertRaisesRegex(ValueError, 'not live'):
+            check()
+
+    def test_duplicate_attempt_is_refused_before_spawning(self):
+        with ExitStack() as stack:
+            run = self.mock_dispatch(stack)
+            self.output.mkdir()
+            with self.assertRaisesRegex(ValueError, 'fresh, unused'):
+                replay.dispatch(self.name, self.pin)
+            self.assertFalse((self.control / 'wait-client-start.json').exists())
+            run.assert_not_called()
+
+    def test_waiter_exit_alone_is_not_replay_success(self):
+        with ExitStack() as stack:
+            self.mock_dispatch(stack)
+            self.assertEqual(replay.dispatch(self.name, self.pin), 1)
+        row = json.loads((self.control / 'wait-client-exit.json').read_bytes())
+        self.assertEqual(row['wait_returncode'], 0)
+        self.assertFalse(row['matching_terminal_success'])
+
+    def test_matching_terminal_is_reported_without_rewriting_it(self):
+        def finish(*args, **kwargs):
+            replay.save(self.control / 'started.json', dict(observation={'invocation': 'f'*32},
+                        private_receipts={'plan.json': self.pin}))
+            replay.save(self.control / 'terminal.json', dict(passed=True, plan=self.pin, boot=self.boot,
+                        invocation='f'*32, service_result='success', exit_code='exited', exit_status='0'))
+            return SimpleNamespace(returncode=0)
+        with ExitStack() as stack:
+            run = self.mock_dispatch(stack)
+            run.side_effect = finish
+            self.assertEqual(replay.dispatch(self.name, self.pin), 0)
+        row = json.loads((self.control / 'wait-client-exit.json').read_bytes())
+        self.assertTrue(row['matching_terminal_success'])
+        self.assertEqual(row['terminal_sha256'], proof.digest(self.control / 'terminal.json'))
 
 
 if __name__ == '__main__':

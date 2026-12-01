@@ -65,7 +65,7 @@ def acquire_writers(stack):
         fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
 
-def admission(preparing=False):
+def scratch_mount():
     marker = proof.path_under(SCRATCH, 'storage-marker-q1.json')
     proof.require(proof.digest(marker) == '88204019cf6b25344f75c97fdca80954018427519f8d023c46edb7490a9e2ebf'
                   and SCRATCH.stat().st_dev != ROOT.stat().st_dev, 'Wrong replay scratch filesystem')
@@ -74,6 +74,11 @@ def admission(preparing=False):
     proof.require(mount['fstype'] == 'ext4' and mount['uuid'] == 'b0b1bc48-d684-4090-a8cf-1ecb2939c36d'
                   and {'rw', 'nosuid', 'nodev'} <= set(mount['options'].split(',')),
                   'Native C-backed scratch mount differs')
+    return mount
+
+
+def admission(preparing=False):
+    mount = scratch_mount()
     root = storage.observe(ROOT)
     scratch = storage.windows_query('W1700K-BuildScratch-20261021')
     proof.require(root['host']['vhd_path'] == r'D:\WSL\Ubuntu\ext4.vhdx' and scratch['vhd_path'] ==
@@ -363,6 +368,7 @@ def execute(control, output, unit, plan, plan_pin, frozen):
 def run(name, pin):
     control, output, unit, plan = load_plan(name, pin)
     verify_service(unit)
+    verify_wait_client(control, name, pin, unit, plan['boot'])
     with ExitStack() as stack:
         acquire_writers(stack)
         capacity = admission()
@@ -408,6 +414,80 @@ def terminal(name, pin):
     print(json.dumps(row), flush=True)
 
 
+def dispatch_command(name, pin, unit, interop):
+    proof.require(locations(name)[2] == unit and proof.is_digest(pin), 'Invalid replay dispatch identity')
+    proof.require(re.fullmatch(r'/run/WSL/[0-9]+_interop', interop or ''), 'Missing WSL interop socket')
+    launcher = str(ROOT / proof.REPLAY_LAUNCHER)
+    options = ['--name', name, '--plan-sha256', pin]
+    stop = ' '.join(['/usr/bin/python3', '-u', '-B', launcher, 'terminal', *options])
+    return ['systemd-run', '--user', '--wait', '--unit=' + unit, '--working-directory=' + str(ROOT),
+            '-p', 'Nice=19', '-p', f'MemoryMax={CAP}', '-p', 'MemorySwapMax=0', '-p', 'OOMPolicy=stop',
+            '-p', 'Restart=no', '-p', f'RuntimeMaxSec={TIME_LIMIT}', '-p', 'KillMode=control-group',
+            '-p', 'TimeoutStopSec=30s', '-p', 'ExecStopPost=' + stop,
+            '--setenv=WSL_DISTRO_NAME=Ubuntu', '--setenv=WSL_INTEROP=' + interop,
+            '--setenv=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:'
+            '/mnt/c/Windows/System32/WindowsPowerShell/v1.0',
+            '/usr/bin/python3', '-u', '-B', launcher, 'run', *options]
+
+
+def process_start_ticks(proc):
+    fields = (proc / 'stat').read_text().rsplit(') ', 1)[1].split()
+    proof.require(fields[0] not in ('Z', 'X'), 'Replay wait client is not live')
+    return int(fields[19])
+
+
+def verify_wait_client(control, name, pin, unit, guest_boot, *, procfs=Path('/proc')):
+    row, _ = proof.read_receipt(proof.path_under(control, 'wait-client-start.json'))
+    pid = row['linux_client_pid']
+    proof.require(type(pid) is int and pid > 1 and (row['plan'], row['unit'], row['boot']) == (pin, unit, guest_boot),
+                  'Replay wait client is bound to another plan or boot')
+    proc = procfs / str(pid)
+    argv = [os.fsdecode(word) for word in (proc / 'cmdline').read_bytes().split(b'\0') if word]
+    proof.require(proc.stat().st_uid == os.getuid() and len(argv) >= 7 and
+                  (proc / 'exe').resolve(strict=True) == Path('/usr/bin/python3').resolve(strict=True) and
+                  all(arg in ('-u', '-B') for arg in argv[1:-6]) and
+                  (proc / 'cwd' / argv[-6]).resolve() == ROOT / proof.REPLAY_LAUNCHER and
+                  argv[-5:] == ['dispatch', '--name', name, '--plan-sha256', pin] and
+                  process_start_ticks(proc) == row['linux_client_start_ticks'],
+                  'No matching live WSL replay wait client')
+
+
+def dispatch(name, pin):
+    """Keep the calling wsl.exe attached until the bounded replay service exits."""
+    control, output, unit, plan = load_plan(name, pin)
+    proof.require(os.environ.get('WSL_DISTRO_NAME') == 'Ubuntu' and
+                  proof.digest(ROOT / proof.REPLAY_LAUNCHER) == plan['launcher_sha256'],
+                  'Wait client does not match the prepared launcher')
+    argv = dispatch_command(name, pin, unit, os.environ.get('WSL_INTEROP'))
+    scratch_mount()
+    records = ('wait-client-start.json', 'wait-client-exit.json', 'wait-client.log',
+               'started.json', 'terminal.json', 'full-a-controller.json', 'admission-runtime.json', 'CANCEL')
+    proof.require(not os.path.lexists(output) and not any(os.path.lexists(control / r) for r in records),
+                  'Dispatch requires a fresh, unused replay plan and output')
+    state = unit_state(unit)
+    proof.require(state['ActiveState'] == 'inactive' and state['MainPID'] == '0',
+                  'Refusing to replace an existing replay service')
+    save(control / 'wait-client-start.json', dict(plan=pin, unit=unit, boot=plan['boot'],
+         linux_client_pid=os.getpid(), linux_client_start_ticks=process_start_ticks(Path('/proc/self')),
+         observed_unix_ns=time.time_ns(), mode='systemd-run --user --wait'))
+    with (control / 'wait-client.log').open('xb') as log:
+        completed = subprocess.run(argv, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT)
+    observation = dict(plan=pin, unit=unit, boot=plan['boot'], observed_unix_ns=time.time_ns(),
+                       wait_returncode=completed.returncode, matching_terminal_success=False)
+    end = control / 'terminal.json'
+    if end.is_file():
+        row, terminal_pin = proof.read_receipt(proof.path_under(control, end))
+        observation['terminal_sha256'] = terminal_pin
+        if completed.returncode == 0 and (control / 'started.json').is_file():
+            start, _ = proof.read_receipt(proof.path_under(control, 'started.json'))
+            observation['matching_terminal_success'] = (
+                row['passed'] is True and (row['service_result'], row['exit_code'], row['exit_status'])
+                == ('success', 'exited', '0') and (row['plan'], row['boot'], row['invocation']) ==
+                (pin, plan['boot'], start['observation']['invocation']) and start['private_receipts']['plan.json'] == pin)
+    save(control / 'wait-client-exit.json', observation)
+    return 0 if observation['matching_terminal_success'] else 1
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest='action', required=True)
@@ -416,7 +496,7 @@ def main():
         prep.add_argument('--' + name, type=Path, required=True)
     for name in ('contract', 'producer'):
         prep.add_argument('--' + name + '-sha256', required=True)
-    for name in ('run', 'terminal'):
+    for name in ('dispatch', 'run', 'terminal'):
         actions.add_parser(name).add_argument('--plan-sha256', required=True)
     for action in actions.choices.values():
         action.add_argument('--name', required=True)
@@ -425,6 +505,8 @@ def main():
         proof.require(os.getuid() == 1000, 'Run as the unprivileged workspace user')
         if args.action == 'prepare':
             prepare(args)
+        elif args.action == 'dispatch':
+            raise SystemExit(dispatch(args.name, args.plan_sha256))
         elif args.action == 'run':
             raise SystemExit(run(args.name, args.plan_sha256))
         else:

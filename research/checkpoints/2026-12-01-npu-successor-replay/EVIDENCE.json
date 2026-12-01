@@ -1,0 +1,33 @@
+{
+  "schema": "w1700k-successor-replay-recovery-v1",
+  "interrupted_attempt": {
+    "name": "successor-frame-b",
+    "invocation": "3073e3e74ab84acab5acec31fad14cb8",
+    "old_boot": "80b021e9-619c-42e9-9656-d8e60e9531b4",
+    "recovery_boot": "2fb93c8f-1251-4735-8df9-6f82fd1c997d",
+    "plan_sha256": "94bdf553fa96db1a6a5f1faa0b8019ee441a099e22f163351ecd010e02edcde4",
+    "capsule_sha256": "ff47b1d9f551ed21751aa58ff2f991cf8e4a060b784bcadee64cabf709cbc744",
+    "start_sha256": "5a39879354715e9445d2bfd6e40569013e0075c499ad8d4d034f0526eb70910b",
+    "preparation_sha256": "13e06e216aa47651623a93b236cea19c3bbeebd098606dd82d6a6313fbef39de",
+    "profile_zero_prefix_sha256": "bb2a5e29fd19fbca51cbbe0443eb04ce06670ae133124a99f85ad61bfa117b30",
+    "profile_zero_partial_transcript_sha256": "b87b3dced771cea568b0a272cb121fa3b5781a00e58fa3c1a8995c982bc6d83b",
+    "complete_transcript_records": 111,
+    "ordered_positive_operations": 89,
+    "trailing_unterminated_bytes": 394,
+    "retained_and_frozen_inputs_rehashed": 337,
+    "terminal_receipt_present": false,
+    "world_admitted": false
+  },
+  "native_scratch": {
+    "distro": "W1700K-BuildScratch-20261021",
+    "volume": "C",
+    "uuid": "b0b1bc48-d684-4090-a8cf-1ecb2939c36d",
+    "marker_sha256": "88204019cf6b25344f75c97fdca80954018427519f8d023c46edb7490a9e2ebf",
+    "source_directory_inode": 65538,
+    "canonical_bind_verified": true,
+    "compacted": false
+  },
+  "focused_tests_passed": 163,
+  "hardware": false,
+  "flash": false
+}
