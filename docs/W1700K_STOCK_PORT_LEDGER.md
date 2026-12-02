@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Actual MT7996 Order And Kernel Recovery
+
+- Actual compiled caller: 270/270/268 initialization frames. All three
+  raw peers accepted their first publication and the next allocation;
+  six complete pool snapshots and four independent negative controls
+  passed. The 19,261-operation host reference is not a raw terminal pass.
+- The WSL reboot interrupted kernel B and the batch pilot. Only 77 batch
+  publications are verified. Recovery `f714d436` preserves the original
+  output and seeds only independently checked products for normal Kbuild.
+- Native `wifi-scripts` APK `cbcd5914` contains all 34 selected payloads
+  with verified permissions, including the 20 project Wi-Fi scripts.
+  [Exact evidence](../research/checkpoints/2026-12-02-current-module-link/CALLER.md).
+
 ## 2026-12-02 - Checked APK Modes And Three RRO Enrollments
 
 - On `aafd8d59`, kernel A rejected incorrect generated permissions. B

@@ -2,12 +2,15 @@
 
 ## Current OpenWrt Source
 
-1. Finish the admitted `synced-9fdf-kernel-b` and link the radio, then
+1. Finish the validated recovery of kernel B and link the radio, then
    verify the extracted kmods. The current firmware APK and package ABI
    are verified. Kernel `bb9546e5` belongs to the preceding lock.
 2. Verify all three RV32 profiles from reset, then build and verify the
    selected world/FIT. Current raw enrollment passed on all profiles;
-   batched PUBLISH is not proof of the MT7996 caller's interleaved order.
+   the actual interleaved caller passed its first publication and following
+   allocation on all three profiles. Finish activation and both reset
+   generations. The host-only 19,261-call reference is not a raw pass.
+   [Actual caller and Wi-Fi package](../research/checkpoints/2026-12-02-current-module-link/CALLER.md).
    [Current NPU receipts](../research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
 3. Physical DMA retirement, boot/recovery and real-client Wi-Fi/offload
    remain untested. Keep the management cable disconnected.

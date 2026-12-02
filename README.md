@@ -12,6 +12,10 @@ The current checked firmware APK has verified content and permissions.
 All three modeled RRO profiles completed enrollment. The first native
 publication also passed an independent full-pool comparison.
 [Current NPU producer and qualification limits](research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
+The actual MT7996 driver interleaves allocation and publication. The raw
+firmware passed that first publication and the following allocation on all
+three modeled profiles. The native Wi-Fi scripts APK also passed content
+and permission checks. [Caller-order evidence](research/checkpoints/2026-12-02-current-module-link/CALLER.md).
 
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 

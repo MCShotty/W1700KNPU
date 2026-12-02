@@ -109,6 +109,7 @@ def resolve_packages(output, build, obj, pkgroot, doc, core, raw_work):
 
 
 def run(args):
+    import wifi_package
     actual = radio.verify(args)
     e, lock, build, obj, _, _ = radio.parent(args)
     root = ROOT/'.local/npu-current-package-stage'
@@ -129,12 +130,16 @@ def run(args):
     _, fbytes = apk.verify_firmware_archive(build,out,fapk,e['firmware_install']['installed'],out/'checked-pair')
     wdir = path_under(link.SCRATCH,Path(args.name)/'work',directory=True)
     actual_pkgs = resolve_packages(out,build,obj,packs,doc,actual['dependency_closure'],wdir)
+    wifi_userspace = wifi_package.verify(args.wifi_name,args.wifi_receipt,out)
+    external = set(actual_pkgs['external_packages'])
+    require({'wifi-scripts',apk.FIRMWARE} <= external,'Missing critical external package dependencies')
     save(out/'producer.json',dict(format='w1700k-december-module-producer-v1',source_lock_sha256=digest(LOCK),
          build_config_sha256=e['build_config_sha256'],kernel_release=lock['kernel'],package_kernel_abi=af,
          kernel_inputs_sha256=args.kernel_inputs,kernel_receipt_sha256=args.kernel_receipt,
          wireless_receipt_sha256=args.verify,packages_sha256=args.packages_pin,firmware_receipt_sha256=args.firmware_receipt,
          firmware_apk_sha256=digest(fapk),checked_pair=fbytes,abi_receipt_sha256=args.abi_receipt,
-         closure=actual['dependency_closure'],package_readback=actual_pkgs,
+         closure=actual['dependency_closure'],package_readback=actual_pkgs,wifi_scripts=wifi_userspace,
+         config_only_external_packages=sorted(external-{'wifi-scripts',apk.FIRMWARE}),
          paths=dict(kernel=args.kernel,wireless=args.name,packages=args.packages,firmware=args.firmware_name,abi=args.abi_name),
          full_rv32_replay=False,world=False,image=False,modules_loaded=False,hardware=False))
     print('Independent producer seal:',digest(out/'producer.json'))
@@ -143,6 +148,6 @@ def run(args):
 if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
     for key in ('kernel','kernel-inputs','kernel-receipt','name','verify','abi-name','abi-receipt',
-                'firmware-name','firmware-receipt','packages','packages-pin','output'):
+                'firmware-name','firmware-receipt','wifi-name','wifi-receipt','packages','packages-pin','output'):
         p.add_argument('--'+key,required=True)
     run(p.parse_args())

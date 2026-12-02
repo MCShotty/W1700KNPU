@@ -1,0 +1,483 @@
+{
+  "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+  "compiled_input": {
+    "mt76": {
+      "mt7996/mt7996.h": "b8ded578924d9727e9588fe6680435e9c096ca6178d598c7d0aaaa6aaf5bc88f",
+      "mt76.h": "6c651b91b88aa660015837e6092067d0ef9730e456ebc6f1d3784e727cf90622",
+      "mt7996/init.c": "57e59a490d68478216cc3328998c79d38234072d16352e9eebc326d33757681f"
+    },
+    "fixture": "579a4d3e33b9ae2d6adfa5df8e0d309f4411d1c00eb6affb7bd2f6e9fe742fee",
+    "extracted": "947dab36a7cec6ad4063951ad9b72e39997cade8b626f0c20a35c1604f058c33",
+    "binary": "a7f5bfa5bc89fa4b896749d755f5db4b02dc60668735a2d683ac1045ce10591e",
+    "kernel_config_wed": false,
+    "core": {
+      "rro-lifetime.c": "87afb0168f440b5ee165689ee05f91a7377f744bafc7292603f9d44e8adba471",
+      "rro-wire.c": "b1b24700768fb872cb8e16fb9d7a33de6c5889dfb981020e396daa23507ae0b3",
+      "rro-lifetime.h": "ed39252dbe3714797fb4a9460164d6523b5c73ae9990e2f462ceeb1c1c166f97",
+      "rro-wire.h": "eef9261a21a300b260790c33aebc7b4b0c45f2bb37d9af9cdc4b2e0f89df3549"
+    }
+  },
+  "compiled_caller": [
+    {
+      "profile": 0,
+      "frames": 270,
+      "enrolled": 139,
+      "published": 129,
+      "first_publish_sequence": 26,
+      "allocated_at_first": 3,
+      "terminal_sequence": 291,
+      "terminal_journal_sha256": "55d9558629d4e23f6bd0f7b50c2f2a53de5eddf103e5e18b5da7cd3bdcd2c995",
+      "trace_sha256": "822776b4e79f63d022d327250ec40524436e127b05a329a26edf9927cab948b6",
+      "negative_controls": [
+        {
+          "fault": "open",
+          "ordinal": 0,
+          "rc": -95,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "worker",
+          "ordinal": 0,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "alloc",
+          "ordinal": 0,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "alloc",
+          "ordinal": 138,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "publish",
+          "ordinal": 0,
+          "rc": -5,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "publish",
+          "ordinal": 128,
+          "rc": -5,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        }
+      ]
+    },
+    {
+      "profile": 1,
+      "frames": 270,
+      "enrolled": 139,
+      "published": 129,
+      "first_publish_sequence": 24,
+      "allocated_at_first": 1,
+      "terminal_sequence": 291,
+      "terminal_journal_sha256": "eb7dca671070caf82e8cd847b6d4b277c13940af33c615161cb802c77c2e01eb",
+      "trace_sha256": "184aa23885e83526722a26d27e9a6464b0945dbb99ef4a3a3a716aa0c41abbd7",
+      "negative_controls": [
+        {
+          "fault": "open",
+          "ordinal": 0,
+          "rc": -95,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "worker",
+          "ordinal": 0,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "alloc",
+          "ordinal": 0,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "alloc",
+          "ordinal": 138,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "publish",
+          "ordinal": 0,
+          "rc": -5,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "publish",
+          "ordinal": 128,
+          "rc": -5,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        }
+      ]
+    },
+    {
+      "profile": 2,
+      "frames": 268,
+      "enrolled": 137,
+      "published": 129,
+      "first_publish_sequence": 24,
+      "allocated_at_first": 1,
+      "terminal_sequence": 289,
+      "terminal_journal_sha256": "30f1ab15dbc8a554f86339939563b86348fb8e859c926d38744937971c749c9d",
+      "trace_sha256": "7fd9092093b9696054ee24e6c45e5e6a3a54126f106750b443ba61c55642a795",
+      "negative_controls": [
+        {
+          "fault": "open",
+          "ordinal": 0,
+          "rc": -95,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "worker",
+          "ordinal": 0,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "alloc",
+          "ordinal": 0,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "alloc",
+          "ordinal": 136,
+          "rc": -12,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "publish",
+          "ordinal": 0,
+          "rc": -5,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        },
+        {
+          "fault": "publish",
+          "ordinal": 128,
+          "rc": -5,
+          "hardware_calls": 0,
+          "dma_init_calls": 0
+        }
+      ]
+    }
+  ],
+  "raw_caller_prefixes": [
+    {
+      "profile": 0,
+      "phase": "first-next",
+      "terminal": true,
+      "verified_rpc": 6,
+      "operations": {
+        "1": 1,
+        "2": 4,
+        "3": 1
+      },
+      "first_publish_sequence": 26,
+      "mapped_at_first": 3,
+      "terminal_or_prefix_sequence": 27,
+      "rolling_sha256": "89074fb0687d71407361c19852dcb6ea96c331f009480a063b5adc3ee7eb08f9",
+      "checked_pool_snapshots": 2,
+      "result_sha256": "633bc38478b51da6b6da847525f481e4e995f6abc28d30c2e8abcd776d3437fc",
+      "complete_hardware": false
+    },
+    {
+      "profile": 1,
+      "phase": "first-next",
+      "terminal": true,
+      "verified_rpc": 4,
+      "operations": {
+        "1": 1,
+        "2": 2,
+        "3": 1
+      },
+      "first_publish_sequence": 24,
+      "mapped_at_first": 1,
+      "terminal_or_prefix_sequence": 25,
+      "rolling_sha256": "028aa8ff852c73f883ce2b5d8124c1955b3ccaf30af6df58b9d303458af11ac1",
+      "checked_pool_snapshots": 2,
+      "result_sha256": "182546fa559242b71d1dc1940f4986c11104a3422fca4d4b7ddbe5c1ac95929d",
+      "complete_hardware": false
+    },
+    {
+      "profile": 2,
+      "phase": "first-next",
+      "terminal": true,
+      "verified_rpc": 4,
+      "operations": {
+        "1": 1,
+        "2": 2,
+        "3": 1
+      },
+      "first_publish_sequence": 24,
+      "mapped_at_first": 1,
+      "terminal_or_prefix_sequence": 25,
+      "rolling_sha256": "9a6c40d110baf47aa12ed101432ee92d24c123a7f3878017fcd5bf2788719fe1",
+      "checked_pool_snapshots": 2,
+      "result_sha256": "a2d8d76a9317d09b0c5346c6f7d008c9e66090225c98243fa5602d9322873869",
+      "complete_hardware": false
+    }
+  ],
+  "wrong_receipts": {
+    "publication-before-allocation": "Raw callback differs at 25",
+    "wrong-prefill": "Raw callback differs at 26",
+    "wrong-extent-count": "Raw callback differs at 26",
+    "wrong-cold-pool": "Wrong terminal evidence"
+  },
+  "host_reference": {
+    "format": "w1700k-current-rro-reference-v1",
+    "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+    "caller_sha256": "9b20205b32799b0479b210efce2ead9281cfd021f0e7932f17dda2e535936289",
+    "kernel_inputs_sha256": "228168b7758f0cb3183626cb5bb5a7e9165d60b9b528d784d9839e0d3d6d07a4",
+    "host_oracle_sha256": "dc438c359735cbf01e2980690ecfac6dc648e4aea9f7a37b8e90274def67d771",
+    "checker_sha256": "70af7d376b6d3f8318c302ac20c4e7a6bd0c69dc954bd45a5b642db7ef04ec5d",
+    "profiles": [
+      {
+        "profile": 0,
+        "activation_sequence": 291,
+        "activation_journal_sha256": "55d9558629d4e23f6bd0f7b50c2f2a53de5eddf103e5e18b5da7cd3bdcd2c995",
+        "caller_initialization_frames": 270,
+        "tail_counts": {
+          "5": 2050,
+          "6": 2050,
+          "7": 2050,
+          "8": 1
+        },
+        "terminal_sequence": 6442,
+        "required_total": 6421,
+        "boundaries": {
+          "3366": {
+            "rolling_sha256": "9cdb96e997265932da275944f56594f00bb2014f09400986de52f90c19c98071",
+            "journal_sha256": "6d8cf771dcd622de47441316902e01a764f2fd56b21db1b02234a3cbfdb4671d"
+          },
+          "6441": {
+            "rolling_sha256": "03fc0c8c0cc0fd68854c2cf2d5772d939c8d19f314a72d66063364e7371c1cc5",
+            "journal_sha256": "03d1c2798c069875bcc0a63c49059a4f5ee36df1bdec3d19d46f16c760a4e860"
+          },
+          "6442": {
+            "rolling_sha256": "d654052950718485a59faeb1cd4e0e57ce09fbe003931a2c4393c865f087b138",
+            "journal_sha256": "d29e603ce50d5fbf0c95e8408e654e1b21e8d91b08a3c571930172c97ccb7177"
+          }
+        },
+        "rolling_sha256": "d654052950718485a59faeb1cd4e0e57ce09fbe003931a2c4393c865f087b138",
+        "close_keeps_allocations": true
+      },
+      {
+        "profile": 1,
+        "activation_sequence": 291,
+        "activation_journal_sha256": "eb7dca671070caf82e8cd847b6d4b277c13940af33c615161cb802c77c2e01eb",
+        "caller_initialization_frames": 270,
+        "tail_counts": {
+          "5": 2050,
+          "6": 2050,
+          "7": 2050,
+          "8": 1
+        },
+        "terminal_sequence": 6442,
+        "required_total": 6421,
+        "boundaries": {
+          "3366": {
+            "rolling_sha256": "bf229b28de0790ec143460efb8f027653e423d11d988c576e2a38226d4c94b94",
+            "journal_sha256": "0461828df50788c2aa5e463eea2e8b51dda7734110a43bcf93c56f48a01b3a5b"
+          },
+          "6441": {
+            "rolling_sha256": "4cc1fe36f01a53774f05788063c5010aa56d1a42d64e02155b55c19c2bfb082e",
+            "journal_sha256": "98f16aadc1205fffdf2f07d08c324e7023e9f361b9a7b3d6370366a0d24e9814"
+          },
+          "6442": {
+            "rolling_sha256": "ca9dc1bb37ccd5301169086a99dc520c6497df712b9ce735a48d61d8a02cb349",
+            "journal_sha256": "5a258779febef868c580eb588165fa8c53f6d8356ad6c5083346322b91759704"
+          }
+        },
+        "rolling_sha256": "ca9dc1bb37ccd5301169086a99dc520c6497df712b9ce735a48d61d8a02cb349",
+        "close_keeps_allocations": true
+      },
+      {
+        "profile": 2,
+        "activation_sequence": 289,
+        "activation_journal_sha256": "30f1ab15dbc8a554f86339939563b86348fb8e859c926d38744937971c749c9d",
+        "caller_initialization_frames": 268,
+        "tail_counts": {
+          "5": 2050,
+          "6": 2050,
+          "7": 2050,
+          "8": 1
+        },
+        "terminal_sequence": 6440,
+        "required_total": 6419,
+        "boundaries": {
+          "3364": {
+            "rolling_sha256": "1921ad4eda86c3980e05f5c58f42f4053271274182c2f58502129b57a6b51b6d",
+            "journal_sha256": "18febf5ad6ed4705a5d252e63e9d6afd2e737a39a2a82fea750ce2ea0ef562a4"
+          },
+          "6439": {
+            "rolling_sha256": "1e273ec99d8dddfceac49063ed131f879be314e362e79a0e5684e2e5d7d48838",
+            "journal_sha256": "3bc82733977cfea5fab2faba3b9837472fcde4833dc236d0e5afa470a1066762"
+          },
+          "6440": {
+            "rolling_sha256": "b6747439fe3d0093f09b807e5072f551669b37878f0545c87e002e9afcd075c5",
+            "journal_sha256": "0602986783163789d64bf5b83569bcbee3b7fe88a03840390cf67581c30e87ee"
+          }
+        },
+        "rolling_sha256": "b6747439fe3d0093f09b807e5072f551669b37878f0545c87e002e9afcd075c5",
+        "close_keeps_allocations": true
+      }
+    ],
+    "positive_total": 19261,
+    "raw_firmware_executed": false,
+    "physical_mcu_results": false,
+    "hardware": false
+  },
+  "interrupted_batch": {
+    "profile": 0,
+    "phase": "batch-publication",
+    "terminal": false,
+    "requested_publications": 129,
+    "checked": {
+      "3": 77
+    },
+    "final_verified_sequence": 238,
+    "rolling_sha256": "719c1ff006f9e2d1063a02bcd9d6ce03e25dea88591029df85e16e69c888fda0",
+    "trace_sha256": "4f424314b7dc914e75d3aa757391934478701411679013fae0e22e724f913b55",
+    "matched_memory_checkpoints": 1,
+    "hardware": false
+  },
+  "kernel_recovery": {
+    "kernel_inputs_sha256": "228168b7758f0cb3183626cb5bb5a7e9165d60b9b528d784d9839e0d3d6d07a4",
+    "old_complete_kernel_sha256": "bb9546e53c2f4c0e8a7c0d7707e82f26a7da5944c0eeef030204c0f6eeed572b",
+    "tools": {
+      "recover_link.py": "bc7c79eb5eac9cd5bba701c7b2f5416d2f279c162b3bcc749aafa707c9d7a48b",
+      "object_cache.py": "ee5626ac1e989ab2795b0b20946099a21d4cdc40b3cdbb3ece7cbca0272f7191"
+    },
+    "original_invocation": "4c5af920d88e4951933c0ed6bca15b86",
+    "invocation": "e2065018106e446f860b650d6c9bf060",
+    "current_boot_id": "270886c850284dc09d0dcd7f1eee8f53",
+    "interrupted": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 4284,
+      "sha256": "b666e76a08abea8c77b423c9be5fc0459eb4a9f289a171d4b0e6a9e7a2079d39"
+    },
+    "eligible_counts": {
+      "transformed-text": 76,
+      "identical": 1301,
+      "regenerate": 6,
+      "relink": 352,
+      "target-object": 973,
+      "recompile": 35,
+      "recent": 364
+    },
+    "files": 3324,
+    "seed_roster_sha256": "d019706aa1138fd132ca0f2db781e4027818c18df6ba0246ccc92b0592a163ce",
+    "excluded_recent_seconds": 180,
+    "cutoff_unix_ns": 1796223190263212000
+  },
+  "wifi_scripts": {
+    "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+    "recipe_sha256": "ed80e6cd4b5722d07446a4a62823e11c45289e15ce897514dc4dd8fda0147e1d",
+    "archive": "out/packages/aarch64_cortex-a53/base/wifi-scripts-1.0-r5.apk",
+    "archive_sha256": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+    "payload": {
+      "version": "1.0-r5",
+      "dependencies": [
+        "libc",
+        "netifd",
+        "ucode",
+        "ucode-mod-digest",
+        "ucode-mod-nl80211",
+        "ucode-mod-rtnl",
+        "ucode-mod-ubus",
+        "ucode-mod-uci",
+        "ucode-mod-uloop"
+      ],
+      "files": 34,
+      "project_paths": {
+        "lib/netifd/hostapd.sh": "6032caa536ffe3876290741b2e7c285e1f07bad1b6a7b5e6f1e8d9c53cf3c334",
+        "lib/netifd/w1700k-mlo.uc": "e98fe256b00b03144d9a199f5dcdfd4296a98b548691f635b380e49481584796",
+        "lib/netifd/wireless/mac80211.sh": "21eb1e6c95ddeb4a2639d3fe4ae21700677bd8ebd6ab7378ba2a5f9191f047b1",
+        "lib/netifd/wireless-device.uc": "90c16deb0c5c3ba6777d93a9deba04e04a511e4160493c39fb747ac9e160c2d1",
+        "lib/netifd/wireless.uc": "9e23a875daedabad9343500671bea955d02f734677b04695bba21ee491959944",
+        "lib/wifi/mac80211.uc": "36da7b5286c98b8e82433c3656e2c4f02e12648ba7cb75899ab5546702b2ec1c",
+        "usr/share/hostap/common.uc": "c0ff5780ba502d7d5781bad37f0ad8465ad17a5e2e2f25631696faf3adb1aeb5",
+        "usr/share/hostap/wdev.uc": "0242798a85690302951dc69057d6d057105a6eed739c5f9f9f9345791943c213",
+        "usr/share/hostap/wifi-detect.uc": "41480c68a0a18022b55498557a779db6300d064a8cab2f94979271298923731f",
+        "usr/share/ucode/wifi/mld-config.uc": "16db8c275cd64607845ae9b7a6093d05e260dcad5266e3cd8b61d8918d1df1f2",
+        "usr/share/ucode/wifi/utils.uc": "02f22e89ae568259b1c935f9f7d1ab785cd20f1688a383388cf7262d682e279a",
+        "usr/share/schema/wireless.wifi-device.json": "e806d42ac26225369e1d61ffa64e103fbdb42391b2ca5c540fa9e197d0d051d6",
+        "usr/share/schema/wireless.wifi-iface.json": "a3291ac102b0b97cee5e57f128fc2b9b34b428f052b52f16c849e310b79866d0",
+        "usr/share/ucode/wifi/ap.uc": "b06deab04b9fe8864c0ef0acaab210ee17303aee5d8212b13808c787a0613082",
+        "usr/share/ucode/wifi/common.uc": "b58298dbf7305ad6c920bc935525ffaadf5ba2ecff7b12aed2b9219cf2ae42f0",
+        "usr/share/ucode/wifi/hostapd.uc": "79004ebbb01a637a824806c7254170d55ba7a418bb137f370a305b9b4c2a4a86",
+        "usr/share/ucode/wifi/iface.uc": "fa9fe210298d207d9b8aaa6133edbb9050fc447d747cdf53ea8435ad48e05aa9",
+        "usr/share/ucode/wifi/netifd.uc": "2a5f4c94d186d1be150c4bb8ba308810af41a4930fd1287636de3274595d7af6",
+        "usr/share/ucode/wifi/supplicant.uc": "a95113f3ddf4028e7cdcff9460732ef86c332eb8c4dc12930bf01e1edd5e6a55",
+        "usr/share/ucode/wifi/validate.uc": "2710fca796071133b30abedb28a8615ad0172af2b66a7c47580dde2f804eb4ee"
+      },
+      "recorded_owners_verified": true
+    },
+    "original_bad_modes": [
+      "etc",
+      "etc/hotplug.d",
+      "etc/hotplug.d/ieee80211",
+      "etc/hotplug.d/ieee80211/10-wifi-detect",
+      "etc/hotplug.d/ieee80211/11-ath12k-trigger",
+      "etc/rc.button",
+      "etc/rc.button/wps",
+      "etc/rc.wps",
+      "etc/rc.wps/40-wps_ap",
+      "etc/rc.wps/50-wps_sta",
+      "lib",
+      "lib/netifd",
+      "lib/netifd/netifd-wireless.sh",
+      "lib/netifd/wireless",
+      "lib/netifd/wireless-macaddr.uc",
+      "lib/wifi",
+      "sbin",
+      "sbin/wifi",
+      "usr",
+      "usr/bin",
+      "usr/bin/iwinfo",
+      "usr/share",
+      "usr/share/hostap",
+      "usr/share/iso3166.json",
+      "usr/share/schema",
+      "usr/share/schema/wireless.wifi-station.json",
+      "usr/share/schema/wireless.wifi-vlan.json",
+      "usr/share/ucode",
+      "usr/share/ucode/iwinfo.uc",
+      "usr/share/ucode/wifi",
+      "usr/share/wifi_devices.json"
+    ],
+    "normalized_generated_inputs": 33,
+    "image": false,
+    "hardware": false
+  },
+  "caller_receipt_sha256": "9b20205b32799b0479b210efce2ead9281cfd021f0e7932f17dda2e535936289",
+  "host_reference_sha256": "85ba7e6983d8eb1709986091718a97209ee9fb77f40904763def0de774a370ca",
+  "wifi_scripts_receipt_sha256": "1453bee906dea32bbf6c913a9a12cf749121f389b2a0da21d49d1bbed0b09ab7",
+  "kernel_recovery_sha256": "f714d4364132ced3de4df391e3383d5e3b5594928bd3cb2b0960761949a1b5d4",
+  "raw_all_profiles_complete": false,
+  "fit": false,
+  "physical_hardware": false
+}

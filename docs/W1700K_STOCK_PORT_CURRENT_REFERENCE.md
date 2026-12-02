@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Actual Caller And Recovery Reference
+
+The actual-order raw prefixes, separate full host oracle, verified Wi-Fi
+APK and recovered kernel inputs are documented together. The pre-reboot
+batch is interrupted, not a completed profile. Use the recovery unit and
+separately pinned outputs. [Current evidence](../research/checkpoints/2026-12-02-current-module-link/CALLER.md).
+
 ## 2026-12-02 - Synced Module And RRO Qualification
 
 Use `aafd8d59`, firmware receipt `2fe8d228` and clean kernel input

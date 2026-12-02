@@ -54,6 +54,19 @@ def package_inputs(build, lock, evidence):
 def parent(args):
     evidence, lock, build, _, trees, expected = configuration()
     obj, inputs, parent_lock = wifi.parent(args.kernel, args.kernel_receipt, args.kernel_inputs)
+    kr, _ = read_pinned(path_under(obj.parent,'kernel-result.json'),args.kernel_receipt)
+    if 'recovery_sha256' in kr or 'recovery_name' in kr:
+        import recover_link as recovery
+        rep = path_under(link.SCRATCH,kr['recovery_name'],directory=True)
+        record, _ = read_pinned(path_under(rep,'recovery.json'),kr['recovery_sha256'])
+        require(record['kernel_inputs_sha256'] == args.kernel_inputs == recovery.PIN and
+                record['old_complete_kernel_sha256'] == recovery.OLD_RESULT and
+                record['original_invocation'] == inputs['invocation'] and record['invocation'] != inputs['invocation'] and
+                record['tools'] == {n:digest(HERE/n) for n in ('recover_link.py','object_cache.py')} and
+                digest(path_under(rep,'seed-files.json')) == record['seed_roster_sha256'] and
+                digest(path_under(rep,'interrupted-kbuild.jsonl')) == record['interrupted']['sha256'] and
+                record['eligible_counts']['target-object'] > 0 and (rep/'interrupted-kbuild').is_dir(),
+                'Interrupted kernel provenance differs')
     require(parent_lock == lock and inputs.get('clean_output') is True and inputs['source_trees'] == expected and
             inputs['paths'] == {k:str(v) for k,v in trees.items()} and
             inputs['config_sha256'] == evidence['target_objects']['config_sha256'] and

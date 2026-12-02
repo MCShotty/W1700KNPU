@@ -8,10 +8,13 @@ profile. The kernel receipt `bb9546e5` and the RRO OPEN result below
 belong to the preceding lock. Do not use those binaries to qualify this
 tree. [Exact upstream diff and source checks](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
 
-The current clean kernel run is `synced-9fdf-kernel-b` (input `228168b7`).
-Observe its terminal evidence before launching another compiler. Use the
+Kernel B (input `228168b7`) was interrupted by a WSL reboot. Observe
+`w1700k-9fdf-kernel-recover-a.service`; its vetted recovery is `f714d436`.
+Do not restart the old unit or accept an absent unit as a success. Use the
 ACL-verified firmware receipt `2fe8d228`, not the rejected group-writable
 archive. [Current native checks and receipts](research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
+Use the actual MT7996 caller order for raw initialization proof.
+[Caller evidence and native Wi-Fi package](research/checkpoints/2026-12-02-current-module-link/CALLER.md).
 
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 

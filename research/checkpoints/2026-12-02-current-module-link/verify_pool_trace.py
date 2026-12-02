@@ -1,6 +1,7 @@
 """Independently reconstruct a published-pool transcript using freshly compiled C oracles, without running RV32."""
 import argparse
 from collections import Counter
+from itertools import islice
 import hashlib
 import json
 import os
@@ -60,10 +61,14 @@ def schedule(profile,phase):
         yield op,arg,gen
 
 
-def check_actions(stream, h, profile, phase, prior_hash, plan, seq, memory, mailbox, extents, snapshots):
+def check_actions(stream, h, profile, phase, prior_hash, plan, seq, memory, mailbox, extents, snapshots, *, prefix_count=None):
     rolling=hashlib.sha256(bytes.fromhex(prior_hash))
     counts, actual = Counter(), {}
-    for (op,arg,gen),line in zip(schedule(profile,phase),stream,strict=True):
+    steps=schedule(profile,phase)
+    if prefix_count is not None:
+        require(type(prefix_count) is int and 0<prefix_count<129, 'Expected an incomplete publication prefix')
+        steps=islice(steps,prefix_count)
+    for (op,arg,gen),line in zip(steps,stream,strict=True):
         seq += 1
         wire,journal = h.request(op,seq,arg,gen)
         ack = reply(wire)
