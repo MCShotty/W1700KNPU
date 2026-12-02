@@ -1,5 +1,34 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - r38721 Native Parity And r38719 Terminal Kernel
+
+- A clean r38721 preparation compared all 97,582 kernel, 3,134 backports
+  and 350 mt76 entries. Only the backports version string and renamed empty
+  stamps differ. The freshly compiled W1700K DTB, kernel seed, resolved
+  Kconfig, package ABI and all 1,057 UAPI entries match. The forwarding
+  and hostapd MLO checks passed 560 cases and 1,195 assertions respectively.
+  [Native inventories](../research/checkpoints/2026-12-03-upstream-realtek/NATIVE.json);
+  [ABI and test receipts](../research/checkpoints/2026-12-03-upstream-realtek/BUILD-CHECKS.json).
+- Separately the r38719 kernel C terminal receipt `c68f9d9e` reproduced
+  independently with five output hashes and 8,582 exports. Radio A was
+  admitted with wireless inputs `17fa2bb4`. Do not label the older linked
+  kernel as an r38721 binary or a complete firmware image.
+
+## 2026-12-03 - r38721 Non-OC Upstream And Project PRs
+
+- Lock `e4e47ec3`: official OpenWrt `8f4c921a`, carrier `e5a5b349`,
+  Linux 6.18.64. All 32 carrier patches paired unchanged. Only two
+  Realtek switch driver paths changed upstream. All 101 OpenWrt and
+  five LuCI export hashes/modes and all 31 installed NPU components passed.
+- Updated packages and LuCI, including selected adblock 4.5.11. Six
+  offline allowlist cases passed; 14 JS files passed syntax checks.
+  The resolved board configuration changed only its revision string.
+  Project topic tips have no incoming commits; the original binary diffs
+  of merged PRs #1 and #2 still match their first-parent merge diffs.
+- The full r38717 raw matrix and r38719 producer receipts remain on their
+  respective locks. No router, world build, FIT or flash is claimed.
+  [Evidence and prepared source location](../research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
+
 ## 2026-12-03 - Predecessor RV32 Positive Matrix Complete
 
 All three genuine terminal receipts passed independent reconstruction on

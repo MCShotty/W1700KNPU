@@ -2,10 +2,22 @@
 
 ## Current Source
 
-1. Verify the terminal output of current kernel C, then link the radio and
-   qualify the native package producer for `bef7735e`. Its two clean-built
-   driver objects passed independent comparisons; that is not a final
-   kernel or a linked radio. The NPU firmware and Wi-Fi scripts APKs
+1. Qualify the kernel, wireless module producer and firmware/caller binding
+   for r38721 (lock `e4e47ec3`). Keep the preceding r38719 producer and
+   the r38717 raw matrix under their original input hashes.
+2. Build and inspect the selected project world/FIT, including the
+   `wpad-openssl` daemon and shipped LuCI packages. Source checks and the
+   published non-OC image do not establish that our firmware boots.
+3. Physical DMA retirement, boot/recovery, and real-client offload still
+   need hardware acceptance. Keep the management cable disconnected.
+
+[Latest source, package selection, and branch audit](../research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
+
+## Previous r38719 Source
+
+1. Verify radio A and qualify the native package producer for `bef7735e`.
+   Kernel C passed independent terminal readback (`c68f9d9e`); radio A
+   was admitted on it with input `17fa2bb4`. The NPU firmware and Wi-Fi scripts APKs
    reproduced. `hostapd-common`, the package ABI and the installed UAPI
    headers passed separate readbacks. Current `iw`, libnl, the regulatory
    database, libc and libgcc archives also passed. Verify the `wpad-openssl` daemon,

@@ -2,6 +2,17 @@
 
 ## Active UBI2 Source
 
+Use lock `e4e47ec3`, official OpenWrt `8f4c921a`, UBI2 `e5a5b349`
+and `.build/openwrt-ubi2-20261203-e5a5`. The normal WSL checkout owns
+`main`. On this host its tested prepared source lives in the linked
+worktree `.local/npu-build-scratch/native-c2/dec03-e5a5-source`; run
+build tools from that worktree. Do not copy the build onto D: at the
+expense of the recovery reserve. The older `dec03-2cca-main` worktree
+owns a separate kernel producer; never change its inputs or relabel its
+receipts. [Source, layout, and qualification](research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
+
+## Preceding r38719 Source
+
 Use source lock `bef7735e`, checkout `.build/openwrt-ubi2-20261203-2cca`,
 official `a825b1c5` and UBI2 `2cca8e91`. Preserve the checked firmware
 package; the published carrier blob pair has different bytes. The current
@@ -10,9 +21,10 @@ three raw profiles finished and passed their independent terminal checks.
 Do not count them as new-lock results. [Source and PR
 verification](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
 
-Check `w1700k-2cca-kernel-c.service` before starting a build. It used an
-empty output and input pin `f8bce804`; object receipt `94afb895` is not a
-terminal kernel receipt. Keep its source lock and producer helpers fixed.
+Do not restart kernel C. Its independent terminal receipt is `c68f9d9e`
+(input `f8bce804`). Check `w1700k-2cca-radio-a.service` and its input
+`17fa2bb4` before starting another radio job. Keep their source lock
+and producer helpers fixed.
 The previous two attempts stopped at admission and did not compile.
 [Current producer and replay readback](research/checkpoints/2026-12-03-current-producer/REPORT.md).
 The checked NPU APK reproduced from a clean RV32 compile. The active

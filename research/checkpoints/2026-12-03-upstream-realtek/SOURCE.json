@@ -1,0 +1,106 @@
+{
+  "version": "r38721-merged-e5a5b349ed",
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "config_sha256": "7eeacf8f6256ba9036e1b1b5f4b4221442a66933fb2f2fa488ba5cb4f64f9f12",
+  "official": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
+  "carrier": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+  "carrier_patches_unchanged": 32,
+  "sources": {
+    "openwrt": {
+      "before": "2cca8e91438df69605814aafce128469f877afd3",
+      "after": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+      "changed": [
+        "target/linux/realtek/files-6.18/drivers/net/dsa/rtl_otto/otto_pie.c",
+        "target/linux/realtek/files-6.18/drivers/net/pcs/pcs-rtl-otto.c"
+      ],
+      "patch_sha256": "76fe90dcae1d54be8b38ab9569f18bdf3c9617009a7e5c85d886a522bdfaf85e",
+      "export_paths": 101,
+      "patched_tree": "7a0c80e3186c8c9531c044ba784464e3d4dc384c"
+    },
+    "luci": {
+      "before": "69a3d3c2c84350d505d427bae91d8d94c44353c8",
+      "after": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+      "changed": [
+        "applications/luci-app-adblock/Makefile",
+        "applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js",
+        "applications/luci-app-banip/Makefile",
+        "applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js",
+        "applications/luci-app-olsr-viz/htdocs/luci-static/resources/olsr-viz.js",
+        "applications/luci-app-olsr-viz/htdocs/luci-static/resources/view/olsr-viz/olsr-viz-view.js",
+        "applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdplugins6.js",
+        "applications/luci-app-unbound/htdocs/luci-static/resources/view/unbound/zone-details.js",
+        "modules/luci-base/htdocs/luci-static/resources/form.js",
+        "plugins/luci-plugin-auth-example/README.md"
+      ],
+      "patch_sha256": "34d56e9c11e9674baacfef24c9a8fdc40b9b25300a97df4af91c58905bf0a572",
+      "export_paths": 5,
+      "patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9"
+    },
+    "packages": {
+      "before": "b8aaef49a306783d6c5b96e7fdb19338ad53695a",
+      "after": "0173baa15f9e3c38170590dd6a6ce15d25da8926",
+      "changed": [
+        "net/adblock/Makefile",
+        "net/adblock/README.md",
+        "net/adblock/files/adblock.sh",
+        "net/banip/Makefile",
+        "net/banip/files/banip-functions.sh"
+      ]
+    }
+  },
+  "unchanged_board_subtrees": {
+    "target/linux/airoha": "4855156c41d3ddf92dbc5a8c93cbac459553c9a9",
+    "package/kernel/mt76": "6745301cfbead64891bb1d2ced820fe922c9306a",
+    "package/kernel/mac80211": "88dd0b2ccc0859d78a6fc7eba399d2260495df46",
+    "package/network/services/hostapd": "a4cbe4b3a1d4b783f83dc2ec883a9d5d070a9e7f",
+    "package/network/config/wifi-scripts": "4f0279d23e47cab8561a48a705518584fd9149dc",
+    "package/firmware/linux-firmware": "5ec4538876f9325a20d449d2bd9168bd22d1e54f"
+  },
+  "component_sources": 31,
+  "js_syntax": [
+    "feeds/luci/applications/luci-app-adblock/htdocs/luci-static/resources/view/adblock/overview.js",
+    "feeds/luci/applications/luci-app-attendedsysupgrade/htdocs/luci-static/resources/view/attendedsysupgrade/overview.js",
+    "feeds/luci/applications/luci-app-banip/htdocs/luci-static/resources/view/banip/overview.js",
+    "feeds/luci/applications/luci-app-olsr-viz/htdocs/luci-static/resources/olsr-viz.js",
+    "feeds/luci/applications/luci-app-olsr-viz/htdocs/luci-static/resources/view/olsr-viz/olsr-viz-view.js",
+    "feeds/luci/applications/luci-app-olsr/htdocs/luci-static/resources/view/olsr/frontend/olsrdplugins6.js",
+    "feeds/luci/applications/luci-app-unbound/htdocs/luci-static/resources/view/unbound/zone-details.js",
+    "feeds/luci/modules/luci-base/htdocs/luci-static/resources/form.js",
+    "feeds/luci/modules/luci-base/htdocs/luci-static/resources/network.js",
+    "feeds/luci/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js",
+    "feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/channel_analysis.js",
+    "feeds/luci/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js",
+    "package/w1700k/luci-app-w1700k-npu/htdocs/luci-static/resources/view/system/w1700k-npu.js",
+    "package/w1700k/luci-app-w1700k-softether-server/htdocs/luci-static/resources/view/services/w1700k-softether-server.js"
+  ],
+  "adblock": {
+    "cases": [
+      "fresh merge",
+      "remote-only backup",
+      "failed fetch with changed local entries",
+      "exact and descendant filtering",
+      "empty remote backup removal",
+      "local only"
+    ],
+    "network_used": false,
+    "daemon_started": false
+  },
+  "prs": [
+    {
+      "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+      "merge": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+      "changed_files": 80,
+      "diff_sha256": "5cd87bfab554b762b7533d9d71a1122d5440c1d9833f6dcd5f28b24b2c8bde02",
+      "incoming": 0
+    },
+    {
+      "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+      "merge": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+      "changed_files": 32,
+      "diff_sha256": "056121180317cc84a3827d6077b63e2552a59341a5e25ecb8a3b71cf5700b42d",
+      "incoming": 0
+    }
+  ],
+  "world": false,
+  "hardware": false
+}

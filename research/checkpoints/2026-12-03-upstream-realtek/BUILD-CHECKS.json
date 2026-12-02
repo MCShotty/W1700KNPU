@@ -1,0 +1,72 @@
+{
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "config_seed_sha256": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+  "resolved_kernel_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+  "package_config_sha256": "b06ff9d0a660d924febf7a35e006d948134a3985b117bf1eabb96d6f6ca5e257",
+  "package_kernel_abi": "5885329a92085617fefd000dd7650e1e",
+  "uapi": {
+    "format": "w1700k-tree-jsonl-v1",
+    "entries": 1057,
+    "sha256": "c687bef95b56c08fa3bdaf7bfe416512c3105ac3c609dad78f1a3e153bef82e3"
+  },
+  "host_tests": 294,
+  "mlo": {
+    "receipt_sha256": "ae79e9c8664f8b373d356a56b7b3967ca09512b8dc5e1695eaf860fde47ebe4a",
+    "source_sha256": "e9bdbed02f2072121083130d1de0dc91996c95217550fd5604fcc641d96e6338",
+    "passed": 32,
+    "checks": 1195,
+    "rejected_mutants": [
+      "allow-concurrent-mutation",
+      "forget-series-finished",
+      "ignore-pending-failure",
+      "omit-rollback-detach-targets",
+      "omit-rollback-old-map",
+      "remove-finish-owner-check",
+      "remove-pending-one-shot"
+    ]
+  },
+  "forwarding": {
+    "receipt_sha256": "564ead46396c38354cd2b32d79cb134a48ed061a1e4e6d51577ea2d59ffae412",
+    "source_sha256": "96c190ca17b13ea0761a88aaea421486dd969cc393d44f0bd522b90a60b0bdcd",
+    "cases": 560,
+    "matrices": [
+      {
+        "netfilter": 0,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 0,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      }
+    ],
+    "rejected_mutants": [
+      "default",
+      "stale",
+      "wrong-band",
+      "no-cleanup"
+    ]
+  },
+  "built_current_kernel": false,
+  "hardware": false,
+  "world": false
+}

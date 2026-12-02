@@ -2,6 +2,16 @@
 
 ## Current Source
 
+The non-OC W1700K build is pinned to **r38721-merged-e5a5b349ed**,
+official OpenWrt `8f4c921a`, Linux 6.18.64. All 32 carrier patches
+survived the rebase unchanged. The new base fixes two Realtek switch
+drivers; the selected adblock backend and LuCI page move to 4.5.11.
+The project keeps its NPU, MT7996, MLO, LuCI and 1.2 GHz non-OC settings.
+[What changed, what was tested and the project PRs](research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
+No project FIT has been built or flashed from this lock.
+
+## Previous Source
+
 The selected non-OC source is **r38719-merged-2cca8e9143** (official OpenWrt
 `a825b1c5`, Linux 6.18.64). The sync fixes the sibling AN7583 device tree
 and takes the carrier's audio prerequisite. The W1700K device tree, 1.2 GHz
@@ -9,9 +19,9 @@ limit, NPU integration, Wi-Fi/MLO and LuCI changes are retained. The released
 non-OC r38718 image is not our firmware. [Diff, package and branch evidence](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
 No new project FIT has been built or flashed for this source lock.
 
-The current NPU and Ethernet driver objects have compiled and match their
-predecessors after removing debug information. The [kernel and replay
-checkpoints](research/checkpoints/2026-12-03-current-producer/REPORT.md) distinguish that result from a final kernel.
+The r38719 NPU and Ethernet driver objects matched their predecessors
+after removing debug information. Its [terminal kernel and replay
+checkpoints](research/checkpoints/2026-12-03-current-producer/REPORT.md) also verify the linked kernel and both Airoha modules.
 The [non-OC congestion-marking comparison](research/checkpoints/2026-12-03-rv32-ecn/REPORT.md) explains why we
 keep our checked firmware instead of substituting the carrier's v08 pair.
 The current build recipes also reproduced the checked NPU firmware and Wi-Fi

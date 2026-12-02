@@ -1,0 +1,75 @@
+{
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "prepared": {
+    "kernel": {
+      "before": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 97582,
+        "sha256": "3a5ac6f6a7575dd74bf9a871326e25f010e8612fa091f4ce1b714c4996171553"
+      },
+      "after": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 97582,
+        "sha256": "5ca6ebd8d4a3f4013ddbf69929e2e84230a2fea25f59981069bf086b04ef41fe"
+      },
+      "renamed_empty_stamp_pairs": 1,
+      "changed_other": []
+    },
+    "backports": {
+      "before": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3134,
+        "sha256": "947253b20f3349dadbdaf429c255121d2736117a2acb8e171eb5147d66600208"
+      },
+      "after": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3134,
+        "sha256": "96105c3dae8bb17915c511d9131f169aed6df8f9f607712a0ba1144515ebfe10"
+      },
+      "renamed_empty_stamp_pairs": 1,
+      "changed_other": [
+        "compat_version"
+      ]
+    },
+    "mt76": {
+      "before": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 350,
+        "sha256": "5f271d453d30d0040868c21e4af0835610947d63a88138e93427d32636b8d1e6"
+      },
+      "after": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 350,
+        "sha256": "fc31d496e1d5e8c101095c7f63325cc9839ede8dd737b1f6ee81f305b1901da2"
+      },
+      "renamed_empty_stamp_pairs": 2,
+      "changed_other": []
+    }
+  },
+  "board": {
+    "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+    "compatible": "gemtek,w1700k-ubi airoha,an7581 airoha,en7581",
+    "sha256": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+    "opp_hz": [
+      500000000,
+      550000000,
+      600000000,
+      650000000,
+      700000000,
+      750000000,
+      800000000,
+      850000000,
+      900000000,
+      950000000,
+      1000000000,
+      1050000000,
+      1100000000,
+      1150000000,
+      1200000000
+    ],
+    "pool_bytes": 16777216
+  },
+  "kernel_linked_by_this_check": false,
+  "world": false,
+  "hardware": false
+}

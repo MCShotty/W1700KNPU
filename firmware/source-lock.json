@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261203-2cca",
+  "build_directory": ".build/openwrt-ubi2-20261203-e5a5",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "component_sources": [
     {
@@ -223,12 +223,12 @@
   ],
   "feeds": {
     "luci": {
-      "commit": "69a3d3c2c84350d505d427bae91d8d94c44353c8",
+      "commit": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
       "dirty": true,
       "url": "https://github.com/openwrt/luci.git"
     },
     "packages": {
-      "commit": "b8aaef49a306783d6c5b96e7fdb19338ad53695a",
+      "commit": "0173baa15f9e3c38170590dd6a6ce15d25da8926",
       "dirty": false,
       "url": "https://github.com/openwrt/packages.git"
     },
@@ -253,7 +253,7 @@
   "last_published_ubi2_release": "ubi2_2026.12.02_r38718-5f46dfd279",
   "last_router_tested_snapshot": "Daybreak21-WLAN-DMA-R1-20260905",
   "luci": {
-    "base": "69a3d3c2c84350d505d427bae91d8d94c44353c8",
+    "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
     "changed_files": [
       {
         "mode": "0o644",
@@ -281,14 +281,14 @@
         "sha256": "c4323a7f7865b6cd6000a9b8379eb54a1ccdba6b8031a784176a4bb7580e8b75"
       }
     ],
-    "local_head": "69a3d3c2c84350d505d427bae91d8d94c44353c8",
+    "local_head": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
     "url": "https://github.com/openwrt/luci.git"
   },
   "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
-  "official_openwrt_base": "a825b1c559c02f144c2b914d5a55d6e87b9f91a0",
-  "official_openwrt_integrated": "a825b1c559c02f144c2b914d5a55d6e87b9f91a0",
+  "official_openwrt_base": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
+  "official_openwrt_integrated": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
   "openwrt": {
-    "base": "2cca8e91438df69605814aafce128469f877afd3",
+    "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "changed_files": [
       {
         "mode": "0o755",
@@ -793,14 +793,14 @@
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "5dda4508ddfc9d0e9c21e5a90a0755453fdcbe4da1c755018914899ba9bcebed"
+        "sha256": "a9814f74ba033d0b5ee747257681cbd7ba7d66376b5caff1a6ece9db9f7ccc40"
       }
     ],
-    "local_head": "2cca8e91438df69605814aafce128469f877afd3",
+    "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261203-2cca8e91-checked-npu",
+  "snapshot": "ubi2-20261203-e5a5b349-checked-npu",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

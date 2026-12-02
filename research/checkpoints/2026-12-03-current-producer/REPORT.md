@@ -2,8 +2,8 @@
 
 For UBI2 `2cca8e91`, [kernel C](KERNEL-START.json) started with a genuinely
 empty Kbuild output. It uses the active linked worktree for source and the
-registered scratch volume for output. The original checkout remains pinned
-for the three older firmware replays. The shared toolchain and support scripts
+registered scratch volume for output. The original checkout stayed pinned
+until the three older firmware replays completed. The shared toolchain and support scripts
 are hash-checked; the compiler sees its source read-only, with networking
 disabled. It does not borrow old object files.
 
@@ -13,6 +13,13 @@ aggregate memory admission failed. Kernel C uses one compiler job, a smaller
 for all four workers. Both backing volumes retain their disk margins. Do
 not restart a live worker. Check its actual service state, its inputs and
 a terminal result or failure. The driver object receipt is not terminal.
+
+Kernel C subsequently finished. Its [terminal receipt](KERNEL-TERMINAL.json)
+`c68f9d9e` was independently reproduced, including its build input manifest,
+all fresh source inventories, the five output hashes and 8,582 exported symbols.
+Both Airoha modules report `6.18.64 SMP mod_unload aarch64`. The matching
+radio A was admitted with wireless input `17fa2bb4`; that input is not a
+terminal wireless result. The one-time kernel holder was removed after verification.
 
 ## What compiled
 

@@ -1,0 +1,49 @@
+{
+  "format": "w1700k-worktree-kernel-result-v1",
+  "inputs_sha256": "f8bce804cf8c9b933d8eac6aa454ed3f1a84c46bec53e276da4bf169a9ae258c",
+  "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+  "outputs": {
+    "vmlinux": "ee174f4ed26826147661bf19eeaf3c7d239358e35f8d8bd4c335179ee546b482",
+    "Module.symvers": "82121770c54e5a59baf9290a3c2dc2cec93e268f731f45fd6baf8505209401e3",
+    "modules.order": "20cf8d3cc5e009f40c1aa10f08fda1731269dce339857690b3c330b29f039203",
+    "drivers/net/ethernet/airoha/airoha_npu.ko": "0b935a423e0166b04747da8e3baea477647ac6cf23ae548bd20a7bce3d37e680",
+    "drivers/net/ethernet/airoha/airoha-eth.ko": "e41153729dddda8e496aafec35485520cf5d3662b5767a38b80880605a8879e4"
+  },
+  "drivers": {
+    "drivers/net/ethernet/airoha/airoha_npu.ko": {
+      "sha256": "0b935a423e0166b04747da8e3baea477647ac6cf23ae548bd20a7bce3d37e680",
+      "vermagic": "6.18.64 SMP mod_unload aarch64",
+      "imports": 80,
+      "exports": 5
+    },
+    "drivers/net/ethernet/airoha/airoha-eth.ko": {
+      "sha256": "e41153729dddda8e496aafec35485520cf5d3662b5767a38b80880605a8879e4",
+      "vermagic": "6.18.64 SMP mod_unload aarch64",
+      "imports": 169,
+      "exports": 2
+    }
+  },
+  "export_names": 8582,
+  "composites": {
+    "drivers/net/ethernet/airoha/airoha_npu.o": {
+      "sha256": "26d7862040dd7da74927545fddde84863cfd075e96175b8d6fbaa464b3547dce",
+      "checked_definitions": [
+        "airoha_npu_wlan_alloc_queue_mem",
+        "airoha_npu_wlan_uses_checked_dma",
+        "npu_rro_native_reset",
+        "npu_rro_reset_mcu_begin",
+        "npu_rro_reset_mcu_complete"
+      ]
+    },
+    "drivers/net/ethernet/airoha/airoha-eth.o": {
+      "sha256": "eda9d88d53e7ec53951c60d512cad62839b4f7ea558395c7b8daa2e817f8fede",
+      "checked_definitions": [
+        "airoha_ppe_check_skb",
+        "airoha_ppe_deinit"
+      ]
+    }
+  },
+  "source_rechecked": true,
+  "world": false,
+  "hardware": false
+}

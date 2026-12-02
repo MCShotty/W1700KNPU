@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - r38721 Is The Selected Non-OC Source
+
+Use `e4e47ec3` and the [r38721 source audit](../research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
+The canonical WSL checkout owns `main`; the prepared build is in the linked
+`dec03-e5a5-source` worktree on native scratch. The r38719 kernel and r38717
+raw profiles are predecessor evidence. Neither a newer version label nor a
+passing host suite is a new release image.
+
 ## 2026-12-03 - Predecessor Raw Proof Complete
 
 The [terminal matrix](../research/checkpoints/2026-12-03-current-producer/RAW-MATRIX.json)
