@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Serial Full Firmware Replay Admitted
+
+The [new r38721 raw worker](../research/checkpoints/2026-12-03-r38721-runtime/FULL-START.json)
+uses the actual checked firmware APK, the compiled current caller and
+published bytes. Input `e69273f6`, invocation `8128b7c8`; one guest at a
+time, 384 MiB and no swap. Independently verified its first V3 OPEN at
+sequence 22. The separate [legacy readback](../research/checkpoints/2026-12-03-r38721-runtime/LEGACY-READBACK.json)
+passed all 19,261 operations/114 pool checks but correctly rejected an
+old marker as a current result. Neither job has established physical DMA
+retirement. The full source-world job is separate and is not a flash.
+
 ## 2026-12-03 - r38721 World Dispatched And Actual Published Starts
 
 - The [world](../research/checkpoints/2026-12-03-selected-world/WORLD-START.json)

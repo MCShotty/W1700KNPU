@@ -1,0 +1,42 @@
+{
+  "unit": "w1700k-e5a5-full-raw-a.service",
+  "windows_holder": "W1700K-E5A5-Full-Raw-A-20261203",
+  "invocation": "8128b7c808444682a34f85ddb3b3901c",
+  "run": "full-raw-a",
+  "input_sha256": "e69273f6ec6d9143fb3ef1b233e39534c065acca5bf033e51a96dce51263c794",
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "reference_sha256": "e15f95e7dbc6a56a7b94f68024fa9315d448ac92aaf49db2e3cfffc1ae1915ac",
+  "caller_sha256": "7cc708652bfdc3d4a2f103c910aa27718b6eeb9cd46b8a8c8c4790acf981cef6",
+  "publication_sha256": "3fca3d53181c72afe7b1b7a23216aa4b2637a4c4137d1a3e536fae7bce2e4050",
+  "firmware_apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+  "serial": true,
+  "one_guest_maximum": true,
+  "admission": {
+    "cap": 402653184,
+    "required": 4026261504,
+    "available_guest": 6559924224,
+    "available_windows": 5222928384,
+    "world_remaining": 1514164224,
+    "source_free": 13312663552,
+    "scratch_free": 64579690496,
+    "remaining_budget": 209715200
+  },
+  "verified_first_open": {
+    "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+    "inputs_sha256": "e69273f6ec6d9143fb3ef1b233e39534c065acca5bf033e51a96dce51263c794",
+    "invocation": "8128b7c808444682a34f85ddb3b3901c",
+    "profile": 0,
+    "marker": "first OPEN",
+    "marker_sha256": "df58a1ba06491eb0b77613c8d1918204402cb9f6c60730520d891dafeff684b6",
+    "sequence": 22,
+    "verified_rpcs": 1,
+    "whole_pool_checks": 0,
+    "complete_profile": false,
+    "complete_matrix": false,
+    "world_modules_bound": false,
+    "physical_retirement": false
+  },
+  "terminal": false,
+  "world_modules_bound": false,
+  "hardware": false
+}

@@ -62,5 +62,16 @@ compiled host reference. The current-only entry point separately rejected
 an actual r38717 terminal marker. This is cross-version comparison,
 not a second full r38721 guest result.
 
+The [fresh full run](FULL-START.json) was admitted as
+`w1700k-e5a5-full-raw-a.service`, invocation `8128b7c8`, inputs
+`e69273f6`. It freezes the helper code in its own directory, runs one
+guest at a time with a 384 MiB/no-swap cap and accounts for the concurrent
+world compiler's remaining anonymous memory reservation. Its first V3
+OPEN (sequence 22) was independently verified from the new mailbox log.
+That observation is not a terminal profile. To check a durable startup
+marker later, use [frontier.py](frontier.py) with the run, profile, full
+input pin, and `--progress SEQUENCE MARKER_SHA256`. Do not restart a job
+because an observation timed out.
+
 The independent [r38721 world compilation](../2026-12-03-selected-world/REPORT.md)
 uses its own fresh kernel, radio, userspace and NPU artifacts.
