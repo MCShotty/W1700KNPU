@@ -5,6 +5,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -76,6 +77,37 @@ def sources():
     return lock,build,seed,cfg,trees,expected
 
 
+def growth(limit,resident_anon):
+    require(type(limit) is int and limit>0 and type(resident_anon) is int and 0<=resident_anon<=limit,
+            'Invalid cgroup anonymous footprint')
+    return limit-resident_anon
+
+
+def cgroup_growth(group,limit):
+    require(group.is_absolute() and group!=Path('/'),'Expected a dedicated cgroup')
+    cg=Path('/sys/fs/cgroup')/group.relative_to('/')
+    cap=int((cg/'memory.max').read_text())
+    require(cap==limit and (cg/'memory.swap.max').read_text().strip()=='0','Unexpected cgroup limits')
+    fields=dict(line.split() for line in (cg/'memory.stat').read_text().splitlines())
+    # MemAvailable may include the page cache. Credit only resident anonymous pages in swap-disabled groups.
+    return growth(cap,int(fields['anon']))
+
+
+def concurrent_headroom():
+    here=Path(Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
+    reserved={'current-worker':cgroup_growth(here,link.CAP)}
+    for tag in ('v3','v31','wed'):
+        unit=f'w1700k-ff3d-full-{tag}-a.service'
+        state=subprocess.check_output(['systemctl','--user','show',unit,'-p','ActiveState','-p','ControlGroup'],text=True)
+        fields=dict(line.split('=',1) for line in state.splitlines())
+        if fields['ActiveState'] in ('inactive','failed'):continue
+        group=Path(fields['ControlGroup'])
+        require(fields['ActiveState'] in ('active','activating','deactivating') and group.name==unit and group!=here,
+                'Cannot account for the live replay')
+        reserved[unit]=cgroup_growth(group,1<<30)
+    return reserved
+
+
 def admission(output):
     replay.scratch_mount()
     record=link.admission(SCRATCH)
@@ -84,22 +116,19 @@ def admission(output):
         guest=dict(free_bytes=free.free,total_bytes=free.total)),dict(snapshot=0,cache=0,overlay=0,output=output,margin=12<<30))
     require(record['scratch_output']['passed'] and storage.observe(HOST)['host']['free_bytes']>=(12<<30)+(64<<20),
             'Insufficient backing-volume reserve')
-    reserved={}
-    for tag in ('v3','v31','wed'):
-        unit=f'w1700k-ff3d-full-{tag}-a.service'
-        state=subprocess.check_output(['systemctl','--user','show',unit,'-p','ActiveState','-p','ControlGroup'],text=True)
-        fields=dict(line.split('=',1) for line in state.splitlines())
-        if fields['ActiveState'] in ('inactive','failed'):continue
-        require(fields['ActiveState'] in ('active','activating','deactivating') and fields['ControlGroup'].endswith('/'+unit),
-                'Cannot account for the live replay')
-        cg=Path('/sys/fs/cgroup')/fields['ControlGroup'].lstrip('/')
-        cap=int((cg/'memory.max').read_text());current=int((cg/'memory.current').read_text())
-        require(cap==1<<30 and (cg/'memory.swap.max').read_text().strip()=='0','Unexpected replay limits')
-        reserved[unit]=max(0,cap-current)
-    available=int(next(s.split()[1] for s in Path('/proc/meminfo').read_text().splitlines() if s.startswith('MemAvailable:')))*1024
-    required=link.CAP+link.RESERVE+sum(reserved.values())
-    require(min(record['windows_available'],available)>=required,'Insufficient aggregate memory for live workers')
-    record.update(other_replay_headroom=reserved,aggregate_required=required,guest_at_admission=available)
+    start=time.monotonic()
+    while True:
+        reserved=concurrent_headroom()
+        available=int(next(s.split()[1] for s in Path('/proc/meminfo').read_text().splitlines()
+                           if s.startswith('MemAvailable:')))*1024
+        required=link.RESERVE+sum(reserved.values())
+        if min(record['windows_available'],available)>=required:break
+        print(f'Waiting before compilation: guest={available} host={record["windows_available"]} required={required}',flush=True)
+        require(time.monotonic()-start<900,'Aggregate memory reserve did not become available')
+        time.sleep(20)
+        record.update(link.admission(SCRATCH))
+    record.update(worker_growth_bytes=reserved,aggregate_required=required,guest_at_admission=available,
+                  admission_wait_seconds=round(time.monotonic()-start,2))
     return record
 
 
