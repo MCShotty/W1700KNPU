@@ -10,10 +10,11 @@ import radio_native as radio
 import producer_env as p
 import hostapd_support as common
 import wifi_current as scripts
+import userspace_current as userspace
 import kmod_packages as packages
 import verify_deployment as deploy
 
-PINS='0e52f1b352028ebd9806d6f978aa9836593511be53ec68e35bb2a5cebd5f2760'
+PINS='30f269e7dd984ab02e70a203dc2477f387cc24ea5ca644601d2250c9b9abdc15'
 INPUTS=p.HERE/'NATIVE-INPUTS.json'
 
 
@@ -26,10 +27,10 @@ def archive(folder,pin):
 
 def native(work):
     index,_=p.read_pinned(INPUTS,PINS);lock,build,seed,_,_,_=p.sources()
-    p.require(index['format']=='w1700k-current-native-prerequisites-v1' and index['source_lock_sha256']==p.LOCK_PIN and
+    p.require(index['format']=='w1700k-current-native-prerequisites-v2' and index['source_lock_sha256']==p.LOCK_PIN and
               index['world'] is False and index['hardware'] is False,'Unexpected input scope')
     base=p.directory(p.SCRATCH,'dec03-2cca-audit');saved={};folders={}
-    for key in ('kernel_abi','checked_pair','wifi_scripts','hostapd_common'):
+    for key in ('kernel_abi','checked_pair','wifi_scripts','hostapd_common','wifi_userspace'):
         record=index[key];folders[key]=p.directory(base,record['run'])
         d,_=p.read_pinned(p.path_under(folders[key],'result.json'),record['receipt_sha256'])
         p.require(d['source_lock_sha256']==p.LOCK_PIN and all(d[k]==v for k,v in record.items()
@@ -43,6 +44,16 @@ def native(work):
               'Packaging ABI or UAPI headers changed')
     fw=saved['checked_pair'];f=archive(folders['checked_pair'],fw['apk_sha256'])
     _,pair=common.apk.verify_firmware_archive(build,work,f,fw['files'],work/'npu')
+    clean=p.directory(base,'current-pair-compile-a')
+    compiled,_=p.read_pinned(p.path_under(clean,'result.json'),fw['fresh_pair_receipt_sha256'])
+    names={'CODE.bin':'en7581_MT7996_npu_rv32.bin','DATA.bin':'en7581_MT7996_npu_data.bin','manifest.json':'w1700k-npu-pair.json'}
+    p.require(fw['component_elfs_recompiled'] is True and compiled['source_lock_sha256']==p.LOCK_PIN and
+              compiled['clean_component_elfs']==len(compiled['matching_component_elfs'])==21 and
+              all(v is True for v in compiled['matching_component_elfs'].values()) and
+              compiled['full_code_and_data_identical'] is True and compiled['identical_manifest'] is True and
+              set(compiled['output_files'])==set(names) and
+              all(p.digest(p.path_under(clean,'logical/checked-pair/'+k))==compiled['output_files'][k]==pair[v]
+                  for k,v in names.items()),'Clean firmware and native archive do not match')
     wf=saved['wifi_scripts'];w=archive(folders['wifi_scripts'],wf['archive_sha256'])
     wanted,recipe=scripts.roster(build,lock);wifi=scripts.wifi.readback(build,work,w,wanted)
     p.require(recipe==wf['recipe_sha256'] and all(wf[k]==v for k,v in wifi.items()),'Wi-Fi readback drift')
@@ -53,10 +64,27 @@ def native(work):
               all(payload[v['path']]==dict(sha256=v['sha256'],mode=v['mode']) for v in selected.values()) and
               hmeta['info']['version']==hw['version'] and hw['daemon_built'] is False and
               (dest/listing).read_text().splitlines()==sorted('/'+r['path'] for r in selected.values()),'Wrong support payload')
+    ur=saved['wifi_userspace'];folder=folders['wifi_userspace']
+    old,_=p.read_pinned(p.path_under(p.SCRATCH,'rebase-ff3d-20261202/selected-userspace-d/result.json'),userspace.PRIOR)
+    p.require(ur['predecessor_receipt_sha256']==userspace.PRIOR and ur['packages'].keys()==old['packages'].keys()==
+              {n for n,_,_ in common.user.RECIPES},'Unexpected userspace roster')
+    archives={common.apk.FIRMWARE:f,'hostapd-common':h};wanted={common.apk.FIRMWARE:fw['version'],'hostapd-common':hw['version']}
+    for n,row in ur['packages'].items():
+        prior=old['packages'][n];u=p.path_under(folder,row['archive']);meta=common.user.metadata(u);dst=work/('user-'+n)
+        common.apk.extract(build,work,u,dst)
+        p.require(row['full_archive_identical'] is True and p.digest(u)==row['sha256']==prior['sha256'] and
+                  meta['info']['name']==row['identity']==prior['identity'] and meta['info']['version']==row['version']==prior['version']
+                  and common.user.archive_readback(meta,dst)==prior['payload'],'Wrong userspace archive: '+n)
+        archives[n]=u;wanted[row['identity']]=row['version']
+    _,host=common.apk.tools_for_build();solved,denied=userspace.solve(build,work,host,archives,wanted)
+    p.require(solved==ur['solved'] and denied==ur['rejected_missing'] and ur['packages_installed'] is False and
+              ur['network_settings_applied'] is False,'Unexpected dependency solution')
     return dict(source_lock_sha256=p.LOCK_PIN,native_inputs_sha256=PINS,package_kernel_abi=abi['abi'],uapi=abi['user_headers'],
                 checked_pair=pair,checked_apk_sha256=p.digest(f),wifi_apk_sha256=p.digest(w),wifi_files=wifi['files'],
                 project_wifi_files=len(wifi['project_paths']),hostapd_common_apk_sha256=p.digest(h),support_files=len(selected),
-                reextracted_apks=3,scripts_executed=False,hardware=False),build,af
+                clean_rv32_component_elfs=compiled['clean_component_elfs'],userspace_apks={n:r['sha256'] for n,r in ur['packages'].items()},
+                offline_solved=solved,rejected_missing=denied,reextracted_apks=3+len(ur['packages']),
+                scripts_executed=False,network_settings_applied=False,hardware=False),build,af
 
 
 def seal(args):
@@ -80,8 +108,8 @@ def seal(args):
         p.save(pk/'result.json',catalog);pin=p.digest(pk/'result.json')
         post=common.apk.new_work(out,'postflight')
         installed=deploy.resolve_packages(post,build,obj,pk,catalog,raw['dependency_closure'],raw_work)
-        external=set(installed['external_packages']);qualified={common.apk.FIRMWARE,'wifi-scripts','hostapd-common'}
-        p.require(qualified<=external and installed['autoload_verified'] is True and catalog['package_kernel_abi']==scope['package_kernel_abi']
+        external=set(installed['external_packages']);qualified={common.apk.FIRMWARE,'wifi-scripts','hostapd-common','iw','wireless-regdb'}
+        p.require(qualified==external and installed['autoload_verified'] is True and catalog['package_kernel_abi']==scope['package_kernel_abi']
                   and p.digest(kr/'kernel-result.json')==args.kernel_result and p.digest(rr/'wireless-result.json')==args.radio_result
                   and p.digest(p.LOCK)==p.LOCK_PIN and radio.radio.products(obj,raw_work,release)==raw,'Producer drift or incomplete external graph')
         p.save(out/'producer.json',dict(format='w1700k-current-native-module-producer-v1',**scope,kernel_run=args.kernel,

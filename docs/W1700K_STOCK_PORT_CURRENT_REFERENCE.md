@@ -1,5 +1,20 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Predecessor Raw Proof Complete
+
+The [terminal matrix](../research/checkpoints/2026-12-03-current-producer/RAW-MATRIX.json)
+is authoritative for the complete positive emulated workload on `82d3f929`.
+Do not restart the workers. This supersedes earlier in-progress entries
+below for that producer, not the hardware or newer-lock acceptance gates.
+
+## 2026-12-03 - Current Native Package Readback
+
+Use the [eight-APK readback](../research/checkpoints/2026-12-03-current-producer/PACKAGE-READBACK.json)
+for `bef7735e`. The firmware archive came from a clean build of all 21
+components. Native Wi-Fi userspace and its libraries passed a real offline
+solver with two missing-dependency controls. These are package checks, not a
+completed project world or a board test.
+
 ## 2026-12-03 - Qualified Package Inputs And Raw Frontier
 
 Use [the current native input index](../research/checkpoints/2026-12-03-current-producer/NATIVE-INPUTS.json) for lock

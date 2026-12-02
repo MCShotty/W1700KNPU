@@ -1,6 +1,6 @@
 {
   "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
-  "native_inputs_sha256": "0e52f1b352028ebd9806d6f978aa9836593511be53ec68e35bb2a5cebd5f2760",
+  "native_inputs_sha256": "30f269e7dd984ab02e70a203dc2477f387cc24ea5ca644601d2250c9b9abdc15",
   "package_kernel_abi": "5885329a92085617fefd000dd7650e1e",
   "uapi": {
     "format": "w1700k-tree-jsonl-v1",
@@ -18,8 +18,30 @@
   "project_wifi_files": 20,
   "hostapd_common_apk_sha256": "21e1d10a0acce25f2c64d07e955079fae4383f4c027fc5e0a2e984e5e71d0f3e",
   "support_files": 4,
-  "reextracted_apks": 3,
+  "clean_rv32_component_elfs": 21,
+  "userspace_apks": {
+    "wireless-regdb": "49aa39fadf248a42f3ffce9ca5f35c2c4a508696381f6d6c7ae7a4113dfeaf7b",
+    "libgcc": "22ba0016b33a59443cf9bf55768728f8144bdd51375b955697e229333842f702",
+    "libc": "7d70be9fd68cc9c4bafb5cf2fcdb61bdb205752811586efa26c861e1df0f1fef",
+    "libnl-tiny": "1cb1814a7685df9a1e318b1b5c01dbfc7803a66c8629e6b833aa330464b94200",
+    "iw": "6e88b0e6d39421d43c8646fc327dad88e588d94c85ea12d98498586b3f60871c"
+  },
+  "offline_solved": [
+    "airoha-en7581-mt7996-npu-firmware",
+    "hostapd-common",
+    "iw",
+    "libc",
+    "libgcc1",
+    "libnl-tiny1",
+    "wireless-regdb"
+  ],
+  "rejected_missing": [
+    "libnl-tiny",
+    "libgcc"
+  ],
+  "reextracted_apks": 8,
   "scripts_executed": false,
+  "network_settings_applied": false,
   "hardware": false,
   "modules_linked_by_preflight": false,
   "world": false

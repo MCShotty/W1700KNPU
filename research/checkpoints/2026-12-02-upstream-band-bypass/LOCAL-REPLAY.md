@@ -22,3 +22,9 @@ a new default source directory for other installations.
   trees. Keep the scratch checkout and prepared source intact until the
   normal build location has been safely materialized and verified. Respect
   both host-volume reserves; do not move private inputs, archives or images.
+
+**Closed:** All three [terminal readbacks](../2026-12-03-current-producer/RAW-MATRIX.json)
+passed in that original checkout. The replay no longer needs the primary
+worktree pinned. Keep the prepared scratch source while its kernel is in
+use. The [private historical verifier](../2026-12-03-current-producer/historical_readback.py)
+can check the old transcripts without switching the current branch.

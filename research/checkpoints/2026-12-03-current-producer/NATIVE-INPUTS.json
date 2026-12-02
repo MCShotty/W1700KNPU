@@ -1,5 +1,5 @@
 {
-  "format": "w1700k-current-native-prerequisites-v1",
+  "format": "w1700k-current-native-prerequisites-v2",
   "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
   "kernel_abi": {
     "run": "current-abi-c",
@@ -15,8 +15,8 @@
     "native_target_configure": true
   },
   "checked_pair": {
-    "run": "checked-firmware-apk-a",
-    "receipt_sha256": "18aeb29a3671184e4fc19a4278019c3a73d6c1bbc9d0614c658899f7b7d1e518",
+    "run": "checked-firmware-apk-b",
+    "receipt_sha256": "bec1e111ef41e3393f6b49ce80ba4938cfcf7f114e8e7390a98f22288a2566d9",
     "apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
     "files": {
       "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
@@ -24,7 +24,9 @@
       "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
     },
     "version": "20261124-r4",
-    "missing_data_rejected": true
+    "missing_data_rejected": true,
+    "fresh_pair_receipt_sha256": "2eb0c7025ca2033d666eb172ca61cf408fcb6b32390126f610bbce690e5646e4",
+    "component_elfs_recompiled": true
   },
   "wifi_scripts": {
     "run": "wifi-scripts-a",
@@ -65,5 +67,103 @@
   },
   "kernel_and_radio_terminal": false,
   "world": false,
-  "hardware": false
+  "hardware": false,
+  "wifi_userspace": {
+    "run": "userspace-current-a",
+    "receipt_sha256": "ef4b98ed024c8f37481b6245b1a5c2ef2c911410c9119d9eca92cbf4c69fbca9",
+    "packages": {
+      "wireless-regdb": {
+        "archive": "out/packages/aarch64_cortex-a53/base/wireless-regdb-2026.09.03-r1.apk",
+        "sha256": "49aa39fadf248a42f3ffce9ca5f35c2c4a508696381f6d6c7ae7a4113dfeaf7b",
+        "identity": "wireless-regdb",
+        "version": "2026.09.03-r1",
+        "depends": [
+          "libc"
+        ],
+        "recipe_sha256": "e5fca0afcce671bbd4e9aded31b96f8bd7cef747a774ac46c5e290e53fca9583",
+        "full_archive_identical": true,
+        "db_sha256": "332bd97947a183ba7864ec959b6d20b900c47d0c5e1f299ac7618c0beceebd34"
+      },
+      "libgcc": {
+        "archive": "out/packages/libgcc1-14.4.0-r5.apk",
+        "sha256": "22ba0016b33a59443cf9bf55768728f8144bdd51375b955697e229333842f702",
+        "identity": "libgcc1",
+        "version": "14.4.0-r5",
+        "depends": [],
+        "recipe_sha256": "8a46ab540421eed0427b1ed29fe9be5700ba4601e3d7ceffdbe2c39b745ba050",
+        "full_archive_identical": true
+      },
+      "libc": {
+        "archive": "out/packages/libc-1.2.6-r5.apk",
+        "sha256": "7d70be9fd68cc9c4bafb5cf2fcdb61bdb205752811586efa26c861e1df0f1fef",
+        "identity": "libc",
+        "version": "1.2.6-r5",
+        "depends": [
+          "libgcc1"
+        ],
+        "recipe_sha256": "8a46ab540421eed0427b1ed29fe9be5700ba4601e3d7ceffdbe2c39b745ba050",
+        "full_archive_identical": true
+      },
+      "libnl-tiny": {
+        "archive": "out/packages/aarch64_cortex-a53/base/libnl-tiny1-2025.12.02~40493a65-r1.apk",
+        "sha256": "1cb1814a7685df9a1e318b1b5c01dbfc7803a66c8629e6b833aa330464b94200",
+        "identity": "libnl-tiny1",
+        "version": "2025.12.02~40493a65-r1",
+        "depends": [
+          "libc"
+        ],
+        "recipe_sha256": "704352d14e1411854ae1c53c6a51733d0d07fd8cbae0bfa5fb83e1f01d0f5c2c",
+        "full_archive_identical": true,
+        "elf": {
+          "needed": [
+            "libc.so",
+            "libgcc_s.so.1"
+          ],
+          "soname": [
+            "libnl-tiny.so.1"
+          ],
+          "raw_sha256": "f7b72743a2089d68a54133ec3155e31056efa25e9e1ea79eaf026435c3eed474",
+          "packaged_sha256": "346add1c1c3a19d8c8f9f2bc6e46a10ec0923082717e8c271db66393544872a6"
+        }
+      },
+      "iw": {
+        "archive": "out/packages/aarch64_cortex-a53/base/iw-6.17-r1.apk",
+        "sha256": "6e88b0e6d39421d43c8646fc327dad88e588d94c85ea12d98498586b3f60871c",
+        "identity": "iw",
+        "version": "6.17-r1",
+        "depends": [
+          "libc",
+          "libnl-tiny"
+        ],
+        "recipe_sha256": "e29bdbfa4a24d2833116d079494f0ed9843c2772aae430f4066583e75c26dfee",
+        "full_archive_identical": true,
+        "elf": {
+          "needed": [
+            "libc.so",
+            "libgcc_s.so.1",
+            "libnl-tiny.so.1"
+          ],
+          "soname": [],
+          "raw_sha256": "35c3f881c1d7dfefa2dfb403e7fd24abaf685d4708dd98a1306b0d433079b2a1",
+          "packaged_sha256": "a66e5177440213eeb6f48f898d671e8535d91665d5611de802915036dc7b7cc6"
+        }
+      }
+    },
+    "predecessor_receipt_sha256": "f14004ee3df586670137536f256d0710842bb8ab6262eb5c6467f06e4f23b465",
+    "solved": [
+      "airoha-en7581-mt7996-npu-firmware",
+      "hostapd-common",
+      "iw",
+      "libc",
+      "libgcc1",
+      "libnl-tiny1",
+      "wireless-regdb"
+    ],
+    "rejected_missing": [
+      "libnl-tiny",
+      "libgcc"
+    ],
+    "packages_installed": false,
+    "network_settings_applied": false
+  }
 }

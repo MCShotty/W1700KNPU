@@ -1,0 +1,54 @@
+{
+  "format": "w1700k-independent-raw-positive-matrix-v1",
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "producer_sha256": "9e0eb8d7e7c3d8aac2de7f164ac7e9498a45770a6dbd7104916566578cd36dce",
+  "reference_sha256": "1454f8c14d130cea99b9ebaa3fdd38353a0aa0cad2d13702c629d0d5d8116476",
+  "verifier_sha256": "e33d3d88b4af3f7e24a7309ec689c9f58482cc28501a03b8aec4ca97bbcfd281",
+  "profiles": [
+    {
+      "profile": 0,
+      "input_sha256": "844c70345a11bfda7e36ea866773b7c169f3b4d33544940c178efb25cd25cd9f",
+      "marker": "result.json",
+      "marker_sha256": "29b6e05724e1f10942bf1a60a39bb46e01977ec3ab48f7b3b0105b7da16d078c",
+      "verified_rpcs": 6421,
+      "sequence": 6442,
+      "complete_pool_comparisons": 38,
+      "complete_positive_profile": true,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false
+    },
+    {
+      "profile": 1,
+      "input_sha256": "e852a8bb24938e08b9adca88d7018228087d4aff4e63c44f177526c8d2239ca0",
+      "marker": "result.json",
+      "marker_sha256": "6610a44b0f872e7393731e3a55a7977c8d6ca8ec69d7033001a08ed5c6112dc4",
+      "verified_rpcs": 6421,
+      "sequence": 6442,
+      "complete_pool_comparisons": 38,
+      "complete_positive_profile": true,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false
+    },
+    {
+      "profile": 2,
+      "input_sha256": "04ace6042e36b1ec1068829130cfef2cd57b4f67937354f2b518528444239247",
+      "marker": "result.json",
+      "marker_sha256": "3868b04bb131b603bc197d87ffc528c4791690911453bfb1102188cd7afd1dd3",
+      "verified_rpcs": 6419,
+      "sequence": 6440,
+      "complete_pool_comparisons": 38,
+      "complete_positive_profile": true,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false
+    }
+  ],
+  "positive_rpcs": 19261,
+  "modeled_mcu_completions": 6150,
+  "complete_positive_matrix": true,
+  "physical_retirement": false,
+  "hardware": false,
+  "qualifies_newer_lock": false
+}

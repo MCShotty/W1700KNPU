@@ -1,5 +1,38 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Predecessor RV32 Positive Matrix Complete
+
+All three genuine terminal receipts passed independent reconstruction on
+lock `82d3f929`, producer `9e0eb8d7`. Profiles V3, V3.1 and V3.1+WED
+completed 6,421, 6,421 and 6,419 RPCs. Each included 38 whole-pool checks,
+two full reset generations and a held CLOSE. All 6,150 MCU completions were
+modeled. This neither qualifies a newer kernel nor proves physical retirement.
+[Verified per-profile result and input hashes](../research/checkpoints/2026-12-03-current-producer/RAW-MATRIX.json).
+
+## 2026-12-03 - Eight Current Archives And Wi-Fi Userspace
+
+The clean RV32 rebuild supplied the NPU APK. Current native recipes reproduced
+five more complete APKs: `iw`, libnl, regulatory DB, libc and libgcc.
+The archive verifier independently reopened eight APKs, checked file contents
+and metadata, then solved the selected seven-package closure offline. Removing
+libnl or libgcc failed for the expected missing dependency. No package was
+installed or script run. [Exact archive pins and readback](../research/checkpoints/2026-12-03-current-producer/PACKAGE-READBACK.json).
+Kernel/radio/world and physical Wi-Fi acceptance are separate.
+
+## 2026-12-03 - Clean RV32 Components And Terminal V3
+
+- Current lock `bef7735e`: a private clean compile reproduced all 21 RV32
+  component ELFs, both host fixtures, the full CODE/DATA and their manifest.
+  Historical output was not visible at the build destination and remained
+  unchanged on readback outside the isolated build. The current native APK
+  built directly from that output is `080df967`, byte-identical on extraction
+  with the missing-DATA control intact. [Provenance](../research/checkpoints/2026-12-03-current-producer/FRESH-RV32.json).
+- Predecessor producer `9e0eb8d7`: V3 returned a real terminal receipt
+  `29b6e057`. All 6,421 caller operations and 38 complete-pool comparisons
+  were independently reconstructed through both generations and the final
+  held CLOSE. The modeled MCU completion is not physical retirement.
+  [Independent terminal readback](../research/checkpoints/2026-12-03-current-producer/RAW-V3-TERMINAL.json).
+
 ## 2026-12-03 - Current Package Readback And First Reset Generation
 
 - Lock `bef7735e`: the current builder reassembled 21 pinned RV32 component

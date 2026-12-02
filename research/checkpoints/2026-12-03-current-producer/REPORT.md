@@ -78,6 +78,13 @@ ACL file blocked packaging; the on-target post-install hook was checked
 as archive data, never executed. The external receipt covers a script-only
 install, not a `wpad-openssl` compilation. [Both package receipts](WIFI-READBACK.json).
 
+The [current native userspace build](userspace_current.py) also reproduced
+the complete `iw`, `libnl-tiny1`, `wireless-regdb`, `libc` and `libgcc1`
+APKs. Independently stripping the newly built AArch64 `iw` and libnl
+reproduced their packaged binaries. The compiled regulatory database
+matched the archive. A network-disabled APK solver resolved seven packages
+and rejected separately omitted libnl and libgcc. It installed nothing.
+
 ## Distribution ABI
 
 OpenWrt's real target configure and UAPI install produced package ABI
@@ -91,8 +98,9 @@ to `022` fixed the third build without raising the cap or modifying its
 predecessors. [Native receipt and failure accounting](ABI-AUDIT.json).
 
 The [selected input set](NATIVE-INPUTS.json) was [independently re-extracted](PACKAGE-READBACK.json)
-by [the packager](seal_current.py). Its source-only preflight reads the three
-real APKs and package ABI; it cannot produce or certify a kernel module.
+by [the packager](seal_current.py). It opened all eight real APKs, checked
+the clean RV32 pair and package ABI, and repeated the seven-package solver
+test. This qualifies neither a running Wi-Fi stack nor a kernel module.
 Its package mode also requires the newly built kernel and radio terminal
 receipts. Small packagers serialize on a private scratch lock.
 
@@ -124,6 +132,16 @@ verified RPCs and 38 full-pool comparisons through both reset generations
 and the final held CLOSE. Its service and one-time Windows holder exited
 successfully. This proves one complete emulated profile, not physical DMA
 retirement or coverage of another lock.
+
+All three [terminal readbacks](RAW-MATRIX.json) subsequently passed in the
+original checkout: 6,421/6,421/6,419 RPCs, 38 complete pool comparisons
+per profile, both 1,025-session generations and the final held CLOSE.
+This is a completed positive workload for producer `9e0eb8d7` on lock
+`82d3f929`. MCU completion remained modeled. To repeat the comparison
+after the normal checkout moves, use [historical_readback.py](historical_readback.py)
+with the same pins. It exposes three historical Git blobs in a private
+read-only filesystem view; its temporary oracle cannot modify existing
+evidence. The direct and private V3.1 readbacks were byte-identical.
 
 The current public firmware feature comparison is separate:
 [actual UBI2 ECN control and queue behavior](../2026-12-03-rv32-ecn/REPORT.md).

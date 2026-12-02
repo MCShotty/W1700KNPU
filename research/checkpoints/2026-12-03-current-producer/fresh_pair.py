@@ -20,11 +20,11 @@ NAMES=['en7581_MT7996_npu_rv32.bin','en7581_MT7996_npu_data.bin']
 sha=lambda b:hashlib.sha256(b).hexdigest()
 
 
-def budget():
+def budget(worker='rv32-build'):
     p.replay.scratch_mount();cap=384<<20
     here=Path(Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
     p.require(os.getpriority(os.PRIO_PROCESS,0)>=19,'Expected a low-priority compile')
-    growth={'rv32-build':p.cgroup_growth(here,cap)}
+    growth={worker:p.cgroup_growth(here,cap)}
     units={f'w1700k-ff3d-full-{n}-a.service':1<<30 for n in ('v3','v31','wed')}
     units['w1700k-2cca-kernel-c.service']=1408<<20
     for unit,limit in units.items():

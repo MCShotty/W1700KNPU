@@ -6,8 +6,8 @@ Use source lock `bef7735e`, checkout `.build/openwrt-ubi2-20261203-2cca`,
 official `a825b1c5` and UBI2 `2cca8e91`. Preserve the checked firmware
 package; the published carrier blob pair has different bytes. The current
 source has not produced a verified project world/FIT. The previous lock's
-three running raw profiles reread the old checkout on exit: do not change
-that checkout or count their results as new-lock results. [Source and PR
+three raw profiles finished and passed their independent terminal checks.
+Do not count them as new-lock results. [Source and PR
 verification](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
 
 Check `w1700k-2cca-kernel-c.service` before starting a build. It used an
@@ -15,9 +15,10 @@ empty output and input pin `f8bce804`; object receipt `94afb895` is not a
 terminal kernel receipt. Keep its source lock and producer helpers fixed.
 The previous two attempts stopped at admission and did not compile.
 [Current producer and replay readback](research/checkpoints/2026-12-03-current-producer/REPORT.md).
-The checked NPU and Wi-Fi scripts APKs reproduced on this lock. Retain
-their distinct receipts; neither the v08 boot notice nor a modeled
-generation-one replay establishes physical readiness or retirement.
+The checked NPU APK reproduced from a clean RV32 compile. The active
+[package readback](research/checkpoints/2026-12-03-current-producer/PACKAGE-READBACK.json)
+covers eight archives and a seven-package offline solve. It is not the
+full selected world; the v08 boot notice does not prove physical readiness.
 
 ## Previous UBI2 Source
 

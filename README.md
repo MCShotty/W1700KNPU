@@ -16,6 +16,13 @@ The [non-OC congestion-marking comparison](research/checkpoints/2026-12-03-rv32-
 keep our checked firmware instead of substituting the carrier's v08 pair.
 The current build recipes also reproduced the checked NPU firmware and Wi-Fi
 scripts APKs, and the four-file `hostapd-common` package passed extraction.
+All 21 RV32 component ELFs, CODE, DATA and the manifest also reproduced
+from a clean compile in the current source tree. Five Wi-Fi userspace and
+runtime APKs reproduced byte-for-byte; the [offline readback](research/checkpoints/2026-12-03-current-producer/PACKAGE-READBACK.json)
+also checked their contents and dependency resolution.
+All three [complete raw firmware profiles](research/checkpoints/2026-12-03-current-producer/RAW-MATRIX.json)
+passed on the preceding lock: 19,261 caller operations and 114 whole-pool
+comparisons under emulation. No router or physical DMA engine was tested.
 
 ## Preceding OpenWrt Sync
 

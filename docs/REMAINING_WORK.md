@@ -7,14 +7,15 @@
    driver objects passed independent comparisons; that is not a final
    kernel or a linked radio. The NPU firmware and Wi-Fi scripts APKs
    reproduced. `hostapd-common`, the package ABI and the installed UAPI
-   headers passed separate readbacks. Verify the `wpad-openssl` daemon,
+   headers passed separate readbacks. Current `iw`, libnl, the regulatory
+   database, libc and libgcc archives also passed. Verify the `wpad-openssl` daemon,
    selected world, LuCI payloads and project FIT. The carrier's r38718 FIT
    is not ours.
-2. Finish and verify the three raw replay transcripts on their original
-   lock `82d3f929`. Bind the current producer to the firmware/caller proof
-   before claiming coverage for the new lock. Initialization and all
-   1,025 sessions of generation one passed on all three. Neither an emulated
-   success nor a held CLOSE establishes physical DMA retirement.
+2. Bind the current producer to its firmware and caller proof before
+   claiming coverage for this lock. The three predecessor transcripts on
+   `82d3f929` passed independent terminal verification: 19,261 raw RPCs and
+   114 whole-pool checks through both generations and CLOSE. Neither
+   an emulated success nor a held CLOSE establishes physical DMA retirement.
 3. Preserve the disconnected board and recovery images. Boot, recovery and
    real-client offload remain separate hardware acceptance steps.
 
@@ -22,9 +23,8 @@
 
 ## Preceding OpenWrt Source
 
-1. Finish all three producer-bound raw RV32 profiles on `9e0eb8d7` and
-   verify their terminal transcripts. All three startup prefixes passed;
-   the 19,261-call host oracle is not a full guest replay.
+1. All three raw RV32 profiles on `9e0eb8d7` are complete. The independent
+   transcript verifier checked all 19,261 calls, not just the host oracle.
 2. Build and verify the selected world/FIT, including the external userspace
    and LuCI payloads. The new radio link and extracted native kmods passed.
    Neither this package check nor OpenWrt's published FIT establishes that
