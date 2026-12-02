@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Current Non-OC Source And RX Queue Fix
+
+`r38712-merged-c3f6c66f87` integrates official `5b668056`, Linux
+6.18.64 and mt76 `0936617d`. Use the carrier's clock selector and
+official PCM default; retain the checked NPU, MLO and LuCI work.
+The earlier eight-module link and 1,371 resolved imports belong to
+`b41596c`. New backports metadata, a complete replay, a packaged FIT and
+hardware acceptance must not be inferred from that result.
+[Current source and evidence](../research/checkpoints/2026-12-02-upstream-refresh/REPORT.md).
+
 ## 2026-12-02 - December Kernel Export Build
 
 Use the synced 6.18.64 source and the independently pinned kernel inputs

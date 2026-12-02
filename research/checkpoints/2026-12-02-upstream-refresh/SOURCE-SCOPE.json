@@ -1,0 +1,39 @@
+{
+  "source_lock_sha256": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+  "compared_linked_set_sha256": "c485f484facd4d5e3b3facd54bb921407bf32d0601b0905b8eb6a08d1e3668fb",
+  "clock_pre": "1d0b97a12f63561110e2904238f671b036933458c569feb046e9ff3859061d7f",
+  "clock_post": "8dbf209b9f743cd400bf3e0ad020216c4655f9438c8d2eee032b52369885f735",
+  "clock_change": "line wrap only",
+  "sources": {
+    "kernel": {
+      "compared_entries": 97581,
+      "parent_stamp": ".prepared_7e6669f1900388e4f0fa152f89b55fe0",
+      "active_stamp": ".prepared_68e4f0dd63bfe39c4f299036b5b3e6ef",
+      "changed_from_december_kernel_input": [
+        "drivers/net/ethernet/airoha/airoha_npu.c",
+        "drivers/clk/clk-en7523.c"
+      ]
+    },
+    "mt76": {
+      "identical_payload_entries": 349,
+      "parent_stamp_key": "520db7f6686d112bb6de6458c1c2e3ad",
+      "active_stamp_key": "fdb1c74cc9038c486ac73390bd38af50",
+      "unchanged_config_stamp": "6664517399ebbbc92a37c5bb081b5c53"
+    },
+    "backports": {
+      "identical_payload_entries": 3132,
+      "parent_stamp_key": "6ef0706c2dbbaa481da4edf2b46e7482",
+      "active_stamp_key": "dee8f7797486fa20cc0e03f0f0000f24",
+      "unchanged_config_stamp": "6664517399ebbbc92a37c5bb081b5c53",
+      "version_label_change": {
+        "path": "compat_version",
+        "old_sha256": "ac88357e59ccef1f9c2d40eaf3b6e41c43fba4ba7833d7a316ae2c216199bd8b",
+        "new_sha256": "f2439ac743d8ad09acb82aef3265b52ad42973a3bd0c70de0741f25035250581"
+      }
+    }
+  },
+  "modules_rebuilt_for_this_lock": false,
+  "world": false,
+  "fit": false,
+  "hardware": false
+}

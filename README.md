@@ -1,5 +1,15 @@
 # W1700K NPU and OpenWrt Workbench
 
+## 2026-12-02 - Upstream Refresh And RX Queue Admission
+
+The current non-OC source is `r38712-merged-c3f6c66f87`, Linux 6.18.64.
+It integrates official OpenWrt through `5b668056` and uses the board fork's
+clock fix. Our NPU, Wi-Fi and LuCI changes remain. The parent revision linked
+eight raw modules after fixing a failed RX queue allocation that prevented
+retry. Neither revision has a newly qualified image.
+[Upstream diff and PR audit](research/checkpoints/2026-12-02-upstream-refresh/REPORT.md) |
+[RX fix and linked modules](research/checkpoints/2026-12-02-rx-event-admission/REPORT.md).
+
 ## 2026-12-02 - December NPU Build
 
 The synced firmware package installs the checked 168-hook pair and rejects

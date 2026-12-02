@@ -1,0 +1,152 @@
+{
+  "board_revision": "r38712-merged-c3f6c66f87",
+  "kernel": "6.18.64",
+  "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
+  "official_carrier_ancestor": "15863887fdd301a59e94bef4ce8f89b09be1d233",
+  "official_integrated": "5b668056892720a8b45c7d329b8718900bfa7ce5",
+  "ubi2": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
+  "recipe": "24fa3c16f1b3691f3fb2a7cf3ef6c4d2444241b2",
+  "feeds": {
+    "luci": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+    "packages": "29ddb79f928677fe7f3b7ddd2a75b280b89ea334",
+    "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+    "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+    "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+  },
+  "release": "ubi2_2026.12.01_r38698-59bcffd57f",
+  "source_export": [
+    {
+      "component": "openwrt",
+      "base": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
+      "tracked_patched_tree": "771595c21b3a11f5f663df086383d62dbcd887dc",
+      "changed_files_verified": 122,
+      "passed": true
+    },
+    {
+      "component": "luci",
+      "base": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+      "tracked_patched_tree": "0d784f90a9ad1021a671f20b442fe5d60b7510da",
+      "changed_files_verified": 5,
+      "passed": true
+    }
+  ],
+  "target_objects": {
+    "seed_sha256": "168cfa00448d7b700d7a2d80b90f4501e5f878f95001bf147be09df2c2e1a31f",
+    "config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "objects": {
+      "drivers/clk/clk-en7523.o": "661b2f684a13a3a78de2b57b6f04decc49339327cb7da2ecc71ebeaf6805cab8",
+      "drivers/net/ethernet/airoha/airoha-eth.o": "4b0ddba8a4e086d23c03e0f65c3fe34718c25a2507989cc50084b9c5880d2a46",
+      "drivers/net/ethernet/airoha/w1700k/provider-main.o": "78578a00baca8b379af27ff6f48b3c683ed139f0068a9ac85348eeb432ec0dc6"
+    },
+    "modpost": false,
+    "image": false,
+    "hardware": false
+  },
+  "source_lock_sha256": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+  "build_config_sha256": "43ecfb6f1aaf79a21bf331c2d4e88775d980c5d5e2a847f89c0f47311b6ec063",
+  "official_commits": 4,
+  "official_changed_files_rename_aware": 21,
+  "official_qualcomm_subtree": {
+    "tree": "69fa162a72af1158fe1303d55e92df4fda849d49",
+    "verified_files_and_modes": 106,
+    "renamed": 10,
+    "modified_in_place": 1
+  },
+  "carrier_series": {
+    "equivalent": 29,
+    "changed": 1
+  },
+  "host_unit_tests": 254,
+  "luci_scripts_parsed": 5,
+  "wifi": {
+    "source_sha256": "e9bdbed02f2072121083130d1de0dc91996c95217550fd5604fcc641d96e6338",
+    "lock_sha256": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+    "prepared_tree": ".build/openwrt-ubi2-20261202-main3863",
+    "cases": 32,
+    "assertions": 1195,
+    "rejected_mutations": 7
+  },
+  "firmware_install": {
+    "source_lock_sha256": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+    "manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "input_files": 276,
+    "host_files": 2,
+    "hooks": 168,
+    "components": 21,
+    "installed": {
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+    },
+    "rejected_missing_data": true,
+    "rebuilt_pair": false,
+    "apk_built": false,
+    "image": false,
+    "hardware": false
+  },
+  "board_dtb_from_source": {
+    "dtb_sha256": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+    "fixed_regions": 5,
+    "pool_bytes": 16777216,
+    "opps_hz": [
+      500000000,
+      550000000,
+      600000000,
+      650000000,
+      700000000,
+      750000000,
+      800000000,
+      850000000,
+      900000000,
+      950000000,
+      1000000000,
+      1050000000,
+      1100000000,
+      1150000000,
+      1200000000
+    ]
+  },
+  "source_scope_sha256": "81d1a1485b6a009b4609799ca261c9927f9ce9781adba687747ad14e88c459a9",
+  "github": {
+    "project_main_at_audit": "b41596c18c004a31ea8a4568cbe04b9e74deb504",
+    "branches": [
+      {
+        "name": "refs/heads/codex/npu-cold-memory-cloud-validation-20260930",
+        "sha": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "main_only": 187,
+        "incoming": 0,
+        "incoming_files": []
+      },
+      {
+        "name": "refs/heads/codex/npu-cold-page-ownership-20261001",
+        "sha": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "main_only": 181,
+        "incoming": 0,
+        "incoming_files": []
+      }
+    ],
+    "pull_requests": [
+      {
+        "number": 2,
+        "state": "closed",
+        "merged_at": "2026-10-01T17:59:55Z",
+        "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "merge": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+        "verified_on_main": true
+      },
+      {
+        "number": 1,
+        "state": "closed",
+        "merged_at": "2026-10-01T00:59:40Z",
+        "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "merge": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+        "verified_on_main": true
+      }
+    ]
+  },
+  "full_link_for_refresh": false,
+  "current_replay": false,
+  "world": false,
+  "fit": false,
+  "hardware": false
+}

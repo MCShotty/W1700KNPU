@@ -1,5 +1,19 @@
 # Remaining W1700K Work
 
+## 2026-12-02 - Upstream Refresh And RX Queue Admission
+
+1. Bind a linked kernel/radio producer to the refreshed `5b668056` source
+   and its new backports version label. The eight-module result is from
+   parent `b41596c`; the corrected queue allocation is retained.
+2. Complete a three-profile RV32 replay on that producer, then build and
+   verify the world, packaged modules, checked firmware pair and selected
+   FIT device tree. Older interrupted or sealed runs are not substitutes.
+3. Physical DMA drain/retirement, cold boot/recovery and real-client
+   Wi-Fi/offload remain untested on this build. Keep the board disconnected.
+   Both project topic branches are already merged.
+
+[Current source diff and verification](../research/checkpoints/2026-12-02-upstream-refresh/REPORT.md).
+
 ## 2026-12-02 - Finish The December Module Link
 
 1. Observe the already admitted December kernel build and verify its own

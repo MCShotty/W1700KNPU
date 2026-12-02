@@ -1,5 +1,23 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - RX Admission, Upstream Refresh And Branch Audit
+
+- Commit `b41596c` moved the CPU ledger allocation before RX-event
+  publication. Parent kernel and radio B finished. Eight raw 6.18.64
+  modules and 1,371 imports were checked on that lock; no FIT or board.
+- Integrated official OpenWrt through `5b668056` over UBI2 `c3f6c66f`.
+  Replaced our USB/PCIe selector patch with the carrier's implementation.
+  Official generic config now supplies the recipe's PCM default. The
+  checked NPU, stock clocks and project Wi-Fi/UI changes remain.
+- Final source replay checked 122 OpenWrt and five LuCI pins. Three ARM64
+  objects compiled, the board DTB matched, and 254 host tests plus 32 MLO
+  cases passed. Only the backports version label differed in wireless inputs.
+- Both GitHub topic branches had empty incoming diffs; both PR merge
+  commits are ancestors of main. The refreshed revision still requires
+  its own linked release inputs, replay, world/FIT and physical tests.
+  [Upstream and verification](../research/checkpoints/2026-12-02-upstream-refresh/REPORT.md);
+  [parent module receipts](../research/checkpoints/2026-12-02-rx-event-admission/REPORT.md).
+
 ## 2026-12-02 - Checked Package Install And December Kernel Build
 
 - Tested the synced OpenWrt MT7996 firmware install rule. The installed

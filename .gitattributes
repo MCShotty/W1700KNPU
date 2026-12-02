@@ -1,2 +1,4 @@
 # A unified-diff context marker precedes the kernel's original tab indentation.
 firmware/overlay/openwrt/target/linux/airoha/patches-*/*.patch whitespace=-space-before-tab
+# The cumulative diff also contains diffs of upstream patches, including blank context markers.
+firmware/patches/openwrt.patch whitespace=-space-before-tab,-blank-at-eol

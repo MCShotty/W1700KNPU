@@ -1,5 +1,16 @@
 # W1700KNPU Workspace
 
+## 2026-12-02 - Upstream Refresh And RX Queue Admission
+
+Use the current lock-selected `.build/openwrt-ubi2-20261202-main3863`.
+The directory names the board build; official source also includes the
+subsequent Qualcomm-only `5b668056` update.
+The dated checkpoints below refer to older locks. The original December
+kernel and radio B finished; do not restart them or present their raw
+modules as built for this revision. Preserve the pre-boost profile and
+use the carrier's clock fix and official default-off PCM setting.
+[Current inputs, validation and next gates](research/checkpoints/2026-12-02-upstream-refresh/REPORT.md).
+
 ## 2026-12-02 - Observe The December Kernel Build
 
 Check `w1700k-december-kernel-a.service`, invocation `2db2b735`, before

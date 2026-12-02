@@ -11,10 +11,14 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools'))
+from build_firmware import selected_build
+
 RELATIVE = 'package/network/services/hostapd/files/hostapd.uc'
-SOURCE = ROOT / '.build/openwrt' / RELATIVE
+LEGACY_BUILD = ROOT / '.build/openwrt'
 UCODE = ROOT / '.build/openwrt/staging_dir/hostpkg/bin/ucode'
 LOCK = ROOT / 'firmware/source-lock.json'
 OUT = ROOT / 'research/checkpoints/2026-09-07-wifi-transitions/transaction-tests.json'
@@ -384,7 +388,9 @@ def main():
     parser.add_argument('--require-source-lock', action='store_true')
     parser.add_argument('--expect-source-sha')
     args = parser.parse_args()
-    source_bytes = SOURCE.read_bytes()
+    build = selected_build(ROOT) if args.require_source_lock else LEGACY_BUILD
+    source_file = build / RELATIVE
+    source_bytes = source_file.read_bytes()
     source_hash = sha(source_bytes)
     source = source_bytes.decode()
     lock_bytes = LOCK.read_bytes()
@@ -423,11 +429,12 @@ def main():
         killed[name] = [row['name'] for row in mutant_rows if not row['passed']]
         assert killed[name], f'Surviving mutant: {name}'
     # A changing parent checkout is not silently certified against an old lock.
-    assert SOURCE.read_bytes() == source_bytes, 'Source changed during run; rerun after parent edit'
+    assert source_file.read_bytes() == source_bytes, 'Source changed during run; rerun after parent edit'
     assert LOCK.read_bytes() == lock_bytes, 'Source lock changed during run; rerun after parent edit'
     receipt = dict(
         scope='Actual native-ucode helper execution with modeled framework/driver I/O; no router/client proof',
-        source_path=RELATIVE, source_sha256=source_hash,
+        source_path=RELATIVE, prepared_tree=str(build.relative_to(ROOT)),
+        source_sha256=source_hash,
         source_lock_sha256=sha(lock_bytes), source_lock_expected_sha256=matches[0],
         source_lock_matches=lock_matches, source_lock_required=args.require_source_lock,
         harness_sha256=sha(Path(__file__).read_bytes()), ucode_sha256=sha(UCODE.read_bytes()),
