@@ -1,0 +1,314 @@
+{
+  "source": {
+    "parent": "10308e8d63dbd90810e3cb15e1d3698365d5aa7b",
+    "old_carrier": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
+    "new_carrier": "ff3d7f0d5d02557c8fc15d4eda524de1f5f31bdf",
+    "official": "9fdf81defe107103244874a1fda6f8c7ed5070e1",
+    "patched_trees": [
+      "cc05e444afada1f017ab4aad520fd004a1a22600",
+      "64ba6b9ee72d2717a012808924b695cc660dabbd"
+    ],
+    "changed_between_patched_trees": [
+      "package/kernel/mt76/patches/0007-wifi-mt76-mt7996-bypass-NPU-for-5GHz-when-6GHz-active.patch"
+    ],
+    "teardown_overlay": {
+      "path": "package/kernel/mt76/patches/900-w1700k-integrated-npu.patch",
+      "before": "6cddf27d2254bf0adcff48345d10931572051c2ac76dba1b96bd7ce0dffa5ad1",
+      "after": "486a2f76c4484cae323ba354fdc644243cac6bc533285902ab2cfe14feb0d396"
+    },
+    "official_files_inherited": 25,
+    "official_deletions_inherited": 10,
+    "retained_openwrt": 101,
+    "retained_luci": 5,
+    "hashes": {
+      "firmware/patches/openwrt.patch": "76fe90dcae1d54be8b38ab9569f18bdf3c9617009a7e5c85d886a522bdfaf85e",
+      "firmware/source-lock.json": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+      "firmware/build.config": "5fd167d9d3bd9ea8f5dae3e26340da60840f2fd27ad01b93a28c3ca4890f6ee8",
+      "firmware/overlay/openwrt/version": "cacaea24cd131403d946c9e5f8f842f0908ebcee7f26906d4d03ca939032c1e8"
+    }
+  },
+  "version": "r38717-merged-ff3d7f0d5d",
+  "checked_upstream_utc": "2026-12-02T16:58:40Z",
+  "upstream": {
+    "new_carrier_patch": "fb6f7cf968cfcd1b460a095ec2895514e052ee45",
+    "unchanged_carrier_patches": 30,
+    "official_ancestor": "9fdf81defe107103244874a1fda6f8c7ed5070e1",
+    "builder": "b110c93e3702ad4c5ce05293198f34715296b4ac",
+    "last_published_ubi2": "ubi2_2026.12.01_r38698-59bcffd57f",
+    "kernel": "6.18.64",
+    "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
+    "feeds": {
+      "luci": "48f93bd9beb6060f9950b261e494f16f572e1a2b",
+      "packages": "d9e0d5664244ee3743b0b588f90c56ff3ff1c2ed",
+      "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+      "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+      "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+    }
+  },
+  "official_published_fit": {
+    "image": "db9d2bcf1b0436faa49204bb98552150e0384d666fc67d2aec0e10009f46a1cd",
+    "selected": {
+      "name": "config-1",
+      "kernel": "kernel-1",
+      "fdt": "fdt-1",
+      "rootfs": "rootfs-1"
+    },
+    "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+    "compatible": "gemtek,w1700k-ubi airoha,an7581 airoha,en7581",
+    "kernel": "6.18.64",
+    "modules": {
+      "mt76": {
+        "sha256": "3b5094f9af356a7cc93ca88a2bed897108f629f771689f4dd91123c152ffee30",
+        "info": [
+          "depends=mac80211,cfg80211",
+          "vermagic=6.18.64 SMP mod_unload aarch64"
+        ],
+        "defined": {
+          "mt76_npu_alloc_queue_mem": false,
+          "mt76_npu_init": true,
+          "mt76_npu_net_setup_tc": true,
+          "mt76_npu_rx_poll": true,
+          "mt76_npu_rx_queue_init": true
+        }
+      },
+      "mt7996e": {
+        "sha256": "1187e9685df1d2dfd82a7a18d14ba1a6d07438997dd627c83eeb4f0b0ce82280",
+        "info": [
+          "depends=mt76,mac80211,cfg80211,mt76-connac-lib,hwmon",
+          "vermagic=6.18.64 SMP mod_unload aarch64"
+        ],
+        "defined": {
+          "mt7996_npu_hw_init": true,
+          "mt7996_npu_hw_stop": true,
+          "mt7996_npu_rro_reset_join": false,
+          "mt7996_npu_rx_queues_init": true
+        }
+      }
+    },
+    "npu_status": "okay",
+    "npu_memory": [
+      "binary",
+      "pkt",
+      "tx-pkt",
+      "tx-bufid",
+      "ba"
+    ],
+    "txbufid": "0 90c00000 0 6800",
+    "firmware_pair": {
+      "rv32": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+      "data": "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1"
+    },
+    "previous_official_sha256": "e1bad20951e99ac91d40f1e4c6db9c71dc760b3a206a7ca0a920e57efe098587",
+    "modules_identical": {
+      "mt76": true,
+      "mt7996e": true
+    },
+    "hardware": false,
+    "revision": "r38668-83fbea0d3a",
+    "stable_release": "25.12.6",
+    "stable_airoha_target": false
+  },
+  "verified_exports": [
+    {
+      "component": "openwrt",
+      "base": "ff3d7f0d5d02557c8fc15d4eda524de1f5f31bdf",
+      "tracked_patched_tree": "64ba6b9ee72d2717a012808924b695cc660dabbd",
+      "changed_files_verified": 101,
+      "passed": true
+    },
+    {
+      "component": "luci",
+      "base": "48f93bd9beb6060f9950b261e494f16f572e1a2b",
+      "tracked_patched_tree": "e078bffcc8dfc631493358ff7ce537e55653c3ea",
+      "changed_files_verified": 5,
+      "passed": true
+    }
+  ],
+  "source_trees": {
+    "kernel": {
+      "before": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 97582,
+        "sha256": "0636c6ff049dade1d40144c34f5bb564572d1301f80bc58d02f7d54afb15c925"
+      },
+      "after": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 97582,
+        "sha256": "7f21839c7cf989a410b80de0d6440919a192b7ba9e9267944183caf457b3feb5"
+      },
+      "changed_paths": [
+        ".prepared_8b4513d3b73e3012c2bbbea61e449657",
+        ".prepared_adbf05ee080c3c0dc11946095e899dd7"
+      ]
+    },
+    "backports": {
+      "before": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3134,
+        "sha256": "4f6b38049992fa6137235bcef87b715b39e119d5d26a1793b876b9c2e64728f3"
+      },
+      "after": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3134,
+        "sha256": "3fedbcaa1432c19a231bb36169d5b6cc80878cad419681dd289b205566df1f9c"
+      },
+      "changed_paths": [
+        ".prepared_75c46d74d613296ac4ee7136afe3941a_6664517399ebbbc92a37c5bb081b5c53",
+        ".prepared_cbf30d96eb328d393716bf476b82c9cf_6664517399ebbbc92a37c5bb081b5c53",
+        "compat_version"
+      ]
+    },
+    "mt76": {
+      "before": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 351,
+        "sha256": "a6d4d1b7fc5dd43de1ca53980ac65c2ac9a9f2ff745ad0bfa90c8ece6d8ddffb"
+      },
+      "after": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 350,
+        "sha256": "831bef6968d19afa23b49c32bcf3a84e6b1f40b751ec8c9fd1f256f983970095"
+      },
+      "changed_paths": [
+        ".prepared_af2850697420b321e2f44884151020c3_6664517399ebbbc92a37c5bb081b5c53",
+        ".prepared_af2850697420b321e2f44884151020c3_6664517399ebbbc92a37c5bb081b5c53_check",
+        ".prepared_b2dbeefa62a1ff92a953fa883146f867_6664517399ebbbc92a37c5bb081b5c53",
+        ".prepared_b2dbeefa62a1ff92a953fa883146f867_6664517399ebbbc92a37c5bb081b5c53_check",
+        "mt7996/init.c",
+        "mt7996/init.c.orig",
+        "mt7996/main.c",
+        "mt7996/main.c.orig",
+        "mt7996/mmio.c",
+        "mt7996/mt7996.h",
+        "mt7996/mt7996.h.orig"
+      ]
+    }
+  },
+  "source_comparison_sha256": "5fcd72445ef4f910b5e0f17f32e6a8f5a7d9e99f1907aa88a0452b5d61b4a062",
+  "board_dtb": {
+    "sha256": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+    "opp_hz": [
+      500000000,
+      550000000,
+      600000000,
+      650000000,
+      700000000,
+      750000000,
+      800000000,
+      850000000,
+      900000000,
+      950000000,
+      1000000000,
+      1050000000,
+      1100000000,
+      1150000000,
+      1200000000
+    ],
+    "coherent_pool_bytes": 16777216
+  },
+  "seed": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+  "kernel_config": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+  "aarch64_cross_check": {
+    "objects": {
+      "main": "dcdb3bdd2c9074a12c51b11338ac488085133d9c08d72103e8aeb700c320a436",
+      "init": "b6123454bff613f88f03003575719cf2c8bbe42abc2770aed47a044be91bbaea",
+      "mmio": "7e395aeb76b947b11a25837a3e186d0136821d639a481db99504601802917bac"
+    },
+    "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+    "checked_kernel_receipt": "bb9546e53c2f4c0e8a7c0d7707e82f26a7da5944c0eeef030204c0f6eeed572b",
+    "same_lock_kernel": false,
+    "required_imports": [
+      "nf_flow_table_cleanup",
+      "ieee80211_iterate_interfaces"
+    ],
+    "world": false,
+    "hardware": false
+  },
+  "modeled_bypass": {
+    "source_sha256": "96c190ca17b13ea0761a88aaea421486dd969cc393d44f0bd522b90a60b0bdcd",
+    "matrices": [
+      {
+        "netfilter": 0,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 0,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      }
+    ],
+    "rejected": [
+      "default",
+      "stale",
+      "wrong-band",
+      "no-cleanup"
+    ],
+    "kernel_services_modeled": true,
+    "throughput_measured": false,
+    "hardware": false
+  },
+  "test_results": {
+    "host": 292,
+    "luci_scripts": 5,
+    "mlo_cases": 32,
+    "mlo_assertions": 1195,
+    "mlo_negative_controls": 7
+  },
+  "project": {
+    "diff_base": "10308e8d63dbd90810e3cb15e1d3698365d5aa7b",
+    "branches": {
+      "codex/npu-cold-memory-cloud-validation-20260930": {
+        "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "main_only_commits": 192,
+        "incoming_commits": 0,
+        "incoming_paths": []
+      },
+      "codex/npu-cold-page-ownership-20261001": {
+        "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "main_only_commits": 186,
+        "incoming_commits": 0,
+        "incoming_paths": []
+      }
+    },
+    "prs": [
+      {
+        "number": 2,
+        "state": "closed",
+        "base": "main",
+        "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "merge_commit": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+        "merged_at": "2026-10-01T17:59:55Z"
+      },
+      {
+        "number": 1,
+        "state": "closed",
+        "base": "main",
+        "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "merge_commit": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+        "merged_at": "2026-10-01T00:59:40Z"
+      }
+    ],
+    "open_prs": 0
+  },
+  "full_image": false,
+  "hardware": false
+}

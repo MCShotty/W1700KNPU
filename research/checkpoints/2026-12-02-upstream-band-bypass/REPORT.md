@@ -1,0 +1,78 @@
+# W1700K UBI2 rebase and project merge audit
+
+**Source:** `r38717-merged-ff3d7f0d5d`, lock `82d3f929`. This is the project's non-OC
+board snapshot, not an official release or a boot-tested image. The exact source, tests,
+public FIT readback and branch identities are in [EVIDENCE.json](EVIDENCE.json).
+
+## Upstream decisions
+
+- [Official OpenWrt](https://github.com/openwrt/openwrt/tree/9fdf81defe107103244874a1fda6f8c7ed5070e1)
+  remained at `9fdf81de`, Linux 6.18.64. The official package still selects
+  mt76 `0936617d`; the separate mt76 development head is not the firmware package.
+- The [UBI2 carrier](https://github.com/OpenWRT-fanboy/OpenW1700k/tree/ff3d7f0d5d02557c8fc15d4eda524de1f5f31bdf)
+  rebased onto that official commit. A range-diff pairs all 30 old carrier patches
+  and identifies [one new MT7996 fix](https://github.com/OpenWRT-fanboy/OpenW1700k/commit/fb6f7cf968cfcd1b460a095ec2895514e052ee45).
+  Eligible 5 GHz forwarding now falls back to host DMA by default when 5 and 6 GHz
+  stations coexist. The state uses single-copy reads/writes; transitions clean flow
+  entries for eligible interfaces enumerated by mac80211 instead of caching netdev
+  references per band. WED and other bands keep their forwarding paths. This is not
+  a general offload disable, a measured speedup or a DMA-retirement witness.
+- The [builder](https://github.com/w1700k/builds/compare/b110c93e3702ad4c5ce05293198f34715296b4ac...24fa3c16f1b3691f3fb2a7cf3ef6c4d2444241b2)
+  moved back one commit, dropping only its temporary PCM overrides. The official
+  kernel already supplies the default-off setting. Refreshed
+  [packages](https://github.com/openwrt/packages/compare/3d60cb11768eb1a5c1a4b508f82f7f5187582a01...d9e0d5664244ee3743b0b588f90c56ff3ff1c2ed)
+  and [LuCI](https://github.com/openwrt/luci/compare/12a630342bcd0ee5bdc16607f8a53d5b7d4acd83...48f93bd9beb6060f9950b261e494f16f572e1a2b)
+  update adguardhome, openthread-br and luci-app-pbr; none is selected. Routing,
+  telephony and video were already current. The latest published UBI2 image at
+  this cutoff is still [December 1](https://github.com/w1700k/builds/releases/tag/ubi2_2026.12.01_r38698-59bcffd57f);
+  the kernel73/kernel74 releases are separate tracks.
+- The new [official Gemtek image](https://downloads.openwrt.org/snapshots/targets/airoha/an7581/)
+  is `r38668-83fbea0d3a`, FIT SHA256 `db9d2bcf`. Its published profile, checksum
+  and downloaded bytes agree. Extracting the selected W1700K DTB/rootfs shows
+  the raw NPU firmware pair, `mt76.ko` and `mt7996e.ko` are byte-identical to the
+  [previously inspected official image](../2026-12-02-openwrt-upgrade/REPORT.md).
+  Official includes NPU queue, RX polling, TC and hardware initialization; it does
+  not supply our checked RRO reset/join or our sixth coherent DMA reservation.
+  Stable [25.12.6](https://downloads.openwrt.org/releases/25.12.6/targets/) still has
+  no Airoha target. The relevant comparison is snapshot to snapshot.
+
+## What the merge actually changed
+
+[Rebuild the export](rebase_export.py) with a Git object store containing the two
+carrier histories. A temporary index verified 25 official file contents/modes and
+10 deletions before removing their duplicate local patch hunks. The two **tracked
+OpenWrt trees** then differ only at the new carrier bypass patch. The separate
+project overlay needed a real port: native mt76 preparation initially rejected the
+teardown hunk because the upstream netdev cache no longer exists. We removed only
+its obsolete release loop and refreshed the struct context. The final integrated
+patch applies without fuzz; the complete checked shutdown routine is unchanged
+and still runs before freeing the device.
+
+Fresh source replay verified 101 OpenWrt and five LuCI export pins. Native defconfig
+reproduced the tracked board selections. Relative to the predecessor, the kernel's
+97,582-entry byte/mode/owner/symlink inventory changes only one empty preparation
+stamp name. Backports changes its revision label and stamp. mt76 changes four
+actual source files (`init.c`, `main.c`, `mmio.c`, `mt7996.h`), plus patch backup
+and stamp files. The kernel config seed and final olddefconfig match; the symbolized
+board DTB is byte-identical, retains 15 stock OPPs up to 1.2 GHz and the 16 MiB pool.
+
+[Actual driver function tests](verify_bypass.py) exercised 560 cases with modeled
+kernel services across four netfilter/WED configurations; four incorrect variants
+failed. All three changed translation units compiled as AArch64 objects with
+the OpenWrt package flags against an explicitly identified prior kernel. This
+object check is not a same-lock radio link. All five retained LuCI scripts parsed;
+the hostapd MLO suite passed 32 cases, 1,195 checks and seven negative variants.
+
+## Project branches and PRs
+
+At project head `10308e8`, the live and local heads for
+`codex/npu-cold-memory-cloud-validation-20260930` and
+`codex/npu-cold-page-ownership-20261001` both had zero incoming commits and
+zero incoming files. GitHub [PR #1](https://github.com/MCShotty/W1700KNPU/pull/1)
+and [PR #2](https://github.com/MCShotty/W1700KNPU/pull/2) are merged into main.
+Both head and merge commits were verified as ancestors, and GitHub returned no
+open PRs. No empty merge, force-push or topic branch removal is required.
+
+No router was contacted, no Wi-Fi association was changed and no private device
+files were exported. A qualified module/package producer, complete three-profile
+firmware replay, selected world/FIT, and board/client acceptance are separate gates.

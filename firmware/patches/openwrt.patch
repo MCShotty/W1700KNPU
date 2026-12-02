@@ -1,100 +1,5 @@
-diff --git a/package/boot/uboot-sunxi/Makefile b/package/boot/uboot-sunxi/Makefile
-index e2e52fc098769170af0b51f8acd77457030f3ed2..bc5e00021ae5334245e7095f641faf0e3b964345 100644
---- a/package/boot/uboot-sunxi/Makefile
-+++ b/package/boot/uboot-sunxi/Makefile
-@@ -11,4 +11,4 @@ include $(INCLUDE_DIR)/kernel.mk
-
--PKG_VERSION:=2026.04
--PKG_HASH:=ac7c04b8b7004923b00a4e5d6699c5df4d21233bac9fda690d8cfbc209fff2fd
-+PKG_VERSION:=2026.10
-+PKG_HASH:=3f856da3cbbc93af51ff95fde18588a348b4a26723b01d9841e999d988481015
-
-diff --git a/package/boot/uboot-sunxi/patches/062-A20-improve-gmac-upload.patch b/package/boot/uboot-sunxi/patches/062-A20-improve-gmac-upload.patch
-index 3c79ff3de487cbf6722ba45e5d3cf1a9c53248b3..be0e8016673c206751072dd9f31893fbfc6a7d6b 100644
---- a/package/boot/uboot-sunxi/patches/062-A20-improve-gmac-upload.patch
-+++ b/package/boot/uboot-sunxi/patches/062-A20-improve-gmac-upload.patch
-@@ -4,3 +4,3 @@
- +++ b/configs/A20-OLinuXino-Lime2_defconfig
--@@ -24,6 +24,7 @@ CONFIG_ETH_DESIGNWARE=y
-+@@ -22,6 +22,7 @@ CONFIG_ETH_DESIGNWARE=y
-  CONFIG_RGMII=y
-@@ -9,4 +9,4 @@
- +CONFIG_GMAC_TX_DELAY=1
-+ CONFIG_PHY_REALTEK=y
-+ CONFIG_RTL8211X_PHY_FORCE_MASTER=y
-  CONFIG_AXP_ALDO3_VOLT=2800
-- CONFIG_AXP_ALDO3_VOLT_SLOPE_08=y
-- CONFIG_AXP_ALDO3_INRUSH_QUIRK=y
-diff --git a/package/boot/uboot-sunxi/patches/200-mkimage-check-environment-for-dtc-binary-location.patch b/package/boot/uboot-sunxi/patches/200-mkimage-check-environment-for-dtc-binary-location.patch
-index 7cda88ba567ac4e580a562abc3e41cdfcb1be82a..496eb463a3e3b051eeea096b9e1c6a29323792e2 100644
---- a/package/boot/uboot-sunxi/patches/200-mkimage-check-environment-for-dtc-binary-location.patch
-+++ b/package/boot/uboot-sunxi/patches/200-mkimage-check-environment-for-dtc-binary-location.patch
-@@ -19,3 +19,3 @@ Cc: Simon Glass <sjg@chromium.org>
- +++ b/tools/fit_image.c
--@@ -1029,9 +1029,14 @@ static int fit_handle_file(struct image_
-+@@ -1114,9 +1114,14 @@ static int fit_handle_file(struct image_
-  		}
-diff --git a/package/boot/uboot-sunxi/patches/400-net-add-ICPlus-PHY-driver.patch b/package/boot/uboot-sunxi/patches/400-net-add-ICPlus-PHY-driver.patch
-index c889a795ea16b757b5f0b555d531d89297086d37..64bbbb71dee2f5f27cc3fb863dbac3d5d3958002 100644
---- a/package/boot/uboot-sunxi/patches/400-net-add-ICPlus-PHY-driver.patch
-+++ b/package/boot/uboot-sunxi/patches/400-net-add-ICPlus-PHY-driver.patch
-@@ -19,3 +19,3 @@ Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
- +++ b/drivers/net/phy/Kconfig
--@@ -174,6 +174,9 @@ config PHY_DAVICOM
-+@@ -175,6 +175,9 @@ config PHY_DAVICOM
-  config PHY_ET1011C
-diff --git a/package/boot/uboot-sunxi/patches/403-sunxi-add-support-for-UART5-in-Port-E-group-on-T113.patch b/package/boot/uboot-sunxi/patches/403-sunxi-add-support-for-UART5-in-Port-E-group-on-T113.patch
-index 892ee76fc5870bf1ec8843320f30a33f71a6854c..7b5367d9dd602e626ebe07b1ac1b2a24f341fb52 100644
---- a/package/boot/uboot-sunxi/patches/403-sunxi-add-support-for-UART5-in-Port-E-group-on-T113.patch
-+++ b/package/boot/uboot-sunxi/patches/403-sunxi-add-support-for-UART5-in-Port-E-group-on-T113.patch
-@@ -39,3 +39,3 @@ Signed-off-by: Zoltan HERPAI <wigyori@uid0.hu>
- +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
--@@ -615,6 +615,7 @@ static const struct sunxi_pinctrl_functi
-+@@ -616,6 +616,7 @@ static const struct sunxi_pinctrl_functi
-  	{ "uart1",	2 },	/* PG6-PG7 */
-diff --git a/package/boot/uboot-sunxi/patches/405-sunxi-add-support-for-UART3-on-PE-pins.patch b/package/boot/uboot-sunxi/patches/405-sunxi-add-support-for-UART3-on-PE-pins.patch
-index f4941d9cdc58e614b46dc612d0df4dddc16466b5..0dd410607b4f515865de117a660f96345dc631c7 100644
---- a/package/boot/uboot-sunxi/patches/405-sunxi-add-support-for-UART3-on-PE-pins.patch
-+++ b/package/boot/uboot-sunxi/patches/405-sunxi-add-support-for-UART3-on-PE-pins.patch
-@@ -20,5 +20,5 @@ Signed-off-by: Zoltan HERPAI <wigyori@uid0.hu>
- +++ b/arch/arm/mach-sunxi/Kconfig
--@@ -899,6 +899,12 @@ config UART0_PORT_F
-- 	at the same time, the system can be only booted in the FEL mode.
-- 	Only enable this if you really know what you are doing.
-+@@ -912,6 +912,12 @@ config UART0_PORT_F
-+ 	  at the same time, the system can be only booted in the FEL mode.
-+ 	  Only enable this if you really know what you are doing.
-  
-@@ -32,3 +32,3 @@ Signed-off-by: Zoltan HERPAI <wigyori@uid0.hu>
-  	bool "Enable workarounds for booting old kernels"
-- 	---help---
-+ 	help
- --- a/arch/arm/mach-sunxi/board.c
-@@ -77,3 +77,3 @@ Signed-off-by: Zoltan HERPAI <wigyori@uid0.hu>
- +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
--@@ -614,7 +614,11 @@ static const struct sunxi_pinctrl_functi
-+@@ -615,7 +615,11 @@ static const struct sunxi_pinctrl_functi
-  #endif
-diff --git a/package/boot/uboot-sunxi/patches/409-sunxi-r528-d1-t113-add-SDC2-pinmux-on-PC2-7-pins.patch b/package/boot/uboot-sunxi/patches/409-sunxi-r528-d1-t113-add-SDC2-pinmux-on-PC2-7-pins.patch
-index 9d54ae99106bbac457b4239adbe915c9b933a1e6..78c1ef0967cd00b1e29dae1d8000a81a331b1a9d 100644
---- a/package/boot/uboot-sunxi/patches/409-sunxi-r528-d1-t113-add-SDC2-pinmux-on-PC2-7-pins.patch
-+++ b/package/boot/uboot-sunxi/patches/409-sunxi-r528-d1-t113-add-SDC2-pinmux-on-PC2-7-pins.patch
-@@ -12,3 +12,3 @@ Signed-off-by: Zoltan HERPAI <wigyori@uid0.hu>
- +++ b/board/sunxi/board.c
--@@ -428,6 +428,13 @@ static void mmc_pinmux_setup(int sdc)
-+@@ -427,6 +427,13 @@ static void mmc_pinmux_setup(int sdc)
-  		sunxi_gpio_set_cfgpin(SUNXI_GPC(24), SUNXI_GPC_SDC2);
-diff --git a/package/boot/uboot-sunxi/patches/410-sunxi-support-console-on-uart4-pd.patch b/package/boot/uboot-sunxi/patches/410-sunxi-support-console-on-uart4-pd.patch
-index 6a354d878aefc70fdddc546060fbf634304c2489..5a6b202ad747848704ae152d345ca9140af44ee9 100644
---- a/package/boot/uboot-sunxi/patches/410-sunxi-support-console-on-uart4-pd.patch
-+++ b/package/boot/uboot-sunxi/patches/410-sunxi-support-console-on-uart4-pd.patch
-@@ -15,3 +15,3 @@
- +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
--@@ -619,6 +619,7 @@ static const struct sunxi_pinctrl_functi
-+@@ -620,6 +620,7 @@ static const struct sunxi_pinctrl_functi
-  #else
 diff --git a/package/firmware/linux-firmware/Makefile b/package/firmware/linux-firmware/Makefile
-index 92465627..3b3c9e75 100644
+index 9246562..3b3c9e7 100644
 --- a/package/firmware/linux-firmware/Makefile
 +++ b/package/firmware/linux-firmware/Makefile
 @@ -17,6 +17,11 @@ PKG_HASH:=2cabe10253005f55bf4bbc0ebb25c0964d66f7c4121ffa47853ff1e70ea1aa54
@@ -110,7 +15,7 @@ index 92465627..3b3c9e75 100644
  
  include $(INCLUDE_DIR)/package.mk
 diff --git a/package/firmware/linux-firmware/airoha.mk b/package/firmware/linux-firmware/airoha.mk
-index 7e6c919a..4e173735 100644
+index 7e6c919..4e17373 100644
 --- a/package/firmware/linux-firmware/airoha.mk
 +++ b/package/firmware/linux-firmware/airoha.mk
 @@ -33,8 +33,9 @@ Package/airoha-en7581-mt7996-npu-firmware = $(call Package/firmware-default,Airo
@@ -126,7 +31,7 @@ index 7e6c919a..4e173735 100644
  endef
  
 diff --git a/package/kernel/mt76/Makefile b/package/kernel/mt76/Makefile
-index 3fcd4c99..aea85174 100644
+index 3fcd4c9..aea8517 100644
 --- a/package/kernel/mt76/Makefile
 +++ b/package/kernel/mt76/Makefile
 @@ -17,6 +17,7 @@ PKG_USE_NINJA:=0
@@ -172,7 +77,7 @@ index 3fcd4c99..aea85174 100644
  endif
  ifdef CONFIG_PACKAGE_kmod-mt7925-common
 diff --git a/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh b/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh
-index 65629ce2..c7db4e34 100755
+index 65629ce..c7db4e3 100755
 --- a/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh
 +++ b/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh
 @@ -29,6 +29,35 @@ const mesh_param_list = [
@@ -357,7 +262,7 @@ index 65629ce2..c7db4e34 100755
  	if (length(supplicant_data) > 0)
  		supplicant.start(data);
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-device.json b/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-device.json
-index 7870a27c..2ff0e89e 100644
+index 7870a27..2ff0e89 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-device.json
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-device.json
 @@ -88,7 +88,7 @@
@@ -430,7 +335,7 @@ index 7870a27c..2ff0e89e 100644
  			"description": "Index of the phy radio (for multi-radio PHYs)",
  			"type": "number",
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-iface.json b/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-iface.json
-index 6f8c59ff..4a1cff65 100644
+index 6f8c59f..4a1cff6 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-iface.json
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/schema/wireless.wifi-iface.json
 @@ -163,10 +163,7 @@
@@ -592,7 +497,7 @@ index 6f8c59ff..4a1cff65 100644
  		}
  	}
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
-index 755b1826..51e2fe1d 100644
+index 755b182..51e2fe1 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
 @@ -4,136 +4,11 @@ import * as libuci from 'uci';
@@ -1136,7 +1041,7 @@ index 755b1826..51e2fe1d 100644
 -	return false;
 -};
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/common.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/common.uc
-index e477b1f4..a59f7649 100644
+index e477b1f..a59f764 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/common.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/common.uc
 @@ -182,14 +182,6 @@ export function flush_config() {
@@ -1155,7 +1060,7 @@ index e477b1f4..a59f7649 100644
  	config_data = '';
  	network_data = '';
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
-index 5d53e954..fdbd3ce6 100644
+index 5d53e95..fdbd3ce 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
 @@ -10,13 +10,438 @@ import * as iface from 'wifi.iface';
@@ -1743,7 +1648,7 @@ index 5d53e954..fdbd3ce6 100644
  	}
  
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc
-index b9291f33..491c41aa 100644
+index b9291f3..491c41a 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc
 @@ -3,96 +3,7 @@
@@ -1947,7 +1852,7 @@ index b9291f33..491c41aa 100644
 +	log(`Preparing interface: ${data.ifname} with MAC: ${data.macaddr}`);
  };
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/netifd.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/netifd.uc
-index 022979f1..5a4a9faf 100644
+index 022979f..5a4a9fa 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/netifd.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/netifd.uc
 @@ -47,8 +47,3 @@ export function setup_failed(reason) {
@@ -1960,7 +1865,7 @@ index 022979f1..5a4a9faf 100644
 -	notify(CMD_SET_DATA, { interface }, { error: reason });
 -};
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/supplicant.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/supplicant.uc
-index fae89756..87f8dcf6 100644
+index fae8975..87f8dcf 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/supplicant.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/supplicant.uc
 @@ -60,42 +60,13 @@ export function ratelist(rates) {
@@ -2076,7 +1981,7 @@ index fae89756..87f8dcf6 100644
  		config: file_name,
  		'4addr': !!interface.config.wds,
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/validate.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/validate.uc
-index 5f093af2..e675b7a6 100644
+index 5f093af..e675b7a 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/validate.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/validate.uc
 @@ -51,9 +51,9 @@ function validate_value(schema, key, value) {
@@ -2092,7 +1997,7 @@ index 5f093af2..e675b7a6 100644
  		if (schema.enum && !(value in schema.enum))
  			abort(`${key}: ${value} has to be one of ${schema.enum}`);
 diff --git a/package/network/config/wifi-scripts/files/lib/netifd/hostapd.sh b/package/network/config/wifi-scripts/files/lib/netifd/hostapd.sh
-index efc556f0..2536a315 100644
+index efc556f..2536a31 100644
 --- a/package/network/config/wifi-scripts/files/lib/netifd/hostapd.sh
 +++ b/package/network/config/wifi-scripts/files/lib/netifd/hostapd.sh
 @@ -181,9 +181,9 @@ hostapd_prepare_device_config() {
@@ -2165,7 +2070,7 @@ index efc556f0..2536a315 100644
  			done
  			[ -n "$rate_list" ] && append network_data "rates=$rate_list" "$N$T"
 diff --git a/package/network/config/wifi-scripts/files/lib/netifd/wireless-device.uc b/package/network/config/wifi-scripts/files/lib/netifd/wireless-device.uc
-index b54afeee..b85d4ee2 100644
+index b54afee..b85d4ee 100644
 --- a/package/network/config/wifi-scripts/files/lib/netifd/wireless-device.uc
 +++ b/package/network/config/wifi-scripts/files/lib/netifd/wireless-device.uc
 @@ -2,9 +2,7 @@
@@ -2302,7 +2207,7 @@ index b54afeee..b85d4ee2 100644
  	};
  	wdev_update_disabled_vifs(wdev);
 diff --git a/package/network/config/wifi-scripts/files/lib/netifd/wireless.uc b/package/network/config/wifi-scripts/files/lib/netifd/wireless.uc
-index 525c01d6..1c2fd2a0 100644
+index 525c01d..1c2fd2a 100644
 --- a/package/network/config/wifi-scripts/files/lib/netifd/wireless.uc
 +++ b/package/network/config/wifi-scripts/files/lib/netifd/wireless.uc
 @@ -1,7 +1,7 @@
@@ -2756,7 +2661,7 @@ index 525c01d6..1c2fd2a0 100644
  return {
  	hotplug,
 diff --git a/package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh b/package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh
-index 79109593..ff9cf59e 100755
+index 7910959..ff9cf59 100755
 --- a/package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh
 +++ b/package/network/config/wifi-scripts/files/lib/netifd/wireless/mac80211.sh
 @@ -38,7 +38,6 @@ drv_mac80211_init_device_config() {
@@ -2968,7 +2873,7 @@ index 79109593..ff9cf59e 100755
  
  	[ -z "$phy_suffix" ] && {
 diff --git a/package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc b/package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc
-index da5d0975..c6c97304 100644
+index da5d097..c6c9730 100644
 --- a/package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc
 +++ b/package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc
 @@ -1,35 +1,14 @@
@@ -3044,7 +2949,7 @@ index da5d0975..c6c97304 100644
  			id += `\nset ${s}.radio='${radio.index}'`;
  
 diff --git a/package/network/config/wifi-scripts/files/usr/share/hostap/common.uc b/package/network/config/wifi-scripts/files/usr/share/hostap/common.uc
-index a7a829bd..f0bb53b8 100644
+index a7a829b..f0bb53b 100644
 --- a/package/network/config/wifi-scripts/files/usr/share/hostap/common.uc
 +++ b/package/network/config/wifi-scripts/files/usr/share/hostap/common.uc
 @@ -82,18 +82,6 @@ function wdev_set_radio_mask(name, mask)
@@ -3447,7 +3352,7 @@ index a7a829bd..f0bb53b8 100644
 -export { wdev_remove, wdev_create, wdev_set_mesh_params, wdev_set_radio_mask, wdev_set_up, is_equal, vlist_new, phy_is_fullmac, phy_open, macaddr_keep, macaddr_sync, macaddr_sync_defer, macaddr_sync_entry, macaddr_release_defer, mld_prev_match };
 +export { wdev_remove, wdev_create, wdev_set_mesh_params, wdev_set_radio_mask, wdev_set_up, is_equal, vlist_new, phy_is_fullmac, phy_open };
 diff --git a/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc b/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc
-index c84f109e..ee9579de 100644
+index c84f109..ee9579d 100644
 --- a/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc
 +++ b/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc
 @@ -1,15 +1,13 @@
@@ -3720,7 +3625,7 @@ index c84f109e..ee9579de 100644
  
  commands[command](ARGV);
 diff --git a/package/network/config/wifi-scripts/files/usr/share/hostap/wifi-detect.uc b/package/network/config/wifi-scripts/files/usr/share/hostap/wifi-detect.uc
-index 1ec39c88..ccaa86b2 100644
+index 1ec39c8..ccaa86b 100644
 --- a/package/network/config/wifi-scripts/files/usr/share/hostap/wifi-detect.uc
 +++ b/package/network/config/wifi-scripts/files/usr/share/hostap/wifi-detect.uc
 @@ -4,15 +4,9 @@ import { readfile, writefile, realpath, glob, basename, unlink, open, rename } f
@@ -3768,7 +3673,7 @@ index 1ec39c88..ccaa86b2 100644
  if (!is_equal(prev_board_data, board_data)) {
  	let new_file = board_file + ".new";
 diff --git a/package/network/config/wifi-scripts/files/usr/share/ucode/wifi/utils.uc b/package/network/config/wifi-scripts/files/usr/share/ucode/wifi/utils.uc
-index 5158b846..d5867e11 100644
+index 5158b84..d5867e1 100644
 --- a/package/network/config/wifi-scripts/files/usr/share/ucode/wifi/utils.uc
 +++ b/package/network/config/wifi-scripts/files/usr/share/ucode/wifi/utils.uc
 @@ -58,25 +58,8 @@ function find_phy_by_macaddr(phys, macaddr) {
@@ -3817,7 +3722,7 @@ index 5158b846..d5867e11 100644
  	return find_phy_by_path(phys, config.path) ??
  	       find_phy_by_macaddr(phys, config.macaddr) ??
 diff --git a/package/network/services/hostapd/files/hostapd.uc b/package/network/services/hostapd/files/hostapd.uc
-index c76fac22..9daf2027 100644
+index c76fac2..9daf202 100644
 --- a/package/network/services/hostapd/files/hostapd.uc
 +++ b/package/network/services/hostapd/files/hostapd.uc
 @@ -1,15 +1,46 @@
@@ -6561,7 +6466,7 @@ index c76fac22..9daf2027 100644
  	},
  	wps_m7_rx: function(ifname, addr, data) {
 diff --git a/package/network/services/hostapd/files/wpa_supplicant.uc b/package/network/services/hostapd/files/wpa_supplicant.uc
-index 26a29af6..e30138ed 100644
+index 26a29af..e30138e 100644
 --- a/package/network/services/hostapd/files/wpa_supplicant.uc
 +++ b/package/network/services/hostapd/files/wpa_supplicant.uc
 @@ -1,7 +1,7 @@
@@ -7483,7 +7388,7 @@ index 26a29af6..e30138ed 100644
  	},
  	wps_credentials: function(ifname, iface, cred) {
 diff --git a/package/utils/ucode/Makefile b/package/utils/ucode/Makefile
-index 97357b3d..6dfb79c0 100644
+index 97357b3..6dfb79c 100644
 --- a/package/utils/ucode/Makefile
 +++ b/package/utils/ucode/Makefile
 @@ -8,7 +8,7 @@
@@ -7496,7 +7401,7 @@ index 97357b3d..6dfb79c0 100644
  PKG_SOURCE_PROTO:=git
  PKG_SOURCE_URL=https://github.com/ucode-lang/ucode.git
 diff --git a/target/linux/airoha/an7581/config-6.18 b/target/linux/airoha/an7581/config-6.18
-index 8faca575..246e021f 100644
+index 8faca57..246e021 100644
 --- a/target/linux/airoha/an7581/config-6.18
 +++ b/target/linux/airoha/an7581/config-6.18
 @@ -60,8 +60,8 @@ CONFIG_CONTEXT_TRACKING_IDLE=y
@@ -7511,7 +7416,7 @@ index 8faca575..246e021f 100644
  CONFIG_CPU_FREQ_GOV_COMMON=y
  CONFIG_CPU_FREQ_GOV_CONSERVATIVE=y
 diff --git a/target/linux/airoha/dts/an7581-npu-mt7996.dtsi b/target/linux/airoha/dts/an7581-npu-mt7996.dtsi
-index 24585be6..94480acb 100644
+index 24585be..94480ac 100644
 --- a/target/linux/airoha/dts/an7581-npu-mt7996.dtsi
 +++ b/target/linux/airoha/dts/an7581-npu-mt7996.dtsi
 @@ -2,6 +2,20 @@
@@ -7536,7 +7441,7 @@ index 24585be6..94480acb 100644
  	firmware-name = "airoha/en7581_MT7996_npu_rv32.bin",
                          "airoha/en7581_MT7996_npu_data.bin";
 diff --git a/target/linux/airoha/dts/an7581.dtsi b/target/linux/airoha/dts/an7581.dtsi
-index f881cec7..1f75858d 100644
+index f881cec..1f75858 100644
 --- a/target/linux/airoha/dts/an7581.dtsi
 +++ b/target/linux/airoha/dts/an7581.dtsi
 @@ -157,83 +157,79 @@
@@ -7654,7 +7559,7 @@ index f881cec7..1f75858d 100644
  	};
  
 diff --git a/target/linux/airoha/image/an7581.mk b/target/linux/airoha/image/an7581.mk
-index 14c72390..a856193c 100644
+index 14c7239..a856193 100644
 --- a/target/linux/airoha/image/an7581.mk
 +++ b/target/linux/airoha/image/an7581.mk
 @@ -87,8 +87,14 @@ define Device/gemtek_w1700k-ubi
@@ -7675,7 +7580,7 @@ index 14c72390..a856193c 100644
    BLOCKSIZE := 128k
    PAGESIZE := 2048
 diff --git a/target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch b/target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch
-index a24f9823..357ad315 100644
+index a24f982..357ad31 100644
 --- a/target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch
 +++ b/target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch
 @@ -211,7 +211,7 @@ Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
@@ -7687,1017 +7592,3 @@ index a24f9823..357ad315 100644
  +	unsigned int posdiv, pcw_int;
  +	unsigned long flags;
  +	u32 val, old_chg, cleared;
-diff --git a/target/linux/generic/config-6.18 b/target/linux/generic/config-6.18
-index 4550816ff2a60994d5f17ddaaa3d2f8ba70bbc23..f6136040269d6bbb407e65f65c7d431233a268a7 100644
---- a/target/linux/generic/config-6.18
-+++ b/target/linux/generic/config-6.18
-@@ -6651,2 +6651,3 @@ CONFIG_SND_PROC_FS=y
- # CONFIG_SND_SOC_AN7581 is not set
-+# CONFIG_SND_SOC_AN7581_PCM is not set
- # CONFIG_SND_SOC_AU1XAUDIO is not set
-diff --git a/target/linux/qualcommax/ipq50xx/config-default b/target/linux/qualcommax/ipq50xx/config-default
-index 97d6081e033084f9e5a504fa0720bc73fae8771f..e10608ad4bd6f304458a8f48f2c40a8bdbbfa7a1 100644
---- a/target/linux/qualcommax/ipq50xx/config-default
-+++ b/target/linux/qualcommax/ipq50xx/config-default
-@@ -7,7 +7,6 @@ CONFIG_MAXLINEAR_GPHY=y
- CONFIG_MTD_SPI_NAND=y
- CONFIG_NET_DSA_QCA8K=y
- CONFIG_NET_DSA_QCA8K_LEDS_SUPPORT=y
--CONFIG_NET_DSA_TAG_QCA=y
- CONFIG_NET_PTP_CLASSIFY=y
- CONFIG_PCS_XPCS=y
- CONFIG_PHY_QCOM_M31_USB=y
-@@ -19,9 +18,8 @@ CONFIG_PTP_1588_CLOCK=y
- CONFIG_PWM=y
- CONFIG_PWM_IPQ=y
- CONFIG_QCA83XX_PHY=y
--CONFIG_QCOM_APM=y
-+# CONFIG_QCOM_CPR4 is not set
- CONFIG_QCOM_Q6V5_MPD=y
--CONFIG_QCOM_Q6V5_WCSS_SEC=y
- CONFIG_QCOM_TMEL_QMP_MAILBOX=y
- CONFIG_SPI_QPIC_SNAND=y
- CONFIG_STMMAC_ETH=y
-diff --git a/target/linux/qualcommax/patches-6.18/0120-dt-bindings-power-document-Qualcomm-CPR4.patch b/target/linux/qualcommax/patches-6.18/0120-dt-bindings-power-document-Qualcomm-CPRv4.patch
-similarity index 58%
-rename from target/linux/qualcommax/patches-6.18/0120-dt-bindings-power-document-Qualcomm-CPR4.patch
-rename to target/linux/qualcommax/patches-6.18/0120-dt-bindings-power-document-Qualcomm-CPRv4.patch
-index f8e2577e73b35366f97f44f1bec6cc47c218292f..4a05c59bbcaea275743d0c54b8e1dee76fee4d05 100644
---- a/target/linux/qualcommax/patches-6.18/0120-dt-bindings-power-document-Qualcomm-CPR4.patch
-+++ b/target/linux/qualcommax/patches-6.18/0120-dt-bindings-power-document-Qualcomm-CPRv4.patch
-@@ -1,7 +1,7 @@
--From 8e5b2b792887114841fe8a2a3d55f9edfc6f3b5c Mon Sep 17 00:00:00 2001
-+From 0efda2df49173d991419557f2af094a48835c4bb Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Mon, 30 Nov 2026 13:04:45 +0100
--Subject: [PATCH 120/126] dt-bindings: power: document Qualcomm CPR4
-+Subject: [PATCH 120/126] dt-bindings: power: document Qualcomm CPRv4
-
--Document the Qualcomm CPR4 voltage controller and APSS power domain.
-+Document the Qualcomm CPRv4 voltage controller and APSS power domain.
- Describe the fuse cells and APCS array power mux control used on IPQ8074.
-@@ -11,4 +11,4 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- ---
-- .../bindings/power/avs/qcom,cpr4.yaml         | 89 +++++++++++++++++++
-- 1 file changed, 89 insertions(+)
-+ .../bindings/power/avs/qcom,cpr4.yaml         | 127 ++++++++++++++++++
-+ 1 file changed, 127 insertions(+)
-  create mode 100644 Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
-@@ -17,3 +17,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +++ b/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
--@@ -0,0 +1,89 @@
-+@@ -0,0 +1,127 @@
- +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-@@ -24,6 +24,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +
--+title: Qualcomm CPR4 voltage controller
-++title: Qualcomm Core Power Reduction v4 (CPRv4) voltage controller
- +
- +description:
--+  Qualcomm CPR4 controllers measure ring oscillators in a voltage domain
-++  Qualcomm CPRv4 controllers measure ring oscillators in a voltage domain
- +  and adjust the supply within limits derived from SoC fuses. The IPQ8074
-@@ -107 +107,39 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +additionalProperties: false
-++
-++examples:
-++  - |
-++    #include <dt-bindings/interrupt-controller/arm-gic.h>
-++
-++    power-controller@b018000 {
-++        compatible = "qcom,ipq8074-cpr4";
-++        reg = <0x0b018000 0x4000>;
-++        interrupts = <GIC_SPI 15 IRQ_TYPE_EDGE_RISING>;
-++        clocks = <&xo>;
-++        vdd-supply = <&s3>;
-++        qcom,apm-ctrl = <&apcs_glb>;
-++        #power-domain-cells = <1>;
-++        operating-points-v2 = <&cpr_opp_table>;
-++        nvmem-cells = <&cpr_efuse_ro_sel0>,
-++                      <&cpr_efuse_init_voltage0>,
-++                      <&cpr_efuse_quot0>,
-++                      <&cpr_efuse_ro_sel1>,
-++                      <&cpr_efuse_init_voltage1>,
-++                      <&cpr_efuse_quot1>,
-++                      <&cpr_efuse_quot1_offset>,
-++                      <&cpr_efuse_ro_sel2>,
-++                      <&cpr_efuse_init_voltage2>,
-++                      <&cpr_efuse_quot2>,
-++                      <&cpr_efuse_quot2_offset>,
-++                      <&cpr_efuse_ro_sel3>,
-++                      <&cpr_efuse_init_voltage3>,
-++                      <&cpr_efuse_quot3>,
-++                      <&cpr_efuse_quot3_offset>;
-++        nvmem-cell-names = "cpr0_ring_osc1", "cpr0_init_voltage1",
-++                           "cpr0_quotient1", "cpr0_ring_osc2",
-++                           "cpr0_init_voltage2", "cpr0_quotient2",
-++                           "cpr0_quotient_offset2", "cpr0_ring_osc3",
-++                           "cpr0_init_voltage3", "cpr0_quotient3",
-++                           "cpr0_quotient_offset3", "cpr0_ring_osc4",
-++                           "cpr0_init_voltage4", "cpr0_quotient4",
-++                           "cpr0_quotient_offset4";
-++    };
-diff --git a/target/linux/qualcommax/patches-6.18/0121-pmdomain-qcom-add-CPR4-power-domain-driver.patch b/target/linux/qualcommax/patches-6.18/0121-pmdomain-qcom-add-CPRv4-power-domain-driver.patch
-similarity index 96%
-rename from target/linux/qualcommax/patches-6.18/0121-pmdomain-qcom-add-CPR4-power-domain-driver.patch
-rename to target/linux/qualcommax/patches-6.18/0121-pmdomain-qcom-add-CPRv4-power-domain-driver.patch
-index 3d6e1acb3a2194d70f33784357aa9329f103847b..a6120edb682d99e40d474c74695716c8fd051e31 100644
---- a/target/linux/qualcommax/patches-6.18/0121-pmdomain-qcom-add-CPR4-power-domain-driver.patch
-+++ b/target/linux/qualcommax/patches-6.18/0121-pmdomain-qcom-add-CPRv4-power-domain-driver.patch
-@@ -1,18 +1,29 @@
--From bd7bcbcc1d6cb4a06d399b4e0cd27ab3a8531bea Mon Sep 17 00:00:00 2001
--From: Robert Marko <robimarko@gmail.com>
--Date: Mon, 30 Nov 2026 14:46:02 +0100
--Subject: [PATCH 121/126] pmdomain: qcom: add CPR4 power domain driver
-+From 944883d91e399fb1f813c482a45ec4f82ca3d2b5 Mon Sep 17 00:00:00 2001
-+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-+Date: Tue, 1 Dec 2026 22:10:13 +0100
-+Subject: [PATCH 121/126] pmdomain: qcom: add CPRv4 power domain driver
-
--Add the generic CPR4 controller, fuse, OPP, interrupt, and power
--domain handling. SoC-specific OPP selection and array power mux setup
--are supplied through descriptor callbacks.
-+Add a power domain driver for Qualcomm CPRv4 controllers. Read
-+calibration fuses, map OPPs to voltage corners, and handle CPR
-+interrupts to adjust the supply voltage. Expose the corners as power
-+domain performance states for CPU frequency scaling.
-
--Based on CPR3/CPR4 work by AngeloGioacchino Del Regno.
-+Keep controller and SoC parameters in descriptors, including callbacks
-+for SoC-specific OPP selection and array power mux control.
-
-+Based on the CPR3+ driver by AngeloGioacchino Del Regno and Konrad
-+Dybcio.
-+
-+[Konrad: rebase, a whole lot of cleanup/fixes]
-+[Robert: retain CPRv4, remove CPRh support, and adapt for IPQ APSS.]
-+
-+Link: https://lore.kernel.org/r/20240708-topic-cpr3h-v15-9-5bc8b8936489@linaro.org
-+Signed-off-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>
-+Signed-off-by: Konrad Dybcio <konrad.dybcio@linaro.org>
- Signed-off-by: Robert Marko <robimarko@gmail.com>
- ---
-- drivers/pmdomain/qcom/Kconfig  |   10 +
-- drivers/pmdomain/qcom/Makefile |    2 +
-- drivers/pmdomain/qcom/cpr4.c   | 2187 ++++++++++++++++++++++++++++++++
-- 3 files changed, 2199 insertions(+)
-+ drivers/pmdomain/qcom/Kconfig  |   21 +
-+ drivers/pmdomain/qcom/Makefile |    1 +
-+ drivers/pmdomain/qcom/cpr4.c   | 2194 ++++++++++++++++++++++++++++++++
-+ 3 files changed, 2216 insertions(+)
-  create mode 100644 drivers/pmdomain/qcom/cpr4.c
-@@ -21,3 +32,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +++ b/drivers/pmdomain/qcom/Kconfig
--@@ -17,6 +17,16 @@ config QCOM_CPR
-+@@ -17,6 +17,27 @@ config QCOM_CPR
-  	  To compile this driver as a module, choose M here: the module will
-@@ -26,10 +37,21 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +config QCOM_CPR4
--+	tristate "Qualcomm CPR4 power domain support"
--+	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM && OF
--+	depends on NVMEM && REGULATOR
-++	tristate "Qualcomm Core Power Reduction v4 (CPRv4) support"
-++	depends on ARCH_QCOM || COMPILE_TEST
-++	depends on HAS_IOMEM
-++	depends on OF
-++	depends on PM
-++	depends on NVMEM
-++	depends on REGULATOR
-++	select REGMAP
- +	select PM_OPP
- +	select PM_GENERIC_DOMAINS
--+	select PM_GENERIC_DOMAINS_OF
- +	help
--+	  Enable CPR4 closed-loop voltage control for Qualcomm CPU clusters.
-++	  Say Y here to enable CPRv4 voltage control on supported
-++	  Qualcomm SoCs. The controller uses ring oscillator measurements to
-++	  adjust the CPU supply voltage within the limits of each operating
-++	  point. The driver reads calibration fuses and exposes voltage levels
-++	  as power domain performance states for CPU frequency scaling.
-++
-++	  To compile this driver as a module, choose M here: the module will
-++	  be called cpr4.
- +
-@@ -40,7 +62,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +++ b/drivers/pmdomain/qcom/Makefile
--@@ -1,4 +1,6 @@
-+@@ -1,4 +1,5 @@
-  # SPDX-License-Identifier: GPL-2.0
-  obj-$(CONFIG_QCOM_CPR)		+= cpr.o
--+obj-$(CONFIG_QCOM_CPR4)		+= qcom-cpr4.o
--+qcom-cpr4-y			:= cpr4.o
-++obj-$(CONFIG_QCOM_CPR4)		+= cpr4.o
-  obj-$(CONFIG_QCOM_RPMPD)	+= rpmpd.o
-@@ -49,3 +70,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +++ b/drivers/pmdomain/qcom/cpr4.c
--@@ -0,0 +1,2187 @@
-+@@ -0,0 +1,2194 @@
- +// SPDX-License-Identifier: GPL-2.0
-@@ -80,2 +101,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +
-++
- +enum voltage_change_dir {
-@@ -870,2 +892,8 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +
-++/**
-++ * cpr_commit_state() - Set the newly requested voltage
-++ * @thread:     Structure holding CPR thread-specific parameters
-++ *
-++ * Return: IRQ_SUCCESS for success, IRQ_NONE if the CPR is disabled.
-++ */
- +static int cpr_commit_state(struct cpr_thread *thread)
-diff --git a/target/linux/qualcommax/patches-6.18/0122-pmdomain-qcom-add-IPQ8074-APSS-CPR4-support.patch b/target/linux/qualcommax/patches-6.18/0122-pmdomain-qcom-cpr4-add-IPQ8074-APSS-support.patch
-similarity index 71%
-rename from target/linux/qualcommax/patches-6.18/0122-pmdomain-qcom-add-IPQ8074-APSS-CPR4-support.patch
-rename to target/linux/qualcommax/patches-6.18/0122-pmdomain-qcom-cpr4-add-IPQ8074-APSS-support.patch
-index cbb332ae17e676f7466a15a6801b2072eea23b17..1cfaf3a718a0cd4d57f297eb40417a0e5b3961d9 100644
---- a/target/linux/qualcommax/patches-6.18/0122-pmdomain-qcom-add-IPQ8074-APSS-CPR4-support.patch
-+++ b/target/linux/qualcommax/patches-6.18/0122-pmdomain-qcom-cpr4-add-IPQ8074-APSS-support.patch
-@@ -1,12 +1,10 @@
--From 7b9da7b5273a786a33204db600392584d3333b84 Mon Sep 17 00:00:00 2001
-+From 548b7329fdf85351af50761745f58260dffc7606 Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
--Date: Mon, 30 Nov 2026 14:46:08 +0100
--Subject: [PATCH 122/126] pmdomain: qcom: add IPQ8074 APSS CPR4 support
-+Date: Tue, 1 Dec 2026 22:10:27 +0100
-+Subject: [PATCH 122/126] pmdomain: qcom: cpr4: add IPQ8074 APSS support
-
--Add IPQ8074 CPU fuse corner data and select AC or HK OPPs from the
--SoC ID. Configure the APCS array power mux and switch its supply as
--CPR changes voltage across the mux threshold.
--
--The fuse and mux parameters are based on Qualcomm downstream IPQ807x
--CPR4 support.
-+Add IPQ8074 APSS fuse corner data, ring oscillator scaling factors,
-+and voltage limits to the CPRv4 driver. Select AC or HK CPU OPPs from
-+the SoC ID and provide the IPQ8074 array power mux operations needed
-+when the supply crosses its voltage threshold.
-
-@@ -14,8 +12,27 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- ---
-- drivers/pmdomain/qcom/cpr4.c | 127 +++++++++++++++++++++++++++++++++++
-- 1 file changed, 127 insertions(+)
-+ drivers/pmdomain/qcom/Kconfig |   5 +-
-+ drivers/pmdomain/qcom/cpr4.c  | 120 ++++++++++++++++++++++++++++++++++
-+ 2 files changed, 123 insertions(+), 2 deletions(-)
-
-+--- a/drivers/pmdomain/qcom/Kconfig
-++++ b/drivers/pmdomain/qcom/Kconfig
-+@@ -25,12 +25,13 @@ config QCOM_CPR4
-+ 	depends on PM
-+ 	depends on NVMEM
-+ 	depends on REGULATOR
-++	depends on QCOM_SMEM
-+ 	select REGMAP
-+ 	select PM_OPP
-+ 	select PM_GENERIC_DOMAINS
-+ 	help
-+-	  Say Y here to enable CPRv4 voltage control on supported
-+-	  Qualcomm SoCs. The controller uses ring oscillator measurements to
-++	  Say Y here to enable CPRv4 voltage control on Qualcomm IPQ8074
-++	  SoCs. The controller uses ring oscillator measurements to
-+ 	  adjust the CPU supply voltage within the limits of each operating
-+ 	  point. The driver reads calibration fuses and exposes voltage levels
-+ 	  as power domain performance states for CPU frequency scaling.
- --- a/drivers/pmdomain/qcom/cpr4.c
- +++ b/drivers/pmdomain/qcom/cpr4.c
--@@ -25,9 +25,12 @@
-+@@ -25,9 +25,11 @@
-  #include <linux/regmap.h>
-@@ -28,7 +45,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +#include <dt-bindings/arm/qcom,ids.h>
--+
-+ 
-  enum voltage_change_dir {
-  	NO_CHANGE,
-- 	DOWN,
--@@ -87,6 +90,11 @@ struct corner_data {
-+@@ -88,6 +90,11 @@ struct corner_data {
-  #define CPR4_RO_COUNT				16
-@@ -44,3 +60,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
-  #define CPR4_CPR_CTL_LOOP_EN_MASK		BIT(0)
--@@ -818,6 +826,37 @@ static void cpr_corner_restore(struct cp
-+@@ -819,6 +826,31 @@ static void cpr_corner_restore(struct cp
-  	corner->last_uV = corner->uV;
-@@ -73,12 +89,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +
--+/**
--+ * cpr_commit_state() - Set the newly requested voltage
--+ * @thread:     Structure holding CPR thread-specific parameters
--+ *
--+ * Return: IRQ_SUCCESS for success, IRQ_NONE if the CPR is disabled.
--+ */
-- static int cpr_commit_state(struct cpr_thread *thread)
-- {
-- 	struct cpr_drv *drv = thread->drv;
--@@ -2020,6 +2059,31 @@ static int cpr4_resources_init(struct pl
-+ /**
-+  * cpr_commit_state() - Set the newly requested voltage
-+  * @thread:     Structure holding CPR thread-specific parameters
-+@@ -2027,6 +2059,31 @@ static int cpr4_resources_init(struct pl
-  	return 0;
-@@ -114,3 +124,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
-  	struct device *dev = &pdev->dev;
--@@ -2168,7 +2232,70 @@ static void cpr_remove(struct platform_d
-+@@ -2175,7 +2232,70 @@ static void cpr_remove(struct platform_d
-  	debugfs_remove_recursive(drv->debugfs);
-diff --git a/target/linux/qualcommax/patches-6.18/0123-cpufreq-qcom-attach-IPQ8074-CPUs-to-CPR-domain.patch b/target/linux/qualcommax/patches-6.18/0123-cpufreq-qcom-attach-IPQ8074-CPUs-to-CPRv4-domain.patch
-similarity index 92%
-rename from target/linux/qualcommax/patches-6.18/0123-cpufreq-qcom-attach-IPQ8074-CPUs-to-CPR-domain.patch
-rename to target/linux/qualcommax/patches-6.18/0123-cpufreq-qcom-attach-IPQ8074-CPUs-to-CPRv4-domain.patch
-index f8625858056d63dd60e1ab17f97020febfc07cf4..639ebb7f2b98dff70cf01e0db673b2516ffd20b6 100644
---- a/target/linux/qualcommax/patches-6.18/0123-cpufreq-qcom-attach-IPQ8074-CPUs-to-CPR-domain.patch
-+++ b/target/linux/qualcommax/patches-6.18/0123-cpufreq-qcom-attach-IPQ8074-CPUs-to-CPRv4-domain.patch
-@@ -1,5 +1,5 @@
--From fee2e30f131dd469be252c21c12fa83d44654295 Mon Sep 17 00:00:00 2001
-+From c247952fde496d496dd422d208f13e820c4cf45e Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Mon, 30 Nov 2026 13:05:13 +0100
--Subject: [PATCH 123/126] cpufreq: qcom: attach IPQ8074 CPUs to CPR domain
-+Subject: [PATCH 123/126] cpufreq: qcom: attach IPQ8074 CPUs to CPRv4 domain
-
-diff --git a/target/linux/qualcommax/patches-6.18/0124-arm64-dts-qcom-ipq8074-describe-APSS-CPR-fuses.patch b/target/linux/qualcommax/patches-6.18/0124-arm64-dts-qcom-ipq8074-describe-APSS-CPRv4-fuses.patch
-similarity index 93%
-rename from target/linux/qualcommax/patches-6.18/0124-arm64-dts-qcom-ipq8074-describe-APSS-CPR-fuses.patch
-rename to target/linux/qualcommax/patches-6.18/0124-arm64-dts-qcom-ipq8074-describe-APSS-CPRv4-fuses.patch
-index 0fbb28b985b3b87d1148df307c151e1b5d432554..3694b11fe7aab296436f578900aa378f347138a5 100644
---- a/target/linux/qualcommax/patches-6.18/0124-arm64-dts-qcom-ipq8074-describe-APSS-CPR-fuses.patch
-+++ b/target/linux/qualcommax/patches-6.18/0124-arm64-dts-qcom-ipq8074-describe-APSS-CPRv4-fuses.patch
-@@ -1,8 +1,8 @@
--From aed27566091516c9f0a3a8067020088d0eac1f22 Mon Sep 17 00:00:00 2001
-+From 61baf1797cc178dc19cdf4f51f9848c88c4bfd03 Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Mon, 30 Nov 2026 14:06:23 +0100
--Subject: [PATCH 124/126] arm64: dts: qcom: ipq8074: describe APSS CPR fuses
-+Subject: [PATCH 124/126] arm64: dts: qcom: ipq8074: describe APSS CPRv4 fuses
-
- Add the CPU speed bin, ring oscillator, initial voltage, and target
--quotient fuse cells used by the CPU OPP table and APSS CPR4 driver.
-+quotient fuse cells used by the CPU OPP table and APSS CPRv4 driver.
-
-diff --git a/target/linux/qualcommax/patches-6.18/0125-arm64-dts-qcom-ipq8074-add-APSS-CPR4-and-OPPs.patch b/target/linux/qualcommax/patches-6.18/0125-arm64-dts-qcom-ipq8074-add-APSS-CPRv4-and-OPPs.patch
-similarity index 85%
-rename from target/linux/qualcommax/patches-6.18/0125-arm64-dts-qcom-ipq8074-add-APSS-CPR4-and-OPPs.patch
-rename to target/linux/qualcommax/patches-6.18/0125-arm64-dts-qcom-ipq8074-add-APSS-CPRv4-and-OPPs.patch
-index b17350fdae24881fde46cbe574dfb2770cbd66f6..a9360617f40f2ba29e6ad5a77fde486ef68eb5a5 100644
---- a/target/linux/qualcommax/patches-6.18/0125-arm64-dts-qcom-ipq8074-add-APSS-CPR4-and-OPPs.patch
-+++ b/target/linux/qualcommax/patches-6.18/0125-arm64-dts-qcom-ipq8074-add-APSS-CPRv4-and-OPPs.patch
-@@ -1,9 +1,16 @@
--From 48534a4b85b285a1f6de69a7b4cbfe10b472062c Mon Sep 17 00:00:00 2001
-+From 9895a65835f6483540e3d404413ccb0f843c3da1 Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Mon, 30 Nov 2026 17:49:17 +0100
--Subject: [PATCH 125/126] arm64: dts: qcom: ipq8074: add APSS CPR4 and OPPs
-+Subject: [PATCH 125/126] arm64: dts: qcom: ipq8074: add APSS CPRv4 and OPPs
-
--Describe the APSS CPR4 controller and its performance states in the
--IPQ8074 SoC DTSI. Connect the CPUs to the domain and select supported
--AC or HK frequencies through the SoC ID. Supply CPR from PMP8074 S3.
-+Describe the IPQ8074 APSS CPRv4 controller, its calibration fuses and
-+voltage corner OPPs. Supply the controller from PMP8074 S3 and connect
-+it to the APCS array power mux.
-+
-+Add a CPU OPP table and connect all four Cortex-A53 CPUs to the APSS
-+clock and CPR power domain. This enables CPU frequency scaling, with
-+each CPU OPP requiring the corresponding CPR voltage corner.
-+
-+The cpufreq driver uses the SoC ID to select AC or HK frequencies. AC
-+supports up to 1.3824 GHz and HK up to 2.208 GHz.
-
-@@ -11,4 +18,4 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- ---
-- arch/arm64/boot/dts/qcom/ipq8074.dtsi | 144 +++++++++++++++++++++++++-
-- 1 file changed, 141 insertions(+), 3 deletions(-)
-+ arch/arm64/boot/dts/qcom/ipq8074.dtsi | 138 ++++++++++++++++++++++++++
-+ 1 file changed, 138 insertions(+)
-
-@@ -24,3 +31,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
-  
--@@ -45,30 +46,50 @@
-+@@ -45,6 +46,11 @@
-  			reg = <0x0>;
-@@ -36,8 +43,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
-  		cpu1: cpu@1 {
-- 			device_type = "cpu";
-- 			compatible = "arm,cortex-a53";
---			enable-method = "psci";
-+@@ -53,6 +59,11 @@
-+ 			enable-method = "psci";
-  			reg = <0x1>;
-  			next-level-cache = <&l2_0>;
--+			enable-method = "psci";
- +			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
-@@ -50,8 +55,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
-  		cpu2: cpu@2 {
-- 			device_type = "cpu";
-- 			compatible = "arm,cortex-a53";
---			enable-method = "psci";
-+@@ -61,6 +72,11 @@
-+ 			enable-method = "psci";
-  			reg = <0x2>;
-  			next-level-cache = <&l2_0>;
--+			enable-method = "psci";
- +			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
-@@ -64,8 +67,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
-  		cpu3: cpu@3 {
-- 			device_type = "cpu";
-- 			compatible = "arm,cortex-a53";
---			enable-method = "psci";
-+@@ -69,6 +85,11 @@
-+ 			enable-method = "psci";
-  			reg = <0x3>;
-  			next-level-cache = <&l2_0>;
--+			enable-method = "psci";
- +			clocks = <&apcs_glb APCS_ALIAS0_CORE_CLK>;
-@@ -82,2 +83,36 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
-  
-++	cpr_opp_table: opp-table-cpr {
-++		compatible = "operating-points-v2-qcom-level";
-++
-++		cpr_opp1: opp-1 {
-++			opp-level = <1>;
-++			qcom,opp-fuse-level = <1>;
-++		};
-++
-++		cpr_opp2: opp-2 {
-++			opp-level = <2>;
-++			qcom,opp-fuse-level = <2>;
-++		};
-++
-++		cpr_opp3: opp-3 {
-++			opp-level = <3>;
-++			qcom,opp-fuse-level = <2>;
-++		};
-++
-++		cpr_opp4: opp-4 {
-++			opp-level = <4>;
-++			qcom,opp-fuse-level = <3>;
-++		};
-++
-++		cpr_opp5: opp-5 {
-++			opp-level = <5>;
-++			qcom,opp-fuse-level = <3>;
-++		};
-++
-++		cpr_opp6: opp-6 {
-++			opp-level = <6>;
-++			qcom,opp-fuse-level = <4>;
-++		};
-++	};
-++
- +	/* HK and AC speed grades share corners; the SoC ID selects OPPs. */
-@@ -130,36 +165,2 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +	};
--+
--+	cpr_opp_table: opp-table-cpr {
--+		compatible = "operating-points-v2-qcom-level";
--+
--+		cpr_opp1: opp-1 {
--+			opp-level = <1>;
--+			qcom,opp-fuse-level = <1>;
--+		};
--+
--+		cpr_opp2: opp-2 {
--+			opp-level = <2>;
--+			qcom,opp-fuse-level = <2>;
--+		};
--+
--+		cpr_opp3: opp-3 {
--+			opp-level = <3>;
--+			qcom,opp-fuse-level = <2>;
--+		};
--+
--+		cpr_opp4: opp-4 {
--+			opp-level = <4>;
--+			qcom,opp-fuse-level = <3>;
--+		};
--+
--+		cpr_opp5: opp-5 {
--+			opp-level = <5>;
--+			qcom,opp-fuse-level = <3>;
--+		};
--+
--+		cpr_opp6: opp-6 {
--+			opp-level = <6>;
--+			qcom,opp-fuse-level = <4>;
--+		};
--+	};
- +
-@@ -178,3 +179,2 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +			vdd-supply = <&s3>;
--+			qcom,apm-ctrl = <&apcs_glb>;
- +			#power-domain-cells = <1>;
-@@ -204,2 +204,3 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +					   "cpr0_quotient_offset4";
-++			qcom,apm-ctrl = <&apcs_glb>;
- +		};
-diff --git a/target/linux/qualcommax/patches-6.18/0126-arm64-dts-qcom-ipq8074-hk10-include-PMP8074-PMIC.patch b/target/linux/qualcommax/patches-6.18/0126-arm64-dts-qcom-ipq8074-hk10-include-PMP8074-PMIC.patch
-index 1256c6e92fd766ecbebbe492d71a0f980f13da50..810c4196af81e28176a84c51b301195b8e8635ec 100644
---- a/target/linux/qualcommax/patches-6.18/0126-arm64-dts-qcom-ipq8074-hk10-include-PMP8074-PMIC.patch
-+++ b/target/linux/qualcommax/patches-6.18/0126-arm64-dts-qcom-ipq8074-hk10-include-PMP8074-PMIC.patch
-@@ -1,2 +1,2 @@
--From f185d60b858ee96f2c9ae43bbe6e60da33aa89cf Mon Sep 17 00:00:00 2001
-+From 9a3dcb0e5db0fa69ea366e65fa6b181c58b264bc Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
-@@ -6,3 +6,3 @@ Subject: [PATCH 126/126] arm64: dts: qcom: ipq8074-hk10: include PMP8074 PMIC
- Include the PMP8074 companion PMIC description on HK10 boards. This
--provides the S3 regulator referenced by the APSS CPR4 controller and
-+provides the S3 regulator referenced by the APSS CPRv4 controller and
- allows the HK10-C1 and HK10-C2 device trees to compile.
-diff --git a/target/linux/qualcommax/patches-6.18/0132-dt-bindings-power-qcom-cpr4-add-IPQ6018-APSS.patch b/target/linux/qualcommax/patches-6.18/0132-dt-bindings-power-add-IPQ6018-APSS-CPRv4-support.patch
-similarity index 88%
-rename from target/linux/qualcommax/patches-6.18/0132-dt-bindings-power-qcom-cpr4-add-IPQ6018-APSS.patch
-rename to target/linux/qualcommax/patches-6.18/0132-dt-bindings-power-add-IPQ6018-APSS-CPRv4-support.patch
-index bf8f6eb98badce600ed4e1224c8d74624d5826bc..87c86a2a2798379d3b2a56f22f215e383073bd1d 100644
---- a/target/linux/qualcommax/patches-6.18/0132-dt-bindings-power-qcom-cpr4-add-IPQ6018-APSS.patch
-+++ b/target/linux/qualcommax/patches-6.18/0132-dt-bindings-power-add-IPQ6018-APSS-CPRv4-support.patch
-@@ -1,7 +1,7 @@
--From a12e5d3af939cdfec3f61b835e05c8899a1b6ec1 Mon Sep 17 00:00:00 2001
-+From b3f52735355c0b19c393001995729e13031dd635 Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Tue, 1 Dec 2026 15:53:44 +0100
--Subject: [PATCH 132/135] dt-bindings: power: qcom,cpr4: add IPQ6018 APSS
-+Subject: [PATCH 132/135] dt-bindings: power: add IPQ6018 APSS CPRv4 support
-
--IPQ6018 uses the CPR4 APSS controller with four fuse corners, but its
-+IPQ6018 uses the CPRv4 APSS controller with four fuse corners, but its
- fuse locations differ from IPQ8074. Document the extra speed bin and
-@@ -17,6 +17,6 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +++ b/Documentation/devicetree/bindings/power/avs/qcom,cpr4.yaml
--@@ -8,15 +8,18 @@ title: Qualcomm CPR4 voltage controller
-+@@ -8,15 +8,18 @@ title: Qualcomm Core Power Reduction v4
-  
-  description:
--   Qualcomm CPR4 controllers measure ring oscillators in a voltage domain
-+   Qualcomm CPRv4 controllers measure ring oscillators in a voltage domain
- -  and adjust the supply within limits derived from SoC fuses. The IPQ8074
-diff --git a/target/linux/qualcommax/patches-6.18/0133-pmdomain-qcom-cpr4-add-IPQ6018-APSS-support.patch b/target/linux/qualcommax/patches-6.18/0133-pmdomain-qcom-add-IPQ6018-APSS-CPRv4-support.patch
-similarity index 91%
-rename from target/linux/qualcommax/patches-6.18/0133-pmdomain-qcom-cpr4-add-IPQ6018-APSS-support.patch
-rename to target/linux/qualcommax/patches-6.18/0133-pmdomain-qcom-add-IPQ6018-APSS-CPRv4-support.patch
-index b7f6283ab3c212b025499e39bb5e49b56998bce9..fa2e17eefb5c412f2bf55ac961743a89db66d70b 100644
---- a/target/linux/qualcommax/patches-6.18/0133-pmdomain-qcom-cpr4-add-IPQ6018-APSS-support.patch
-+++ b/target/linux/qualcommax/patches-6.18/0133-pmdomain-qcom-add-IPQ6018-APSS-CPRv4-support.patch
-@@ -1,7 +1,7 @@
--From e82ff14aa240ae4b630548633bb4dab2d060f3c4 Mon Sep 17 00:00:00 2001
-+From e09f667f723f8484c3e96a65c7d97c40fbd91d6e Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Tue, 1 Dec 2026 15:53:51 +0100
--Subject: [PATCH 133/135] pmdomain: qcom: cpr4: add IPQ6018 APSS support
-+Subject: [PATCH 133/135] pmdomain: qcom: add IPQ6018 APSS CPRv4 support
-
--Add IPQ6018 fuse, voltage, and ring oscillator parameters to the CPR4
-+Add IPQ6018 fuse, voltage, and ring oscillator parameters to the CPRv4
- driver. Select CPR corners by the CPU speed bin and apply the voltage
-@@ -15,5 +15,5 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- ---
-- drivers/pmdomain/qcom/Kconfig |   1 +
-+ drivers/pmdomain/qcom/Kconfig |   5 +-
-  drivers/pmdomain/qcom/cpr4.c  | 171 ++++++++++++++++++++++++++++++++--
-- 2 files changed, 166 insertions(+), 6 deletions(-)
-+ 2 files changed, 168 insertions(+), 8 deletions(-)
-
-@@ -21,10 +21,18 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +++ b/drivers/pmdomain/qcom/Kconfig
--@@ -21,6 +21,7 @@ config QCOM_CPR4
-- 	tristate "Qualcomm CPR4 power domain support"
-- 	depends on (ARCH_QCOM || COMPILE_TEST) && HAS_IOMEM && OF
-- 	depends on NVMEM && REGULATOR
-+@@ -26,12 +26,13 @@ config QCOM_CPR4
-+ 	depends on NVMEM
-+ 	depends on REGULATOR
-+ 	depends on QCOM_SMEM
- +	select MFD_SYSCON
-+ 	select REGMAP
-  	select PM_OPP
-  	select PM_GENERIC_DOMAINS
-- 	select PM_GENERIC_DOMAINS_OF
-+ 	help
-+-	  Say Y here to enable CPRv4 voltage control on Qualcomm IPQ8074
-+-	  SoCs. The controller uses ring oscillator measurements to
-++	  Say Y here to enable CPRv4 voltage control on Qualcomm IPQ8074 and
-++	  IPQ6018 SoCs. The controller uses ring oscillator measurements to
-+ 	  adjust the CPU supply voltage within the limits of each operating
-+ 	  point. The driver reads calibration fuses and exposes voltage levels
-+ 	  as power domain performance states for CPU frequency scaling.
- --- a/drivers/pmdomain/qcom/cpr4.c
-diff --git a/target/linux/qualcommax/patches-6.18/0134-cpufreq-qcom-attach-CPR-domain-for-IPQ6018.patch b/target/linux/qualcommax/patches-6.18/0134-cpufreq-qcom-attach-CPRv4-domain-for-IPQ6018.patch
-similarity index 84%
-rename from target/linux/qualcommax/patches-6.18/0134-cpufreq-qcom-attach-CPR-domain-for-IPQ6018.patch
-rename to target/linux/qualcommax/patches-6.18/0134-cpufreq-qcom-attach-CPRv4-domain-for-IPQ6018.patch
-index ea3c0405c1ae78ee86242ae413556270b0df6da3..f11c35e045f4c697109b81c9d182bf78e326969a 100644
---- a/target/linux/qualcommax/patches-6.18/0134-cpufreq-qcom-attach-CPR-domain-for-IPQ6018.patch
-+++ b/target/linux/qualcommax/patches-6.18/0134-cpufreq-qcom-attach-CPRv4-domain-for-IPQ6018.patch
-@@ -1,5 +1,5 @@
--From 49b7279c982b8dea7cdaa192a69232cbff2290b6 Mon Sep 17 00:00:00 2001
-+From 6242086bb1767294c114391f64425d1ce79570ed Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Tue, 1 Dec 2026 15:53:57 +0100
--Subject: [PATCH 134/135] cpufreq: qcom: attach CPR domain for IPQ6018
-+Subject: [PATCH 134/135] cpufreq: qcom: attach CPRv4 domain for IPQ6018
-
-diff --git a/target/linux/qualcommax/patches-6.18/0135-arm64-dts-qcom-ipq6018-add-APSS-CPR4.patch b/target/linux/qualcommax/patches-6.18/0135-arm64-dts-qcom-ipq6018-add-APSS-CPRv4.patch
-similarity index 98%
-rename from target/linux/qualcommax/patches-6.18/0135-arm64-dts-qcom-ipq6018-add-APSS-CPR4.patch
-rename to target/linux/qualcommax/patches-6.18/0135-arm64-dts-qcom-ipq6018-add-APSS-CPRv4.patch
-index d59fde981339b3dcaf6684e414325f8565ac3c11..fcef2675d2667c84b2cc2beb8d0f499a6daf1413 100644
---- a/target/linux/qualcommax/patches-6.18/0135-arm64-dts-qcom-ipq6018-add-APSS-CPR4.patch
-+++ b/target/linux/qualcommax/patches-6.18/0135-arm64-dts-qcom-ipq6018-add-APSS-CPRv4.patch
-@@ -1,7 +1,7 @@
--From 0305af531bbff5f41b89c95de591db5c4e86c2dc Mon Sep 17 00:00:00 2001
-+From 3b316701a6f92fa3d695cad211a42140ddcfe5b8 Mon Sep 17 00:00:00 2001
- From: Robert Marko <robimarko@gmail.com>
- Date: Tue, 1 Dec 2026 15:54:03 +0100
--Subject: [PATCH 135/135] arm64: dts: qcom: ipq6018: add APSS CPR4
-+Subject: [PATCH 135/135] arm64: dts: qcom: ipq6018: add APSS CPRv4
-
--Describe the APSS CPR4 controller, its fuses, and six voltage levels.
-+Describe the APSS CPRv4 controller, its fuses, and six voltage levels.
- Connect the CPU OPPs to those levels and select the MP5496 S2 supply
-@@ -288,4 +288,2 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +			clocks = <&xo>;
--+			qcom,apm-ctrl = <&apcs_glb>;
--+			qcom,mem-acc-ctrl = <&tcsr>;
- +			#power-domain-cells = <1>;
-@@ -318,2 +316,4 @@ Signed-off-by: Robert Marko <robimarko@gmail.com>
- +					   "fusing-revision";
-++			qcom,apm-ctrl = <&apcs_glb>;
-++			qcom,mem-acc-ctrl = <&tcsr>;
- +		};
-diff --git a/package/kernel/linux/modules/other.mk b/package/kernel/linux/modules/other.mk
-index 241c4384846d4188602b0c6df0a09adc5a552f8f..d7e4a62c618da5c2ff51e1105475366e2436d94f 100644
---- a/package/kernel/linux/modules/other.mk
-+++ b/package/kernel/linux/modules/other.mk
-@@ -42,6 +42,46 @@ endef
- $(eval $(call KernelPackage,dma-buf))
- 
- 
-+define KernelPackage/dma-buf-heaps
-+  SUBMENU:=$(OTHER_MENU)
-+  TITLE:=DMA-BUF userland memory heaps
-+  HIDDEN:=1
-+  DEPENDS:=+kmod-dma-buf
-+  KCONFIG:=CONFIG_DMABUF_HEAPS
-+  ifeq ($(strip $(CONFIG_EXTERNAL_KERNEL_TREE)),"")
-+    ifeq ($(strip $(CONFIG_KERNEL_GIT_CLONE_URI)),"")
-+      FILES:=$(LINUX_DIR)/drivers/dma-buf/dma-heap.ko
-+    endif
-+  endif
-+  AUTOLOAD:=$(call AutoProbe,dma-heap)
-+endef
-+
-+define KernelPackage/dma-buf-heaps/description
-+  Framework exposing DMA-BUF heaps as character devices in /dev/dma_heap,
-+  from which userspace allocates buffers to share between devices.
-+endef
-+
-+$(eval $(call KernelPackage,dma-buf-heaps))
-+
-+
-+define KernelPackage/dma-buf-heap-system
-+  SUBMENU:=$(OTHER_MENU)
-+  TITLE:=DMA-BUF system heap
-+  DEPENDS:=video-support +kmod-dma-buf +kmod-dma-buf-heaps
-+  KCONFIG:=CONFIG_DMABUF_HEAPS_SYSTEM
-+  FILES:=$(LINUX_DIR)/drivers/dma-buf/heaps/system_heap.ko
-+  AUTOLOAD:=$(call AutoProbe,system_heap)
-+endef
-+
-+define KernelPackage/dma-buf-heap-system/description
-+  DMA-BUF heap backed by pages from the buddy allocator, exposed as
-+  /dev/dma_heap/system. Media players use it to allocate frame buffers
-+  for software-decoded video shown on a display plane.
-+endef
-+
-+$(eval $(call KernelPackage,dma-buf-heap-system))
-+
-+
- define KernelPackage/eeprom-93cx6
-   SUBMENU:=$(OTHER_MENU)
-   TITLE:=EEPROM 93CX6 support
-@@ -970,7 +1010,7 @@ $(eval $(call KernelPackage,thermal))
- define KernelPackage/tee
-   SUBMENU:=$(OTHER_MENU)
-   TITLE:=Trusted Execution Environment (TEE) support
--  DEPENDS:=+kmod-dma-buf
-+  DEPENDS:=+kmod-dma-buf +PACKAGE_kmod-dma-buf-heaps:kmod-dma-buf-heaps
-   KCONFIG:=CONFIG_TEE
-   FILES:=$(LINUX_DIR)/drivers/tee/tee.ko
-   AUTOLOAD:=$(call AutoLoad,20,tee,1)
-diff --git a/target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch b/target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch
-new file mode 100644
-index 0000000000000000000000000000000000000000..13878006aa62e3b69414c6347eedaeef455ae765
---- /dev/null
-+++ b/target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch
-@@ -0,0 +1,42 @@
-+From fd55edff8a0abe1b198af9a4280bfb208b9d2ab7 Mon Sep 17 00:00:00 2001
-+From: Maxime Ripard <mripard@kernel.org>
-+Date: Mon, 27 Apr 2026 12:04:59 +0200
-+Subject: [PATCH] dma-buf: heaps: system: Turn the heap into a module
-+
-+The system heap can be easily turned into a module by adding the usual
-+MODULE_* macros, importing the proper namespaces and changing the
-+Kconfig symbol to a tristate.
-+
-+This heap won't be able to unload though, since we're missing a lot of
-+infrastructure to make it safe.
-+
-+Reviewed-by: T.J. Mercier <tjmercier@google.com>
-+Acked-by: Andrew Davis <afd@ti.com>
-+Signed-off-by: Maxime Ripard <mripard@kernel.org>
-+Signed-off-by: Sumit Semwal <sumit.semwal@linaro.org>
-+Link: https://patch.msgid.link/20260427-dma-buf-heaps-as-modules-v5-3-b6f5678feefc@kernel.org
-+---
-+ drivers/dma-buf/heaps/Kconfig       | 2 +-
-+ drivers/dma-buf/heaps/system_heap.c | 5 +++++
-+ 2 files changed, 6 insertions(+), 1 deletion(-)
-+
-+--- a/drivers/dma-buf/heaps/Kconfig
-++++ b/drivers/dma-buf/heaps/Kconfig
-+@@ -1,5 +1,5 @@
-+ config DMABUF_HEAPS_SYSTEM
-+-	bool "DMA-BUF System Heap"
-++	tristate "DMA-BUF System Heap"
-+ 	depends on DMABUF_HEAPS
-+ 	help
-+ 	  Choose this option to enable the system dmabuf heap. The system heap
-+--- a/drivers/dma-buf/heaps/system_heap.c
-++++ b/drivers/dma-buf/heaps/system_heap.c
-+@@ -426,3 +426,8 @@ static int __init system_heap_create(voi
-+ 	return 0;
-+ }
-+ module_init(system_heap_create);
-++
-++MODULE_DESCRIPTION("DMA-BUF System Heap");
-++MODULE_LICENSE("GPL");
-++MODULE_IMPORT_NS("DMA_BUF");
-++MODULE_IMPORT_NS("DMA_BUF_HEAP");
-diff --git a/target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch b/target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch
-new file mode 100644
-index 0000000000000000000000000000000000000000..c91cc5374254d29d788585ca0b0766b62c95cbc8
---- /dev/null
-+++ b/target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch
-@@ -0,0 +1,90 @@
-+From 4f18a96af64828952ac133939a64bda15fd877ce Mon Sep 17 00:00:00 2001
-+From: Daniel Golle <daniel@makrotopia.org>
-+Date: Tue, 1 Dec 2026 12:45:36 +0000
-+Subject: [PATCH] dma-buf: allow building the DMA-BUF heaps core as a module
-+
-+OpenWrt builds the DMA-BUF core as the dma-shared-buffer module, but
-+DMABUF_HEAPS is a bool selecting DMA_SHARED_BUFFER, which forces the
-+whole DMA-BUF core into vmlinux as soon as the heaps are enabled. Make
-+DMABUF_HEAPS a tristate and build dma-heap.o and the heaps directory as
-+in mainline, so that the core becomes dma-heap.ko and the system heap
-+system_heap.ko when DMA-BUF is modular.
-+
-+The CMA heap is still a bool and is only offered with built-in heaps.
-+TEE_DMABUF_HEAPS links tee.ko against the heaps core, so it needs the
-+core built in or at the same level as TEE.
-+
-+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
-+---
-+ drivers/dma-buf/Kconfig       | 2 +-
-+ drivers/dma-buf/Makefile      | 5 ++---
-+ drivers/dma-buf/dma-heap.c    | 5 +++++
-+ drivers/dma-buf/heaps/Kconfig | 2 +-
-+ drivers/tee/Kconfig           | 2 +-
-+ 5 files changed, 10 insertions(+), 6 deletions(-)
-+
-+--- a/drivers/dma-buf/Kconfig
-++++ b/drivers/dma-buf/Kconfig
-+@@ -67,7 +67,7 @@ config DMABUF_SELFTESTS
-+ 	depends on DMA_SHARED_BUFFER
-+ 
-+ menuconfig DMABUF_HEAPS
-+-	bool "DMA-BUF Userland Memory Heaps"
-++	tristate "DMA-BUF Userland Memory Heaps"
-+ 	select DMA_SHARED_BUFFER
-+ 	help
-+ 	  Choose this option to enable the DMA-BUF userland memory heaps.
-+--- a/drivers/dma-buf/Makefile
-++++ b/drivers/dma-buf/Makefile
-+@@ -3,9 +3,8 @@ obj-$(CONFIG_DMA_SHARED_BUFFER) := dma-s
-+ 
-+ dma-buf-objs-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
-+ 	 dma-fence-unwrap.o dma-resv.o
-+-dma-buf-objs-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
-+-dma-buf-objs-$(CONFIG_DMABUF_HEAPS_SYSTEM)	+= heaps/system_heap.o
-+-dma-buf-objs-$(CONFIG_DMABUF_HEAPS_CMA)	+= heaps/cma_heap.o
-++obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
-++obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
-+ ifneq ($(CONFIG_SYNC_FILE),)
-+ dma-buf-objs-y				+= sync_file.o
-+ endif
-+--- a/drivers/dma-buf/dma-heap.c
-++++ b/drivers/dma-buf/dma-heap.c
-+@@ -13,6 +13,7 @@
-+ #include <linux/err.h>
-+ #include <linux/export.h>
-+ #include <linux/list.h>
-++#include <linux/module.h>
-+ #include <linux/nospec.h>
-+ #include <linux/syscalls.h>
-+ #include <linux/uaccess.h>
-+@@ -331,3 +332,7 @@ static int dma_heap_init(void)
-+ 	return 0;
-+ }
-+ subsys_initcall(dma_heap_init);
-++
-++MODULE_DESCRIPTION("DMA-BUF userland memory heaps");
-++MODULE_LICENSE("GPL");
-++MODULE_IMPORT_NS("DMA_BUF");
-+--- a/drivers/dma-buf/heaps/Kconfig
-++++ b/drivers/dma-buf/heaps/Kconfig
-+@@ -7,7 +7,7 @@ config DMABUF_HEAPS_SYSTEM
-+ 
-+ config DMABUF_HEAPS_CMA
-+ 	bool "DMA-BUF CMA Heap"
-+-	depends on DMABUF_HEAPS && DMA_CMA
-++	depends on DMABUF_HEAPS=y && DMA_CMA
-+ 	help
-+ 	  Choose this option to enable dma-buf CMA heap. This heap is backed
-+ 	  by the Contiguous Memory Allocator (CMA). If your system has these
-+--- a/drivers/tee/Kconfig
-++++ b/drivers/tee/Kconfig
-+@@ -14,7 +14,7 @@ if TEE
-+ 
-+ config TEE_DMABUF_HEAPS
-+ 	bool
-+-	depends on HAS_DMA && DMABUF_HEAPS
-++	depends on HAS_DMA && (DMABUF_HEAPS=y || DMABUF_HEAPS=TEE)
-+ 	default y
-+ 
-+ source "drivers/tee/optee/Kconfig"
-diff --git a/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c b/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c
-index 4e9146fd4682f268eb17855ffc5702b14c2af7c9..6aca21d4984f4025a5b4a32660b2018f53207956 100644
---- a/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c
-+++ b/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c
-@@ -7,6 +7,7 @@
- #include <linux/module.h>
- #include <linux/bitfield.h>
- #include <linux/delay.h>
-+#include <linux/ethtool_netlink.h>
- #include <linux/of.h>
- #include <linux/phy.h>
- #include <linux/netdevice.h>
-@@ -46,6 +47,9 @@
- #define RTL_PHYSR_MASTER		BIT(11)
- #define RTL_PHYSR_SPEED_MASK		(RTL_PHYSR_SPEEDL | RTL_PHYSR_SPEEDH)
- 
-+#define RTL821X_SRAM_ADDR		0x1b
-+#define RTL821X_SRAM_DATA		0x1c
-+
- #define RTL821X_PHYCR2			0x19
- #define RTL821X_PHYCR2_PHY_EEE_ENABLE	BIT(5)
- 
-@@ -1186,6 +1190,139 @@ static int rtlgen_read_status(struct phy_device *phydev)
- 	return 0;
- }
- 
-+/*
-+ * Cable test (RTCT) of the RTL8218B family, as in the vendor SDK. It only runs with the link down,
-+ * so the PHY is forced to 1000/Full without autonegotiation first; phylib restarts
-+ * autonegotiation when the test is done.
-+ */
-+#define RTL821X_RTCT_CTRL		0x11	/* page RTL821X_PAGE_GPHY */
-+#define   RTL821X_RTCT_START		BIT(0)
-+#define   RTL821X_RTCT_PAIRS		GENMASK(7, 4)
-+#define   RTL821X_RTCT_DONE		BIT(15)
-+
-+/* The status bits are laid out as on the RTL8224 */
-+#define RTL821X_RTCT_STATUS(pair)	(0x802a + (pair) * 4)	/* SRAM */
-+#define   RTL821X_RTCT_CROSS_SHORT	BIT(7)
-+#define   RTL821X_RTCT_PAIR_DONE	BIT(6)
-+#define   RTL821X_RTCT_OK		BIT(5)
-+#define   RTL821X_RTCT_SHORT		BIT(4)
-+#define   RTL821X_RTCT_OPEN		BIT(3)
-+#define   RTL821X_RTCT_MISMATCH		GENMASK(2, 1)
-+#define RTL821X_RTCT_LENGTH(pair)	(0x802c + (pair) * 4)	/* SRAM */
-+#define   RTL821X_RTCT_LENGTH_MASK	GENMASK(13, 0)		/* in units of 1.25 cm */
-+
-+#define RTL821X_LINK_DOWN_POLL_US	(10 * USEC_PER_MSEC)
-+#define RTL821X_LINK_DOWN_TIMEOUT_US	USEC_PER_SEC
-+
-+static int rtl821x_sram_read(struct phy_device *phydev, u16 addr)
-+{
-+	int oldpage, ret = 0;
-+
-+	oldpage = phy_select_page(phydev, RTL821X_PAGE_GPHY);
-+	if (oldpage >= 0) {
-+		ret = __phy_write(phydev, RTL821X_SRAM_ADDR, addr);
-+		if (!ret)
-+			ret = __phy_read(phydev, RTL821X_SRAM_DATA);
-+	}
-+
-+	return phy_restore_page(phydev, oldpage, ret);
-+}
-+
-+/* phylib does not restart autonegotiation when the start fails, so BMCR is restored then */
-+static int rtl821x_cable_test_start(struct phy_device *phydev)
-+{
-+	int bmcr, bmsr, ret;
-+
-+	bmcr = phy_read(phydev, MII_BMCR);
-+	if (bmcr < 0)
-+		return bmcr;
-+
-+	ret = phy_write(phydev, MII_BMCR, (bmcr & ~(BMCR_ANENABLE | BMCR_SPEED100 | BMCR_SPEED10)) |
-+			BMCR_SPEED1000 | BMCR_FULLDPLX);
-+	if (ret)
-+		return ret;
-+
-+	ret = phy_read_poll_timeout(phydev, MII_BMSR, bmsr, !(bmsr & BMSR_LSTATUS),
-+				    RTL821X_LINK_DOWN_POLL_US, RTL821X_LINK_DOWN_TIMEOUT_US, true);
-+	if (!ret)
-+		ret = phy_modify_paged(phydev, RTL821X_PAGE_GPHY, RTL821X_RTCT_CTRL,
-+				       RTL821X_RTCT_DONE, RTL821X_RTCT_START | RTL821X_RTCT_PAIRS);
-+	if (ret)
-+		phy_write(phydev, MII_BMCR, bmcr);
-+
-+	return ret;
-+}
-+
-+static int rtl821x_cable_test_result(int status)
-+{
-+	if (!(status & RTL821X_RTCT_PAIR_DONE))
-+		return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
-+	if (status & RTL821X_RTCT_SHORT)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_SAME_SHORT;
-+	if (status & RTL821X_RTCT_CROSS_SHORT)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_CROSS_SHORT;
-+	if (status & RTL821X_RTCT_OPEN)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_OPEN;
-+	if (status & RTL821X_RTCT_MISMATCH)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_IMPEDANCE_MISMATCH;
-+	if (status & RTL821X_RTCT_OK)
-+		return ETHTOOL_A_CABLE_RESULT_CODE_OK;
-+
-+	return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
-+}
-+
-+static int rtl821x_cable_test_report_pair(struct phy_device *phydev, unsigned int pair)
-+{
-+	int status, length, result, ret;
-+
-+	status = rtl821x_sram_read(phydev, RTL821X_RTCT_STATUS(pair));
-+	if (status < 0)
-+		return status;
-+
-+	result = rtl821x_cable_test_result(status);
-+	ret = ethnl_cable_test_result(phydev, pair, result);
-+	if (ret || result == ETHTOOL_A_CABLE_RESULT_CODE_OK ||
-+	    result == ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC)
-+		return ret;
-+
-+	length = rtl821x_sram_read(phydev, RTL821X_RTCT_LENGTH(pair));
-+	if (length < 0)
-+		return length;
-+
-+	return ethnl_cable_test_fault_length(phydev, pair,
-+					     FIELD_GET(RTL821X_RTCT_LENGTH_MASK, length) * 5 / 4);
-+}
-+
-+static int rtl821x_cable_test_get_status(struct phy_device *phydev, bool *finished)
-+{
-+	int ret;
-+
-+	*finished = false;
-+
-+	ret = phy_read_paged(phydev, RTL821X_PAGE_GPHY, RTL821X_RTCT_CTRL);
-+	if (ret < 0 || !(ret & RTL821X_RTCT_DONE))
-+		return min(ret, 0);
-+
-+	*finished = true;
-+
-+	for (int pair = ETHTOOL_A_CABLE_PAIR_A; pair <= ETHTOOL_A_CABLE_PAIR_D; pair++) {
-+		ret = rtl821x_cable_test_report_pair(phydev, pair);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+/* The test is of the copper side; a combo port must use copper */
-+static int rtl8214fc_cable_test_start(struct phy_device *phydev)
-+{
-+	if (rtl8214fc_media_is_fibre(phydev))
-+		return -EOPNOTSUPP;
-+
-+	return rtl821x_cable_test_start(phydev);
-+}
-+
- static struct phy_driver rtl83xx_phy_driver[] = {
- 	{
- 		PHY_ID_MATCH_EXACT(PHY_ID_RTL8214C),
-@@ -1213,7 +1350,10 @@ static struct phy_driver rtl83xx_phy_driver[] = {
- 	{
- 		.match_phy_device = rtl8214fc_match_phy_device,
- 		.name		= "Realtek RTL8214FC",
-+		.cable_test_get_status = rtl821x_cable_test_get_status,
-+		.cable_test_start = rtl8214fc_cable_test_start,
- 		.config_aneg	= rtl8214fc_config_aneg,
-+		.flags		= PHY_POLL_CABLE_TEST,
- 		.get_features	= rtl8214fc_get_features,
- 		.get_tunable    = rtl8214fc_get_tunable,
- 		.probe		= rtl8214fc_phy_probe,

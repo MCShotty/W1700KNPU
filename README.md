@@ -2,6 +2,15 @@
 
 ## Current OpenWrt Sync
 
+The non-OC W1700K source is **r38717-merged-ff3d7f0d5d**, Linux 6.18.64,
+with official OpenWrt `9fdf81de` and mt76 `0936617d`. It now uses the
+carrier's default mixed-band forwarding fix and retains our checked NPU
+lifecycle, Wi-Fi/MLO and LuCI changes. The new radio code passed 560
+modeled cases and compiled for AArch64. This is not a new flashable image.
+[Upstream comparison, validation and project branches](research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
+
+## Preceding DMA-BUF Sync
+
 The non-OC W1700K now uses `r38716-merged-c3f6c66f87`: official OpenWrt
 through `9fdf81de`, Linux 6.18.64 and OpenWrt's mt76 `0936617d`.
 The optional DMA-BUF heaps do not replace our NPU coherent pool. The NPU,

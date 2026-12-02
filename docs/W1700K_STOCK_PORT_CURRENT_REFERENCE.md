@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Active Non-OC Carrier Rebase
+
+Use `r38717-merged-ff3d7f0d5d`, source lock `82d3f929`. The official
+baseline is now an actual ancestor of the carrier; the local teardown
+was ported to its per-interface bypass cleanup. The earlier kernel worker
+and replay retain their original source provenance. No new FIT is qualified.
+[Verified inputs and branch audit](../research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
+
 ## 2026-12-02 - Actual Caller And Recovery Reference
 
 The actual-order raw prefixes, separate full host oracle, verified Wi-Fi

@@ -1,7 +1,7 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261202-main9fdf",
-  "builder_commit": "24fa3c16f1b3691f3fb2a7cf3ef6c4d2444241b2",
+  "build_directory": ".build/openwrt-ubi2-20261202-ff3d",
+  "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "component_sources": [
     {
       "destination": "target/linux/airoha/files-6.18/drivers/net/ethernet/airoha/w1700k/control-client.c",
@@ -223,12 +223,12 @@
   ],
   "feeds": {
     "luci": {
-      "commit": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+      "commit": "48f93bd9beb6060f9950b261e494f16f572e1a2b",
       "dirty": true,
       "url": "https://github.com/openwrt/luci.git"
     },
     "packages": {
-      "commit": "3d60cb11768eb1a5c1a4b508f82f7f5187582a01",
+      "commit": "d9e0d5664244ee3743b0b588f90c56ff3ff1c2ed",
       "dirty": false,
       "url": "https://github.com/openwrt/packages.git"
     },
@@ -253,7 +253,7 @@
   "last_published_ubi2_release": "ubi2_2026.12.01_r38698-59bcffd57f",
   "last_router_tested_snapshot": "Daybreak21-WLAN-DMA-R1-20260905",
   "luci": {
-    "base": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+    "base": "48f93bd9beb6060f9950b261e494f16f572e1a2b",
     "changed_files": [
       {
         "mode": "0o644",
@@ -281,14 +281,14 @@
         "sha256": "c4323a7f7865b6cd6000a9b8379eb54a1ccdba6b8031a784176a4bb7580e8b75"
       }
     ],
-    "local_head": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+    "local_head": "48f93bd9beb6060f9950b261e494f16f572e1a2b",
     "url": "https://github.com/openwrt/luci.git"
   },
   "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
-  "official_openwrt_base": "15863887fdd301a59e94bef4ce8f89b09be1d233",
+  "official_openwrt_base": "9fdf81defe107103244874a1fda6f8c7ed5070e1",
   "official_openwrt_integrated": "9fdf81defe107103244874a1fda6f8c7ed5070e1",
   "openwrt": {
-    "base": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
+    "base": "ff3d7f0d5d02557c8fc15d4eda524de1f5f31bdf",
     "changed_files": [
       {
         "mode": "0o755",
@@ -337,46 +337,6 @@
       },
       {
         "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/Makefile",
-        "sha256": "d9a909abac507a22a07d042c37a9c5c97e8670e169829cd01881dca9bd137dc8"
-      },
-      {
-        "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/patches/062-A20-improve-gmac-upload.patch",
-        "sha256": "ce30d2ff16d3f814c669ee8d60c14a3d5c4e328383a91b330c7f0e4b5b819efd"
-      },
-      {
-        "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/patches/200-mkimage-check-environment-for-dtc-binary-location.patch",
-        "sha256": "33fded2a99310cb2fe1d7160bf9ff0628b3a918ef7b2f8783b3c7d6d96a1b8ee"
-      },
-      {
-        "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/patches/400-net-add-ICPlus-PHY-driver.patch",
-        "sha256": "023ec31c0f9878120d605db48c9069e4f209af0d13ed6759d975578b396174f8"
-      },
-      {
-        "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/patches/403-sunxi-add-support-for-UART5-in-Port-E-group-on-T113.patch",
-        "sha256": "810f1ab2cbc5dab1b3f1ca6986053775ee7d206a68b27ce4a5370f89363de3ee"
-      },
-      {
-        "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/patches/405-sunxi-add-support-for-UART3-on-PE-pins.patch",
-        "sha256": "2741a04a66a70c1e657dd91c4006decbf96584c7fea4fefc6fde1c4807791c94"
-      },
-      {
-        "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/patches/409-sunxi-r528-d1-t113-add-SDC2-pinmux-on-PC2-7-pins.patch",
-        "sha256": "96c51c628700bc593d65f6c89239f7139dcca0570b4b9822f01ad342de9164a6"
-      },
-      {
-        "mode": "0o644",
-        "path": "package/boot/uboot-sunxi/patches/410-sunxi-support-console-on-uart4-pd.patch",
-        "sha256": "22b11ecf1e93af37770aa10fcdea0a2972ac894f0e5ed7c058357760c68f8473"
-      },
-      {
-        "mode": "0o644",
         "path": "package/firmware/linux-firmware/Makefile",
         "sha256": "b72cfd3026d44361d89b548e24b17c4cbd1a40aa52276d0b125d1be8c86732d0"
       },
@@ -387,18 +347,13 @@
       },
       {
         "mode": "0o644",
-        "path": "package/kernel/linux/modules/other.mk",
-        "sha256": "e5dcfd75b7dd1c0b720b6618e7342ac08cb7d0b412306390adc5f6fc022b5b97"
-      },
-      {
-        "mode": "0o644",
         "path": "package/kernel/mt76/Makefile",
         "sha256": "c0975de38e1f6586edc87fced528c75360a933fc933e9c86d708f7385d08c822"
       },
       {
         "mode": "0o644",
         "path": "package/kernel/mt76/patches/900-w1700k-integrated-npu.patch",
-        "sha256": "6cddf27d2254bf0adcff48345d10931572051c2ac76dba1b96bd7ce0dffa5ad1"
+        "sha256": "486a2f76c4484cae323ba354fdc644243cac6bc533285902ab2cfe14feb0d396"
       },
       {
         "mode": "0o644",
@@ -837,95 +792,15 @@
       },
       {
         "mode": "0o644",
-        "path": "target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch",
-        "sha256": "72311941d285badc2364e0db1d456c74ccad90ed0c8d4688f97fb8a33239ffa5"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/generic/config-6.18",
-        "sha256": "4fc0177830e6c3c1f9eea0f3c96e2db73bf0dc3c9f6cef4b6811bb9dd4e00741"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch",
-        "sha256": "7cc0120ca0a3942db66903b2a22251d3494ef572e990be9ef764afb25cb07f26"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/ipq50xx/config-default",
-        "sha256": "98325a6a56147722b18f445df580dce4da5a1a998837da9e06dde02e44f1cd0f"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0120-dt-bindings-power-document-Qualcomm-CPRv4.patch",
-        "sha256": "c6a4cf2c5b52b231e976f41cb154746d024f6d889211f8ae07b1432941da0b3f"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0121-pmdomain-qcom-add-CPRv4-power-domain-driver.patch",
-        "sha256": "5c3fedc6f24a6c0419b414069b6c465a54874988ef31ffd73a70e79f0f60c650"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0122-pmdomain-qcom-cpr4-add-IPQ8074-APSS-support.patch",
-        "sha256": "c56a6ef1cbf676f5e41f8c13702a5c79786073122180edc9d865b64637a7a18c"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0123-cpufreq-qcom-attach-IPQ8074-CPUs-to-CPRv4-domain.patch",
-        "sha256": "c48e4e3419b209483de9cd76813abf631b35a11c883d3562b73b0211c90f68d5"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0124-arm64-dts-qcom-ipq8074-describe-APSS-CPRv4-fuses.patch",
-        "sha256": "958b91b7ea161aa4655f4e3368b99b71a64368619346b1a680c6b980bb64d351"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0125-arm64-dts-qcom-ipq8074-add-APSS-CPRv4-and-OPPs.patch",
-        "sha256": "d8f5131a81abce97c30db92b1e5f3f89f10b55e75f2696dd4eb34c8ff3afd943"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0126-arm64-dts-qcom-ipq8074-hk10-include-PMP8074-PMIC.patch",
-        "sha256": "ce01ab7fb7e086687551e15be922ef3c20f023fe040f2bcaa726a0ce53bbc12b"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0132-dt-bindings-power-add-IPQ6018-APSS-CPRv4-support.patch",
-        "sha256": "8ced344101df1278a1cb5eb27ba4a5e51b1fbe03b5e9af9ffc3a0979a1636b13"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0133-pmdomain-qcom-add-IPQ6018-APSS-CPRv4-support.patch",
-        "sha256": "3541944534ddf19d03886b1f3218bf857e47adb6fede9ceb7fd4faf62aee75c6"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0134-cpufreq-qcom-attach-CPRv4-domain-for-IPQ6018.patch",
-        "sha256": "a831d3a0015a1e24ebddaadf635ba6ac2accd56118633fdaf3095ced8951f99f"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/qualcommax/patches-6.18/0135-arm64-dts-qcom-ipq6018-add-APSS-CPRv4.patch",
-        "sha256": "12bdb6a1da55d6a38800b4b120c2572f61cb5101d9572afd8d3b4e90f20341aa"
-      },
-      {
-        "mode": "0o644",
-        "path": "target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c",
-        "sha256": "be8b12a7c7b4049d96a55a6dcb3581a076acf608bff167a91349139805816030"
-      },
-      {
-        "mode": "0o644",
         "path": "version",
-        "sha256": "b96171bc1c8644cc66230c30d975ff6df919ba3feb2aff778bf90395280f5e1a"
+        "sha256": "cacaea24cd131403d946c9e5f8f842f0908ebcee7f26906d4d03ca939032c1e8"
       }
     ],
-    "local_head": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
+    "local_head": "ff3d7f0d5d02557c8fc15d4eda524de1f5f31bdf",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261202-main-9fdf81de-checked-npu-rxq",
+  "snapshot": "ubi2-20261202-ff3d7f0d-checked-npu",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

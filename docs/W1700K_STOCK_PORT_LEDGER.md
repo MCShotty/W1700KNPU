@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Non-OC Band Bypass And Upstream Rebase
+
+- Rebased onto carrier `ff3d7f0d` with official `9fdf81de` in its history.
+  Retired 25 duplicate upstream files and inherited ten verified deletions.
+  Kept the checked teardown after removing the obsolete netdev-reference loop.
+- The clean radio stack prepared; 560 host-modeled cases and four negative
+  controls passed. Three MT7996 objects compiled for AArch64. The source DTB
+  and kernel config match the predecessor. All 292 host tests passed.
+- The latest official W1700K FIT differs as a whole, but its two radio modules
+  and raw NPU pair match the prior inspected official image. Both project
+  topic heads and GitHub merge commits are already in main; no PR is open.
+  [Receipts and scope](../research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
+
 ## 2026-12-02 - Actual MT7996 Order And Kernel Recovery
 
 - Actual compiled caller: 270/270/268 initialization frames. All three

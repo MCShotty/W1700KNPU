@@ -1221,7 +1221,7 @@ build input; compilation is not a physical drain or recovery proof.
  
  	ret = mt76_register_device(&dev->mt76, true, mt76_rates,
  				   ARRAY_SIZE(mt76_rates));
-@@ -1823,53 +1879,73 @@
+@@ -1823,51 +1879,71 @@
  	mt7996_for_each_phy(dev, phy)
  		mt7996_thermal_init(phy);
  
@@ -1315,14 +1315,12 @@ build input; compilation is not a physical drain or recovery proof.
 -	tasklet_disable(&dev->mt76.irq_tasklet);
 +}
  
--	for (i = MT_BAND0; i <= MT_BAND2; i++) {
+-	mt76_free_device(&dev->mt76);
 +void mt7996_unregister_device(struct mt7996_dev *dev)
 +{
 +	mt7996_cleanup_device(dev);
-+	for (int i = MT_BAND0; i <= MT_BAND2; i++) {
- 		if (dev->npu_bypass_ndev[i]) {
- 			dev_put(dev->npu_bypass_ndev[i]);
- 			dev->npu_bypass_ndev[i] = NULL;
++	mt76_free_device(&dev->mt76);
+ }
 --- a/mt7996/mac.c
 +++ b/mt7996/mac.c
 @@ -4,6 +4,7 @@
@@ -2121,7 +2119,7 @@ build input; compilation is not a physical drain or recovery proof.
 +	bool npu_rro_owned;
  
  	bool npu_bypass_5g;
- 	struct net_device *npu_bypass_ndev[MT_BAND2 + 1];
+
 @@ -774,7 +792,10 @@
  void mt7996_rro_hw_init(struct mt7996_dev *dev);
  void mt7996_wfsys_reset(struct mt7996_dev *dev);

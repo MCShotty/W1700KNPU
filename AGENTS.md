@@ -1,6 +1,15 @@
 # W1700KNPU Workspace
 
-## Active Source After The DMA-BUF Sync
+## Active UBI2 Source
+
+Use `.build/openwrt-ubi2-20261202-ff3d`, lock `82d3f929`. The carrier
+already includes the official DMA-BUF changes. Keep the ported MT7996
+teardown; do not reintroduce a per-band netdev cache or treat flow cleanup
+as physical DMA retirement. The older kernel/replay workers belong to
+`aafd8d59`: retain their genuine receipts, not their version labels.
+[Sources, branch audit and tested boundaries](research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
+
+## Preceding DMA-BUF Source
 
 Use the lock-selected `.build/openwrt-ubi2-20261202-main9fdf`, source
 lock `aafd8d59`. Keep the OpenWrt package's mt76 pin and the non-OC UBI2

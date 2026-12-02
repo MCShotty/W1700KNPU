@@ -2,6 +2,20 @@
 
 ## Current OpenWrt Source
 
+1. Bind the completed kernel exports to the new non-OC `ff3d7f0d` radio
+   sources, link the full module set and verify the extracted packages.
+   The kernel input differs only by a preparation stamp; the driver changed.
+2. Finish the module-bound three-profile firmware replay and build/verify
+   the selected world and FIT. The published official snapshot and our
+   cross-compiled objects do not establish that our image boots.
+3. Physical DMA retirement, boot/recovery and real-client offload remain
+   open. Keep the management cable disconnected.
+
+No topic branch or PR has an incoming change at the cutoff.
+[Source comparison and merge audit](../research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
+
+## Preceding DMA-BUF Source
+
 1. Finish the validated recovery of kernel B and link the radio, then
    verify the extracted kmods. The current firmware APK and package ABI
    are verified. Kernel `bb9546e5` belongs to the preceding lock.
