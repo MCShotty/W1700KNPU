@@ -1,0 +1,25 @@
+{
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "producer_sha256": "9e0eb8d7e7c3d8aac2de7f164ac7e9498a45770a6dbd7104916566578cd36dce",
+  "run": "ff3d-full-v3-a",
+  "verified": {
+    "profile": 0,
+    "input_sha256": "844c70345a11bfda7e36ea866773b7c169f3b4d33544940c178efb25cd25cd9f",
+    "marker": "activation.json",
+    "marker_sha256": "ba371a10586395f40495b2901b5663f1660024a7a898811c69a726203083d6d2",
+    "verified_rpcs": 270,
+    "sequence": 291,
+    "complete_pool_comparisons": 19,
+    "complete_positive_profile": false,
+    "independent_reconstruction": true,
+    "firmware_reexecuted_by_verifier": false,
+    "hardware": false
+  },
+  "first_tail_request": {
+    "sequence": 292,
+    "operation": "RESET",
+    "session": 0,
+    "generation": 1
+  },
+  "current_lock_qualified": false
+}

@@ -59,6 +59,10 @@ and merges are ancestors of this update. No repeat merge or branch deletion.
 
 See the [local worktree locations and return procedure](../2026-12-02-upstream-band-bypass/LOCAL-REPLAY.md).
 
+On the preceding lock, [V3 completed its real initialization under emulation](PREDECESSOR-V3.json):
+the independent readback matched all 270 calls and 19 full-pool comparisons.
+The next recorded caller operation was the first reset, not a terminal pass.
+
 The three [producer-bound raw replays](../2026-12-02-upstream-band-bypass/RAW-START.json)
 use the previous lock `82d3f929` and repeat its hash checks on exit. Do not
 move that checkout or relabel its eventual results. [Native Wi-Fi userspace](../2026-12-02-upstream-band-bypass/USERSPACE.json)

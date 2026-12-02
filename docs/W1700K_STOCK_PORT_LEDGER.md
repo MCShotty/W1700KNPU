@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Predecessor V3 Completes Initialization
+
+- On lock `82d3f929`, producer `9e0eb8d7`, the independent reader matched
+  all 270 V3 initialization calls through sequence 291 and 19 full-pool
+  comparisons. The next caller operation was RESET for session 0, generation
+  1. This is not a terminal reset matrix, newer-lock or physical result.
+  [Pinned receipt](../research/checkpoints/2026-12-03-upstream-mdio/PREDECESSOR-V3.json).
+
 ## 2026-12-03 - MDIO, Audio Prerequisite And Upstream Merge
 
 - Synced non-OC `2cca8e91` and official `a825b1c5`, plus two feeds. The
