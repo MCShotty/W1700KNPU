@@ -1,0 +1,88 @@
+{
+  "format": "w1700k-december-module-start-v1",
+  "source_commit": "fc1235edb09175cfd445e30b65d5f45bdbce46cd",
+  "source_lock_sha256": "58be060df22a24278e7385501e93a9aabedf72712ef3cd24442b17ca1b999ce3",
+  "kernel_release": "6.18.64",
+  "kbuild_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+  "archives": {
+    "linux-6.18.64.tar.xz": "020d45510c539972e6f14c5c71566878d3b7ef56fb082b3e09134f2ebaade562",
+    "backports-7.2.tar.zst": "6ec76a4cb0988b5382b2fc5053610a56ada90b8ef6a5a4f2807cd433badb9454",
+    "mt76-2026.10.28~0936617d.tar.zst": "3a3844097e66021f21f0ec8508cb740ef6536a2243f74c47fd5a898edb26839f"
+  },
+  "source_trees": {
+    "kernel": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 97582,
+      "sha256": "ca93c0c6b5c9da543f874583adac7b2f5906db527d361f1916cb36ec14da8fea"
+    },
+    "mt76": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 351,
+      "sha256": "76255a06ec54e05cacb40b536b499ab09486e015c4b53cb78423935fd008e34a"
+    },
+    "backports": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 3134,
+      "sha256": "3a7c4999873b624b65fcf8c9b4ab1101e4a30c5f48597c85b9068049a1c4cbfc"
+    },
+    "toolchain": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 3347,
+      "sha256": "5c38f85132f9ff3f8e63e7df06927d7b1002b8f8000d0cbbe713ba2d5f781a4d"
+    }
+  },
+  "kernel_build_script_sha256": "b364daf7007c790ba2b4cc3ad4fbaa9dfa3cc2bb8038ff9bfc3eeaaaa1ff7a93",
+  "kernel_inputs_sha256": "ca438d4731b64b24e15f0f754f2f934477789a27dc0777352e2063fe687ea447",
+  "observed_unix_ns": 1796199926572983300,
+  "kernel_job": {
+    "unit": "w1700k-december-kernel-a.service",
+    "invocation": "2db2b735f8eb43359094049bc511b96a",
+    "pid": 35055,
+    "boot": "36d3ce98-ef99-4e45-beb1-e727c8eb42fa",
+    "active_state": "active",
+    "sub_state": "running",
+    "cgroup_max_bytes": 1610612736,
+    "swap_max_bytes": 0,
+    "oom_kills": 0,
+    "kernel_receipt_at_observation": false
+  },
+  "package_install": {
+    "source_lock_sha256": "58be060df22a24278e7385501e93a9aabedf72712ef3cd24442b17ca1b999ce3",
+    "manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "input_files": 276,
+    "host_files": 2,
+    "hooks": 168,
+    "components": 21,
+    "installed": {
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+    },
+    "rejected_missing_data": true,
+    "rebuilt_pair": false,
+    "apk_built": false,
+    "image": false,
+    "hardware": false
+  },
+  "reader_validation": {
+    "host_unit_tests": 244,
+    "new_link_tests": 9,
+    "older_elf_fixture_release": "6.18.52",
+    "older_elf_modules": 8,
+    "older_elf_import_references": 1339,
+    "missing_hwmon_dependency_rejected": true,
+    "wrong_release_rejected": true,
+    "mac80211_recipe_options": 54,
+    "radio_recipe_flags": [
+      "CONFIG_MT76_CONNAC_LIB=m",
+      "CONFIG_MT7996E=m",
+      "CONFIG_MT76_NPU=y",
+      "CONFIG_MT7996_NPU=y"
+    ]
+  },
+  "final_link_verified": false,
+  "fresh_replay": false,
+  "world": false,
+  "image": false,
+  "hardware": false
+}

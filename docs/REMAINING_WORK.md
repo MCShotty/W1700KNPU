@@ -1,5 +1,18 @@
 # Remaining W1700K Work
 
+## 2026-12-02 - Finish The December Module Link
+
+1. Observe the already admitted December kernel build and verify its own
+   final export table, NPU and Ethernet modules. A live build is not a pass.
+2. Link the backports and mt76 family against those exports, recheck the
+   actual module imports and generated headers, then bind the new producer
+   to a fresh replay and world. The checked pair passed package staging;
+   neither packaging a FIT nor hardware acceptance has happened.
+3. Keep older successor C as interrupted evidence, not a December result.
+   Profiles 0/1 are complete; 2 has only an ordered prefix.
+
+[Input pins and verification path](../research/checkpoints/2026-12-02-npu-module-build/REPORT.md).
+
 ## 2026-12-02 - Qualify The Synced UBI2 Source
 
 Use the new `caf59bcc` source and updated LuCI/packages pins for the next

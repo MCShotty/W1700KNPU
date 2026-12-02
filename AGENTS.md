@@ -1,5 +1,13 @@
 # W1700KNPU Workspace
 
+## 2026-12-02 - Observe The December Kernel Build
+
+Check `w1700k-december-kernel-a.service`, invocation `2db2b735`, before
+starting another compiler. Use the published input pin `ca438d47` and a
+verified terminal kernel result for the radio link. The old 6.18.52 C
+replay ended on TERM; only its first two profiles completed.
+[Checks, paths and next command](research/checkpoints/2026-12-02-npu-module-build/REPORT.md).
+
 ## 2026-12-02 - Use The Synced UBI2 Tree
 
 Use the lock-selected `.build/openwrt-ubi2-20261202` (carrier `caf59bcc`,

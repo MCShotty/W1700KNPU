@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - December Kernel Export Build
+
+Use the synced 6.18.64 source and the independently pinned kernel inputs
+`ca438d47`. Recheck kernel unit `w1700k-december-kernel-a.service` before
+launching work. The actual package install rule accepted the checked
+RV32 pair; this is not a packaged image or completed radio link. Old
+successor C was interrupted and is not a December replay.
+[Status, inputs and remaining gates](../research/checkpoints/2026-12-02-npu-module-build/REPORT.md).
+
 ## 2026-12-02 - Official Main And UBI2 Branch Sync
 
 The active pin is UBI2 `caf59bcc` on official `15863887` with Linux

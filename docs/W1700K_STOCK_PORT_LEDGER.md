@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Checked Package Install And December Kernel Build
+
+- Tested the synced OpenWrt MT7996 firmware install rule. The installed
+  pair and manifest matched. Missing DATA failed without vendor fallback;
+  276 source inputs, two host companions and 168 hooks verified.
+- Prepared current wireless sources and recorded 104,414 source/toolchain
+  entries. Kernel unit `2db2b735` started with its own 6.18.64 config and
+  scratch output. No final kernel/radio receipt, image or hardware at this
+  checkpoint. Nine link tests and 244 host tests total passed.
+- Old 6.18.52 C ended on TERM. Profiles 0/1 each verified 6,421 positive
+  operations; profile 2 stopped after 754. No full pass.
+  [Receipts and live-run instructions](../research/checkpoints/2026-12-02-npu-module-build/REPORT.md).
+
 ## 2026-12-02 - Sync Upstream And Audit Project PRs
 
 - Adopted all 11 new official OpenWrt commits via the rebased UBI2 carrier

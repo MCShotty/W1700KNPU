@@ -1,5 +1,12 @@
 # W1700K NPU and OpenWrt Workbench
 
+## 2026-12-02 - December NPU Build
+
+The synced firmware package installs the checked 168-hook pair and rejects
+missing DATA. A fresh 6.18.64 kernel build is producing the exports needed
+to link the wireless modules. There is no new qualified FIT or board run.
+[Build status and verified firmware inputs](research/checkpoints/2026-12-02-npu-module-build/REPORT.md).
+
 ## 2026-12-02 - Synced To Official OpenWrt Main
 
 The active source is `r38709-merged-caf59bcc0c`: UBI2 on official OpenWrt

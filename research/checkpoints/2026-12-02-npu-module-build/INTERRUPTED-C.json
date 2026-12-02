@@ -1,0 +1,48 @@
+{
+  "name": "successor-frame-c",
+  "kernel": "6.18.52",
+  "plan_sha256": "95204c38f23c52c35cb8c7e2e421cf0df0edc8e2915197db25c03c16341e3716",
+  "source_lock_sha256": "e4ac1fd7f500649308cf37d99fde49a05677e2f89cda8f607eb5a0e91676d134",
+  "producer_sha256": "659a962652b874dbaa62e711358a5d3442e157d7516e8695f1b759436f4b67bb",
+  "terminal_sha256": "269fa2bf2dcbb4122e89fd859869342944b752bf8e8833db0cd007062f2aec64",
+  "terminal": {
+    "observed_unix_ns": 1796170056767342800,
+    "boot": "2fb93c8f-1251-4735-8df9-6f82fd1c997d",
+    "invocation": "62658812af614424a7bda2b4f3ac4d73",
+    "plan": "95204c38f23c52c35cb8c7e2e421cf0df0edc8e2915197db25c03c16341e3716",
+    "service_result": "success",
+    "exit_code": "killed",
+    "exit_status": "TERM",
+    "passed": false
+  },
+  "verified_completed_profiles": [
+    {
+      "profile": 0,
+      "positive_rpc": 6421,
+      "transcript_sha256": "c4350f430e8bf2aaa1fbc0b01e09a0efd698c05fa932eb556303b3d77818c194",
+      "summary_sha256": "b4868ee2d4cd4a345b1973971ead3a102b1df3502f05c811f551728f242e199e"
+    },
+    {
+      "profile": 1,
+      "positive_rpc": 6421,
+      "transcript_sha256": "3af6c03b9397fe1400ed76f396406d3b3702aff6f9ff9c86fcc465af1b9f2654",
+      "summary_sha256": "af70cfb7908b5ce18fc499840299e8de351792fbe9ef49c07efb16375ee13ba8"
+    }
+  ],
+  "partial_profile": {
+    "profile": 2,
+    "positive_operations": 754,
+    "complete_lines": 761,
+    "trailing_unterminated_bytes": 0,
+    "last_operation": [
+      7,
+      161,
+      1
+    ],
+    "transcript_sha256": "f8a07f34dd26e6916a351e1f58fd198ae0f0c4077ee1f081abe2d81fde6b3ab2",
+    "prefix_sha256": "5f96c059a6dca86d01ce408002f7905a27e541e4b44491a746cb5c3bb6cb4c91"
+  },
+  "matrix_passed": false,
+  "qualified_for_december": false,
+  "hardware": false
+}
