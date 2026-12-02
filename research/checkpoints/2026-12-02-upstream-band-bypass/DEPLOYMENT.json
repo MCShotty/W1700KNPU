@@ -1,0 +1,187 @@
+{
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "predecessor_kernel_source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+  "kernel_inputs_sha256": "228168b7758f0cb3183626cb5bb5a7e9165d60b9b528d784d9839e0d3d6d07a4",
+  "kernel_receipt_sha256": "a5a0a2aab1ba41c015337b3c4f47c2de15ac7729cc77e11e4b2421cec1d9c5b1",
+  "radio": {
+    "name": "ff3d-radio-b",
+    "inputs_sha256": "a38f6cde292a138dd84779ee8561479a827b0fa9cefcce0179c85512cb61c0ca",
+    "receipt_sha256": "d915d3a95f3c87eca623ca847ce74b6df4a546f8121f18f69eeb86ebecdecc16",
+    "invocation": "c39d04bd476b4447a1e78bd97c143cdf",
+    "roots": {
+      "airoha_npu": "cc96e7a3ed116ac98818c413e129f66da18040c51be22627b49d9290941c67d6",
+      "airoha-eth": "b9bcfd4066228996940b0efee91803ffe2e9a263ca07713f3f148d95c9c9387a",
+      "compat": "95d33d043f6a97d89693799c2b8143f6087e9170a1f0abd5bee13903f120a522",
+      "cfg80211": "b7fa43a0fe5853d5b92fa3ba46ce27cea89e16bf957a5ecf3bbe2410e89364f3",
+      "mac80211": "d308b93e4f22a4796e1e7b7b86bfca4944ec18adf24caab24b8e6f969dcd91b3",
+      "mt76": "cbbe9cceb24ba477ba09b9220368dcfdcfbf357f753bde8335ae3966bf469cc4",
+      "mt76-connac-lib": "844105677efc2710f6e57621f1f79444e0334f5addd4d9494ba8372ffb956b18",
+      "mt7996e": "75713807d7e3957ae7584aaac955e87f0defee8c682485e0e0b790d3050817a3"
+    },
+    "transitive_modules": {
+      "airoha_npu": {
+        "sha256": "cc96e7a3ed116ac98818c413e129f66da18040c51be22627b49d9290941c67d6",
+        "imports": 80,
+        "depends": []
+      },
+      "airoha_eth": {
+        "sha256": "b9bcfd4066228996940b0efee91803ffe2e9a263ca07713f3f148d95c9c9387a",
+        "imports": 169,
+        "depends": [
+          "airoha_npu"
+        ]
+      },
+      "compat": {
+        "sha256": "95d33d043f6a97d89693799c2b8143f6087e9170a1f0abd5bee13903f120a522",
+        "imports": 4,
+        "depends": []
+      },
+      "cfg80211": {
+        "sha256": "b7fa43a0fe5853d5b92fa3ba46ce27cea89e16bf957a5ecf3bbe2410e89364f3",
+        "imports": 169,
+        "depends": [
+          "compat"
+        ]
+      },
+      "mac80211": {
+        "sha256": "d308b93e4f22a4796e1e7b7b86bfca4944ec18adf24caab24b8e6f969dcd91b3",
+        "imports": 374,
+        "depends": [
+          "cfg80211",
+          "compat"
+        ]
+      },
+      "mt76": {
+        "sha256": "cbbe9cceb24ba477ba09b9220368dcfdcfbf357f753bde8335ae3966bf469cc4",
+        "imports": 196,
+        "depends": [
+          "airoha_eth",
+          "airoha_npu",
+          "cfg80211",
+          "mac80211"
+        ]
+      },
+      "mt76_connac_lib": {
+        "sha256": "844105677efc2710f6e57621f1f79444e0334f5addd4d9494ba8372ffb956b18",
+        "imports": 67,
+        "depends": [
+          "cfg80211",
+          "mac80211",
+          "mt76"
+        ]
+      },
+      "hwmon": {
+        "sha256": "cf5215460a9ac7273287c793ee6a0df0fab669eec0905aa9b2570e00fb9a79e6",
+        "imports": 49,
+        "depends": []
+      },
+      "nf_defrag_ipv4": {
+        "sha256": "c9502429b736ef68d6bf91aa581dc33016bed39f9d0fbe97f082e28652c70c69",
+        "imports": 9,
+        "depends": []
+      },
+      "nf_defrag_ipv6": {
+        "sha256": "101c6e1d648bf132f1c505b3e09f8660078d22f248f4dc699e82ecab7342e811",
+        "imports": 46,
+        "depends": []
+      },
+      "nf_conntrack": {
+        "sha256": "ff8c0625d7befac0d66bc5bd9dc38a394b7ce5c6d9a01cfbc34cdf34b32e6774",
+        "imports": 117,
+        "depends": [
+          "nf_defrag_ipv4",
+          "nf_defrag_ipv6"
+        ]
+      },
+      "nfnetlink": {
+        "sha256": "f33dbeeb9178849facf5f016662389ddb9759dd68327d3b6f19b8f7ed1ca5d85",
+        "imports": 31,
+        "depends": []
+      },
+      "nf_tables": {
+        "sha256": "aaa2ace2d66f42c17dd5092399b1ac70ec768ec96b1b2ff1b4eccbc020bb44c2",
+        "imports": 156,
+        "depends": [
+          "nfnetlink"
+        ]
+      },
+      "nf_flow_table": {
+        "sha256": "f319b2b607b300bf4b3ef4a702e14ee87ea958fff48de0f8e94c27ff895402c1",
+        "imports": 86,
+        "depends": [
+          "nf_conntrack",
+          "nf_tables"
+        ]
+      },
+      "mt7996e": {
+        "sha256": "75713807d7e3957ae7584aaac955e87f0defee8c682485e0e0b790d3050817a3",
+        "imports": 312,
+        "depends": [
+          "cfg80211",
+          "hwmon",
+          "mac80211",
+          "mt76",
+          "mt76_connac_lib",
+          "nf_flow_table"
+        ]
+      }
+    },
+    "total_import_entries": 1865,
+    "elf_vermagic": "6.18.64 SMP mod_unload aarch64"
+  },
+  "offline_packages": {
+    "name": "ff3d-kmods-a",
+    "producer_sha256": "9e0eb8d7e7c3d8aac2de7f164ac7e9498a45770a6dbd7104916566578cd36dce",
+    "packages_sha256": "718a85dc543e249ca0694099b1a933cc8391250ba87a4ffc236602cd57a84801",
+    "apk_count": 38,
+    "extracted_kmods": 39,
+    "required_load_order": {
+      "airoha_npu": [
+        "airoha_npu"
+      ],
+      "airoha_eth": [
+        "airoha_npu",
+        "airoha_eth"
+      ],
+      "mt7996e": [
+        "nfnetlink",
+        "nf_tables",
+        "nf_defrag_ipv4",
+        "nf_defrag_ipv6",
+        "nf_conntrack",
+        "compat",
+        "cfg80211",
+        "mac80211",
+        "airoha_npu",
+        "airoha_eth",
+        "mt76",
+        "mt76_connac_lib",
+        "nf_flow_table",
+        "hwmon",
+        "mt7996e"
+      ]
+    },
+    "autoload_verified": true,
+    "six_radio_firmware": {
+      "mt7996_dsp.bin": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+      "mt7996_rom_patch.bin": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "mt7996_wa.bin": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448",
+      "mt7996_eeprom_2i5i6i.bin": "22f5caa4400963ecacb840d8acb7c004260b567709b1c09c6e2309a6050d9f28",
+      "mt7996_wm.bin": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+      "mt7996_eeprom.bin": "86611acc8560d05a8e18780838cf8400e82ba313cdc9329d0097422d591199d6"
+    },
+    "checked_firmware_apk": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "wifi_scripts_apk": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+    "kernel_package_abi": "5885329a92085617fefd000dd7650e1e",
+    "unsigned": true,
+    "loaded_modules": false,
+    "config_only_packages": [
+      "hostapd-common",
+      "iw",
+      "wireless-regdb"
+    ]
+  },
+  "world": false,
+  "fit": false,
+  "hardware": false
+}

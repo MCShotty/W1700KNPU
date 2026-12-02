@@ -10,6 +10,9 @@ modeled cases and compiled for AArch64. Both the checked NPU firmware and
 Wi-Fi scripts APKs reproduced byte-for-byte. This is not a new flashable image.
 The checked firmware booted under emulation on all three modeled radio
 profiles and passed the driver's first interleaved RRO publication.
+The rebased radio linked against verified kernel exports. Its 15-module
+dependency graph and the 39 kmods in the native package set passed offline
+readback; no module was loaded on the router.
 [Upstream comparison, validation and project branches](research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
 
 ## Preceding DMA-BUF Sync

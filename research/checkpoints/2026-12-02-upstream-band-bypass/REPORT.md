@@ -85,6 +85,43 @@ under the unchanged boot wall limit, including Linux's early version query.
 A slower generic observer hit the limit and is recorded separately. The
 fresh 19,261-call host reference is not a completed raw guest replay.
 
+### Module and package readback
+
+The [terminal radio and package receipts](DEPLOYMENT.json) bind the verified
+predecessor kernel `a5a0a2aa` to the new radio sources. Radio B completed
+with eight root modules, a 15-module ELF dependency closure and 1,865 import
+entries checked across that closure. Its receipt is `d915d3a9`. The first
+attempt reached source admission but stopped when Ubuntu exited; it is not
+used as a link result. The one-shot replacement ran with the same memory
+and time limits and did not load any module.
+
+[Native package verification](seal_native.py) independently rebuilt and
+re-extracted 38 APKs containing 39 kmods and six selected MT7996 firmware
+assets. The larger package set includes everything bundled with the kernel
+package dependencies, not 39 prerequisites of one module. Normalized raw
+and packaged module bytes matched. `depmod` and `modprobe --show-depends`
+checked the NPU, Ethernet and radio load ordering in an isolated directory.
+The checked NPU pair and the 34 Wi-Fi scripts also passed another extraction.
+Producer `9e0eb8d7` is an offline package result, not a world, FIT or boot.
+`hostapd-common`, `iw` and `wireless-regdb` are configuration-only dependencies
+in that receipt.
+
+### BA release ABI
+
+[Replaying the actual ARM64 constructors](release_abi.py) checked the stock
+driver, the official W1700K image, and our freshly linked `mt7996e.ko`.
+[Binary identities and results](RELEASE-ABI.json). All 1,025 legal BA session
+IDs were exercised with three modeled transport outcomes per path. Both
+Linux senders produced the same 14-byte body / 10-byte TLV; stock produced
+12 / 8. Direct senders propagated modeled failures. The stock queued callback
+called the actual stock sender but returned zero even when its transport failed.
+Eight allocation-failure controls also followed their expected cleanup paths.
+This is execution of host-module machine code with modeled OS/transport
+services, not execution of WM or a radio drain witness. Do not change the
+Linux padding or permit reuse based on this result. REA identified the current
+module as ARM64; its decompiler timed out. These findings come from the ELF
+relocations and bounded execution, not decompiler output.
+
 ## Project branches and PRs
 
 At project head `10308e8`, the live and local heads for
@@ -98,5 +135,5 @@ The complete original patches (80 files for #1, 32 for #2) were independently
 compared byte-for-byte with their first-parent merge diffs; both match.
 
 No router was contacted, no Wi-Fi association was changed and no private device
-files were exported. A qualified module/package producer, complete three-profile
-firmware replay, selected world/FIT, and board/client acceptance are separate gates.
+files were exported. Complete three-profile firmware replay, selected world/FIT,
+and board/client acceptance are separate from the checked package producer.

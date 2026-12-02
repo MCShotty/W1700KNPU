@@ -1,0 +1,75 @@
+{
+  "format": "w1700k-binary-release-constructors-v1",
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "radio_receipt_sha256": "d915d3a95f3c87eca623ca847ce74b6df4a546f8121f18f69eeb86ebecdecc16",
+  "modules": {
+    "current": "75713807d7e3957ae7584aaac955e87f0defee8c682485e0e0b790d3050817a3",
+    "official": "1187e9685df1d2dfd82a7a18d14ba1a6d07438997dd627c83eeb4f0b0ce82280",
+    "stock": "40c8f974ad7317776f602c069c009d1f0d5d939d622ccdee275423fad1e35cb0"
+  },
+  "senders": {
+    "current": {
+      "cases": 3075,
+      "allocation_faults": 0,
+      "rolling_sha256": "3a612e5ec557a2908ca345729ed38283aa46b4b68fc39471770e6650d374bb6a",
+      "body_samples": {
+        "0": "0000000006000a00000000000000",
+        "1024": "0000000006000a00000400000000"
+      },
+      "body_bytes": 14,
+      "tlv_bytes": 10,
+      "modeled_transport_errors_propagated": true
+    },
+    "official": {
+      "cases": 3075,
+      "allocation_faults": 0,
+      "rolling_sha256": "3a612e5ec557a2908ca345729ed38283aa46b4b68fc39471770e6650d374bb6a",
+      "body_samples": {
+        "0": "0000000006000a00000000000000",
+        "1024": "0000000006000a00000400000000"
+      },
+      "body_bytes": 14,
+      "tlv_bytes": 10,
+      "modeled_transport_errors_propagated": true
+    },
+    "stock": {
+      "cases": 3075,
+      "allocation_faults": 4,
+      "rolling_sha256": "67702e19161f6ec1f40e7429638aa8ec3e611f9f00a9bf4b5c9012eec89de121",
+      "body_samples": {
+        "0": "000000000600080000000000",
+        "1024": "000000000600080000040000"
+      },
+      "body_bytes": 12,
+      "tlv_bytes": 8,
+      "modeled_transport_errors_propagated": true
+    },
+    "stock_queued_callback": {
+      "cases": 3075,
+      "allocation_faults": 4,
+      "rolling_sha256": "1179dc395f6b4034d0177c291c08b724a4bcbb68ca8373a2b791bfa7ce0b7de3",
+      "body_samples": {
+        "0": "000000000600080000000000",
+        "1024": "000000000600080000040000"
+      },
+      "body_bytes": 12,
+      "tlv_bytes": 8,
+      "modeled_transport_errors_propagated": false
+    }
+  },
+  "session_ids": [
+    0,
+    1024
+  ],
+  "transport_results": [
+    0,
+    -5,
+    -110
+  ],
+  "os_and_transport_modeled": true,
+  "wm_receiver_executed": false,
+  "physical_retirement": false,
+  "driver_loaded": false,
+  "hardware": false,
+  "receipt_sha256": "116b59d1d383ce755cd033dc86132027042c196d45ebabceda7dfaabd26efca3"
+}

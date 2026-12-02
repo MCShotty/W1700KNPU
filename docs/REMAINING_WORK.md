@@ -2,13 +2,13 @@
 
 ## Current OpenWrt Source
 
-1. Finish the `ff3d7f0d` radio link and verify the extracted packages.
-   The preceding kernel completed with 8,582 exports (receipt `a5a0a2aa`).
-   The kernel input differs only by a preparation stamp; the driver changed.
-2. Finish the module-bound three-profile firmware replay and build/verify
-   the selected world and FIT. All three current raw startup prefixes now
-   pass; the 19,261-call host check is not a full guest pass. The official snapshot and our
-   cross-compiled objects do not establish that our image boots.
+1. Finish all three producer-bound raw RV32 profiles on `9e0eb8d7` and
+   verify their terminal transcripts. All three startup prefixes passed;
+   the 19,261-call host oracle is not a full guest replay.
+2. Build and verify the selected world/FIT, including the external userspace
+   and LuCI payloads. The new radio link and extracted native kmods passed.
+   Neither this package check nor OpenWrt's published FIT establishes that
+   our build boots.
 3. Physical DMA retirement, boot/recovery and real-client offload remain
    open. Keep the management cable disconnected.
 

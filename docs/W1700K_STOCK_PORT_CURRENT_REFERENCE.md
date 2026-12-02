@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Qualified Offline Module Set
+
+Use radio B `d915d3a9`, producer `9e0eb8d7` and lock `82d3f929`.
+The package set was extracted and the three root load orders were checked
+without loading modules. The stock queued BA release return is not a
+retirement witness. [Current checked scope](../research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
+
 ## 2026-12-02 - Active Non-OC Carrier Rebase
 
 Use `r38717-merged-ff3d7f0d5d`, source lock `82d3f929`. The official

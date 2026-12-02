@@ -7,6 +7,9 @@ already includes the official DMA-BUF changes. Keep the ported MT7996
 teardown; do not reintroduce a per-band netdev cache or treat flow cleanup
 as physical DMA retirement. The older kernel/replay workers belong to
 `aafd8d59`: retain their genuine receipts, not their version labels.
+Current radio B (`d915d3a9`) and package producer (`9e0eb8d7`) finished.
+Do not relaunch them. Use the producer-bound full raw profiles; never
+count the host oracle, a prefix, or a held CLOSE as physical retirement.
 [Sources, branch audit and tested boundaries](research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
 
 ## Preceding DMA-BUF Source

@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Native Radio Packages And BA Release
+
+- Radio B `d915d3a9` finished against verified kernel `a5a0a2aa`.
+  Eight roots, 15 transitive modules and 1,865 ELF import entries checked.
+  Producer `9e0eb8d7` verified 38 native APKs, 39 kmods, six WM/radio
+  firmware assets, autoload order and the two separate NPU/Wi-Fi APKs.
+  Three external userspace packages remain selection-only at this stage.
+- Replayed stock, official and rebased ARM64 release senders, plus the
+  stock queue callback, for 12,300 valid-ID/status combinations. Linux
+  emitted 14-byte bodies, stock 12. The stock queue callback ignored
+  modeled transport failures. This does not establish WM acceptance or
+  physical BA retirement. [Package evidence](../research/checkpoints/2026-12-02-upstream-band-bypass/DEPLOYMENT.json);
+  [binary ABI evidence](../research/checkpoints/2026-12-02-upstream-band-bypass/RELEASE-ABI.json).
+
 ## 2026-12-02 - Current Provider And Raw Caller
 
 - Historical kernel B finished with five independently checked products and
