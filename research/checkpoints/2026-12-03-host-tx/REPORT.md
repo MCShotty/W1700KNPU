@@ -68,3 +68,7 @@ not inherit the outer `make -j1`. Keep its partial outputs and the independent
 serial parent firmware replay distinct from the successor. No FIT, physical
 DMA retirement, TXFREE reclamation, boot/recovery, throughput or real-client
 Wi-Fi has been proved by the checks above.
+
+[Successor build procedure and tested CMake limit](WORLD.md). The separate
+parent replay independently passed checkpoint 168 (147 RPCs and ten whole-pool
+checks); neither that prefix nor the new build preflight is terminal.

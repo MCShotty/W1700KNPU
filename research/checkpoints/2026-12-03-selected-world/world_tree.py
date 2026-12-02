@@ -15,7 +15,7 @@ ETC=('alternatives','passwd','group','nsswitch.conf','ld.so.cache','ld.so.conf',
 SOURCE_LOCK=ROOT/'firmware/source-lock.json'
 
 
-def sysbox(box,run,*,overlay=None):
+def sysbox(box,run,*,overlay=None,lower=None):
     cmd=[box,'--unshare-all','--die-with-parent','--new-session','--cap-drop','ALL','--hostname','w1700k-builder','--ro-bind','/usr','/usr']
     for n in ('/bin','/sbin','/lib','/lib64'):
         p=Path(n)
@@ -29,7 +29,7 @@ def sysbox(box,run,*,overlay=None):
           '--bind',run/'home','/home/build','--dir',PROJECT]
     for n in ALLOWED_SRC:cmd+=['--ro-bind',ROOT/n,PROJECT/n]
     if overlay is None:cmd+=['--bind',run/'build',WORK_ROOT]
-    else:cmd+=['--overlay-src',run/'build','--overlay',overlay[0],overlay[1],WORK_ROOT]
+    else:cmd+=['--overlay-src',lower if lower is not None else run/'build','--overlay',overlay[0],overlay[1],WORK_ROOT]
     cmd+=['--chdir',PROJECT]
     return cmd
 

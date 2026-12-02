@@ -21,6 +21,7 @@ from world_tree import env, sysbox, runtime_probe
 from world_inputs import need, digest
 
 UNITS = {'w1700k-e5a5-world-a.service': 1536 << 20,
+         'w1700k-tx1-world-a.service': 1536 << 20,
          'w1700k-e5a5-full-raw-a.service': 384 << 20}
 LOCK = '274a8623522a185e183edc1768920bacf718e8af423c93f9d760696bd15b4df7'
 BASELINE = 'e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800'
@@ -38,19 +39,21 @@ def growth(group, limit):
     return max(0, limit - int(fields['anon']))
 
 
-def admit(wait=120):
+def admit(wait=120, *, cap=384 << 20):
     group = Path('/proc/self/cgroup').read_text().strip().split('::', 1)[1]
-    need(os.getpriority(os.PRIO_PROCESS, 0) >= 19, 'Expected nice 19')
+    need(cap in (384 << 20, 1536 << 20) and os.getpriority(os.PRIO_PROCESS, 0) >= 19,
+         'Unexpected resource profile')
     storage = floors((36 << 30) + (1 << 30))
     end = time.monotonic() + wait
     while True:
-        pending = {'this': growth(group, 384 << 20)}
+        pending = {'this': growth(group, cap)}
         for unit, limit in UNITS.items():
             state = dict(s.split('=', 1) for s in out('systemctl', '--user', 'show', unit,
                          '-p', 'ControlGroup', '-p', 'ActiveState').splitlines())
             if state['ActiveState'] not in ('inactive', 'failed'):
                 need(Path(state['ControlGroup']).name == unit, 'Unidentified active unit')
-                pending[unit] = growth(state['ControlGroup'], limit)
+                if state['ControlGroup'] != group:
+                    pending[unit] = growth(state['ControlGroup'], limit)
         win = int(out('powershell.exe', '-NoProfile', '-NonInteractive', '-Command',
                       '[Math]::Min([long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1024,'
                       ' [long](Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory).AvailableBytes)'))

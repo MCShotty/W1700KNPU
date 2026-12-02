@@ -94,10 +94,10 @@ def monitored(cmd,environment,dispatch,phase,budget,deadline):
         finally:stop_owned(proc)
 
 
-def mounts(run,product,box,dest,dl,stage):
+def mounts(run,product,box,dest,dl,stage,*,lower=None):
     for n in ('upper','work','artifacts','objects','compiler-tmp'): (product/n).mkdir(mode=0o700)
     (product/'artifacts/npu-checked').mkdir(mode=0o700)
-    base=sysbox(box,run,overlay=(product/'upper',product/'work'))
+    base=sysbox(box,run,overlay=(product/'upper',product/'work'),lower=lower)
     base+=['--bind',product/'compiler-tmp','/tmp','--bind',product/'artifacts',dest/'bin','--bind',product/'objects',dest/'build_dir',
            '--ro-bind',dl,dest/'dl','--ro-bind',stage,dest/'bin/npu-checked']
     return base

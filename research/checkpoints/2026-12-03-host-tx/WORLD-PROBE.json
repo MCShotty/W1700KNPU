@@ -1,0 +1,55 @@
+{
+  "scope": "host-build resource gate, not a completed build",
+  "previous_world": {
+    "unit": "w1700k-e5a5-world-a.service",
+    "invocation": "d61e036bbae14971b6281dc80efee3fc",
+    "result": "oom-kill",
+    "peak_bytes": 1610612736,
+    "exit_utc": "2026-12-02T23:26:50Z",
+    "completed": [
+      "core",
+      "download"
+    ],
+    "fit": false
+  },
+  "probe": {
+    "lock": "274a8623522a185e183edc1768920bacf718e8af423c93f9d760696bd15b4df7",
+    "namespace": {
+      "uid": 1000,
+      "interfaces": [
+        "lo"
+      ],
+      "secret_home": false,
+      "windows": false,
+      "router_devices": false,
+      "source_ro": true,
+      "build_rw": true
+    },
+    "make": {
+      "cmake": {
+        "HOST-CMD": "bash ./configure --parallel=1",
+        "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx1/staging_dir/host/bin/ninja  -j1"
+      },
+      "flex": {
+        "HOST-CMD": "bash ./configure",
+        "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx1/staging_dir/host/bin/ninja  -j1"
+      }
+    },
+    "hardware": false
+  },
+  "parent_raw": {
+    "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+    "inputs_sha256": "e69273f6ec6d9143fb3ef1b233e39534c065acca5bf033e51a96dce51263c794",
+    "invocation": "8128b7c808444682a34f85ddb3b3901c",
+    "profile": 0,
+    "marker": "progress-168.json",
+    "marker_sha256": "0b2120f5a37321e642ccb252ae28ee28c667d7b0f5699b62fe02ca6b1dae62cf",
+    "sequence": 168,
+    "verified_rpcs": 147,
+    "whole_pool_checks": 10,
+    "complete_profile": false,
+    "complete_matrix": false,
+    "world_modules_bound": false,
+    "physical_retirement": false
+  }
+}

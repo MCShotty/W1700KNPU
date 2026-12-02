@@ -23,9 +23,13 @@ REQUIRED={'wpad-openssl','luci-base','luci-mod-network','luci-app-adblock','adbl
 
 
 def inspect(run,pair):
-    lock,dirname,_=selected();out=run/'artifacts/targets/airoha/an7581';profiles=out/'profiles.json'
+    lock,dirname,_=selected()
+    return inspect_selected(run,pair,lock,dirname,(ROOT/'firmware/overlay/openwrt/version').read_text().strip())
+
+
+def inspect_selected(run,pair,lock,dirname,revision):
+    out=run/'artifacts/targets/airoha/an7581';profiles=out/'profiles.json'
     doc=json.loads(profiles.read_bytes());board=doc['profiles']['gemtek_w1700k-ubi']
-    revision=(ROOT/'firmware/overlay/openwrt/version').read_text().strip()
     need(doc['target']=='airoha/an7581' and doc['linux_kernel']['version']==lock['kernel']=='6.18.64' and
          doc['version_code']==revision,'Wrong built release')
     entry,=(e for e in board['images'] if e['type']=='sysupgrade')
