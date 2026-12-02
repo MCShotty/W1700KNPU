@@ -1,0 +1,22 @@
+{
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "producer_sha256": "9e0eb8d7e7c3d8aac2de7f164ac7e9498a45770a6dbd7104916566578cd36dce",
+  "run": "ff3d-full-v3-a",
+  "verified": {
+    "profile": 0,
+    "input_sha256": "844c70345a11bfda7e36ea866773b7c169f3b4d33544940c178efb25cd25cd9f",
+    "marker": "result.json",
+    "marker_sha256": "29b6e05724e1f10942bf1a60a39bb46e01977ec3ab48f7b3b0105b7da16d078c",
+    "verified_rpcs": 6421,
+    "sequence": 6442,
+    "complete_pool_comparisons": 38,
+    "complete_positive_profile": true,
+    "independent_reconstruction": true,
+    "firmware_reexecuted_by_verifier": false,
+    "hardware": false
+  },
+  "modeled_mcu_completions": 2050,
+  "held_close": true,
+  "physical_retirement": false,
+  "qualifies_newer_lock": false
+}

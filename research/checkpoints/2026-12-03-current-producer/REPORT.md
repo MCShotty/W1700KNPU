@@ -58,6 +58,15 @@ blocked packaging even with the carrier fallback present in source.
 [Pins and independent readback](CHECKED-PAIR.json). This qualifies the
 firmware package, not publication by a running device or a complete image.
 
+Separately, [a clean compile](fresh_pair.py) used the current worktree
+read-only at stable logical paths in a private mount namespace. The
+historical output directory was absent inside the build; its original
+files and the older workers' source lock remained untouched outside it.
+The newly created 21 component ELFs, two host fixtures, CODE, DATA and
+manifest were all byte-identical. A second native APK built directly
+from these freshly compiled files again produced `080df967`, with an
+independent extraction and a missing-DATA denial. [Clean run and APK evidence](FRESH-RV32.json).
+
 ## Wi-Fi support packages
 
 The current native [Wi-Fi scripts](wifi_current.py) APK `cbcd5914` reproduced
@@ -109,6 +118,12 @@ pinned independent verifier in the original worker checkout. Pass
 that profile, or the three terminal SHAs in profile order to qualify
 the batch. It refuses a host-only reference, partial marker, duplicate
 profile or missing result. It never restarts the guest.
+
+[V3 subsequently finished](RAW-V3-TERMINAL.json): 6,421 independently
+verified RPCs and 38 full-pool comparisons through both reset generations
+and the final held CLOSE. Its service and one-time Windows holder exited
+successfully. This proves one complete emulated profile, not physical DMA
+retirement or coverage of another lock.
 
 The current public firmware feature comparison is separate:
 [actual UBI2 ECN control and queue behavior](../2026-12-03-rv32-ecn/REPORT.md).

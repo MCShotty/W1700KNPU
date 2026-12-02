@@ -16,8 +16,21 @@ FILES=dict([('CODE.bin','en7581_MT7996_npu_rv32.bin'),('DATA.bin','en7581_MT7996
 RECIPE='package/firmware/linux-firmware'
 
 
-def run(name,budget):
-    _,build,_,_,_,_=sources();a=directory(SCRATCH,'dec03-2cca-audit');pair=directory(a,'current-pair-a')
+def run(name,budget,fresh_run=None,fresh_pin=None):
+    _,build,_,_,_,_=sources();a=directory(SCRATCH,'dec03-2cca-audit')
+    if fresh_run is None:
+        require(fresh_pin is None,'Fresh run and receipt must be supplied together')
+        pair=directory(a,'current-pair-a')
+    else:
+        clean=directory(a,fresh_run);fresh,_=read_pinned(path_under(clean,'result.json'),fresh_pin)
+        inputs,_=read_pinned(path_under(clean,'inputs.json'),fresh['inputs_sha256'])
+        require(inputs['source_lock_sha256']==fresh['source_lock_sha256']==LOCK_PIN and inputs['clean_output'] is True and
+                fresh['identical_manifest'] is True and fresh['clean_component_elfs']==len(fresh['matching_component_elfs'])==21 and
+                all(v is True for v in fresh['matching_component_elfs'].values()) and
+                len(fresh['matching_host_files'])==2 and all(v is True for v in fresh['matching_host_files'].values()) and
+                fresh['full_code_and_data_identical'] is True and fresh['old_checkout_changed'] is False,'Unqualified clean build')
+        pair=directory(clean,'logical/checked-pair')
+        require(all(digest(path_under(pair,n))==pin for n,pin in fresh['output_files'].items()),'Clean payload changed')
     assembly,ap=read_pinned(path_under(a,'current-pair-reassembly.json'),REASSEMBLY)
     require(assembly['source_lock_sha256']==LOCK_PIN and assembly['component_manifest_sha256']==MANIFEST and
             assembly['full_pair_byte_identical'] is True and assembly['component_elfs_recompiled'] is False,'Wrong reassembly')
@@ -57,9 +70,14 @@ def run(name,budget):
     result=dict(source_lock_sha256=LOCK_PIN,current_reassembly_sha256=ap,recipes=recipes,version=info['version'],files=files,
                 staged_manifest_sha256=staged['manifest_sha256'],apk_sha256=digest(archive),predecessor_apk_sha256=PREVIOUS,
                 same_archive=digest(archive)==PREVIOUS,verified_acl=True,missing_data_rejected=True,
-                component_elfs_recompiled=False,loader_provisioned=False,world=False,hardware=False)
+                fresh_pair_receipt_sha256=fresh_pin,component_elfs_recompiled=fresh_run is not None,
+                loader_provisioned=False,world=False,hardware=False)
     save(work/'result.json',result);print('Verified current firmware APK:',digest(work/'result.json'),flush=True)
 
 
 if __name__=='__main__':
-    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name');common.run_package(cli.parse_args().name,run)
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name')
+    cli.add_argument('--fresh-run');cli.add_argument('--fresh-pin')
+    args=cli.parse_args()
+    if bool(args.fresh_run)!=bool(args.fresh_pin):cli.error('Pass both --fresh-run and --fresh-pin')
+    common.run_package(args.name,lambda name,budget:run(name,budget,args.fresh_run,args.fresh_pin))

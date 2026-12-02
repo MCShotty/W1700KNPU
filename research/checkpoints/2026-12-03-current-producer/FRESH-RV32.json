@@ -1,0 +1,81 @@
+{
+  "clean_run": "current-pair-compile-a",
+  "clean_receipt_sha256": "2eb0c7025ca2033d666eb172ca61cf408fcb6b32390126f610bbce690e5646e4",
+  "clean": {
+    "format": "w1700k-fresh-rv32-pair-v1",
+    "inputs_sha256": "aeb92873c8afa145614d73deeacd003a533103e5be2a904e7c6656a32c5cb542",
+    "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+    "original_inputs": [
+      "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+      "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1"
+    ],
+    "output_files": {
+      "CODE.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "DATA.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+      "manifest.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+    },
+    "clean_component_elfs": 21,
+    "matching_component_elfs": {
+      "base": true,
+      "bridge": true,
+      "reset": true,
+      "allocator": true,
+      "txdone": true,
+      "order": true,
+      "headers": true,
+      "egress": true,
+      "packets": true,
+      "rro-wire": true,
+      "cold-pages": true,
+      "rx-stats": true,
+      "cold-packets": true,
+      "cold-tx": true,
+      "cold-descriptor": true,
+      "cold-tx-buffer": true,
+      "cold-rx-event": true,
+      "cold-txdone": true,
+      "cold-rx-pcie": true,
+      "cold-pcie-tail": true,
+      "cold-inode": true
+    },
+    "matching_host_files": {
+      "control.so": true,
+      "host-arm.elf": true
+    },
+    "identical_manifest": true,
+    "hooks": 168,
+    "sections": 50,
+    "full_code_and_data_identical": true,
+    "old_checkout_changed": false,
+    "loader_provisioned": false,
+    "world": false,
+    "hardware": false
+  },
+  "fresh_package_run": "checked-firmware-apk-b",
+  "fresh_package_receipt_sha256": "bec1e111ef41e3393f6b49ce80ba4938cfcf7f114e8e7390a98f22288a2566d9",
+  "native_package": {
+    "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+    "current_reassembly_sha256": "f4545d4d77867bd7b1ae0dc2057212a8781be6143343a7cef07571ed2bd1fc82",
+    "recipes": {
+      "Makefile": "b72cfd3026d44361d89b548e24b17c4cbd1a40aa52276d0b125d1be8c86732d0",
+      "airoha.mk": "08a315f156ae91df61e8fcf50a2129553eec4178a06241b646217818ae2c777f"
+    },
+    "version": "20261124-r4",
+    "files": {
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+    },
+    "staged_manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "predecessor_apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "same_archive": true,
+    "verified_acl": true,
+    "missing_data_rejected": true,
+    "fresh_pair_receipt_sha256": "2eb0c7025ca2033d666eb172ca61cf408fcb6b32390126f610bbce690e5646e4",
+    "component_elfs_recompiled": true,
+    "loader_provisioned": false,
+    "world": false,
+    "hardware": false
+  }
+}
