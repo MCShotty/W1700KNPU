@@ -11,6 +11,12 @@ expense of the recovery reserve. The older `dec03-2cca-main` worktree
 owns a separate kernel producer; never change its inputs or relabel its
 receipts. [Source, layout, and qualification](research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
 
+The [selected world](research/checkpoints/2026-12-03-selected-world/REPORT.md)
+uses its own C-backed source/output under `dec03-e5a5-audit/selected-world/world-a`.
+Check `w1700k-e5a5-world-a.service`, its invocation, and terminal receipts
+before starting another compiler. Keep the linked source and build helpers
+fixed during this run; do not flash an intermediate output.
+
 ## Preceding r38719 Source
 
 Use source lock `bef7735e`, checkout `.build/openwrt-ubi2-20261203-2cca`,
@@ -21,10 +27,9 @@ three raw profiles finished and passed their independent terminal checks.
 Do not count them as new-lock results. [Source and PR
 verification](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
 
-Do not restart kernel C. Its independent terminal receipt is `c68f9d9e`
-(input `f8bce804`). Check `w1700k-2cca-radio-a.service` and its input
-`17fa2bb4` before starting another radio job. Keep their source lock
-and producer helpers fixed.
+Do not restart kernel C, radio A or their packager. The terminal receipts
+are `c68f9d9e`, `2efb9ff9` and `a068d6a4` respectively. The full native
+package readback passed without loading anything on the router.
 The previous two attempts stopped at admission and did not compile.
 [Current producer and replay readback](research/checkpoints/2026-12-03-current-producer/REPORT.md).
 The checked NPU APK reproduced from a clean RV32 compile. The active

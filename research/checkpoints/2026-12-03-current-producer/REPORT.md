@@ -21,6 +21,10 @@ Both Airoha modules report `6.18.64 SMP mod_unload aarch64`. The matching
 radio A was admitted with wireless input `17fa2bb4`; that input is not a
 terminal wireless result. The one-time kernel holder was removed after verification.
 
+Radio A subsequently finished (`2efb9ff9`), followed by the native package
+producer (`a068d6a4`). The [independent final readback](../2026-12-03-selected-world/PREVIOUS-PRODUCER.json)
+checked both and opened all 38 kmod APKs, containing 39 modules.
+
 ## What compiled
 
 Kbuild compiled nine NPU translation units and the three selected Ethernet

@@ -6,7 +6,7 @@
    for r38721 (lock `e4e47ec3`). Both current AArch64 driver objects
    compiled and reproduced their predecessors' non-debug bytes. Keep the preceding r38719 producer and
    the r38717 raw matrix under their original input hashes.
-2. Build and inspect the selected project world/FIT, including the
+2. Finish and inspect the [selected world/FIT](../research/checkpoints/2026-12-03-selected-world/REPORT.md), including the
    `wpad-openssl` daemon and shipped LuCI packages. Source checks and the
    published non-OC image do not establish that our firmware boots.
 3. Physical DMA retirement, boot/recovery, and real-client offload still
@@ -16,9 +16,9 @@
 
 ## Previous r38719 Source
 
-1. Verify radio A and qualify the native package producer for `bef7735e`.
-   Kernel C passed independent terminal readback (`c68f9d9e`); radio A
-   was admitted on it with input `17fa2bb4`. The NPU firmware and Wi-Fi scripts APKs
+1. Kernel C, radio A and the native package producer for `bef7735e`
+   passed independent terminal readback (`c68f9d9e`, `2efb9ff9` and
+   `a068d6a4`). The NPU firmware and Wi-Fi scripts APKs
    reproduced. `hostapd-common`, the package ABI and the installed UAPI
    headers passed separate readbacks. Current `iw`, libnl, the regulatory
    database, libc and libgcc archives also passed. Verify the `wpad-openssl` daemon,

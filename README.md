@@ -11,6 +11,10 @@ The r38721 NPU and Ethernet driver objects compiled and match their verified
 predecessors byte-for-byte after debug information is stripped.
 [What changed, what was tested and the project PRs](research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
 No project FIT has been built or flashed from this lock.
+The [selected world build](research/checkpoints/2026-12-03-selected-world/REPORT.md)
+has its own clean source tree, checked firmware and 123 hash-verified
+download inputs. The r38719 kernel, radio and 38-package kmod producer
+finished separately; those binaries are not inputs to the new world.
 
 ## Previous Source
 

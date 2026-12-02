@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Selected World With Verified Public Inputs
+
+Use the [r38721 world evidence and handles](../research/checkpoints/2026-12-03-selected-world/REPORT.md).
+All source archives and the actual newly compiled staged NPU pair verified.
+The r38719 package producer is now independently terminal; do not restart
+that kernel, radio or packager. Physical and current FIT acceptance remain
+separate from both the earlier producer and current preparation.
+
 ## 2026-12-03 - r38721 Is The Selected Non-OC Source
 
 Use `e4e47ec3` and the [r38721 source audit](../research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).

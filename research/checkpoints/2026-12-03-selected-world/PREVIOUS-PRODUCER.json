@@ -1,0 +1,49 @@
+{
+  "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+  "producer_sha256": "a068d6a486cb6c10911fce4b65309a0dca356d18403ec31402f556b90d57d1fd",
+  "catalog_sha256": "1f5d451f61afb668d92ac768206f369c18f35e94a6c3a379e5c3f8a1d1855bf7",
+  "kernel_sha256": "c68f9d9e2c24382b64eecb768131de10d8d2c5e6b25c0c4203c8dd0a8bbfd0ef",
+  "radio_sha256": "2efb9ff953efe94641bab77202d9fcae9a9d27b50442d60f4b046453924c36c6",
+  "wireless_inputs_sha256": "17fa2bb4acf2136692fb21072cb662cb22466f9bbf641c35081f86c779a81e30",
+  "core_modules": 15,
+  "load_order": [
+    "airoha_npu",
+    "airoha_eth",
+    "compat",
+    "cfg80211",
+    "mac80211",
+    "mt76",
+    "mt76_connac_lib",
+    "hwmon",
+    "nf_defrag_ipv4",
+    "nf_defrag_ipv6",
+    "nf_conntrack",
+    "nfnetlink",
+    "nf_tables",
+    "nf_flow_table",
+    "mt7996e"
+  ],
+  "packages": 38,
+  "extracted_modules": 39,
+  "radio_firmware": {
+    "mt7996_dsp.bin": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+    "mt7996_rom_patch.bin": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+    "mt7996_wa.bin": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448",
+    "mt7996_eeprom_2i5i6i.bin": "22f5caa4400963ecacb840d8acb7c004260b567709b1c09c6e2309a6050d9f28",
+    "mt7996_wm.bin": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+    "mt7996_eeprom.bin": "86611acc8560d05a8e18780838cf8400e82ba313cdc9329d0097422d591199d6"
+  },
+  "autoload_verified": true,
+  "external_dependencies": [
+    "airoha-en7581-mt7996-npu-firmware",
+    "hostapd-common",
+    "iw",
+    "wifi-scripts",
+    "wireless-regdb"
+  ],
+  "unqualified_direct_dependencies": [],
+  "prerequisites_reextracted": 8,
+  "modules_loaded": false,
+  "world": false,
+  "hardware": false
+}

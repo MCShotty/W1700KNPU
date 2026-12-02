@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Current World Sources And Predecessor Package Closure
+
+- r38721: the four native download goals selected 123 unique archives.
+  Independently verified the complete 1,334,316,556-byte cache (84 local,
+  39 from the official mirror), six fresh local Git checkouts and the full
+  defconfig. Recompiled 21 RV32 components, staged the checked CODE/DATA/
+  manifest, and verified the private writable overlay and 26-member core.
+  [Exact pins and build scope](../research/checkpoints/2026-12-03-selected-world/REPORT.md).
+- r38719: independent terminal readback of radio `2efb9ff9` and native
+  producer `a068d6a4` verified 38 kmod APKs, 39 extracted modules, the
+  15-module core load order and all eight external prerequisite archives.
+  No module was loaded, and no precursor artifact qualifies the new FIT.
+
 ## 2026-12-03 - r38721 Driver Objects And Restored Main
 
 Two freshly built r38721 AArch64 composite objects matched the terminal
