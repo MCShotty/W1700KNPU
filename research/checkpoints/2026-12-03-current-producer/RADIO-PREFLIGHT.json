@@ -40,8 +40,9 @@
     "research/checkpoints/2026-12-02-npu-module-build/wireless_build.py": "34d00343dd5542e8665ffebf251da4859f690015b58d2f94631a6cdafea0e201",
     "research/checkpoints/2026-12-02-npu-module-build/wireless.mk": "531ef477900ce9c10354297048bef8bda8f8c5dd337f8820ac70a5f0df94ce5b"
   },
-  "radio_script_sha256": "1c750bef721247aa282a5f0625932277184d5a856e1e9c346500eb07396171dc",
+  "radio_script_sha256": "b39839d694227ec924450faadf73afc8fa0afc376a146c52b2f72160bd4ae71f",
   "tree_helper_sha256": "3eb4fea836b2bcd7fe21b396fdc7e3f9aa6f75490e44900ef865501a9f06dd2e",
+  "package_lock_helper_sha256": "969e7d7a52d6db0bb352d45a47025a17e1656befacb679cd897b4f0836257456",
   "linked": false,
   "hardware": false
 }

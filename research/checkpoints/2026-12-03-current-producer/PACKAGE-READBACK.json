@@ -1,0 +1,26 @@
+{
+  "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+  "native_inputs_sha256": "0e52f1b352028ebd9806d6f978aa9836593511be53ec68e35bb2a5cebd5f2760",
+  "package_kernel_abi": "5885329a92085617fefd000dd7650e1e",
+  "uapi": {
+    "format": "w1700k-tree-jsonl-v1",
+    "entries": 1057,
+    "sha256": "c687bef95b56c08fa3bdaf7bfe416512c3105ac3c609dad78f1a3e153bef82e3"
+  },
+  "checked_pair": {
+    "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+    "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+  },
+  "checked_apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+  "wifi_apk_sha256": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+  "wifi_files": 34,
+  "project_wifi_files": 20,
+  "hostapd_common_apk_sha256": "21e1d10a0acce25f2c64d07e955079fae4383f4c027fc5e0a2e984e5e71d0f3e",
+  "support_files": 4,
+  "reextracted_apks": 3,
+  "scripts_executed": false,
+  "hardware": false,
+  "modules_linked_by_preflight": false,
+  "world": false
+}

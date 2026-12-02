@@ -1,10 +1,13 @@
 """Package the script-only hostapd-common payload; never compile, run or imply a wpad daemon."""
 import argparse
+from contextlib import contextmanager
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import time
@@ -44,6 +47,32 @@ def headroom():
     return dict(required=needed,guest=avail,windows=win,cap=cap,passed=min(avail,win)>=needed)
 
 
+@contextmanager
+def small_lock(work):
+    fd=os.open(work/'small-packages.lock',os.O_RDWR|os.O_CREAT|os.O_CLOEXEC|os.O_NOFOLLOW,0o600)
+    try:
+        info=os.fstat(fd)
+        p.require(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and info.st_uid==os.getuid() and
+                  stat.S_IMODE(info.st_mode)==0o600,'Untrusted package lock')
+        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        yield fd
+    finally:os.close(fd)
+
+
+def wait_for_budget():
+    started=time.monotonic()
+    while not (budget:=headroom())['passed']:
+        print(json.dumps(budget),flush=True)
+        p.require(time.monotonic()-started<240,'No space within the aggregate memory reserve')
+        time.sleep(8)
+    return budget
+
+
+def run_package(name,worker):
+    with small_lock(p.directory(p.SCRATCH,'dec03-2cca-audit')):
+        return worker(name,wait_for_budget())
+
+
 def source(build,audit):
     tree=audit['source']['exports']['openwrt']['trees'][1]
     pkg=p.directory(build,REL);recipe=p.path_under(pkg,'Makefile')
@@ -75,12 +104,7 @@ def make_args(build,d,receipt):
     return apk.make_args(build,d,REL,obj,receipt,['NPU_PACKAGE='+PKG,'npu-package-archive'])
 
 
-def run(name):
-    started=time.monotonic()
-    while not (budget:=headroom())['passed']:
-        print(json.dumps(budget),flush=True)
-        p.require(time.monotonic()-started<240,'No space within the aggregate memory reserve')
-        time.sleep(8)
+def run(name,budget):
     _,build,_,_,trees,_=p.sources();audit,_=p.read_pinned(p.AUDIT,p.AUDIT_PIN);inputs=source(build,audit)
     a=p.directory(p.SCRATCH,'dec03-2cca-audit');work=apk.new_work(a,name)
     p.save(work/'admission.json',budget);receipt=work/'verified-scripts.json';p.save(receipt,inputs)
@@ -113,4 +137,4 @@ def run(name):
 
 
 if __name__=='__main__':
-    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name');run(cli.parse_args().name)
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name');run_package(cli.parse_args().name,run)

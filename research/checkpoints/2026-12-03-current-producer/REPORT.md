@@ -69,6 +69,24 @@ ACL file blocked packaging; the on-target post-install hook was checked
 as archive data, never executed. The external receipt covers a script-only
 install, not a `wpad-openssl` compilation. [Both package receipts](WIFI-READBACK.json).
 
+## Distribution ABI
+
+OpenWrt's real target configure and UAPI install produced package ABI
+`5885329a92085617fefd000dd7650e1e`. Independent filtering of the actual
+configuration gave the same value. All 1,057 installed public-header entries
+match the predecessor inventory, including ownership and mode. The first
+attempt exhausted its 48 MiB cap. A lightweight shell let the second finish
+the native command, but postflight rejected 1,003 group-writable files and
+54 group-writable directories. Setting the native launcher's umask explicitly
+to `022` fixed the third build without raising the cap or modifying its
+predecessors. [Native receipt and failure accounting](ABI-AUDIT.json).
+
+The [selected input set](NATIVE-INPUTS.json) was [independently re-extracted](PACKAGE-READBACK.json)
+by [the packager](seal_current.py). Its source-only preflight reads the three
+real APKs and package ABI; it cannot produce or certify a kernel module.
+Its package mode also requires the newly built kernel and radio terminal
+receipts. Small packagers serialize on a private scratch lock.
+
 ## Earlier raw runs
 
 [All three producer-bound RV32 profiles](RAW-FIRST-RESET.json) passed full
@@ -77,6 +95,20 @@ C-oracle reconstruction verified 654, 654 and 652 caller RPCs respectively and
 20 full-pool comparisons each. They execute the earlier checked firmware
 under emulation; MCU completion is modeled. Do not transfer the results
 to the current source lock or treat them as physical retirement evidence.
+
+The later [generation-one frontier](RAW-GENERATION-ONE.json) passed on all
+three: all 1,025 session IDs, 3,345/3,345/3,343 caller RPCs including
+initialization and 28 complete-pool comparisons per profile. The separate
+verification reconstructed all preceding rows and checkpoints, not just
+the last digest. Generation two and the final held CLOSE were not complete
+at that frontier.
+
+For the terminal postflight, [raw_matrix.py](raw_matrix.py) invokes the
+pinned independent verifier in the original worker checkout. Pass
+`--profile 0|1|2` and one actual terminal result SHA to qualify just
+that profile, or the three terminal SHAs in profile order to qualify
+the batch. It refuses a host-only reference, partial marker, duplicate
+profile or missing result. It never restarts the guest.
 
 The current public firmware feature comparison is separate:
 [actual UBI2 ECN control and queue behavior](../2026-12-03-rv32-ecn/REPORT.md).

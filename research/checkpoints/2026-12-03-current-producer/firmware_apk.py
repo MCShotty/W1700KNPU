@@ -1,10 +1,7 @@
 """Make the selected native NPU APK from current reassembly output and verify the extracted bytes."""
 import argparse
-import json
-from pathlib import Path
 import shutil
 import subprocess
-import time
 
 import hostapd_support as common
 from producer_env import AUDIT,AUDIT_PIN,HOST,ROOT,LOCK_PIN,SCRATCH,digest,directory,path_under,read_pinned,require,save,sources
@@ -19,10 +16,7 @@ FILES=dict([('CODE.bin','en7581_MT7996_npu_rv32.bin'),('DATA.bin','en7581_MT7996
 RECIPE='package/firmware/linux-firmware'
 
 
-def run(name):
-    start=time.monotonic()
-    while not (budget:=common.headroom())['passed']:
-        print(json.dumps(budget),flush=True);require(time.monotonic()-start<240,'Insufficient simultaneous worker headroom');time.sleep(8)
+def run(name,budget):
     _,build,_,_,_,_=sources();a=directory(SCRATCH,'dec03-2cca-audit');pair=directory(a,'current-pair-a')
     assembly,ap=read_pinned(path_under(a,'current-pair-reassembly.json'),REASSEMBLY)
     require(assembly['source_lock_sha256']==LOCK_PIN and assembly['component_manifest_sha256']==MANIFEST and
@@ -68,4 +62,4 @@ def run(name):
 
 
 if __name__=='__main__':
-    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name');run(cli.parse_args().name)
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name');common.run_package(cli.parse_args().name,run)

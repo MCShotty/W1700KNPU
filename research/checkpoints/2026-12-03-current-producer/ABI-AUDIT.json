@@ -1,0 +1,48 @@
+{
+  "native_result_sha256": "07c3c0ec7dac842d57ddb0ea369038edee3243335f5fe1d9c6de2341c04d5d3c",
+  "accepted_run": "current-abi-c",
+  "first_attempt": {
+    "run": "current-abi-a",
+    "result": "oom-kill",
+    "native_headers_complete": false
+  },
+  "second_attempt": {
+    "run": "current-abi-b",
+    "result": "readback rejected",
+    "header_bytes_identical": true,
+    "owner_ids_identical": true,
+    "group_write_mode_mismatches": {
+      "files": 1003,
+      "directories": 54
+    },
+    "native_abi_match": true
+  },
+  "native": {
+    "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+    "kernel_release": "6.18.64",
+    "native_target_configure": true,
+    "abi": "5885329a92085617fefd000dd7650e1e",
+    "abi_file_sha256": "b8992765038a2b46c907f4d0e61ef98cd1e25572fe43312e3df53ce2bab461c5",
+    "config_sha256": "b06ff9d0a660d924febf7a35e006d948134a3985b117bf1eabb96d6f6ca5e257",
+    "seed_sha256": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+    "resolved_kernel_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "user_headers": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 1057,
+      "sha256": "c687bef95b56c08fa3bdaf7bfe416512c3105ac3c609dad78f1a3e153bef82e3"
+    },
+    "recipe_headers": {
+      "include/kernel-defaults.mk": "b9441079b1192ab995eff4afdd3b2f1ff4d42101dd8cfe8a0da3a0a267e16601",
+      "include/kernel.mk": "d49ea13896fde51620b7c6ad1c08b6c3ecd6f707cb7b65043eb661ee2d724368",
+      "include/target.mk": "43495f2616aaacfe694bb867911842cd697ca16e65542b5f86ab1de94b1bc2b8",
+      "target/linux/airoha/Makefile": "54506f2cd17f05cc20d062ac8e613d26201b5f1e99f2dc9ce2840834a58a3f35"
+    },
+    "inputs_sha256": "5231120c915a358af3f32afb3712b31c29612040690ccb36acd5899f2a7ef300",
+    "native_log_sha256": "fe5d5f532f78ba5836f6d0d0e923d1f99965e1c380e95b779caedfdb0cbf88ab",
+    "predecessor_abi": "5885329a92085617fefd000dd7650e1e",
+    "buildbot_override": false,
+    "kernel_elf_vermagic_is_separate": true,
+    "world": false,
+    "hardware": false
+  }
+}

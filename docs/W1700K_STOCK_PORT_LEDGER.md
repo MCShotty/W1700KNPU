@@ -1,5 +1,29 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Current Package Readback And First Reset Generation
+
+- Lock `bef7735e`: the current builder reassembled 21 pinned RV32 component
+  ELFs against the two official inputs after checking 274 project sources.
+  All 168 hooks and 50 sections reproduced the full pair. Native NPU APK
+  `080df967` and Wi-Fi scripts APK `cbcd5914` reproduced; native
+  `hostapd-common` APK `21e1d10a` passed. The component ELFs were not
+  freshly compiled and no daemon, module or firmware was loaded.
+  [Pair](../research/checkpoints/2026-12-03-current-producer/CHECKED-PAIR.json) and [package readback](../research/checkpoints/2026-12-03-current-producer/PACKAGE-READBACK.json).
+- OpenWrt's current package ABI is `5885329a92085617fefd000dd7650e1e`.
+  All 1,057 installed UAPI header entries match. One capped attempt ran out
+  of memory; a second was rejected for group-writable modes. Explicit
+  umask 022 fixed a fresh third run with the same cap. This is not a
+  terminal kernel or a flashable build. [ABI evidence](../research/checkpoints/2026-12-03-current-producer/ABI-AUDIT.json).
+- Predecessor lock `82d3f929`: independently verified generation one for
+  all 1,025 session IDs on each of three raw profiles (3,345/3,345/3,343
+  caller RPCs through that point; 28 complete-pool comparisons each).
+  The MCU peer is modeled. The matrix reader rejects a prefix as a terminal
+  result. [Frontiers](../research/checkpoints/2026-12-03-current-producer/RAW-GENERATION-ONE.json).
+- In a separate bounded RV32 comparison, v08's core-zero notice wrote
+  0x4321 before another initialization call; even zero readback did not
+  gate that call. It is not an eight-hart readiness or drain witness.
+  [v03/v08 dispatch and notice](../research/checkpoints/2026-12-03-rv32-ecn/BOOT-NOTICE.json).
+
 ## 2026-12-03 - Actual v08 Queue Behavior And Current Driver Objects
 
 - Executed the official v03 and non-OC v08 HWNAT dispatchers. v03's

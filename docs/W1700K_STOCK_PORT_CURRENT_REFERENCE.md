@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Qualified Package Inputs And Raw Frontier
+
+Use [the current native input index](../research/checkpoints/2026-12-03-current-producer/NATIVE-INPUTS.json) for lock
+`bef7735e`, including the checked NPU package, Wi-Fi scripts,
+`hostapd-common` and accepted package ABI C. Do not use ABI A or B.
+The predecessor's three raw generation-one frontiers passed independently.
+Require the actual terminal receipts before sealing the complete raw matrix;
+a partial run does not become full merely because the host oracle passed.
+[Current qualification boundaries](../research/checkpoints/2026-12-03-current-producer/REPORT.md).
+
 ## 2026-12-03 - Kernel C And The Alternative Queue Worker
 
 Use current producer inputs `f8bce804` on lock `bef7735e`. Independent

@@ -6,14 +6,15 @@
    qualify the native package producer for `bef7735e`. Its two clean-built
    driver objects passed independent comparisons; that is not a final
    kernel or a linked radio. The NPU firmware and Wi-Fi scripts APKs
-   reproduced, and `hostapd-common` passed extraction; the daemon,
-   installed root filesystem and boot remain unqualified. Verify the selected
-   world, LuCI payloads and project FIT. The carrier's r38718 FIT is not ours.
+   reproduced. `hostapd-common`, the package ABI and the installed UAPI
+   headers passed separate readbacks. Verify the `wpad-openssl` daemon,
+   selected world, LuCI payloads and project FIT. The carrier's r38718 FIT
+   is not ours.
 2. Finish and verify the three raw replay transcripts on their original
    lock `82d3f929`. Bind the current producer to the firmware/caller proof
-   before claiming coverage for the new lock. Initialization and the first
-   128 reset sessions passed on all three. Neither an emulated success
-   nor a held CLOSE establishes physical DMA retirement.
+   before claiming coverage for the new lock. Initialization and all
+   1,025 sessions of generation one passed on all three. Neither an emulated
+   success nor a held CLOSE establishes physical DMA retirement.
 3. Preserve the disconnected board and recovery images. Boot, recovery and
    real-client offload remain separate hardware acceptance steps.
 

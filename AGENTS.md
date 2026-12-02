@@ -15,6 +15,9 @@ empty output and input pin `f8bce804`; object receipt `94afb895` is not a
 terminal kernel receipt. Keep its source lock and producer helpers fixed.
 The previous two attempts stopped at admission and did not compile.
 [Current producer and replay readback](research/checkpoints/2026-12-03-current-producer/REPORT.md).
+The checked NPU and Wi-Fi scripts APKs reproduced on this lock. Retain
+their distinct receipts; neither the v08 boot notice nor a modeled
+generation-one replay establishes physical readiness or retirement.
 
 ## Previous UBI2 Source
 

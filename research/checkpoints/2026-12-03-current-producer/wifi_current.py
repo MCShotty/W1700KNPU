@@ -1,12 +1,9 @@
 """Build the current wifi-scripts package and compare its payload to the selected Git and overlay sources."""
 import argparse
 import hashlib
-import json
-from pathlib import Path
 import stat
 import subprocess
 import sys
-import time
 import hostapd_support as common
 from producer_env import AUDIT,AUDIT_PIN,HOST,LOCK_PIN,SCRATCH,digest,directory,path_under,read_pinned,require,save,sources
 
@@ -53,10 +50,7 @@ def roster(build,lock):
     return wanted,digest(recipe)
 
 
-def run(name):
-    start=time.monotonic()
-    while not (budget:=common.headroom())['passed']:
-        print(json.dumps(budget),flush=True);require(time.monotonic()-start<240,'Insufficient aggregate memory');time.sleep(8)
+def run(name,budget):
     lock,build,_,_,_,_=sources();wanted,recipe=roster(build,lock)
     work=common.apk.new_work(directory(SCRATCH,'dec03-2cca-audit'),name);save(work/'admission.json',budget)
     archive=wifi.native(build,work)
@@ -69,4 +63,4 @@ def run(name):
 
 
 if __name__=='__main__':
-    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name');run(cli.parse_args().name)
+    cli=argparse.ArgumentParser(description=__doc__);cli.add_argument('name');common.run_package(cli.parse_args().name,run)

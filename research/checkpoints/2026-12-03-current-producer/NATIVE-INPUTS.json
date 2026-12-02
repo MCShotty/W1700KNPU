@@ -1,0 +1,69 @@
+{
+  "format": "w1700k-current-native-prerequisites-v1",
+  "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+  "kernel_abi": {
+    "run": "current-abi-c",
+    "receipt_sha256": "07c3c0ec7dac842d57ddb0ea369038edee3243335f5fe1d9c6de2341c04d5d3c",
+    "abi": "5885329a92085617fefd000dd7650e1e",
+    "abi_file_sha256": "b8992765038a2b46c907f4d0e61ef98cd1e25572fe43312e3df53ce2bab461c5",
+    "user_headers": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 1057,
+      "sha256": "c687bef95b56c08fa3bdaf7bfe416512c3105ac3c609dad78f1a3e153bef82e3"
+    },
+    "inputs_sha256": "5231120c915a358af3f32afb3712b31c29612040690ccb36acd5899f2a7ef300",
+    "native_target_configure": true
+  },
+  "checked_pair": {
+    "run": "checked-firmware-apk-a",
+    "receipt_sha256": "18aeb29a3671184e4fc19a4278019c3a73d6c1bbc9d0614c658899f7b7d1e518",
+    "apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "files": {
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+    },
+    "version": "20261124-r4",
+    "missing_data_rejected": true
+  },
+  "wifi_scripts": {
+    "run": "wifi-scripts-a",
+    "receipt_sha256": "8da5cc0fbe779600d784e7dcda442e4dac132bcb54172d6d3b30db46c0cc66e1",
+    "archive_sha256": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+    "files": 34,
+    "version": "1.0-r5",
+    "recorded_owners_verified": true
+  },
+  "hostapd_common": {
+    "run": "hostapd-support-b",
+    "receipt_sha256": "1b6c0cb287c0fba6fc15467ab3a7c46d296e5098bd37709fb58a06bf26aaabef",
+    "apk_sha256": "21e1d10a0acce25f2c64d07e955079fae4383f4c027fc5e0a2e984e5e71d0f3e",
+    "version": "2026.08.07~831364bf-r10",
+    "files": {
+      "dhcp-get-server.sh": {
+        "path": "lib/netifd/dhcp-get-server.sh",
+        "mode": 493,
+        "sha256": "9e23eb5c5aa5a2ce6c07d1c432a4bc05e99356970554a50ca9783094b587c166"
+      },
+      "wpad.init": {
+        "path": "etc/init.d/wpad",
+        "mode": 493,
+        "sha256": "b6679419287fa73cfbf808a5330ee329a246af17efbb5d9ab31a1647743d3855"
+      },
+      "wpad_acl.json": {
+        "path": "usr/share/acl.d/wpad_acl.json",
+        "mode": 420,
+        "sha256": "04fe5a758a5a1ecf92359b0d95c099548ee977649d8c60f49e7ca5c2d5bfa020"
+      },
+      "wpad.json": {
+        "path": "etc/capabilities/wpad.json",
+        "mode": 420,
+        "sha256": "8abee2b7faa6bd6c71779c74ac6901fe6c265d56d4889d810822b5cabb1369cd"
+      }
+    },
+    "daemon_built": false
+  },
+  "kernel_and_radio_terminal": false,
+  "world": false,
+  "hardware": false
+}

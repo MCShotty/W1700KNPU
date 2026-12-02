@@ -32,7 +32,8 @@ def recipes():
     p.require(all(captures[k]==expected[k] for k in captures),'Radio source differs from native preparation')
     proof=dict(source_lock_sha256=p.LOCK_PIN,source_audit_sha256=p.AUDIT_PIN,board_config_sha256=p.digest(build/'.config'),
                kernel_config_sha256=p.digest(cfg),recipes=pkg,prepared=captures,parser_tools=p.wifi.parser_inputs(trees['toolchain']),
-               recipe_helpers=helpers,radio_script_sha256=p.digest(Path(__file__)),tree_helper_sha256=p.digest(Path(verify_sync.__file__)))
+               recipe_helpers=helpers,radio_script_sha256=p.digest(Path(__file__)),tree_helper_sha256=p.digest(Path(verify_sync.__file__)),
+               package_lock_helper_sha256=p.digest(p.HERE/'hostapd_support.py'))
     return proof,lock,build,trees
 
 
@@ -46,9 +47,10 @@ def bind(args,work):
     p.require(terminal['source_rechecked'] is True and terminal['source_lock_sha256']==p.LOCK_PIN and
               (obj/'source').resolve(strict=True)==trees['kernel'],'Kernel source or result differs')
     commands=radio.commands(build,obj,trees['toolchain'],work)
+    support_names=set(inputs['support'])|{n for n in source['recipe_helpers'] if n.endswith('.py')}
     proof=dict(**source,kernel_run=args.kernel,kernel_inputs_sha256=args.kernel_input,kernel_result_sha256=args.kernel_result,
                kernel_outputs=terminal['outputs'],kbuild_abi=p.wifi.abi_inputs(obj,inputs),commands=commands,
-               support=p.support(),sandbox_sha256=p.digest(p.path_under(p.HOST,p.link.BWRAP)))
+               support=p.support(support_names),sandbox_sha256=p.digest(p.path_under(p.HOST,p.link.BWRAP)))
     return proof,obj,trees,lock['kernel']
 
 
@@ -56,7 +58,10 @@ def build(args):
     p.require((p.directory(p.SCRATCH,args.kernel)/'kernel-result.json').is_file(),
               'Kernel has no terminal receipt; radio has not been admitted')
     with ExitStack() as held:
-        p.replay.acquire_writers(held);budget=p.admission(4<<30)
+        from hostapd_support import small_lock
+        p.replay.acquire_writers(held)
+        held.enter_context(small_lock(p.directory(p.SCRATCH,'dec03-2cca-audit')))
+        budget=p.admission(4<<30)
         run=p.link.output_name(p.SCRATCH,args.name);work=run/'work'
         proof,obj,trees,release=bind(args,work)
         run.mkdir();stage='prepare'
@@ -87,7 +92,7 @@ def build(args):
             p.save(run/'failure.json',dict(stage=stage,error=repr(err),passed=False));raise
 
 
-def verify(args):
+def verified(args):
     run=p.directory(p.SCRATCH,args.name);work=p.directory(run,'work')
     result,_=p.read_pinned(run/'wireless-result.json',args.verify)
     inputs,pin=p.read_pinned(run/'wireless-inputs.json',result['wireless_inputs_sha256'])
@@ -97,7 +102,7 @@ def verify(args):
     p.require(result==dict(format='w1700k-current-radio-v1',wireless_inputs_sha256=pin,source_lock_sha256=p.LOCK_PIN,
               kernel_result_sha256=args.kernel_result,raw=radio.products(obj,work,release),world=False,hardware=False),
               'Linked modules or dependency closure differ')
-    print('Verified current radio:',args.verify)
+    return result,proof,obj,work,release
 
 
 if __name__=='__main__':
@@ -106,5 +111,6 @@ if __name__=='__main__':
     args=cli.parse_args()
     if args.preflight:print(json.dumps(dict(**recipes()[0],linked=False,hardware=False),indent=2))
     elif not all((args.name,args.kernel,args.kernel_input,args.kernel_result)):cli.error('Supply the kernel identity, both pins and output name')
-    elif args.verify:verify(args)
+    elif args.verify:
+        verified(args);print('Verified current radio:',args.verify)
     else:build(args)
