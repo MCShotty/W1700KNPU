@@ -2,6 +2,21 @@
 
 ## Current Source
 
+1. Build and independently inspect the full `tx1` world and FIT on
+   lock `274a8623`. The freshly linked radio modules use a verified
+   predecessor Kbuild; they are not the successor's world. Parent world A
+   was OOM-killed in host CMake bootstrap. Keep its logs and partial files
+   separate from newer output.
+2. The host TX owner, five-slot margin, single-span width and publication
+   ordering have offline coverage. Still prove the downstream WFDMA/PPE
+   consumer, TXFREE/token/SKB reclamation and physical DMA retirement.
+   An accepted descriptor is not a transmitted or reclaimed packet.
+3. Finish the separate parent-lock raw matrix, then board boot/recovery and
+   real-client Wi-Fi/offload acceptance when hardware access is authorized.
+   [Exact proof and limits](../research/checkpoints/2026-12-03-host-tx/REPORT.md).
+
+## Preceding r38721 Source
+
 1. Qualify the kernel, wireless module producer and firmware/caller binding
    for r38721 (lock `e4e47ec3`). Both current AArch64 driver objects
    compiled and reproduced their predecessors' non-debug bytes. The

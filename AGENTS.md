@@ -2,6 +2,17 @@
 
 ## Active UBI2 Source
 
+Use lock `274a8623`, revision `r38721-merged-e5a5b349ed-tx1`, official
+`8f4c921a`, UBI2 `e5a5b349` and Linux 6.18.64. The prepared checkout lives
+in `.local/npu-build-scratch/native-c2/dec03-e5a5-tx1/.build/openwrt-ubi2-20261203-e5a5-tx1`.
+Run build tools from that linked project. [Host TX proof and boundaries](research/checkpoints/2026-12-03-host-tx/REPORT.md).
+The parent world A stopped at its cgroup memory limit during CMake's Ninja
+bootstrap; never resume it as tx1 or treat its staging directory as a FIT.
+The separate serial raw firmware job owns the parent lock; leave its inputs
+alone. Do not connect or flash the board for a source-only qualification.
+
+## Preceding UBI2 Source
+
 Use lock `e4e47ec3`, official OpenWrt `8f4c921a`, UBI2 `e5a5b349`
 and `.build/openwrt-ubi2-20261203-e5a5`. The normal WSL checkout owns
 `main`. On this host its tested prepared source lives in the linked

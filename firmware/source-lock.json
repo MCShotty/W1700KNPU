@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261203-e5a5",
+  "build_directory": ".build/openwrt-ubi2-20261203-e5a5-tx1",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "component_sources": [
     {
@@ -359,6 +359,11 @@
         "mode": "0o644",
         "path": "package/kernel/mt76/patches/901-w1700k-checked-dma-owner.patch",
         "sha256": "b31dad9117cbb1058997b2912a74b4da6da17bd9b95c8523ee0624d22f763969"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/kernel/mt76/patches/902-w1700k-host-tx-publication.patch",
+        "sha256": "f75e834953a99225f55d5efa55ad0f32dd366fe2fd4593f1bfd5fda39903f6f1"
       },
       {
         "mode": "0o755",
@@ -793,14 +798,14 @@
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "a9814f74ba033d0b5ee747257681cbd7ba7d66376b5caff1a6ece9db9f7ccc40"
+        "sha256": "d169827bb43de89e6cc5167d9fab44bdba34ff951f074bd601a906fa680d3661"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261203-e5a5b349-checked-npu",
+  "snapshot": "ubi2-20261203-e5a5b349-checked-npu-tx1",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

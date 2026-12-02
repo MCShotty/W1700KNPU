@@ -2,6 +2,16 @@
 
 ## Current Source
 
+The current project revision is **r38721-merged-e5a5b349ed-tx1** (lock
+`274a8623`). The OpenWrt, non-OC, kernel and feed pins are unchanged.
+The W1700K now validates the TX slot and DMA span before token allocation
+and publishes descriptors with device-visible ordering. Three AArch64 radio
+modules linked; the checked RV32 consumer accepted descriptors produced
+by that exact host module under emulation. There is no verified project
+FIT or board boot for this revision. [Diff, tests and limitations](research/checkpoints/2026-12-03-host-tx/REPORT.md).
+
+## Preceding r38721 Source
+
 The non-OC W1700K build is pinned to **r38721-merged-e5a5b349ed**,
 official OpenWrt `8f4c921a`, Linux 6.18.64. All 32 carrier patches
 survived the rebase unchanged. The new base fixes two Realtek switch

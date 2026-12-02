@@ -1,0 +1,228 @@
+{
+  "stock": {
+    "elf": "eef9e68ff3c7ef603ac36506dfdd0db832ad55cd3e17b709f46087ab9deba261",
+    "admission_by_group": [
+      36,
+      36
+    ],
+    "writer": 6
+  },
+  "compiled_host": {
+    "module_sha256": "afaabdcfc828feae163e17f20c3769257ae988fb0ced3f02778cb6567cff9022",
+    "function_sha256": "c8a200e2e002673e2f4708975fa02c54fabcac4a7807af7a637b2e3b7507583f",
+    "vermagic": "6.18.64 SMP mod_unload aarch64",
+    "release_offset": 224,
+    "calls": {
+      "116": "memcpy",
+      "308": "__dma_sync_single_for_device"
+    },
+    "cases": [
+      {
+        "group": 0,
+        "length": 1500,
+        "events": [
+          "copy",
+          "address",
+          "release",
+          "owner"
+        ]
+      },
+      {
+        "group": 0,
+        "length": 8191,
+        "events": [
+          "copy",
+          "address",
+          "release",
+          "owner"
+        ]
+      },
+      {
+        "group": 0,
+        "length": 1500,
+        "events": [
+          "copy",
+          "sync",
+          "address",
+          "release",
+          "owner"
+        ]
+      },
+      {
+        "group": 0,
+        "length": 8191,
+        "events": [
+          "copy",
+          "sync",
+          "address",
+          "release",
+          "owner"
+        ]
+      },
+      {
+        "group": 1,
+        "length": 1500,
+        "events": [
+          "copy",
+          "address",
+          "release",
+          "owner"
+        ]
+      },
+      {
+        "group": 1,
+        "length": 8191,
+        "events": [
+          "copy",
+          "address",
+          "release",
+          "owner"
+        ]
+      },
+      {
+        "group": 1,
+        "length": 1500,
+        "events": [
+          "copy",
+          "sync",
+          "address",
+          "release",
+          "owner"
+        ]
+      },
+      {
+        "group": 1,
+        "length": 8191,
+        "events": [
+          "copy",
+          "sync",
+          "address",
+          "release",
+          "owner"
+        ]
+      }
+    ]
+  },
+  "firmware": {
+    "code": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+    "data": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+    "original": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+    "sizes": [
+      1024,
+      512
+    ],
+    "groups": [
+      [
+        {
+          "case": "empty",
+          "submitted": 0,
+          "advanced": 0,
+          "owner_reads": 1,
+          "descriptor_from_compiled_host": false
+        },
+        {
+          "case": "wrap",
+          "submitted": 1,
+          "advanced": 1,
+          "owner_reads": 2,
+          "descriptor_from_compiled_host": true
+        },
+        {
+          "case": "pair",
+          "submitted": 2,
+          "advanced": 2,
+          "owner_reads": 3,
+          "descriptor_from_compiled_host": false
+        },
+        {
+          "case": "defer",
+          "submitted": 1,
+          "advanced": 0,
+          "owner_reads": 1,
+          "descriptor_from_compiled_host": false
+        },
+        {
+          "case": "budget",
+          "submitted": 128,
+          "advanced": 128,
+          "owner_reads": 128,
+          "descriptor_from_compiled_host": false
+        }
+      ],
+      [
+        {
+          "case": "empty",
+          "submitted": 0,
+          "advanced": 0,
+          "owner_reads": 1,
+          "descriptor_from_compiled_host": false
+        },
+        {
+          "case": "wrap",
+          "submitted": 1,
+          "advanced": 1,
+          "owner_reads": 2,
+          "descriptor_from_compiled_host": true
+        },
+        {
+          "case": "pair",
+          "submitted": 2,
+          "advanced": 2,
+          "owner_reads": 3,
+          "descriptor_from_compiled_host": false
+        },
+        {
+          "case": "defer",
+          "submitted": 1,
+          "advanced": 0,
+          "owner_reads": 1,
+          "descriptor_from_compiled_host": false
+        },
+        {
+          "case": "budget",
+          "submitted": 128,
+          "advanced": 128,
+          "owner_reads": 128,
+          "descriptor_from_compiled_host": false
+        }
+      ]
+    ],
+    "poll_bootstrap_sha256": "7523a676681da59e0707a2cb2a1db00d5ef7732ad3e0c274e1f29c3af6c11617",
+    "submit": "modeled return only",
+    "hardware": false
+  },
+  "host_c": {
+    "actual": {
+      "cases": 56
+    },
+    "source_sha256": "7d17af2584fad43dc6c3d5bbb8ae1589116f86b56f8d32762f2e7eeac339f36f",
+    "no-free-slot-reserve": "assertion rejected",
+    "ignore-owner": "assertion rejected",
+    "only-check-start": "assertion rejected",
+    "missing-publish-barrier": "assertion rejected",
+    "ignore-length": "assertion rejected"
+  },
+  "source_lock_sha256": "274a8623522a185e183edc1768920bacf718e8af423c93f9d760696bd15b4df7",
+  "compiled_modules": {
+    "mt76-connac-lib.ko": "8879a6340d6004febbecd4e84a7390b3bef1e74c29704e7140e25227973c7634",
+    "mt76.ko": "afaabdcfc828feae163e17f20c3769257ae988fb0ced3f02778cb6567cff9022",
+    "mt7996/mt7996e.ko": "1a2b21b0b92946a27fa0de0f0be19cee73fdd656c37db72bd2ee34ee4531b5af"
+  },
+  "hardware": false,
+  "export": [
+    {
+      "component": "openwrt",
+      "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+      "tracked_patched_tree": "7a0c80e3186c8c9531c044ba784464e3d4dc384c",
+      "changed_files_verified": 102,
+      "passed": true
+    },
+    {
+      "component": "luci",
+      "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+      "tracked_patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9",
+      "changed_files_verified": 5,
+      "passed": true
+    }
+  ]
+}

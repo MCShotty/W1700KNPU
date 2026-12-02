@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Host TX Publication On Current Non-OC Source
+
+Revision `r38721-merged-e5a5b349ed-tx1`, lock `274a8623`. Rechecked eight
+remote refs and the exact original diffs of both already-merged project
+PRs. Built the three radio modules from the pristine archive plus all
+12 patches. Executed the OEM host selection/writer, the linked ARM64 mt76
+publisher, and the checked RV32 peer. The peer accepted both ARM64-written
+wraparound slots without a producer doorbell. Host fixtures passed 56 cases
+and rejected five mutants; 294 repository host tests passed. Payload submission
+remains modeled, not a physical TXFREE, DMA-retirement or throughput result.
+Parent world `d61e036b` was OOM-killed during host CMake bootstrap; no FIT.
+The parent raw run `8128b7c8` is separate. [Source and evidence](../research/checkpoints/2026-12-03-host-tx/REPORT.md).
+
 ## 2026-12-03 - Serial Full Firmware Replay Admitted
 
 The [new r38721 raw worker](../research/checkpoints/2026-12-03-r38721-runtime/FULL-START.json)

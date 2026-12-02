@@ -1,0 +1,200 @@
+diff --git a/dma.c b/dma.c
+index 31a196c..6120472 100644
+--- a/dma.c
++++ b/dma.c
+@@ -663,6 +663,20 @@ error:
+ 	return -ENOMEM;
+ }
+ 
++/* The host adapter needs more headroom than the generic DMA enqueue path. */
++#define MT76_NPU_TX_RESERVED	5
++
++static bool mt76_dma_npu_tx_slot_ready(struct mt76_queue *q)
++{
++	struct airoha_npu_tx_dma_desc *desc = (void *)q->desc;
++
++	if (!desc || !q->entry || q->ndesc <= MT76_NPU_TX_RESERVED ||
++	    q->head >= q->ndesc || q->queued >= q->ndesc - MT76_NPU_TX_RESERVED)
++		return false;
++
++	return !(READ_ONCE(desc[q->head].ctrl) & NPU_TX_DMA_DESC_DONE_MASK);
++}
++
+ static int
+ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+ 		      enum mt76_txq_id qid, struct sk_buff *skb,
+@@ -675,6 +689,7 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+ 		.skb = skb,
+ 	};
+ 	struct mt76_dev *dev = phy->dev;
++	bool npu_tx = mt76_queue_is_npu_tx(q);
+ 	struct ieee80211_hw *hw;
+ 	int len, n = 0, ret = -ENOMEM;
+ 	struct mt76_txwi_cache *t;
+@@ -684,19 +699,25 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+ 
+ 	if (test_bit(MT76_RESET, &phy->state))
+ 		goto free_skb;
+-	if (mt76_npu_device_active(dev)) {
++	if (unlikely(npu_tx != mt76_npu_device_active(dev))) {
++		ret = -ENODEV;
++		goto free_skb;
++	}
++	if (npu_tx) {
+ 		int err = mt76_npu_io_admit(dev);
+ 
+ 		if (err) {
+ 			ret = err;
+ 			goto free_skb;
+ 		}
++		if (!mt76_dma_npu_tx_slot_ready(q)) {
++			ret = -ENOSPC;
++			goto free_skb;
++		}
++		if (skb_linearize(skb))
++			goto free_skb;
+ 	}
+ 
+-	/* TODO: Take into account unlinear skbs */
+-	if (mt76_npu_device_active(dev) && skb_linearize(skb))
+-		goto free_skb;
+-
+ 	t = mt76_get_txwi(dev);
+ 	if (!t)
+ 		goto free_skb;
+@@ -710,6 +731,11 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+ 		mt76_insert_hdr_pad(skb);
+ 
+ 	len = skb_headlen(skb);
++	if (npu_tx && (!len || len != skb->len ||
++		       len > FIELD_MAX(NPU_TX_DMA_DESC_LEN_MASK))) {
++		ret = -EMSGSIZE;
++		goto free;
++	}
+ 	addr = dma_map_single(dev->dma_dev, skb->data, len, DMA_TO_DEVICE);
+ 	if (unlikely(dma_mapping_error(dev->dma_dev, addr)))
+ 		goto free;
+@@ -719,6 +745,11 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+ 	tx_info.buf[n].addr = addr;
+ 	tx_info.buf[n++].len = len;
+ 
++	if (npu_tx && addr > U32_MAX - (len - 1)) {
++		ret = -ERANGE;
++		goto unmap;
++	}
++
+ 	skb_walk_frags(skb, iter) {
+ 		if (n == ARRAY_SIZE(tx_info.buf))
+ 			goto unmap;
+@@ -741,14 +772,14 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+ 	dma_sync_single_for_cpu(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
+ 				DMA_TO_DEVICE);
+ 	ret = dev->drv->tx_prepare_skb(dev, txwi, qid, wcid, sta, &tx_info);
++	if (npu_tx && ret >= 0)
++		return mt76_npu_dma_add_buf(phy, q, &tx_info.buf[1], t);
++
+ 	dma_sync_single_for_device(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
+ 				   DMA_TO_DEVICE);
+ 	if (ret < 0)
+ 		goto unmap;
+ 
+-	if (mt76_npu_device_active(dev))
+-		return mt76_npu_dma_add_buf(phy, q, skb, &tx_info.buf[1], txwi);
+-
+ 	return mt76_dma_add_buf(dev, q, tx_info.buf, tx_info.nbuf,
+ 				tx_info.info, tx_info.skb, t);
+ 
+diff --git a/mt76.h b/mt76.h
+index e616ded..faef61b 100644
+--- a/mt76.h
++++ b/mt76.h
+@@ -1784,8 +1784,7 @@ enum mt76_npu_rro_role {
+ void mt76_npu_check_ppe(struct mt76_dev *dev, struct sk_buff *skb,
+ 			u32 info);
+ int mt76_npu_dma_add_buf(struct mt76_phy *phy, struct mt76_queue *q,
+-			 struct sk_buff *skb, struct mt76_queue_buf *buf,
+-			 void *txwi_ptr);
++			 struct mt76_queue_buf *buf, struct mt76_txwi_cache *t);
+ int mt76_npu_rx_queue_init(struct mt76_dev *dev, struct mt76_queue *q);
+ int mt76_npu_fill_rx_queue(struct mt76_dev *dev, struct mt76_queue *q);
+ void mt76_npu_queue_cleanup(struct mt76_dev *dev, struct mt76_queue *q);
+@@ -1826,9 +1825,8 @@ static inline void mt76_npu_check_ppe(struct mt76_dev *dev,
+ 
+ static inline int mt76_npu_dma_add_buf(struct mt76_phy *phy,
+ 				       struct mt76_queue *q,
+-				       struct sk_buff *skb,
+ 				       struct mt76_queue_buf *buf,
+-				       void *txwi_ptr)
++				       struct mt76_txwi_cache *t)
+ {
+ 	return -EOPNOTSUPP;
+ }
+diff --git a/npu.c b/npu.c
+index 224c2fa..341614f 100644
+--- a/npu.c
++++ b/npu.c
+@@ -331,31 +331,33 @@ unlock:
+ }
+ 
+ int mt76_npu_dma_add_buf(struct mt76_phy *phy, struct mt76_queue *q,
+-			 struct sk_buff *skb, struct mt76_queue_buf *buf,
+-			 void *txwi_ptr)
++			 struct mt76_queue_buf *buf, struct mt76_txwi_cache *t)
+ {
+-	u16 txwi_len = min_t(u16, phy->dev->drv->txwi_size, NPU_TXWI_LEN);
++	struct mt76_dev *dev = phy->dev;
++	u16 txwi_len = min_t(u16, dev->drv->txwi_size, NPU_TXWI_LEN);
+ 	struct airoha_npu_tx_dma_desc *desc = (void *)q->desc;
+-	int ret;
+-
+-	/* TODO: Take into account unlinear skbs */
+-	memcpy(desc[q->head].txwi, txwi_ptr, txwi_len);
+-	desc[q->head].addr = buf->addr;
+-	desc[q->head].ctrl = FIELD_PREP(NPU_TX_DMA_DESC_VEND_LEN_MASK, txwi_len) |
+-			     FIELD_PREP(NPU_TX_DMA_DESC_LEN_MASK, skb->len) |
+-			     NPU_TX_DMA_DESC_DONE_MASK;
+-
+-	ret = q->head;
+-	q->entry[q->head].skip_buf0 = true;
+-	q->entry[q->head].skip_buf1 = true;
+-	q->entry[q->head].txwi = NULL;
+-	q->entry[q->head].skb = NULL;
+-	q->entry[q->head].wcid = 0xffff;
+-
+-	q->head = (q->head + 1) % q->ndesc;
++	int head = q->head;
++	u32 ctrl = FIELD_PREP(NPU_TX_DMA_DESC_VEND_LEN_MASK, txwi_len) |
++		   FIELD_PREP(NPU_TX_DMA_DESC_LEN_MASK, buf->len) |
++		   NPU_TX_DMA_DESC_DONE_MASK;
++
++	memcpy(desc[head].txwi, mt76_get_txwi_ptr(dev, t), txwi_len);
++	dma_sync_single_for_device(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
++				   DMA_TO_DEVICE);
++	desc[head].addr = lower_32_bits(buf->addr);
++	q->entry[head].skip_buf0 = true;
++	q->entry[head].skip_buf1 = true;
++	q->entry[head].txwi = NULL;
++	q->entry[head].skb = NULL;
++	q->entry[head].wcid = 0xffff;
++
++	/* Firmware polls this bit without waiting for the producer doorbell. */
++	dma_wmb();
++	WRITE_ONCE(desc[head].ctrl, ctrl);
++	q->head = (head + 1) % q->ndesc;
+ 	q->queued++;
+ 
+-	return ret;
++	return head;
+ }
+ 
+ void mt76_npu_txdesc_cleanup(struct mt76_queue *q, int index)
+@@ -365,7 +367,8 @@ void mt76_npu_txdesc_cleanup(struct mt76_queue *q, int index)
+ 	if (!mt76_queue_is_npu_tx(q))
+ 		return;
+ 
+-	desc[index].ctrl &= ~NPU_TX_DMA_DESC_DONE_MASK;
++	WRITE_ONCE(desc[index].ctrl,
++		   READ_ONCE(desc[index].ctrl) & ~NPU_TX_DMA_DESC_DONE_MASK);
+ }
+ 
+ void mt76_npu_queue_setup(struct mt76_dev *dev, struct mt76_queue *q)

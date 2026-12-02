@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Selected Host TX Integration
+
+Use lock `274a8623` and [the tx1 qualification](../research/checkpoints/2026-12-03-host-tx/REPORT.md).
+Both configured host ring depths are retained. The new mt76 writer orders
+TXWI and the checked payload address before publishing ownership. The
+linked ARM64 writer and checked RV32 poller agree on both wraparound
+descriptors offline; neither physical packet transmission nor token/DMA
+retirement follows from that. Parent world A failed its memory cap; its
+raw workload is a different job on the previous lock.
+
 ## 2026-12-03 - Actual World And Runtime Handles
 
 The [r38721 world](../research/checkpoints/2026-12-03-selected-world/WORLD-START.json)
