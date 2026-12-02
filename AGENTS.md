@@ -5,6 +5,10 @@
 Use the current lock-selected `.build/openwrt-ubi2-20261202-main3863`.
 The directory names the board build; official source also includes the
 subsequent Qualcomm-only `5b668056` update.
+The fresh kernel run `refresh-kernel-a` finished (input `b39f2caa`,
+result `bb9546e5`). Verify the matching source lock before reuse. Keep the
+distribution package ABI separate from the ELF vermagic.
+[Current producer](research/checkpoints/2026-12-02-current-module-link/REPORT.md).
 The dated checkpoints below refer to older locks. The original December
 kernel and radio B finished; do not restart them or present their raw
 modules as built for this revision. Preserve the pre-boost profile and

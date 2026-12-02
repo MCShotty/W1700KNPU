@@ -59,13 +59,33 @@ def unused_session_types(source):
             if 'struct npu_linux_control wlan_control;' in source else '')
 
 
-def fragment(source):
+def queue_header(source, contents):
+    if 'struct airoha_npu_retained_queue_mem {' not in contents:
+        return None
+    driver = Path(DRIVER)
+    if source.parts[-len(driver.parts):] != driver.parts:
+        raise ValueError('Provide the prepared airoha_npu.c and its matching kernel include tree')
+    header = source.parents[len(driver.parts) - 1] / 'include/linux/soc/airoha/airoha_offload.h'
+    if not header.is_file():
+        raise ValueError('Missing matching prepared airoha_offload.h')
+    return header
+
+
+def fragment(source, header=None):
     constants = re.findall(r'^#define (?:NPU_(?:EN7581|AN7583)\S*|NPU_SRAM_BACKUP_SIZE|REG_NPU_LOCAL_SRAM|AIROHA_NPU_MBOX_SIZE)\s+[^\n]+',
                            source, re.M)
     parts = constants + [unused_session_types(source)] + [extract.declaration(source, 'struct', name) for name in
                           ('airoha_npu_fw', 'airoha_npu_soc_data', 'airoha_npu_priv')]
     if 'struct airoha_npu_dma_lifetime {' in source:
-        parts.insert(len(constants) + 3, extract.declaration(source, 'struct', 'airoha_npu_dma_lifetime'))
+        retained = []
+        if 'struct airoha_npu_retained_queue_mem {' in source:
+            if header is None:
+                raise ValueError('The retained queue ledger needs the matching offload header')
+            retained += [extract.macro(source, 'NPU_WLAN_MAX_QUEUE_MEM'),
+                         extract.declaration(header, 'struct', 'airoha_npu_wlan_queue_mem'),
+                         extract.declaration(source, 'struct', 'airoha_npu_retained_queue_mem')]
+        parts[len(constants) + 3:len(constants) + 3] = [
+            *retained, extract.declaration(source, 'struct', 'airoha_npu_dma_lifetime')]
     names = list(FUNCTIONS)
     if 'static int airoha_npu_request_firmware(' in source:
         names.insert(1, 'airoha_npu_request_firmware')

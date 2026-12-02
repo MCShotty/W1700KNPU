@@ -36,7 +36,11 @@ def main():
               (source, harness, loader.HARNESS, Path(__file__), Path(loader.__file__),
                Path(loader.extract.__file__), ROOT / 'tools/npu_image.py',
                *[pair / name for name in ('CODE.bin', 'DATA.bin', 'manifest.json')])}
-    fragment = loader.fragment(source.read_text())
+    contents = source.read_text()
+    header = loader.queue_header(source, contents)
+    if header:
+        inputs[str(header.relative_to(ROOT))] = loader.sha(header)
+    fragment = loader.fragment(contents, header.read_text() if header else None)
     (dest / 'firmware-loader.inc').write_text(fragment)
     binary = dest / 'test'
     flags = ['-std=gnu11', '-O1', '-g', '-Wall', '-Wextra', '-Werror', '-Wno-sign-compare',

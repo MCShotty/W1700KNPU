@@ -1,0 +1,34 @@
+{
+  "source_lock_sha256": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+  "kernel_receipt_sha256": "bb9546e53c2f4c0e8a7c0d7707e82f26a7da5944c0eeef030204c0f6eeed572b",
+  "kernel": {
+    "inputs_sha256": "b39f2caa14129ab85c3d4cd80eed7b9ff8978ff98bb0b7b6e483133fa1a102e6",
+    "outputs": {
+      "vmlinux": "d2657f98674f2d8cddb54f2b0f3cdaa3db31bcfd5b5ecca23764e987a9e6b3bf",
+      "Module.symvers": "82121770c54e5a59baf9290a3c2dc2cec93e268f731f45fd6baf8505209401e3",
+      "modules.order": "20cf8d3cc5e009f40c1aa10f08fda1731269dce339857690b3c330b29f039203",
+      "drivers/net/ethernet/airoha/airoha_npu.ko": "8aa654e54783c10863359a189e7f929df0f6a2806d1d0c5b8afdcf22273cb4ac",
+      "drivers/net/ethernet/airoha/airoha-eth.ko": "0896a2e098ef0b467451502b6919a4e039bcff80157961d073082cc04823d21f"
+    },
+    "export_names": 8582,
+    "source_rechecked": true,
+    "world": false,
+    "hardware": false
+  },
+  "outputs_independently_rehashed": true,
+  "observer": {
+    "receipt_sha256": "ca6905cfb37fdcaa2b5fd5fbcf93c693402b3b69a4d5e2b5f2e3e3569f5cd2a5",
+    "ubsan_native_tests": 81,
+    "partial_run_at_256_MiB": "oom-kill",
+    "successful_test_run_limit_MiB": 768
+  },
+  "rro": {
+    "open_verified": true,
+    "full_enrollment_verified": false,
+    "physical_pool_measured": false
+  },
+  "wireless_linked_for_this_lock": false,
+  "world": false,
+  "fit": false,
+  "hardware": false
+}

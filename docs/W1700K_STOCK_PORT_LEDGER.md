@@ -1,5 +1,17 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Current Producer, Checked APK And Raw Boot
+
+- The real unsigned NPU firmware APK was built and extracted. CODE, DATA
+  and the manifest matched; omitting DATA prevented archive creation.
+  The native OpenWrt kernel package ABI is `5885329a...`, not `unknown`.
+- The refreshed provider loader passed 60 cases and eight negative controls.
+  Its published bytes booted eight RV32 harts in emulation. The current
+  board's five fixed spans matched; pool placement and IRQs were modeled.
+  Seventeen cold frames and the complete RRO OPEN journal matched.
+- The fresh kernel started from an empty output under input pin `b39f2caa`.
+  [Producer receipts and qualification limits](../research/checkpoints/2026-12-02-current-module-link/REPORT.md).
+
 ## 2026-12-02 - RX Admission, Upstream Refresh And Branch Audit
 
 - Commit `b41596c` moved the CPU ledger allocation before RX-event

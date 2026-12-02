@@ -2,6 +2,10 @@
 
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 
+The checked NPU firmware now builds as a native APK. In emulation, the
+current provider's published CODE/DATA parked all eight harts, enrolled the
+cold queues and opened an RRO session. [Current producer and test scope](research/checkpoints/2026-12-02-current-module-link/REPORT.md).
+
 The current non-OC source is `r38712-merged-c3f6c66f87`, Linux 6.18.64.
 It integrates official OpenWrt through `5b668056` and uses the board fork's
 clock fix. Our NPU, Wi-Fi and LuCI changes remain. The parent revision linked

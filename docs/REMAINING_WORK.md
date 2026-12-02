@@ -2,9 +2,9 @@
 
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 
-1. Bind a linked kernel/radio producer to the refreshed `5b668056` source
-   and its new backports version label. The eight-module result is from
-   parent `b41596c`; the corrected queue allocation is retained.
+1. Finish the radio link and package readback for the selected lock.
+   Kernel `refresh-kernel-a` finished. The checked NPU firmware APK and the
+   reset-to-RRO-OPEN prefix passed. [Current producer evidence](../research/checkpoints/2026-12-02-current-module-link/REPORT.md).
 2. Complete a three-profile RV32 replay on that producer, then build and
    verify the world, packaged modules, checked firmware pair and selected
    FIT device tree. Older interrupted or sealed runs are not substitutes.

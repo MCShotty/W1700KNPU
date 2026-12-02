@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Current Module And Firmware Producer
+
+Use the clean `refresh-kernel-a` inputs and native package ABI for the
+refreshed 6.18.64 module set. The checked NPU firmware APK and the raw
+reset-to-RRO-OPEN prefix have independent receipts; neither is a complete
+replay, FIT or router test.
+[Current producer evidence](../research/checkpoints/2026-12-02-current-module-link/REPORT.md).
+
 ## 2026-12-02 - Current Non-OC Source And RX Queue Fix
 
 `r38712-merged-c3f6c66f87` integrates official `5b668056`, Linux

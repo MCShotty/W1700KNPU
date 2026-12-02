@@ -218,6 +218,8 @@ class Oracle:
 
 
 class Pair(raw.tx.TxPackets):
+    rpc_payload = PAYLOAD
+
     def __init__(self, paths, parts):
         self.rpc_active = False
         self.retained = []
@@ -239,7 +241,9 @@ class Pair(raw.tx.TxPackets):
                 any(contained(address, size, start, count) for start, count in self.retained) or
                 super().is_memory(address, size))
 
-    def configure(self, files, manifest, code):
+    def configure_observers(self, files, manifest, code, payload):
+        assert payload % 4 == 0 and 0 <= payload <= (1 << 32) - 256
+        self.rpc_payload = payload
         self.raw_code, self.manifest = code, manifest
         self.rro = raw.image.symbols(files['rro-wire'])
         self.broker = self.rro['npu_emulation_rro_session_state']
@@ -259,9 +263,12 @@ class Pair(raw.tx.TxPackets):
                             (READY_VENEER, 'ready_veneer'),
                             (self.rro['npu_emulation_rro_mailbox'], 'mailbox_binding'),
                             (self.rro['npu_emulation_rro_cold_ready'], 'cold_ready_binding'))
-        self.rpc_writable = ((STACK_TOPS[0] - 0x4000, 0x4000), (PAYLOAD, 256),
+        self.rpc_writable = ((STACK_TOPS[0] - 0x4000, 0x4000), (self.rpc_payload, 256),
                              (ADM, 44), (STATE, 104), (raw.composition.boot.SESSION, 20),
                              (self.cold, 412), *self.rro_mutable)
+
+    def configure(self, files, manifest, code):
+        self.configure_observers(files, manifest, code, PAYLOAD)
         self.cpu.mem_map(DMA, DMA_BYTES)
         self.cpu.mem_write(DMA, b'\xa5' * DMA_BYTES)
         for physical, count in [(0x92000000, 8192)] + [
@@ -339,7 +346,7 @@ class Pair(raw.tx.TxPackets):
     def read_hook(self, cpu, access, address, size, value, data):
         if not self.rpc_active:
             return super().read_hook(cpu, access, address, size, value, data)
-        if contained(address, size, PAYLOAD, 256):
+        if contained(address, size, self.rpc_payload, 256):
             self.counts['payload_reads'] += 1
             return
         if (contained(address, size, DMA, DMA_BYTES) or
@@ -420,13 +427,13 @@ class Pair(raw.tx.TxPackets):
         assert len(request) <= 256
         self.payload_reads.clear()
         self.callback_entries.clear()
-        self.cpu.mem_write(PAYLOAD, request + bytes(256 - len(request)))
+        self.cpu.mem_write(self.rpc_payload, request + bytes(256 - len(request)))
         self.put32(MBOX + 0x30, address)
         self.put32(MBOX + 0x34, len(request) if length is None else length)
         self.put32(MBOX + 0x3c, flags)
         _, record = self.execute(DISPATCH, [8], scope)
         self.payload_reads.clear()
-        return self.get32(MBOX + 0x3c), bytes(self.cpu.mem_read(PAYLOAD, len(request))), record
+        return self.get32(MBOX + 0x3c), bytes(self.cpu.mem_read(self.rpc_payload, len(request))), record
 
     def checkpoint(self):
         spans = [(CODE, raw.image.CODE_LIMIT), (SRAM, SRAM_BYTES), (DMA, DMA_BYTES),

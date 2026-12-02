@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import struct
 import subprocess
 import tempfile
 
@@ -61,6 +62,49 @@ def enabled(path, node, properties):
     return "status" not in properties or strings(path, node, "status") in (("okay",), ("ok",))
 
 
+def header_reservations(blob):
+    require(len(blob) >= 40, "truncated FDT header")
+    magic, total, structure, names, start, version, compatible, _, names_size, structure_size = struct.unpack_from(">10I", blob)
+    require(magic == 0xd00dfeed and version >= 17 and 40 <= start < total <= len(blob) and
+            compatible <= 17 and start % 8 == 0 and structure % 4 == 0 and
+            40 <= structure < structure + structure_size <= total and 40 <= names <= names + names_size <= total and
+            (structure+structure_size <= names or names+names_size <= structure) and
+            not (structure <= start < structure+structure_size or names <= start < names+names_size),
+            "invalid FDT reserve map")
+    limit = min(n for n in (structure, names, total) if n > start)
+    spans = []
+    for offset in range(start, limit - 15, 16):
+        address, size = struct.unpack_from(">QQ", blob, offset)
+        if not address and not size:
+            return spans
+        require(size and address + size <= 1 << 64, "invalid FDT header reservation")
+        spans.append((f"/memreserve/{len(spans)}", address, size))
+    raise ValueError("unterminated FDT reserve map")
+
+
+def fixed_reservations(path):
+    require(all(cells(path, RESERVED, key, 1) == (2,) for key in ("#address-cells", "#size-cells")) and
+            raw(path, RESERVED, "ranges") == b"", "unsupported reserved-memory address translation")
+    spans = header_reservations(path.read_bytes())
+    for name in listing(path, RESERVED, "-l"):
+        node = RESERVED + "/" + name
+        props = set(listing(path, node, "-p"))
+        if "reg" not in props or not enabled(path, node, props):
+            continue
+        values = tuple(int(v, 16) for v in prop(path,node,"reg","x").split())
+        require(values and not len(values) % 4, "invalid fixed reservation: " + node)
+        for i in range(0, len(values), 4):
+            hi, lo, sh, sl = values[i:i+4]
+            start, size = hi << 32 | lo, sh << 32 | sl
+            require(size and start + size <= 1 << 64, "invalid fixed reservation: " + node)
+            spans.append((node,start,size))
+    return spans
+
+
+def placement_conflicts(base, size, reservations):
+    return [name for name,start,count in reservations if base < start+count and start < base+size]
+
+
 def verify_dtb(path):
     require(__debug__, "optimized Python disables FDT parser checks")
     require(BOARD in strings(path, "/", "compatible"), "not a W1700K UBI DTB")
@@ -112,6 +156,10 @@ def verify_dtb(path):
     require(cells(path, pool, "alignment", 2) == (0, POOL_SIZE), "wrong NPU pool alignment")
     require(extent(path, pool, "alloc-ranges") == (DRAM_START, DRAM_END - DRAM_START),
             "pool allocation range differs from the NPU DRAM window")
+    occupied = fixed_reservations(path)
+    require(any(not placement_conflicts(base, POOL_SIZE, occupied) for base in
+                range(DRAM_START, DRAM_END - POOL_SIZE + 1, POOL_SIZE)),
+            "no aligned NPU pool fits outside the fixed board reservations")
     return {
         "dtb_sha256": sha256(path),
         "npu_path": NPU,

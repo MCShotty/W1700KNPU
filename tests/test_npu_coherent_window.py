@@ -99,6 +99,35 @@ class CoherentWindowTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "needs no-map"):
             window.verify_dtb(self.dtb)
 
+    def test_unrelated_fixed_nodes_and_header_reservations_count(self):
+        src = FIXTURE.replace('/dts-v1/;', '/dts-v1/;\n/memreserve/ 0x81000000 0x1000000;')
+        extra = 'qdma@87000000 { reg = <0 0x87000000 0 0x2000000 0 0x8f000000 0 0x1000000>; };'
+        src = src.replace('pool: npu-dma-pool', extra + '\n        pool: npu-dma-pool')
+        call('dtc','-I','dts','-O','dtb','-o',self.dtb,'-',input=src.encode())
+        spans = window.fixed_reservations(self.dtb)
+        self.assertEqual(window.placement_conflicts(0x81000000,window.POOL_SIZE,spans), ['/memreserve/0'])
+        self.assertIn('/reserved-memory/qdma@87000000',window.placement_conflicts(0x88000000,window.POOL_SIZE,spans))
+        self.assertEqual(window.placement_conflicts(0x8f000000,window.POOL_SIZE,spans), ['/reserved-memory/qdma@87000000'])
+        self.assertEqual(window.placement_conflicts(0x83000000,window.POOL_SIZE,spans), [])
+
+    def test_no_fit_if_other_consumer_owns_the_whole_window(self):
+        extra = 'other@80000000 { reg = <0 0x80000000 0 0x40000000>; };'
+        src = FIXTURE.replace('pool: npu-dma-pool',extra + '\n        pool: npu-dma-pool')
+        call('dtc','-I','dts','-O','dtb','-o',self.dtb,'-',input=src.encode())
+        with self.assertRaisesRegex(ValueError,'no aligned'):
+            window.verify_dtb(self.dtb)
+        self.set_property(self.dtb,'/reserved-memory/other@80000000','status','s','disabled')
+        window.verify_dtb(self.dtb)
+
+    def test_unterminated_or_truncated_header_is_not_an_empty_reserve_map(self):
+        raw=bytearray(self.dtb.read_bytes())
+        start=int.from_bytes(raw[16:20],'big')
+        raw[start:start+16]=bytes.fromhex('00000000830000000000000001000000')
+        with self.assertRaisesRegex(ValueError,'unterminated'):
+            window.header_reservations(raw)
+        with self.assertRaisesRegex(ValueError,'header'):
+            window.header_reservations(raw[:16])
+
     @unittest.skipUnless(shutil.which("mkimage") and shutil.which("dumpimage"), "FIT tools unavailable")
     def test_only_the_selected_dtb_can_satisfy_the_check(self):
         old = self.root / "old.dtb"

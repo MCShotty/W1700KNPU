@@ -1,0 +1,97 @@
+{
+  "source_lock_sha256": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+  "kernel_admission": {
+    "unit": "w1700k-refresh-kernel-a.service",
+    "inputs_sha256": "b39f2caa14129ab85c3d4cd80eed7b9ff8978ff98bb0b7b6e483133fa1a102e6",
+    "invocation": "84a54fe470ea4cdc9f331d2a5078e0ee",
+    "config_seed_sha256": "168cfa00448d7b700d7a2d80b90f4501e5f878f95001bf147be09df2c2e1a31f",
+    "config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "source_trees": {
+      "kernel": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 97582,
+        "sha256": "3ee2523e0c6cb6d7cdfa306b5cdf2408f368201fafd383abe2f823e191ba402a"
+      },
+      "mt76": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 351,
+        "sha256": "191eb8d6bb4d41deaacb241001e81ae07bd7cb77d57a71cbadc8be0332e6e4e1"
+      },
+      "backports": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3134,
+        "sha256": "7cceac31c5821892229c1177553a03b52e436ce57e2559fe00223622a5ce2f34"
+      },
+      "toolchain": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3347,
+        "sha256": "5c38f85132f9ff3f8e63e7df06927d7b1002b8f8000d0cbbe713ba2d5f781a4d"
+      }
+    },
+    "clean_output": true,
+    "linked_at_admission": false
+  },
+  "package_abi": {
+    "receipt_sha256": "5984001e7330d1004a0e278561c734eab7d5dd71ff28de62e03c9574581e9649",
+    "tag": "5885329a92085617fefd000dd7650e1e",
+    "config_set_sha256": "e819efeaf826eb156ee7848be432975ef159a488673d3914b96b3220f821e7c7",
+    "buildbot_override": false
+  },
+  "firmware_archive": {
+    "receipt_sha256": "9ed436e643249433f929f35b883a999374b6414e6045ced7200f3951ccbfdd0a",
+    "payload": {
+      "source_lock_sha256": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+      "manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+      "archive": "out/packages/aarch64_cortex-a53/base/airoha-en7581-mt7996-npu-firmware-20261124-r4.apk",
+      "apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+      "apk_bytes": 185899,
+      "package": "airoha-en7581-mt7996-npu-firmware",
+      "version": "20261124-r4",
+      "arch": "aarch64_cortex-a53",
+      "checked_files": {
+        "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+        "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+        "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+      },
+      "package_script": "b5fe5d0a508f7b90c29536b91ee8efb460407b00a0591e50e1d8081f87869e22",
+      "producer": "6822b5cb9a2ddb8138540a719e99093a02ad8b6e553e1e996eee90774c3f8390",
+      "native_openwrt_package": true,
+      "rejected_missing_data_archive": true,
+      "signed": false,
+      "installed": false,
+      "image": false,
+      "hardware": false
+    }
+  },
+  "loader": {
+    "receipt_sha256": "a425ccfd841551b3ed25ae214c1ebcd8337ac1a5449551495a42f0e9c857ba2b",
+    "passed": true,
+    "case_count": 60,
+    "killed_mutants": 8,
+    "publication": {
+      "CODE-copied.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "DATA-published.bin": "057576b4c3bb1f11a1ca740abc6adcd31f992146fa5fd839609edaebd3bd1241"
+    }
+  },
+  "boot": {
+    "receipt_sha256": "debaa9307e3edaf392873ecdd6618ae3f2b388d09ecdb87cde0b8041ac7bf3bf",
+    "adapter_sha256": "a7b6a902e9cf5219cbe8eecff2b582fb1aa84dc28359d9b90b0ae914e9d9323f",
+    "board_dtb_sha256": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+    "raw_reset": true,
+    "harts_parked": 8,
+    "synthetic_postload_plan_writes": false,
+    "pool_bytes": 16777216,
+    "modeled_pool_base": 2197815296,
+    "stale_mailbox_refused": true,
+    "cold_frames": 17,
+    "rro_open": {
+      "sequence": 22,
+      "journal_bytes": 30356,
+      "journal_sha256": "b6f90a695dc71debbff2a994f6c84bfd38c4f9771244c27ed0a39d4c5aba2a76",
+      "broker_sha256": "ccb0f000033ac1d9c63e123b077de464d315b270b0bc37ff340321e3df180dfb"
+    }
+  },
+  "world": false,
+  "fit": false,
+  "hardware": false
+}
