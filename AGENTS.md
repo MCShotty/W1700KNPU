@@ -2,6 +2,16 @@
 
 ## Active UBI2 Source
 
+Use source lock `bef7735e`, checkout `.build/openwrt-ubi2-20261203-2cca`,
+official `a825b1c5` and UBI2 `2cca8e91`. Preserve the checked firmware
+package; the published carrier blob pair has different bytes. The current
+source has not produced a verified project world/FIT. The previous lock's
+three running raw profiles reread the old checkout on exit: do not change
+that checkout or count their results as new-lock results. [Source and PR
+verification](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
+
+## Previous UBI2 Source
+
 Use `.build/openwrt-ubi2-20261202-ff3d`, lock `82d3f929`. The carrier
 already includes the official DMA-BUF changes. Keep the ported MT7996
 teardown; do not reintroduce a per-band netdev cache or treat flow cleanup

@@ -1,6 +1,15 @@
 # W1700K NPU and OpenWrt Workbench
 
-## Current OpenWrt Sync
+## Current Source
+
+The selected non-OC source is **r38719-merged-2cca8e9143** (official OpenWrt
+`a825b1c5`, Linux 6.18.64). The sync fixes the sibling AN7583 device tree
+and takes the carrier's audio prerequisite. The W1700K device tree, 1.2 GHz
+limit, NPU integration, Wi-Fi/MLO and LuCI changes are retained. The released
+non-OC r38718 image is not our firmware. [Diff, package and branch evidence](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
+No new project FIT has been built or flashed for this source lock.
+
+## Preceding OpenWrt Sync
 
 The non-OC W1700K source is **r38717-merged-ff3d7f0d5d**, Linux 6.18.64,
 with official OpenWrt `9fdf81de` and mt76 `0936617d`. It now uses the

@@ -1,5 +1,25 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - MDIO, Audio Prerequisite And Upstream Merge
+
+- Synced non-OC `2cca8e91` and official `a825b1c5`, plus two feeds. The
+  original 31 carrier patches match; no local NPU, Wi-Fi or UI behavior
+  was removed. The prepared mt76 files match the prior tree; the only
+  kernel code changes are in two sound files disabled by the board config.
+  The old AN7583 EVB DTS failed at the stale reset name; the fixed one
+  resolves IDs 23/24. W1700K DTB `31a060d7` and the kernel config match.
+- 294 host tests, 560 mixed-band cases and 32 MLO transactions passed
+  (1,195 assertions); six LuCI syntax checks passed. The released r38718
+  FIT `3ef0ae1a` has the carrier's alternative pair and five NPU memory
+  regions, not our checked package or sixth reservation. Neither project
+  topic has incoming commits. PRs #1/#2 are already merged and their
+  original binary diffs match. [Source and release readback](../research/checkpoints/2026-12-03-upstream-mdio/EVIDENCE.json).
+- Previous lock `82d3f929`: independently verified 99/65/17 caller RPCs
+  across three live workers at recorded checkpoints; six rehashed controls
+  rejected. Native iw, libnl-tiny, regulatory database, libc and libgcc
+  passed offline extraction and dependency solving. Those checks are
+  not a full raw matrix, new world/FIT, or hardware result. No flash.
+
 ## 2026-12-02 - Native Radio Packages And BA Release
 
 - Radio B `d915d3a9` finished against verified kernel `a5a0a2aa`.

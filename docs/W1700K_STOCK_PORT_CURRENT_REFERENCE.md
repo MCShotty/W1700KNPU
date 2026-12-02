@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Source Sync And Replay Provenance
+
+Use lock `bef7735e` (UBI2 `2cca8e91`, official `a825b1c5`). The selected
+W1700K device tree and kernel configuration are unchanged. The predecessor
+raw workers verify lock `82d3f929` again at exit and must keep that exact
+checkout. Neither the public r38718 FIT nor older module receipts qualify
+our current image. [Validated changes and recovery boundaries](../research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
+
 ## 2026-12-02 - Qualified Offline Module Set
 
 Use radio B `d915d3a9`, producer `9e0eb8d7` and lock `82d3f929`.

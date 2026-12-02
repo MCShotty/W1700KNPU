@@ -1,0 +1,370 @@
+{
+  "source": {
+    "parent": "5ded27d35ee3e875de3ae5e39eb39a506c9f1997",
+    "lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+    "official": "a825b1c559c02f144c2b914d5a55d6e87b9f91a0",
+    "carrier": "2cca8e91438df69605814aafce128469f877afd3",
+    "version": "r38719-merged-2cca8e9143",
+    "unchanged_carrier_patches": 31,
+    "added_carrier_commit": "facf891d729e709ed42852c791f0ad942e91c4d0",
+    "exports": {
+      "openwrt": {
+        "old": "ff3d7f0d5d02557c8fc15d4eda524de1f5f31bdf",
+        "new": "2cca8e91438df69605814aafce128469f877afd3",
+        "paths": [
+          "target/linux/airoha/dts/an7583.dtsi",
+          "target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-regm.patch"
+        ],
+        "patch_sha256": "76fe90dcae1d54be8b38ab9569f18bdf3c9617009a7e5c85d886a522bdfaf85e",
+        "trees": [
+          "64ba6b9ee72d2717a012808924b695cc660dabbd",
+          "a6cf2254c5c56b5d25df1ebb2e041eff7eeabee3"
+        ],
+        "pins_verified": 101
+      },
+      "luci": {
+        "old": "48f93bd9beb6060f9950b261e494f16f572e1a2b",
+        "new": "69a3d3c2c84350d505d427bae91d8d94c44353c8",
+        "paths": [
+          "applications/luci-app-travelmate/Makefile",
+          "applications/luci-app-travelmate/htdocs/luci-static/resources/view/travelmate/stations.js"
+        ],
+        "patch_sha256": "34d56e9c11e9674baacfef24c9a8fdc40b9b25300a97df4af91c58905bf0a572",
+        "trees": [
+          "e078bffcc8dfc631493358ff7ce537e55653c3ea",
+          "51db349c9e346743a4dc7baa0dff8165de139458"
+        ],
+        "pins_verified": 5
+      },
+      "packages": {
+        "old": "d9e0d5664244ee3743b0b588f90c56ff3ff1c2ed",
+        "new": "b8aaef49a306783d6c5b96e7fdb19338ad53695a",
+        "paths": [
+          "libs/libowfat/Makefile",
+          "net/wifidog/Makefile"
+        ]
+      }
+    },
+    "config_sha256": "3c07d42e77f23e9b3bfc00b02a4aba6dc5a6e6e7c2296844808624dae0508593",
+    "disabled_feed_packages": [
+      "libowfat",
+      "wifidog",
+      "wifidog-tls",
+      "luci-app-travelmate",
+      "travelmate"
+    ],
+    "prs": [
+      {
+        "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "merge": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+        "identical_binary_diff_sha256": "5cd87bfab554b762b7533d9d71a1122d5440c1d9833f6dcd5f28b24b2c8bde02",
+        "changed_paths": 80,
+        "incoming_commits": 0
+      },
+      {
+        "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "merge": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+        "identical_binary_diff_sha256": "056121180317cc84a3827d6077b63e2552a59341a5e25ecb8a3b71cf5700b42d",
+        "changed_paths": 32,
+        "incoming_commits": 0
+      }
+    ],
+    "checked_firmware_components": 31,
+    "built_new_image": false,
+    "hardware": false
+  },
+  "prepared_native": {
+    "trees": {
+      "kernel": {
+        "before": {
+          "format": "w1700k-tree-jsonl-v1",
+          "entries": 97582,
+          "sha256": "7f21839c7cf989a410b80de0d6440919a192b7ba9e9267944183caf457b3feb5"
+        },
+        "after": {
+          "format": "w1700k-tree-jsonl-v1",
+          "entries": 97582,
+          "sha256": "3a5ac6f6a7575dd74bf9a871326e25f010e8612fa091f4ce1b714c4996171553"
+        },
+        "non_stamp_paths": [
+          "sound/soc/mediatek/common/mtk-afe-fe-dai.c",
+          "sound/soc/mediatek/common/mtk-base-afe.h"
+        ],
+        "stamp_names": [
+          ".prepared_8b4513d3b73e3012c2bbbea61e449657",
+          ".prepared_9106bfdd0318883aed75c1096b516d16"
+        ]
+      },
+      "backports": {
+        "before": {
+          "format": "w1700k-tree-jsonl-v1",
+          "entries": 3134,
+          "sha256": "3fedbcaa1432c19a231bb36169d5b6cc80878cad419681dd289b205566df1f9c"
+        },
+        "after": {
+          "format": "w1700k-tree-jsonl-v1",
+          "entries": 3134,
+          "sha256": "947253b20f3349dadbdaf429c255121d2736117a2acb8e171eb5147d66600208"
+        },
+        "non_stamp_paths": [
+          "compat_version"
+        ],
+        "stamp_names": [
+          ".prepared_cbf30d96eb328d393716bf476b82c9cf_6664517399ebbbc92a37c5bb081b5c53",
+          ".prepared_fd325e712392ee02e3f78f62b0a959c6_6664517399ebbbc92a37c5bb081b5c53"
+        ]
+      },
+      "mt76": {
+        "before": {
+          "format": "w1700k-tree-jsonl-v1",
+          "entries": 350,
+          "sha256": "831bef6968d19afa23b49c32bcf3a84e6b1f40b751ec8c9fd1f256f983970095"
+        },
+        "after": {
+          "format": "w1700k-tree-jsonl-v1",
+          "entries": 350,
+          "sha256": "5f271d453d30d0040868c21e4af0835610947d63a88138e93427d32636b8d1e6"
+        },
+        "non_stamp_paths": [],
+        "stamp_names": [
+          ".prepared_113a2ff3a90bd4cc4785701aceed1b0b_6664517399ebbbc92a37c5bb081b5c53",
+          ".prepared_113a2ff3a90bd4cc4785701aceed1b0b_6664517399ebbbc92a37c5bb081b5c53_check",
+          ".prepared_b2dbeefa62a1ff92a953fa883146f867_6664517399ebbbc92a37c5bb081b5c53",
+          ".prepared_b2dbeefa62a1ff92a953fa883146f867_6664517399ebbbc92a37c5bb081b5c53_check"
+        ]
+      }
+    },
+    "kernel_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "config_seed_sha256": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+    "sound_enabled": false,
+    "audio_patch_reproduced": true,
+    "board": {
+      "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+      "compatible": "gemtek,w1700k-ubi airoha,an7581 airoha,en7581",
+      "sha256": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+      "opp_hz": [
+        500000000,
+        550000000,
+        600000000,
+        650000000,
+        700000000,
+        750000000,
+        800000000,
+        850000000,
+        900000000,
+        950000000,
+        1000000000,
+        1050000000,
+        1100000000,
+        1150000000,
+        1200000000
+      ],
+      "pool_bytes": 16777216
+    },
+    "sibling": {
+      "sha256": "2c2dbeb61e0f9f6d087847257e33e1a4f12eb3c343741ff360974c129d1b2b21",
+      "mdio_resets": [
+        [
+          26,
+          23
+        ],
+        [
+          26,
+          24
+        ]
+      ],
+      "predecessor_compile_rejected": true
+    },
+    "kernel_linked_by_this_check": false,
+    "world": false,
+    "hardware": false
+  },
+  "release": {
+    "release": "ubi2_2026.12.02_r38718-5f46dfd279",
+    "release_source": "5f46dfd279c001c0aee90711bfc967463a6c8d1d",
+    "fit_sha256": "3ef0ae1ac0f583385613de255adede1c0b6acf20267de243abe846f658c3dc3c",
+    "asset_bytes": 22774591,
+    "selected": {
+      "name": "config-1",
+      "kernel": "kernel-1",
+      "fdt": "fdt-1",
+      "rootfs": "rootfs-1"
+    },
+    "components": [
+      {
+        "name": "kernel-1",
+        "type": "kernel",
+        "sha256": "18f8cdda908c1d24a2be35a7c16a336bb44670beab718723513ef8a8aa952532",
+        "verified_hashes": [
+          {
+            "algorithm": "sha1",
+            "value": "384a30817a92dd5cfb8d9d00ff14f1d958b06fec"
+          }
+        ]
+      },
+      {
+        "name": "fdt-1",
+        "type": "flat_dt",
+        "sha256": "c5246494706fdac51c60dcfeaf807c29dc8bd3cdc76ce11978daf3375418920c",
+        "verified_hashes": [
+          {
+            "algorithm": "sha1",
+            "value": "55c2d0817b0bb85e140a7bd86e030b46f6d1bf9d"
+          }
+        ]
+      },
+      {
+        "name": "rootfs-1",
+        "type": "filesystem",
+        "sha256": "c2c0c7c3d292669489884f4a76abe908c4cb34659e3326b76daf3f18105b1152",
+        "verified_hashes": [
+          {
+            "algorithm": "sha1",
+            "value": "64f21efe1bb3b1c1d4afe222649cc6e0ea392ed9"
+          }
+        ]
+      }
+    ],
+    "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+    "compatible": "gemtek,w1700k-ubi airoha,an7581 airoha,en7581",
+    "kernel": "6.18.64",
+    "raw_pair": {
+      "rv32": {
+        "sha256": "7068a987bb95e89129a69de10d598f234a4400023eb23aacc8eb377e5f0fe0ea",
+        "bytes": 125832,
+        "equals_original": false,
+        "original_sha256": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+        "matches_all_three_carrier_trees": true
+      },
+      "data": {
+        "sha256": "6fd9506e399ebb309801ac2ecc74d3e10fa66731afc828c76fde8a67b2153f49",
+        "bytes": 3092,
+        "equals_original": false,
+        "original_sha256": "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1",
+        "matches_all_three_carrier_trees": true
+      }
+    },
+    "modules": {
+      "mt76": {
+        "sha256": "67ba044bc8c9babfb609c8d8479a4d27fd811da81bf69759792ec5b06b83bc7f",
+        "defined": {
+          "mt76_npu_init": true,
+          "mt76_npu_rx_queue_init": true,
+          "mt76_npu_rx_poll": true,
+          "mt76_npu_net_setup_tc": true,
+          "mt76_npu_alloc_queue_mem": false
+        }
+      },
+      "mt7996e": {
+        "sha256": "3702ec8d06f298e8a42a9e9e4f752be90b8a59895d6bba073a80abd8ff17a8ae",
+        "defined": {
+          "mt7996_npu_hw_init": true,
+          "mt7996_npu_hw_stop": true,
+          "mt7996_npu_rx_queues_init": true,
+          "mt7996_npu_rro_reset_join": false
+        }
+      }
+    },
+    "npu_memory": [
+      "binary",
+      "pkt",
+      "tx-pkt",
+      "tx-bufid",
+      "ba"
+    ],
+    "project_image": false,
+    "board_tested": false
+  },
+  "mixed_band": {
+    "source_sha256": "96c190ca17b13ea0761a88aaea421486dd969cc393d44f0bd522b90a60b0bdcd",
+    "matrices": [
+      {
+        "netfilter": 0,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 0,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      }
+    ],
+    "rejected": [
+      "default",
+      "stale",
+      "wrong-band",
+      "no-cleanup"
+    ],
+    "kernel_services_modeled": true,
+    "throughput_measured": false,
+    "hardware": false
+  },
+  "wireless_transactions": {
+    "cases": 32,
+    "assertions": 1195,
+    "rejected_controls": 7,
+    "lock_matched": true,
+    "source_sha256": "e9bdbed02f2072121083130d1de0dc91996c95217550fd5604fcc641d96e6338",
+    "harness_sha256": "b906be72bcfd8fa5787a7f5068d545d44e118daac969ff5877f3ffcf501f7790",
+    "ucode_sha256": "9ea69357b73b7c6d56cfc2f543644a9d47a2e973253c980b1e73325414698ab0"
+  },
+  "host_tests": 294,
+  "host_tests_passed": true,
+  "luci_syntax_checks": 6,
+  "project": {
+    "open_prs": 0,
+    "topic_branches": [
+      {
+        "name": "codex/npu-cold-memory-cloud-validation-20260930",
+        "tip": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5"
+      },
+      {
+        "name": "codex/npu-cold-page-ownership-20261001",
+        "tip": "936894b71e9c47e68d6441336f544a920ff4f9cf"
+      }
+    ],
+    "prs": [
+      {
+        "number": 1,
+        "base": "main",
+        "head": "codex/npu-cold-memory-cloud-validation-20260930",
+        "head_sha": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "merge_commit": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+        "merged": true,
+        "merged_at": "2026-10-01T00:59:40Z",
+        "changed_files": 80
+      },
+      {
+        "number": 2,
+        "base": "main",
+        "head": "codex/npu-cold-page-ownership-20261001",
+        "head_sha": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "merge_commit": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+        "merged": true,
+        "merged_at": "2026-10-01T17:59:55Z",
+        "changed_files": 32
+      }
+    ]
+  },
+  "prior_source_results_not_transferred": true,
+  "new_world_built": false,
+  "router_contacted": false
+}
