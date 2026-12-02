@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261202-main3863",
+  "build_directory": ".build/openwrt-ubi2-20261202-main9fdf",
   "builder_commit": "24fa3c16f1b3691f3fb2a7cf3ef6c4d2444241b2",
   "component_sources": [
     {
@@ -228,7 +228,7 @@
       "url": "https://github.com/openwrt/luci.git"
     },
     "packages": {
-      "commit": "29ddb79f928677fe7f3b7ddd2a75b280b89ea334",
+      "commit": "3d60cb11768eb1a5c1a4b508f82f7f5187582a01",
       "dirty": false,
       "url": "https://github.com/openwrt/packages.git"
     },
@@ -286,7 +286,7 @@
   },
   "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
   "official_openwrt_base": "15863887fdd301a59e94bef4ce8f89b09be1d233",
-  "official_openwrt_integrated": "5b668056892720a8b45c7d329b8718900bfa7ce5",
+  "official_openwrt_integrated": "9fdf81defe107103244874a1fda6f8c7ed5070e1",
   "openwrt": {
     "base": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
     "changed_files": [
@@ -384,6 +384,11 @@
         "mode": "0o644",
         "path": "package/firmware/linux-firmware/airoha.mk",
         "sha256": "08a315f156ae91df61e8fcf50a2129553eec4178a06241b646217818ae2c777f"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/kernel/linux/modules/other.mk",
+        "sha256": "e5dcfd75b7dd1c0b720b6618e7342ac08cb7d0b412306390adc5f6fc022b5b97"
       },
       {
         "mode": "0o644",
@@ -832,8 +837,18 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch",
+        "sha256": "72311941d285badc2364e0db1d456c74ccad90ed0c8d4688f97fb8a33239ffa5"
+      },
+      {
+        "mode": "0o644",
         "path": "target/linux/generic/config-6.18",
         "sha256": "4fc0177830e6c3c1f9eea0f3c96e2db73bf0dc3c9f6cef4b6811bb9dd4e00741"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch",
+        "sha256": "7cc0120ca0a3942db66903b2a22251d3494ef572e990be9ef764afb25cb07f26"
       },
       {
         "mode": "0o644",
@@ -897,15 +912,20 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c",
+        "sha256": "be8b12a7c7b4049d96a55a6dcb3581a076acf608bff167a91349139805816030"
+      },
+      {
+        "mode": "0o644",
         "path": "version",
-        "sha256": "d569e89bdb4fb815c28ddf9138d4630992e639e566b597a7fc2d4c7844044b52"
+        "sha256": "b96171bc1c8644cc66230c30d975ff6df919ba3feb2aff778bf90395280f5e1a"
       }
     ],
     "local_head": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261202-main-5b668056-checked-npu-rxq",
+  "snapshot": "ubi2-20261202-main-9fdf81de-checked-npu-rxq",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

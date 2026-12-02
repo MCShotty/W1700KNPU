@@ -1,5 +1,17 @@
 # Remaining W1700K Work
 
+## Current OpenWrt Source
+
+1. Bind a fresh kernel and radio module link, package ABI and extracted
+   kmods to `aafd8d59`. Kernel `bb9546e5` is the completed previous build.
+2. Verify all three RV32 profiles from reset, then build and verify the
+   selected world/FIT. The prior RRO OPEN journal is a prefix only.
+3. Physical DMA retirement, boot/recovery and real-client Wi-Fi/offload
+   remain untested. Keep the management cable disconnected.
+
+No topic-branch or PR merge is pending at the sync cutoff.
+[Upstream and branch verification](../research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
+
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 
 1. Finish the radio link and package readback for the selected lock.

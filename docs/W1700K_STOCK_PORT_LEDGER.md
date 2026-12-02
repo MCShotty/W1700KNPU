@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Official DMA-BUF And Packages Sync
+
+- Source lock `aafd8d59` integrates OpenWrt `9fdf81de` and packages
+  `3d60cb11`. The UBI2 carrier, builder, mt76, NPU, Wi-Fi and LuCI work
+  are retained. All 25 present official paths since the carrier fork were
+  byte- and mode-checked; all ten old paths were absent.
+- Native defconfig matched. All 126 OpenWrt and five LuCI export pins,
+  32 MLO transaction cases and checked-pair install controls passed.
+- The clean kernel/radio preparation changed no mt76 payload. The full
+  kernel config and stock DTB matched; three ARM64 objects built and
+  281 host tests passed. No current module link, FIT or board boot.
+- Both topic heads have empty incoming diffs; PRs #1 and #2 and their
+  merge commits are already on main. The predecessor kernel finished
+  (`bb9546e5`); it is not a kernel or FIT built from this lock.
+  [Current validation and source audit](../research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
+
 ## 2026-12-02 - Current Producer, Checked APK And Raw Boot
 
 - The real unsigned NPU firmware APK was built and extracted. CODE, DATA

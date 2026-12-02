@@ -1,0 +1,216 @@
+{
+  "source": {
+    "official": "9fdf81defe107103244874a1fda6f8c7ed5070e1",
+    "base": "15863887fdd301a59e94bef4ce8f89b09be1d233",
+    "official_tree_readback": {
+      "paths": 35,
+      "present": 25,
+      "deleted": 10
+    },
+    "incremental_files": [
+      "package/kernel/linux/modules/other.mk",
+      "target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch",
+      "target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch",
+      "target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c"
+    ],
+    "feeds": {
+      "luci": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+      "packages": "3d60cb11768eb1a5c1a4b508f82f7f5187582a01",
+      "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+      "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+      "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+    },
+    "locked_openwrt_paths": 126,
+    "enabled_or_valued_options": 1260,
+    "selection_change": "CONFIG_VERSION_CODE",
+    "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+    "config_sha256": "fa6aa5c47b6fc0a1a68c3c15e1dd41ae96097c16dc61be26ebe8d156b82718d5"
+  },
+  "export": [
+    {
+      "component": "openwrt",
+      "base": "c3f6c66f87df6a1b601ff6d85a4c213e9b61d12b",
+      "tracked_patched_tree": "cc05e444afada1f017ab4aad520fd004a1a22600",
+      "changed_files_verified": 126,
+      "passed": true
+    },
+    {
+      "component": "luci",
+      "base": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+      "tracked_patched_tree": "0d784f90a9ad1021a671f20b442fe5d60b7510da",
+      "changed_files_verified": 5,
+      "passed": true
+    }
+  ],
+  "target": {
+    "lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+    "kernel": "6.18.64",
+    "seed_sha256": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+    "kernel_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "objects": {
+      "drivers/clk/clk-en7523.o": "b24e1c2079bd090f65e7d02f0c15e70eda2dd71c42498f1bd99497fd11079573",
+      "drivers/net/ethernet/airoha/airoha-eth.o": "f28703f657c2badf042afcc77e2d12dce881a05dbdcf422de5cf069100922a4c",
+      "drivers/net/ethernet/airoha/w1700k/provider-main.o": "6d6d70e4254f10a8de0bf04fc709f1f534d8b0de13cd8cb9247b38e1950574d1"
+    },
+    "kernel_backports_mt76_prepared": true,
+    "dmabuf_heaps_disabled": true,
+    "full_link": false,
+    "world": false,
+    "fit": false,
+    "hardware": false
+  },
+  "board": {
+    "dtb": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+    "pool": 16777216,
+    "stock_opps": [
+      500000000,
+      550000000,
+      600000000,
+      650000000,
+      700000000,
+      750000000,
+      800000000,
+      850000000,
+      900000000,
+      950000000,
+      1000000000,
+      1050000000,
+      1100000000,
+      1150000000,
+      1200000000
+    ]
+  },
+  "firmware": {
+    "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+    "manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "input_files": 276,
+    "host_files": 2,
+    "hooks": 168,
+    "components": 21,
+    "installed": {
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+    },
+    "rejected_missing_data": true,
+    "rebuilt_pair": false,
+    "apk_built": false,
+    "image": false,
+    "hardware": false
+  },
+  "wifi": {
+    "cases": 32,
+    "assertions": 1195,
+    "negative_controls": 7,
+    "source_sha256": "e9bdbed02f2072121083130d1de0dc91996c95217550fd5604fcc641d96e6338"
+  },
+  "github": {
+    "project_main_at_diff": "258990b304fbf151c74d3fc96edb780d1c2aea79",
+    "topics": [
+      {
+        "branch": "codex/npu-cold-memory-cloud-validation-20260930",
+        "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "main_only": 188,
+        "incoming_commits": 0,
+        "incoming_paths": 0,
+        "local_head_matches_remote": true
+      },
+      {
+        "branch": "codex/npu-cold-page-ownership-20261001",
+        "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "main_only": 182,
+        "incoming_commits": 0,
+        "incoming_paths": 0,
+        "local_head_matches_remote": true
+      }
+    ],
+    "open_prs": 0,
+    "all_prs": [
+      {
+        "number": 2,
+        "state": "closed",
+        "merged_at": "2026-10-01T17:59:55Z",
+        "base": "main",
+        "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "merge_commit": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2"
+      },
+      {
+        "number": 1,
+        "state": "closed",
+        "merged_at": "2026-10-01T00:59:40Z",
+        "base": "main",
+        "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "merge_commit": "eb31bae8e3f687255adc9807b9ab416f64c1de0f"
+      }
+    ],
+    "both_merge_commits_on_main": true,
+    "topic_merges_created": 0
+  },
+  "upstream_commits": [
+    "265c290789cc69f955d3ba330a2d7cedc82bdc97",
+    "f138e379cee4ebda0195a147e5e51f70325c9bab",
+    "9fdf81defe107103244874a1fda6f8c7ed5070e1"
+  ],
+  "feed_commits": [
+    "e599fba7926c7e06f6e8b1e1de21ecdd412c33f1",
+    "3d60cb11768eb1a5c1a4b508f82f7f5187582a01"
+  ],
+  "prepared": {
+    "comparison": "recursive byte and symlink comparison, excluding no paths; not an ownership or timestamp inventory",
+    "from_lock": "ebdfa448e19696d17a7429d645f93d48a61bf144ca8518232600eb843df45822",
+    "kernel_files": [
+      {
+        "path": "drivers/dma-buf/Kconfig",
+        "before": "2a563829f9a1fb207e0e25e39e6b495b40d1ff2a71e7e4107d24d843e4961244",
+        "after": "b9edc79cf527ada77a60bcf35d5648925eacc903ffee3f9c36ddc154cc3b8fa5"
+      },
+      {
+        "path": "drivers/dma-buf/Makefile",
+        "before": "157983aa654672153009f19c4c8d00a76095108ad1fc28a1e2f901d988529cda",
+        "after": "4026135d655c05391e2f76075a8fce7d634105c91f777069cf97e4dae9ad0c98"
+      },
+      {
+        "path": "drivers/dma-buf/dma-heap.c",
+        "before": "142bcdcfb8054e0bcd491f2f08bf34990f56f7493e229775a98c9412d850ee86",
+        "after": "c67903228429c6785897aec26a220b90e9b2d0b490682eac5cb09b9d67e0797d"
+      },
+      {
+        "path": "drivers/dma-buf/heaps/Kconfig",
+        "before": "3930d0d08167868878a43e59d7220d1bba5f1988d836026a545b25cb0748b5a5",
+        "after": "5069825782baac5514322e5c9a5f851beec1840529a78a57952fe3f8a36582fd"
+      },
+      {
+        "path": "drivers/dma-buf/heaps/system_heap.c",
+        "before": "93b596c944f90bfb3341fc54143523b87f6a7af00905fe45d3fe0dbfcb90e589",
+        "after": "438885e0ec76e1eebf82a40fd8bb7432706f3a7ab193ba1a0216edaad7f693d6"
+      },
+      {
+        "path": "drivers/tee/Kconfig",
+        "before": "6fd03d5bb1075602d5f1ac53a37b1b9ff037ae659c9efbaca02bdfb903040186",
+        "after": "4ab396a19e7d994df93da47287cfe75d09c6f1c89ec997523666fba03a0ea930"
+      }
+    ],
+    "mt76_payload_changes": [],
+    "backports_payload_changes": [
+      {
+        "path": "compat_version",
+        "before": "f2439ac743d8ad09acb82aef3265b52ad42973a3bd0c70de0741f25035250581",
+        "after": "ca1ee288b7e90879314028811ae3c4cdf16089795a27e4d3109592ad3685a00c"
+      }
+    ],
+    "other_changes": "only preparation stamp names in all three directories",
+    "local_transcript_sha256": {
+      "prepared-kernel.diff": "99baa3786bfabe3ef362488d88d76bbe54ebfb02025b75ebe2c598076a59c09a",
+      "prepared-backports.diff": "d160872db535a1ee8a9ad8b9f4bea429b351d84e1b8bddbcfe9c8cd043644f1a",
+      "prepared-mt76.diff": "5864f74bc7a416db7d62b48578c06c76d9589b062b260875494edaa86bd5c66e"
+    }
+  },
+  "host": {
+    "tests": 281,
+    "luci_js_syntax": 5,
+    "selector_patterns": 4,
+    "modeled_reset_status_cases": 512
+  },
+  "project_checkpoint": "b8225dd9616b4330b8e2f40fddc544b30fb5f0b1",
+  "preceding_kernel_receipt_sha256": "bb9546e53c2f4c0e8a7c0d7707e82f26a7da5944c0eeef030204c0f6eeed572b"
+}

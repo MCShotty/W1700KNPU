@@ -8324,3 +8324,380 @@ index d59fde981339b3dcaf6684e414325f8565ac3c11..fcef2675d2667c84b2cc2beb8d0f499a
 ++			qcom,apm-ctrl = <&apcs_glb>;
 ++			qcom,mem-acc-ctrl = <&tcsr>;
  +		};
+diff --git a/package/kernel/linux/modules/other.mk b/package/kernel/linux/modules/other.mk
+index 241c4384846d4188602b0c6df0a09adc5a552f8f..d7e4a62c618da5c2ff51e1105475366e2436d94f 100644
+--- a/package/kernel/linux/modules/other.mk
++++ b/package/kernel/linux/modules/other.mk
+@@ -42,6 +42,46 @@ endef
+ $(eval $(call KernelPackage,dma-buf))
+ 
+ 
++define KernelPackage/dma-buf-heaps
++  SUBMENU:=$(OTHER_MENU)
++  TITLE:=DMA-BUF userland memory heaps
++  HIDDEN:=1
++  DEPENDS:=+kmod-dma-buf
++  KCONFIG:=CONFIG_DMABUF_HEAPS
++  ifeq ($(strip $(CONFIG_EXTERNAL_KERNEL_TREE)),"")
++    ifeq ($(strip $(CONFIG_KERNEL_GIT_CLONE_URI)),"")
++      FILES:=$(LINUX_DIR)/drivers/dma-buf/dma-heap.ko
++    endif
++  endif
++  AUTOLOAD:=$(call AutoProbe,dma-heap)
++endef
++
++define KernelPackage/dma-buf-heaps/description
++  Framework exposing DMA-BUF heaps as character devices in /dev/dma_heap,
++  from which userspace allocates buffers to share between devices.
++endef
++
++$(eval $(call KernelPackage,dma-buf-heaps))
++
++
++define KernelPackage/dma-buf-heap-system
++  SUBMENU:=$(OTHER_MENU)
++  TITLE:=DMA-BUF system heap
++  DEPENDS:=video-support +kmod-dma-buf +kmod-dma-buf-heaps
++  KCONFIG:=CONFIG_DMABUF_HEAPS_SYSTEM
++  FILES:=$(LINUX_DIR)/drivers/dma-buf/heaps/system_heap.ko
++  AUTOLOAD:=$(call AutoProbe,system_heap)
++endef
++
++define KernelPackage/dma-buf-heap-system/description
++  DMA-BUF heap backed by pages from the buddy allocator, exposed as
++  /dev/dma_heap/system. Media players use it to allocate frame buffers
++  for software-decoded video shown on a display plane.
++endef
++
++$(eval $(call KernelPackage,dma-buf-heap-system))
++
++
+ define KernelPackage/eeprom-93cx6
+   SUBMENU:=$(OTHER_MENU)
+   TITLE:=EEPROM 93CX6 support
+@@ -970,7 +1010,7 @@ $(eval $(call KernelPackage,thermal))
+ define KernelPackage/tee
+   SUBMENU:=$(OTHER_MENU)
+   TITLE:=Trusted Execution Environment (TEE) support
+-  DEPENDS:=+kmod-dma-buf
++  DEPENDS:=+kmod-dma-buf +PACKAGE_kmod-dma-buf-heaps:kmod-dma-buf-heaps
+   KCONFIG:=CONFIG_TEE
+   FILES:=$(LINUX_DIR)/drivers/tee/tee.ko
+   AUTOLOAD:=$(call AutoLoad,20,tee,1)
+diff --git a/target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch b/target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch
+new file mode 100644
+index 0000000000000000000000000000000000000000..13878006aa62e3b69414c6347eedaeef455ae765
+--- /dev/null
++++ b/target/linux/generic/backport-6.18/840-v7.2-dma-buf-heaps-system-Turn-the-heap-into-a-module.patch
+@@ -0,0 +1,42 @@
++From fd55edff8a0abe1b198af9a4280bfb208b9d2ab7 Mon Sep 17 00:00:00 2001
++From: Maxime Ripard <mripard@kernel.org>
++Date: Mon, 27 Apr 2026 12:04:59 +0200
++Subject: [PATCH] dma-buf: heaps: system: Turn the heap into a module
++
++The system heap can be easily turned into a module by adding the usual
++MODULE_* macros, importing the proper namespaces and changing the
++Kconfig symbol to a tristate.
++
++This heap won't be able to unload though, since we're missing a lot of
++infrastructure to make it safe.
++
++Reviewed-by: T.J. Mercier <tjmercier@google.com>
++Acked-by: Andrew Davis <afd@ti.com>
++Signed-off-by: Maxime Ripard <mripard@kernel.org>
++Signed-off-by: Sumit Semwal <sumit.semwal@linaro.org>
++Link: https://patch.msgid.link/20260427-dma-buf-heaps-as-modules-v5-3-b6f5678feefc@kernel.org
++---
++ drivers/dma-buf/heaps/Kconfig       | 2 +-
++ drivers/dma-buf/heaps/system_heap.c | 5 +++++
++ 2 files changed, 6 insertions(+), 1 deletion(-)
++
++--- a/drivers/dma-buf/heaps/Kconfig
+++++ b/drivers/dma-buf/heaps/Kconfig
++@@ -1,5 +1,5 @@
++ config DMABUF_HEAPS_SYSTEM
++-	bool "DMA-BUF System Heap"
+++	tristate "DMA-BUF System Heap"
++ 	depends on DMABUF_HEAPS
++ 	help
++ 	  Choose this option to enable the system dmabuf heap. The system heap
++--- a/drivers/dma-buf/heaps/system_heap.c
+++++ b/drivers/dma-buf/heaps/system_heap.c
++@@ -426,3 +426,8 @@ static int __init system_heap_create(voi
++ 	return 0;
++ }
++ module_init(system_heap_create);
+++
+++MODULE_DESCRIPTION("DMA-BUF System Heap");
+++MODULE_LICENSE("GPL");
+++MODULE_IMPORT_NS("DMA_BUF");
+++MODULE_IMPORT_NS("DMA_BUF_HEAP");
+diff --git a/target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch b/target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch
+new file mode 100644
+index 0000000000000000000000000000000000000000..c91cc5374254d29d788585ca0b0766b62c95cbc8
+--- /dev/null
++++ b/target/linux/generic/hack-6.18/908-dma_buf_heaps_module.patch
+@@ -0,0 +1,90 @@
++From 4f18a96af64828952ac133939a64bda15fd877ce Mon Sep 17 00:00:00 2001
++From: Daniel Golle <daniel@makrotopia.org>
++Date: Tue, 1 Dec 2026 12:45:36 +0000
++Subject: [PATCH] dma-buf: allow building the DMA-BUF heaps core as a module
++
++OpenWrt builds the DMA-BUF core as the dma-shared-buffer module, but
++DMABUF_HEAPS is a bool selecting DMA_SHARED_BUFFER, which forces the
++whole DMA-BUF core into vmlinux as soon as the heaps are enabled. Make
++DMABUF_HEAPS a tristate and build dma-heap.o and the heaps directory as
++in mainline, so that the core becomes dma-heap.ko and the system heap
++system_heap.ko when DMA-BUF is modular.
++
++The CMA heap is still a bool and is only offered with built-in heaps.
++TEE_DMABUF_HEAPS links tee.ko against the heaps core, so it needs the
++core built in or at the same level as TEE.
++
++Signed-off-by: Daniel Golle <daniel@makrotopia.org>
++---
++ drivers/dma-buf/Kconfig       | 2 +-
++ drivers/dma-buf/Makefile      | 5 ++---
++ drivers/dma-buf/dma-heap.c    | 5 +++++
++ drivers/dma-buf/heaps/Kconfig | 2 +-
++ drivers/tee/Kconfig           | 2 +-
++ 5 files changed, 10 insertions(+), 6 deletions(-)
++
++--- a/drivers/dma-buf/Kconfig
+++++ b/drivers/dma-buf/Kconfig
++@@ -67,7 +67,7 @@ config DMABUF_SELFTESTS
++ 	depends on DMA_SHARED_BUFFER
++ 
++ menuconfig DMABUF_HEAPS
++-	bool "DMA-BUF Userland Memory Heaps"
+++	tristate "DMA-BUF Userland Memory Heaps"
++ 	select DMA_SHARED_BUFFER
++ 	help
++ 	  Choose this option to enable the DMA-BUF userland memory heaps.
++--- a/drivers/dma-buf/Makefile
+++++ b/drivers/dma-buf/Makefile
++@@ -3,9 +3,8 @@ obj-$(CONFIG_DMA_SHARED_BUFFER) := dma-s
++ 
++ dma-buf-objs-y := dma-buf.o dma-fence.o dma-fence-array.o dma-fence-chain.o \
++ 	 dma-fence-unwrap.o dma-resv.o
++-dma-buf-objs-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
++-dma-buf-objs-$(CONFIG_DMABUF_HEAPS_SYSTEM)	+= heaps/system_heap.o
++-dma-buf-objs-$(CONFIG_DMABUF_HEAPS_CMA)	+= heaps/cma_heap.o
+++obj-$(CONFIG_DMABUF_HEAPS)	+= dma-heap.o
+++obj-$(CONFIG_DMABUF_HEAPS)	+= heaps/
++ ifneq ($(CONFIG_SYNC_FILE),)
++ dma-buf-objs-y				+= sync_file.o
++ endif
++--- a/drivers/dma-buf/dma-heap.c
+++++ b/drivers/dma-buf/dma-heap.c
++@@ -13,6 +13,7 @@
++ #include <linux/err.h>
++ #include <linux/export.h>
++ #include <linux/list.h>
+++#include <linux/module.h>
++ #include <linux/nospec.h>
++ #include <linux/syscalls.h>
++ #include <linux/uaccess.h>
++@@ -331,3 +332,7 @@ static int dma_heap_init(void)
++ 	return 0;
++ }
++ subsys_initcall(dma_heap_init);
+++
+++MODULE_DESCRIPTION("DMA-BUF userland memory heaps");
+++MODULE_LICENSE("GPL");
+++MODULE_IMPORT_NS("DMA_BUF");
++--- a/drivers/dma-buf/heaps/Kconfig
+++++ b/drivers/dma-buf/heaps/Kconfig
++@@ -7,7 +7,7 @@ config DMABUF_HEAPS_SYSTEM
++ 
++ config DMABUF_HEAPS_CMA
++ 	bool "DMA-BUF CMA Heap"
++-	depends on DMABUF_HEAPS && DMA_CMA
+++	depends on DMABUF_HEAPS=y && DMA_CMA
++ 	help
++ 	  Choose this option to enable dma-buf CMA heap. This heap is backed
++ 	  by the Contiguous Memory Allocator (CMA). If your system has these
++--- a/drivers/tee/Kconfig
+++++ b/drivers/tee/Kconfig
++@@ -14,7 +14,7 @@ if TEE
++ 
++ config TEE_DMABUF_HEAPS
++ 	bool
++-	depends on HAS_DMA && DMABUF_HEAPS
+++	depends on HAS_DMA && (DMABUF_HEAPS=y || DMABUF_HEAPS=TEE)
++ 	default y
++ 
++ source "drivers/tee/optee/Kconfig"
+diff --git a/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c b/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c
+index 4e9146fd4682f268eb17855ffc5702b14c2af7c9..6aca21d4984f4025a5b4a32660b2018f53207956 100644
+--- a/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c
++++ b/target/linux/realtek/files-6.18/drivers/net/phy/realtek/realtek_multiport.c
+@@ -7,6 +7,7 @@
+ #include <linux/module.h>
+ #include <linux/bitfield.h>
+ #include <linux/delay.h>
++#include <linux/ethtool_netlink.h>
+ #include <linux/of.h>
+ #include <linux/phy.h>
+ #include <linux/netdevice.h>
+@@ -46,6 +47,9 @@
+ #define RTL_PHYSR_MASTER		BIT(11)
+ #define RTL_PHYSR_SPEED_MASK		(RTL_PHYSR_SPEEDL | RTL_PHYSR_SPEEDH)
+ 
++#define RTL821X_SRAM_ADDR		0x1b
++#define RTL821X_SRAM_DATA		0x1c
++
+ #define RTL821X_PHYCR2			0x19
+ #define RTL821X_PHYCR2_PHY_EEE_ENABLE	BIT(5)
+ 
+@@ -1186,6 +1190,139 @@ static int rtlgen_read_status(struct phy_device *phydev)
+ 	return 0;
+ }
+ 
++/*
++ * Cable test (RTCT) of the RTL8218B family, as in the vendor SDK. It only runs with the link down,
++ * so the PHY is forced to 1000/Full without autonegotiation first; phylib restarts
++ * autonegotiation when the test is done.
++ */
++#define RTL821X_RTCT_CTRL		0x11	/* page RTL821X_PAGE_GPHY */
++#define   RTL821X_RTCT_START		BIT(0)
++#define   RTL821X_RTCT_PAIRS		GENMASK(7, 4)
++#define   RTL821X_RTCT_DONE		BIT(15)
++
++/* The status bits are laid out as on the RTL8224 */
++#define RTL821X_RTCT_STATUS(pair)	(0x802a + (pair) * 4)	/* SRAM */
++#define   RTL821X_RTCT_CROSS_SHORT	BIT(7)
++#define   RTL821X_RTCT_PAIR_DONE	BIT(6)
++#define   RTL821X_RTCT_OK		BIT(5)
++#define   RTL821X_RTCT_SHORT		BIT(4)
++#define   RTL821X_RTCT_OPEN		BIT(3)
++#define   RTL821X_RTCT_MISMATCH		GENMASK(2, 1)
++#define RTL821X_RTCT_LENGTH(pair)	(0x802c + (pair) * 4)	/* SRAM */
++#define   RTL821X_RTCT_LENGTH_MASK	GENMASK(13, 0)		/* in units of 1.25 cm */
++
++#define RTL821X_LINK_DOWN_POLL_US	(10 * USEC_PER_MSEC)
++#define RTL821X_LINK_DOWN_TIMEOUT_US	USEC_PER_SEC
++
++static int rtl821x_sram_read(struct phy_device *phydev, u16 addr)
++{
++	int oldpage, ret = 0;
++
++	oldpage = phy_select_page(phydev, RTL821X_PAGE_GPHY);
++	if (oldpage >= 0) {
++		ret = __phy_write(phydev, RTL821X_SRAM_ADDR, addr);
++		if (!ret)
++			ret = __phy_read(phydev, RTL821X_SRAM_DATA);
++	}
++
++	return phy_restore_page(phydev, oldpage, ret);
++}
++
++/* phylib does not restart autonegotiation when the start fails, so BMCR is restored then */
++static int rtl821x_cable_test_start(struct phy_device *phydev)
++{
++	int bmcr, bmsr, ret;
++
++	bmcr = phy_read(phydev, MII_BMCR);
++	if (bmcr < 0)
++		return bmcr;
++
++	ret = phy_write(phydev, MII_BMCR, (bmcr & ~(BMCR_ANENABLE | BMCR_SPEED100 | BMCR_SPEED10)) |
++			BMCR_SPEED1000 | BMCR_FULLDPLX);
++	if (ret)
++		return ret;
++
++	ret = phy_read_poll_timeout(phydev, MII_BMSR, bmsr, !(bmsr & BMSR_LSTATUS),
++				    RTL821X_LINK_DOWN_POLL_US, RTL821X_LINK_DOWN_TIMEOUT_US, true);
++	if (!ret)
++		ret = phy_modify_paged(phydev, RTL821X_PAGE_GPHY, RTL821X_RTCT_CTRL,
++				       RTL821X_RTCT_DONE, RTL821X_RTCT_START | RTL821X_RTCT_PAIRS);
++	if (ret)
++		phy_write(phydev, MII_BMCR, bmcr);
++
++	return ret;
++}
++
++static int rtl821x_cable_test_result(int status)
++{
++	if (!(status & RTL821X_RTCT_PAIR_DONE))
++		return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
++	if (status & RTL821X_RTCT_SHORT)
++		return ETHTOOL_A_CABLE_RESULT_CODE_SAME_SHORT;
++	if (status & RTL821X_RTCT_CROSS_SHORT)
++		return ETHTOOL_A_CABLE_RESULT_CODE_CROSS_SHORT;
++	if (status & RTL821X_RTCT_OPEN)
++		return ETHTOOL_A_CABLE_RESULT_CODE_OPEN;
++	if (status & RTL821X_RTCT_MISMATCH)
++		return ETHTOOL_A_CABLE_RESULT_CODE_IMPEDANCE_MISMATCH;
++	if (status & RTL821X_RTCT_OK)
++		return ETHTOOL_A_CABLE_RESULT_CODE_OK;
++
++	return ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC;
++}
++
++static int rtl821x_cable_test_report_pair(struct phy_device *phydev, unsigned int pair)
++{
++	int status, length, result, ret;
++
++	status = rtl821x_sram_read(phydev, RTL821X_RTCT_STATUS(pair));
++	if (status < 0)
++		return status;
++
++	result = rtl821x_cable_test_result(status);
++	ret = ethnl_cable_test_result(phydev, pair, result);
++	if (ret || result == ETHTOOL_A_CABLE_RESULT_CODE_OK ||
++	    result == ETHTOOL_A_CABLE_RESULT_CODE_UNSPEC)
++		return ret;
++
++	length = rtl821x_sram_read(phydev, RTL821X_RTCT_LENGTH(pair));
++	if (length < 0)
++		return length;
++
++	return ethnl_cable_test_fault_length(phydev, pair,
++					     FIELD_GET(RTL821X_RTCT_LENGTH_MASK, length) * 5 / 4);
++}
++
++static int rtl821x_cable_test_get_status(struct phy_device *phydev, bool *finished)
++{
++	int ret;
++
++	*finished = false;
++
++	ret = phy_read_paged(phydev, RTL821X_PAGE_GPHY, RTL821X_RTCT_CTRL);
++	if (ret < 0 || !(ret & RTL821X_RTCT_DONE))
++		return min(ret, 0);
++
++	*finished = true;
++
++	for (int pair = ETHTOOL_A_CABLE_PAIR_A; pair <= ETHTOOL_A_CABLE_PAIR_D; pair++) {
++		ret = rtl821x_cable_test_report_pair(phydev, pair);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
++}
++
++/* The test is of the copper side; a combo port must use copper */
++static int rtl8214fc_cable_test_start(struct phy_device *phydev)
++{
++	if (rtl8214fc_media_is_fibre(phydev))
++		return -EOPNOTSUPP;
++
++	return rtl821x_cable_test_start(phydev);
++}
++
+ static struct phy_driver rtl83xx_phy_driver[] = {
+ 	{
+ 		PHY_ID_MATCH_EXACT(PHY_ID_RTL8214C),
+@@ -1213,7 +1350,10 @@ static struct phy_driver rtl83xx_phy_driver[] = {
+ 	{
+ 		.match_phy_device = rtl8214fc_match_phy_device,
+ 		.name		= "Realtek RTL8214FC",
++		.cable_test_get_status = rtl821x_cable_test_get_status,
++		.cable_test_start = rtl8214fc_cable_test_start,
+ 		.config_aneg	= rtl8214fc_config_aneg,
++		.flags		= PHY_POLL_CABLE_TEST,
+ 		.get_features	= rtl8214fc_get_features,
+ 		.get_tunable    = rtl8214fc_get_tunable,
+ 		.probe		= rtl8214fc_phy_probe,

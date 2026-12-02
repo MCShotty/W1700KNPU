@@ -1,12 +1,20 @@
 # W1700K NPU and OpenWrt Workbench
 
+## Current OpenWrt Sync
+
+The non-OC W1700K now uses `r38716-merged-c3f6c66f87`: official OpenWrt
+through `9fdf81de`, Linux 6.18.64 and OpenWrt's mt76 `0936617d`.
+The optional DMA-BUF heaps do not replace our NPU coherent pool. The NPU,
+Wi-Fi/MLO and LuCI work is retained. This is a source sync, not a new
+boot-tested image. [Diff, validation and project PRs](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
+
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 
 The checked NPU firmware now builds as a native APK. In emulation, the
 current provider's published CODE/DATA parked all eight harts, enrolled the
 cold queues and opened an RRO session. [Current producer and test scope](research/checkpoints/2026-12-02-current-module-link/REPORT.md).
 
-The current non-OC source is `r38712-merged-c3f6c66f87`, Linux 6.18.64.
+The preceding non-OC source was `r38712-merged-c3f6c66f87`, Linux 6.18.64.
 It integrates official OpenWrt through `5b668056` and uses the board fork's
 clock fix. Our NPU, Wi-Fi and LuCI changes remain. The parent revision linked
 eight raw modules after fixing a failed RX queue allocation that prevented

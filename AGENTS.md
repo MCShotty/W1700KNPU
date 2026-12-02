@@ -1,8 +1,16 @@
 # W1700KNPU Workspace
 
+## Active Source After The DMA-BUF Sync
+
+Use the lock-selected `.build/openwrt-ubi2-20261202-main9fdf`, source
+lock `aafd8d59`. Keep the OpenWrt package's mt76 pin and the non-OC UBI2
+profile. The kernel receipt `bb9546e5` and the RRO OPEN result below
+belong to the preceding lock. Do not use those binaries to qualify this
+tree. [Exact upstream diff and source checks](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
+
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 
-Use the current lock-selected `.build/openwrt-ubi2-20261202-main3863`.
+The preceding lock used `.build/openwrt-ubi2-20261202-main3863`.
 The directory names the board build; official source also includes the
 subsequent Qualcomm-only `5b668056` update.
 The fresh kernel run `refresh-kernel-a` finished (input `b39f2caa`,

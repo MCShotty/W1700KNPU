@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Active Source After Official DMA-BUF Sync
+
+Use `r38716-merged-c3f6c66f87`, lock `aafd8d59`: official OpenWrt
+`9fdf81de`, packages `3d60cb11`, unchanged board carrier, Linux
+6.18.64 and OpenWrt's mt76 `0936617d`. DMA-BUF heaps do not replace
+the W1700K NPU pool. No new image or hardware acceptance is claimed.
+[Diff, source checks and both merged PRs](../research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
+
 ## 2026-12-02 - Current Module And Firmware Producer
 
 Use the clean `refresh-kernel-a` inputs and native package ABI for the
