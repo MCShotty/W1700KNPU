@@ -120,6 +120,8 @@ recorded checkpoints an [independent reconstruction](verify_full.py)
 matched 99, 65 and 17 caller RPCs respectively, including 7, 5 and 2
 full-pool comparisons. Six [rehash controls](prefix_controls.py) failed
 as expected. These are prefixes, not terminal or on-board results.
+The [local checkout note](LOCAL-REPLAY.md) identifies the current main worktree
+and explains when it is safe to release this lock.
 
 ### BA release ABI
 
