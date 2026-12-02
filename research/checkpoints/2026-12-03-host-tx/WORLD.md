@@ -17,6 +17,14 @@ The actual offline namespace recorded both the positive CMake command and
 an unaffected flex configure; omitting the include restored the old
 unbounded command. The ordinary Ninja recipe still passes `-j1`.
 
+The first tx1 attempt (`9fa052be`) built the 26-member core, then the
+real download prerequisites failed: OpenWrt used the injected file as
+the first makefile in recursive Python and SWIG checks. No package was
+missing. The include now removes only itself from `MAKEFILE_LIST`.
+The [corrected namespace probe](PREREQ.json) verified both package
+entry files and ran the real aggregate `make prereq` without skipping
+any checks. Attempt B must use a new output directory and invocation.
+
 [world.py](world.py) makes a fresh writable overlay over the selected
 tx1 prepared checkout. It checks all changed project paths and the six
 Git pins, the 123 public source archives and the staged NPU pair. Only

@@ -1,4 +1,5 @@
 """Build the tx1 world without using failed host objects, older target modules, or network access."""
+import argparse
 from contextlib import ExitStack
 import json
 import os
@@ -77,24 +78,32 @@ def inputs():
 
 def check_make(base, local, dest):
     env_file = '/run/w1700k-serial-cmake.mk'
-    probe = '--eval=w1700k-jobs: ; @: $(info HOST-CMD|$(HOST_CONFIGURE_CMD))$(info HOST-NINJA|$(NINJA))'
+    probe = ('--eval=w1700k-jobs: ; @: $(info HOST-CMD|$(HOST_CONFIGURE_CMD))'
+             '$(info HOST-NINJA|$(NINJA))$(info HOST-FIRST|$(firstword $(MAKEFILE_LIST)))')
     answers = {}
     for pkg, needed in [('cmake',True),('flex',False)]:
         args = ['/usr/bin/make','-r','-s','-j1','--no-print-directory','-C',dest/'tools'/pkg,'TOPDIR='+str(dest),
                 probe,'w1700k-jobs']
         got = subprocess.check_output(base+args,env=local,text=True,stderr=subprocess.STDOUT)
-        rows = dict(l.split('|',1) for l in got.splitlines() if l.startswith(('HOST-CMD|','HOST-NINJA|')))
+        rows = dict(l.split('|',1) for l in got.splitlines() if l.startswith(('HOST-CMD|','HOST-NINJA|','HOST-FIRST|')))
         need(rows['HOST-CMD'].split() == ['bash','./configure']+(['--parallel=1'] if needed else [])
-             and rows['HOST-NINJA'].split()[-1]=='-j1', 'Resource override ineffective or too broad: '+pkg)
+             and rows['HOST-NINJA'].split()[-1]=='-j1' and rows['HOST-FIRST']=='Makefile',
+             'Resource override ineffective or hides the package makefile: '+pkg)
         answers[pkg] = rows
     missing = {k:v for k,v in local.items() if k!='MAKEFILES'}
     control = subprocess.check_output(base+['/usr/bin/make','-r','-s','-j1','--no-print-directory','-C',
            dest/'tools/cmake','TOPDIR='+str(dest),probe,'w1700k-jobs'],env=missing,text=True,stderr=subprocess.STDOUT)
     need('HOST-CMD|bash ./configure\n' in control and local['MAKEFILES']==env_file, 'Unbounded control not distinguished')
+    # Use the real aggregate rule; firstword(MAKEFILE_LIST) must lead its recursive makes to the package.
+    got = subprocess.check_output(base+['/usr/bin/make','-r','-j1','-C',dest,'V=s','prereq'],
+                                  env=local,text=True,stderr=subprocess.STDOUT,timeout=300)
+    need('Package prerequisite check failed' not in got,'Selected package prerequisites failed')
+    answers['package_prereq']='passed'
     return answers
 
 
-def execute(probe=False):
+def execute(probe=False, attempt='b'):
+    need(attempt in (('a','b','c') if probe else ('a','b')),'Unknown attempt')
     with ExitStack() as locks:
         if not probe:
             need(out('systemctl','--user','show','w1700k-e5a5-world-a','-p','ActiveState','--value')=='failed'
@@ -107,7 +116,7 @@ def execute(probe=False):
                       guest_disk_free=shutil.disk_usage(AREA).free,output_budget=BUDGET)
         lock,tree,revision,dl,stage,pair = inputs()
         known(HOST/'.local/npu-bwrap-xino-20261021/bin/bwrap',BWRAP)
-        run = AREA/('world-probe-a' if probe else 'world-a')
+        run = AREA/(('world-probe-' if probe else 'world-')+attempt)
         run.mkdir(mode=0o700)
         dispatch = run/'dispatch'
         dispatch.mkdir()
@@ -160,6 +169,10 @@ def execute(probe=False):
 
 
 if __name__=='__main__':
-    if sys.argv[1:] not in (['--probe'],['--world']):
-        raise SystemExit('choose --probe or --world')
-    execute(sys.argv[1]=='--probe')
+    cli=argparse.ArgumentParser(description=__doc__)
+    mode=cli.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--probe',action='store_true')
+    mode.add_argument('--world',action='store_true')
+    cli.add_argument('--attempt',choices=('a','b','c'),default='b')
+    args=cli.parse_args()
+    execute(args.probe,args.attempt)

@@ -22,6 +22,7 @@ from world_inputs import need, digest
 
 UNITS = {'w1700k-e5a5-world-a.service': 1536 << 20,
          'w1700k-tx1-world-a.service': 1536 << 20,
+         'w1700k-tx1-world-b.service': 1536 << 20,
          'w1700k-e5a5-full-raw-a.service': 384 << 20}
 LOCK = '274a8623522a185e183edc1768920bacf718e8af423c93f9d760696bd15b4df7'
 BASELINE = 'e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800'

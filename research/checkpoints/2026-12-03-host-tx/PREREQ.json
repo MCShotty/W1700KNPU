@@ -1,0 +1,43 @@
+{
+  "first_attempt": {
+    "invocation": "9fa052bee2dd4de69c4518919bd673ee",
+    "launch_sha256": "e1c859f1280994c6b2d9926e2ab30c8c12bf2bbcc2e9ed1aea21424f24185b3d",
+    "core_done_sha256": "443a88a17aee47b427ccecc6883ea08d7400ea949e673c474a3552777640b23a",
+    "failure_sha256": "88bcb077d62b87c429fda8208f4f16e069f5608d72b5e8d7cbb336046accea74",
+    "failure": {
+      "phase": "download",
+      "passed": false,
+      "error": "ValueError('download exited 2; see download.log')",
+      "hardware": false
+    }
+  },
+  "probe_sha256": "9723c3c00f68c112930616281d7d516b889480d372b1090e804736eaebb4e651",
+  "probe": {
+    "lock": "274a8623522a185e183edc1768920bacf718e8af423c93f9d760696bd15b4df7",
+    "namespace": {
+      "uid": 1000,
+      "interfaces": [
+        "lo"
+      ],
+      "secret_home": false,
+      "windows": false,
+      "router_devices": false,
+      "source_ro": true,
+      "build_rw": true
+    },
+    "make": {
+      "cmake": {
+        "HOST-CMD": "bash ./configure --parallel=1",
+        "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx1/staging_dir/host/bin/ninja  -j1",
+        "HOST-FIRST": "Makefile"
+      },
+      "flex": {
+        "HOST-CMD": "bash ./configure",
+        "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx1/staging_dir/host/bin/ninja  -j1",
+        "HOST-FIRST": "Makefile"
+      },
+      "package_prereq": "passed"
+    },
+    "hardware": false
+  }
+}
