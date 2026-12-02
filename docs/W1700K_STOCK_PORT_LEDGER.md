@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Current Provider And Raw Caller
+
+- Historical kernel B finished with five independently checked products and
+  8,582 exports (receipt `a5a0a2aa`). Its source lock remains `aafd8d59`.
+  The first rebased radio worker stopped during mac80211 host configuration
+  when Ubuntu exited. Its admission receipt is not a module link.
+- On `82d3f929`, the freshly compiled MT7996 caller and provider reproduce
+  all three expected host startup traces and the actual copied CODE/DATA.
+  Each raw guest booted from those bytes, returned the probe-time firmware
+  version, parked eight harts, published, and enrolled the next allocation.
+  A generic observer timed out; the verified native observer retained the
+  same instruction and wall limits. No board, physical DMA retirement or
+  full raw reset matrix is claimed. [Evidence](../research/checkpoints/2026-12-02-upstream-band-bypass/RUNTIME.json).
+
 ## 2026-12-02 - Non-OC Band Bypass And Upstream Rebase
 
 - Rebased onto carrier `ff3d7f0d` with official `9fdf81de` in its history.

@@ -74,6 +74,17 @@ ABI `5885329a92085617fefd000dd7650e1e`; it is not a substitute for ELF vermagic.
 checks the entire old and new prepared input inventories and permits only an
 empty kernel preparation-stamp rename. Do not substitute an older radio module.
 
+## Firmware validation
+
+The rebased firmware's [provider, caller and raw RV32 checks](RUNTIME.json)
+also pass on their stated scopes. The actual provider passed 60 copy and
+publication cases and rejected eight mutants. The current compiled driver
+reproduced 270/270/268 initialization frames; 18 startup faults stopped before
+the hardware gate. All three current raw first-publication prefixes verified
+under the unchanged boot wall limit, including Linux's early version query.
+A slower generic observer hit the limit and is recorded separately. The
+fresh 19,261-call host reference is not a completed raw guest replay.
+
 ## Project branches and PRs
 
 At project head `10308e8`, the live and local heads for

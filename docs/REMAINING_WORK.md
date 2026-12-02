@@ -2,11 +2,12 @@
 
 ## Current OpenWrt Source
 
-1. Bind the completed kernel exports to the new non-OC `ff3d7f0d` radio
-   sources, link the full module set and verify the extracted packages.
+1. Finish the `ff3d7f0d` radio link and verify the extracted packages.
+   The preceding kernel completed with 8,582 exports (receipt `a5a0a2aa`).
    The kernel input differs only by a preparation stamp; the driver changed.
 2. Finish the module-bound three-profile firmware replay and build/verify
-   the selected world and FIT. The published official snapshot and our
+   the selected world and FIT. All three current raw startup prefixes now
+   pass; the 19,261-call host check is not a full guest pass. The official snapshot and our
    cross-compiled objects do not establish that our image boots.
 3. Physical DMA retirement, boot/recovery and real-client offload remain
    open. Keep the management cable disconnected.

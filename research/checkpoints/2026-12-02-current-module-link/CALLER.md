@@ -68,6 +68,11 @@ objects, and all aggregate archives and final links. Kbuild decides whether
 even an admitted object must rebuild. Original input: `228168b7`;
 recovery receipt: `f714d436`. The admission alone is not a terminal link.
 
+The recovery subsequently finished. [Terminal kernel receipt](KERNEL-RECOVERED.json)
+`a5a0a2aa` verified 8,582 exports and all five output hashes, including the
+two in-tree Airoha modules. The canonical checkout did not advance until
+that run completed; this remains a kernel built with `aafd8d59`.
+
 ## Wi-Fi package
 
 The native `wifi-scripts-1.0-r5.apk` originally carried 31 incorrect

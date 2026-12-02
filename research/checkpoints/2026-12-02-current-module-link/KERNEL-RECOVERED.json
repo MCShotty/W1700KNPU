@@ -1,0 +1,29 @@
+{
+  "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+  "terminal_receipt_sha256": "a5a0a2aab1ba41c015337b3c4f47c2de15ac7729cc77e11e4b2421cec1d9c5b1",
+  "result": {
+    "inputs_sha256": "228168b7758f0cb3183626cb5bb5a7e9165d60b9b528d784d9839e0d3d6d07a4",
+    "outputs": {
+      "vmlinux": "c1c03c959ed412e5c46cbc1a2a2ccfe9a23b3dd289ee92af4f4af77bd489f805",
+      "Module.symvers": "82121770c54e5a59baf9290a3c2dc2cec93e268f731f45fd6baf8505209401e3",
+      "modules.order": "20cf8d3cc5e009f40c1aa10f08fda1731269dce339857690b3c330b29f039203",
+      "drivers/net/ethernet/airoha/airoha_npu.ko": "cc96e7a3ed116ac98818c413e129f66da18040c51be22627b49d9290941c67d6",
+      "drivers/net/ethernet/airoha/airoha-eth.ko": "b9bcfd4066228996940b0efee91803ffe2e9a263ca07713f3f148d95c9c9387a"
+    },
+    "export_names": 8582,
+    "source_rechecked": true,
+    "recovery_name": "sync-9fdf-kernel-recovery-a",
+    "recovery_sha256": "f714d4364132ced3de4df391e3383d5e3b5594928bd3cb2b0960761949a1b5d4",
+    "world": false,
+    "hardware": false
+  },
+  "recovery": {
+    "name": "sync-9fdf-kernel-recovery-a",
+    "original_invocation": "4c5af920d88e4951933c0ed6bca15b86",
+    "invocation": "e2065018106e446f860b650d6c9bf060",
+    "seed_roster_sha256": "d019706aa1138fd132ca0f2db781e4027818c18df6ba0246ccc92b0592a163ce",
+    "eligible_target_objects": 973
+  },
+  "independently_verified_outputs": 5,
+  "notes": "Kernel and in-tree Airoha outputs only; no completed world, FIT, or board acceptance."
+}

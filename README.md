@@ -8,6 +8,8 @@ carrier's default mixed-band forwarding fix and retains our checked NPU
 lifecycle, Wi-Fi/MLO and LuCI changes. The new radio code passed 560
 modeled cases and compiled for AArch64. Both the checked NPU firmware and
 Wi-Fi scripts APKs reproduced byte-for-byte. This is not a new flashable image.
+The checked firmware booted under emulation on all three modeled radio
+profiles and passed the driver's first interleaved RRO publication.
 [Upstream comparison, validation and project branches](research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
 
 ## Preceding DMA-BUF Sync

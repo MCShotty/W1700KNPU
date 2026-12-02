@@ -15,9 +15,9 @@ The historical checkout was `.build/openwrt-ubi2-20261202-main9fdf`,
 source lock `aafd8d59`. The even earlier kernel receipt `bb9546e5`
 does not qualify that tree. [Exact upstream diff and source checks](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
 
-Kernel B (input `228168b7`) was interrupted by a WSL reboot. Observe
-`w1700k-9fdf-kernel-recover-a.service`; its vetted recovery is `f714d436`.
-Do not restart the old unit or accept an absent unit as a success. Use the
+Kernel B (input `228168b7`) was interrupted by a WSL reboot. Recovery
+`f714d436` finished: terminal receipt `a5a0a2aa` and five checked outputs.
+Do not restart the old units or relabel their kernel. Use the
 ACL-verified firmware receipt `2fe8d228`, not the rejected group-writable
 archive. [Current native checks and receipts](research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
 Use the actual MT7996 caller order for raw initialization proof.
