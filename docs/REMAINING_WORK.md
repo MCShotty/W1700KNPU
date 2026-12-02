@@ -2,10 +2,13 @@
 
 ## Current OpenWrt Source
 
-1. Bind a fresh kernel and radio module link, package ABI and extracted
-   kmods to `aafd8d59`. Kernel `bb9546e5` is the completed previous build.
+1. Finish the admitted `synced-9fdf-kernel-b` and link the radio, then
+   verify the extracted kmods. The current firmware APK and package ABI
+   are verified. Kernel `bb9546e5` belongs to the preceding lock.
 2. Verify all three RV32 profiles from reset, then build and verify the
-   selected world/FIT. The prior RRO OPEN journal is a prefix only.
+   selected world/FIT. Current raw enrollment passed on all profiles;
+   batched PUBLISH is not proof of the MT7996 caller's interleaved order.
+   [Current NPU receipts](../research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
 3. Physical DMA retirement, boot/recovery and real-client Wi-Fi/offload
    remain untested. Keep the management cable disconnected.
 

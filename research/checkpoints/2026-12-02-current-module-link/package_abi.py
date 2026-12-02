@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from apk_stage import new_work, run_make, tools_for_build
-from refresh_inputs import EVIDENCE, HERE, LOCK, REFRESH, ROOT, configuration, digest, inventory, path_under, require, save
+from refresh_inputs import HERE, LOCK, ROOT, configuration, current_evidence, digest, inventory, path_under, require, save
 from npu_replay_proof import read_pinned
 
 
@@ -51,7 +51,7 @@ def native(name):
 
 
 def verify(name, pin):
-    e, _ = read_pinned(REFRESH / 'EVIDENCE.json', EVIDENCE)
+    e = current_evidence()
     work = path_under(ROOT / '.local/npu-current-package-stage', name, directory=True)
     record, _ = read_pinned(path_under(work, 'result.json'), pin)
     old = path_under(work, 'kernel-meta/.config.old')

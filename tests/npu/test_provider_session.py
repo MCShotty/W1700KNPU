@@ -51,6 +51,10 @@ def prepare(directory, text, header):
                     ('airoha_npu_wlan_set_cmd', 'airoha_npu_wlan_get_cmd')]
     if 'struct airoha_npu_rro_owner {' in text:
         declarations += ['#include "rro-lifetime.h"', q.declaration(text, 'struct', 'airoha_npu_rro_owner')]
+    if 'struct airoha_npu_retained_queue_mem {' in text:
+        declarations += [q.macro(text,'NPU_WLAN_MAX_QUEUE_MEM'),
+                         q.declaration(header,'struct','airoha_npu_wlan_queue_mem'),
+                         q.declaration(text,'struct','airoha_npu_retained_queue_mem')]
     declarations += [q.declaration(text, 'struct', name) for name in ('airoha_npu_dma_lifetime', 'airoha_npu_priv')]
     (directory / 'provider-session-types.inc').write_text('\n'.join(declarations) + '\n')
     (directory / 'provider-session.inc').write_text('\n\n'.join(q.function(text, name) for name in FUNCTIONS) + '\n')

@@ -237,6 +237,8 @@ class HostToolsTests(unittest.TestCase):
             validate.assert_called_once_with(b'fixture code', b'fixture data', manifest)
         link = self.destination / 'bin/npu-checked'
         self.assertEqual(link.resolve(), first / 'package')
+        self.assertEqual(link.resolve().stat().st_mode & 0o777, 0o755)
+        self.assertTrue(all((p.stat().st_mode & 0o777) == 0o644 for p in link.iterdir()))
         self.assertFalse(receipt['loader_provisioned'])
         self.assertFalse(receipt['physical_acceptance'])
         second, _, _ = self.staged_fixture('second')

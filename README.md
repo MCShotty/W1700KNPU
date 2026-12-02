@@ -8,6 +8,11 @@ The optional DMA-BUF heaps do not replace our NPU coherent pool. The NPU,
 Wi-Fi/MLO and LuCI work is retained. This is a source sync, not a new
 boot-tested image. [Diff, validation and project PRs](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
 
+The current checked firmware APK has verified content and permissions.
+All three modeled RRO profiles completed enrollment. The first native
+publication also passed an independent full-pool comparison.
+[Current NPU producer and qualification limits](research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
+
 ## 2026-12-02 - Upstream Refresh And RX Queue Admission
 
 The checked NPU firmware now builds as a native APK. In emulation, the

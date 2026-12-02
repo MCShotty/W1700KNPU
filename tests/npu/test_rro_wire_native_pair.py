@@ -219,6 +219,7 @@ class Oracle:
 
 class Pair(raw.tx.TxPackets):
     rpc_payload = PAYLOAD
+    rpc_extent_pages = None
 
     def __init__(self, paths, parts):
         self.rpc_active = False
@@ -343,13 +344,18 @@ class Pair(raw.tx.TxPackets):
                 self.put32(address, self.get32(address) ^ 4)
                 self.injected = True
 
+    def is_rro_dma(self, address, size):
+        if self.rpc_extent_pages is None:
+            return contained(address, size, DMA, DMA_BYTES)
+        return address >> 12 in self.rpc_extent_pages
+
     def read_hook(self, cpu, access, address, size, value, data):
         if not self.rpc_active:
             return super().read_hook(cpu, access, address, size, value, data)
         if contained(address, size, self.rpc_payload, 256):
             self.counts['payload_reads'] += 1
             return
-        if (contained(address, size, DMA, DMA_BYTES) or
+        if (self.is_rro_dma(address, size) or
                 contained(address, size, BLOCK_TABLE, 128 * 4) or
                 contained(address, size, SESSION_TABLE, 4)):
             return self.effect(address, size, value, False)
@@ -363,7 +369,7 @@ class Pair(raw.tx.TxPackets):
         if not self.rpc_active:
             return super().write_hook(cpu, access, address, size, value, data)
         self.min_sp = min(self.min_sp, cpu.reg_read(r.UC_RISCV_REG_SP))
-        if (contained(address, size, DMA, DMA_BYTES) or
+        if (self.is_rro_dma(address, size) or
                 contained(address, size, BLOCK_TABLE, 128 * 4) or
                 contained(address, size, SESSION_TABLE, 4)):
             return self.effect(address, size, value, True)

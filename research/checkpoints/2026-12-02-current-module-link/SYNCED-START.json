@@ -1,0 +1,153 @@
+{
+  "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+  "kernel": {
+    "invocation": "4c5af920d88e4951933c0ed6bca15b86",
+    "source_trees": {
+      "kernel": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 97582,
+        "sha256": "0636c6ff049dade1d40144c34f5bb564572d1301f80bc58d02f7d54afb15c925"
+      },
+      "mt76": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 351,
+        "sha256": "a6d4d1b7fc5dd43de1ca53980ac65c2ac9a9f2ff745ad0bfa90c8ece6d8ddffb"
+      },
+      "backports": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3134,
+        "sha256": "4f6b38049992fa6137235bcef87b715b39e119d5d26a1793b876b9c2e64728f3"
+      },
+      "toolchain": {
+        "format": "w1700k-tree-jsonl-v1",
+        "entries": 3347,
+        "sha256": "5c38f85132f9ff3f8e63e7df06927d7b1002b8f8000d0cbbe713ba2d5f781a4d"
+      }
+    },
+    "config_seed_sha256": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+    "config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "clean_output": true,
+    "inputs_sha256": "228168b7758f0cb3183626cb5bb5a7e9165d60b9b528d784d9839e0d3d6d07a4",
+    "terminal_at_checkpoint": false
+  },
+  "mode_repair": {
+    "failed_inventory": "6a0e3261d757516687039c1daa6fc483f3c4e19414963dc25534c11885c9aa6a",
+    "checkout": 601,
+    "kernel": 125,
+    "receipt_sha256": "8ae429f8d23b28ef49d4460be142a90d0798a0a05a25a2a5b1ad822b5d66f134"
+  },
+  "firmware": {
+    "source_lock_sha256": "aafd8d59ae6b887569225aca1aa2270936dc280bae611b6439e430780a770d15",
+    "manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "archive": "out/packages/aarch64_cortex-a53/base/airoha-en7581-mt7996-npu-firmware-20261124-r4.apk",
+    "apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "apk_bytes": 185899,
+    "package": "airoha-en7581-mt7996-npu-firmware",
+    "version": "20261124-r4",
+    "arch": "aarch64_cortex-a53",
+    "checked_files": {
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+    },
+    "package_script": "b5fe5d0a508f7b90c29536b91ee8efb460407b00a0591e50e1d8081f87869e22",
+    "producer": "b8ed8980fe9a3914ed0df446bf1b4e1f7d701f2836d6b0a56468f4b1f5caecae",
+    "native_openwrt_package": true,
+    "rejected_missing_data_archive": true,
+    "payload_permissions_verified": true,
+    "signed": false,
+    "installed": false,
+    "image": false,
+    "hardware": false
+  },
+  "package_abi": {
+    "package_kernel_abi": "5885329a92085617fefd000dd7650e1e",
+    "config_set_sha256": "b06ff9d0a660d924febf7a35e006d948134a3985b117bf1eabb96d6f6ca5e257",
+    "seed_sha256": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+    "buildbot_override": false,
+    "receipt_sha256": "6d7ae5afd33d18d5d4c7327e541be31d424b6b5f7242a64ffc7d8b7319107930"
+  },
+  "enrollment": [
+    {
+      "profile": 0,
+      "phase": "enroll",
+      "result_sha256": "859f0b1dfcb861fda0979c83ded3ee310915d91cc7e1c344c199dc43fe0008e2",
+      "enrollment_sha256": "62d1293311ce7865e12054a38b2deb05f8fd6c8458daab966f835dcb9c614821",
+      "enrolled": 139,
+      "actions": {},
+      "complete_pool_comparisons": 0,
+      "rolling_sha256": "2aaa5fe32ba01ce2a30ead1278c07c13809a70adc7ae730b60e6f0644401b083",
+      "firmware_executed_by_verifier": false,
+      "hardware": false
+    },
+    {
+      "profile": 1,
+      "phase": "enroll",
+      "result_sha256": "7c141c7b8b567d6976defdd1e87995aa5e8f337c2ac8ff0e439c23df6a2e22bc",
+      "enrollment_sha256": "9b902ef8235f2c26c0015b28d1afcc1db344535196a44c822c38b69666cc4ce9",
+      "enrolled": 139,
+      "actions": {},
+      "complete_pool_comparisons": 0,
+      "rolling_sha256": "af028373a7474ab6f7a8b555129e9fc1bcbe0eb8bd34e7d773e0ab866a0559dd",
+      "firmware_executed_by_verifier": false,
+      "hardware": false
+    },
+    {
+      "profile": 2,
+      "phase": "enroll",
+      "result_sha256": "0d8fdd34b9f47d9a9982040de595bbbaf991b55a15ec5c5ffff60d473301d6db",
+      "enrollment_sha256": "23eccf1deec5a441786e7355d3f41e78495eaab808107fc5da70edfc8b76a570",
+      "enrolled": 137,
+      "actions": {},
+      "complete_pool_comparisons": 0,
+      "rolling_sha256": "253241aa8963817f0e0ac3fc393138bd0f3d75be035f8f5962d0ffc8a46b6c9a",
+      "firmware_executed_by_verifier": false,
+      "hardware": false
+    }
+  ],
+  "first_publication": {
+    "profile": 0,
+    "phase": "first",
+    "result_sha256": "94ed851601285b371df7eed3a03bb6f69e9d64bbe97a5c597277dd86e4964bd5",
+    "enrollment_sha256": "62d1293311ce7865e12054a38b2deb05f8fd6c8458daab966f835dcb9c614821",
+    "enrolled": 139,
+    "actions": {
+      "3": 1
+    },
+    "complete_pool_comparisons": 1,
+    "rolling_sha256": "f6a43ac78f8143aa4d090a9ef4f2b2041799461a95e8b3ab5838bf0a2d64e888",
+    "firmware_executed_by_verifier": false,
+    "hardware": false
+  },
+  "linux_host": {
+    "matrix": {
+      "passed": true,
+      "reset_transactions": 6150,
+      "profiles": 3,
+      "negative_cases": 12,
+      "hardware": false
+    },
+    "mutants": [
+      "missing-npu-error-record",
+      "missing-mcu-begin-record",
+      "missing-raw-mcu-error"
+    ],
+    "receipt_sha256": "b2d990c89035af92ca6343d3537a12f57b938f2de3c699e363edca4b2ab95545"
+  },
+  "firmware_receipt_sha256": "2fe8d22844600e9326e0bca9d44bc5c496b83d6e237af38850cb287ed7eccaf1",
+  "negative_apk_sha256": "120fc3e40b7a9576cceed76575f895937f1dcfce0f9f1f40c74a2507dec40ec0",
+  "loader": {
+    "receipt_sha256": "ff302bf34ae3d5b0432b9f024d4973abb00a6f86813ce6b096cd5dd1170d8961",
+    "passed_cases": 60,
+    "rejected_variants": 8,
+    "published_data_sha256": "057576b4c3bb1f11a1ca740abc6adcd31f992146fa5fd839609edaebd3bd1241"
+  },
+  "observers": {
+    "enrollment": "ca6905cfb37fdcaa2b5fd5fbcf93c693402b3b69a4d5e2b5f2e3e3569f5cd2a5",
+    "effects": "7abec7123c3f7172335fcbf60e9163e4d9b3f3b51975de9a8eff8773b708fe33",
+    "native_tests": 81
+  },
+  "host_tests": 287,
+  "world": false,
+  "hardware": false
+}

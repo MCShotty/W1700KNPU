@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -77,4 +78,6 @@ def main():
 
 
 if __name__ == '__main__':
+    # Kernel/Prepare preserves modes from checked-out overlay sources.
+    os.umask(0o022)
     main()

@@ -52,10 +52,12 @@ def stage_checked_pair(dest, pair, name):
             raise ValueError('Checked-pair input has changed: ' + path)
     package = pair / 'package'
     package.mkdir()
+    package.chmod(0o755)
     for source, target in (('CODE.bin', 'en7581_MT7996_npu_rv32.bin'),
                            ('DATA.bin', 'en7581_MT7996_npu_data.bin'),
                            ('manifest.json', 'w1700k-npu-pair.json')):
         shutil.copy2(pair / source, package / target)
+        (package / target).chmod(0o644)
         if (package / target).read_bytes() != (pair / source).read_bytes():
             raise ValueError('Staged pair differs: ' + target)
     link = dest / 'bin/npu-checked'
@@ -175,4 +177,5 @@ def main():
 
 
 if __name__ == '__main__':
+    os.umask(0o022)
     main()

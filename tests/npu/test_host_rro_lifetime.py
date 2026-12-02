@@ -81,6 +81,9 @@ def main():
         'airoha_npu_wlan_rro_close_session',
         'airoha_npu_wlan_rro_reset_npu_session', 'airoha_npu_wlan_rro_reset_mcu_begin_session',
         'airoha_npu_wlan_rro_reset_mcu_complete_session')
+    if 'static int airoha_npu_rx_event_ready_locked(' in text:
+        pos = names.index('airoha_npu_wlan_alloc_rx_event_session')
+        names = names[:pos] + ('airoha_npu_rx_event_ready_locked', 'airoha_npu_bind_rx_event_locked') + names[pos:]
     functions = '\n\n'.join(q.function(text, name) for name in names if name not in parent.FUNCTIONS)
     wrappers = ('airoha_npu_wlan_alloc_rx_event', 'airoha_npu_wlan_alloc_tx_buffers',
         'airoha_npu_wlan_validate_tx_buffers',
@@ -128,6 +131,17 @@ static dma_addr_t addresses[147];''')
                       "RRO DMA allocation holds the process caller mutex");
     *addr=addresses[index];
     if(index>=7 && bad_rro_cpu)return bad_rro_cpu;''')
+    if 'struct airoha_npu_retained_queue_mem {' in text:
+        platform += '''
+static void kvfree(void *ptr) { check(!ptr, "RRO-only test released a queue entry"); }
+static void of_reserved_mem_device_release(struct device *dev) {
+    (void)dev;
+    check(0, "RRO-only test detached the coherent pool");
+}
+#ifndef lockdep_assert_held
+#define lockdep_assert_held(p) check(pthread_mutex_trylock(&(p)->native)==EBUSY, "unlocked provider admission")
+#endif
+'''
     model = parent.loader.once(model, '#include "provider-session.inc"', platform + '\n#include "provider-session.inc"')
     model = parent.loader.once(model,
         'if (external_transport) {\n        error = external_transport(packet, bytes);',

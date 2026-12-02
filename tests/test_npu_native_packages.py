@@ -1,4 +1,5 @@
 import hashlib
+from copy import deepcopy
 import json
 from pathlib import Path
 import sys
@@ -10,12 +11,33 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'research/checkpoin
 import kmod_packages as pkgs
 from verify_deployment import check_dry_order
 from package_abi import abi_from_set
+from apk_stage import check_payload_permissions
 
 ABI = 'a' * 32
 KERNEL = 'kernel (=6.18.64~' + ABI + '-r1)'
 
 
 class PackageAdmission(unittest.TestCase):
+    def test_archive_acls_are_checked_before_extraction(self):
+        acl = lambda mode: dict(mode=mode,user='root',group='root')
+        data = {'name':'device.ko','acl':acl(0o644)}
+        entry = {'name':'40-driver','acl':acl(0o777),
+                 'target':(bytes.fromhex('00a0')+b'../modules.d/40-driver').hex()}
+        doc = {'paths':[{'acl':acl(0o755)}, {'name':'lib/modules','acl':acl(0o755),'files':[data]},
+                        {'name':'etc/modules-boot.d','acl':acl(0o755),'files':[entry]}]}
+        check_payload_permissions(doc)
+        for directory, file_index, key, value in ((0,None,'mode',0o775), (1,0,'mode',0o664),
+                (1,0,'mode',0o4755), (1,0,'user','nobody'), (2,0,'group','wheel')):
+            bad = deepcopy(doc)
+            row = bad['paths'][directory] if file_index is None else bad['paths'][directory]['files'][file_index]
+            row['acl'][key] = value
+            with self.assertRaisesRegex(ValueError,'permissions or owner'):
+                check_payload_permissions(bad)
+        bad = deepcopy(doc)
+        bad['paths'][2]['files'][0]['target'] = (bytes.fromhex('00a0')+b'../modules.d/41-other').hex()
+        with self.assertRaisesRegex(ValueError,'package link'):
+            check_payload_permissions(bad)
+
     def test_openwrt_uses_sorted_enabled_config_lines_including_duplicates(self):
         raw = b'# CONFIG_OLD is not set\nCONFIG_Z=m\nCONFIG_I=16\nCONFIG_A=y\nCONFIG_A=y\n'
         expected = hashlib.md5(b'CONFIG_A=y\nCONFIG_A=y\nCONFIG_Z=m\n').hexdigest()

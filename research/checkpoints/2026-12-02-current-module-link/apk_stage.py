@@ -5,9 +5,8 @@ from pathlib import Path
 import shutil
 import subprocess
 
-from refresh_inputs import EVIDENCE, HERE, LOCK, REFRESH, ROOT, digest, link, path_under, require, save
+from refresh_inputs import HERE, LOCK, ROOT, current_evidence, digest, link, path_under, require, save
 from build_firmware import selected_build, stage_checked_pair
-from npu_replay_proof import read_pinned
 import pair_install
 
 FIRMWARE = 'airoha-en7581-mt7996-npu-firmware'
@@ -48,7 +47,7 @@ def sandbox(build, work, argv, *, bins=None, kernel_abi=None):
         base.extend(['--overlay-src', obj, '--tmp-overlay', obj, '--ro-bind', abi, obj / '.vermagic'])
     return subprocess.run([*base, *argv], env=dict(PATH=f'{tc}/bin:{host}/bin:/usr/local/bin:/usr/bin:/bin',
                           HOME='/tmp', LC_ALL='C'), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.STDOUT, timeout=240)
+                          stderr=subprocess.STDOUT, timeout=240, umask=0o022)
 
 
 def run_make(build, work, argv, label, **kwargs):
@@ -59,6 +58,24 @@ def run_make(build, work, argv, label, **kwargs):
     return result.stdout.decode()
 
 
+def check_payload_permissions(doc):
+    """Check recorded ACLs; archive extraction deliberately does not chown."""
+    for directory in doc['paths']:
+        require(directory.get('acl') == dict(mode=0o755,user='root',group='root'),
+                'Wrong APK directory permissions or owner: '+str(directory.get('name','/')))
+        for f in directory.get('files',[]):
+            name = f['name']
+            mode = 0o644
+            if 'target' in f:
+                # The selected kmods only link early autoload entries to their matching rule.
+                require(directory.get('name') == 'etc/modules-boot.d' and '/' not in name and
+                        f['target'] == (bytes.fromhex('00a0')+('../modules.d/'+name).encode()).hex(),
+                        'Unexpected native package link: '+name)
+                mode = 0o777
+            require(f.get('acl') == dict(mode=mode,user='root',group='root'),
+                    'Wrong APK file permissions or owner: '+name)
+
+
 def apk_metadata(archive):
     _, host = tools_for_build()
     apk = path_under(host, 'bin/apk')
@@ -66,6 +83,7 @@ def apk_metadata(archive):
     doc = json.loads(raw)
     require(isinstance(doc, dict) and isinstance(doc.get('info'), dict) and isinstance(doc.get('paths'), list),
             'Invalid native APK metadata')
+    check_payload_permissions(doc)
     return doc
 
 
@@ -103,7 +121,7 @@ def verify_firmware_archive(build, work, archive, expected, dest):
 
 
 def firmware(name):
-    evidence, _ = read_pinned(REFRESH / 'EVIDENCE.json', EVIDENCE)
+    evidence = current_evidence()
     require(digest(LOCK) == evidence['source_lock_sha256'], 'Unexpected source lock')
     build = selected_build(ROOT)
     prior = evidence['firmware_install']
@@ -145,7 +163,7 @@ def firmware(name):
          archive=archive.relative_to(work).as_posix(), apk_sha256=digest(archive), apk_bytes=archive.stat().st_size,
          package=meta['name'], version=meta['version'], arch=meta['arch'],
          checked_files=hashes, package_script=digest(HERE / 'package.mk'), producer=digest(Path(__file__)),
-         native_openwrt_package=True, rejected_missing_data_archive=True,
+         native_openwrt_package=True, rejected_missing_data_archive=True, payload_permissions_verified=True,
          signed=False, installed=False, image=False, hardware=False))
     print('Verified checked firmware archive:', archive, digest(archive))
 

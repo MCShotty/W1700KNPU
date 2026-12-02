@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Checked APK Modes And Three RRO Enrollments
+
+- On `aafd8d59`, kernel A rejected incorrect generated permissions. B
+  admitted all four complete source inventories; input `228168b7`.
+- A real firmware APK had correct bytes but group-write bits. The
+  corrected native archive is byte-identical under 0002 and 0077,
+  with root-owned 0755 directories and 0644 data. ABI receipt `6d7ae5af`.
+- The current loader booted all eight modeled harts. All 415 RRO ENROLLs
+  and the first 64 KiB publication survived independent C-oracle readback.
+  The host C bridge also passed 6,150 typed reset transactions; physical
+  DMA and the actual MT7996 operation order are separate qualifications.
+  [Current evidence](../research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
+
 ## 2026-12-02 - Official DMA-BUF And Packages Sync
 
 - Source lock `aafd8d59` integrates OpenWrt `9fdf81de` and packages

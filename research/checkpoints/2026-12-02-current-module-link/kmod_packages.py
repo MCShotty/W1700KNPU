@@ -100,12 +100,14 @@ def install_set(work, build, obj, linked_work, release, abi_file, stamps, closur
                     out.parent.mkdir(exist_ok=True, parents=True)
                     origin = path_under(base, rel)
                     shutil.copyfile(origin, out)
+                    out.chmod(0o644)
                     require(digest(out) == digest(origin), 'Private packaging input differs')
             if group == 'mt76':
                 target = src / 'firmware/mt7996'
                 target.mkdir(parents=True)
                 for n, source in fw.items():
                     shutil.copyfile(source, target / n)
+                    (target / n).chmod(0o644)
         commands[group] = apk.make_args(build, work, 'package/kernel/' + group, src, stamps[group],
                 ['LINUX_DIR=' + str(obj), 'BUILD_VARIANT=' + ('regular' if group == 'mac80211' else '')])
         lines = apk.run_make(build, work, commands[group] + ['npu-package-list'], 'list-' + group,

@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Synced Module And RRO Qualification
+
+Use `aafd8d59`, firmware receipt `2fe8d228` and clean kernel input
+`228168b7`. Three raw enrollment prefixes and one publication have an
+independent readback; they do not qualify physical DMA or the full
+control sequence. [Source-bound evidence](../research/checkpoints/2026-12-02-current-module-link/SYNCED.md).
+
 ## 2026-12-02 - Active Source After Official DMA-BUF Sync
 
 Use `r38716-merged-c3f6c66f87`, lock `aafd8d59`: official OpenWrt
