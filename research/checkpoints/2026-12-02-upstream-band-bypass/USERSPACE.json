@@ -1,0 +1,74 @@
+{
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "receipt_sha256": "f14004ee3df586670137536f256d0710842bb8ab6262eb5c6467f06e4f23b465",
+  "sources": {
+    "iw-6.17.tar.xz": "7d182e498289ab39b257da6780d562e415377107f50358ee5b55b8cfe40b1e33",
+    "libnl-tiny-2025.12.02~40493a65.tar.zst": "b45c72c26961fa6eafc14f73693c2fe463912c4cb0488ccea232d61b425c60d5",
+    "wireless-regdb-2026.09.03.tar.xz": "b22e0901227b820cd1c280abe681a15b773a5103a5e10dc442e94ebb34cbf58d"
+  },
+  "packages": {
+    "wireless-regdb": {
+      "sha256": "49aa39fadf248a42f3ffce9ca5f35c2c4a508696381f6d6c7ae7a4113dfeaf7b",
+      "identity": "wireless-regdb",
+      "version": "2026.09.03-r1",
+      "database_sha256": "332bd97947a183ba7864ec959b6d20b900c47d0c5e1f299ac7618c0beceebd34"
+    },
+    "libgcc": {
+      "sha256": "22ba0016b33a59443cf9bf55768728f8144bdd51375b955697e229333842f702",
+      "identity": "libgcc1",
+      "version": "14.4.0-r5"
+    },
+    "libc": {
+      "sha256": "7d70be9fd68cc9c4bafb5cf2fcdb61bdb205752811586efa26c861e1df0f1fef",
+      "identity": "libc",
+      "version": "1.2.6-r5"
+    },
+    "libnl-tiny": {
+      "sha256": "1cb1814a7685df9a1e318b1b5c01dbfc7803a66c8629e6b833aa330464b94200",
+      "identity": "libnl-tiny1",
+      "version": "2025.12.02~40493a65-r1",
+      "elf": {
+        "needed": [
+          "libc.so",
+          "libgcc_s.so.1"
+        ],
+        "soname": [
+          "libnl-tiny.so.1"
+        ],
+        "raw_sha256": "f7b72743a2089d68a54133ec3155e31056efa25e9e1ea79eaf026435c3eed474",
+        "packaged_sha256": "346add1c1c3a19d8c8f9f2bc6e46a10ec0923082717e8c271db66393544872a6",
+        "sstrip_sha256": "2fa670b438d925b3cbb3fd107bed88e87a3353714d34b5ed145854f86c6b9248"
+      }
+    },
+    "iw": {
+      "sha256": "6e88b0e6d39421d43c8646fc327dad88e588d94c85ea12d98498586b3f60871c",
+      "identity": "iw",
+      "version": "6.17-r1",
+      "elf": {
+        "needed": [
+          "libc.so",
+          "libgcc_s.so.1",
+          "libnl-tiny.so.1"
+        ],
+        "soname": [],
+        "raw_sha256": "35c3f881c1d7dfefa2dfb403e7fd24abaf685d4708dd98a1306b0d433079b2a1",
+        "packaged_sha256": "a66e5177440213eeb6f48f898d671e8535d91665d5611de802915036dc7b7cc6",
+        "sstrip_sha256": "2fa670b438d925b3cbb3fd107bed88e87a3353714d34b5ed145854f86c6b9248"
+      }
+    }
+  },
+  "solver": [
+    "iw",
+    "libc",
+    "libgcc1",
+    "libnl-tiny1",
+    "wireless-regdb"
+  ],
+  "rejected_missing": {
+    "libnl-tiny": "libnl-tiny",
+    "libgcc": "libgcc1"
+  },
+  "package_scripts_executed": false,
+  "installed_on_router": false,
+  "world": false
+}

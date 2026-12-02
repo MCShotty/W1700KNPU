@@ -106,6 +106,21 @@ Producer `9e0eb8d7` is an offline package result, not a world, FIT or boot.
 `hostapd-common`, `iw` and `wireless-regdb` are configuration-only dependencies
 in that receipt.
 
+The [separate userspace build](USERSPACE.json) upgrades two selection-only
+dependencies to extracted packages: `iw` 6.17-r1 and `wireless-regdb`
+2026.09.03-r1. A fresh target staging directory supplied the newly built
+`libnl-tiny`; independent stripping reproduced the entire packaged AArch64
+executable and shared library. OpenWrt's [offline solver](check_userspace.py)
+selected exactly five packages, including libc and libgcc, and rejected
+both missing-library controls. No target scripts ran. This does not build
+`hostapd-common`, `wpad-openssl`, LuCI or a complete image.
+
+All three [producer-bound raw runs](RAW-START.json) started. At the
+recorded checkpoints an [independent reconstruction](verify_full.py)
+matched 99, 65 and 17 caller RPCs respectively, including 7, 5 and 2
+full-pool comparisons. Six [rehash controls](prefix_controls.py) failed
+as expected. These are prefixes, not terminal or on-board results.
+
 ### BA release ABI
 
 [Replaying the actual ARM64 constructors](release_abi.py) checked the stock

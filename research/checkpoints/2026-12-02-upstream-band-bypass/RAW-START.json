@@ -1,0 +1,70 @@
+{
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "producer_sha256": "9e0eb8d7e7c3d8aac2de7f164ac7e9498a45770a6dbd7104916566578cd36dce",
+  "profiles": [
+    {
+      "profile": 0,
+      "input_sha256": "844c70345a11bfda7e36ea866773b7c169f3b4d33544940c178efb25cd25cd9f",
+      "marker": "progress-120.json",
+      "marker_sha256": "7dca6dcd0d51b200a57d1ec9a256166d0c55a5f61eae980a026ba290b963771e",
+      "verified_rpcs": 99,
+      "sequence": 120,
+      "complete_pool_comparisons": 7,
+      "complete_positive_profile": false,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false,
+      "run": "ff3d-full-v3-a",
+      "systemd_invocation": "e00518ca5d3b478482319b0d4dae1e67",
+      "windows_hold": "W1700K-FF3D-Raw-V3-A-20261203"
+    },
+    {
+      "profile": 1,
+      "input_sha256": "e852a8bb24938e08b9adca88d7018228087d4aff4e63c44f177526c8d2239ca0",
+      "marker": "progress-086.json",
+      "marker_sha256": "5a86a0fb32b9a484e4d1293e8c02e5864a15221d5678c1398aeb547acabe97d5",
+      "verified_rpcs": 65,
+      "sequence": 86,
+      "complete_pool_comparisons": 5,
+      "complete_positive_profile": false,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false,
+      "run": "ff3d-full-v31-a",
+      "systemd_invocation": "feee16198e15468b9d6bc23d826ad40f",
+      "windows_hold": "W1700K-FF3D-Raw-V31-A-20261203"
+    },
+    {
+      "profile": 2,
+      "input_sha256": "04ace6042e36b1ec1068829130cfef2cd57b4f67937354f2b518528444239247",
+      "marker": "progress-038.json",
+      "marker_sha256": "70ca751c4ebf0d4ed5f83076aa739506cb4fb45843a8a4f5fc62ff82a98cb016",
+      "verified_rpcs": 17,
+      "sequence": 38,
+      "complete_pool_comparisons": 2,
+      "complete_positive_profile": false,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false,
+      "run": "ff3d-full-wed-a",
+      "systemd_invocation": "10e8e59e6f8e4fe38feb2e5fb0e6228e",
+      "windows_hold": "W1700K-FF3D-Raw-WED-A-20261203"
+    }
+  ],
+  "controls": {
+    "run": "ff3d-full-v3-a",
+    "marker": "progress-040.json",
+    "source_marker_sha256": "db0f819b39e35b5d60385a5642ec4ad5590e5b559190ea86c9770291cd6c58fc",
+    "rejected": [
+      "broker",
+      "boolean-count",
+      "duplicate-key",
+      "missing-row",
+      "pool",
+      "false-terminal"
+    ],
+    "live_files_modified": false
+  },
+  "full_matrix_verified": false,
+  "board_tested": false
+}
