@@ -1,0 +1,72 @@
+{
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "checked_firmware": {
+    "receipt_sha256": "f4c4343be8a002738c5e7074d77fef4138af0ff3ae794ec2d3d757cc8fd1689e",
+    "archive_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "predecessor_apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "files": {
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+    },
+    "version": "20261124-r4",
+    "verified_acl": true,
+    "missing_data_rejected": true,
+    "fresh_package_not_new_firmware": true,
+    "image": false,
+    "hardware": false
+  },
+  "wifi_scripts": {
+    "receipt_sha256": "41a5fd593c366e57b56e7579e82fc2e56bd8bb9e4312075a252e1b34deb30659",
+    "archive_sha256": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+    "predecessor_apk_sha256": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+    "recipe_sha256": "ed80e6cd4b5722d07446a4a62823e11c45289e15ce897514dc4dd8fda0147e1d",
+    "files": 34,
+    "project_files": 20,
+    "version": "1.0-r5",
+    "recorded_owners_verified": true,
+    "hardware": false,
+    "image": false
+  },
+  "kernel_package_abi": {
+    "receipt_sha256": "fb313e84de4285192fdaca0ee40a4bebc3fe4922ea02c336fde8d8ac12fceaec",
+    "abi": "5885329a92085617fefd000dd7650e1e",
+    "config_sha256": "b06ff9d0a660d924febf7a35e006d948134a3985b117bf1eabb96d6f6ca5e257",
+    "seed_sha256": "45329d84d7f5ed53c93a120c367998ea8b856748067264447a5d0961f7aab528",
+    "abi_file_sha256": "b8992765038a2b46c907f4d0e61ef98cd1e25572fe43312e3df53ce2bab461c5",
+    "user_headers": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 1057,
+      "sha256": "c687bef95b56c08fa3bdaf7bfe416512c3105ac3c609dad78f1a3e153bef82e3"
+    },
+    "native_target_configure": true,
+    "world": false,
+    "hardware": false
+  },
+  "predecessor_v3_activation": {
+    "verification_sha256": "9687a8029883d000ec3e930264af694f947057068934404e6e083303af1f2b59",
+    "result_sha256": "9356c1086656bf05eb837934c0d9d3ded37d71af815a6e735c387a0eb72816d0",
+    "applies_to_new_lock": false
+  },
+  "original_pr_diffs": [
+    {
+      "number": 1,
+      "changed_files": 80,
+      "head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+      "merge": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+      "exact_patch_sha256": "45c1b6fc5c43b89e8c037a2cb701fdef0943d4eba7ae1fdc35094ccd374a9118",
+      "landed_patch_byte_identical": true,
+      "incoming_paths_at_sync": []
+    },
+    {
+      "number": 2,
+      "changed_files": 32,
+      "head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+      "merge": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+      "exact_patch_sha256": "e3243925b5523a8389ee8a1a69684c9714f03477ef545a7e4cbb154642e6b34d",
+      "landed_patch_byte_identical": true,
+      "incoming_paths_at_sync": []
+    }
+  ]
+}

@@ -6,18 +6,19 @@ The non-OC W1700K source is **r38717-merged-ff3d7f0d5d**, Linux 6.18.64,
 with official OpenWrt `9fdf81de` and mt76 `0936617d`. It now uses the
 carrier's default mixed-band forwarding fix and retains our checked NPU
 lifecycle, Wi-Fi/MLO and LuCI changes. The new radio code passed 560
-modeled cases and compiled for AArch64. This is not a new flashable image.
+modeled cases and compiled for AArch64. Both the checked NPU firmware and
+Wi-Fi scripts APKs reproduced byte-for-byte. This is not a new flashable image.
 [Upstream comparison, validation and project branches](research/checkpoints/2026-12-02-upstream-band-bypass/REPORT.md).
 
 ## Preceding DMA-BUF Sync
 
-The non-OC W1700K now uses `r38716-merged-c3f6c66f87`: official OpenWrt
+The preceding non-OC source used `r38716-merged-c3f6c66f87`: official OpenWrt
 through `9fdf81de`, Linux 6.18.64 and OpenWrt's mt76 `0936617d`.
 The optional DMA-BUF heaps do not replace our NPU coherent pool. The NPU,
 Wi-Fi/MLO and LuCI work is retained. This is a source sync, not a new
 boot-tested image. [Diff, validation and project PRs](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
 
-The current checked firmware APK has verified content and permissions.
+That lock's checked firmware APK passed content and permission checks.
 All three modeled RRO profiles completed enrollment. The first native
 publication also passed an independent full-pool comparison.
 [Current NPU producer and qualification limits](research/checkpoints/2026-12-02-current-module-link/SYNCED.md).

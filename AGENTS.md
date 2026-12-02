@@ -11,11 +11,9 @@ as physical DMA retirement. The older kernel/replay workers belong to
 
 ## Preceding DMA-BUF Source
 
-Use the lock-selected `.build/openwrt-ubi2-20261202-main9fdf`, source
-lock `aafd8d59`. Keep the OpenWrt package's mt76 pin and the non-OC UBI2
-profile. The kernel receipt `bb9546e5` and the RRO OPEN result below
-belong to the preceding lock. Do not use those binaries to qualify this
-tree. [Exact upstream diff and source checks](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
+The historical checkout was `.build/openwrt-ubi2-20261202-main9fdf`,
+source lock `aafd8d59`. The even earlier kernel receipt `bb9546e5`
+does not qualify that tree. [Exact upstream diff and source checks](research/checkpoints/2026-12-02-upstream-dma-heaps/REPORT.md).
 
 Kernel B (input `228168b7`) was interrupted by a WSL reboot. Observe
 `w1700k-9fdf-kernel-recover-a.service`; its vetted recovery is `f714d436`.

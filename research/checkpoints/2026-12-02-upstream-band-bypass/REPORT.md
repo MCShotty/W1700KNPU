@@ -17,6 +17,8 @@ public FIT readback and branch identities are in [EVIDENCE.json](EVIDENCE.json).
   entries for eligible interfaces enumerated by mac80211 instead of caching netdev
   references per band. WED and other bands keep their forwarding paths. This is not
   a general offload disable, a measured speedup or a DMA-retirement witness.
+  The driver recomputes the state on station add/remove; the source does not
+  promise an immediate table rebuild merely from writing the module parameter.
 - The [builder](https://github.com/w1700k/builds/compare/b110c93e3702ad4c5ce05293198f34715296b4ac...24fa3c16f1b3691f3fb2a7cf3ef6c4d2444241b2)
   moved back one commit, dropping only its temporary PCM overrides. The official
   kernel already supplies the default-off setting. Refreshed
@@ -63,6 +65,15 @@ the OpenWrt package flags against an explicitly identified prior kernel. This
 object check is not a same-lock radio link. All five retained LuCI scripts parsed;
 the hostapd MLO suite passed 32 cases, 1,195 checks and seven negative variants.
 
+The [native package readbacks](NATIVE-INPUTS.json) independently extracted the
+new firmware and Wi-Fi APKs. Both reproduce the prior archive byte-for-byte:
+`080df967` for the checked firmware, `cbcd5914` for all 34 Wi-Fi files. The
+negative build without DATA failed. Native target configure reproduced package
+ABI `5885329a92085617fefd000dd7650e1e`; it is not a substitute for ELF vermagic.
+[The radio link check](link_radio.py) requires a pinned, completed kernel; it
+checks the entire old and new prepared input inventories and permits only an
+empty kernel preparation-stamp rename. Do not substitute an older radio module.
+
 ## Project branches and PRs
 
 At project head `10308e8`, the live and local heads for
@@ -72,6 +83,8 @@ zero incoming files. GitHub [PR #1](https://github.com/MCShotty/W1700KNPU/pull/1
 and [PR #2](https://github.com/MCShotty/W1700KNPU/pull/2) are merged into main.
 Both head and merge commits were verified as ancestors, and GitHub returned no
 open PRs. No empty merge, force-push or topic branch removal is required.
+The complete original patches (80 files for #1, 32 for #2) were independently
+compared byte-for-byte with their first-parent merge diffs; both match.
 
 No router was contacted, no Wi-Fi association was changed and no private device
 files were exported. A qualified module/package producer, complete three-profile

@@ -44,6 +44,12 @@ fresh host reference runs both reset generations and CLOSE: 6,421 / 6,421 /
 before attempting that positive sequence on the guest; MCU results remain
 modeled. A held CLOSE is not a physical retirement witness.
 
+The V3 raw peer subsequently completed all 270 initialization operations:
+one OPEN, 139 ENROLLs, 129 PUBLISHes and one modeled hardware gate. An
+independent verifier recomputed the C trace and 19 complete pool snapshots
+through sequence 291. [Terminal evidence](ACTIVATION.json) is for this
+predecessor lock only, not a full reset profile or the newer carrier.
+
 ## Interrupted kernel and pilot
 
 WSL changed boot IDs. All three original transient units disappeared.
