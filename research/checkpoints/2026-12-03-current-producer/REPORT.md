@@ -44,6 +44,31 @@ run it with `--kernel current-2cca-kernel-c`, the published
 `--name` under the same bounded worker policy. Do not pass the object
 receipt in place of the kernel result.
 
+## Checked firmware package
+
+The [current builder](reassemble_pair.py) selected the same 274 project
+source files, two official raw inputs and 21 pinned component ELFs. It
+recomputed the layout and 168 hooks, assembled 50 sections, and reproduced
+the full 1,099,244-byte CODE and 25,728-byte DATA. The component ELFs were
+not freshly compiled. The carrier pair and both mixed pairs were rejected.
+The [current native package recipe](firmware_apk.py) consumed these
+reassembled files, producing APK `080df967` byte-for-byte. Extraction
+verified both payloads, manifest, owner and modes. Removing checked DATA
+blocked packaging even with the carrier fallback present in source.
+[Pins and independent readback](CHECKED-PAIR.json). This qualifies the
+firmware package, not publication by a running device or a complete image.
+
+## Wi-Fi support packages
+
+The current native [Wi-Fi scripts](wifi_current.py) APK `cbcd5914` reproduced
+byte-for-byte, including all 34 selected files, 20 project paths and their
+root ownership and modes. [hostapd-common](hostapd_support.py)
+`2026.08.07~831364bf-r10` produced APK `21e1d10a`. Its four actual
+support files match the source and the non-OC release rootfs. An absent
+ACL file blocked packaging; the on-target post-install hook was checked
+as archive data, never executed. The external receipt covers a script-only
+install, not a `wpad-openssl` compilation. [Both package receipts](WIFI-READBACK.json).
+
 ## Earlier raw runs
 
 [All three producer-bound RV32 profiles](RAW-FIRST-RESET.json) passed full

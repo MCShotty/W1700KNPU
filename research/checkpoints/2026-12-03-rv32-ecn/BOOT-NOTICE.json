@@ -1,0 +1,105 @@
+{
+  "images": {
+    "v03": {
+      "table_selections": [
+        356,
+        400,
+        416,
+        2492,
+        2690,
+        2726,
+        2762,
+        2798
+      ],
+      "core0_body_sha256": "14bdf39e02e970017b770e9a0e4387822abca2d1543d67b55dccfe77398f781b",
+      "cases": [
+        {
+          "initial": 0,
+          "forced_readback": null,
+          "final_register": 0,
+          "later_init_reached": true,
+          "returned": 0
+        },
+        {
+          "initial": 4369,
+          "forced_readback": null,
+          "final_register": 4369,
+          "later_init_reached": true,
+          "returned": 0
+        },
+        {
+          "initial": 17185,
+          "forced_readback": null,
+          "final_register": 17185,
+          "later_init_reached": true,
+          "returned": 0
+        }
+      ]
+    },
+    "v08": {
+      "table_selections": [
+        356,
+        444,
+        460,
+        2536,
+        2734,
+        2770,
+        2806,
+        2842
+      ],
+      "core0_body_sha256": "04170b88f1ff9a401a8577b268deb84b3fb2d7e8ae81b61fd2355f1dd6040795",
+      "cases": [
+        {
+          "initial": 0,
+          "forced_readback": null,
+          "final_register": 17185,
+          "later_init_reached": true,
+          "returned": 0
+        },
+        {
+          "initial": 0,
+          "forced_readback": 0,
+          "final_register": 0,
+          "later_init_reached": true,
+          "returned": 0
+        },
+        {
+          "initial": 4369,
+          "forced_readback": null,
+          "final_register": 17185,
+          "later_init_reached": true,
+          "returned": 0
+        },
+        {
+          "initial": 4369,
+          "forced_readback": 0,
+          "final_register": 0,
+          "later_init_reached": true,
+          "returned": 0
+        },
+        {
+          "initial": 17185,
+          "forced_readback": null,
+          "final_register": 17185,
+          "later_init_reached": true,
+          "returned": 0
+        },
+        {
+          "initial": 17185,
+          "forced_readback": 0,
+          "final_register": 0,
+          "later_init_reached": true,
+          "returned": 0
+        }
+      ]
+    }
+  },
+  "observed_register": "0x1ec0c19c",
+  "write_value": "0x4321",
+  "hart_csr_modeled": true,
+  "initialization_helpers_modeled": true,
+  "register_modeled": true,
+  "full_boot_executed": false,
+  "all_harts_ready_verified": false,
+  "hardware": false
+}

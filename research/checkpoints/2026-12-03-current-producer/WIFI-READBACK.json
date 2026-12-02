@@ -1,0 +1,91 @@
+{
+  "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+  "hostapd_common": {
+    "receipt_sha256": "1b6c0cb287c0fba6fc15467ab3a7c46d296e5098bd37709fb58a06bf26aaabef",
+    "tree": "a6cf2254c5c56b5d25df1ebb2e041eff7eeabee3",
+    "recipe_sha256": "19ea52becf06cea83de2bac198e739cb3fa7d871f82e01b97ba7fd1d6f394463",
+    "install_sha256": "873aedb10ab09b98175243702123fc78e175b81d7210c4d0c2563a014294bdd2",
+    "release_rootfs_sha256": "c2c0c7c3d292669489884f4a76abe908c4cb34659e3326b76daf3f18105b1152",
+    "files": {
+      "dhcp-get-server.sh": {
+        "path": "lib/netifd/dhcp-get-server.sh",
+        "mode": 493,
+        "sha256": "9e23eb5c5aa5a2ce6c07d1c432a4bc05e99356970554a50ca9783094b587c166"
+      },
+      "wpad.init": {
+        "path": "etc/init.d/wpad",
+        "mode": 493,
+        "sha256": "b6679419287fa73cfbf808a5330ee329a246af17efbb5d9ab31a1647743d3855"
+      },
+      "wpad_acl.json": {
+        "path": "usr/share/acl.d/wpad_acl.json",
+        "mode": 420,
+        "sha256": "04fe5a758a5a1ecf92359b0d95c099548ee977649d8c60f49e7ca5c2d5bfa020"
+      },
+      "wpad.json": {
+        "path": "etc/capabilities/wpad.json",
+        "mode": 420,
+        "sha256": "8abee2b7faa6bd6c71779c74ac6901fe6c265d56d4889d810822b5cabb1369cd"
+      }
+    },
+    "identity": "hostapd-common",
+    "version": "2026.08.07~831364bf-r10",
+    "arch": "aarch64_cortex-a53",
+    "depends": [
+      "libc"
+    ],
+    "apk_sha256": "21e1d10a0acce25f2c64d07e955079fae4383f4c027fc5e0a2e984e5e71d0f3e",
+    "post_install_sha256": "d46d31de7aa240601fab80bbad5d7d8f65cf5823b9c9fab0caf1210203074682",
+    "missing_input_rejected": true,
+    "scripts_executed": false,
+    "daemon_built": false,
+    "world": false,
+    "hardware": false
+  },
+  "wifi_scripts": {
+    "receipt_sha256": "8da5cc0fbe779600d784e7dcda442e4dac132bcb54172d6d3b30db46c0cc66e1",
+    "archive_sha256": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+    "predecessor_apk_sha256": "cbcd59140dbb4283f8a67e2b18880d6cec7bcd561811c414d059d5d102176dc4",
+    "same_archive": true,
+    "recipe_sha256": "ed80e6cd4b5722d07446a4a62823e11c45289e15ce897514dc4dd8fda0147e1d",
+    "version": "1.0-r5",
+    "dependencies": [
+      "libc",
+      "netifd",
+      "ucode",
+      "ucode-mod-digest",
+      "ucode-mod-nl80211",
+      "ucode-mod-rtnl",
+      "ucode-mod-ubus",
+      "ucode-mod-uci",
+      "ucode-mod-uloop"
+    ],
+    "files": 34,
+    "project_paths": {
+      "lib/netifd/wireless.uc": "9e23a875daedabad9343500671bea955d02f734677b04695bba21ee491959944",
+      "lib/netifd/w1700k-mlo.uc": "e98fe256b00b03144d9a199f5dcdfd4296a98b548691f635b380e49481584796",
+      "lib/netifd/hostapd.sh": "6032caa536ffe3876290741b2e7c285e1f07bad1b6a7b5e6f1e8d9c53cf3c334",
+      "lib/netifd/wireless-device.uc": "90c16deb0c5c3ba6777d93a9deba04e04a511e4160493c39fb747ac9e160c2d1",
+      "lib/wifi/mac80211.uc": "36da7b5286c98b8e82433c3656e2c4f02e12648ba7cb75899ab5546702b2ec1c",
+      "lib/netifd/wireless/mac80211.sh": "21eb1e6c95ddeb4a2639d3fe4ae21700677bd8ebd6ab7378ba2a5f9191f047b1",
+      "usr/share/hostap/wdev.uc": "0242798a85690302951dc69057d6d057105a6eed739c5f9f9f9345791943c213",
+      "usr/share/hostap/common.uc": "c0ff5780ba502d7d5781bad37f0ad8465ad17a5e2e2f25631696faf3adb1aeb5",
+      "usr/share/hostap/wifi-detect.uc": "41480c68a0a18022b55498557a779db6300d064a8cab2f94979271298923731f",
+      "usr/share/ucode/wifi/utils.uc": "02f22e89ae568259b1c935f9f7d1ab785cd20f1688a383388cf7262d682e279a",
+      "usr/share/ucode/wifi/mld-config.uc": "16db8c275cd64607845ae9b7a6093d05e260dcad5266e3cd8b61d8918d1df1f2",
+      "usr/share/schema/wireless.wifi-iface.json": "a3291ac102b0b97cee5e57f128fc2b9b34b428f052b52f16c849e310b79866d0",
+      "usr/share/schema/wireless.wifi-device.json": "e806d42ac26225369e1d61ffa64e103fbdb42391b2ca5c540fa9e197d0d051d6",
+      "usr/share/ucode/wifi/netifd.uc": "2a5f4c94d186d1be150c4bb8ba308810af41a4930fd1287636de3274595d7af6",
+      "usr/share/ucode/wifi/validate.uc": "2710fca796071133b30abedb28a8615ad0172af2b66a7c47580dde2f804eb4ee",
+      "usr/share/ucode/wifi/common.uc": "b58298dbf7305ad6c920bc935525ffaadf5ba2ecff7b12aed2b9219cf2ae42f0",
+      "usr/share/ucode/wifi/supplicant.uc": "a95113f3ddf4028e7cdcff9460732ef86c332eb8c4dc12930bf01e1edd5e6a55",
+      "usr/share/ucode/wifi/hostapd.uc": "79004ebbb01a637a824806c7254170d55ba7a418bb137f370a305b9b4c2a4a86",
+      "usr/share/ucode/wifi/ap.uc": "b06deab04b9fe8864c0ef0acaab210ee17303aee5d8212b13808c787a0613082",
+      "usr/share/ucode/wifi/iface.uc": "fa9fe210298d207d9b8aaa6133edbb9050fc447d747cdf53ea8435ad48e05aa9"
+    },
+    "recorded_owners_verified": true,
+    "package_scripts_executed": false,
+    "world": false,
+    "hardware": false
+  }
+}

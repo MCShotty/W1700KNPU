@@ -46,3 +46,17 @@ python3 -B linux_reference.py "$PREPARED_LINUX_6_18_64"
 The first two programs use Unicorn RV32, with Capstone decoding the compressed
 caller jump as RV32C; the third uses the host C compiler and no kernel module.
 Duplicate runs produced the same three receipts.
+
+## The v08 boot announcement
+
+The same two images differ in an unrelated startup detail. The
+[core-zero comparison](boot_notice.py) executed both eight-entry hart
+dispatch tables, supplying only the modeled hart-ID CSR. It then ran the
+actual core-zero bodies with the initialization helpers and diagnostic
+logger modeled. [Nine core-zero cases and the selected entries](BOOT-NOTICE.json).
+The v03 body did not access the status register. v08 printed a literal zero,
+wrote `0x4321` to the modeled register, read it back for a diagnostic, and
+proceeded to another initialization call. Returning zero on readback did
+not prevent that call or the normal return. No full boot was run here:
+the flag is an early core-zero milestone, not a verification that all eight
+harts are ready, that the firmware accepts work, or that DMA has stopped.

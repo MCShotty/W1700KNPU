@@ -14,6 +14,8 @@ predecessors after removing debug information. The [kernel and replay
 checkpoints](research/checkpoints/2026-12-03-current-producer/REPORT.md) distinguish that result from a final kernel.
 The [non-OC congestion-marking comparison](research/checkpoints/2026-12-03-rv32-ecn/REPORT.md) explains why we
 keep our checked firmware instead of substituting the carrier's v08 pair.
+The current build recipes also reproduced the checked NPU firmware and Wi-Fi
+scripts APKs, and the four-file `hostapd-common` package passed extraction.
 
 ## Preceding OpenWrt Sync
 

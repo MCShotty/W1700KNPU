@@ -5,7 +5,9 @@
 1. Verify the terminal output of current kernel C, then link the radio and
    qualify the native package producer for `bef7735e`. Its two clean-built
    driver objects passed independent comparisons; that is not a final
-   kernel or a linked radio. Verify the selected
+   kernel or a linked radio. The NPU firmware and Wi-Fi scripts APKs
+   reproduced, and `hostapd-common` passed extraction; the daemon,
+   installed root filesystem and boot remain unqualified. Verify the selected
    world, LuCI payloads and project FIT. The carrier's r38718 FIT is not ours.
 2. Finish and verify the three raw replay transcripts on their original
    lock `82d3f929`. Bind the current producer to the firmware/caller proof

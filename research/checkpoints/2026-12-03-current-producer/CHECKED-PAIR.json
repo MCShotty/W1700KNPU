@@ -1,0 +1,59 @@
+{
+  "reassembly_receipt_sha256": "f4545d4d77867bd7b1ae0dc2057212a8781be6143343a7cef07571ed2bd1fc82",
+  "native_receipt_sha256": "18aeb29a3671184e4fc19a4278019c3a73d6c1bbc9d0614c658899f7b7d1e518",
+  "reassembly": {
+    "format": "w1700k-current-component-reassembly-v1",
+    "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+    "component_manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "current_builder_sources": 274,
+    "checked_vendor_inputs": 2,
+    "component_elfs": 21,
+    "checked_host_files": 2,
+    "hooks": 168,
+    "sections": 50,
+    "code": {
+      "base": 2214592512,
+      "bytes": 1099244,
+      "sha256": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525"
+    },
+    "data": {
+      "base": 1049624576,
+      "bytes": 25728,
+      "sha256": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+    },
+    "rejected": [
+      "carrier",
+      "mixed-code",
+      "mixed-data"
+    ],
+    "full_pair_byte_identical": true,
+    "component_elfs_recompiled": false,
+    "loader_provisioned": false,
+    "world": false,
+    "hardware": false
+  },
+  "native": {
+    "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+    "current_reassembly_sha256": "f4545d4d77867bd7b1ae0dc2057212a8781be6143343a7cef07571ed2bd1fc82",
+    "recipes": {
+      "Makefile": "b72cfd3026d44361d89b548e24b17c4cbd1a40aa52276d0b125d1be8c86732d0",
+      "airoha.mk": "08a315f156ae91df61e8fcf50a2129553eec4178a06241b646217818ae2c777f"
+    },
+    "version": "20261124-r4",
+    "files": {
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+    },
+    "staged_manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "predecessor_apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "same_archive": true,
+    "verified_acl": true,
+    "missing_data_rejected": true,
+    "component_elfs_recompiled": false,
+    "loader_provisioned": false,
+    "world": false,
+    "hardware": false
+  }
+}
