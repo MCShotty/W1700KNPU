@@ -1,0 +1,57 @@
+{
+  "source_lock_sha256": "c2a77adfefb6f8583e2e4701bcff3af3857c5843d55a32d3a9f4699bcbb812e9",
+  "kernel_receipt_sha256": "30d992ab3a63a63e4380e78772722c6cb36993e6a8800576689fd38cd640c62b",
+  "provider_receipt_sha256": "4731c6250c089cd5733d43ba05631afe4062b0968ad9f533dea97db8c6bb84a5",
+  "radio_receipt_sha256": "08ceb60de8c8612f2ca0d1d43a2e6b6d69bf3e34a4c670a4d81125ef5144ce12",
+  "raw_modules": {
+    "airoha_npu": "5ff770b5ac6427e40f44d6e4c1a0226a3cdfb4502288b123813b12275034e92b",
+    "airoha-eth": "de221c7ab0f782cb050c0beb81ea97cab588485f3e912c2011c850e5411c1487",
+    "compat": "ed539fd453043a87aefbd1ba77fe8838c0a2cea0bdac04b8158480aea16ac29f",
+    "cfg80211": "bb9914346764966d10e0b1e3a523ea199cdd4bf60df0eb7bb65676454f1d78a0",
+    "mac80211": "ec81f27e3ae85511f2ade2fe6c67a0e2e11e82674cf7969fba58832e0f10bf3f",
+    "mt76": "07023fcd3352d4bb6d0ca206bfacb723436fb63af10a3c2a5233b3dd6da9b95d",
+    "mt76-connac-lib": "8329423b61f2c81566d2c6828d28cec486a6ac17999b8930592d21489bfb5fb3",
+    "mt7996e": "ff81ee39fd9f6410e053f3775f0daafff13b704842c1a50dd17e242e54b825ec"
+  },
+  "source_scope": {
+    "kernel": {
+      "compared_entries": 97581,
+      "changed": [
+        "drivers/net/ethernet/airoha/airoha_npu.c"
+      ],
+      "parent_stamp": ".prepared_7e6669f1900388e4f0fa152f89b55fe0",
+      "active_stamp": ".prepared_80106f6374fa4ed9b369e220b986bbb4"
+    },
+    "wireless": {
+      "mt76": {
+        "identical_payload_entries": 349,
+        "parent_stamp_key": "520db7f6686d112bb6de6458c1c2e3ad",
+        "active_stamp_key": "7d0e3366082a4a692a8c821b70edf192",
+        "unchanged_config_stamp": "6664517399ebbbc92a37c5bb081b5c53"
+      },
+      "backports": {
+        "identical_payload_entries": 3133,
+        "parent_stamp_key": "6ef0706c2dbbaa481da4edf2b46e7482",
+        "active_stamp_key": "6fe13a3928a227397f213bbdfcc6a77f",
+        "unchanged_config_stamp": "6664517399ebbbc92a37c5bb081b5c53"
+      }
+    }
+  },
+  "linked_wireless_inputs": {
+    "mt76": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 351,
+      "sha256": "76255a06ec54e05cacb40b536b499ab09486e015c4b53cb78423935fd008e34a"
+    },
+    "backports": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 3134,
+      "sha256": "3a7c4999873b624b65fcf8c9b4ab1101e4a30c5f48597c85b9068049a1c4cbfc"
+    }
+  },
+  "imports": 1371,
+  "vermagic": "6.18.64 SMP mod_unload aarch64",
+  "world": false,
+  "image": false,
+  "hardware": false
+}

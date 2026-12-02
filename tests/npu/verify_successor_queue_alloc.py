@@ -42,6 +42,7 @@ class Case:
     borrowed_event: bool = False
     busy: str = ''
     fail_allocation: str = ''
+    count: int = N
 
 
 CASES = (
@@ -105,9 +106,11 @@ def device_mutex(module):
     return mutex
 
 
-def exercise(module, dev_lock, case):
+def exercise(module, dev_lock, case, *, provider=None):
     cpu = cpu_for(module)
     q = DEV + 0x3af8 if case.event_queue else QUEUE
+    n = case.count
+    backing = (DESC, DMA, ENTRY) if provider is None else provider.prepare(cpu)
 
     def write(addr, width, number):
         cpu.mem_write(addr, number.to_bytes(width, 'little'))
@@ -125,7 +128,7 @@ def exercise(module, dev_lock, case):
     write(q + 0x30, 4, 7)
     if case.busy:
         write(q + (0x20 if case.busy == 'desc' else 0x10), 8, DESC if case.busy == 'desc' else ENTRY)
-    for index, value in enumerate((DEV, q, 0, N, 2048, 0)):
+    for index, value in enumerate((DEV, q, 0, n, 2048, 0)):
         cpu.reg_write(REGS[index], value)
     locks, acquired, calls, widths = {dev_lock}, [], [], []
     provider_event = None
@@ -133,6 +136,8 @@ def exercise(module, dev_lock, case):
 
     def hook(_, pc, insn_bytes, __):
         nonlocal at_pool, provider_event
+        if provider is not None and provider.module.contains(pc):
+            return provider.step(cpu, pc, locks, dev_lock)
         require(insn_bytes == 4 and module.contains(pc), 'Execution left selected linked bodies')
         name = module.calls.get(pc)
         if name is None:
@@ -157,23 +162,26 @@ def exercise(module, dev_lock, case):
             locks.remove(args[0])
         elif name == PROVIDER:
             require(locks == {dev_lock, DEV + 0x6968} and
-                    args[:7] == [NPU, CLIENT, DMA_DEV, N, case.width, 40, int(case.borrowed_event)],
+                    args[:7] == [NPU, CLIENT, DMA_DEV, n, case.width, 40, int(case.borrowed_event)],
                     'Wrong provider owner, geometry or RX-event classification')
             provider_event = bool(args[6])
             require(STACK <= args[7] <= STACK + 0xffff - 24, 'Provider result is not the stack record')
+            if provider is not None:
+                provider.enter(cpu, pc)
+                return
             if case.reply == 0:
                 cpu.mem_write(args[7], struct.pack('<QQQ', DESC, DMA, ENTRY))
             result = case.reply
         elif name == 'dmam_alloc_attrs':
             require(case.managed and locks == {dev_lock} and
-                    args[:3] == [DMA_DEV, N * case.width, q + 0x68], 'Unexpected managed descriptor allocation')
+                    args[:3] == [DMA_DEV, n * case.width, q + 0x68], 'Unexpected managed descriptor allocation')
             if case.fail_allocation != 'desc':
-                write(args[2], 8, DMA)
-                result = DESC
+                write(args[2], 8, backing[1])
+                result = backing[0]
         elif name == 'devm_kmalloc':
-            require(case.managed and locks == {dev_lock} and args[:2] == [CLIENT, N * 40],
+            require(case.managed and locks == {dev_lock} and args[:2] == [CLIENT, n * 40],
                     'Wrong managed queue entry allocation')
-            result = 0 if case.fail_allocation == 'entry' else ENTRY
+            result = 0 if case.fail_allocation == 'entry' else backing[2]
         elif name == 'mt76_create_page_pool':
             require(args[:2] == [DEV, q] and locks == {dev_lock}, 'Unexpected page-pool boundary')
             at_pool = True
@@ -187,7 +195,8 @@ def exercise(module, dev_lock, case):
         cpu.reg_write(arm.UC_ARM64_REG_PC, pc + 4)
 
     cpu.hook_add(UC_HOOK_CODE, hook)
-    cpu.emu_start(module.functions[ALLOC][0], END, timeout=200000, count=512)
+    cpu.emu_start(module.functions[ALLOC][0], END, timeout=2000000 if provider else 200000,
+                  count=16384 if provider else 512)
     require(locks == {dev_lock} and len(acquired) == int(not case.busy), 'Unbalanced lock or busy-path lookup')
     require(widths == ([] if case.busy else [case.width]), 'Wrong number of linked owner-helper entries')
     require(calls.count(PROVIDER) == int(not case.busy and case.attached and not case.closing),
@@ -197,27 +206,32 @@ def exercise(module, dev_lock, case):
             'Wrong number of managed allocations')
     count = read(q + 0x30, 4)
     if case.error is None:
-        require(at_pool and count == N and (read(q + 0x20, 8), read(q + 0x68, 8), read(q + 0x10, 8)) ==
-                (DESC, DMA, ENTRY), 'Allocation did not deliver the expected queue storage')
+        require(at_pool and count == n and (read(q + 0x20, 8), read(q + 0x68, 8), read(q + 0x10, 8)) ==
+                backing, 'Allocation did not deliver the expected queue storage')
     else:
         returned = struct.unpack('<i', struct.pack('<I', cpu.reg_read(REGS[0]) & 0xffffffff))[0]
         require(not at_pool and cpu.reg_read(arm.UC_ARM64_REG_PC) == END and returned == case.error and
                 count == (7 if case.busy else 0), 'Wrong allocation error or descriptor count')
         require(cpu.reg_read(arm.UC_ARM64_REG_SP) == STACK + 0xf000, 'Unbalanced stack on allocator return')
+    if provider is not None:
+        provider.observe(cpu, q)
     return dict(name=case.name, descriptor_bytes=widths[0] if widths else None, returned_errno=case.error,
                 next_page_pool=at_pool, provider_calls=calls.count(PROVIDER), provider_borrowed_event=provider_event,
                 managed_descriptor_calls=calls.count('dmam_alloc_attrs'), managed_entry_calls=calls.count('devm_kmalloc'),
                 ndesc_after=count)
 
 
+def bound_module(authority, checked, filename, base, functions):
+    paths = [name for name in checked['artifacts'] if Path(name).name == filename]
+    require(len(paths) == 1, f'Expected one linked {filename}')
+    name = paths[0]
+    return Module(path_under(authority, name), base, functions, checked['artifacts'][name])
+
+
 def verify(authority, contract_pin, producer, producer_pin):
     contract, _, lock = sources.verify_authority(authority, contract_pin)
     checked = sources.verify_producer(authority, contract, contract_pin, producer, producer_pin)
-    paths = [name for name in checked['artifacts'] if Path(name).name == 'mt76.ko']
-    require(len(paths) == 1, 'Expected one linked mt76 core')
-    name = paths[0]
-    h = checked['artifacts'][name]
-    module = Module(path_under(authority, name), CORE, (ALLOC, OWNER), h)
+    module = bound_module(authority, checked, 'mt76.ko', CORE, (ALLOC, OWNER))
     mutex = device_mutex(module)
     rows = [exercise(module, mutex, case) for case in CASES]
     # Each deliberately wrong expectation must fail at its own guard on the same binary.
@@ -235,7 +249,7 @@ def verify(authority, contract_pin, producer, producer_pin):
         else:
             raise ValueError(f'False expectation accepted: {case.name}')
     return dict(kernel=lock['kernel'], source_contract_sha256=contract_pin, producer_sha256=producer_pin,
-                module_sha256=h, caller_device_mutex_offset=mutex - DEV, allocation_mutex_offset=0x6968,
+                module_sha256=module.sha256, caller_device_mutex_offset=mutex - DEV, allocation_mutex_offset=0x6968,
                 observed_descriptor_bytes=sorted({row['descriptor_bytes'] for row in rows if row['descriptor_bytes']}),
                 cases=rows, rejected_expectations=negative, provider_and_kernel_allocations_modeled=True, full_queue_setup=False,
                 physical_retirement=False, board_contact=False)

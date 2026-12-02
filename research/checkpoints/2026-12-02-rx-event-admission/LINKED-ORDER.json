@@ -1,0 +1,28 @@
+{
+  "before": {
+    "sha256": "79d6588a6e5dfb77e3e22f571ef3c18595ccdae3e0c12c64a47bf16fdbd2039a",
+    "symbol": "airoha_npu_wlan_alloc_queue_mem",
+    "function_bytes": 736,
+    "bind": "airoha_npu_wlan_alloc_rx_event_session",
+    "bind_offset": 260,
+    "entry_call_offsets": [
+      464,
+      620
+    ],
+    "entry_dominates_bind": false,
+    "checked_null_entry_and_bind_failure": false
+  },
+  "after": {
+    "sha256": "5ff770b5ac6427e40f44d6e4c1a0226a3cdfb4502288b123813b12275034e92b",
+    "symbol": "airoha_npu_wlan_alloc_queue_mem",
+    "function_bytes": 704,
+    "bind": "airoha_npu_bind_rx_event_locked",
+    "bind_offset": 468,
+    "entry_call_offsets": [
+      424
+    ],
+    "entry_dominates_bind": true,
+    "checked_null_entry_and_bind_failure": true
+  },
+  "static_only": true
+}

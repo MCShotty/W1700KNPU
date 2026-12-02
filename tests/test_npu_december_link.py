@@ -1,5 +1,6 @@
 """Acceptance and refusal cases for the cross-kernel module link checkpoint."""
 import json
+import hashlib
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -75,6 +76,24 @@ class Exports(unittest.TestCase):
 
 
 class Parent(unittest.TestCase):
+    def test_explicit_historical_lock_must_match_the_input_pin(self):
+        archived = b'{"kernel":"6.18.64"}'
+        pin = hashlib.sha256(archived).hexdigest()
+        commit = 'a' * 40
+        with TemporaryDirectory() as td, patch.object(wifi, 'ROOT', Path(td)), \
+                patch.object(wifi.subprocess, 'check_output', return_value=archived) as git:
+            (Path(td) / 'firmware').mkdir()
+            (Path(td) / 'firmware/source-lock.json').write_text('{"kernel":"newer"}')
+            with self.assertRaisesRegex(ValueError, 'source lock'):
+                wifi.bound_lock(pin)
+            with self.assertRaisesRegex(ValueError, 'immutable'):
+                wifi.bound_lock(pin, 'main')
+            git.assert_not_called()
+            self.assertEqual(wifi.bound_lock(pin, commit), {'kernel':'6.18.64'})
+            git.assert_called_once_with(['git', '-C', Path(td), 'show', commit + ':firmware/source-lock.json'])
+            with self.assertRaisesRegex(ValueError, 'source lock'):
+                wifi.bound_lock('0' * 64, commit)
+
     def test_requires_actual_kernel_bytes_not_just_matching_label(self):
         with TemporaryDirectory() as td, patch.object(wifi, 'ROOT', Path(td)), \
                 patch.object(wifi.link, 'SCRATCH', Path(td) / 'scratch'):

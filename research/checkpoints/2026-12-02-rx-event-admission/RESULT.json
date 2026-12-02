@@ -1,0 +1,94 @@
+{
+  "source_lock_sha256": "c2a77adfefb6f8583e2e4701bcff3af3857c5843d55a32d3a9f4699bcbb812e9",
+  "kernel_inputs_sha256": "ca438d4731b64b24e15f0f754f2f934477789a27dc0777352e2063fe687ea447",
+  "kernel_result_sha256": "30d992ab3a63a63e4380e78772722c6cb36993e6a8800576689fd38cd640c62b",
+  "kernel_outputs": {
+    "vmlinux": "f8dd1c926b44c151fdd7964e06d522f40bb3e0b9bea3c614d557352133e54575",
+    "Module.symvers": "82121770c54e5a59baf9290a3c2dc2cec93e268f731f45fd6baf8505209401e3",
+    "modules.order": "20cf8d3cc5e009f40c1aa10f08fda1731269dce339857690b3c330b29f039203",
+    "drivers/net/ethernet/airoha/airoha_npu.ko": "79d6588a6e5dfb77e3e22f571ef3c18595ccdae3e0c12c64a47bf16fdbd2039a",
+    "drivers/net/ethernet/airoha/airoha-eth.ko": "de221c7ab0f782cb050c0beb81ea97cab588485f3e912c2011c850e5411c1487"
+  },
+  "kernel_exports": 8582,
+  "provider": {
+    "result_sha256": "4731c6250c089cd5733d43ba05631afe4062b0968ad9f533dea97db8c6bb84a5",
+    "patch_sha256": "7ba9e7bd5abe193eb7285c91936e29c146480988201fdb92ed3c634c8c3f535c",
+    "postimage_sha256": "44a71bbe0bbcc6cd5fbb2c412ef746f53a5475a95b8ab789060045ec425b6f66",
+    "object_sha256": "6c04b6da604f85c155743c12655b2b47298a50b7a0db07a027b92b601fd76012",
+    "module": {
+      "sha256": "5ff770b5ac6427e40f44d6e4c1a0226a3cdfb4502288b123813b12275034e92b",
+      "bytes": 407296,
+      "vermagic": "6.18.64 SMP mod_unload aarch64",
+      "imports": 80,
+      "exports": [
+        "airoha_npu_get",
+        "airoha_npu_put",
+        "airoha_npu_wlan_alloc_queue_mem",
+        "airoha_npu_wlan_control",
+        "airoha_npu_wlan_uses_checked_dma"
+      ]
+    },
+    "originals_rechecked": true
+  },
+  "source_comparison": {
+    "kernel": {
+      "compared_entries": 97581,
+      "changed": [
+        "drivers/net/ethernet/airoha/airoha_npu.c"
+      ],
+      "parent_stamp": ".prepared_7e6669f1900388e4f0fa152f89b55fe0",
+      "active_stamp": ".prepared_80106f6374fa4ed9b369e220b986bbb4"
+    },
+    "wireless": {
+      "mt76": {
+        "identical_payload_entries": 349,
+        "parent_stamp_key": "520db7f6686d112bb6de6458c1c2e3ad",
+        "active_stamp_key": "7d0e3366082a4a692a8c821b70edf192",
+        "unchanged_config_stamp": "6664517399ebbbc92a37c5bb081b5c53"
+      },
+      "backports": {
+        "identical_payload_entries": 3133,
+        "parent_stamp_key": "6ef0706c2dbbaa481da4edf2b46e7482",
+        "active_stamp_key": "6fe13a3928a227397f213bbdfcc6a77f",
+        "unchanged_config_stamp": "6664517399ebbbc92a37c5bb081b5c53"
+      }
+    }
+  },
+  "source_export": [
+    {
+      "component": "openwrt",
+      "base": "caf59bcc0cd39db78a237f8822b8396a2a119b17",
+      "tracked_patched_tree": "11499dc19ca81de5ea01043790098cd985cb9c7b",
+      "changed_files_verified": 102,
+      "passed": true
+    },
+    {
+      "component": "luci",
+      "base": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+      "tracked_patched_tree": "0d784f90a9ad1021a671f20b442fe5d60b7510da",
+      "changed_files_verified": 5,
+      "passed": true
+    }
+  ],
+  "package_install": {
+    "source_lock_sha256": "c2a77adfefb6f8583e2e4701bcff3af3857c5843d55a32d3a9f4699bcbb812e9",
+    "manifest_sha256": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "input_files": 276,
+    "host_files": 2,
+    "hooks": 168,
+    "components": 21,
+    "installed": {
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+    },
+    "rejected_missing_data": true,
+    "rebuilt_pair": false,
+    "apk_built": false,
+    "image": false,
+    "hardware": false
+  },
+  "world": false,
+  "fit": false,
+  "board": false
+}

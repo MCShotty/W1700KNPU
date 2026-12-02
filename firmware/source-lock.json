@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261202",
+  "build_directory": ".build/openwrt-ubi2-20261202-rxq",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "component_sources": [
     {
@@ -791,6 +791,11 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/airoha/patches-6.18/9999-w1700k-rx-event-admission.patch",
+        "sha256": "7ba9e7bd5abe193eb7285c91936e29c146480988201fdb92ed3c634c8c3f535c"
+      },
+      {
+        "mode": "0o644",
         "path": "version",
         "sha256": "0ac14634dd9c61b5522ee3e6bf7c98be780a4a87724d1de55dd5c9b365fd6773"
       }
@@ -799,7 +804,7 @@
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261202-checked-npu",
+  "snapshot": "ubi2-20261202-checked-npu-rxq",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

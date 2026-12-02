@@ -1,0 +1,231 @@
+Subject: [PATCH] net: airoha: admit checked queue storage before RX-event bind
+
+An RX-event bind publishes DMA backing to firmware. Check the ledger and
+allocate its CPU entry before the bind, in the same session critical
+section as recording the queue. A pre-publication queue admission failure
+can then retry without an orphaned bind. Keep the existing hold/close
+behavior for errors after DMA setup has begun.
+
+diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+index 2f653637ee5c48d76e832291bfca51c8cee7d468..7a82c986f15926ae20ddb2a87787ed42e3c896e6 100644
+--- a/drivers/net/ethernet/airoha/airoha_npu.c
++++ b/drivers/net/ethernet/airoha/airoha_npu.c
+@@ -1639,7 +1639,7 @@ static bool airoha_npu_wlan_rx_event_valid(struct airoha_npu_priv *priv)
+ 	u32 bytes = life->rx_event.bytes;
+ 	unsigned int i;
+
+-	if (!life->rx_event.buf || bytes != 512 * 16 || !addr ||
++	if (!life->rx_event.buf || bytes != NPU_COLD_RX_EVENT_BYTES || !addr ||
+ 	    upper_32_bits(addr) || !IS_ALIGNED(addr, 16) || addr >= 0xc0000000ULL ||
+ 	    bytes > 0xc0000000ULL - addr || bytes > 0x40000000ULL - base ||
+ 	    (base < bar + life->endpoint_bytes && bar < base + bytes))
+@@ -1669,13 +1669,33 @@ static bool airoha_npu_wlan_rx_event_valid(struct airoha_npu_priv *priv)
+ 	return true;
+ }
+
+-static int airoha_npu_wlan_alloc_rx_event_session(struct airoha_npu *npu,
+-						  struct device *endpoint,
+-						  struct device *dma_dev,
+-						  u32 count, u32 stride,
+-						  void **buf, dma_addr_t *addr)
++static int airoha_npu_rx_event_ready_locked(struct airoha_npu_priv *priv,
++					    struct device *endpoint, struct device *dma_dev,
++					    unsigned int count, size_t stride)
++{
++	struct airoha_npu_dma_lifetime *life = priv->dma_lifetime;
++
++	lockdep_assert_held(&priv->wlan_session_lock);
++	if (!endpoint || !dma_dev || count != NPU_COLD_RX_EVENT_COUNT ||
++	    stride != NPU_COLD_RX_EVENT_STRIDE)
++		return -EINVAL;
++	if (priv->wlan_session_error)
++		return priv->wlan_session_error;
++	if (dma_dev != priv->npu.dev)
++		return -EINVAL;
++	if (!life || life->dev != dma_dev || !life->exposed ||
++	    !life->endpoint_bound || life->endpoint != endpoint || !priv->native_published ||
++	    life->rx_attempted || life->rx_published || life->rx_serial ||
++	    life->rx_event.buf || life->rx_event.addr || life->rx_event.bytes ||
++	    life->tx_attempted || life->tx_published)
++		return -EBUSY;
++	return 0;
++}
++
++static int airoha_npu_bind_rx_event_locked(struct airoha_npu_priv *priv,
++					   struct device *endpoint, struct device *dma_dev,
++					   void **buf, dma_addr_t *addr)
+ {
+-	struct airoha_npu_priv *priv = container_of(npu, struct airoha_npu_priv, npu);
+ 	struct airoha_npu_dma_lifetime *life = priv->dma_lifetime;
+ 	struct npu_linux_control_snapshot snapshot;
+ 	u32 plan[NPU_EN7581_7996_PLAN_REGIONS][2];
+@@ -1688,30 +1708,9 @@ static int airoha_npu_wlan_alloc_rx_event_session(struct airoha_npu *npu,
+ 	void *allocated;
+ 	dma_addr_t allocated_addr;
+ 	unsigned int i, round;
+-	int err = 0;
++	int err;
+
+-	if (!priv->checked_pair)
+-		return -EOPNOTSUPP;
+-	if (!endpoint || !dma_dev || count != 512 || stride != 16 ||
+-	    !buf || !addr)
+-		return -EINVAL;
+-	mutex_lock(&priv->wlan_session_lock);
+-	if (priv->wlan_session_error) {
+-		err = priv->wlan_session_error;
+-		goto unlock;
+-	}
+-	if (dma_dev != npu->dev) {
+-		err = -EINVAL;
+-		goto unlock;
+-	}
+-	if (!life || life->dev != dma_dev || !life->exposed ||
+-	    !life->endpoint_bound || life->endpoint != endpoint || !priv->native_published ||
+-	    life->rx_attempted || life->rx_published || life->rx_serial ||
+-	    life->rx_event.buf || life->rx_event.addr || life->rx_event.bytes ||
+-	    life->tx_attempted || life->tx_published) {
+-		err = -EBUSY;
+-		goto unlock;
+-	}
++	lockdep_assert_held(&priv->wlan_session_lock);
+ 	err = airoha_npu_wlan_session_snapshot(priv, true);
+ 	if (err)
+ 		goto hold;
+@@ -1740,7 +1739,7 @@ static int airoha_npu_wlan_alloc_rx_event_session(struct airoha_npu *npu,
+ 	}
+ 	/* Retain the real queue backing before any caller can program its address. */
+ 	life->rx_attempted = true;
+-	life->rx_event.bytes = count * stride;
++	life->rx_event.bytes = NPU_COLD_RX_EVENT_BYTES;
+ 	life->rx_event.buf = dma_alloc_coherent(dma_dev, life->rx_event.bytes,
+ 						&life->rx_event.addr, GFP_KERNEL);
+ 	if (!life->rx_event.buf) {
+@@ -1761,8 +1760,9 @@ static int airoha_npu_wlan_alloc_rx_event_session(struct airoha_npu *npu,
+ 		if (err)
+ 			goto hold;
+ 		npu_linux_control_snapshot(&priv->wlan_control, &snapshot);
+-		if (priv->dma_lifetime != life || life->dev != dma_dev || npu->dev != dma_dev ||
+-		    !life->exposed || !life->endpoint_bound || life->endpoint != endpoint ||
++		if (priv->dma_lifetime != life || life->dev != dma_dev ||
++		    priv->npu.dev != dma_dev || !life->exposed ||
++		    !life->endpoint_bound || life->endpoint != endpoint ||
+ 		    !priv->native_published || !life->rx_attempted ||
+ 		    life->rx_published || life->rx_serial ||
+ 		    life->tx_attempted || life->tx_published ||
+@@ -1808,11 +1808,30 @@ static int airoha_npu_wlan_alloc_rx_event_session(struct airoha_npu *npu,
+ 	life->rx_published = true;
+ 	*buf = allocated;
+ 	*addr = allocated_addr;
+-	goto unlock;
++	return 0;
+ hold:
+ 	priv->wlan_session_error = err;
+ 	npu_linux_control_close(&priv->wlan_control);
+-unlock:
++	return err;
++}
++
++static int airoha_npu_wlan_alloc_rx_event_session(struct airoha_npu *npu,
++						  struct device *endpoint,
++						  struct device *dma_dev,
++						  u32 count, u32 stride,
++						  void **buf, dma_addr_t *addr)
++{
++	struct airoha_npu_priv *priv = container_of(npu, struct airoha_npu_priv, npu);
++	int err;
++
++	if (!priv->checked_pair)
++		return -EOPNOTSUPP;
++	if (!buf || !addr)
++		return -EINVAL;
++	mutex_lock(&priv->wlan_session_lock);
++	err = airoha_npu_rx_event_ready_locked(priv, endpoint, dma_dev, count, stride);
++	if (!err)
++		err = airoha_npu_bind_rx_event_locked(priv, endpoint, dma_dev, buf, addr);
+ 	mutex_unlock(&priv->wlan_session_lock);
+ 	return err;
+ }
+@@ -1846,50 +1865,46 @@ int airoha_npu_wlan_alloc_queue_mem(struct airoha_npu *npu, struct device *endpo
+ 	if (bytes > NPU_WLAN_MAX_QUEUE_BYTES)
+ 		return -ENOSPC;
+
+-	if (rx_event) {
+-		err = airoha_npu_wlan_alloc_rx_event_session(npu, endpoint, dma_dev,
+-							     count, desc_size, &mem.desc,
+-							     &mem.dma_addr);
+-		if (err)
+-			return err;
+-	}
+-
+ 	mutex_lock(&priv->wlan_session_lock);
+ 	life = priv->dma_lifetime;
+-	err = priv->wlan_session_error;
+-	if (err)
+-		goto unlock;
+-	if (!life || !life->exposed || !life->endpoint_bound ||
+-	    life->endpoint != endpoint || life->dev != dma_dev ||
+-	    life->dev != npu->dev || life->boot_identity != priv->boot_identity) {
+-		err = -ENODEV;
+-		goto unlock;
++	if (rx_event) {
++		err = airoha_npu_rx_event_ready_locked(priv, endpoint, dma_dev, count, desc_size);
++		if (err)
++			goto unlock;
++	} else {
++		err = priv->wlan_session_error;
++		if (err)
++			goto unlock;
++		if (!life || !life->exposed || !life->endpoint_bound ||
++		    life->endpoint != endpoint || life->dev != dma_dev ||
++		    life->dev != npu->dev || life->boot_identity != priv->boot_identity) {
++			err = -ENODEV;
++			goto unlock;
++		}
+ 	}
+ 	if (life->queue_mem_count >= ARRAY_SIZE(life->queue_mem) ||
+ 	    bytes > NPU_WLAN_MAX_QUEUE_BYTES - life->queue_mem_bytes) {
+ 		err = -ENOSPC;
+ 		goto unlock;
+ 	}
+-	if (rx_event && (!life->rx_published || !mem.desc ||
+-			 life->rx_event.buf != mem.desc ||
+-			 life->rx_event.addr != mem.dma_addr ||
+-			 life->rx_event.bytes != desc_bytes)) {
+-		err = -EPROTO;
+-		goto unlock;
+-	}
+
++	/* Reserve the host bookkeeping before publishing any RX-event address. */
+ 	mem.entry = kvzalloc(entry_bytes, GFP_KERNEL);
+ 	if (!mem.entry) {
+ 		err = -ENOMEM;
+ 		goto unlock;
+ 	}
+-	if (!rx_event) {
++	if (rx_event) {
++		err = airoha_npu_bind_rx_event_locked(priv, endpoint, dma_dev,
++						      &mem.desc, &mem.dma_addr);
++		if (err)
++			goto free_entry;
++	} else {
+ 		mem.desc = dma_alloc_coherent(dma_dev, desc_bytes, &mem.dma_addr,
+ 					      GFP_KERNEL);
+ 		if (!mem.desc) {
+-			kvfree(mem.entry);
+ 			err = -ENOMEM;
+-			goto unlock;
++			goto free_entry;
+ 		}
+ 	}
+
+@@ -1902,6 +1917,9 @@ int airoha_npu_wlan_alloc_queue_mem(struct airoha_npu *npu, struct device *endpo
+ 		};
+ 	life->queue_mem_bytes += bytes;
+ 	*out = mem;
++	goto unlock;
++free_entry:
++	kvfree(mem.entry);
+ unlock:
+ 	mutex_unlock(&priv->wlan_session_lock);
+ 	return err;
