@@ -15,6 +15,9 @@ The [selected world build](research/checkpoints/2026-12-03-selected-world/REPORT
 has its own clean source tree, checked firmware and 123 hash-verified
 download inputs. The r38719 kernel, radio and 38-package kmod producer
 finished separately; those binaries are not inputs to the new world.
+All three [r38721 raw startup profiles](research/checkpoints/2026-12-03-r38721-runtime/REPORT.md)
+adopted the actual Linux-published bytes, parked all eight harts and
+passed the first interleaved MT7996 buffer publication under emulation.
 
 ## Previous Source
 

@@ -1,0 +1,115 @@
+{
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "linux_publication_sha256": "3fca3d53181c72afe7b1b7a23216aa4b2637a4c4137d1a3e536fae7bce2e4050",
+  "loader_cases": 60,
+  "loader_nominal": {
+    "result": 0,
+    "requests": 2,
+    "copies": 2,
+    "random_calls": 1,
+    "io_writes": 14,
+    "io_reads": 19,
+    "exposed": true,
+    "module_pins": 1,
+    "published": true,
+    "checked_pair": true,
+    "name": "nominal"
+  },
+  "publication": {
+    "CODE-copied.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+    "DATA-published.bin": "057576b4c3bb1f11a1ca740abc6adcd31f992146fa5fd839609edaebd3bd1241"
+  },
+  "loader_negative_controls": [
+    "omit-code-digest",
+    "omit-data-digest",
+    "allow-seeded-session",
+    "fixed-runtime-identity",
+    "omit-plan-writes",
+    "approve-plan-readback",
+    "omit-exposure-latch",
+    "allow-second-load"
+  ],
+  "raw_generic_boot": "original wall timeout; not a pass",
+  "board_dtb_sha256": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+  "caller_sha256": "7cc708652bfdc3d4a2f103c910aa27718b6eeb9cd46b8a8c8c4790acf981cef6",
+  "caller_sources": {
+    "mt7996/init.c": "996e02c46e162e3c0c17c5db586b4ddfb65edbb12e76bb4e39d31ecf49b74512",
+    "mt7996/mt7996.h": "507f511833eeafcb0e45235d504b02cb56cb81069fe77b101b805039f8fe94cc",
+    "mt76.h": "6c651b91b88aa660015837e6092067d0ef9730e456ebc6f1d3784e727cf90622"
+  },
+  "caller_fragments": {
+    "caller-geometry.inc": "0ab641ecf3bc139b6a2702fa56df929ca512c3dcde0ff09bf9d7ac36fc7725fc",
+    "caller-members.inc": "e0d132e4dfd11458aca957858242ac21c9feeb7998f267f37ef3004a80a6c5d3",
+    "caller-production.inc": "fe2616e1af05aa4fdad37920119cf1c8ae88fe0d0d516d7e8049fae368c6caa1"
+  },
+  "profiles": [
+    {
+      "profile": 0,
+      "frames": 270,
+      "trace_sha256": "822776b4e79f63d022d327250ec40524436e127b05a329a26edf9927cab948b6",
+      "native": {
+        "rc": 0,
+        "enrolled": 139,
+        "published": 129,
+        "first_publish_sequence": 26,
+        "allocated_at_first": 3,
+        "hardware_calls": 1,
+        "dma_init_calls": 1,
+        "frames": 270
+      },
+      "controls": 6
+    },
+    {
+      "profile": 1,
+      "frames": 270,
+      "trace_sha256": "184aa23885e83526722a26d27e9a6464b0945dbb99ef4a3a3a716aa0c41abbd7",
+      "native": {
+        "rc": 0,
+        "enrolled": 139,
+        "published": 129,
+        "first_publish_sequence": 24,
+        "allocated_at_first": 1,
+        "hardware_calls": 1,
+        "dma_init_calls": 1,
+        "frames": 270
+      },
+      "controls": 6
+    },
+    {
+      "profile": 2,
+      "frames": 268,
+      "trace_sha256": "7fd9092093b9696054ee24e6c45e5e6a3a54126f106750b443ba61c55642a795",
+      "native": {
+        "rc": 0,
+        "enrolled": 137,
+        "published": 129,
+        "first_publish_sequence": 24,
+        "allocated_at_first": 1,
+        "hardware_calls": 1,
+        "dma_init_calls": 1,
+        "frames": 268
+      },
+      "controls": 6
+    }
+  ],
+  "host_reference_sha256": "e15f95e7dbc6a56a7b94f68024fa9315d448ac92aaf49db2e3cfffc1ae1915ac",
+  "host_reference_operations": 19261,
+  "host_oracle_sha256": "dc438c359735cbf01e2980690ecfac6dc648e4aea9f7a37b8e90274def67d771",
+  "regenerated_reference_executes_guest": false,
+  "firmware_apk": {
+    "archive": "archive/out/packages/aarch64_cortex-a53/base/airoha-en7581-mt7996-npu-firmware-20261124-r4.apk",
+    "sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+    "identical_to_previous": true,
+    "recipe_sha256": "08a315f156ae91df61e8fcf50a2129553eec4178a06241b646217818ae2c777f",
+    "files": {
+      "w1700k-npu-pair.json": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+      "en7581_MT7996_npu_rv32.bin": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "en7581_MT7996_npu_data.bin": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512"
+    },
+    "version": "20261124-r4",
+    "checked_acl": true,
+    "missing_data_rejected": true
+  },
+  "hardware": false,
+  "world_modules_bound": false
+}

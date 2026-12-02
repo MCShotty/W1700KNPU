@@ -1,0 +1,39 @@
+{
+  "unit": "w1700k-e5a5-world-a.service",
+  "windows_hold": "W1700K-E5A5-World-A-20261203",
+  "invocation": "d61e036bbae14971b6281dc80efee3fc",
+  "make_world_pid_at_observation": 234212,
+  "launch_sha256": "2ac2895c4e600a2fb9586ebea43acc19d4049086171115f4db28368f03c02227",
+  "verified_core_sha256": "712741c588fbd8fbbfd5d265554920003031563342c1254cff44639a83ec70f1",
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "prepared_sha256": "e85cb8cf18ff2f41d71b7a62b65b7354c8c95323db04326b0ffe9f1491049590",
+  "cache_sha256": "c466a81dac42c7198cccd97f12f4ff3ec7c1b6595dfceaf4b7f2b6edf6bf2629",
+  "pair_sha256": "1a72ecda790684e726c7671a8a9ad447c6779d041a62a724a09d484a559670f4",
+  "frozen_lower": {
+    "format": "w1700k-tree-jsonl-v1",
+    "entries": 40410,
+    "sha256": "2fe9a7800d2a1ac995fcc8b8ff4a5e83c673976009479ccc02893ea93ac7c7b1"
+  },
+  "resources": {
+    "source_free": 13480435712,
+    "scratch_free": 65101991936,
+    "remaining_budget": 38654705664,
+    "memory_max": 1610612736,
+    "swap_max": 0,
+    "jobs": 1,
+    "windows_available": 4813287424,
+    "guest_available": 6541574144,
+    "guest_disk_free": 967257739264,
+    "output_budget": 38654705664
+  },
+  "completed_stages": [
+    "core",
+    "download"
+  ],
+  "observed_active_target": "world",
+  "inherited_toolchain": false,
+  "inherited_target_outputs": false,
+  "world_terminal": false,
+  "fit_verified": false,
+  "hardware": false
+}

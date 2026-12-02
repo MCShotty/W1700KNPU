@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - r38721 World Dispatched And Actual Published Starts
+
+- The [world](../research/checkpoints/2026-12-03-selected-world/WORLD-START.json)
+  froze 40,410 source entries; its 26-member RV32 core archive and the
+  unmodified offline download stage passed. The actual `make world`
+  was observed in invocation `d61e036b`; no terminal FIT is claimed.
+- Actual host loader C passed 60 cases and eight negative variants.
+  The generic raw boot timed out and was not credited. With the reviewed
+  observer and the same 10-second budget, all three guests adopted actual
+  published bytes, parked eight harts and passed the first interleaved
+  buffer publication. Independent reconstruction verified 14 real RPCs
+  and six complete-pool checks. Native callers emitted 270/270/268 frames.
+- The selected NPU firmware APK reproduced `080df967`. The new 19,261-call
+  host reference is an expectation, not a full raw result or physical
+  retirement. [Inputs, observed behavior and limits](../research/checkpoints/2026-12-03-r38721-runtime/REPORT.md).
+
 ## 2026-12-03 - Current World Sources And Predecessor Package Closure
 
 - r38721: the four native download goals selected 123 unique archives.

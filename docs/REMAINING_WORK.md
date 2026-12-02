@@ -4,7 +4,10 @@
 
 1. Qualify the kernel, wireless module producer and firmware/caller binding
    for r38721 (lock `e4e47ec3`). Both current AArch64 driver objects
-   compiled and reproduced their predecessors' non-debug bytes. Keep the preceding r38719 producer and
+   compiled and reproduced their predecessors' non-debug bytes. The
+   current RV32 pair and APK reproduced; all three actual published guests
+   passed their first interleaved RRO publication. Finish the longer raw
+   workload and bind it to the separate world's own outputs. Keep the preceding r38719 producer and
    the r38717 raw matrix under their original input hashes.
 2. Finish and inspect the [selected world/FIT](../research/checkpoints/2026-12-03-selected-world/REPORT.md), including the
    `wpad-openssl` daemon and shipped LuCI packages. Source checks and the

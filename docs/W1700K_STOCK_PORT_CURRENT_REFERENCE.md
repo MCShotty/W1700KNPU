@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Actual World And Runtime Handles
+
+The [r38721 world](../research/checkpoints/2026-12-03-selected-world/WORLD-START.json)
+passed the core and offline download stages and dispatched the real
+`world` target. The [current published RV32 prefixes](../research/checkpoints/2026-12-03-r38721-runtime/PREFIX.json)
+passed on all three profiles. Neither these prefixes nor the host reset
+reference qualify a terminal world, full raw replay or hardware.
+
 ## 2026-12-03 - Selected World With Verified Public Inputs
 
 Use the [r38721 world evidence and handles](../research/checkpoints/2026-12-03-selected-world/REPORT.md).

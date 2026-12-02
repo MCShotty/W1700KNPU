@@ -50,6 +50,13 @@ firmware/manifest, and the actual selected wireless userspace. Neither a
 partial stage nor a matching source alone passes. Even a complete offline
 world does not verify physical boot, DMA retirement or real-client offload.
 
+The [actual launch](WORLD-START.json) used invocation `d61e036b` of
+`w1700k-e5a5-world-a.service`. Its frozen lower has 40,410 entries.
+Both the real core build and the unmodified `download` target passed,
+and a live `make -j1 ... world` was verified in that unit. This recorded
+observation is not a terminal result. A separate [raw firmware check](../2026-12-03-r38721-runtime/REPORT.md)
+uses the newly compiled r38721 pair while the image builds.
+
 ## Predecessor
 
 The r38719 radio and package producer finished. An [independent postflight](verify_previous.py)

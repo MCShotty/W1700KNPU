@@ -17,6 +17,12 @@ Check `w1700k-e5a5-world-a.service`, its invocation, and terminal receipts
 before starting another compiler. Keep the linked source and build helpers
 fixed during this run; do not flash an intermediate output.
 
+For the serial [r38721 firmware replay](research/checkpoints/2026-12-03-r38721-runtime/REPORT.md),
+check `w1700k-e5a5-full-raw-a.service` and its matched inputs before
+starting another. It runs at most one guest concurrently with the world.
+Never count the legacy comparison, a host reference or an unfinished
+profile as a new complete raw matrix.
+
 ## Preceding r38719 Source
 
 Use source lock `bef7735e`, checkout `.build/openwrt-ubi2-20261203-2cca`,

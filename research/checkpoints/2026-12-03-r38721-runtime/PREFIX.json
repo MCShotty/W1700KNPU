@@ -1,0 +1,49 @@
+{
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "publication_sha256": "3fca3d53181c72afe7b1b7a23216aa4b2637a4c4137d1a3e536fae7bce2e4050",
+  "caller_sha256": "7cc708652bfdc3d4a2f103c910aa27718b6eeb9cd46b8a8c8c4790acf981cef6",
+  "raw_run_sha256": "1e3a23b0f647be51287bb1aaa87795adca906f677699a3cde7b8f6017aef7b6b",
+  "independent_verifier_sha256": "e33d3d88b4af3f7e24a7309ec689c9f58482cc28501a03b8aec4ca97bbcfd281",
+  "phase": "first-next",
+  "profiles": [
+    {
+      "profile": 0,
+      "rpcs": 6,
+      "whole_pool_checks": 2,
+      "terminal_sequence": 27,
+      "enrolled_at_first": 3,
+      "full_initialization": false,
+      "transcript_sha256": "40a1dd90834ccb55f7e7fd4eebf85d774b758905e5c50bd391fbd8e00dfc58b4",
+      "rolling_sha256": "89074fb0687d71407361c19852dcb6ea96c331f009480a063b5adc3ee7eb08f9"
+    },
+    {
+      "profile": 1,
+      "rpcs": 4,
+      "whole_pool_checks": 2,
+      "terminal_sequence": 25,
+      "enrolled_at_first": 1,
+      "full_initialization": false,
+      "transcript_sha256": "9c9412e126eaebe269e2f5e773a2a1cc49ae5f8429a36a6e16b7bc751594654c",
+      "rolling_sha256": "028aa8ff852c73f883ce2b5d8124c1955b3ccaf30af6df58b9d303458af11ac1"
+    },
+    {
+      "profile": 2,
+      "rpcs": 4,
+      "whole_pool_checks": 2,
+      "terminal_sequence": 25,
+      "enrolled_at_first": 1,
+      "full_initialization": false,
+      "transcript_sha256": "e11a3eaa12cb8f5468a33a64ac3b118b2d815e11e625f7f4d5e8a3dfb25625f6",
+      "rolling_sha256": "9a6c40d110baf47aa12ed101432ee92d24c123a7f3878017fcd5bf2788719fe1"
+    }
+  ],
+  "rpcs": 14,
+  "whole_pool_checks": 6,
+  "wrong_reply_rejected": true,
+  "boot_budget_us": 10000000,
+  "raw_guest_reran_during_readback": false,
+  "full_reset_matrix": false,
+  "world_modules_bound": false,
+  "physical_dma_retirement": false,
+  "hardware": false
+}

@@ -1,0 +1,56 @@
+{
+  "inputs_sha256": "0411cc51460b7ceed59816411afd7a1fd61d491a91e97fc071e8c2eb44ec6eb9",
+  "compared_caller_source_lock": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "profiles": [
+    {
+      "profile": 0,
+      "source_lock_of_execution": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+      "marker_sha256": "29b6e05724e1f10942bf1a60a39bb46e01977ec3ab48f7b3b0105b7da16d078c",
+      "reference_sha256": "e15f95e7dbc6a56a7b94f68024fa9315d448ac92aaf49db2e3cfffc1ae1915ac",
+      "rpcs": 6421,
+      "whole_pool_checks": 38,
+      "terminal_sequence": 6442,
+      "held_close": true,
+      "modeled_mcu_completions": 2050,
+      "legacy_artifact": true,
+      "new_execution_verified": false,
+      "physical_retirement": false
+    },
+    {
+      "profile": 1,
+      "source_lock_of_execution": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+      "marker_sha256": "6610a44b0f872e7393731e3a55a7977c8d6ca8ec69d7033001a08ed5c6112dc4",
+      "reference_sha256": "e15f95e7dbc6a56a7b94f68024fa9315d448ac92aaf49db2e3cfffc1ae1915ac",
+      "rpcs": 6421,
+      "whole_pool_checks": 38,
+      "terminal_sequence": 6442,
+      "held_close": true,
+      "modeled_mcu_completions": 2050,
+      "legacy_artifact": true,
+      "new_execution_verified": false,
+      "physical_retirement": false
+    },
+    {
+      "profile": 2,
+      "source_lock_of_execution": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+      "marker_sha256": "3868b04bb131b603bc197d87ffc528c4791690911453bfb1102188cd7afd1dd3",
+      "reference_sha256": "e15f95e7dbc6a56a7b94f68024fa9315d448ac92aaf49db2e3cfffc1ae1915ac",
+      "rpcs": 6419,
+      "whole_pool_checks": 38,
+      "terminal_sequence": 6440,
+      "held_close": true,
+      "modeled_mcu_completions": 2050,
+      "legacy_artifact": true,
+      "new_execution_verified": false,
+      "physical_retirement": false
+    }
+  ],
+  "rpcs": 19261,
+  "whole_pool_checks": 114,
+  "fresh_r38721_raw_matrix": false,
+  "legacy_comparison_only": true,
+  "firmware_apk_sha256": "080df967503e333a1cf831166c2bc0a85d746920a9c1ab91dc119b960525644f",
+  "world_modules_bound": false,
+  "physical_retirement": false,
+  "hardware": false
+}
