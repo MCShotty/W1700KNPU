@@ -1,0 +1,78 @@
+{
+  "format": "w1700k-current-kernel-checkpoint-v1",
+  "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+  "run": "current-2cca-kernel-c",
+  "systemd_invocation": "84ed2c659fb8479bab6d6f52acfdb5a2",
+  "windows_hold": "W1700K-2CCA-Kernel-C-20261203",
+  "admission": {
+    "memory_max": 1476395008,
+    "swap_max": 0,
+    "aggregate_required": 6439407616,
+    "guest_at_admission": 6539632640,
+    "windows_available": 8160026624,
+    "worker_growth_bytes": {
+      "current-worker": 1449869312,
+      "w1700k-ff3d-full-v3-a.service": 946544640,
+      "w1700k-ff3d-full-v31-a.service": 947462144,
+      "w1700k-ff3d-full-wed-a.service": 948047872
+    },
+    "jobs": 1
+  },
+  "object_readback": {
+    "kernel_inputs_sha256": "f8bce804cf8c9b933d8eac6aa454ed3f1a84c46bec53e276da4bf169a9ae258c",
+    "driver_objects_sha256": "94afb89559714ae10b6cf5cd5e1f2090918c00c8285232ac92fdd660238e9a7e",
+    "previous_kernel_sha256": "a5a0a2aab1ba41c015337b3c4f47c2de15ac7729cc77e11e4b2421cec1d9c5b1",
+    "objcopy_sha256": "607d5f9d8ec4903cc4bf859e6f4daa425c2d238aae38cb74acca1c87451bf418",
+    "objects": {
+      "airoha_npu.o": {
+        "old": "d450a08600a7e929c768e0d65169fa6d16714846a72ccf85b8abb3a550181f72",
+        "current": "26d7862040dd7da74927545fddde84863cfd075e96175b8d6fbaa464b3547dce",
+        "stripped_sha256": "9d633c337960b5e673ebe7ea67e8a01b3023896badd0333b1508d5c0eb685a7a",
+        "stripped_bytes": 79552,
+        "differing_sections": [
+          ".debug_line_str",
+          ".rela.debug_info",
+          ".rela.debug_line"
+        ],
+        "compared_sections": 42,
+        "resolved_debug_relocations": 4211,
+        "string_pool_reordered": true,
+        "checked_definitions": [
+          "airoha_npu_wlan_alloc_queue_mem",
+          "airoha_npu_wlan_uses_checked_dma",
+          "npu_rro_native_reset",
+          "npu_rro_reset_mcu_begin",
+          "npu_rro_reset_mcu_complete"
+        ]
+      },
+      "airoha-eth.o": {
+        "old": "f9bf6519bf82229a5a2e450b5acf29fb7b527d5f5a49d4bb299a45abd0f17b68",
+        "current": "eda9d88d53e7ec53951c60d512cad62839b4f7ea558395c7b8daa2e817f8fede",
+        "stripped_sha256": "dda96a911f3797d503080f769d10e0956d8e1c224757a65b13322ce2119c5cce",
+        "stripped_bytes": 122664,
+        "differing_sections": [
+          ".debug_line_str",
+          ".rela.debug_info",
+          ".rela.debug_line"
+        ],
+        "compared_sections": 45,
+        "resolved_debug_relocations": 13974,
+        "string_pool_reordered": true,
+        "checked_definitions": [
+          "airoha_ppe_check_skb",
+          "airoha_ppe_deinit"
+        ]
+      }
+    },
+    "terminal_kernel": false,
+    "modules_packaged": false,
+    "hardware": false
+  },
+  "earlier_admission_only": [
+    "w1700k-2cca-kernel-a.service",
+    "w1700k-2cca-kernel-b.service"
+  ],
+  "terminal_kernel": false,
+  "world": false,
+  "hardware": false
+}

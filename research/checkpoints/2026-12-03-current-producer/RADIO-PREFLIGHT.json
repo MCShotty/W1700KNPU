@@ -1,0 +1,47 @@
+{
+  "source_lock_sha256": "bef7735e889e68d0da10e551ebd9cc58cdfabe02644bf615c3d65617591e1f71",
+  "source_audit_sha256": "8fbdf6901b5dee2c97acab2edaae5d1ee521775e69f844d15966d273fb12fb7e",
+  "board_config_sha256": "3c07d42e77f23e9b3bfc00b02a4aba6dc5a6e6e7c2296844808624dae0508593",
+  "kernel_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+  "recipes": {
+    "tree": "a6cf2254c5c56b5d25df1ebb2e041eff7eeabee3",
+    "files": 456,
+    "sha256": "078aa5ad1e4ba0cc72b8a1c562fc2f002e143fbf1ec932fdef875bc50553db58"
+  },
+  "prepared": {
+    "backports": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 3134,
+      "sha256": "947253b20f3349dadbdaf429c255121d2736117a2acb8e171eb5147d66600208"
+    },
+    "mt76": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 350,
+      "sha256": "5f271d453d30d0040868c21e4af0835610947d63a88138e93427d32636b8d1e6"
+    }
+  },
+  "parser_tools": {
+    "binaries": {
+      "flex": "9cd9d253bdf2fcb6bbd0f722c042217e4b6cfbabcbc4aa265b05cd62c7f82614",
+      "bison": "c6ed2d3baabf946575b720f87a7770ae9f837312c162023853f968ca1fd3fb99",
+      "m4": "a9d849e196d89b66fa180ce49aef83e7855d8fdc2158040922d273eaa71fa057",
+      "mkhash": "c00e23ebda3102377662995e7c1ba55c15795c40f59d435de6a4f2b8981876ec"
+    },
+    "bison_data": {
+      "format": "w1700k-tree-jsonl-v1",
+      "entries": 33,
+      "sha256": "fe82b219958f1ab5ddffd3d816775fdc63fe7f8742c832f3019cec0bfabe2572"
+    }
+  },
+  "recipe_helpers": {
+    "research/checkpoints/2026-12-02-current-module-link/build_radio.py": "128e1149fafe959f3e761d64a66a247bca6e532bc99adf1a8cae251f38be6ce9",
+    "research/checkpoints/2026-12-02-current-module-link/refresh_inputs.py": "2a9538d0bed9c21323c82a6a5344f37c8a367772fee8f28d27d8be54ec46f485",
+    "tools/npu_module_closure.py": "1519cb7f494d5eb0a721c03cc72e78870b5384d4e3400a5f34f200376a66bd0d",
+    "research/checkpoints/2026-12-02-npu-module-build/wireless_build.py": "34d00343dd5542e8665ffebf251da4859f690015b58d2f94631a6cdafea0e201",
+    "research/checkpoints/2026-12-02-npu-module-build/wireless.mk": "531ef477900ce9c10354297048bef8bda8f8c5dd337f8820ac70a5f0df94ce5b"
+  },
+  "radio_script_sha256": "1c750bef721247aa282a5f0625932277184d5a856e1e9c346500eb07396171dc",
+  "tree_helper_sha256": "3eb4fea836b2bcd7fe21b396fdc7e3f9aa6f75490e44900ef865501a9f06dd2e",
+  "linked": false,
+  "hardware": false
+}

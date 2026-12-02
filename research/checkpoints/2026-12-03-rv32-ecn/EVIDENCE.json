@@ -1,0 +1,103 @@
+{
+  "format": "w1700k-offline-ecn-comparison-v1",
+  "carrier_source": "2cca8e91438df69605814aafce128469f877afd3",
+  "carrier_public_fit_sha256": "3ef0ae1ac0f583385613de255adede1c0b6acf20267de243abe846f658c3dc3c",
+  "official_public_fit_sha256": "db9d2bcf1b0436faa49204bb98552150e0384d666fc67d2aec0e10009f46a1cd",
+  "selected_kernel": "6.18.64",
+  "binary": {
+    "format": "w1700k-rv32-carrier-ecn-v1",
+    "pairs": {
+      "v03": {
+        "code_sha256": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+        "data_sha256": "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1"
+      },
+      "v08": {
+        "code_sha256": "7068a987bb95e89129a69de10d598f234a4400023eb23aacc8eb377e5f0fe0ea",
+        "data_sha256": "6fd9506e399ebb309801ac2ecc74d3e10fa66731afc828c76fde8a67b2153f49"
+      }
+    },
+    "controls": {
+      "v03": {
+        "cases": 21,
+        "full_sram_readbacks": 21,
+        "rolling_sha256": "dc5d9a03b3421b43de1810583c45edfa94e25f0b67ad1ece0f707828e71ace26",
+        "handled_return": 1
+      },
+      "v08": {
+        "cases": 21,
+        "full_sram_readbacks": 21,
+        "rolling_sha256": "3a09bc45f0e622257233e391570de78849d60be29b8fbf1f6c76322914a0236f",
+        "handled_return": 1
+      }
+    },
+    "queue": {
+      "initial_queue": 7,
+      "initial_threshold": 100,
+      "marked_by_depth": {
+        "0": false,
+        "99": false,
+        "100": false,
+        "101": true,
+        "127": true,
+        "255": true
+      },
+      "modeled_queue_depth": true,
+      "ring_executed": false
+    },
+    "leaf": {
+      "packets": {
+        "ipv4": 1536,
+        "ipv6": 1536
+      },
+      "observations": {
+        "not_ect_changed_to_ce": 768,
+        "ipv4_not_valid_at_leaf_return": 1152,
+        "ipv4_valid_at_leaf_return": 384
+      },
+      "non_ip_unchanged": 2,
+      "rolling_sha256": "4424d14a4b14155826eeed0f403ecb066ac91ff7a64bc54423a3ac32f3d1ebf6"
+    },
+    "evidence": "Executed vendor RV32 dispatcher, control, marking leaf and post-MMIO queue comparison",
+    "logging_modeled": true,
+    "physical_queue": false,
+    "checksum_offload_observed": false,
+    "live_network": false,
+    "hardware": false
+  },
+  "queue_worker": {
+    "calls": 288,
+    "marked": 96,
+    "not_ect_to_ce": 24,
+    "ipv4_invalid_at_handoff": 36,
+    "port_queries": 288,
+    "handoff_writes": 864,
+    "disabled_pre_idle_controls": 96,
+    "rolling_sha256": "9d1cd19cbeb2e9d1fd15879ac2c29ae9b67adefd9881465b66e00dbd68f2d4ad",
+    "dispatch_and_ring_code_executed": true,
+    "device_registers_modeled": true,
+    "physical_dma": false,
+    "on_wire_checksum_observed": false
+  },
+  "linux_source": {
+    "source_headers": {
+      "inet_ecn.h": "ecd0c958702ca4edc575f4c015c6ffb11b7c8829cc6fb83dc2df67236ad6d0a9",
+      "checksum.h": "4251ff74db367041713098ed0723713532bfe1436a380fd0a4ad05a8ed16a38a",
+      "dsfield.h": "bf42b1ae18ebfe3cb05f50f110c3e3ca6c6d020ffd9f9fe476c742fb88ec4c6b"
+    },
+    "selected_sha256": "36036bf84744405f024abc9a928e648bab9047f744ace90c0d24c94096be542a",
+    "fixture_sha256": "8b1271a4323cfcfd62c956873fa5fe115940572e837afc84d656e4054c2a8ca8",
+    "calls": 6144,
+    "not_ect_unchanged": 1536,
+    "valid_ipv4_headers": 3072,
+    "rolling_sha256": "232841ee7af14e5f7ba773d37b80567fa6403f6c9731be5b4e472dce0ffa46bd",
+    "rejected": [
+      "allow-not-ect",
+      "omit-v4-checksum",
+      "wrong-v6-field"
+    ],
+    "native_host": true,
+    "live_kernel": false
+  },
+  "checked_firmware_changed": false,
+  "hardware": false
+}

@@ -9,6 +9,12 @@ limit, NPU integration, Wi-Fi/MLO and LuCI changes are retained. The released
 non-OC r38718 image is not our firmware. [Diff, package and branch evidence](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
 No new project FIT has been built or flashed for this source lock.
 
+The current NPU and Ethernet driver objects have compiled and match their
+predecessors after removing debug information. The [kernel and replay
+checkpoints](research/checkpoints/2026-12-03-current-producer/REPORT.md) distinguish that result from a final kernel.
+The [non-OC congestion-marking comparison](research/checkpoints/2026-12-03-rv32-ecn/REPORT.md) explains why we
+keep our checked firmware instead of substituting the carrier's v08 pair.
+
 ## Preceding OpenWrt Sync
 
 The non-OC W1700K source is **r38717-merged-ff3d7f0d5d**, Linux 6.18.64,

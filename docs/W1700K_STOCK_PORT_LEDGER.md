@@ -1,5 +1,26 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Actual v08 Queue Behavior And Current Driver Objects
+
+- Executed the official v03 and non-OC v08 HWNAT dispatchers. v03's
+  unsupported L4S callback returns handled; v08 changes actual firmware
+  state. The complete v08 queue worker made 288 modeled descriptor handoffs,
+  including 24 Not-ECT-to-CE cases and 36 IPv4 headers invalid at handoff.
+  The selected Linux helpers instead passed 6,144 checks with correct
+  Not-ECT and checksum handling. No physical MAC checksum result or latency
+  measurement. [Firmware and Linux evidence](../research/checkpoints/2026-12-03-rv32-ecn/REPORT.md).
+- New lock `bef7735e`: kernel C, inputs `f8bce804`, compiled both AArch64
+  composites in clean output. Object receipt `94afb895`: after normalization
+  of actual build directories, all debug references agree; both objects
+  match byte-for-byte after stripping debug sections. Radio preflight checked
+  456 package inputs and rejected the unfinished kernel. Full kernel,
+  packages, world and FIT are not certified by these intermediate results.
+  [Inputs and comparisons](../research/checkpoints/2026-12-03-current-producer/KERNEL-START.json).
+- Earlier lock `82d3f929`: 654/654/652 actual caller RPCs and 20 full-pool
+  checks per profile independently verified through generation 1, session
+  127. Counts are not the end of either generation. The board remained
+  disconnected. [Raw checkpoints](../research/checkpoints/2026-12-03-current-producer/RAW-FIRST-RESET.json).
+
 ## 2026-12-03 - Predecessor V3 Completes Initialization
 
 - On lock `82d3f929`, producer `9e0eb8d7`, the independent reader matched

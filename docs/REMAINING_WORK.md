@@ -2,13 +2,15 @@
 
 ## Current Source
 
-1. Qualify the kernel, radio and native package producer for `bef7735e`.
-   The kernel source differs in two unselected sound files; use a new build
-   or document a reproducible equivalence proof. Verify the selected
+1. Verify the terminal output of current kernel C, then link the radio and
+   qualify the native package producer for `bef7735e`. Its two clean-built
+   driver objects passed independent comparisons; that is not a final
+   kernel or a linked radio. Verify the selected
    world, LuCI payloads and project FIT. The carrier's r38718 FIT is not ours.
 2. Finish and verify the three raw replay transcripts on their original
    lock `82d3f929`. Bind the current producer to the firmware/caller proof
-   before claiming coverage for the new lock. Neither an emulated success
+   before claiming coverage for the new lock. Initialization and the first
+   128 reset sessions passed on all three. Neither an emulated success
    nor a held CLOSE establishes physical DMA retirement.
 3. Preserve the disconnected board and recovery images. Boot, recovery and
    real-client offload remain separate hardware acceptance steps.

@@ -1,0 +1,48 @@
+{
+  "source_lock_sha256": "82d3f92908d43e7b50340d561bcb89c359950e3ac0c7e35d3ff9574f6d42ef35",
+  "producer_sha256": "9e0eb8d7e7c3d8aac2de7f164ac7e9498a45770a6dbd7104916566578cd36dce",
+  "profiles": [
+    {
+      "profile": 0,
+      "input_sha256": "844c70345a11bfda7e36ea866773b7c169f3b4d33544940c178efb25cd25cd9f",
+      "marker": "tail-check-675.json",
+      "marker_sha256": "3519c4c0f628000ec67d16774bff0eca83385ff67b2c1427dbda8f9c5e35fde1",
+      "verified_rpcs": 654,
+      "sequence": 675,
+      "complete_pool_comparisons": 20,
+      "complete_positive_profile": false,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false
+    },
+    {
+      "profile": 1,
+      "input_sha256": "e852a8bb24938e08b9adca88d7018228087d4aff4e63c44f177526c8d2239ca0",
+      "marker": "tail-check-675.json",
+      "marker_sha256": "f9fc2f680b8a5da0c8096cf6068feae32711c8c16825a4bc638b73ee9338d89f",
+      "verified_rpcs": 654,
+      "sequence": 675,
+      "complete_pool_comparisons": 20,
+      "complete_positive_profile": false,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false
+    },
+    {
+      "profile": 2,
+      "input_sha256": "04ace6042e36b1ec1068829130cfef2cd57b4f67937354f2b518528444239247",
+      "marker": "tail-check-673.json",
+      "marker_sha256": "3b0883bc5f476eddf58d4d68c4396df711a5d759ceb3c1e5749921e5cc1fb19b",
+      "verified_rpcs": 652,
+      "sequence": 673,
+      "complete_pool_comparisons": 20,
+      "complete_positive_profile": false,
+      "independent_reconstruction": true,
+      "firmware_reexecuted_by_verifier": false,
+      "hardware": false
+    }
+  ],
+  "first_generation_last_verified_session": 127,
+  "hardware": false,
+  "full_reset_matrix": false
+}

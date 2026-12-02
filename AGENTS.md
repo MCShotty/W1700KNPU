@@ -10,6 +10,12 @@ three running raw profiles reread the old checkout on exit: do not change
 that checkout or count their results as new-lock results. [Source and PR
 verification](research/checkpoints/2026-12-03-upstream-mdio/REPORT.md).
 
+Check `w1700k-2cca-kernel-c.service` before starting a build. It used an
+empty output and input pin `f8bce804`; object receipt `94afb895` is not a
+terminal kernel receipt. Keep its source lock and producer helpers fixed.
+The previous two attempts stopped at admission and did not compile.
+[Current producer and replay readback](research/checkpoints/2026-12-03-current-producer/REPORT.md).
+
 ## Previous UBI2 Source
 
 Use `.build/openwrt-ubi2-20261202-ff3d`, lock `82d3f929`. The carrier

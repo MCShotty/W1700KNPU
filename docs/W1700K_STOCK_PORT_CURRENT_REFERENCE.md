@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Kernel C And The Alternative Queue Worker
+
+Use current producer inputs `f8bce804` on lock `bef7735e`. Independent
+readback confirmed both driver composites, not a final kernel. Do not
+restart C or substitute the earlier kernel or public FIT. The three older
+replays remain pinned to `82d3f929`. The non-OC v08 ECN worker can mark
+Not-ECT packets in the modeled ring; do not replace the checked pair.
+[Current build evidence](../research/checkpoints/2026-12-03-current-producer/REPORT.md) and
+[firmware comparison](../research/checkpoints/2026-12-03-rv32-ecn/REPORT.md).
+
 ## 2026-12-03 - Source Sync And Replay Provenance
 
 Use lock `bef7735e` (UBI2 `2cca8e91`, official `a825b1c5`). The selected
