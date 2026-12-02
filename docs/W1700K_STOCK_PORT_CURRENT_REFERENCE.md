@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-02 - Official Main And UBI2 Branch Sync
+
+The active pin is UBI2 `caf59bcc` on official `15863887` with Linux
+6.18.64, mt76 `0936617d`, updated LuCI/packages and stock CPU settings.
+This is newer than the published December 1 UBI2 release. A new linked
+producer, replay and sealed world remain necessary.
+[Source and branch audit](../research/checkpoints/2026-12-02-upstream-sync/REPORT.md).
+
 ## 2026-12-02 - December Carrier And Official Snapshot
 
 Current source is UBI2 `59bcffd57f`, kernel 6.18.64, mt76 `0936617d`

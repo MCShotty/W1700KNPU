@@ -1,5 +1,15 @@
 # W1700KNPU Workspace
 
+## 2026-12-02 - Use The Synced UBI2 Tree
+
+Use the lock-selected `.build/openwrt-ubi2-20261202` (carrier `caf59bcc`,
+official base `15863887`). Keep the AN7581-specific PCIe/USB PHY selections
+alongside the stock governor. Use the ported MMIO mux patch and upstream
+reset callbacks; the old regmap reset tests do not qualify this driver.
+The previous December 1 release and earlier
+replay receipts are not image qualification for this lock.
+[Source and branch audit](research/checkpoints/2026-12-02-upstream-sync/REPORT.md).
+
 ## 2026-12-02 - Build From The December Source Lock
 
 Use the lock-selected `.build/openwrt-ubi2-20261201` for the new 6.18.64

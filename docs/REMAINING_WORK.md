@@ -1,5 +1,14 @@
 # Remaining W1700K Work
 
+## 2026-12-02 - Qualify The Synced UBI2 Source
+
+Use the new `caf59bcc` source and updated LuCI/packages pins for the next
+linked producer, replay and world. Verify the selected FIT and packaged
+modules before any hardware work. Neither a prior producer nor the last
+published UBI2 image qualifies this source. The two project PRs were
+already merged; neither held an outstanding source change.
+[Diff and integration evidence](../research/checkpoints/2026-12-02-upstream-sync/REPORT.md).
+
 ## 2026-12-02 - Qualify Linux 6.18.64
 
 1. Freeze the new source lock with its own prepared sources and generate a

@@ -1,0 +1,86 @@
+{
+  "revision": "r38709-merged-caf59bcc0c",
+  "baseline": {
+    "last_published_ubi2": "59bcffd57fafec18bb3943818e08dae2f42d1b97",
+    "old_official_base": "83fbea0d3a05d2d5eed840e4a34a8e543e7a0e2e",
+    "new_official_main": "15863887fdd301a59e94bef4ce8f89b09be1d233",
+    "new_ubi2": "caf59bcc0cd39db78a237f8822b8396a2a119b17",
+    "new_preboost_parent": "660e50e573a6f21969a7cccc07a8e44e0a8ca679",
+    "board_recipe": "b110c93e3702ad4c5ce05293198f34715296b4ac",
+    "kernel": "6.18.64",
+    "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
+    "feeds": {
+      "luci": "12a630342bcd0ee5bdc16607f8a53d5b7d4acd83",
+      "packages": "2db9615cacf5e635f851ae3dc9e24e0d33150c9e",
+      "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+      "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+      "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+    }
+  },
+  "diff": {
+    "new_official_commits": 11,
+    "patch_equivalent_carrier_commits": 30,
+    "carrier_tip_changed_files_with_rename_detection": 139,
+    "luci_commits": 15,
+    "packages_commits": 4
+  },
+  "validation": {
+    "source_lock_sha256": "58be060df22a24278e7385501e93a9aabedf72712ef3cd24442b17ca1b999ce3",
+    "build_config_sha256": "307dc6064ac63e861038014e66e6ab7862fc20e3954623879a3a90d3f14ed975",
+    "repeated_defconfig_identical": true,
+    "clean_file_replay": {
+      "openwrt": 101,
+      "luci": 5
+    },
+    "linux_tar_xz_sha256": "020d45510c539972e6f14c5c71566878d3b7ef56fb082b3e09134f2ebaade562",
+    "clean_target_linux_prepare": true,
+    "dtb_with_symbols_sha256": "31a060d7fd6aa21689a8b9475589b47e6a2268c1245c518536325b14b761e081",
+    "checked_pool_bytes": 16777216,
+    "stock_opps": {
+      "count": 15,
+      "min_hz": 500000000,
+      "max_hz": 1200000000
+    },
+    "kbuild_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "retained_compiler": "aarch64-openwrt-linux-musl-gcc 14.4.0",
+    "aarch64_relocatable_sha256": {
+      "drivers/clk/clk-en7523.o": "7be208a6bbed7e9044be72cff2ded7a7bfcf9ef522b3efe6f7ec2aeb082c4b29",
+      "drivers/thermal/airoha_thermal.o": "41d813300b218fd502d695c41c1348a4bce4b5e8e99151b3e276902f42859d3f",
+      "drivers/phy/airoha/phy-an7581-pcie.o": "4e68bbb262e4af6bc34d8a975572233bdafc7c37ae412ddb3df4480a811bea07",
+      "drivers/phy/airoha/phy-an7581-usb.o": "18ced8a77b10893e2688079977f05d7434ebbbcc7569f9db131ba91bb865723b",
+      "drivers/net/ethernet/airoha/airoha-eth.o": "71ad0a60bc7862cd5acf23e722a47a60b6234bc05bab5425ecc490416c6e9481",
+      "drivers/net/ethernet/airoha/airoha_npu.o": "ba8c0634ae746ca017acad90e6616ecd42537dd3b21e657e5ae4c086a79c6917"
+    },
+    "host_units": 235,
+    "modeled_reset_status_cases": 512,
+    "modeled_selector_patterns": 4,
+    "missing_selector_control_rejected": true,
+    "mlo": {
+      "cases": 32,
+      "assertions": 1195,
+      "rejected_mutations": 7
+    },
+    "luci_js_parsed": 5
+  },
+  "project_prs": {
+    "baseline": "5f54468acec2fdc81be14c95f3388d34b896130e",
+    "open": 0,
+    "merged": [
+      {
+        "number": 1,
+        "topic_head": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "merge": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+        "incoming": 0
+      },
+      {
+        "number": 2,
+        "topic_head": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "merge": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+        "incoming": 0
+      }
+    ]
+  },
+  "full_world": false,
+  "image_sealed": false,
+  "hardware_tested": false
+}

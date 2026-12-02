@@ -7401,7 +7401,7 @@ index 97357b3d..6dfb79c0 100644
  PKG_SOURCE_PROTO:=git
  PKG_SOURCE_URL=https://github.com/ucode-lang/ucode.git
 diff --git a/target/linux/airoha/an7581/config-6.18 b/target/linux/airoha/an7581/config-6.18
-index 9a7a9aa6..06d1b502 100644
+index 8faca575..246e021f 100644
 --- a/target/linux/airoha/an7581/config-6.18
 +++ b/target/linux/airoha/an7581/config-6.18
 @@ -60,8 +60,8 @@ CONFIG_CONTEXT_TRACKING_IDLE=y

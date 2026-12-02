@@ -1,5 +1,13 @@
 # W1700K NPU and OpenWrt Workbench
 
+## 2026-12-02 - Synced To Official OpenWrt Main
+
+The active source is `r38709-merged-caf59bcc0c`: UBI2 on official OpenWrt
+`15863887`, Linux 6.18.64 and mt76 `0936617d`. LuCI and packages also
+advanced. The project NPU, Wi-Fi/UI and stock clock settings are retained.
+This is a source revision, not a new published or boot-tested image.
+[Upstream diff, checks and project PRs](research/checkpoints/2026-12-02-upstream-sync/REPORT.md).
+
 ## 2026-12-02 - December OpenWrt Upgrade
 
 The active checked build is `r38698-merged-59bcffd57f`: Linux 6.18.64

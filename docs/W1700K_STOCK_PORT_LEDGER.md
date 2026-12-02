@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-02 - Sync Upstream And Audit Project PRs
+
+- Adopted all 11 new official OpenWrt commits via the rebased UBI2 carrier
+  and advanced two feeds. The 30 board patches remain patch-equivalent;
+  kept the renamed AN7581 PHY selections and the non-boost clock policy.
+- Fixed the stale carrier PCIe mux patch and removed two superseded
+  regmap reset hunks from our NPU patch. Clean kernel preparation and six
+  ARM64 objects passed. The compiled DTB retained 15 stock OPPs and
+  the 16 MiB pool; the MMIO model passed 512 reset/status cases.
+- Both project topic branches had empty incoming diffs. PRs #1 and #2
+  were already merged. Verified 235 host tests and 32 Wi-Fi transaction
+  cases against the synced checkout. No new image or router operation.
+  [Source pins, tests and merge commits](../research/checkpoints/2026-12-02-upstream-sync/REPORT.md).
+
 ## 2026-12-02 - Upgrade OpenWrt And Compare The Shipped NPU
 
 - Compared the checksum-verified official W1700K FIT, its default rootfs,
