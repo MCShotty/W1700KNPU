@@ -3,7 +3,8 @@
 ## Current Source
 
 1. Qualify the kernel, wireless module producer and firmware/caller binding
-   for r38721 (lock `e4e47ec3`). Keep the preceding r38719 producer and
+   for r38721 (lock `e4e47ec3`). Both current AArch64 driver objects
+   compiled and reproduced their predecessors' non-debug bytes. Keep the preceding r38719 producer and
    the r38717 raw matrix under their original input hashes.
 2. Build and inspect the selected project world/FIT, including the
    `wpad-openssl` daemon and shipped LuCI packages. Source checks and the

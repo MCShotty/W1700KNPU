@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - r38721 Driver Objects And Restored Main
+
+Two freshly built r38721 AArch64 composite objects matched the terminal
+r38719 build after stripping debug info. The ELF check covered 42 NPU
+and 45 Ethernet sections; 4,211 and 13,974 debug relocations respectively
+resolved identically. [Source and object pins](../research/checkpoints/2026-12-03-upstream-realtek/DRIVERS.json).
+This is not a new loadable module set or FIT. The original 19,261-operation
+raw certificate also reproduced byte-for-byte (`2fb3652d`) in a private
+read-only source view after the canonical checkout was fast-forwarded to
+r38721 on main. The router stayed disconnected.
+
 ## 2026-12-03 - r38721 Native Parity And r38719 Terminal Kernel
 
 - A clean r38721 preparation compared all 97,582 kernel, 3,134 backports

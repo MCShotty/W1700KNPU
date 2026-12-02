@@ -7,6 +7,8 @@ official OpenWrt `8f4c921a`, Linux 6.18.64. All 32 carrier patches
 survived the rebase unchanged. The new base fixes two Realtek switch
 drivers; the selected adblock backend and LuCI page move to 4.5.11.
 The project keeps its NPU, MT7996, MLO, LuCI and 1.2 GHz non-OC settings.
+The r38721 NPU and Ethernet driver objects compiled and match their verified
+predecessors byte-for-byte after debug information is stripped.
 [What changed, what was tested and the project PRs](research/checkpoints/2026-12-03-upstream-realtek/REPORT.md).
 No project FIT has been built or flashed from this lock.
 

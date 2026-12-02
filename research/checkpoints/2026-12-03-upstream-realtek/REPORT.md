@@ -51,6 +51,14 @@ the new target configure rule reproduced the kernel seed and package ABI
 `olddefconfig` reproduced the resolved configuration. All 1,057 installed
 UAPI header entries matched. This does not relabel an older linked binary.
 
+In a separate empty Kbuild output, r38721 also [compiled both AArch64 driver
+objects](DRIVERS.json) using this reproducing config. Compared with the
+verified r38719 kernel, both were byte-identical after removing debug
+information. The [ELF readback](check_drivers.py) checked all 42 NPU and
+45 Ethernet sections and resolved 4,211 and 13,974 debug relocations
+respectively. The checked NPU allocation/reset and Ethernet PPE functions
+are present. These are new composite objects, not loadable r38721 modules.
+
 ## Branches and builds
 
 GitHub lists two project topic branches and no open pull requests.
@@ -74,3 +82,6 @@ and the [verified terminal kernel](../2026-12-03-current-producer/KERNEL-TERMINA
 belong to r38719. The [published non-OC r38718 FIT](https://github.com/w1700k/builds/releases/tag/ubi2_2026.12.02_r38718-5f46dfd279)
 is not the project's image. A complete r38721 world/FIT, physical DMA
 retirement, boot/recovery and real-client offload have not been demonstrated.
+After restoring `main`, the private historical verifier reproduced all three
+predecessor profiles again. Its output was byte-identical to `RAW-MATRIX.json`
+(SHA-256 `2fb3652d`); it did not change the canonical source lock.

@@ -1,0 +1,48 @@
+{
+  "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+  "predecessor_kernel_sha256": "c68f9d9e2c24382b64eecb768131de10d8d2c5e6b25c0c4203c8dd0a8bbfd0ef",
+  "resolved_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+  "objcopy_sha256": "607d5f9d8ec4903cc4bf859e6f4daa425c2d238aae38cb74acca1c87451bf418",
+  "objects": {
+    "drivers/net/ethernet/airoha/airoha_npu.o": {
+      "old_sha256": "26d7862040dd7da74927545fddde84863cfd075e96175b8d6fbaa464b3547dce",
+      "sha256": "74e33cc6bb2c571b83869cd9b8661ecfbe1bab1e24901c9fd1193461c9088096",
+      "stripped_sha256": "9d633c337960b5e673ebe7ea67e8a01b3023896badd0333b1508d5c0eb685a7a",
+      "compared_sections": 42,
+      "debug_only_differences": [
+        ".debug_line_str",
+        ".rela.debug_info",
+        ".rela.debug_line"
+      ],
+      "relocations": 4211,
+      "checked_definitions": [
+        "airoha_npu_wlan_alloc_queue_mem",
+        "airoha_npu_wlan_uses_checked_dma",
+        "npu_rro_native_reset",
+        "npu_rro_reset_mcu_begin",
+        "npu_rro_reset_mcu_complete"
+      ]
+    },
+    "drivers/net/ethernet/airoha/airoha-eth.o": {
+      "old_sha256": "eda9d88d53e7ec53951c60d512cad62839b4f7ea558395c7b8daa2e817f8fede",
+      "sha256": "ce274131d08e5b7cbca6ad6c42f4553d9b099b29dce960d4aa4383054f44ee0d",
+      "stripped_sha256": "dda96a911f3797d503080f769d10e0956d8e1c224757a65b13322ce2119c5cce",
+      "compared_sections": 45,
+      "debug_only_differences": [
+        ".debug_line_str",
+        ".rela.debug_info",
+        ".rela.debug_line"
+      ],
+      "relocations": 13974,
+      "checked_definitions": [
+        "airoha_ppe_check_skb",
+        "airoha_ppe_deinit"
+      ]
+    }
+  },
+  "built_current_composites": true,
+  "built_current_kernel": false,
+  "linked_current_modules": false,
+  "world": false,
+  "hardware": false
+}
