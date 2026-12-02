@@ -93,9 +93,17 @@ def cgroup_growth(group,limit):
     return growth(cap,int(fields['anon']))
 
 
-def concurrent_headroom():
+def current_cap():
+    group=Path(Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
+    require(group.is_absolute() and group!=Path('/'),'Expected a dedicated worker cgroup')
+    limit=int((Path('/sys/fs/cgroup')/group.relative_to('/')/'memory.max').read_text())
+    require(limit in (1408<<20,link.CAP) and os.getpriority(os.PRIO_PROCESS,0)>=19,'Unknown worker cap or priority')
+    return limit
+
+
+def concurrent_headroom(cap):
     here=Path(Path('/proc/self/cgroup').read_text().strip().split('::',1)[1])
-    reserved={'current-worker':cgroup_growth(here,link.CAP)}
+    reserved={'current-worker':cgroup_growth(here,cap)}
     for tag in ('v3','v31','wed'):
         unit=f'w1700k-ff3d-full-{tag}-a.service'
         state=subprocess.check_output(['systemctl','--user','show',unit,'-p','ActiveState','-p','ControlGroup'],text=True)
@@ -109,25 +117,36 @@ def concurrent_headroom():
 
 
 def admission(output):
-    replay.scratch_mount()
-    record=link.admission(SCRATCH)
-    free=shutil.disk_usage(SCRATCH)
-    record['scratch_output']=storage.evaluate(dict(host=storage.windows_query('W1700K-BuildScratch-20261021'),
-        guest=dict(free_bytes=free.free,total_bytes=free.total)),dict(snapshot=0,cache=0,overlay=0,output=output,margin=12<<30))
-    require(record['scratch_output']['passed'] and storage.observe(HOST)['host']['free_bytes']>=(12<<30)+(64<<20),
-            'Insufficient backing-volume reserve')
+    cap=current_cap()
+    mount=replay.scratch_mount()
+    require(directory(HOST/'.local',SCRATCH)==SCRATCH and SCRATCH.stat().st_dev!=HOST.stat().st_dev,'Unexpected storage root')
+    def disks():
+        system=storage.observe(HOST);scratch=storage.windows_query('W1700K-BuildScratch-20261021')
+        require(system['host']['drive']=='D' and system['host']['vhd_path']==r'D:\WSL\Ubuntu\ext4.vhdx' and
+                scratch['drive']=='C' and scratch['vhd_path']==
+                r'C:\Users\captain\W1700K-BuildScratch\2026-10-21-native-wsl-v1\distro\ext4.vhdx','Backing volumes changed')
+        free=shutil.disk_usage(SCRATCH)
+        budget=dict(snapshot=0,cache=0,overlay=0,output=output,margin=12<<30)
+        out=storage.evaluate(dict(host=scratch,guest=dict(free_bytes=free.free,total_bytes=free.total)),budget)
+        primary=storage.evaluate(system,budget|{'output':128<<20})
+        require(out['passed'] and primary['passed'],'Insufficient backing-volume reserve')
+        return {'scratch_output':out,'source_storage':primary}
+    record=dict(mount=mount,jobs=1,memory_max=cap,swap_max=0,hardware=False,**disks())
     start=time.monotonic()
     while True:
-        reserved=concurrent_headroom()
+        reserved=concurrent_headroom(cap)
+        windows=int(link.command(['powershell.exe','-NoProfile','-NonInteractive','-Command',
+            '[Math]::Min([long](Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory * 1024,'
+            ' [long](Get-CimInstance Win32_PerfFormattedData_PerfOS_Memory).AvailableBytes)']))
         available=int(next(s.split()[1] for s in Path('/proc/meminfo').read_text().splitlines()
                            if s.startswith('MemAvailable:')))*1024
-        required=link.RESERVE+sum(reserved.values())
-        if min(record['windows_available'],available)>=required:break
-        print(f'Waiting before compilation: guest={available} host={record["windows_available"]} required={required}',flush=True)
+        required=max(cap+link.RESERVE,link.RESERVE+sum(reserved.values()))
+        if min(windows,available)>=required:break
+        print(f'Waiting before compilation: guest={available} host={windows} required={required}',flush=True)
         require(time.monotonic()-start<900,'Aggregate memory reserve did not become available')
         time.sleep(20)
-        record.update(link.admission(SCRATCH))
-    record.update(worker_growth_bytes=reserved,aggregate_required=required,guest_at_admission=available,
+        record.update(disks())
+    record.update(worker_growth_bytes=reserved,aggregate_required=required,guest_at_admission=available,windows_available=windows,
                   admission_wait_seconds=round(time.monotonic()-start,2))
     return record
 
