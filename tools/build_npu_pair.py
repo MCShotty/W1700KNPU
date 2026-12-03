@@ -65,6 +65,8 @@ def hook_plan(code, components):
         put(site, 'bridge', 'npu_emulation_bridge_' + kind + '_guard', expected)
     for site, (name, expected) in composition.txdone.SITES.items():
         put(site, 'txdone', name, expected)
+    for offset, (symbol, expected) in image.TXDONE_RETURN.items():
+        put(image.CODE + offset, 'txdone', symbol, expected, length=len(bytes.fromhex(expected)))
     for site, (name, _) in composition.order.SITES.items():
         put(site, 'order', 'npu_emulation_ring_' + name)
     for site, name in composition.headers.SITES.items():

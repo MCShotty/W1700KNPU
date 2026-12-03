@@ -38,7 +38,13 @@ def original_pair_directory(dest, requested=None):
     return matches[0]
 
 
-def stage_checked_pair(dest, pair, name):
+def require_pair_pins(expected, code, data):
+    actual = {'code': hashlib.sha256(code).hexdigest(), 'data': hashlib.sha256(data).hexdigest()}
+    if expected != actual:
+        raise ValueError('Checked firmware does not match the selected source lock')
+
+
+def stage_checked_pair(dest, pair, name, *, expected=None):
     import npu_image as image
     pair = pair.resolve()
     if not pair.is_relative_to(dest / 'bin'):
@@ -46,6 +52,8 @@ def stage_checked_pair(dest, pair, name):
     manifest = json.loads((pair / 'manifest.json').read_bytes())
     code, data = [(pair / name).read_bytes() for name in ('CODE.bin', 'DATA.bin')]
     image.validate(code, data, manifest)
+    if expected is not None:
+        require_pair_pins(expected, code, data)
     for path, digest in manifest['inputs'].items():
         source = (ROOT / path).resolve()
         if not source.is_relative_to(ROOT) or image.sha(source.read_bytes()) != digest:
@@ -77,7 +85,10 @@ def build_checked_pair(dest, name, env, stream, firmware_directory=None):
     subprocess.run([sys.executable, str(ROOT / 'tools/build_npu_pair.py'), '--output', str(pair),
                     '--firmware-directory', str(original)], env=env, stdout=stream,
                    stderr=subprocess.STDOUT, check=True)
-    return stage_checked_pair(dest, pair, name)
+    expected = json.loads((ROOT / 'firmware/source-lock.json').read_bytes()).get('checked_npu_pair')
+    if not isinstance(expected, dict) or set(expected) != {'code', 'data'}:
+        raise ValueError('Missing checked firmware pins in the selected source lock')
+    return stage_checked_pair(dest, pair, name, expected=expected)
 
 
 def build_environment(host_tools):

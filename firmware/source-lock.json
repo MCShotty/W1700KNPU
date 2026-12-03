@@ -1,7 +1,11 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261203-e5a5-tx3",
+  "build_directory": ".build/openwrt-ubi2-20261203-e5a5-tx4",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
+  "checked_npu_pair": {
+    "code": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+    "data": "870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425"
+  },
   "component_sources": [
     {
       "destination": "target/linux/airoha/files-6.18/drivers/net/ethernet/airoha/w1700k/control-client.c",
@@ -798,14 +802,14 @@
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "5f41b1e5b40246b56214e9576a8e9db773d4aa90fa6a5bb998dee85a85e7d3a3"
+        "sha256": "7e178c10285d8a942ffe8044bdf0f3f48cca73b8a2548a2db44b500f0b41da85"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261203-e5a5b349-checked-npu-tx3",
+  "snapshot": "ubi2-20261203-e5a5b349-checked-npu-tx4",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

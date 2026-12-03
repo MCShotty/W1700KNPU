@@ -13,7 +13,7 @@ import tempfile
 
 from elftools.elf.elffile import ELFFile
 import npu_image
-from build_firmware import locked_build_path
+from build_firmware import locked_build_path, require_pair_pins
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = locked_build_path(ROOT, json.loads((ROOT / 'firmware/source-lock.json').read_bytes()))
@@ -433,8 +433,10 @@ def main():
     assert helper.stat().st_mode & 0o111 and not helper.stat().st_mode & 0o022
     fw = root / 'lib/firmware/airoha'
     pair_manifest = json.loads((fw / 'w1700k-npu-pair.json').read_bytes())
-    npu_image.validate((fw / 'en7581_MT7996_npu_rv32.bin').read_bytes(),
-                       (fw / 'en7581_MT7996_npu_data.bin').read_bytes(), pair_manifest)
+    code, data = ((fw / name).read_bytes() for name in
+                  ('en7581_MT7996_npu_rv32.bin', 'en7581_MT7996_npu_data.bin'))
+    npu_image.validate(code, data, pair_manifest)
+    require_pair_pins(lock.get('checked_npu_pair'), code, data)
     staged = BUILD / 'bin/npu-checked'
     for name in ('en7581_MT7996_npu_rv32.bin', 'en7581_MT7996_npu_data.bin', 'w1700k-npu-pair.json'):
         assert sha(fw / name) == sha(staged / name)

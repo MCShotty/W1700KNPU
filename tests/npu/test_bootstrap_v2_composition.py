@@ -107,7 +107,10 @@ def build(*, destination=BUILD, negative_controls=True, rro_wire=False):
     parts['reset'] = component('reset', [reset.ASM], reset.LINKER)
     parts['allocator'] = component('allocator', [BASE / 'allocator.c', allocator.SOURCE, allocator.ASM],
                                    layout.LINKER, paths[2], ['NPU_EMULATION_COMMAND_RING=0x84060000'])
-    parts['txdone'] = component('txdone', [txdone.SOURCE, txdone.ASM], txdone.LINKER, paths[2])
+    txdone_sources = [txdone.SOURCE, txdone.ASM]
+    if rro_wire:
+        txdone_sources.append(txdone.ASM.with_name('txdone-return.S'))
+    parts['txdone'] = component('txdone', txdone_sources, txdone.LINKER, paths[2])
     parts['order'] = component('order', [order.ASM], order.LINKER)
     parts['headers'] = component('headers', [headers.SOURCE, headers.ASM], headers.LINKER)
     parts['egress'] = component('egress', [egress.ASM], egress.LINKER, paths[2])

@@ -1,6 +1,19 @@
 # Remaining W1700K Work
 
-## Current Source
+## Selected TX4
+
+1. Produce a full tx4 world/FIT from `b29287ee` and independently verify
+   its firmware hashes, DTB, selected packages and world-built modules.
+   Do not start a competing compiler or reuse a predecessor FIT.
+2. Qualify fresh tx4 cold/reset behavior and pending-buffer ownership
+   across closure. Prove physical ordering, DMA retirement, recovery and
+   real-client Wi-Fi/offload once board access is authorized.
+3. The [offline TXFREE checks](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md)
+   now cover both queues and the actual driver return. RX1 data handling,
+   the upstream shared MAC allocator migration and sustained radio traffic
+   remain separate. No timer or successful IRQ mask is evidence of DMA retirement.
+
+## Preceding TX3 Source
 
 1. Build the full tx3 world/FIT on lock `0bc1bb2f`. Native radio, both RV32
    handoffs, and ordinary/duplicate modeled TXFREE events are qualified.

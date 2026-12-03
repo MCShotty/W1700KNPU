@@ -68,14 +68,14 @@ class Module:
         vm.mem_write(self.base,bytes(self.code))
 
 
-def modules(folder, pins):
-    core=Module(folder/'mt76.ko',CORE,pins['mt76.ko'],{QUEUE,ADMIT,PUB,TAKE,RELEASE,STATUS,FINISH,PUT,'generic-add'})
+def modules(folder, pins, *, extra_core=(), extra_radio=()):
+    core=Module(folder/'mt76.ko',CORE,pins['mt76.ko'],{QUEUE,ADMIT,PUB,TAKE,RELEASE,STATUS,FINISH,PUT,'generic-add',*extra_core})
     pc,n=core.funcs[PUB]
     ins=list(Cs(CS_ARCH_ARM64,CS_MODE_LITTLE_ENDIAN).disasm(bytes(core.code[pc-CORE:pc-CORE+n]),pc))
     at,=[i for i,x in enumerate(ins) if (x.mnemonic,x.op_str)==('dmb','oshst')]
     require(ins[at+1].mnemonic=='str' and ins[at+1].op_str.startswith('w'),'Expected a single release and owner store')
     core.release=ins[at].address
-    return [core,Module(folder/'mt7996/mt7996e.ko',RADIO,pins['mt7996/mt7996e.ko'],{PREP,WCID,FREE,TXWI_FREE,MAC_FORMAT})]
+    return [core,Module(folder/'mt7996/mt7996e.ko',RADIO,pins['mt7996/mt7996e.ko'],{PREP,WCID,FREE,TXWI_FREE,MAC_FORMAT,*extra_radio})]
 
 
 def txp(data,mac):
@@ -96,7 +96,7 @@ def txp(data,mac):
 
 
 def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete=None, mac=False,
-            dma_addr=BUFFER, mapping_owner=False):
+            dma_addr=BUFFER, mapping_owner=False, return_path=None):
     vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
     for image in images: image.install(vm)
     funcs=images[0].funcs | images[1].funcs
@@ -144,6 +144,8 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
     def step(u,pc,size,unused):
         nonlocal info,returned,before,after
         history.append(pc)
+        if return_path and return_path.instruction(u,pc):
+            return
         if pc==CLEAN:
             require([u.reg_read(r) for r in A[:3]]==[DEV,Q,0],'Wrong queue cleanup callback')
             cleanups.append(Q);return
@@ -164,6 +166,8 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
         if name in funcs:
             if kind==283: u.reg_write(A[30],pc+4)
             u.reg_write(arm.UC_ARM64_REG_PC,funcs[name][0]); return
+        if return_path and return_path.external(u,pc,kind,name):
+            return
         require(kind==283,'Unexpected external tail call: '+name)
         a=[u.reg_read(r) for r in A[:6]]
         calls.append(name); result=0
@@ -204,13 +208,22 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
         else: raise ValueError(f'Unmodeled dependency {name} at {pc:#x}')
         u.reg_write(A[0],result); u.reg_write(arm.UC_ARM64_REG_PC,pc+4)
     vm.hook_add(UC_HOOK_CODE,step)
+    if return_path:
+        require(npu and fixed and mapping_owner and complete,'Return path requires a checked outbound peer')
+        return_path.prepare(vm,funcs,token)
+        visited.clear()
+        for r,v in zip(A,(PHY,Q,0,SKB,0,0)):vm.reg_write(r,v)
+        vm.reg_write(arm.UC_ARM64_REG_SP,STACK+0x3f00);vm.reg_write(A[30],END)
     try: vm.emu_start(funcs[QUEUE][0],END,count=4000)
     except (UcError,ValueError) as exc: raise RuntimeError(f'{exc}; last PCs {[hex(n) for n in history[-8:]]}') from exc
     require(vm.reg_read(arm.UC_ARM64_REG_PC)==END and vm.reg_read(A[0])==head and rd(vm,Q+42,2)==0
             and rd(vm,Q+52)==3 and before==(SKB,dma_addr,length,2) and after==(0,dma_addr,0x8000|72,2)
-            and maps==[(dma_addr,length)] and ids=={token:CACHE} and rd(vm,DEV+0x4000+306,2)==1 and
-            calls.count('idr_alloc')==1 and visited.count(STATUS)==1 and len(releases)==int(npu),
+            and maps==[(dma_addr,length)] and rd(vm,DEV+0x4000+306,2)==1 and
+            visited.count(STATUS)==1 and len(releases)==int(npu),
             f'Unexpected callback or queue outcome: {before} -> {after}; {visited}')
+    if return_path:
+        require(not ids and return_path.owner(token)==CACHE,'Linux IDR does not own the submitted TXWI')
+    else:require(ids=={token:CACHE} and calls.count('idr_alloc')==1,'Expected modeled TX owner')
     require(synced==([] if coherent else ['__dma_sync_single_for_cpu','__dma_sync_single_for_device']),
             'Streaming sync calls differ')
     wire_token,spans=txp(bytes(vm.mem_read(TXWI,76)),mac)
@@ -245,6 +258,9 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
         peer=complete(desc,row)
         require(npu and peer['wire_txp_length']==length and peer['wire_token']==token and not unmaps,
                 'Submission is not a TX completion')
+        if return_path:
+            row.update(peer=peer,returned=return_path.deliver(row,visited,unmaps,reports,consumed,cleanups))
+            return desc,row
         # A normal one-MSDU v5 hardware completion, followed by a repeat of the same notification.
         for i,v in enumerate((1<<16,5<<16,peer['wire_token']|(0x7fff<<15))):put(vm,EVENT+i*4,v)
         chains=[]

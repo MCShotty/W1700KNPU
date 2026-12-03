@@ -1,0 +1,1905 @@
+{
+  "board_test": false,
+  "delta": {
+    "added_hooks": [
+      {
+        "after": "6f806430",
+        "before": "83270d00",
+        "component": "txdone",
+        "rd": 0,
+        "site": 2214634934,
+        "symbol": "w1700k_rx0_defer",
+        "target": 2214930620
+      },
+      {
+        "after": "6f708475",
+        "before": "97978fba",
+        "component": "txdone",
+        "rd": 0,
+        "site": 2214637736,
+        "symbol": "w1700k_txdone_retry",
+        "target": 2214930432
+      },
+      {
+        "after": "6f7004690100",
+        "before": "a134631d0520",
+        "component": "txdone",
+        "rd": 0,
+        "site": 2214638056,
+        "symbol": "w1700k_txdone_publish",
+        "target": 2214930552
+      }
+    ],
+    "hooks_preserved": 168,
+    "identical_builds": 2,
+    "new_manifest": "19e703446b8abeca69ec2b270b0f9965802dccf738498544d09e38c1ecee9d04",
+    "new_sections": [
+      {
+        "component": "txdone",
+        "end": 2214930636,
+        "flags": 6,
+        "section": ".txdone_return_text",
+        "sha256": "6c75a03514edc1bf872c01e7c7c6c57efadd8d754894aabc08bc3e16269cbfc2",
+        "start": 2214930432,
+        "zero_fill": false
+      },
+      {
+        "component": "txdone",
+        "end": 2214932492,
+        "flags": 3,
+        "section": ".txdone_return_state",
+        "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b",
+        "start": 2214932480,
+        "zero_fill": true
+      }
+    ],
+    "old_manifest": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6",
+    "raw_data_change": "loader pair descriptor only",
+    "sections_preserved": 50,
+    "staged_both": true
+  },
+  "host_radio_source_lock": "0bc1bb2f7b2e4914fe4ce8a01b2f66f92272a6640272872e32b4e2f3c0b79f8e",
+  "interleaved": {
+    "bytes": 24,
+    "cache_blocks": 1,
+    "firmware_ids_returned": [
+      8191,
+      13
+    ],
+    "followup": {
+      "host_slots": [
+        511,
+        0
+      ],
+      "packet_returns": 2,
+      "queued_while_pending": true
+    },
+    "gdma_channel": 3,
+    "hardware": false,
+    "host_dma": 2267021312,
+    "host_ids_forwarded": [
+      8192,
+      24575
+    ],
+    "host_retry_polls": 3,
+    "host_ring": 0,
+    "host_slot": 511,
+    "locks": [
+      [
+        4,
+        28
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        3,
+        29
+      ],
+      [
+        4,
+        28
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        4,
+        20
+      ],
+      [
+        4,
+        17
+      ],
+      [
+        3,
+        29
+      ]
+    ],
+    "mode": "both-busy",
+    "packet_returns": 1,
+    "payload_sha256": "79d690e1dfb8cdd75a7b4d6de320b53c6f1c07ee943eea4e9d7b307ecfe1d216",
+    "pending_writes": [
+      [
+        4,
+        5
+      ],
+      [
+        8,
+        24
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "private_retry_polls": 3,
+    "txdone_slot": 511
+  },
+  "new_world": false,
+  "rejected_controls": {
+    "w1700k_rx0_defer": "Full host ring retired an unforwarded packet",
+    "w1700k_txdone_publish": "Full private FIFO lost or overwrote old owner",
+    "w1700k_txdone_retry": "Pending record did not transfer exactly once"
+  },
+  "return_matrix": {
+    "checked_firmware": "19e703446b8abeca69ec2b270b0f9965802dccf738498544d09e38c1ecee9d04",
+    "edge": {
+      "bytes": 24,
+      "cache_blocks": 1,
+      "firmware_ids_returned": [
+        0,
+        8191
+      ],
+      "gdma_channel": 3,
+      "hardware": false,
+      "host_dma": 2267021312,
+      "host_ids_forwarded": [
+        8192,
+        24575
+      ],
+      "host_retry_polls": 0,
+      "host_ring": 0,
+      "host_slot": 511,
+      "locks": [
+        [
+          4,
+          28
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          20
+        ],
+        [
+          4,
+          17
+        ],
+        [
+          3,
+          29
+        ]
+      ],
+      "mode": "ready",
+      "packet_returns": 1,
+      "payload_sha256": "ce867869ead1ce63c6cdcf614b74956505b1d912bdd46ae3ed19f18d107aea0d",
+      "pending_writes": [],
+      "private_retry_polls": 0,
+      "txdone_slot": 511
+    },
+    "firmware_idle": {
+      "empty": {
+        "consumed": false,
+        "mode": "empty"
+      },
+      "no-replacement": {
+        "consumed": false,
+        "mode": "no-replacement"
+      }
+    },
+    "geometry": {
+      "checked_hold": 1,
+      "command": [
+        {
+          "host_start": 0,
+          "opcode": 33,
+          "transport_result": -5,
+          "value": 8192
+        },
+        {
+          "host_start": 8192,
+          "opcode": 33,
+          "transport_result": 0,
+          "value": 8192
+        }
+      ],
+      "size": 16384,
+      "start": 8192
+    },
+    "hardware": false,
+    "kernel_linked_functions": {
+      "__radix_tree_delete": {
+        "bytes": 268,
+        "linked_sha256": "6fb89cb1c782c54a9a64b97a3be9f273c311a8b2abc110d4278295c0a98b23d6",
+        "object_sha256": "6fb89cb1c782c54a9a64b97a3be9f273c311a8b2abc110d4278295c0a98b23d6",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 0
+      },
+      "__radix_tree_lookup": {
+        "bytes": 160,
+        "linked_sha256": "a170dec5651e786e3c85a84484a1683f09bbda0809b96ad822479de74e92cc36",
+        "object_sha256": "a170dec5651e786e3c85a84484a1683f09bbda0809b96ad822479de74e92cc36",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 0
+      },
+      "__radix_tree_replace": {
+        "bytes": 260,
+        "linked_sha256": "3dcd8a1c8f876d05ae08366bedea4b1bfebca8a2b25a5a834298f76803e96df2",
+        "object_sha256": "3dcd8a1c8f876d05ae08366bedea4b1bfebca8a2b25a5a834298f76803e96df2",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 0
+      },
+      "delete_node": {
+        "bytes": 548,
+        "linked_sha256": "f2b33f392710157af4a2afd8d17239ec24aa2a2b70602c0eaedfecf7082e07fc",
+        "object_sha256": "6347de5c22bfffd506de66763b491de4014b3578b8bb8d5ac3a3a00c8a545241",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 12
+      },
+      "idr_alloc": {
+        "bytes": 80,
+        "linked_sha256": "53bdf05b64acede1aadcd924df2f0952334604d76b9910a2a29a970b309f87b1",
+        "object_sha256": "525db76661e96831c90954abf6f4c1c6fc84341c11a86c5af3cf1744c3611185",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 1
+      },
+      "idr_alloc_u32": {
+        "bytes": 204,
+        "linked_sha256": "e728c9a543f528ed79900885dd27dba1e1edbfee14df59f69d59c536dbcd89b9",
+        "object_sha256": "ac178325503271160e4f42678ef138701ea838c47a7ca4e323ce12988250f445",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 3
+      },
+      "idr_find": {
+        "bytes": 28,
+        "linked_sha256": "ca7236e14e2fe243aa70c3f9e1047d4d98e62099d081669daf9e6359fd6bccb9",
+        "object_sha256": "160f7c698264e7e606c97df787bab13d4ddeddfd6e77b4139d4b5f62cb4f4a06",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 1
+      },
+      "idr_get_free": {
+        "bytes": 704,
+        "linked_sha256": "4dd17fb6a3b6ed2fb9bad8aba4f0783b8add34ead068acba5c891a6569249ab6",
+        "object_sha256": "4dd17fb6a3b6ed2fb9bad8aba4f0783b8add34ead068acba5c891a6569249ab6",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 0
+      },
+      "idr_remove": {
+        "bytes": 32,
+        "linked_sha256": "559271939bafc45f4a57ae970d8ef6e44c6af44f1425f1e112ac34398b1375ca",
+        "object_sha256": "5b6d1658cc608dc0d96a816741703969de1ef24875f90c075e63fc970e3e3895",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 1
+      },
+      "node_tag_clear": {
+        "bytes": 140,
+        "linked_sha256": "cf6af99fda07d7a931de73ea5ccf3fa3953068babb3fafba70b85d09c65704a9",
+        "object_sha256": "cf6af99fda07d7a931de73ea5ccf3fa3953068babb3fafba70b85d09c65704a9",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 0
+      },
+      "radix_tree_delete_item": {
+        "bytes": 176,
+        "linked_sha256": "7d02e133be1e4a6402683d53a8f03a597ab3c5144c462459ae513c66f52f129d",
+        "object_sha256": "16a98fc189128013531245cf85c2c9ca2ecf4dee2689d61445f38febe802a606",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 1
+      },
+      "radix_tree_extend": {
+        "bytes": 432,
+        "linked_sha256": "97adf5b3db41958e3ac7fc43d6ef8de8f41a15b9acb46f8c7d53c217baef365d",
+        "object_sha256": "97adf5b3db41958e3ac7fc43d6ef8de8f41a15b9acb46f8c7d53c217baef365d",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 0
+      },
+      "radix_tree_iter_replace": {
+        "bytes": 24,
+        "linked_sha256": "7c2b62029e933516d50758c4e865489e0216e5ac475ceadfc5c774cebcbeb6f1",
+        "object_sha256": "e78c82fa062454d9403725c49206fe82f07d55eb721db115eee0b87bc3851e97",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 1
+      },
+      "radix_tree_iter_tag_clear": {
+        "bytes": 36,
+        "linked_sha256": "25d6a7ae39a1b3179b1ec504dafcebcdf92b4d9c55681996d823dca8248c61f5",
+        "object_sha256": "25d6a7ae39a1b3179b1ec504dafcebcdf92b4d9c55681996d823dca8248c61f5",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 0
+      },
+      "radix_tree_lookup": {
+        "bytes": 28,
+        "linked_sha256": "b41884ca369fd85d7a38024f0d3642395dadbf457238770ec653a83a59fcdde3",
+        "object_sha256": "0dd466ef039671ab94096f42dc76f2182a70588c0e573cd6fd2c2683e3c55e04",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 1
+      },
+      "radix_tree_node_alloc.constprop.0": {
+        "bytes": 224,
+        "linked_sha256": "e72ee671039e140a3098e4fbd531e50327f91f75dde264813acdfe3d841757dd",
+        "object_sha256": "8e62d7480d40126832ee7f2fa4c955e282afe809ee12f853fea21080df176934",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 6
+      },
+      "radix_tree_node_ctor": {
+        "bytes": 52,
+        "linked_sha256": "997d27b703e5f03c288a266092a60fe8f8f5560e78d1aaa158ef5659cda75091",
+        "object_sha256": "e80a76c6ac179a20257940c19f432924d75fa9395c9564ca830b3589b8f16945",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 1
+      },
+      "radix_tree_node_rcu_free": {
+        "bytes": 84,
+        "linked_sha256": "02d25351057ba76c7925701fa3e8615163d838e711a8e0fc15c5ea44257cca9d",
+        "object_sha256": "ffdf4fe5e91e64db16e95111558fa0a26b71279d363138b875036f8471438355",
+        "opcode_register_and_nonrelocated_bytes_identical": true,
+        "relocation_immediates_normalized": 4
+      }
+    },
+    "kernel_objects": {
+      "idr": "9588ea8db18855df879999e4f477a3a87668d1e7d13e762a478b74e100061b91",
+      "radix": "bca742ae789b5d9edaa74c5a69f66bd347e46f5707a12c7b16e6c7fbaa45f82d"
+    },
+    "original": {
+      "current_checked_hook": "npu_emulation_tx_token",
+      "current_cold_boot_executed": false,
+      "historical_authenticated_command_sha256": "eb49c921eb8330dc723563c1539a38bec353cb22996327b0f87e5d2be2fcb5ef",
+      "original_preimage": 28672,
+      "original_writer": [
+        2214649808,
+        1049627584,
+        4,
+        8192
+      ]
+    },
+    "physical_dma_retirement": false,
+    "radio": {
+      "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+      "mt76.ko": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+      "mt7996/mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57"
+    },
+    "rows": [
+      {
+        "call_chain": [
+          "mt76_dma_tx_queue_skb",
+          "mt76_npu_io_admit",
+          "mt7996_tx_prepare_skb",
+          "mt76_token_consume",
+          "mt7996_get_tx_wcid",
+          "mt76_tx_status_skb_add",
+          "mt7996_mac_write_txwi",
+          "mt76_npu_dma_add_buf"
+        ],
+        "coherent": true,
+        "dma_addr": 42467456,
+        "dma_sync": [],
+        "form": "mac-txp",
+        "full_map_length": 33,
+        "group": 0,
+        "length": 33,
+        "npu": true,
+        "parser_length": 72,
+        "peer": {
+          "actual_payload_dma_or_tx_free": false,
+          "full_mapping": 33,
+          "gdma": [
+            {
+              "channel": 0,
+              "hart": 3,
+              "size": 76
+            },
+            {
+              "channel": 1,
+              "hart": 2,
+              "size": 76
+            }
+          ],
+          "group": 0,
+          "host_length": 33,
+          "staged_length": 33,
+          "staged_token": 0,
+          "wire_parser": 72,
+          "wire_token": 8192,
+          "wire_txp_length": 33,
+          "wire_txwi": 76,
+          "working_slot_released": true
+        },
+        "published_length": 33,
+        "returned": {
+          "blocked_polls": [],
+          "events": [
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 24,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [
+                  8191,
+                  3
+                ],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267021312,
+                "host_ids_forwarded": [
+                  8192,
+                  24575
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 511,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "6c5718f36ff4d335b8c9918a2ecf33dc021094c53de3e6bd9cb73a0c934714f8",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt7996_txwi_free",
+                "__mt76_tx_complete_skb",
+                "mt76_put_txwi",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8191,
+                8192,
+                3,
+                24575
+              ],
+              "mode": "ready",
+              "rx_acks": [
+                0
+              ],
+              "work": 1
+            },
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 20,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267025408,
+                "host_ids_forwarded": [
+                  8192
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 0,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "764645048a3b14063bb23b72b54aaeb7c4eb768e8cf5487681bc69c68eef9ed9",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8192
+              ],
+              "mode": "repeat",
+              "rx_acks": [
+                1
+              ],
+              "work": 1
+            }
+          ],
+          "held_across_watchdog": false,
+          "idr_range": [
+            8192,
+            24576
+          ],
+          "posted_pages": 511,
+          "rcu_nodes": 3,
+          "replenished_pages": 2,
+          "rx_event_skbs": 2,
+          "rx_sync": [],
+          "tx_status_reports": 1,
+          "unmapped_length": 33
+        },
+        "segments": [
+          33
+        ],
+        "token": 8192,
+        "txp_length": 33
+      },
+      {
+        "call_chain": [
+          "mt76_dma_tx_queue_skb",
+          "mt76_npu_io_admit",
+          "mt7996_tx_prepare_skb",
+          "mt76_token_consume",
+          "mt7996_get_tx_wcid",
+          "mt76_tx_status_skb_add",
+          "mt76_npu_dma_add_buf"
+        ],
+        "coherent": true,
+        "dma_addr": 42467456,
+        "dma_sync": [],
+        "form": "fw-txp",
+        "full_map_length": 1500,
+        "group": 1,
+        "length": 1500,
+        "npu": true,
+        "parser_length": 72,
+        "peer": {
+          "actual_payload_dma_or_tx_free": false,
+          "full_mapping": 1500,
+          "gdma": [
+            {
+              "channel": 0,
+              "hart": 3,
+              "size": 76
+            },
+            {
+              "channel": 1,
+              "hart": 2,
+              "size": 76
+            }
+          ],
+          "group": 1,
+          "host_length": 1500,
+          "staged_length": 1500,
+          "staged_token": 8193,
+          "wire_parser": 72,
+          "wire_token": 8193,
+          "wire_txp_length": 1500,
+          "wire_txwi": 76,
+          "working_slot_released": true
+        },
+        "published_length": 1500,
+        "returned": {
+          "blocked_polls": [
+            {
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "stage": "private",
+              "token_still_owned": true,
+              "work": 0
+            },
+            {
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "stage": "host",
+              "token_still_owned": true,
+              "work": 0
+            }
+          ],
+          "events": [
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 24,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [
+                  8191,
+                  3
+                ],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267021312,
+                "host_ids_forwarded": [
+                  8193,
+                  24575
+                ],
+                "host_retry_polls": 3,
+                "host_ring": 0,
+                "host_slot": 511,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "both-busy",
+                "packet_returns": 1,
+                "payload_sha256": "7c9fec779bcde4551514eb5706f0a1a808542afd556ccf826c760b64e960e35f",
+                "pending_writes": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    8,
+                    24
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "private_retry_polls": 3,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt7996_txwi_free",
+                "__mt76_tx_complete_skb",
+                "mt76_put_txwi",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8191,
+                8193,
+                3,
+                24575
+              ],
+              "mode": "both-busy",
+              "rx_acks": [
+                0
+              ],
+              "work": 1
+            },
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 20,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267025408,
+                "host_ids_forwarded": [
+                  8193
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 0,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "b5484a494b264f676c366111cb71c6af5e67878dd36ca107de98d4a8776b11ab",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8193
+              ],
+              "mode": "repeat",
+              "rx_acks": [
+                1
+              ],
+              "work": 1
+            }
+          ],
+          "held_across_watchdog": true,
+          "idr_range": [
+            8192,
+            24576
+          ],
+          "posted_pages": 511,
+          "rcu_nodes": 3,
+          "replenished_pages": 2,
+          "rx_event_skbs": 2,
+          "rx_sync": [],
+          "tx_status_reports": 1,
+          "unmapped_length": 1500
+        },
+        "segments": [
+          1500
+        ],
+        "token": 8193,
+        "txp_length": 1500
+      },
+      {
+        "call_chain": [
+          "mt76_dma_tx_queue_skb",
+          "mt76_npu_io_admit",
+          "mt7996_tx_prepare_skb",
+          "mt76_token_consume",
+          "mt7996_get_tx_wcid",
+          "mt76_tx_status_skb_add",
+          "mt76_npu_dma_add_buf"
+        ],
+        "coherent": false,
+        "dma_addr": 42467456,
+        "dma_sync": [
+          "__dma_sync_single_for_cpu",
+          "__dma_sync_single_for_device"
+        ],
+        "form": "fw-txp",
+        "full_map_length": 4095,
+        "group": 0,
+        "length": 4095,
+        "npu": true,
+        "parser_length": 72,
+        "peer": {
+          "actual_payload_dma_or_tx_free": false,
+          "full_mapping": 4095,
+          "gdma": [
+            {
+              "channel": 0,
+              "hart": 3,
+              "size": 76
+            },
+            {
+              "channel": 1,
+              "hart": 2,
+              "size": 76
+            }
+          ],
+          "group": 0,
+          "host_length": 4095,
+          "staged_length": 4095,
+          "staged_token": 8192,
+          "wire_parser": 72,
+          "wire_token": 8192,
+          "wire_txp_length": 4095,
+          "wire_txwi": 76,
+          "working_slot_released": true
+        },
+        "published_length": 4095,
+        "returned": {
+          "blocked_polls": [],
+          "events": [
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 24,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [
+                  8191,
+                  3
+                ],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267021312,
+                "host_ids_forwarded": [
+                  8192,
+                  24575
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 511,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "6c5718f36ff4d335b8c9918a2ecf33dc021094c53de3e6bd9cb73a0c934714f8",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt7996_txwi_free",
+                "__mt76_tx_complete_skb",
+                "mt76_put_txwi",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8191,
+                8192,
+                3,
+                24575
+              ],
+              "mode": "ready",
+              "rx_acks": [
+                0
+              ],
+              "work": 1
+            },
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 20,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267025408,
+                "host_ids_forwarded": [
+                  8192
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 0,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "764645048a3b14063bb23b72b54aaeb7c4eb768e8cf5487681bc69c68eef9ed9",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8192
+              ],
+              "mode": "repeat",
+              "rx_acks": [
+                1
+              ],
+              "work": 1
+            }
+          ],
+          "held_across_watchdog": false,
+          "idr_range": [
+            8192,
+            24576
+          ],
+          "posted_pages": 511,
+          "rcu_nodes": 3,
+          "replenished_pages": 2,
+          "rx_event_skbs": 2,
+          "rx_sync": [
+            2267021312,
+            2267025408
+          ],
+          "tx_status_reports": 1,
+          "unmapped_length": 4095
+        },
+        "segments": [
+          4095
+        ],
+        "token": 8192,
+        "txp_length": 4095
+      },
+      {
+        "call_chain": [
+          "mt76_dma_tx_queue_skb",
+          "mt76_npu_io_admit",
+          "mt7996_tx_prepare_skb",
+          "mt76_token_consume",
+          "mt7996_get_tx_wcid",
+          "mt76_tx_status_skb_add",
+          "mt76_npu_dma_add_buf"
+        ],
+        "coherent": false,
+        "dma_addr": 42467456,
+        "dma_sync": [
+          "__dma_sync_single_for_cpu",
+          "__dma_sync_single_for_device"
+        ],
+        "form": "fw-txp",
+        "full_map_length": 4096,
+        "group": 1,
+        "length": 4096,
+        "npu": true,
+        "parser_length": 72,
+        "peer": {
+          "actual_payload_dma_or_tx_free": false,
+          "full_mapping": 4096,
+          "gdma": [
+            {
+              "channel": 0,
+              "hart": 3,
+              "size": 76
+            },
+            {
+              "channel": 1,
+              "hart": 2,
+              "size": 76
+            }
+          ],
+          "group": 1,
+          "host_length": 4096,
+          "staged_length": 4096,
+          "staged_token": 8194,
+          "wire_parser": 72,
+          "wire_token": 8194,
+          "wire_txp_length": 4096,
+          "wire_txwi": 76,
+          "working_slot_released": true
+        },
+        "published_length": 4096,
+        "returned": {
+          "blocked_polls": [
+            {
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "stage": "private",
+              "token_still_owned": true,
+              "work": 0
+            },
+            {
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "stage": "host",
+              "token_still_owned": true,
+              "work": 0
+            }
+          ],
+          "events": [
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 24,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [
+                  8191,
+                  3
+                ],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267021312,
+                "host_ids_forwarded": [
+                  8194,
+                  24575
+                ],
+                "host_retry_polls": 3,
+                "host_ring": 0,
+                "host_slot": 511,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "both-busy",
+                "packet_returns": 1,
+                "payload_sha256": "fa28d6edb074831d0b55eda6ed41a335b099c2be561a12efce6ee1aa0dd453f4",
+                "pending_writes": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    8,
+                    24
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "private_retry_polls": 3,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt7996_txwi_free",
+                "__mt76_tx_complete_skb",
+                "mt76_put_txwi",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8191,
+                8194,
+                3,
+                24575
+              ],
+              "mode": "both-busy",
+              "rx_acks": [
+                0
+              ],
+              "work": 1
+            },
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 20,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267025408,
+                "host_ids_forwarded": [
+                  8194
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 0,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "c114faf799366165e8feb95d1ecd5223aa0328d05467f3f85ac6e5d103013e2f",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8194
+              ],
+              "mode": "repeat",
+              "rx_acks": [
+                1
+              ],
+              "work": 1
+            }
+          ],
+          "held_across_watchdog": true,
+          "idr_range": [
+            8192,
+            24576
+          ],
+          "posted_pages": 511,
+          "rcu_nodes": 3,
+          "replenished_pages": 2,
+          "rx_event_skbs": 2,
+          "rx_sync": [
+            2267021312,
+            2267025408
+          ],
+          "tx_status_reports": 1,
+          "unmapped_length": 4096
+        },
+        "segments": [
+          2048,
+          2048
+        ],
+        "token": 8194,
+        "txp_length": 4096
+      },
+      {
+        "call_chain": [
+          "mt76_dma_tx_queue_skb",
+          "mt76_npu_io_admit",
+          "mt7996_tx_prepare_skb",
+          "mt76_token_consume",
+          "mt7996_get_tx_wcid",
+          "mt76_tx_status_skb_add",
+          "mt76_npu_dma_add_buf"
+        ],
+        "coherent": true,
+        "dma_addr": 42467456,
+        "dma_sync": [],
+        "form": "fw-txp",
+        "full_map_length": 6143,
+        "group": 0,
+        "length": 6143,
+        "npu": true,
+        "parser_length": 72,
+        "peer": {
+          "actual_payload_dma_or_tx_free": false,
+          "full_mapping": 6143,
+          "gdma": [
+            {
+              "channel": 0,
+              "hart": 3,
+              "size": 76
+            },
+            {
+              "channel": 1,
+              "hart": 2,
+              "size": 76
+            }
+          ],
+          "group": 0,
+          "host_length": 6143,
+          "staged_length": 6143,
+          "staged_token": 8193,
+          "wire_parser": 72,
+          "wire_token": 8193,
+          "wire_txp_length": 6143,
+          "wire_txwi": 76,
+          "working_slot_released": true
+        },
+        "published_length": 6143,
+        "returned": {
+          "blocked_polls": [],
+          "events": [
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 24,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [
+                  8191,
+                  3
+                ],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267021312,
+                "host_ids_forwarded": [
+                  8193,
+                  24575
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 511,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "7c9fec779bcde4551514eb5706f0a1a808542afd556ccf826c760b64e960e35f",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt7996_txwi_free",
+                "__mt76_tx_complete_skb",
+                "mt76_put_txwi",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8191,
+                8193,
+                3,
+                24575
+              ],
+              "mode": "ready",
+              "rx_acks": [
+                0
+              ],
+              "work": 1
+            },
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 20,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267025408,
+                "host_ids_forwarded": [
+                  8193
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 0,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "b5484a494b264f676c366111cb71c6af5e67878dd36ca107de98d4a8776b11ab",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8193
+              ],
+              "mode": "repeat",
+              "rx_acks": [
+                1
+              ],
+              "work": 1
+            }
+          ],
+          "held_across_watchdog": false,
+          "idr_range": [
+            8192,
+            24576
+          ],
+          "posted_pages": 511,
+          "rcu_nodes": 3,
+          "replenished_pages": 2,
+          "rx_event_skbs": 2,
+          "rx_sync": [],
+          "tx_status_reports": 1,
+          "unmapped_length": 6143
+        },
+        "segments": [
+          2048,
+          4095
+        ],
+        "token": 8193,
+        "txp_length": 6143
+      },
+      {
+        "call_chain": [
+          "mt76_dma_tx_queue_skb",
+          "mt76_npu_io_admit",
+          "mt7996_tx_prepare_skb",
+          "mt76_token_consume",
+          "mt7996_get_tx_wcid",
+          "mt76_tx_status_skb_add",
+          "mt76_npu_dma_add_buf"
+        ],
+        "coherent": false,
+        "dma_addr": 4294959105,
+        "dma_sync": [
+          "__dma_sync_single_for_cpu",
+          "__dma_sync_single_for_device"
+        ],
+        "form": "fw-txp",
+        "full_map_length": 8191,
+        "group": 1,
+        "length": 8191,
+        "npu": true,
+        "parser_length": 72,
+        "peer": {
+          "actual_payload_dma_or_tx_free": false,
+          "full_mapping": 8191,
+          "gdma": [
+            {
+              "channel": 0,
+              "hart": 3,
+              "size": 76
+            },
+            {
+              "channel": 1,
+              "hart": 2,
+              "size": 76
+            }
+          ],
+          "group": 1,
+          "host_length": 8191,
+          "staged_length": 8191,
+          "staged_token": 8192,
+          "wire_parser": 72,
+          "wire_token": 8192,
+          "wire_txp_length": 8191,
+          "wire_txwi": 76,
+          "working_slot_released": true
+        },
+        "published_length": 8191,
+        "returned": {
+          "blocked_polls": [
+            {
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "stage": "private",
+              "token_still_owned": true,
+              "work": 0
+            },
+            {
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "stage": "host",
+              "token_still_owned": true,
+              "work": 0
+            }
+          ],
+          "events": [
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 24,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [
+                  8191,
+                  3
+                ],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267021312,
+                "host_ids_forwarded": [
+                  8192,
+                  24575
+                ],
+                "host_retry_polls": 3,
+                "host_ring": 0,
+                "host_slot": 511,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    20
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "both-busy",
+                "packet_returns": 1,
+                "payload_sha256": "6c5718f36ff4d335b8c9918a2ecf33dc021094c53de3e6bd9cb73a0c934714f8",
+                "pending_writes": [
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    8,
+                    24
+                  ],
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "private_retry_polls": 3,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt7996_txwi_free",
+                "__mt76_tx_complete_skb",
+                "mt76_put_txwi",
+                "mt76_token_release",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8191,
+                8192,
+                3,
+                24575
+              ],
+              "mode": "both-busy",
+              "rx_acks": [
+                0
+              ],
+              "work": 1
+            },
+            {
+              "dma_unmaps": 1,
+              "firmware": {
+                "bytes": 20,
+                "cache_blocks": 1,
+                "firmware_ids_returned": [],
+                "gdma_channel": 3,
+                "hardware": false,
+                "host_dma": 2267025408,
+                "host_ids_forwarded": [
+                  8192
+                ],
+                "host_retry_polls": 0,
+                "host_ring": 0,
+                "host_slot": 0,
+                "locks": [
+                  [
+                    4,
+                    28
+                  ],
+                  [
+                    4,
+                    17
+                  ],
+                  [
+                    3,
+                    29
+                  ]
+                ],
+                "mode": "ready",
+                "packet_returns": 1,
+                "payload_sha256": "764645048a3b14063bb23b72b54aaeb7c4eb768e8cf5487681bc69c68eef9ed9",
+                "pending_writes": [],
+                "private_retry_polls": 0,
+                "txdone_slot": 511
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt7996_queue_rx_skb",
+                "mt7996_mac_tx_free",
+                "mt76_token_release",
+                "mt76_rx_poll_complete",
+                "mt76_rx_complete",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [
+                8192
+              ],
+              "mode": "repeat",
+              "rx_acks": [
+                1
+              ],
+              "work": 1
+            }
+          ],
+          "held_across_watchdog": true,
+          "idr_range": [
+            8192,
+            24576
+          ],
+          "posted_pages": 511,
+          "rcu_nodes": 3,
+          "replenished_pages": 2,
+          "rx_event_skbs": 2,
+          "rx_sync": [
+            2267021312,
+            2267025408
+          ],
+          "tx_status_reports": 1,
+          "unmapped_length": 8191
+        },
+        "segments": [
+          2048,
+          2048,
+          4095
+        ],
+        "token": 8192,
+        "txp_length": 8191
+      },
+      {
+        "call_chain": [
+          "mt76_dma_tx_queue_skb",
+          "mt76_npu_io_admit",
+          "mt7996_tx_prepare_skb",
+          "mt76_token_consume",
+          "mt7996_get_tx_wcid",
+          "mt76_tx_status_skb_add",
+          "mt76_npu_dma_add_buf"
+        ],
+        "coherent": true,
+        "dma_addr": 42467456,
+        "dma_sync": [],
+        "form": "fw-txp",
+        "full_map_length": 1500,
+        "group": 0,
+        "length": 1500,
+        "npu": true,
+        "parser_length": 72,
+        "peer": {
+          "actual_payload_dma_or_tx_free": false,
+          "full_mapping": 1500,
+          "gdma": [
+            {
+              "channel": 0,
+              "hart": 3,
+              "size": 76
+            },
+            {
+              "channel": 1,
+              "hart": 2,
+              "size": 76
+            }
+          ],
+          "group": 0,
+          "host_length": 1500,
+          "staged_length": 1500,
+          "staged_token": 8192,
+          "wire_parser": 72,
+          "wire_token": 8192,
+          "wire_txp_length": 1500,
+          "wire_txwi": 76,
+          "working_slot_released": true
+        },
+        "published_length": 1500,
+        "returned": {
+          "blocked_polls": [
+            {
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "stage": "host",
+              "token_still_owned": true,
+              "work": 0
+            }
+          ],
+          "events": [
+            {
+              "dma_unmaps": 0,
+              "firmware": {
+                "consumed": true,
+                "delivered": false,
+                "host_must_retain": true,
+                "mode": "stay-busy",
+                "private_owner_retained": true
+              },
+              "host_chain": [
+                "mt76_npu_rx_poll",
+                "mt76_npu_io_admit",
+                "mt76_npu_fill_rx_queue"
+              ],
+              "lookup_ids": [],
+              "mode": "stay-busy",
+              "rx_acks": [],
+              "work": 0
+            }
+          ],
+          "held_across_watchdog": true,
+          "irq_calls": [
+            [
+              0,
+              "mask"
+            ],
+            [
+              0,
+              "read"
+            ],
+            [
+              0,
+              "ack"
+            ],
+            [
+              1,
+              "mask"
+            ],
+            [
+              1,
+              "read"
+            ],
+            [
+              1,
+              "ack"
+            ]
+          ],
+          "posted_pages": 511,
+          "replenished_pages": 0,
+          "reset_errno": -95,
+          "tx_mapping_still_owned": true,
+          "unmapped_length": 0
+        },
+        "segments": [
+          1500
+        ],
+        "token": 8192,
+        "txp_length": 1500
+      }
+    ],
+    "source_lock": "b29287ee0a47d1eda74f60d920bf223fdc90768e3194945db0b327b1ae581c8b"
+  },
+  "unchanged_rx1": "original full-ring drop"
+}

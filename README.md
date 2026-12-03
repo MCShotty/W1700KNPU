@@ -1,6 +1,14 @@
 # W1700K NPU and OpenWrt Workbench
 
-## Current Source
+## Current Source: tx4
+
+**r38721-merged-e5a5b349ed-tx4**, Linux 6.18.64, keeps a TX completion
+when either the firmware's private queue or Linux's receive ring is full.
+The original mapping is returned once when capacity becomes available.
+[What failed on tx3 and how tx4 was tested](research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md).
+This is verified offline. There is no qualified tx4 FIT or board boot.
+
+## Preceding TX3 Source
 
 **r38721-merged-e5a5b349ed-tx3** (lock `0bc1bb2f`) keeps the same non-OC
 OpenWrt, Linux 6.18.64, Wi-Fi and LuCI selections. The NPU now keeps the

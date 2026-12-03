@@ -11,10 +11,15 @@ CODE, SRAM = 0x84000000, 0x3e900000
 CODE_LIMIT, DATA_LIMIT = 0x200000, 0x10000
 CODE_SHA = 'e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643'
 DATA_SHA = '61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1'
+TX3_PAIR = ('e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525',
+            'ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512')
 ORIGINAL_CODE_BYTES, ORIGINAL_DATA_BYTES = 122336, 3084
 COMPONENTS = frozenset(('base', 'bridge', 'reset', 'allocator', 'txdone', 'order', 'headers',
                         'egress', 'packets', 'cold-pages', 'rx-stats', 'cold-packets', 'cold-tx', 'cold-descriptor', 'cold-tx-buffer', 'cold-rx-event', 'cold-txdone', 'cold-rx-pcie', 'cold-pcie-tail', 'cold-inode', 'rro-wire'))
-HOOK_SITES = frozenset(CODE + offset for offset in (
+TXDONE_RETURN = {0xb0a8: ('w1700k_txdone_retry', '97978fba'),
+                 0xb1e8: ('w1700k_txdone_publish', 'a134631d0520'),
+                 0xa5b6: ('w1700k_rx0_defer', '83270d00')}
+HOOK_SITES = frozenset(CODE + offset for offset in (*TXDONE_RETURN,
     0x74, 0xf0, 0x188, 0xb24, 0xb36, 0x148a, 0x1500, 0x1582, 0x159e, 0x178e,
     0x1e78, 0x1e92, 0x1eea, 0x1f00, 0x1f3a, 0x30b2, 0x3f2e, 0x4a28, 0x4a3a,
     0x4b08, 0x4d80, 0x4d92, 0x5200, 0x52ca, 0x52d4, 0x53a6, 0x5c30, 0x5c82,
@@ -32,7 +37,7 @@ HOOK_SITES = frozenset(CODE + offset for offset in (
     0xb9ae, 0xb9c0, 0xb9d2, 0xb9ea, 0xba00, 0xba0c, 0xba18, 0xba24, 0xba30,
     0xfc2c, 0xe0c4, 0xe0ce, 0xe0d8, 0xe0e0, 0xe0e8, 0xe0f0,
     0xe178, 0xe180, 0xe18a, 0xe196, 0xe1b4))
-HOOK_WIDTHS = {CODE + offset: 6 for offset in (0x4d80, 0xeeb2, 0xa672, 0xb4ba, 0xb9ae, 0xb9c0, 0xb9d2, 0xb9ea)}
+HOOK_WIDTHS = {CODE + offset: 6 for offset in (0x4d80, 0xeeb2, 0xa672, 0xb4ba, 0xb9ae, 0xb9c0, 0xb9d2, 0xb9ea, 0xb1e8)}
 LOADER_SLOTS = {SRAM + 0x6300: 48, SRAM + 0x6380: 20, SRAM + 0x63a0: 8}
 STARTUP_ADDRESS = SRAM + 0x6180
 STARTUP_BYTES = struct.pack('<16I', 0x3153504e, 1, 64, *([0] * 13))
@@ -101,9 +106,14 @@ def descriptor(code, payload):
     return struct.pack('<16I', *fields) + hashlib.sha256(code).digest() + hashlib.sha256(payload).digest()
 
 
-def profile(hooks, edits, initializers, slots):
-    require(len(hooks) == len(HOOK_SITES) and {p['site'] for p in hooks} == HOOK_SITES, 'incomplete-hook-set')
+def profile(hooks, edits, initializers, slots, *, previous=False):
+    sites = HOOK_SITES - {CODE + off for off in TXDONE_RETURN} if previous else HOOK_SITES
+    require(len(hooks) == len(sites) and {p['site'] for p in hooks} == sites, 'incomplete-hook-set')
     for patch in hooks:
+        return_hook = TXDONE_RETURN.get(patch['site'] - CODE)
+        if return_hook:
+            require(patch.get('component') == 'txdone' and (patch.get('symbol'), patch.get('before')) == return_hook,
+                    'wrong-txdone-return-hook')
         require(len(bytes.fromhex(patch['before'])) == HOOK_WIDTHS.get(patch['site'], 4), 'hook-width')
         require(patch.get('rd', 0) == (1 if patch['site'] == CODE + 0x52ca else 0), 'hook-link-register')
     require(len(edits) == 1 and all(edits[0].get(k) == v for k, v in BRIDGE_EDIT.items()), 'wrong-data-edit')
@@ -113,6 +123,10 @@ def profile(hooks, edits, initializers, slots):
 
 
 def check_target(patch, sections):
+    if patch['site'] - CODE in TXDONE_RETURN:
+        require(any(row['component'] == 'txdone' and row['section'] == '.txdone_return_text' and
+                    row['flags'] == 6 and CODE + 0x52800 == row['start'] <= patch['target'] < row['end'] <= CODE + 0x53000
+                    for row in sections), 'wrong-txdone-return-target')
     if patch['site'] == CODE + 0x52d4:
         require(patch['target'] == CODE + 0x52e4 and patch['symbol'] is None and
                 patch['component'] == 'reset', 'wrong-native-continuation')
@@ -257,7 +271,9 @@ def validate(code, data, manifest):
         require(row['base'] == base and minimum <= len(value) <= limit and row['bytes'] == len(value), 'image-size')
         require(row['sha256'] == sha(value), 'image-digest')
     hooks, edits, initializers, slots = [manifest[k] for k in ('hooks', 'edits', 'initializers', 'loader_slots')]
-    profile(hooks, edits, initializers, slots)
+    # Only the two exact predecessor payloads may omit the return hooks on readback.
+    previous = (sha(code), sha(data)) == TX3_PAIR
+    profile(hooks, edits, initializers, slots, previous=previous)
     original = bytearray(code[:ORIGINAL_CODE_BYTES])
     for patch in hooks:
         site, before = patch['site'], bytes.fromhex(patch['before'])
@@ -287,6 +303,12 @@ def validate(code, data, manifest):
         require(not row['zero_fill'] or payload == bytes(len(payload)), 'nonzero-bss')
         expected_code[start - CODE:end - CODE] = payload
     require(found == set(manifest['components']) == COMPONENTS, 'incomplete-components')
+    page = CODE + 0x53000
+    state = [row for row in manifest['sections'] if overlaps((row['start'], row['end']), (page, page + 4096))]
+    if not previous:
+        require(len(state) == 1 and state[0]['component'] == 'txdone' and state[0]['section'] == '.txdone_return_state'
+                and state[0]['flags'] == 3 and state[0]['zero_fill'] and state[0]['start'] == page
+                and state[0]['end'] == page + 12, 'wrong-txdone-return-state')
     bss = [row for row in manifest['sections'] if row['component'] == 'rro-wire' and row['zero_fill']]
     require(len(bss) == 1 and bss[0]['end'] - bss[0]['start'] == RRO_SESSION_BYTES and
             binding['session_address'] == bss[0]['start'], 'rro-bss-layout')

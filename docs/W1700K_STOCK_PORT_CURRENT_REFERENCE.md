@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX4 Is The Selected Source
+
+Use [tx4 return-path qualification](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md),
+lock `b29287ee`, CODE `af4cd9ec`, DATA `870648c7`. Firmware IDs are
+below 8192 and Linux IDs are 8192 through 24575. A held mapping survives
+both modeled queue pressure and a refused reset. Tx3 and parent jobs
+remain predecessor evidence only; there is no tx4 board observation.
+
 ## 2026-12-03 - Which Upstream Is Current
 
 [Current source, shipped W1700K image and topic-branch comparison](NONOC_MERGE.md):

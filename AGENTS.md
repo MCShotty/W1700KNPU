@@ -1,6 +1,15 @@
 # W1700KNPU Workspace
 
-## Active UBI2 Source
+## Selected TX4 Source
+
+Use lock `b29287ee`, revision `r38721-merged-e5a5b349ed-tx4`.
+[TXFREE firmware, Linux return and build evidence](research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md).
+The source lock pins both raw firmware hashes. Do not substitute a
+reconstructed or earlier pair for the selected one. The tx1, tx3 and
+parent raw workers below retain their original checkouts and receipts;
+do not cancel, relabel or change them for tx4. No flash or router access.
+
+## Frozen TX3 Source
 
 Use `0bc1bb2f`, revision `r38721-merged-e5a5b349ed-tx3`, and the linked
 project `.local/npu-build-scratch/native-c2/dec03-e5a5-tx3`. Its prepared

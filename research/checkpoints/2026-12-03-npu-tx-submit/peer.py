@@ -26,9 +26,9 @@ def bus(addr): return (addr&0x3fffffff)|0x80000000
 
 
 class Peer:
-    def __init__(self,pair):
-        manifest=json.loads(checked(pair/'manifest.json',MANIFEST))
-        self.code,self.data=[checked(pair/n,p) for n,p in zip(('CODE.bin','DATA.bin'),CHECKED)]
+    def __init__(self,pair,*,pins=CHECKED,manifest_pin=MANIFEST):
+        manifest=json.loads(checked(pair/'manifest.json',manifest_pin))
+        self.code,self.data=[checked(pair/n,p) for n,p in zip(('CODE.bin','DATA.bin'),pins)]
         h,=[h for h in manifest['hooks'] if h['site']==CODE+0x53a6]
         require(h['symbol']=='npu_emulation_gdma_copy' and
                 self.code[0x53a6:0x53aa].hex()==h['after'],'Wrong installed GDMA hook')

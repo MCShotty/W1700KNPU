@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Retain TXFREE Across Both Full Queues
+
+Selected tx4 lock `b29287ee`. Executed the real host partition, Linux
+IDR/NAPI and both checked return workers. Tx3 could discard a completion
+on either full FIFO; tx4 retains it, retires the original mapping once
+on delivery and keeps a following WFDMA event in order. Two clean builds,
+six completion cases and one held-reset case on each pair, and all three
+single-hook regression controls verified. [Report and exact limits](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md).
+No full tx4 FIT, physical DMA retirement, flash or board acceptance.
+
 ## 2026-12-03 - Live Upstream, Shipped NPU And Project PRs
 
 The [source and pull-request diff](NONOC_MERGE.md) found no incoming

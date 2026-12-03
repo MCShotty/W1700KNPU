@@ -262,6 +262,17 @@ class HostToolsTests(unittest.TestCase):
                 builder.stage_checked_pair(self.destination, pair, 'stale')
         self.assertFalse(link.exists())
 
+    def test_source_lock_rejects_valid_but_different_firmware_before_staging(self):
+        import npu_image
+        pair, _, _ = self.staged_fixture('wrong-approved-pair')
+        expected = {'code': hashlib.sha256(b'other code').hexdigest(),
+                    'data': hashlib.sha256(b'fixture data').hexdigest()}
+        with mock.patch.object(npu_image, 'validate'):
+            with self.assertRaisesRegex(ValueError, 'selected source lock'):
+                builder.stage_checked_pair(self.destination, pair, 'mismatch', expected=expected)
+        self.assertFalse((self.destination / 'bin/npu-checked').exists())
+        self.assertFalse((pair / 'package').exists())
+
     def test_world_without_pinned_originals_never_starts_openwrt(self):
         result, state, _ = self.invoke([self.prefix(self.local)], target='world')
         self.assertNotEqual(result.returncode, 0)
