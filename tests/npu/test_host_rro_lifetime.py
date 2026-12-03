@@ -163,6 +163,8 @@ static void of_reserved_mem_device_release(struct device *dev) {
     harness_name = 'host-rro-reset-typed-harness.c' if args.resets else 'host-rro-lifetime-harness.c'
     shutil.copyfile(root / 'tests/npu' / harness_name, destination / 'harness-at-run.c')
     command = [generated if path == parent.HARNESS else path for path in command]
+    if 'u32 close_sequence;' in q.declaration(text, 'struct', 'airoha_npu_rro_owner'):
+        command.append('-DTEST_CORRELATED_RRO_CLOSE')
     command += [*[parent.SOURCE / name for name in ('rro-lifetime.c','rro-native.c','rro-session.c')],
         '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
         '-Wno-unused-function', '-Wno-unused-variable', '-Wno-sign-compare', '-o', destination / 'test']

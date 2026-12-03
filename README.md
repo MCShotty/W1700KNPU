@@ -1,6 +1,15 @@
 # W1700K NPU and OpenWrt Workbench
 
-## Current Source: tx4
+## Current Source: tx5
+
+**r38721-merged-e5a5b349ed-tx5**, Linux 6.18.64, fixes the host result
+of an unacknowledged RRO CLOSE. A second call no longer turns a transport
+error into success. An accepted CLOSE is not permission to unmap DMA.
+[Driver change, packet ownership and verification](research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md).
+The checked firmware pair is unchanged. No tx5 full image or board test
+has been qualified.
+
+## Predecessor: tx4
 
 **r38721-merged-e5a5b349ed-tx4**, Linux 6.18.64, keeps a TX completion
 when either the firmware's private queue or Linux's receive ring is full.

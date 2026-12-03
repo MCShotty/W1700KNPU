@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX5 Correlated RRO CLOSE
+
+Selected source `ded86e7e`, Linux 6.18.64, revision `r38721-merged-e5a5b349ed-tx5`.
+[Module and shared-memory unregister proof](../research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md):
+a lost CLOSE reply remains an error on a duplicate. A held token and
+4,096-byte mapping survive real unregister through `mt76_free_device` and
+`mt76_npu_deinit`. The checked RV32 pair is unchanged. The firmware broker
+was restored from an authenticated LIVE trace; physical drains, full cold
+installation and a selected full FIT remain open. No board access.
+
 ## 2026-12-03 - TX4 Sync And Build Outcome
 
 [Upstream and PR diff](NONOC_MERGE.md): source lock `b29287ee` is current.

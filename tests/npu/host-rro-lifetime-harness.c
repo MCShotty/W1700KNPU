@@ -452,7 +452,13 @@ static void dispose(void)
         bool healthy=!owner->error && !priv.wlan_session_error;
         unsigned prior_wire=rro_rpc_calls;
         struct npu_rro_retirement host_snapshot,native_snapshot;
-        check(!mt76_npu_rro_close(&wifi),"retained close accepts failed or pending owner");
+        int expected=0;
+#ifdef TEST_CORRELATED_RRO_CLOSE
+        expected=owner->error;
+        if(!expected && !owner->close_sequence)
+            expected=priv.wlan_session_error;
+#endif
+        check(mt76_npu_rro_close(&wifi)==expected,"close reports the retained owner's wire status");
         uint32_t ticket=owner->journal.retirement_ticket;
         check(ticket && owner->journal.phase==NPU_RRO_CLOSING && !owner->journal.cpu_joined,
               "close records handoff, not CPU or physical retirement");
@@ -470,7 +476,7 @@ static void dispose(void)
                   "closing snapshots match without CPU join or free authority");
         }else
             check(rro_rpc_calls==prior_wire,"faulted close cannot invent a new RPC");
-        check(!mt76_npu_rro_close(&wifi) && owner->journal.retirement_ticket==ticket,
+        check(mt76_npu_rro_close(&wifi)==expected && owner->journal.retirement_ticket==ticket,
               "repeated close keeps the same retirement ticket");
         check(rro_rpc_calls==prior_wire+(healthy?1u:0u),
               "repeated close never sends another native request");

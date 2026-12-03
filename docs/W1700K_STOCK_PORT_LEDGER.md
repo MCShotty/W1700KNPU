@@ -1,5 +1,29 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Preserve The Result Of An Unacknowledged RRO CLOSE
+
+Promoted Linux provider fix `ded86e7e` as `r38721-merged-e5a5b349ed-tx5`.
+Original modules returned `-EIO, 0` both for a failed doorbell and for a
+delivered CLOSE with a lost reply. Tx5 returns `-EIO, -EIO`; a correlated
+success remains `0, 0` with one request. Prior errors and unmatched tickets
+are retained without replay or release. [Source and limits](../research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md).
+
+[Cross-architecture receipts](../research/checkpoints/2026-12-03-tx4-rro-close/CLOSE.json):
+the actual initializer reproduced 270 frames. Both linked module cohorts
+passed 23 cases, including both MT7996 owned cleanup branches. The real
+unregister entry was exercised separately with a held Linux IDR token
+8194. In the same RV32 machine a blocked TXFREE queue and a LIVE RRO
+broker survived delivery with and without the reply. Original SKB, 4,096
+bytes, 139 extents and ring ownership were retained; no DMA unmap or
+physical drain was observed. The radio's modeled CPU work/RCU join is
+not a provider retirement witness. Ten incorrect receipts were rejected.
+
+Sanitized host-C regressions passed 456 publication/allocation cases and
+6,150 reset transactions. The fresh offline source prepared 103 OpenWrt
+and five LuCI exports, 31 component installations and byte-identical
+defconfig. No upstream/firmware-pair change, full tx5 kernel/world,
+physical board observation, recovery or flash.
+
 ## 2026-12-03 - Rechecked Upstream And Closed The Build Status
 
 [Source and project diff](NONOC_MERGE.md): official `8f4c921a` is an

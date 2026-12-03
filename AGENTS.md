@@ -1,5 +1,16 @@
 # W1700KNPU Workspace
 
+## Selected TX5 Source
+
+Use revision `r38721-merged-e5a5b349ed-tx5`, lock `ded86e7e`.
+Its dedicated project checkout is `.local/npu-build-scratch/native-c2/dec03-e5a5-tx5`
+and its OpenWrt tree is `.build/openwrt-ubi2-20261203-e5a5-tx5` there.
+The ordinary checkout still owns GitHub main. [CLOSE verification](research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md)
+distinguishes the CPU-side ticket, the correlated wire acknowledgement
+and the still-unproven physical drains. Do not replay an ambiguous CLOSE,
+recycle an exposed mapping or flash an unqualified image. The tx4 build
+and its failed storage-reserve receipt below are predecessor evidence.
+
 ## TX4 Pending TX Across V2 STOP
 
 Use [the joint ownership replay](research/checkpoints/2026-12-03-tx4-stop-ownership/REPORT.md)
@@ -24,7 +35,7 @@ cache and its own output. If linked worktrees appear prunable after a WSL
 restart, verify and mount their C-backed scratch disk before touching Git
 worktree metadata. No board access or flashing.
 
-## Selected TX4 Source
+## Frozen TX4 Source
 
 Use lock `b29287ee`, revision `r38721-merged-e5a5b349ed-tx4`.
 The prepared source is under the linked project

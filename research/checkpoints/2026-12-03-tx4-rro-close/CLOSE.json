@@ -1,0 +1,341 @@
+{
+  "bridge_return_codes": {
+    "corrected": {
+      "busy": [
+        -16,
+        -16
+      ],
+      "endpoint-mismatch": [
+        -116,
+        -116
+      ],
+      "local-ticket-only": [
+        -71,
+        -71
+      ],
+      "no-owner": [
+        0,
+        0
+      ],
+      "no-provider": [
+        -19,
+        -19
+      ],
+      "normal": [
+        0,
+        0
+      ],
+      "peer-boot-changed": [
+        -71,
+        -71
+      ],
+      "pre-doorbell-error": [
+        -5,
+        -5
+      ],
+      "prior-owner-error": [
+        -12,
+        -12
+      ],
+      "prior-session-error": [
+        -110,
+        -110
+      ],
+      "reply-lost": [
+        -5,
+        -5
+      ],
+      "stale-reply": [
+        -71,
+        -71
+      ],
+      "unchecked-pair": [
+        -95,
+        -95
+      ]
+    },
+    "original": {
+      "busy": [
+        0,
+        0
+      ],
+      "endpoint-mismatch": [
+        -116,
+        -116
+      ],
+      "local-ticket-only": [
+        0,
+        0
+      ],
+      "no-owner": [
+        0,
+        0
+      ],
+      "no-provider": [
+        -19,
+        -19
+      ],
+      "normal": [
+        0,
+        0
+      ],
+      "peer-boot-changed": [
+        -71,
+        0
+      ],
+      "pre-doorbell-error": [
+        -5,
+        0
+      ],
+      "prior-owner-error": [
+        0,
+        0
+      ],
+      "prior-session-error": [
+        0,
+        0
+      ],
+      "reply-lost": [
+        -5,
+        0
+      ],
+      "stale-reply": [
+        -71,
+        0
+      ],
+      "unchecked-pair": [
+        -95,
+        -95
+      ]
+    }
+  },
+  "cases_per_module": 23,
+  "firmware_initialization": "byte-attested LIVE checkpoint; cold host prefix uses modeled replies",
+  "hardware": false,
+  "initializer": {
+    "fragments": {
+      "caller-geometry.inc": "0ab641ecf3bc139b6a2702fa56df929ca512c3dcde0ff09bf9d7ac36fc7725fc",
+      "caller-members.inc": "e0d132e4dfd11458aca957858242ac21c9feeb7998f267f37ef3004a80a6c5d3",
+      "caller-production.inc": "fe2616e1af05aa4fdad37920119cf1c8ae88fe0d0d516d7e8049fae368c6caa1"
+    },
+    "frames": 270,
+    "trace_bytes": 16668520,
+    "trace_sha256": "822776b4e79f63d022d327250ec40524436e127b05a329a26edf9927cab948b6",
+    "wed": false
+  },
+  "physical_dma_drains": false,
+  "proof_sha256": {
+    "corrected": "b296c3cbe7111126583389fb6deba0a7940064970cbc6310e7aec2c7ec6dd7c1",
+    "held": "89a30b163f0c99afdcf8b02e11913248ea644723d6760bb35d6446e41edb4c68",
+    "original": "d52a5ab118a1c6dd61331b6ae3c0138f3ecc9231ef1f8a0fb57022087dca8ca1"
+  },
+  "rebuild": {
+    "builds": {
+      "corrected": {
+        "composite_sha256": "cc04e5b04cfcccaaa91849a469417698d60891bd1d67302f7c80367caf4e4601",
+        "ko_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+        "main_sha256": "83b0d3e72921000a5b447d49621f8f65d345b3ec91bbb555383f9c6e434344f7",
+        "normalized_sha256": "961e250b63108b5ac9f6b55b3c67202125f430f756377b5592007bca1751ecca",
+        "source_sha256": "e3b8356f852e232a3384d043a0ddca41c66631431a15a0770beff0561a6d5211"
+      },
+      "original": {
+        "composite_sha256": "74e33cc6bb2c571b83869cd9b8661ecfbe1bab1e24901c9fd1193461c9088096",
+        "ko_sha256": "a9ac01912227731153157bcbe6ffd6007872d341589afdac4d5084b7cebabf41",
+        "main_sha256": "4139ea1e56295762a6075332eccc4491ffe4ba03364ccccedc8486e2af1f4c06",
+        "normalized_sha256": "50468db4cd938f8c09e3ad329848ba2a99b4668261d6a4e7663615f6c2a97736",
+        "source_sha256": "44a71bbe0bbcc6cd5fbb2c412ef746f53a5475a95b8ab789060045ec425b6f66"
+      }
+    },
+    "full_kernel_build": false,
+    "hardware": false,
+    "isolated_module_relink": true,
+    "kernel_config_sha256": "97646c6b9504d1853cae468973e40e9807e848913ca9afb64a60e51af44c7af0",
+    "other_members": {
+      "cold-client.o": "db8e9c15e74c7e7f06b2b25087040633af08e92c065335e1722dd55b55212678",
+      "control-client.o": "0c971b7cf39c3654a73990458766e4d406c65e1ff6affc2215b8fbdf4dad3328",
+      "control-v2-client.o": "877486cd2fef4c12e34049860f36b05e379c94a4fd12d72c6a0c7364f2c624f2",
+      "linux-control.o": "a5f9a1ac7f13ed23208fc0b66aa66fae515093d3cfec27dba9dc4f5df2e75acb",
+      "rro-client.o": "01c3005933a1e753199cf4524299b2af5ddc73929a0a35c482037712c56c5e67",
+      "rro-lifetime.o": "4ffae3b86c65ab8e2887e32faa74d4e0f2aada7d1e1140bc11619d566db6067e",
+      "rro-native.o": "fc031a866c8473772199cf28744486e282abf215b6d787a8b62dd6d1e7d58269",
+      "rro-wire.o": "d8ec200fd61f6473e3d862379ee64e750eb4b57a5e97122dcf215f1174969c09"
+    },
+    "patch_sha256": "79d618c734073844ab47fb22d861be5b4d64f735384b3e00be756e2adf841bd3",
+    "reference_ko_sha256": "0b935a423e0166b04747da8e3baea477647ac6cf23ae548bd20a7bce3d37e680",
+    "world": false
+  },
+  "rejected_receipt_controls": [
+    [
+      0,
+      "deliveries"
+    ],
+    [
+      0,
+      "owner_ack_slot"
+    ],
+    [
+      1,
+      "second"
+    ],
+    [
+      2,
+      "completed_status_reads"
+    ],
+    [
+      4,
+      "remote_phase"
+    ],
+    [
+      8,
+      "first"
+    ],
+    [
+      13,
+      "drains"
+    ],
+    [
+      "held",
+      "same_rv32_broker_and_queue"
+    ],
+    [
+      "held",
+      "unmaps"
+    ],
+    [
+      "held",
+      "provider_error"
+    ]
+  ],
+  "source": {
+    "checked_pair": {
+      "code": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+      "data": "870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425"
+    },
+    "config": "e49288486f13dbddc4c1ccd0b7bd1bc3d58813ff49dcdfc5cf5e6b336eac6c05",
+    "kernel": "6.18.64",
+    "lock": "ded86e7e4472ecb4bcfd93189960bf07601b4041c8983b07f376664a233328fa",
+    "patch": "79d618c734073844ab47fb22d861be5b4d64f735384b3e00be756e2adf841bd3",
+    "revision": "r38721-merged-e5a5b349ed-tx5"
+  },
+  "unregister": [
+    {
+      "accepted_status_reads": 1,
+      "bytes": 4096,
+      "case": "normal",
+      "doorbells": 1,
+      "events": [
+        "mt7996_cleanup_device",
+        "mt7996_npu_rro_reset_close",
+        "disable_work_sync",
+        "disable_work_sync",
+        "disable_work_sync",
+        "mt7996_npu_rro_reset_join",
+        "reset-synchronize_rcu",
+        "disable_work_sync",
+        "disable_work_sync",
+        "disable_delayed_work_sync",
+        "pci-mask",
+        "tasklet_kill",
+        "mt76_npu_shutdown_irqs",
+        "irq-mask",
+        "irq-read",
+        "irq-ack",
+        "irq-mask",
+        "irq-read",
+        "irq-ack",
+        "devm_free_irq",
+        "devm_free_irq",
+        "mt76_napi_cleanup",
+        "page_pool_disable_direct_recycling",
+        "skb_queue_purge_reason",
+        "_dev_warn",
+        "mt76_free_device",
+        "mt76_npu_shutdown_irqs",
+        "mt76_napi_cleanup",
+        "page_pool_disable_direct_recycling",
+        "mt76_npu_deinit",
+        "mt76_npu_shutdown_irqs",
+        "mt76_napi_cleanup",
+        "page_pool_disable_direct_recycling",
+        "synchronize_rcu",
+        "airoha_npu_put",
+        "module_put",
+        "put_device"
+      ],
+      "firmware_host_ring_sha256": "b5d678ab4f2edde0c05744838d1310079fced2dc96228df28ee1bda7bdd08e32",
+      "hardware": false,
+      "hold": true,
+      "idr_nodes_sha256": "67f51e453b19312b8ab659eaeafc5dc361416a8b8ebee4e07735fb96a28a0ecb",
+      "private_ring_sha256": "694e3116bd28867435cda9c6b28d736fae57a029cc0a50b7a8fddc869b612b30",
+      "provider_error": 0,
+      "provider_unlinked": true,
+      "queue_cleanup": false,
+      "reset_errno": -95,
+      "retained_skb": true,
+      "ring_sha256": "aea9b9b624bf0085561c974123c0b847dad5130ed16bd18acb38b15f83510e24",
+      "same_rv32_broker_and_queue": true,
+      "token": 8194,
+      "unmaps": 0
+    },
+    {
+      "accepted_status_reads": 0,
+      "bytes": 4096,
+      "case": "reply-lost",
+      "doorbells": 1,
+      "events": [
+        "mt7996_cleanup_device",
+        "mt7996_npu_rro_reset_close",
+        "disable_work_sync",
+        "disable_work_sync",
+        "disable_work_sync",
+        "mt7996_npu_rro_reset_join",
+        "reset-synchronize_rcu",
+        "disable_work_sync",
+        "disable_work_sync",
+        "disable_delayed_work_sync",
+        "pci-mask",
+        "tasklet_kill",
+        "mt76_npu_shutdown_irqs",
+        "irq-mask",
+        "irq-read",
+        "irq-ack",
+        "irq-mask",
+        "irq-read",
+        "irq-ack",
+        "devm_free_irq",
+        "devm_free_irq",
+        "mt76_napi_cleanup",
+        "page_pool_disable_direct_recycling",
+        "skb_queue_purge_reason",
+        "_dev_warn",
+        "mt76_free_device",
+        "mt76_npu_shutdown_irqs",
+        "mt76_napi_cleanup",
+        "page_pool_disable_direct_recycling",
+        "mt76_npu_deinit",
+        "mt76_npu_shutdown_irqs",
+        "mt76_napi_cleanup",
+        "page_pool_disable_direct_recycling",
+        "synchronize_rcu",
+        "airoha_npu_put",
+        "module_put",
+        "put_device"
+      ],
+      "firmware_host_ring_sha256": "b5d678ab4f2edde0c05744838d1310079fced2dc96228df28ee1bda7bdd08e32",
+      "hardware": false,
+      "hold": true,
+      "idr_nodes_sha256": "67f51e453b19312b8ab659eaeafc5dc361416a8b8ebee4e07735fb96a28a0ecb",
+      "private_ring_sha256": "694e3116bd28867435cda9c6b28d736fae57a029cc0a50b7a8fddc869b612b30",
+      "provider_error": -5,
+      "provider_unlinked": true,
+      "queue_cleanup": false,
+      "reset_errno": -95,
+      "retained_skb": true,
+      "ring_sha256": "aea9b9b624bf0085561c974123c0b847dad5130ed16bd18acb38b15f83510e24",
+      "same_rv32_broker_and_queue": true,
+      "token": 8194,
+      "unmaps": 0
+    }
+  ],
+  "world": false
+}

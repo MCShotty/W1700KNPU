@@ -2,8 +2,13 @@
 
 ## Current comparison: 2026-12-03
 
-The selected [tx4 firmware](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md)
-is **r38721-merged-e5a5b349ed-tx4**, lock `b29287ee`, Linux **6.18.64**.
+The current project revision is [tx5](../research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md).
+Its provider CLOSE acknowledgement patch is local to the project. The
+OpenWrt, ubi2, mt76, kernel, five feed and RV32 pair pins are unchanged
+from the tx4 upstream/PR comparison below.
+
+The preceding [tx4 firmware](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md)
+was **r38721-merged-e5a5b349ed-tx4**, lock `b29287ee`, Linux **6.18.64**.
 Rechecked the live Git refs against tx4 on December 3: official main
 `8f4c921a`, carrier ubi2 `e5a5b349`, all five feeds, and the build workflow
 `b110c93e` match. Official has **0** commits missing from the carrier;

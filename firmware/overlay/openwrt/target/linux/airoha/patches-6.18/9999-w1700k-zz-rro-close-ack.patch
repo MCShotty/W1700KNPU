@@ -1,0 +1,61 @@
+Subject: [PATCH] net: airoha: keep the result of a checked RRO CLOSE
+
+A local retirement ticket is not a firmware acknowledgement. Retain the
+first failure without replaying the mailbox, and make duplicate success
+conditional on a correlated successful reply. Ownership remains held.
+
+--- a/drivers/net/ethernet/airoha/airoha_npu.c
++++ b/drivers/net/ethernet/airoha/airoha_npu.c
+@@ -163,6 +163,7 @@
+ 	u32 origin_serial, control_serial, wire_steps;
+ 	int error;
+ 	bool inflight;
++	u32 close_sequence;
+ };
+ 
+ static_assert(sizeof(struct airoha_npu_rro_owner) <= 65536);
+@@ -962,9 +963,19 @@
+ 	status = npu_rro_retirement_begin(&owner->journal, &owner->plan,
+ 					 owner->plan.identity.epoch, &ticket);
+ 	if (status != NPU_RRO_OK && status != NPU_RRO_DUPLICATE)
+-		err = airoha_npu_rro_hold(priv, owner, airoha_npu_rro_status(status));
+-	if (!err && status == NPU_RRO_OK && !owner->error && !owner->inflight &&
+-	    !priv->wlan_session_error) {
++		err = airoha_npu_rro_status(status);
++	else if (owner->error)
++		err = owner->error;
++	else if (status == NPU_RRO_DUPLICATE && owner->close_sequence &&
++		 priv->wlan_session_error == -ESHUTDOWN)
++		goto unlock; /* The original ticket already received a matching reply. */
++	else if (priv->wlan_session_error)
++		err = priv->wlan_session_error;
++	else if (owner->inflight)
++		err = -EBUSY;
++	else if (status == NPU_RRO_DUPLICATE || owner->close_sequence)
++		err = -EPROTO;
++	else {
+ 		/* Cold commands may have advanced since the pre-constructor lease.
+ 		 * CLOSE records a stop intent, never a new lease or a drain witness.
+ 		 */
+@@ -972,12 +983,17 @@
+ 		message.stop_epoch = owner->plan.identity.epoch;
+ 		message.ticket = ticket;
+ 		err = npu_linux_control_rro_exchange(&priv->wlan_control, &message, &sequence);
+-		if (err)
+-			err = airoha_npu_rro_hold(priv, owner, err);
++		if (!err && !sequence)
++			err = -EPROTO;
++		if (!err)
++			owner->close_sequence = sequence;
+ 	}
+-	if (!priv->wlan_session_error)
++	if (err) {
++		err = airoha_npu_rro_hold(priv, owner, err);
++	} else {
+ 		priv->wlan_session_error = -ESHUTDOWN;
+-	npu_linux_control_close(&priv->wlan_control);
++		npu_linux_control_close(&priv->wlan_control);
++	}
+ 	/* No CPU join or physical domain is asserted by this handoff. */
+ unlock:
+ 	mutex_unlock(&priv->wlan_session_lock);

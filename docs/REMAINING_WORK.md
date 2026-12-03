@@ -1,6 +1,18 @@
 # Remaining W1700K Work
 
-## After TX4 STOP
+## After TX5 CLOSE
+
+[The production close and unregister path](../research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md)
+now retains the selected 4,096-byte TX mapping across both an accepted
+and a lost CLOSE reply, with queue pressure in the same RV32 machine.
+Next: replace the restored LIVE broker and warm ring fixtures with a
+complete cold/reset installation in that machine, and exercise teardown
+with an already-issued DMA copy. Establish CPU exclusion and the five
+actual engine drain witnesses before authorizing recycle, rearm or
+recovery. A full tx5 world/FIT, hardware and real-client Wi-Fi tests
+are separate gates. Keep the router disconnected.
+
+## Prior TX4 STOP
 
 The [selected hot TX ownership checks](../research/checkpoints/2026-12-03-tx4-stop-ownership/REPORT.md)
 now cover V2 STOP before forwarding and during an already-issued copy.

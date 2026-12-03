@@ -1,5 +1,7 @@
 # A unified-diff context marker precedes the kernel's original tab indentation.
 firmware/overlay/openwrt/target/linux/airoha/patches-*/*.patch whitespace=-space-before-tab
+# An empty context line in the RRO CLOSE patch has a required leading space.
+firmware/overlay/openwrt/target/linux/airoha/patches-6.18/9999-w1700k-zz-rro-close-ack.patch whitespace=-space-before-tab,-blank-at-eol
 firmware/overlay/openwrt/package/kernel/mt76/patches/*.patch whitespace=-space-before-tab,-blank-at-eol
 # The cumulative diff also contains diffs of upstream patches, including blank context markers.
 firmware/patches/openwrt.patch whitespace=-space-before-tab,-blank-at-eol
