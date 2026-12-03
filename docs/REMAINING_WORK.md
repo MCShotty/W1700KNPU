@@ -1,6 +1,22 @@
 # Remaining W1700K Work
 
-## After The TX6p2 WM Region Request
+## After The TX6p2 Radio Start Requests
+
+Begin at the [native radio-ready poll](../research/checkpoints/2026-12-04-wm-stream/REPORT.md),
+after the three pinned files and all 832 data submissions. The caller
+requested ready state 7 but read modeled download state 1 and asked to
+sleep. Do not count start replies, unmaps, an old live image or the
+first sleep as evidence that the radio runs or that a timeout elapsed.
+Establish readiness for the selected radio build; until then, distinguish
+the unresolved device behavior from any explicitly modeled host branch.
+
+After readiness, verify final normal FWDL cleanup, the MCU-running bit,
+WM/WA log setup, MWDS, RX airtime and WA RED commands on the same PCI
+owner. Continue into post-MCU TX staging/RRO, band-1 TX1, TXFREE and
+in-flight CLOSE. Physical DMA retirement and recovery, a complete current
+FIT, board boot and real Wi-Fi clients remain open. Keep the board disconnected.
+
+## Preceding TX6p2 WM Region Request
 
 Resume at command 1, sequence 15 on the original reset-born PCI owner.
 The [r4 driver and two native controls](../research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)

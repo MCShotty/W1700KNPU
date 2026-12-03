@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p2 Three-File Radio Download
+
+The [full host transfer and stationary control](../research/checkpoints/2026-12-04-wm-stream/REPORT.md)
+use the same tx6p2 driver, NPU pair and source lock `644bab4d`. The
+compiled sender publishes WM, DSP and WA (832 chunks, six producer wraps).
+Start replies and device consumption are modeled. The next native ready
+read saw state 1 instead of 7; the run stopped at the first requested
+sleep. No physical boot, ready transition, timeout, or post-MCU attach.
+
 ## 2026-12-04 - TX6p2 FWDL Retirement And First WM Region
 
 Use `r38728-merged-3e2654d3e6-tx6p2`, source lock `644bab4d`, mt76 core

@@ -3,10 +3,12 @@
 ## Selected OpenWrt And TX6p2
 
 Use `r38728-merged-3e2654d3e6-tx6p2`, source lock `644bab4d`,
-Linux 6.18.64, core kmod r4. The [FWDL cleanup and WM request](research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
-separate host retirement from physical device completion. Resume at the
-first WM region response wait, not the ROM patch-semaphore wait. Keep the
-original PCI owner; qualify per-chunk cleanup across wrap. Do not reuse a
+Linux 6.18.64, core kmod r4. The [full RAM transfer](research/checkpoints/2026-12-04-wm-stream/REPORT.md)
+continues the [bounded FWDL cleanup](research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
+through WM, DSP and WA. Resume at the unsatisfied radio-ready poll:
+the native read saw modeled state 1, not required state 7. Keep the
+original PCI owner and distinguish modeled start replies from device
+readiness before post-MCU registration. Do not reuse a
 buffer on a modeled control reply, claim a physical drain, or connect the
 board. The verified exports used a temporary overlay, not a persistent
 tx6p2 world. Delegation instructions below still apply.

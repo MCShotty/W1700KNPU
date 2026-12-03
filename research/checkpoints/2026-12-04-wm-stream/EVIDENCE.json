@@ -1,0 +1,1071 @@
+{
+  "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "predecessor": "beb9d884b17300b680d3cc31a5d1cc57de933168e1af73d80ba1a7ace21a0396",
+  "assets": {
+    "source_archive": "3a3844097e66021f21f0ec8508cb740ef6536a2243f74c47fd5a898edb26839f",
+    "packages": {
+      "kmod-mt7996-firmware": "0c61e55dc7d5aa1ce485e378730ddc53ee1dc31c0fe51b8f3478ab5c3e35e9ef",
+      "kmod-mt7996-firmware-common": "db4ae952c3e6396141de74262e52c66580f661e9a0bc331f51aad81582d812f9"
+    },
+    "owners": {
+      "WM": "kmod-mt7996-firmware",
+      "DSP": "kmod-mt7996-firmware-common",
+      "WA": "kmod-mt7996-firmware"
+    },
+    "files": {
+      "WM": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+      "DSP": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+      "WA": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448"
+    }
+  },
+  "source": {
+    "WM": {
+      "file_bytes": 2666168,
+      "payload_bytes": 2665616,
+      "gap_bytes": 156,
+      "region_count": 9,
+      "build_date": "20260721003035"
+    },
+    "DSP": {
+      "file_bytes": 192688,
+      "payload_bytes": 192288,
+      "gap_bytes": 124,
+      "region_count": 6,
+      "build_date": "20260721002848"
+    },
+    "WA": {
+      "file_bytes": 510064,
+      "payload_bytes": 509872,
+      "gap_bytes": 36,
+      "region_count": 3,
+      "build_date": "20260721002917"
+    }
+  },
+  "runs": {
+    "flow": {
+      "label": "flow-a",
+      "result": "4824bc714badfd79090a9ca1cfa1dbdb26c80d74fb2645f1ec1233bc72206d9f",
+      "trace": "2b0dd8a91e136d89ab67f6095098749e459b3a5a4dc0b050fb241cc098bef76b",
+      "frozen": "b7ff5f9d00270ff90ae6cffccb478fe454cbc7bf29c4f1d1e521c8fdbfd42667",
+      "wire": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "producer_wrap_at_submission": [
+        118,
+        246,
+        374,
+        502,
+        630
+      ],
+      "first_slot_reuse": {
+        "slot": 0,
+        "released_at_submission": 1,
+        "reposted_at_submission": 119,
+        "distinct_buffers": true
+      },
+      "profile": "flow",
+      "prefix": {
+        "cmd": 1,
+        "seq": 15,
+        "bytes": 76,
+        "producer": 5,
+        "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+      },
+      "retained_at_start": 10,
+      "files": {
+        "WM": {
+          "name": "mediatek/mt7996/mt7996_wm.bin",
+          "sha256": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+          "file_check": 0,
+          "requests": [
+            {
+              "target": 9528320,
+              "length": 137488,
+              "mode": 2147483657
+            },
+            {
+              "target": 4223488,
+              "length": 32720,
+              "mode": 2147483657
+            },
+            {
+              "target": 3758653440,
+              "length": 736208,
+              "mode": 2147483657
+            },
+            {
+              "target": 3759389696,
+              "length": 798672,
+              "mode": 2147483657
+            },
+            {
+              "target": 3760188416,
+              "length": 511952,
+              "mode": 2147483657
+            },
+            {
+              "target": 35710976,
+              "length": 115664,
+              "mode": 2147483657
+            },
+            {
+              "target": 4210688,
+              "length": 12752,
+              "mode": 2147483657
+            },
+            {
+              "target": 3758474240,
+              "length": 146384,
+              "mode": 2147483657
+            },
+            {
+              "target": 3758299136,
+              "length": 173776,
+              "mode": 2147483657
+            }
+          ],
+          "controls": [
+            {
+              "index": 0,
+              "cmd": 1,
+              "seq": 15,
+              "bytes": 76,
+              "producer": 5,
+              "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+            },
+            {
+              "index": 1,
+              "cmd": 1,
+              "seq": 5,
+              "bytes": 76,
+              "producer": 6,
+              "sha256": "9c3dd8faaf05fed073f8cb42964429328977e0c730db66f6ca9c3d3cd1662bd3"
+            },
+            {
+              "index": 2,
+              "cmd": 1,
+              "seq": 14,
+              "bytes": 76,
+              "producer": 7,
+              "sha256": "4deb0270193ec2170b1bee9faa5b7c5fc845a437c9f95b84e1a2f89e891e74ad"
+            },
+            {
+              "index": 3,
+              "cmd": 1,
+              "seq": 15,
+              "bytes": 76,
+              "producer": 8,
+              "sha256": "2b95e96dd1351ed64fc310dde298b848300d7f1fff68845a74736d575822eca9"
+            },
+            {
+              "index": 4,
+              "cmd": 1,
+              "seq": 1,
+              "bytes": 76,
+              "producer": 9,
+              "sha256": "a127e48e2413267449e2f7dd4df2da77cfa022c4e08bdb33e2055dc464d11282"
+            },
+            {
+              "index": 5,
+              "cmd": 1,
+              "seq": 7,
+              "bytes": 76,
+              "producer": 10,
+              "sha256": "f63f4c83a55026c22f69aa0f45558e7d01417b1ade49e626c80da324e2316361"
+            },
+            {
+              "index": 6,
+              "cmd": 1,
+              "seq": 7,
+              "bytes": 76,
+              "producer": 11,
+              "sha256": "a7a0b6e1e47ac1dc944415a696f899d59f693a2e958fe93232963285c0535838"
+            },
+            {
+              "index": 7,
+              "cmd": 1,
+              "seq": 12,
+              "bytes": 76,
+              "producer": 12,
+              "sha256": "0f8ce0f670e1f737c3b6d20b75f7e263fb005423b635394ec7f00822eebcb8b9"
+            },
+            {
+              "index": 8,
+              "cmd": 1,
+              "seq": 4,
+              "bytes": 76,
+              "producer": 13,
+              "sha256": "6938c99294ae6901b036963100d1564293e7ac69dac6ab0b31d67824688488fc"
+            },
+            {
+              "index": null,
+              "cmd": 2,
+              "seq": 3,
+              "bytes": 72,
+              "producer": 14,
+              "sha256": "e5e9561a4f6ff5a4bd6004d6b01ee886c92837760f20447e0b192f4cf23e2c76"
+            }
+          ],
+          "regions": [
+            {
+              "index": 0,
+              "offset": 0,
+              "expected": 137488,
+              "published": 137488,
+              "chunks": 34,
+              "sha256": "fa2167a1bef212a3452d52bd60ee7715750c3c5353730ae7535be45e7f07b734",
+              "rc": 0
+            },
+            {
+              "index": 1,
+              "offset": 137488,
+              "expected": 32720,
+              "published": 32720,
+              "chunks": 8,
+              "sha256": "1dcff50f6d2b2bcb7570365b6adbd160d24ff06f0576ad65f5b80faeccd4544c",
+              "rc": 0
+            },
+            {
+              "index": 2,
+              "offset": 170208,
+              "expected": 736208,
+              "published": 736208,
+              "chunks": 180,
+              "sha256": "4679297a7fa8933cc8a02cddcfac1e5a2557f3f909adb1d1011108eb08f0c0b8",
+              "rc": 0
+            },
+            {
+              "index": 3,
+              "offset": 906416,
+              "expected": 798672,
+              "published": 798672,
+              "chunks": 195,
+              "sha256": "d7b6f3fe6fa5e2a35acb3a5d76f678339d1bf0289ce8fa68451054a9a45d5dc5",
+              "rc": 0
+            },
+            {
+              "index": 4,
+              "offset": 1705088,
+              "expected": 511952,
+              "published": 511952,
+              "chunks": 125,
+              "sha256": "0884f571a59341bcd172597de2b14c065204bc91ed8e25e57429e02aa2ab8256",
+              "rc": 0
+            },
+            {
+              "index": 5,
+              "offset": 2217040,
+              "expected": 115664,
+              "published": 115664,
+              "chunks": 29,
+              "sha256": "8a87ec7c8e73029abe4cb69cc03204671cd6846df62fe96feb54967af791c7e0",
+              "rc": 0
+            },
+            {
+              "index": 6,
+              "offset": 2332704,
+              "expected": 12752,
+              "published": 12752,
+              "chunks": 4,
+              "sha256": "2404120651b837679481ab7a10c512650d217331867562ecb1bed8c92ac0c4a9",
+              "rc": 0
+            },
+            {
+              "index": 7,
+              "offset": 2345456,
+              "expected": 146384,
+              "published": 146384,
+              "chunks": 36,
+              "sha256": "1b14bbb95703dd54fdd864262a98636cc2b6cd3533e11a9696411226410caf23",
+              "rc": 0
+            },
+            {
+              "index": 8,
+              "offset": 2491840,
+              "expected": 173776,
+              "published": 173776,
+              "chunks": 43,
+              "sha256": "926abbf3217a324f81b60623f74823e86c76aa4a66b8d1f78c2e89b1a9f5db5e",
+              "rc": 0
+            }
+          ],
+          "allocated_pages": 1302,
+          "published_hash": "3e3f416739f82d3a90556e4c240a93fbcbf682678955fbc2e1d3749b05dd9953",
+          "fw_start": {
+            "addr": 9528320,
+            "option": 1
+          },
+          "released": false,
+          "start_ack_supplied": false
+        }
+      },
+      "ready": null,
+      "version_writes": {},
+      "witness": {
+        "initial": 10,
+        "published": 654,
+        "retired": 664,
+        "retained": 0,
+        "wraps": 5,
+        "peak": 11,
+        "physical_completion": false
+      },
+      "published_sha256": "3e3f416739f82d3a90556e4c240a93fbcbf682678955fbc2e1d3749b05dd9953",
+      "consumed_sha256": "0ab9ae14fae3094bf05772bf9d19582157982294b333136d517a7bb90b45e3e8",
+      "test_peripheral_reads": 664,
+      "per_chunk_cleanup": 654,
+      "producer_writes": 654,
+      "native_consumer_reads": 786,
+      "rejected": null,
+      "loader_error": null,
+      "device_cursor_origin": "modeled",
+      "physical_completion": false,
+      "backing_reused": false,
+      "radio_running": false
+    },
+    "hold": {
+      "label": "hold-a",
+      "result": "121b2590ac0d41ec7df6245464af03b872f70eb02b2300692cee4e88bc3ab574",
+      "trace": "fafebe1073e9634c8adc7d8a7f9aa88850075146558867d8bfcea9972297748b",
+      "frozen": "b7ff5f9d00270ff90ae6cffccb478fe454cbc7bf29c4f1d1e521c8fdbfd42667",
+      "wire": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "producer_wrap_at_submission": [],
+      "first_slot_reuse": null,
+      "profile": "hold",
+      "prefix": {
+        "cmd": 1,
+        "seq": 15,
+        "bytes": 76,
+        "producer": 5,
+        "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+      },
+      "retained_at_start": 10,
+      "files": {
+        "WM": {
+          "name": "mediatek/mt7996/mt7996_wm.bin",
+          "sha256": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+          "file_check": 0,
+          "requests": [
+            {
+              "target": 9528320,
+              "length": 137488,
+              "mode": 2147483657
+            },
+            {
+              "target": 4223488,
+              "length": 32720,
+              "mode": 2147483657
+            },
+            {
+              "target": 3758653440,
+              "length": 736208,
+              "mode": 2147483657
+            }
+          ],
+          "controls": [
+            {
+              "index": 0,
+              "cmd": 1,
+              "seq": 15,
+              "bytes": 76,
+              "producer": 5,
+              "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+            },
+            {
+              "index": 1,
+              "cmd": 1,
+              "seq": 5,
+              "bytes": 76,
+              "producer": 6,
+              "sha256": "9c3dd8faaf05fed073f8cb42964429328977e0c730db66f6ca9c3d3cd1662bd3"
+            },
+            {
+              "index": 2,
+              "cmd": 1,
+              "seq": 14,
+              "bytes": 76,
+              "producer": 7,
+              "sha256": "4deb0270193ec2170b1bee9faa5b7c5fc845a437c9f95b84e1a2f89e891e74ad"
+            }
+          ],
+          "regions": [
+            {
+              "index": 0,
+              "offset": 0,
+              "expected": 137488,
+              "published": 137488,
+              "chunks": 34,
+              "sha256": "fa2167a1bef212a3452d52bd60ee7715750c3c5353730ae7535be45e7f07b734",
+              "rc": 0
+            },
+            {
+              "index": 1,
+              "offset": 137488,
+              "expected": 32720,
+              "published": 32720,
+              "chunks": 8,
+              "sha256": "1dcff50f6d2b2bcb7570365b6adbd160d24ff06f0576ad65f5b80faeccd4544c",
+              "rc": 0
+            },
+            {
+              "index": 2,
+              "offset": 170208,
+              "expected": 736208,
+              "published": 303104,
+              "chunks": 74,
+              "sha256": "6f0b42b644fa03a58c338be5eb0018c14a23234446edcd6260deaabc2ec92a97",
+              "rc": -12
+            }
+          ],
+          "allocated_pages": 233,
+          "published_hash": "e04599bca7524bc79805d97cdfcfcbeb142db4457b8da139fae2844685f98e17",
+          "fw_start": null,
+          "released": true,
+          "start_ack_supplied": false
+        }
+      },
+      "ready": null,
+      "version_writes": {},
+      "witness": {
+        "initial": 10,
+        "published": 116,
+        "retired": 0,
+        "retained": 126,
+        "wraps": 0,
+        "peak": 126,
+        "physical_completion": false
+      },
+      "published_sha256": "e04599bca7524bc79805d97cdfcfcbeb142db4457b8da139fae2844685f98e17",
+      "consumed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_peripheral_reads": 0,
+      "per_chunk_cleanup": 116,
+      "producer_writes": 116,
+      "native_consumer_reads": 116,
+      "rejected": {
+        "skb": 1615306752,
+        "slot": 126,
+        "mapped": false,
+        "region": 2,
+        "chunk_one_based": 75,
+        "queue_return": -12
+      },
+      "loader_error": -12,
+      "device_cursor_origin": "modeled",
+      "physical_completion": false,
+      "backing_reused": false,
+      "radio_running": false
+    },
+    "chain": {
+      "label": "chain-b",
+      "result": "12025f92b71700034647a258e838287d2f85d35a5a29e61acf0eeea4a7f135af",
+      "trace": "cd8be73fe27409253c9b4e4d8d5e1caca2f7b3475126ddad6572d9b38aeac8eb",
+      "frozen": "b7ff5f9d00270ff90ae6cffccb478fe454cbc7bf29c4f1d1e521c8fdbfd42667",
+      "wire": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "producer_wrap_at_submission": [
+        118,
+        246,
+        374,
+        502,
+        630,
+        758
+      ],
+      "first_slot_reuse": {
+        "slot": 0,
+        "released_at_submission": 1,
+        "reposted_at_submission": 119,
+        "distinct_buffers": true
+      },
+      "profile": "chain",
+      "prefix": {
+        "cmd": 1,
+        "seq": 15,
+        "bytes": 76,
+        "producer": 5,
+        "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+      },
+      "retained_at_start": 10,
+      "files": {
+        "WM": {
+          "name": "mediatek/mt7996/mt7996_wm.bin",
+          "sha256": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+          "file_check": 0,
+          "requests": [
+            {
+              "target": 9528320,
+              "length": 137488,
+              "mode": 2147483657
+            },
+            {
+              "target": 4223488,
+              "length": 32720,
+              "mode": 2147483657
+            },
+            {
+              "target": 3758653440,
+              "length": 736208,
+              "mode": 2147483657
+            },
+            {
+              "target": 3759389696,
+              "length": 798672,
+              "mode": 2147483657
+            },
+            {
+              "target": 3760188416,
+              "length": 511952,
+              "mode": 2147483657
+            },
+            {
+              "target": 35710976,
+              "length": 115664,
+              "mode": 2147483657
+            },
+            {
+              "target": 4210688,
+              "length": 12752,
+              "mode": 2147483657
+            },
+            {
+              "target": 3758474240,
+              "length": 146384,
+              "mode": 2147483657
+            },
+            {
+              "target": 3758299136,
+              "length": 173776,
+              "mode": 2147483657
+            }
+          ],
+          "controls": [
+            {
+              "index": 0,
+              "cmd": 1,
+              "seq": 15,
+              "bytes": 76,
+              "producer": 5,
+              "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+            },
+            {
+              "index": 1,
+              "cmd": 1,
+              "seq": 5,
+              "bytes": 76,
+              "producer": 6,
+              "sha256": "9c3dd8faaf05fed073f8cb42964429328977e0c730db66f6ca9c3d3cd1662bd3"
+            },
+            {
+              "index": 2,
+              "cmd": 1,
+              "seq": 14,
+              "bytes": 76,
+              "producer": 7,
+              "sha256": "4deb0270193ec2170b1bee9faa5b7c5fc845a437c9f95b84e1a2f89e891e74ad"
+            },
+            {
+              "index": 3,
+              "cmd": 1,
+              "seq": 15,
+              "bytes": 76,
+              "producer": 8,
+              "sha256": "2b95e96dd1351ed64fc310dde298b848300d7f1fff68845a74736d575822eca9"
+            },
+            {
+              "index": 4,
+              "cmd": 1,
+              "seq": 1,
+              "bytes": 76,
+              "producer": 9,
+              "sha256": "a127e48e2413267449e2f7dd4df2da77cfa022c4e08bdb33e2055dc464d11282"
+            },
+            {
+              "index": 5,
+              "cmd": 1,
+              "seq": 7,
+              "bytes": 76,
+              "producer": 10,
+              "sha256": "f63f4c83a55026c22f69aa0f45558e7d01417b1ade49e626c80da324e2316361"
+            },
+            {
+              "index": 6,
+              "cmd": 1,
+              "seq": 7,
+              "bytes": 76,
+              "producer": 11,
+              "sha256": "a7a0b6e1e47ac1dc944415a696f899d59f693a2e958fe93232963285c0535838"
+            },
+            {
+              "index": 7,
+              "cmd": 1,
+              "seq": 12,
+              "bytes": 76,
+              "producer": 12,
+              "sha256": "0f8ce0f670e1f737c3b6d20b75f7e263fb005423b635394ec7f00822eebcb8b9"
+            },
+            {
+              "index": 8,
+              "cmd": 1,
+              "seq": 4,
+              "bytes": 76,
+              "producer": 13,
+              "sha256": "6938c99294ae6901b036963100d1564293e7ac69dac6ab0b31d67824688488fc"
+            },
+            {
+              "index": null,
+              "cmd": 2,
+              "seq": 3,
+              "bytes": 72,
+              "producer": 14,
+              "sha256": "e5e9561a4f6ff5a4bd6004d6b01ee886c92837760f20447e0b192f4cf23e2c76"
+            }
+          ],
+          "regions": [
+            {
+              "index": 0,
+              "offset": 0,
+              "expected": 137488,
+              "published": 137488,
+              "chunks": 34,
+              "sha256": "fa2167a1bef212a3452d52bd60ee7715750c3c5353730ae7535be45e7f07b734",
+              "rc": 0
+            },
+            {
+              "index": 1,
+              "offset": 137488,
+              "expected": 32720,
+              "published": 32720,
+              "chunks": 8,
+              "sha256": "1dcff50f6d2b2bcb7570365b6adbd160d24ff06f0576ad65f5b80faeccd4544c",
+              "rc": 0
+            },
+            {
+              "index": 2,
+              "offset": 170208,
+              "expected": 736208,
+              "published": 736208,
+              "chunks": 180,
+              "sha256": "4679297a7fa8933cc8a02cddcfac1e5a2557f3f909adb1d1011108eb08f0c0b8",
+              "rc": 0
+            },
+            {
+              "index": 3,
+              "offset": 906416,
+              "expected": 798672,
+              "published": 798672,
+              "chunks": 195,
+              "sha256": "d7b6f3fe6fa5e2a35acb3a5d76f678339d1bf0289ce8fa68451054a9a45d5dc5",
+              "rc": 0
+            },
+            {
+              "index": 4,
+              "offset": 1705088,
+              "expected": 511952,
+              "published": 511952,
+              "chunks": 125,
+              "sha256": "0884f571a59341bcd172597de2b14c065204bc91ed8e25e57429e02aa2ab8256",
+              "rc": 0
+            },
+            {
+              "index": 5,
+              "offset": 2217040,
+              "expected": 115664,
+              "published": 115664,
+              "chunks": 29,
+              "sha256": "8a87ec7c8e73029abe4cb69cc03204671cd6846df62fe96feb54967af791c7e0",
+              "rc": 0
+            },
+            {
+              "index": 6,
+              "offset": 2332704,
+              "expected": 12752,
+              "published": 12752,
+              "chunks": 4,
+              "sha256": "2404120651b837679481ab7a10c512650d217331867562ecb1bed8c92ac0c4a9",
+              "rc": 0
+            },
+            {
+              "index": 7,
+              "offset": 2345456,
+              "expected": 146384,
+              "published": 146384,
+              "chunks": 36,
+              "sha256": "1b14bbb95703dd54fdd864262a98636cc2b6cd3533e11a9696411226410caf23",
+              "rc": 0
+            },
+            {
+              "index": 8,
+              "offset": 2491840,
+              "expected": 173776,
+              "published": 173776,
+              "chunks": 43,
+              "sha256": "926abbf3217a324f81b60623f74823e86c76aa4a66b8d1f78c2e89b1a9f5db5e",
+              "rc": 0
+            }
+          ],
+          "allocated_pages": 1302,
+          "published_hash": "3e3f416739f82d3a90556e4c240a93fbcbf682678955fbc2e1d3749b05dd9953",
+          "fw_start": {
+            "addr": 9528320,
+            "option": 1
+          },
+          "released": true,
+          "start_ack_supplied": true
+        },
+        "DSP": {
+          "name": "mediatek/mt7996/mt7996_dsp.bin",
+          "sha256": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+          "file_check": 0,
+          "requests": [
+            {
+              "target": 2248146944,
+              "length": 58256,
+              "mode": 2147483673
+            },
+            {
+              "target": 2250244096,
+              "length": 5840,
+              "mode": 2147483673
+            },
+            {
+              "target": 2252341248,
+              "length": 58256,
+              "mode": 2147483673
+            },
+            {
+              "target": 2254438400,
+              "length": 5840,
+              "mode": 2147483673
+            },
+            {
+              "target": 2256535552,
+              "length": 58256,
+              "mode": 2147483673
+            },
+            {
+              "target": 2258632704,
+              "length": 5840,
+              "mode": 2147483673
+            }
+          ],
+          "controls": [
+            {
+              "index": 0,
+              "cmd": 1,
+              "seq": 4,
+              "bytes": 76,
+              "producer": 15,
+              "sha256": "a85e439028d4b14ef3cbe463bbea93080621fa9ce9a241a979317ff74e2ff678"
+            },
+            {
+              "index": 1,
+              "cmd": 1,
+              "seq": 5,
+              "bytes": 76,
+              "producer": 16,
+              "sha256": "1eceae1ca10b884b24c91e1c9b34ed668c9cdc24b6f88e79af5eef5cb5ff09e4"
+            },
+            {
+              "index": 2,
+              "cmd": 1,
+              "seq": 8,
+              "bytes": 76,
+              "producer": 17,
+              "sha256": "e185a59cfb3d6c0085055d1ec9c966b07198d29a9424190c7c60e763fbdcd8c4"
+            },
+            {
+              "index": 3,
+              "cmd": 1,
+              "seq": 9,
+              "bytes": 76,
+              "producer": 18,
+              "sha256": "e100e79306182745e001fdea3b0a887e7b901e6bdd24cd95d52c465de395e073"
+            },
+            {
+              "index": 4,
+              "cmd": 1,
+              "seq": 12,
+              "bytes": 76,
+              "producer": 19,
+              "sha256": "659bc03cb65caf962ce097b4dd22fb1d092dc8fd7f324779f411a69f99e2ae38"
+            },
+            {
+              "index": 5,
+              "cmd": 1,
+              "seq": 13,
+              "bytes": 76,
+              "producer": 20,
+              "sha256": "9497e192e0d0cfcb792bf4328e8886b4121a622b3475b77dac51ccace88446a0"
+            },
+            {
+              "index": null,
+              "cmd": 2,
+              "seq": 1,
+              "bytes": 72,
+              "producer": 21,
+              "sha256": "32d53037070d1bd22a93e935e326e11c39b44a6251661c5bf381e1156cd620ac"
+            }
+          ],
+          "regions": [
+            {
+              "index": 0,
+              "offset": 0,
+              "expected": 58256,
+              "published": 58256,
+              "chunks": 15,
+              "sha256": "4838e3dfbeed250fcb3bdfa421aa87179ada83f1abc4774b23af88a191efc162",
+              "rc": 0
+            },
+            {
+              "index": 1,
+              "offset": 58256,
+              "expected": 5840,
+              "published": 5840,
+              "chunks": 2,
+              "sha256": "a9836bcef3b501109db443e0d34f93a74faad2ccf757839691a79dfc5abdf408",
+              "rc": 0
+            },
+            {
+              "index": 2,
+              "offset": 64096,
+              "expected": 58256,
+              "published": 58256,
+              "chunks": 15,
+              "sha256": "4838e3dfbeed250fcb3bdfa421aa87179ada83f1abc4774b23af88a191efc162",
+              "rc": 0
+            },
+            {
+              "index": 3,
+              "offset": 122352,
+              "expected": 5840,
+              "published": 5840,
+              "chunks": 2,
+              "sha256": "a9836bcef3b501109db443e0d34f93a74faad2ccf757839691a79dfc5abdf408",
+              "rc": 0
+            },
+            {
+              "index": 4,
+              "offset": 128192,
+              "expected": 58256,
+              "published": 58256,
+              "chunks": 15,
+              "sha256": "4838e3dfbeed250fcb3bdfa421aa87179ada83f1abc4774b23af88a191efc162",
+              "rc": 0
+            },
+            {
+              "index": 5,
+              "offset": 186448,
+              "expected": 5840,
+              "published": 5840,
+              "chunks": 2,
+              "sha256": "a9836bcef3b501109db443e0d34f93a74faad2ccf757839691a79dfc5abdf408",
+              "rc": 0
+            }
+          ],
+          "allocated_pages": 96,
+          "published_hash": "19c5d745d3d4e7eb96e2a61bff7a5751dff74a610d8d073eb444075f3a2417fd",
+          "fw_start": {
+            "addr": 0,
+            "option": 8
+          },
+          "released": true,
+          "start_ack_supplied": true
+        },
+        "WA": {
+          "name": "mediatek/mt7996/mt7996_wa.bin",
+          "sha256": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448",
+          "file_check": 0,
+          "requests": [
+            {
+              "target": 268435456,
+              "length": 106704,
+              "mode": 2147483673
+            },
+            {
+              "target": 270532608,
+              "length": 385168,
+              "mode": 2147483673
+            },
+            {
+              "target": 3758096384,
+              "length": 18000,
+              "mode": 2147483673
+            }
+          ],
+          "controls": [
+            {
+              "index": 0,
+              "cmd": 1,
+              "seq": 2,
+              "bytes": 76,
+              "producer": 22,
+              "sha256": "572a1ccd7a9962971410646f16e22818fd65b0b875e0ed06282b3341eca8b2ab"
+            },
+            {
+              "index": 1,
+              "cmd": 1,
+              "seq": 15,
+              "bytes": 76,
+              "producer": 23,
+              "sha256": "60e8333ecb1e76eb70e355c74442b5bf17d433dc250a416184b68d4ae1d4c9ff"
+            },
+            {
+              "index": 2,
+              "cmd": 1,
+              "seq": 6,
+              "bytes": 76,
+              "producer": 24,
+              "sha256": "0a1394b41606bf1a6c6332343fe01a1c86bcb2706f39760904a58aa3e9a1e1e0"
+            },
+            {
+              "index": null,
+              "cmd": 2,
+              "seq": 12,
+              "bytes": 72,
+              "producer": 25,
+              "sha256": "45a96d184336582f4879dde689e28e8530b125bb513fb8aab5d496b7493bfca9"
+            }
+          ],
+          "regions": [
+            {
+              "index": 0,
+              "offset": 0,
+              "expected": 106704,
+              "published": 106704,
+              "chunks": 27,
+              "sha256": "e745085ea6807275db472781486471c9ac6157623a14f26e814d2887acc138e5",
+              "rc": 0
+            },
+            {
+              "index": 1,
+              "offset": 106704,
+              "expected": 385168,
+              "published": 385168,
+              "chunks": 95,
+              "sha256": "c599f511cea5514ba6886c1b8f56a1731cdd1bde2a96645050332d3ad098f98a",
+              "rc": 0
+            },
+            {
+              "index": 2,
+              "offset": 491872,
+              "expected": 18000,
+              "published": 18000,
+              "chunks": 5,
+              "sha256": "7b400b3229a2b4fd1b3bbff0a107e245b1d8b2b97bfafca0c4d09489409e46d4",
+              "rc": 0
+            }
+          ],
+          "allocated_pages": 251,
+          "published_hash": "ff065ee1d6f5ce98e37590b1f4181d0fda51f0807bf0b8418972afb2f62e7ea7",
+          "fw_start": {
+            "addr": 0,
+            "option": 4
+          },
+          "released": true,
+          "start_ack_supplied": true
+        }
+      },
+      "ready": {
+        "mask": 7,
+        "target": 7,
+        "timeout_ms": 1000,
+        "tick_ms": 10,
+        "reads": [
+          1
+        ],
+        "sleep_us": [
+          10000,
+          20000
+        ]
+      },
+      "version_writes": {
+        "WM": "39e810d2a3b16527a96f5ae5495e41b55ab7c9ad89b59c6b6816fdf33fe40c75",
+        "DSP": "88c48078f1cce095c0214556c06f3b5477fbaad49ee2e89aebd63c36b9005fb1",
+        "WA": "b8cb2a0b80e2c620a652efa65cdb634ad1636fefd833905fc83d16c0313ea37d"
+      },
+      "witness": {
+        "initial": 10,
+        "published": 832,
+        "retired": 842,
+        "retained": 0,
+        "wraps": 6,
+        "peak": 11,
+        "physical_completion": false
+      },
+      "published_sha256": "6e0359947b03a3d8125b3efc2283159deaf5fae2d079c872cff4dbf786a72272",
+      "consumed_sha256": "6a5470ba543a4436ae48c79683a81d0c3375f08c52cdb86c24cd75389c41b8f1",
+      "test_peripheral_reads": 842,
+      "per_chunk_cleanup": 832,
+      "producer_writes": 832,
+      "native_consumer_reads": 999,
+      "rejected": null,
+      "loader_error": null,
+      "device_cursor_origin": "modeled",
+      "physical_completion": false,
+      "backing_reused": false,
+      "radio_running": false
+    }
+  },
+  "layout": {
+    "compiler": "7f770a9b898c9c2ffce1bea614e10a520d0ee55f2dfcc3b6d9a35d9da76e06d4",
+    "kbuild": "792057ca0c4d555defc4c0b69e513004c02f824cb8a8b976f02913429410d390",
+    "source": "7ce321020d0a41a1c58503cd448d69abfe520a4bbe00fd35cd938ab3504219f5",
+    "assertions": "9f0e0633a14922d0667ab6b97e37d9749b07c674d350c83feacaabc32f99c84d",
+    "result": "pass"
+  },
+  "workers": {
+    "model": "gpt-6.2-sol",
+    "reasoning": "max",
+    "requests": 3,
+    "deliveries": {
+      "plan": {
+        "children": 1,
+        "files": {
+          "wm_plan.py": {
+            "delivered": "a695e3cd9f48d80488366248d05667aab8374f67bb67736a846f9f4d4a6bfb2d",
+            "reviewed": "f46b54969a52d7528576ec8b7045ca9abc8b50785465821da33cf3b0eb479a75"
+          },
+          "test_wm_plan.py": {
+            "delivered": "170f920df268a95e96218b956b20b31b21a9b1231113a511b8181fc7a7351475",
+            "reviewed": "170f920df268a95e96218b956b20b31b21a9b1231113a511b8181fc7a7351475"
+          }
+        },
+        "test": "test_wm_plan.InspectImageTests.test_metadata_for_two_regions_with_gap_and_chunk_tails",
+        "baseline": "pass",
+        "changed": "rejected"
+      },
+      "stream": {
+        "children": 1,
+        "files": {
+          "stream_witness.py": {
+            "delivered": "3277790c209a519f710184d255626c2a43547a8eb497540279d24ffbffc6faac",
+            "reviewed": "95a0d41463c2d1ba2bd5aef5b2dc4d24fe1fa3f738b684feb4be7ea7d67c8ad3"
+          },
+          "test_stream_witness.py": {
+            "delivered": "f8fdafac4b79ef2826783635dbd0959989468601fdfb77b7a6b923c475cf56a7",
+            "reviewed": "86424d4c5c81c0ae5208d408f95340ec14e0ff651411132185eb3627ed8aebf9"
+          }
+        },
+        "test": "test_independent_stream.IndependentStream.test_wrap_is_a_doorbell_transition_even_if_the_stream_stops_there",
+        "baseline": "pass",
+        "changed": "rejected"
+      },
+      "start": {
+        "children": 1,
+        "files": {
+          "start_control.py": {
+            "delivered": "547c3188f79903a2b84eff4be7a4ce15e3850c942e6f03c411bdf645f999ded2",
+            "reviewed": "547c3188f79903a2b84eff4be7a4ce15e3850c942e6f03c411bdf645f999ded2"
+          },
+          "test_start_control.py": {
+            "delivered": "843d5d30f3d3f8c0df2474bdb5a91488465f76e256b6d6edcbe623cc2a1b6ebf",
+            "reviewed": "843d5d30f3d3f8c0df2474bdb5a91488465f76e256b6d6edcbe623cc2a1b6ebf"
+          }
+        },
+        "test": "test_start_control.StartControlTests.test_happy_path_and_one_shots",
+        "baseline": "pass",
+        "changed": "rejected"
+      }
+    }
+  },
+  "board": false,
+  "physical_dma": false,
+  "radio_running": false,
+  "full_fit": false
+}

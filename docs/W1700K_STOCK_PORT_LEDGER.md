@@ -1,5 +1,22 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX6p2 Sends WM, DSP And WA On The Original Queue
+
+[Checked stock inputs, native submissions, cleanup and readiness](../research/checkpoints/2026-12-04-wm-stream/REPORT.md).
+Three fresh resets continue the same PCI owner with ten ROM buffers
+still outstanding. WM-only posts 654 chunks. The three-file run posts
+832 chunks (3,367,776 RAM payload bytes), crosses six producer wraps
+and retires 842 logical buffers through normal native cleanup. Holding
+the consumer at zero admits 116 WM chunks and refuses the next with
+`-ENOMEM`, without releasing any of the 126 posted buffers.
+
+The actual file checker, control packets, version handling and file
+release were observed. Device reads and start replies are modeled. At
+the native ready poll the first read returned 1, not 7, and the caller
+requested a sleep. No ready value, physical drain or radio boot was
+established. All 432 host tests passed. The r4 module, firmware pair and
+source lock `644bab4d` are unchanged. No new FIT, board contact or flash.
+
 ## 2026-12-04 - TX6p2 Bounds Normal FWDL Retirement
 
 [Selected driver, package and fresh reset receipts](../research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md).

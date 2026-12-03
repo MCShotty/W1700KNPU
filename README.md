@@ -5,9 +5,10 @@
 **r38728-merged-3e2654d3e6-tx6p2**, Linux **6.18.64**, mt76 core **r4**.
 The [FWDL retirement check](research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
 keeps normal MT7996 download cleanup within the observed consumer prefix.
-The native host checks the pinned WM file and posts its first region
-request. The consumer and radio replies were modeled; no hardware boot
-or new full image is qualified.
+The [full radio download replay](research/checkpoints/2026-12-04-wm-stream/REPORT.md)
+posts all 832 WM/DSP/WA payload chunks across six ring wraps. The host
+then waits for radio readiness. Consumer progress and radio replies were
+modeled; no running radio, hardware boot or new full image is qualified.
 
 ## Predecessor: tx6p1
 
