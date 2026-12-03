@@ -9,6 +9,9 @@ The original mapping is returned once when capacity becomes available.
 The native [NPU APK](research/checkpoints/2026-12-03-npu-txdone-return/PACKAGE.json)
 and [Linux-to-firmware startup](research/checkpoints/2026-12-03-npu-txdone-return/RESET.json)
 are verified offline. There is no qualified tx4 FIT or board boot.
+The [upstream and topic-branch diff](docs/NONOC_MERGE.md) distinguishes
+the official shipped W1700K snapshot from the newer source we build, and
+identifies the shared Wi-Fi MAC allocator integration that is still missing.
 
 ## Preceding TX3 Source
 

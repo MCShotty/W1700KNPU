@@ -3,8 +3,14 @@
 ## Current comparison: 2026-12-03
 
 The selected [tx4 firmware](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md)
-retains the upstream pins compared here. Its TXFREE retry, not a new
-upstream change, supersedes the tx3 return behavior.
+is **r38721-merged-e5a5b349ed-tx4**, lock `b29287ee`, Linux **6.18.64**.
+Rechecked the live Git refs against tx4 on December 3: official main
+`8f4c921a`, carrier ubi2 `e5a5b349`, all five feeds, and the build workflow
+`b110c93e` match. Official has **0** commits missing from the carrier;
+the carrier has **32** board commits on top. There is no version bump to
+apply. The tx4 prepared tree matched all 102 OpenWrt exports, five LuCI
+exports and 31 component installations, including file modes. Its TXFREE
+retry is project implementation, not an upstream change.
 
 At the time of this diff, project `r38721-merged-e5a5b349ed-tx3` (Linux 6.18.64, lock
 `0bc1bb2f`) already includes the live [OpenWrt main tip](https://github.com/openwrt/openwrt/commit/8f4c921a7a322563a63dc4b140a2159aadff5bab).
@@ -20,7 +26,7 @@ is r38718; published images and branch tips are separate comparisons.
 | Official firmware | [25.12.6](https://downloads.openwrt.org/releases/25.12.6/targets/) does not publish an Airoha target. The [official AN7581 snapshot](https://downloads.openwrt.org/snapshots/targets/airoha/an7581/) does. Its W1700K FIT is now **r38668-83fbea0d3a**, SHA-256 `db9d2bcf1b0436faa49204bb98552150e0384d666fc67d2aec0e10009f46a1cd`. Both the live profile and checksum list matched the downloaded image. The two radio modules, original vendor CODE/DATA and five NPU memory names match the previous official snapshot. The current official source is 21 commits ahead of that image's source. |
 | Shared NPU driver | Official already ships NPU RX polling, queue initialization, TC setup and MT7996 HW init/stop. Reuse upstream's coherent mailbox, BA reserved-memory setup, shared-queue BQL, PPE flush-error handling and QDMA retry. These do not replace a checked firmware loader or prove when a radio has stopped reading a TX mapping. |
 | Project NPU path | Our build installs the checked CODE/DATA and pair manifest, uses a sixth 16 MiB coherent pool and retains ownership of exposed mappings. The official DT has a `0x6800` TX buffer-ID reservation versus our `0xe000`. Keep our full-length TX and single DMA-owner tracking. The carrier's lost-TXFREE timer is not a completion witness; it must not release held checked mappings. Neither image inspection nor software tests establish physical retirement. |
-| Wi-Fi userspace | Official netifd imports `wireless-macaddr.uc` for shared MAC allocation; our selected netifd does not. Nineteen existing carrier wifi-scripts files and the two hostapd/supplicant ucode files differ from the prepared tree. Port the shared allocator together with its callers and test AP/STA/MLO add, rollback and teardown. Replacing just one script would mix APIs. The radio source and LuCI changes are already integrated. |
+| Wi-Fi userspace | The netifd package recipe and source pin (`a1e39a45`) are identical. The difference is in **wifi-scripts**: official `lib/netifd/wireless.uc` imports the shared MAC allocator and exposes get, sync, release, list and owner-disconnect handling. Our overlay contains the allocator file but does not wire those calls. Against prepared tx4, 20 of 35 official wifi-scripts files, 19 of 36 carrier files, and both hostapd/supplicant ucode files differ. The allocator and its AP/STA/MLO callers need one tested migration; copying the file alone adds no behavior. |
 
 Compared the contents and modes of every upstream file in the Airoha
 kernel and mt76 patch directories against prepared tx3: **170/171**
@@ -41,6 +47,16 @@ and [#2](https://github.com/MCShotty/W1700KNPU/pull/2) (32 paths,
 `056121180317cc84a3827d6077b63e2552a59341a5e25ecb8a3b71cf5700b42d`).
 No branch needed merging or deleting. No project FIT or board test was
 produced by this comparison.
+
+**Tx4 GitHub recheck.** Fetched every project head before publication.
+At local `61a845bd`, remote main `a16da991` was two commits behind and
+zero ahead. Both topic tips still had zero incoming commits. GitHub marked
+both PRs merged and returned zero open PRs. Recomputed the two binary diffs
+above against their actual first-parent merges (`eb31bae`, `87a8a2e`);
+both byte comparisons matched. Restored the missing local tracking link
+for the second topic; neither topic ref changed. No merge, branch deletion
+or forced update was necessary. The official profile and its checksum list still agree on
+`db9d2bcf` for r38668; it is not a newly built project image.
 
 ## September 2026 record
 

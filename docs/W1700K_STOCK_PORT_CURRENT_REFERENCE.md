@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX4 Source And Build Inputs
+
+Selected tx4, Linux 6.18.64: [upstream and PR readback](NONOC_MERGE.md),
+[build report](../research/checkpoints/2026-12-03-tx4-world/REPORT.md),
+[163-source cache](../research/checkpoints/2026-12-03-tx4-world/SOURCE-CACHE.json).
+Do not wait on tx1 or its tx3 waiter: both are terminal failures. The
+frozen tx4 compiler checkout is `8736683a`. A build start or a qualified
+historical image is not a terminal tx4 FIT.
+
 ## 2026-12-03 - TX4 Package And Startup
 
 The selected source and checkout are unchanged at lock `b29287ee`.

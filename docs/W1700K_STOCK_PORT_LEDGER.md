@@ -1,5 +1,22 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - TX4 Upstream, Branch And Compiler Audit
+
+Rechecked the [upstream and topic diffs](NONOC_MERGE.md). The official,
+carrier, builder and five feed refs match the selected lock; both merged
+PR patches match their first-parent merge diffs. No incoming commits or
+open PRs. Repaired local tracking for the second topic without changing
+its tip. Corrected the shared-MAC gap: the netifd package is identical;
+it is the wifi-scripts integration that differs.
+
+The [world audit](../research/checkpoints/2026-12-03-tx4-world/REPORT.md)
+identified why tx1 failed and its tx3 child was withheld. The corrected
+[cache receipt](../research/checkpoints/2026-12-03-tx4-world/SOURCE-CACHE.json)
+covers 227 compile recipes and 163 verified sources, 40 beyond the old
+cache. Linked compiler checkout `8736683a` retains the selected firmware
+and source lock. Six tx4 checks and 16 firmware-builder tests passed.
+Neither this source sync nor either old job produced a tx4 FIT or a board boot.
+
 ## 2026-12-03 - TX4 APK And Published Reset
 
 The [tx4 preparation](../research/checkpoints/2026-12-03-npu-txdone-return/PREPARED.json)

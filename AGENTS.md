@@ -1,5 +1,16 @@
 # W1700KNPU Workspace
 
+## TX4 Build And Upstream Sync
+
+The tx4 build tools are frozen at linked project `8736683a`; its firmware
+inputs are identical to `4ee6901b` (lock `b29287ee`). See the
+[tx4 build report](research/checkpoints/2026-12-03-tx4-world/REPORT.md)
+and [upstream/PR diff](docs/NONOC_MERGE.md). The tx1 world and tx3 waiter
+both failed; tx3 never started. Do not restart them. The selected tx4
+compiler requires the corrected 163-file public cache, the checked tx4
+pair and its own qualified systemd unit. Check its live state and terminal
+receipt before starting anything. No board access or flashing.
+
 ## Selected TX4 Source
 
 Use lock `b29287ee`, revision `r38721-merged-e5a5b349ed-tx4`.

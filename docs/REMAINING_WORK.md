@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## Current Build Gate
+
+Use the [tx4 compiler report](../research/checkpoints/2026-12-03-tx4-world/REPORT.md)
+for the selected full world and its postflight; tx1 failed and tx3 was
+withheld. Do not relaunch either predecessor. Upstream and both GitHub PRs
+are already integrated. The shared Wi-Fi MAC allocation caller migration
+and physical NPU/real-client checks below remain open.
+
 ## Selected TX4
 
 1. Produce a full tx4 world/FIT from `b29287ee` and independently verify
