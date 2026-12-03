@@ -1,8 +1,19 @@
 # W1700KNPU Workspace
 
-## Selected OpenWrt And TX5P1
+## Selected OpenWrt And TX6
 
-Use `r38728-merged-3e2654d3e6-tx5p1`, source lock `68910d19`,
+Use `r38728-merged-3e2654d3e6-tx6`, source lock `0aaa2a69`, Linux
+6.18.64, NPU APK `20261124_p4-r2`. The regular WSL checkout owns GitHub
+main. The fresh native source is at `dec03-r38728-cold-probe/selected/.build/openwrt-ubi2-20261203-3e26-tx6`
+on the C-backed scratch mount. [Boot regression, repair and package](research/checkpoints/2026-12-03-cold-probe/REPORT.md).
+Start with the actual checked probe owner, not preloaded ring registers.
+Two RX queues are installed; neither a hardware drain nor a TX packet
+has been observed on this new owner. Do not flash or recycle DMA based
+on these offline checks.
+
+## Predecessor TX5P1
+
+Predecessor `r38728-merged-3e2654d3e6-tx5p1`, source lock `68910d19`,
 carrier `e5a5b349`, integrated official tip `3e2654d3`, Linux 6.18.64.
 The prepared tree is in the C-backed linked checkout `dec03-3e26-tx5p1`
 under `.build/openwrt-ubi2-20261203-3e26-tx5p1`. The regular WSL checkout

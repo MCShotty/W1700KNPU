@@ -2,6 +2,16 @@
 
 ## Current Source: OpenWrt r38728
 
+**r38728-merged-3e2654d3e6-tx6**, Linux **6.18.64**. The checked NPU
+now parks its coordinator before Linux publishes ring addresses. In
+[the matched native probe](research/checkpoints/2026-12-03-cold-probe/REPORT.md),
+tx5p1 timed out after 100 status polls; tx6 bound the endpoint after one
+and installed both RX queues with 511 posted pages each. The native APK
+upgrades to `20261124_p4-r2`. No current full image or hardware boot has
+been qualified.
+
+## Predecessor: tx5p1
+
 **r38728-merged-3e2654d3e6-tx5p1**, Linux **6.18.64**. The
 [upstream and branch comparison](research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
 integrates seven new official commits while preserving UBI2, the project UI,

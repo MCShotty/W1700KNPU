@@ -38,7 +38,7 @@ class ImageTests(unittest.TestCase):
         original = self.components[component]
         binary, payload = image.elf(original), bytearray(original.read_bytes())
         mutate(binary, payload)
-        with tempfile.TemporaryDirectory(dir=ROOT / '.local') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'mutant.elf'
             path.write_bytes(payload)
             if assemble:
@@ -52,12 +52,15 @@ class ImageTests(unittest.TestCase):
         self.assertEqual((code, data), (self.raw_code, self.raw_data))
         image.validate(code, data, manifest)
         bss = [row for row in manifest['sections'] if row['zero_fill']]
-        self.assertEqual({row['component']: row['end'] - row['start'] for row in bss},
-                         {'base': 412, 'allocator': 4, 'cold-pages': 1172, 'cold-packets': 2120,
+        expected = {'base': 412, 'allocator': 4, 'cold-pages': 1172, 'cold-packets': 2120,
                           'cold-tx': 164, 'cold-descriptor': 6264, 'cold-tx-buffer': 213768,
                           'cold-rx-event': 696, 'cold-txdone': 23080, 'cold-rx-pcie': 732,
                           'cold-pcie-tail': 936, 'cold-inode': 5032,
-                          'rro-wire': image.RRO_SESSION_BYTES})
+                    'rro-wire': image.RRO_SESSION_BYTES}
+        if (image.sha(code),image.sha(data)) != image.TX3_PAIR:
+            expected['txdone'] = 12
+        self.assertEqual(len(bss),len(expected))
+        self.assertEqual({row['component']: row['end'] - row['start'] for row in bss},expected)
         for row in bss:
             self.assertEqual(code[row['start'] - image.CODE:row['end'] - image.CODE], bytes(row['end'] - row['start']))
 
@@ -155,8 +158,9 @@ class ImageTests(unittest.TestCase):
     def test_rro_veneer_and_retained_bss(self):
         binding = self.manifest['rro_binding']
         symbols = image.symbols(self.components['rro-wire'])
-        self.assertEqual((image.PAIR_VERSION, len(self.raw_data), len(self.manifest['hooks'])),
-                         (2, 0x6480, 168))
+        pins = image.sha(self.raw_code), image.sha(self.raw_data)
+        count = 168 if pins == image.TX3_PAIR else 171 if pins == image.TX5_PAIR else 172
+        self.assertEqual((image.PAIR_VERSION, len(self.raw_data), len(self.manifest['hooks'])), (2, 0x6480, count))
         for veneer, target, name in (
                 ('mailbox_veneer', 'mailbox_target', 'npu_emulation_rro_mailbox'),
                 ('cold_ready_veneer', 'cold_ready_target', 'npu_emulation_rro_cold_ready')):
@@ -169,6 +173,38 @@ class ImageTests(unittest.TestCase):
         self.assertEqual((bss['start'], bss['end'] - bss['start']),
                          (binding['session_address'], image.RRO_SESSION_BYTES))
         self.assertEqual(symbols['npu_emulation_rro_session_state'], bss['start'])
+
+    def test_cold_ring_entry_matches_linked_target(self):
+        hook = [r for r in self.manifest['hooks'] if r['site'] == image.COLD_RING_CALL]
+        pins = image.sha(self.raw_code), image.sha(self.raw_data)
+        if pins in (image.TX3_PAIR,image.TX5_PAIR):
+            self.assertEqual(hook, [])
+            self.assertNotIn('cold-rings',self.components)
+            return
+        p, = hook
+        addr = image.symbols(self.components['cold-rings'])['w1700k_cold_ring_gate']
+        self.assertEqual((p['target'],p['before'],p['rd'],addr), (image.COLD_RING_ENTRY,'ef10804b',1,image.COLD_RING_ENTRY))
+        off = image.COLD_RING_CALL-image.CODE
+        self.assertEqual(self.raw_code[off:off+4],image.jal(image.COLD_RING_CALL,addr,1))
+
+    def test_manifest_cannot_downgrade_or_reseal_legacy(self):
+        m = deepcopy(self.manifest)
+        if 'cold-rings' in m['components']:
+            del m['components']['cold-rings']
+            m['hooks'] = [p for p in m['hooks'] if p['site'] != image.COLD_RING_CALL]
+            with self.assertRaisesRegex(ValueError, '^incomplete-hook-set$'):
+                image.validate(self.raw_code, self.raw_data, m)
+            return
+        code, data = bytearray(self.raw_code), bytearray(self.raw_data)
+        section = next(r for r in m['sections'] if r['component'] == 'bridge' and r['flags'] & 4)
+        start, end = section['start'] - image.CODE, section['end'] - image.CODE
+        code[end-1] ^= 1
+        section['sha256'] = image.sha(code[start:end])
+        m['code']['sha256'] = image.sha(code)
+        data[image.DESCRIPTOR_OFFSET:] = image.descriptor(code, data[:image.DESCRIPTOR_OFFSET])
+        m['data']['sha256'] = image.sha(data)
+        with self.assertRaisesRegex(ValueError, '^unrecognized-legacy-pair$'):
+            image.validate(bytes(code), bytes(data), m)
 
     def test_rro_binding_readback_controls(self):
         binding = self.manifest['rro_binding']

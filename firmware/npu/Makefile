@@ -3,6 +3,8 @@ AR ?= ar
 OUT ?= ../../.local/npu-core
 PYTHON ?= python3
 PAIR_OUT ?= ../../.local/npu-pair
+PAIR_COMPARE ?=
+PAIR_REPORT ?=
 
 SOURCES := barrier.c admission.c control-v2.c bootstrap.c bootstrap-v2.c cold-setup.c \
 	startup.c allocator.c cold-page.c cold-packet.c cold-indication.c cold-tx.c cold-descriptor.c cold-tx-buffer.c cold-rx-event.c cold-txdone.c cold-rx-pcie.c cold-pcie-tail.c cold-inode.c \
@@ -19,7 +21,8 @@ pair:
 	cd ../.. && $(PYTHON) tools/build_npu_pair.py --output "$(abspath $(PAIR_OUT))"
 
 pair-check:
-	cd ../.. && $(PYTHON) tests/npu/test_npu_image.py --pair "$(abspath $(PAIR_OUT))" -v
+	cd ../.. && $(PYTHON) tests/npu/test_npu_image.py --pair "$(abspath $(PAIR_OUT))" \
+		$(if $(PAIR_COMPARE),--compare "$(abspath $(PAIR_COMPARE))") $(if $(PAIR_REPORT),--report "$(abspath $(PAIR_REPORT))") -v
 
 $(OUT):
 	mkdir -p $@

@@ -1,0 +1,55 @@
+{
+  "source_lock": "0aaa2a6921a5953ab0f4519520615fe9dfeb98e8c17ec502c9a135fac7e7c53a",
+  "manifest": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+  "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+  "data": "e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13",
+  "code_bytes": 1099244,
+  "data_bytes": 25728,
+  "original_components": 21,
+  "hook": "0x8400e37a",
+  "extension": [
+    "0x84047000",
+    "0x840474fa"
+  ],
+  "changed_code_bytes": 1166,
+  "changed_data_bytes": 32,
+  "negative_manifest_controls": [
+    "missing",
+    "link",
+    "symbol",
+    "target",
+    "section"
+  ],
+  "repeats_identical": true,
+  "same_probe_harness_sha256": "6bcdab4c211b6f30ed8ea12b690625ccd4fe12ac640223b8e5032ab1e189a5ad",
+  "repeat_probe_behavior_identical": true,
+  "terminal_sha256": {
+    "baseline": "84fe74240dd0b4f0cd0c53f61f21909d4dc7736b391b16a2d2c935699a373c7b",
+    "probe": "af4c25a5ba8d8784e94421f72f18c73349400cec38e87e7326e73cd64fe9d538",
+    "standard_raw": "f10f41b5057c8b9ff355c1167d2b0ad6aa88e7779bb350a79920594e540563fa",
+    "loader": "c327c68910e270d20abcd5b71b6ea87d5a131298881c2da119410bf37b503048",
+    "edges": "ccdc1ffdfe951c3b2b883fb2331c4deeab951b9bce48daf311075d1b5f6e322a",
+    "package": "0df813fe823a657208b9755851121e6400fa2121f13f2d08c92d20ee4121e9b5",
+    "image_matrix_selected": "1b9dccc8512f5851ced1a862b1f3401ad34f9ee47202b5c23c10e8281f812f78",
+    "image_matrix_previous": "3b21521eeb82417d68829fa9d808a44a13a73d09a63d3cbc9d78ee48d3d00790"
+  },
+  "image_groups": {
+    "selected": 24,
+    "previous": 24
+  },
+  "loader_cases": 60,
+  "loader_rejected_mutants": 8,
+  "raw_parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "actual_board": false,
+  "full_pci_probe": false,
+  "physical_drains": false
+}

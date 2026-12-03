@@ -1,0 +1,14 @@
+{
+  "research/checkpoints/2026-12-03-cold-probe/attached_rx.py": "8d6e7c12759314efc4efd30c02d1a92b08fb69837b4996cec1b4ebfbb569474e",
+  "research/checkpoints/2026-12-03-cold-probe/launch.py": "90376f4a01f7862126b971e60b599f07de6c01aeca892c860db9d5a7074b91a3",
+  "research/checkpoints/2026-12-03-cold-probe/probe.py": "ce1b5069c8061fdf10da8ac13b74051cc10d7c7670b443d28bd29f24860e23f0",
+  "research/checkpoints/2026-12-03-cold-probe/probe_arm.py": "eb50857fdbe08b6d7040aaa01fcc2ffc2a29b1f26db64d8447a86e20b851b30a",
+  "research/checkpoints/2026-12-03-tx4-rro-close/host_close.py": "bdc51d2c5cb567741cb427e7afd528b964b5c59bf169d976b83a6b25a23b626a",
+  "research/checkpoints/2026-12-03-tx4-rro-close/linked.py": "ae91aaca751956b202c6a361ea3a2b97890584ada919546cc437c63bab50f53f",
+  "research/checkpoints/2026-12-03-tx4-stop-ownership/lifecycle.py": "d8197a2d52298994e341170ae2aa357e927e0372a1e269d234a463968a762aa9",
+  "research/checkpoints/2026-12-03-tx5-cold-inflight/cold_bus.py": "fa2ff9cc6a9450b8ff5d132ca34c73db624912aa1532512107f847860f7768a7",
+  "tests/npu/test_bootstrap_v2_composition.py": "0dbd8f9449cedd4665091005d7b81e85d90212e73a4a18d10db42a3a5a3372fd",
+  "tests/npu/test_npu_raw_pair.py": "c66236e280a21d717c701a8e754c3fced3803b0cd76f5f9f6477c25eb6d069ae",
+  "tests/npu/test_published_loader_native.py": "095a171c6d53b676ab7b7c171da166aee25fbc2d5b8a17f60e59fbde7b5f3fc7",
+  "tools/npu_image.py": "ae8c2d2bd1e64b995b8800e925a2922e36d513827fc222d5d6f41396484928a1"
+}

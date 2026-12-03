@@ -1,5 +1,20 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - TX6 Fixes The Cold NPU Probe Order
+
+[Matched predecessor, selected probe and package](../research/checkpoints/2026-12-03-cold-probe/REPORT.md).
+With ring registers empty, tx5p1's compiled Linux caller got 100 replies
+with mask 0xfe and returned -110 before endpoint binding. On tx6 the same
+caller received 0xff on its first poll and bound the real endpoint. The
+compiled radio then installed RX0 and RX1 in that owner and posted 511
+pages per ring. Shared-storage controls passed in both directions. The
+checked gate does not assert physical drains. Fourteen linked gate
+controls, 60 Linux loader cases and eight rejected loader mutants.
+The image suite passed 24 groups on both tx5p1 and tx6; 335 host tests
+and 15 focused ownership/mapper tests also passed.
+The native NPU APK upgrades from 20261124_p4-r1 to -r2. Selected lock
+`0aaa2a69`, reproducible pair; no full FIT, physical board or clients.
+
 ## 2026-12-03 - Complete Cold RRO And Native RX0 Handoff
 
 [Terminal receipts and limitations](../research/checkpoints/2026-12-03-r38728-live-owner/REPORT.md).

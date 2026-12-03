@@ -1,0 +1,219 @@
+{
+  "source_lock": "0aaa2a6921a5953ab0f4519520615fe9dfeb98e8c17ec502c9a135fac7e7c53a",
+  "parent_package": "06217781406c5638c65b2ab9b8b55d8721981a5ee94f5ab10ec2c57fd3cec5b8",
+  "manifest": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+  "loader": "c327c68910e270d20abcd5b71b6ea87d5a131298881c2da119410bf37b503048",
+  "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+  "provider": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+  "radio": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+  "result": 0,
+  "sleeps": 1,
+  "delays": 60,
+  "functions": {
+    "mt76_npu_init": 1,
+    "airoha_npu_wlan_init_session": 1,
+    "npu_linux_control_init": 1,
+    "airoha_npu_wlan_session_snapshot": 5,
+    "airoha_npu_wlan_init_memory": 1,
+    "airoha_npu_wlan_bind_endpoint_session": 1,
+    "mt76_dma_alloc_queue": 2
+  },
+  "references": {
+    "airoha_npu_get": 1,
+    "airoha_ppe_get_dev": 1,
+    "get_device": 1
+  },
+  "wires": [
+    {
+      "doorbell": 1,
+      "bytes": 80,
+      "header": 63,
+      "op": 0,
+      "serial": 1,
+      "mask": 0
+    },
+    {
+      "doorbell": 2,
+      "bytes": 12,
+      "header": 17,
+      "op": 18,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 3,
+      "bytes": 12,
+      "header": 16,
+      "op": 32,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 4,
+      "bytes": 12,
+      "header": 16,
+      "op": 8,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 5,
+      "bytes": 12,
+      "header": 16,
+      "op": 23,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 6,
+      "bytes": 12,
+      "header": 16,
+      "op": 7,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 7,
+      "bytes": 12,
+      "header": 16,
+      "op": 12,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 8,
+      "bytes": 80,
+      "header": 63,
+      "op": 1,
+      "serial": 2,
+      "mask": 0
+    },
+    {
+      "doorbell": 9,
+      "bytes": 80,
+      "header": 63,
+      "op": 2,
+      "serial": 3,
+      "mask": 0
+    },
+    {
+      "doorbell": 10,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 4,
+      "mask": 255
+    },
+    {
+      "doorbell": 11,
+      "bytes": 80,
+      "header": 63,
+      "op": 1,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 12,
+      "bytes": 80,
+      "header": 63,
+      "op": 1,
+      "serial": null,
+      "mask": null
+    }
+  ],
+  "setup": [
+    [
+      17,
+      18,
+      0
+    ],
+    [
+      16,
+      32,
+      2428502016
+    ],
+    [
+      16,
+      8,
+      2315255808
+    ],
+    [
+      16,
+      23,
+      2361393152
+    ],
+    [
+      16,
+      7,
+      2428559360
+    ],
+    [
+      16,
+      12,
+      0
+    ]
+  ],
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "rings": [
+    0,
+    0,
+    0,
+    0,
+    2212495360,
+    2212560896
+  ],
+  "pc": "0x840474de",
+  "attached_rx": {
+    "rings": [
+      {
+        "qid": 19,
+        "dma": 2212495360,
+        "register": 3199360,
+        "posted": 511,
+        "first_page": 2264924160,
+        "last_page": 2267013120,
+        "shared_canaries": true
+      },
+      {
+        "qid": 20,
+        "dma": 2212560896,
+        "register": 3199376,
+        "posted": 511,
+        "first_page": 2269118464,
+        "last_page": 2271207424,
+        "shared_canaries": true
+      }
+    ],
+    "retained_queues": 2,
+    "kernel": {
+      "__kvmalloc_node_noprof": 2,
+      "dma_alloc_attrs": 2,
+      "page_pool_create": 2,
+      "regmap_write": 8,
+      "regmap_read": 2,
+      "devm_kasprintf": 2,
+      "mutex_lock": 2,
+      "netif_napi_add_weight_locked": 2,
+      "mutex_unlock": 2,
+      "devm_request_threaded_irq": 2,
+      "page_pool_alloc_frag": 1022,
+      "napi_enable": 2
+    },
+    "physical_drains": 0
+  },
+  "session_error": 0,
+  "endpoint": 1107296256,
+  "hardware": false,
+  "pci_entry": "mt76_npu_init",
+  "hardware_irq": false,
+  "platform_lookup_modeled": true
+}

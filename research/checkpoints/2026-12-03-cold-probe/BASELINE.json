@@ -1,0 +1,958 @@
+{
+  "source_lock": "68910d19cf49666b4ad2fc9c56508c35d50fdd2ff168d67aa20202436c96b188",
+  "parent_package": "06217781406c5638c65b2ab9b8b55d8721981a5ee94f5ab10ec2c57fd3cec5b8",
+  "manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+  "loader": "eee473ceff563e48f4f6ce37b578b6cfa544bfb857ab91f353f48c07c0fb3788",
+  "code": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+  "provider": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+  "radio": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+  "result": -110,
+  "sleeps": 100,
+  "delays": 60,
+  "functions": {
+    "mt76_npu_init": 1,
+    "airoha_npu_wlan_init_session": 1,
+    "npu_linux_control_init": 1,
+    "airoha_npu_wlan_session_snapshot": 103,
+    "airoha_npu_wlan_init_memory": 1,
+    "npu_linux_control_close": 1
+  },
+  "references": {
+    "airoha_npu_get": 1,
+    "airoha_ppe_get_dev": 1,
+    "airoha_ppe_put_dev": 1,
+    "airoha_npu_put": 1
+  },
+  "wires": [
+    {
+      "doorbell": 1,
+      "bytes": 80,
+      "header": 63,
+      "op": 0,
+      "serial": 1,
+      "mask": 0
+    },
+    {
+      "doorbell": 2,
+      "bytes": 12,
+      "header": 17,
+      "op": 18,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 3,
+      "bytes": 12,
+      "header": 16,
+      "op": 32,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 4,
+      "bytes": 12,
+      "header": 16,
+      "op": 8,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 5,
+      "bytes": 12,
+      "header": 16,
+      "op": 23,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 6,
+      "bytes": 12,
+      "header": 16,
+      "op": 7,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 7,
+      "bytes": 12,
+      "header": 16,
+      "op": 12,
+      "serial": null,
+      "mask": null
+    },
+    {
+      "doorbell": 8,
+      "bytes": 80,
+      "header": 63,
+      "op": 1,
+      "serial": 2,
+      "mask": 0
+    },
+    {
+      "doorbell": 9,
+      "bytes": 80,
+      "header": 63,
+      "op": 2,
+      "serial": 3,
+      "mask": 0
+    },
+    {
+      "doorbell": 10,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 4,
+      "mask": 254
+    },
+    {
+      "doorbell": 11,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 5,
+      "mask": 254
+    },
+    {
+      "doorbell": 12,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 6,
+      "mask": 254
+    },
+    {
+      "doorbell": 13,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 7,
+      "mask": 254
+    },
+    {
+      "doorbell": 14,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 8,
+      "mask": 254
+    },
+    {
+      "doorbell": 15,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 9,
+      "mask": 254
+    },
+    {
+      "doorbell": 16,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 10,
+      "mask": 254
+    },
+    {
+      "doorbell": 17,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 11,
+      "mask": 254
+    },
+    {
+      "doorbell": 18,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 12,
+      "mask": 254
+    },
+    {
+      "doorbell": 19,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 13,
+      "mask": 254
+    },
+    {
+      "doorbell": 20,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 14,
+      "mask": 254
+    },
+    {
+      "doorbell": 21,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 15,
+      "mask": 254
+    },
+    {
+      "doorbell": 22,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 16,
+      "mask": 254
+    },
+    {
+      "doorbell": 23,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 17,
+      "mask": 254
+    },
+    {
+      "doorbell": 24,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 18,
+      "mask": 254
+    },
+    {
+      "doorbell": 25,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 19,
+      "mask": 254
+    },
+    {
+      "doorbell": 26,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 20,
+      "mask": 254
+    },
+    {
+      "doorbell": 27,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 21,
+      "mask": 254
+    },
+    {
+      "doorbell": 28,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 22,
+      "mask": 254
+    },
+    {
+      "doorbell": 29,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 23,
+      "mask": 254
+    },
+    {
+      "doorbell": 30,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 24,
+      "mask": 254
+    },
+    {
+      "doorbell": 31,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 25,
+      "mask": 254
+    },
+    {
+      "doorbell": 32,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 26,
+      "mask": 254
+    },
+    {
+      "doorbell": 33,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 27,
+      "mask": 254
+    },
+    {
+      "doorbell": 34,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 28,
+      "mask": 254
+    },
+    {
+      "doorbell": 35,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 29,
+      "mask": 254
+    },
+    {
+      "doorbell": 36,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 30,
+      "mask": 254
+    },
+    {
+      "doorbell": 37,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 31,
+      "mask": 254
+    },
+    {
+      "doorbell": 38,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 32,
+      "mask": 254
+    },
+    {
+      "doorbell": 39,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 33,
+      "mask": 254
+    },
+    {
+      "doorbell": 40,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 34,
+      "mask": 254
+    },
+    {
+      "doorbell": 41,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 35,
+      "mask": 254
+    },
+    {
+      "doorbell": 42,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 36,
+      "mask": 254
+    },
+    {
+      "doorbell": 43,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 37,
+      "mask": 254
+    },
+    {
+      "doorbell": 44,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 38,
+      "mask": 254
+    },
+    {
+      "doorbell": 45,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 39,
+      "mask": 254
+    },
+    {
+      "doorbell": 46,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 40,
+      "mask": 254
+    },
+    {
+      "doorbell": 47,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 41,
+      "mask": 254
+    },
+    {
+      "doorbell": 48,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 42,
+      "mask": 254
+    },
+    {
+      "doorbell": 49,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 43,
+      "mask": 254
+    },
+    {
+      "doorbell": 50,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 44,
+      "mask": 254
+    },
+    {
+      "doorbell": 51,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 45,
+      "mask": 254
+    },
+    {
+      "doorbell": 52,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 46,
+      "mask": 254
+    },
+    {
+      "doorbell": 53,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 47,
+      "mask": 254
+    },
+    {
+      "doorbell": 54,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 48,
+      "mask": 254
+    },
+    {
+      "doorbell": 55,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 49,
+      "mask": 254
+    },
+    {
+      "doorbell": 56,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 50,
+      "mask": 254
+    },
+    {
+      "doorbell": 57,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 51,
+      "mask": 254
+    },
+    {
+      "doorbell": 58,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 52,
+      "mask": 254
+    },
+    {
+      "doorbell": 59,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 53,
+      "mask": 254
+    },
+    {
+      "doorbell": 60,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 54,
+      "mask": 254
+    },
+    {
+      "doorbell": 61,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 55,
+      "mask": 254
+    },
+    {
+      "doorbell": 62,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 56,
+      "mask": 254
+    },
+    {
+      "doorbell": 63,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 57,
+      "mask": 254
+    },
+    {
+      "doorbell": 64,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 58,
+      "mask": 254
+    },
+    {
+      "doorbell": 65,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 59,
+      "mask": 254
+    },
+    {
+      "doorbell": 66,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 60,
+      "mask": 254
+    },
+    {
+      "doorbell": 67,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 61,
+      "mask": 254
+    },
+    {
+      "doorbell": 68,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 62,
+      "mask": 254
+    },
+    {
+      "doorbell": 69,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 63,
+      "mask": 254
+    },
+    {
+      "doorbell": 70,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 64,
+      "mask": 254
+    },
+    {
+      "doorbell": 71,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 65,
+      "mask": 254
+    },
+    {
+      "doorbell": 72,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 66,
+      "mask": 254
+    },
+    {
+      "doorbell": 73,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 67,
+      "mask": 254
+    },
+    {
+      "doorbell": 74,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 68,
+      "mask": 254
+    },
+    {
+      "doorbell": 75,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 69,
+      "mask": 254
+    },
+    {
+      "doorbell": 76,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 70,
+      "mask": 254
+    },
+    {
+      "doorbell": 77,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 71,
+      "mask": 254
+    },
+    {
+      "doorbell": 78,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 72,
+      "mask": 254
+    },
+    {
+      "doorbell": 79,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 73,
+      "mask": 254
+    },
+    {
+      "doorbell": 80,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 74,
+      "mask": 254
+    },
+    {
+      "doorbell": 81,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 75,
+      "mask": 254
+    },
+    {
+      "doorbell": 82,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 76,
+      "mask": 254
+    },
+    {
+      "doorbell": 83,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 77,
+      "mask": 254
+    },
+    {
+      "doorbell": 84,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 78,
+      "mask": 254
+    },
+    {
+      "doorbell": 85,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 79,
+      "mask": 254
+    },
+    {
+      "doorbell": 86,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 80,
+      "mask": 254
+    },
+    {
+      "doorbell": 87,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 81,
+      "mask": 254
+    },
+    {
+      "doorbell": 88,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 82,
+      "mask": 254
+    },
+    {
+      "doorbell": 89,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 83,
+      "mask": 254
+    },
+    {
+      "doorbell": 90,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 84,
+      "mask": 254
+    },
+    {
+      "doorbell": 91,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 85,
+      "mask": 254
+    },
+    {
+      "doorbell": 92,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 86,
+      "mask": 254
+    },
+    {
+      "doorbell": 93,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 87,
+      "mask": 254
+    },
+    {
+      "doorbell": 94,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 88,
+      "mask": 254
+    },
+    {
+      "doorbell": 95,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 89,
+      "mask": 254
+    },
+    {
+      "doorbell": 96,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 90,
+      "mask": 254
+    },
+    {
+      "doorbell": 97,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 91,
+      "mask": 254
+    },
+    {
+      "doorbell": 98,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 92,
+      "mask": 254
+    },
+    {
+      "doorbell": 99,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 93,
+      "mask": 254
+    },
+    {
+      "doorbell": 100,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 94,
+      "mask": 254
+    },
+    {
+      "doorbell": 101,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 95,
+      "mask": 254
+    },
+    {
+      "doorbell": 102,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 96,
+      "mask": 254
+    },
+    {
+      "doorbell": 103,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 97,
+      "mask": 254
+    },
+    {
+      "doorbell": 104,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 98,
+      "mask": 254
+    },
+    {
+      "doorbell": 105,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 99,
+      "mask": 254
+    },
+    {
+      "doorbell": 106,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 100,
+      "mask": 254
+    },
+    {
+      "doorbell": 107,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 101,
+      "mask": 254
+    },
+    {
+      "doorbell": 108,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 102,
+      "mask": 254
+    },
+    {
+      "doorbell": 109,
+      "bytes": 80,
+      "header": 63,
+      "op": 3,
+      "serial": 103,
+      "mask": 254
+    }
+  ],
+  "setup": [
+    [
+      17,
+      18,
+      0
+    ],
+    [
+      16,
+      32,
+      2428502016
+    ],
+    [
+      16,
+      8,
+      2315255808
+    ],
+    [
+      16,
+      23,
+      2361393152
+    ],
+    [
+      16,
+      7,
+      2428559360
+    ],
+    [
+      16,
+      12,
+      0
+    ]
+  ],
+  "parked": [
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "rings": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "pc": "0x8400f836",
+  "attached_rx": null,
+  "session_error": -110,
+  "endpoint": 0,
+  "hardware": false,
+  "pci_entry": "mt76_npu_init",
+  "hardware_irq": false,
+  "platform_lookup_modeled": true
+}

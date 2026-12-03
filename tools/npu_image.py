@@ -14,6 +14,9 @@ DATA_SHA = '61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1'
 TX3_PAIR = ('e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525',
             'ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512')
 ORIGINAL_CODE_BYTES, ORIGINAL_DATA_BYTES = 122336, 3084
+TX5_PAIR = ('af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f',
+            '870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425')
+COLD_RING_CALL, COLD_RING_ENTRY = CODE + 0xe37a, CODE + 0x47000
 COMPONENTS = frozenset(('base', 'bridge', 'reset', 'allocator', 'txdone', 'order', 'headers',
                         'egress', 'packets', 'cold-pages', 'rx-stats', 'cold-packets', 'cold-tx', 'cold-descriptor', 'cold-tx-buffer', 'cold-rx-event', 'cold-txdone', 'cold-rx-pcie', 'cold-pcie-tail', 'cold-inode', 'rro-wire'))
 TXDONE_RETURN = {0xb0a8: ('w1700k_txdone_retry', '97978fba'),
@@ -106,8 +109,10 @@ def descriptor(code, payload):
     return struct.pack('<16I', *fields) + hashlib.sha256(code).digest() + hashlib.sha256(payload).digest()
 
 
-def profile(hooks, edits, initializers, slots, *, previous=False):
+def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=False):
     sites = HOOK_SITES - {CODE + off for off in TXDONE_RETURN} if previous else HOOK_SITES
+    if cold_rings:
+        sites = sites | {COLD_RING_CALL}
     require(len(hooks) == len(sites) and {p['site'] for p in hooks} == sites, 'incomplete-hook-set')
     for patch in hooks:
         return_hook = TXDONE_RETURN.get(patch['site'] - CODE)
@@ -115,7 +120,10 @@ def profile(hooks, edits, initializers, slots, *, previous=False):
             require(patch.get('component') == 'txdone' and (patch.get('symbol'), patch.get('before')) == return_hook,
                     'wrong-txdone-return-hook')
         require(len(bytes.fromhex(patch['before'])) == HOOK_WIDTHS.get(patch['site'], 4), 'hook-width')
-        require(patch.get('rd', 0) == (1 if patch['site'] == CODE + 0x52ca else 0), 'hook-link-register')
+        require(patch.get('rd', 0) == int(patch['site'] in (CODE + 0x52ca, COLD_RING_CALL)), 'hook-link-register')
+        if patch['site'] == COLD_RING_CALL:
+            require((patch['before'],patch.get('component'),patch.get('symbol'),patch['target']) ==
+                    ('ef10804b','cold-rings','w1700k_cold_ring_gate',COLD_RING_ENTRY), 'wrong-cold-ring-hook')
     require(len(edits) == 1 and all(edits[0].get(k) == v for k, v in BRIDGE_EDIT.items()), 'wrong-data-edit')
     require(len(initializers) == 1 and initializers[0]['address'] == STARTUP_ADDRESS and
             bytes.fromhex(initializers[0]['bytes']) == STARTUP_BYTES, 'wrong-startup-initializer')
@@ -123,6 +131,10 @@ def profile(hooks, edits, initializers, slots, *, previous=False):
 
 
 def check_target(patch, sections):
+    if patch['site'] == COLD_RING_CALL:
+        require(any(r['component']=='cold-rings' and r['section']=='.cold_ring' and r['flags']==6 and
+                    r['start']==COLD_RING_ENTRY==patch['target'] and r['start']<r['end']<=COLD_RING_ENTRY+4096
+                    for r in sections),'wrong-cold-ring-target')
     if patch['site'] - CODE in TXDONE_RETURN:
         require(any(row['component'] == 'txdone' and row['section'] == '.txdone_return_text' and
                     row['flags'] == 6 and CODE + 0x52800 == row['start'] <= patch['target'] < row['end'] <= CODE + 0x53000
@@ -137,8 +149,9 @@ def check_target(patch, sections):
 
 def assemble(code, data, components, patches, edits=(), initializers=(), loader_slots=()):
     require(sha(code) == CODE_SHA and sha(data) == DATA_SHA, 'wrong-original-pair')
-    profile(patches, edits, initializers, loader_slots)
-    require(set(components) == COMPONENTS, 'incomplete-components')
+    cold_rings = 'cold-rings' in components
+    profile(patches, edits, initializers, loader_slots, cold_rings=cold_rings)
+    require(set(components) == COMPONENTS | ({'cold-rings'} if cold_rings else set()), 'incomplete-components')
     sections, occupied, tables, sizes = [], [], {}, {}
     provenance = {}
     for name, path in components.items():
@@ -272,8 +285,14 @@ def validate(code, data, manifest):
         require(row['sha256'] == sha(value), 'image-digest')
     hooks, edits, initializers, slots = [manifest[k] for k in ('hooks', 'edits', 'initializers', 'loader_slots')]
     # Only the two exact predecessor payloads may omit the return hooks on readback.
-    previous = (sha(code), sha(data)) == TX3_PAIR
-    profile(hooks, edits, initializers, slots, previous=previous)
+    pair_hashes = (sha(code), sha(data))
+    call = COLD_RING_CALL - CODE
+    cold_rings = ('cold-rings' in manifest['components'] or
+                  code[call:call+4] == jal(COLD_RING_CALL, COLD_RING_ENTRY, 1))
+    previous = not cold_rings and not any(p['site']-CODE in TXDONE_RETURN for p in hooks) and not any(
+        r['section'] == '.txdone_return_state' for r in manifest['sections'])
+    components = COMPONENTS | ({'cold-rings'} if cold_rings else set())
+    profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings)
     original = bytearray(code[:ORIGINAL_CODE_BYTES])
     for patch in hooks:
         site, before = patch['site'], bytes.fromhex(patch['before'])
@@ -294,7 +313,7 @@ def validate(code, data, manifest):
     occupied, found = [], set()
     for row in manifest['sections']:
         start, end = row['start'], row['end']
-        require(row['component'] in COMPONENTS and CODE + 0x40000 <= start < end <= CODE + len(code), 'section-aperture')
+        require(row['component'] in components and CODE + 0x40000 <= start < end <= CODE + len(code), 'section-aperture')
         require(not any(overlaps((start, end), old) for old in occupied), 'section-overlap')
         occupied.append((start, end))
         found.add(row['component'])
@@ -302,7 +321,7 @@ def validate(code, data, manifest):
         require(sha(payload) == row['sha256'], 'section-readback')
         require(not row['zero_fill'] or payload == bytes(len(payload)), 'nonzero-bss')
         expected_code[start - CODE:end - CODE] = payload
-    require(found == set(manifest['components']) == COMPONENTS, 'incomplete-components')
+    require(found == set(manifest['components']) == components, 'incomplete-components')
     page = CODE + 0x53000
     state = [row for row in manifest['sections'] if overlaps((row['start'], row['end']), (page, page + 4096))]
     if not previous:
@@ -334,3 +353,5 @@ def validate(code, data, manifest):
         require(data[offset:offset + slot['bytes']] == bytes(slot['bytes']), 'provisioned-loader-slot')
     require(data[:DESCRIPTOR_OFFSET] == expected_data, 'unaccounted-data')
     require(data[DESCRIPTOR_OFFSET:] == descriptor(code, expected_data), 'loader-descriptor-readback')
+    # Diagnose corruption at its actual boundary before the final legacy pin guard.
+    require(cold_rings or pair_hashes in (TX3_PAIR, TX5_PAIR), 'unrecognized-legacy-pair')

@@ -72,6 +72,10 @@ def load(pair, *, factory=tx.TxPackets, published=None):
     assert bytes(h.cpu.mem_read(image.SRAM, len(data))) == data
     for row in manifest['sections']:
         assert image.sha(bytes(h.cpu.mem_read(row['start'], row['end'] - row['start']))) == row['sha256']
+    if 'cold-rings' in files:
+        gates = image.symbols(files['cold-rings'])
+        h.raw_cold_ring_gate = gates['w1700k_cold_ring_gate'], gates['w1700k_cold_ring_irq_window']
+        assert bytes(h.cpu.mem_read(image.COLD_RING_CALL, 4)) == image.jal(image.COLD_RING_CALL, h.raw_cold_ring_gate[0], 1)
     h.check_hooks()
     assert all(bytes(h.cpu.mem_read(slot['address'], slot['bytes'])) == bytes(slot['bytes'])
                for slot in manifest['loader_slots'] if published is None or slot['address'] == image.SRAM + 0x6380)

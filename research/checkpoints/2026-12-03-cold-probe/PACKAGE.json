@@ -1,0 +1,56 @@
+{
+  "native": {
+    "source_lock": "0aaa2a6921a5953ab0f4519520615fe9dfeb98e8c17ec502c9a135fac7e7c53a",
+    "archive": "airoha-en7581-mt7996-npu-firmware-20261124_p4-r2.apk",
+    "archive_sha256": "b0729a42e62bc3c29dd6b32e4c2b6637fec61639a64eb61210da395d19ab1caf",
+    "bytes": 187689,
+    "package": {
+      "name": "airoha-en7581-mt7996-npu-firmware",
+      "version": "20261124_p4-r2",
+      "hashes": "baf0c31bd7b90f67099666ea4db6a14299556882",
+      "description": "Airoha EN7581+MT7996 NPU firmware",
+      "arch": "aarch64_cortex-a53",
+      "origin": "feeds/base/firmware/linux-firmware",
+      "maintainer": "Felix Fietkau <nbd@nbd.name>",
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
+      "installed-size": 1229538,
+      "depends": [
+        "libc"
+      ],
+      "provides": [
+        "airoha-en7581-mt7996-npu-firmware-any"
+      ],
+      "tags": [
+        "openwrt:section=firmware"
+      ]
+    },
+    "extracted": {
+      "w1700k-npu-pair.json": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+      "en7581_MT7996_npu_rv32.bin": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+      "en7581_MT7996_npu_data.bin": "e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13"
+    },
+    "missing_data_refused": true,
+    "exports": {
+      "openwrt": 116,
+      "luci": 5
+    },
+    "components": 31,
+    "full_image": false,
+    "installed": false,
+    "hardware": false
+  },
+  "solver": {
+    "previous": "20261124_p4-r1",
+    "selected": "20261124_p4-r2",
+    "previous_archive": "06217781406c5638c65b2ab9b8b55d8721981a5ee94f5ab10ec2c57fd3cec5b8",
+    "selected_archive": "b0729a42e62bc3c29dd6b32e4c2b6637fec61639a64eb61210da395d19ab1caf",
+    "previous_manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+    "upgraded_files": [
+      "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+      "e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13",
+      "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8"
+    ],
+    "installed_on_router": false,
+    "scripts_executed": false
+  }
+}

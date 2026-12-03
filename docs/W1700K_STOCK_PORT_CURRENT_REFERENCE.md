@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - r38728 TX6 Checked Startup
+
+Use `r38728-merged-3e2654d3e6-tx6`, lock `0aaa2a69`, Linux 6.18.64.
+The [native matched probe and release receipts](../research/checkpoints/2026-12-03-cold-probe/REPORT.md)
+replace the predecessor's boot-time register fixtures with a real coordinator
+parking point. The same probe owns both installed Linux RX rings. The
+outer PCI probe, TX queues, complete RRO/packet lifecycle on this owner
+and all physical drains remain unqualified. The router stays disconnected.
+
 ## 2026-12-03 - r38728 Cold Ownership And Ring Register Order
 
 [Cold and ring receipts](../research/checkpoints/2026-12-03-r38728-live-owner/REPORT.md).

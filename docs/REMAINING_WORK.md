@@ -1,6 +1,24 @@
 # Remaining W1700K Work
 
-## After OpenWrt r38728
+## After The TX6 Probe
+
+The [selected firmware and real Linux NPU entry](../research/checkpoints/2026-12-03-cold-probe/REPORT.md)
+now reach endpoint binding and RX0/RX1 refill without fixture ring bases.
+Next: run the containing PCI/DMA initialization, including both TX queues,
+then the complete RRO initializer, TXFREE and in-flight CLOSE on that same
+reset-born owner. The TX path crosses `mt7996_init_tx_queues` into the
+retained `mt76-connac-lib.ko` (`d3150552`, `mt76_connac_init_tx_queues`
+at .text+0x67ec). TX0 is created in DMA setup and TX1 in band-1 registration;
+do not substitute a queue object with an already populated DMA address.
+Distinguish the hardware mailbox doorbell count from the
+authenticated control sequence: six legacy setup commands advance only
+the former. Do not restore a broker or manufacture a release/drain.
+
+The five physical engine witnesses, CPU exclusion/recovery, complete
+selected FIT, hardware cold boot and real-client Wi-Fi are still open.
+The shared MAC allocator migration remains separate.
+
+## Predecessor r38728
 
 The [upstream sync](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
 is complete through `3e2654d3`. The two project PRs are already merged. The

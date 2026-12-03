@@ -1,0 +1,24 @@
+{
+  "cases": [
+    "unbound",
+    "overlap",
+    "mailbox-page",
+    "below-window",
+    "cross-window",
+    "wrong-count",
+    "unaligned",
+    "zero",
+    "wrong-session",
+    "torn-register-set",
+    "open-admission",
+    "deferred-irq",
+    "exclusive-upper-end",
+    "changed-after-ready"
+  ],
+  "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+  "hardware": false,
+  "observed_gate_stack_bytes": 176,
+  "nested_irq_stack_measured": false,
+  "hypothetical_drains": true,
+  "ring_descriptors_accessed": false
+}

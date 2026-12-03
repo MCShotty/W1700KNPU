@@ -1,5 +1,14 @@
 # Experimental NPU Components
 
+## Checked Startup Gate
+
+The tx6 checked pair links [cold-ring-gate.c](cold-ring-gate.c) at the
+coordinator's original ring-cache call. This board-specific adapter is
+selected by the firmware source lock. It uses the generic barrier and
+admission routines without changing their wire ABI or drain semantics.
+[Matched probe, queue and gate checks](../../research/checkpoints/2026-12-03-cold-probe/REPORT.md)
+describe the before/after behavior and the remaining hardware gates.
+
 ## Canonical PCIe Tail And INODE Owners
 
 The normal Makefile now builds22 RV32 objects, including `cold-pcie-tail.c/.h`

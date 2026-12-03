@@ -3,6 +3,7 @@
 import argparse
 import json
 from pathlib import Path
+import shutil
 import struct
 import sys
 
@@ -57,6 +58,8 @@ def hook_plan(code, components):
     for site, (name, expected) in CORE5_SITES.items():
         put(site, 'base', name, expected)
     put(0x840053a6, 'base', 'npu_emulation_gdma_copy', '93174500')
+    if 'cold-rings' in components:
+        put(image.COLD_RING_CALL, 'cold-rings', 'w1700k_cold_ring_gate', 'ef10804b', rd=1)
     reset, allocator = composition.reset, composition.allocator
     put(reset.CALL, 'reset', 'npu_emulation_allocator_reset_prepare', reset.PREIMAGES[reset.CALL], rd=1)
     put(reset.SKIP, 'reset', before=reset.PREIMAGES[reset.SKIP], target=0x840052e4)
@@ -95,7 +98,26 @@ def hook_plan(code, components):
     return sorted(hooks.values(), key=lambda row: row['site'])
 
 
-def build(destination, *, firmware_directory=None):
+def build_cold_rings(destination, base):
+    path = destination / 'cold-ring-gate.elf'
+    lld = shutil.which('ld.lld') or ROOT / '.local/npu-barrier/lld/usr/lib/llvm-21/bin/ld.lld'
+    composition.run([shutil.which('clang'), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+                     '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-builtin',
+                     '-fno-stack-protector', '-nostdlib', f'--ld-path={lld}', '-I', ROOT / 'firmware/npu',
+                     ROOT / 'firmware/npu/cold-ring-gate.c', f'-Wl,--just-symbols={base}', '-Wl,--no-relax',
+                     '-Wl,-T,'+str(ROOT / 'tests/npu/cold-ring-gate.ld'), '-o', path])
+    return path
+
+
+def selected_cold_rings(lock):
+    startup = lock.get('checked_npu_startup', 'native-ring-wait')
+    image.require(startup in ('native-ring-wait', 'park-before-rings-v1'), 'unknown-checked-startup')
+    return startup == 'park-before-rings-v1'
+
+
+def build(destination, *, firmware_directory=None, cold_ring_gate=None):
+    if cold_ring_gate is None:
+        cold_ring_gate = selected_cold_rings(json.loads((ROOT / 'firmware/source-lock.json').read_bytes()))
     destination = destination.resolve()
     image.require(any(destination.is_relative_to(ROOT / name) for name in ('.local', '.build')), 'output-outside-build-storage')
     image.require(not destination.exists(), 'output-exists')
@@ -141,6 +163,8 @@ def build(destination, *, firmware_directory=None):
                           'cold-tx': tx_path, 'cold-descriptor': descriptor_path, 'cold-tx-buffer': txbuf_path,
                           'cold-rx-event': rx_event_path, 'cold-txdone': desc10_path,
                           'cold-rx-pcie': rx_pcie_path, 'cold-pcie-tail': tail_path, 'cold-inode': inode_path}
+    if cold_ring_gate:
+        components['cold-rings'] = build_cold_rings(destination, parts['base'])
     layout = composition.memory_layout(components, original_code_bytes=len(original_code), negative_controls=False)
     hooks = hook_plan(original_code, components)
     edits = [dict(site=0x8401b230, before=struct.pack('<I', 58879).hex(),
@@ -167,10 +191,12 @@ def build(destination, *, firmware_directory=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--cold-ring-gate', action='store_const', const=True, default=None,
+                        help='explicitly request the coordinator handoff before selecting a new lock')
     parser.add_argument('--firmware-directory', type=Path,
                         help='Pinned original MT7996 pair directory inside the workspace')
     args = parser.parse_args()
-    path, manifest = build(args.output, firmware_directory=args.firmware_directory)
+    path, manifest = build(args.output, firmware_directory=args.firmware_directory, cold_ring_gate=args.cold_ring_gate)
     print(json.dumps(dict(output=str(path), code=manifest['code'], data=manifest['data'], hooks=len(manifest['hooks']),
                           loader_provisioned=False)))
 

@@ -242,9 +242,21 @@ class Composed(boot.Bootstrap, AllHarts):
         assert self.l2_writes * 4 == L2_BYTES
         assert bytes(self.cpu.mem_read(L2, L2_BYTES)) == bytes(L2_BYTES)
         self.l2_clear_active = False
-        assert self.run(0x8400d1d4, [0x8400f836]) == 0x8400f836
+        gate = getattr(self, 'raw_cold_ring_gate', None)
+        stop = gate[0] if gate else 0x8400f836
+        assert self.run(0x8400d1d4, [stop]) == stop
         footprint = footprints(self)
-        host_publish(self, staggered=False)
+        if gate:
+            registers = (0xa0, 0xa4, 0xb0, 0xb4, 0x180, 0x190)
+            before = [self.get32(0x1ec0d000 + offset) for offset in registers]
+            assert self.run(stop, [gate[1]]) == gate[1]
+            assert self.get32(STATE + 20) == 1 and self.get32(STATE + 52) == 0
+            assert self.get32(SRAM + 0x4708) == self.get32(SRAM + 0x472c) == 0
+            assert self.cpu.reg_read(r.UC_RISCV_REG_MSTATUS) & 8
+            assert [self.get32(0x1ec0d000 + offset) for offset in registers] == before
+            footprint = dict(footprint, host_ring_fixture_used=False, startup_ring_registers=before)
+        else:
+            host_publish(self, staggered=False)
         self.contexts[0] = self.cpu.context_save()
         return footprint
 
