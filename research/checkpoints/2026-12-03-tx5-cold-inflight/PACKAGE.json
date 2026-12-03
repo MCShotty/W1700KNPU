@@ -1,0 +1,57 @@
+{
+  "native": {
+    "archive": "airoha-en7581-mt7996-npu-firmware-20261124_p4-r1.apk",
+    "archive_sha256": "06217781406c5638c65b2ab9b8b55d8721981a5ee94f5ab10ec2c57fd3cec5b8",
+    "bytes": 186431,
+    "components": 31,
+    "exports": {
+      "luci": 5,
+      "openwrt": 103
+    },
+    "extracted": {
+      "en7581_MT7996_npu_data.bin": "870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425",
+      "en7581_MT7996_npu_rv32.bin": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+      "w1700k-npu-pair.json": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37"
+    },
+    "full_image": false,
+    "hardware": false,
+    "installed": false,
+    "missing_data_refused": true,
+    "package": {
+      "arch": "aarch64_cortex-a53",
+      "depends": [
+        "libc"
+      ],
+      "description": "Airoha EN7581+MT7996 NPU firmware",
+      "hashes": "7994f8169f34101d57fbcf5f654ec2e088093ff7",
+      "installed-size": 1228282,
+      "maintainer": "Felix Fietkau <nbd@nbd.name>",
+      "name": "airoha-en7581-mt7996-npu-firmware",
+      "origin": "feeds/base/firmware/linux-firmware",
+      "provides": [
+        "airoha-en7581-mt7996-npu-firmware-any"
+      ],
+      "tags": [
+        "openwrt:section=firmware"
+      ],
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
+      "version": "20261124_p4-r1"
+    },
+    "source_lock": "3231bac8221e5e4735395ba5c212cb4a948c041953d8883b35abf172862c489c"
+  },
+  "solver": {
+    "name": "airoha-en7581-mt7996-npu-firmware",
+    "before": "20261124-r4",
+    "collision": "20261124-r4",
+    "after": "20261124_p4-r1",
+    "arch": "aarch64_cortex-a53",
+    "original_archive": "494809b694c2262f4a66bbd5f1bf0abe41c61ba3df8f2c4150cae7c169eca050",
+    "equal_version_archive": "c5192653c99c3d7c64da659880b83a0c125c68c580baebc714901aa096e6b480",
+    "upgrade_archive": "06217781406c5638c65b2ab9b8b55d8721981a5ee94f5ab10ec2c57fd3cec5b8",
+    "original_manifest": "19e703446b8abeca69ec2b270b0f9965802dccf738498544d09e38c1ecee9d04",
+    "upgraded_manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+    "normal_upgrade_selected": true,
+    "scripts_executed": false,
+    "board_modified": false
+  }
+}

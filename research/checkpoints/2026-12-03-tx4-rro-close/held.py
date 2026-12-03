@@ -102,12 +102,12 @@ class Detach:
     def arm(self,source):
         u=self.u
         need(l.MT==submit.DEV and linux.PROVIDER==l.P,'Mismatched device identity')
-        self.backing=[share(source,u,addr,sz,replace=addr==l.MT) for addr,sz in (
+        self.backing={addr:share(source,u,addr,sz,replace=addr==l.MT) for addr,sz in (
             (l.MT,65536),(submit.DRIVER,4096),(submit.CACHE-4096,8192),(submit.SKB,4096),
             (submit.BODY,0x4000),(linux.k.NODES,65536),(submit.Q,4096),(submit.ENTRIES,0xa000),
             (submit.RING,512*208),(linux.RING,512*24),(linux.ENTRIES,0x5000),(linux.PAGE,514*4096),
             (linux.POOL,4096),(linux.NETDEV,4096),(linux.RESERVED,4096),(submit.DMA,4096),
-            (submit.PHY,4096),(submit.BUS,4096),(submit.HW,4096),(submit.OPS,4096))]
+            (submit.PHY,4096),(submit.BUS,4096),(submit.HW,4096),(submit.OPS,4096))}
         need(l.rd(u,l.MT+26824,8)==l.P and l.rd(u,linux.HOLD,1)==1,'Original radio did not retain this provider')
         l.put(u,l.MT+2272,hc.EP,8);l.put(u,l.P,hc.EP+4096,8)
         l.put(u,l.MT+27248,l.MT+27648,8);l.put(u,l.MT+27648,submit.PHY,8)

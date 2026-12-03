@@ -62,7 +62,7 @@ class Host:
                            (P+1242,1,1),(P+784,LIFE,8),(LIFE+2256,EP,8),(LIFE+2312,OWNER,8),
                            (P+8,REGMAP,8),(P+64,BUF,8),(P+72,DMA,8)]:
             put(u,addr,val,n)
-        self.plan=plan;self.lifecycle=None
+        self.plan=plan;self.lifecycle=None;self.live_wire=None
         self.regs={SERIAL:0,FLAGS:7}
         self.lock=[];self.traffic=Counter();self.order=[];self.failure=None;self.expected=None
         self.peer=None;self.case=None;self.doorbell=0;self.readbacks=0;self.close_calls=Counter();self.sequence=None
@@ -110,7 +110,7 @@ class Host:
         u=self.u
         for r,x in zip(A,args):u.reg_write(r,x)
         u.reg_write(SP,SPTOP);u.reg_write(A[30],END)
-        u.emu_start(self.sym[n][0],END,timeout=8_000_000,count=4_000_000)
+        u.emu_start(self.sym[n][0],END,timeout=120_000_000 if self.live_wire else 8_000_000,count=4_000_000)
         need(u.reg_read(PC)==END and u.reg_read(SP)==SPTOP and not self.lock,'Incomplete ARM call: '+n)
         return s32(u.reg_read(A[0]))
 
@@ -135,7 +135,11 @@ class Host:
                     reply=reply[:20]+fw.pack(w[5]-1)+reply[24:]
             elif len(wire)==256:
                 need(self.expected is not None and wire==self.expected[0],'ARM emitted a different RRO initializer')
-                reply=self.expected[1];self.expected=None
+                reply=self.live_wire(wire) if self.live_wire else self.expected[1]
+                need(reply==self.expected[1],'Live RRO reply differs from the verified initializer')
+                self.expected=None
+            elif self.live_wire:
+                reply=self.live_wire(wire)
             elif w[1]==0:
                 # Early control responses and 17 cold-command echoes model the already-verified cold prefix.
                 need(w[5]==w[16]-1 and 0<=w[5]<4,'Unexpected V2 prefix')
@@ -150,8 +154,9 @@ class Host:
         self.regs[reg]=val
         return 0
 
-    def initialize(self,rows,blob):
+    def initialize(self,rows,blob,*,through=291):
         u=self.u;p=g.words(self.plan);u.mem_write(OWNER,self.plan)
+        need(through in (26,291),'Unrecognized initialization boundary')
         need(self.call('npu_linux_control_init',CTRL,P,*p[6:8])==0,'control init')
         for i in range(4):
             result=self.call('npu_linux_control_exchange',CTRL,i)
@@ -184,7 +189,8 @@ class Host:
             self.expected=cache
             result=self.call('npu_linux_control_rro_exchange',CTRL,m,t)
             need(result==0 and rd(u,t)==seq and self.expected is None,'ARM RRO exchange failed at '+str(seq))
-        need(self.traffic=={80:21,256:270},'Incomplete host initialization')
+            if seq==through:break
+        need(seq==through and self.traffic=={80:21,256:through-21},'Incomplete host initialization')
 
     def save(self):
         need(rd(self.u,self.retained,8)==rd(self.u,self.retained+8,8)==self.retained,'Retained list not initially empty')

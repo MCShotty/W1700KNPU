@@ -1,0 +1,318 @@
+[
+  {
+    "entry": "attached-close",
+    "transport": "normal",
+    "token": 8194,
+    "token_still_owned": false,
+    "unmaps": [
+      [
+        42467456,
+        4096
+      ]
+    ],
+    "polls": 5,
+    "reports": 1,
+    "rx_acks": [
+      0
+    ],
+    "posted_pages": 512,
+    "mmio_reads_after_doorbell": 1,
+    "doorbells": 1,
+    "provider_unlinked": false,
+    "irq_disables": [],
+    "device": {
+      "suspended_pc": "0x840444da",
+      "copied_pc": "0x840444da",
+      "opcode": "33755500",
+      "status_reads": [
+        0,
+        8
+      ],
+      "transfer": [
+        2264934528,
+        2267021312,
+        24
+      ],
+      "bytes": 24,
+      "observations": [
+        {
+          "stage": "submitted",
+          "linux_poll": 0,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "after-close",
+          "linux_poll": 0,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "copied-before-descriptor",
+          "linux_poll": 0,
+          "payload_visible": true,
+          "descriptor_ready": false,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "published",
+          "linux_poll": null,
+          "payload_visible": true,
+          "descriptor_ready": true,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "e80e2829a45c9d698f217b1788ae12bc2b730fc7a648726349bcf724dbb3818b"
+        }
+      ],
+      "close_errno": 0,
+      "firmware_buffer_returns": 1,
+      "actual_worker_context_unchanged": true,
+      "modeled_completion": true
+    },
+    "cold_broker_restored": true,
+    "real_linux_posted_pages": true,
+    "hardware": false,
+    "source_lock": "3231bac8221e5e4735395ba5c212cb4a948c041953d8883b35abf172862c489c",
+    "manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+    "publication": "eee473ceff563e48f4f6ce37b578b6cfa544bfb857ab91f353f48c07c0fb3788"
+  },
+  {
+    "entry": "attached-close",
+    "transport": "reply-lost",
+    "token": 8194,
+    "token_still_owned": false,
+    "unmaps": [
+      [
+        42467456,
+        4096
+      ]
+    ],
+    "polls": 5,
+    "reports": 1,
+    "rx_acks": [
+      0
+    ],
+    "posted_pages": 512,
+    "mmio_reads_after_doorbell": 0,
+    "doorbells": 1,
+    "provider_unlinked": false,
+    "irq_disables": [],
+    "device": {
+      "suspended_pc": "0x840444da",
+      "copied_pc": "0x840444da",
+      "opcode": "33755500",
+      "status_reads": [
+        0,
+        8
+      ],
+      "transfer": [
+        2264934528,
+        2267021312,
+        24
+      ],
+      "bytes": 24,
+      "observations": [
+        {
+          "stage": "submitted",
+          "linux_poll": 0,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "after-close",
+          "linux_poll": 0,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "copied-before-descriptor",
+          "linux_poll": 0,
+          "payload_visible": true,
+          "descriptor_ready": false,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "published",
+          "linux_poll": null,
+          "payload_visible": true,
+          "descriptor_ready": true,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "e80e2829a45c9d698f217b1788ae12bc2b730fc7a648726349bcf724dbb3818b"
+        }
+      ],
+      "close_errno": -5,
+      "firmware_buffer_returns": 1,
+      "actual_worker_context_unchanged": true,
+      "modeled_completion": true
+    },
+    "cold_broker_restored": true,
+    "real_linux_posted_pages": true,
+    "hardware": false,
+    "source_lock": "3231bac8221e5e4735395ba5c212cb4a948c041953d8883b35abf172862c489c",
+    "manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+    "publication": "eee473ceff563e48f4f6ce37b578b6cfa544bfb857ab91f353f48c07c0fb3788"
+  },
+  {
+    "entry": "unregister",
+    "transport": "normal",
+    "token": 8194,
+    "token_still_owned": true,
+    "unmaps": [],
+    "polls": 1,
+    "reports": 0,
+    "rx_acks": [],
+    "posted_pages": 511,
+    "mmio_reads_after_doorbell": 1,
+    "doorbells": 1,
+    "provider_unlinked": true,
+    "irq_disables": [
+      "disable-irq-70",
+      "disable-irq-71"
+    ],
+    "device": {
+      "suspended_pc": "0x840444da",
+      "copied_pc": "0x840444da",
+      "opcode": "33755500",
+      "status_reads": [
+        0,
+        8
+      ],
+      "transfer": [
+        2264934528,
+        2267021312,
+        24
+      ],
+      "bytes": 24,
+      "observations": [
+        {
+          "stage": "submitted",
+          "linux_poll": 0,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "after-close",
+          "linux_poll": null,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "copied-before-descriptor",
+          "linux_poll": null,
+          "payload_visible": true,
+          "descriptor_ready": false,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "published",
+          "linux_poll": null,
+          "payload_visible": true,
+          "descriptor_ready": true,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "e80e2829a45c9d698f217b1788ae12bc2b730fc7a648726349bcf724dbb3818b"
+        }
+      ],
+      "close_errno": 0,
+      "firmware_buffer_returns": 1,
+      "actual_worker_context_unchanged": true,
+      "modeled_completion": true
+    },
+    "cold_broker_restored": true,
+    "real_linux_posted_pages": true,
+    "hardware": false,
+    "source_lock": "3231bac8221e5e4735395ba5c212cb4a948c041953d8883b35abf172862c489c",
+    "manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+    "publication": "eee473ceff563e48f4f6ce37b578b6cfa544bfb857ab91f353f48c07c0fb3788"
+  },
+  {
+    "entry": "unregister",
+    "transport": "reply-lost",
+    "token": 8194,
+    "token_still_owned": true,
+    "unmaps": [],
+    "polls": 1,
+    "reports": 0,
+    "rx_acks": [],
+    "posted_pages": 511,
+    "mmio_reads_after_doorbell": 0,
+    "doorbells": 1,
+    "provider_unlinked": true,
+    "irq_disables": [
+      "disable-irq-70",
+      "disable-irq-71"
+    ],
+    "device": {
+      "suspended_pc": "0x840444da",
+      "copied_pc": "0x840444da",
+      "opcode": "33755500",
+      "status_reads": [
+        0,
+        8
+      ],
+      "transfer": [
+        2264934528,
+        2267021312,
+        24
+      ],
+      "bytes": 24,
+      "observations": [
+        {
+          "stage": "submitted",
+          "linux_poll": 0,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "after-close",
+          "linux_poll": null,
+          "payload_visible": false,
+          "descriptor_ready": false,
+          "page": "e43f64fe27cf45867e678b92cab5264f23e768e2f02cbafb5c0465119587a1a5",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "copied-before-descriptor",
+          "linux_poll": null,
+          "payload_visible": true,
+          "descriptor_ready": false,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "45d3198bb342bedf18d59fcd2c0da07fff0e732b07deab060f92a725b203a477"
+        },
+        {
+          "stage": "published",
+          "linux_poll": null,
+          "payload_visible": true,
+          "descriptor_ready": true,
+          "page": "f644428cfa88b7e3b1e8e3e3255b5b5b5fd69f40d664efa4cfa62bd57411ded1",
+          "descriptor": "e80e2829a45c9d698f217b1788ae12bc2b730fc7a648726349bcf724dbb3818b"
+        }
+      ],
+      "close_errno": -5,
+      "firmware_buffer_returns": 1,
+      "actual_worker_context_unchanged": true,
+      "modeled_completion": true
+    },
+    "cold_broker_restored": true,
+    "real_linux_posted_pages": true,
+    "hardware": false,
+    "source_lock": "3231bac8221e5e4735395ba5c212cb4a948c041953d8883b35abf172862c489c",
+    "manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+    "publication": "eee473ceff563e48f4f6ce37b578b6cfa544bfb857ab91f353f48c07c0fb3788"
+  }
+]

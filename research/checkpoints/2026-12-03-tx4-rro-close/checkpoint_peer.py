@@ -45,12 +45,14 @@ def live():
 
 class Firmware:
     """Restore a byte-attested broker, not a cold boot or a physical DMA engine."""
-    def __init__(self, plan, broker):
+    def __init__(self, plan, broker, *, publication=None):
         self.u = u = Uc(UC_ARCH_RISCV, UC_MODE_RISCV32)
         proof = json.loads(g.j.checked(g.j.RET/'RESET.json', g.j.RESET))
-        manifest = json.loads(g.j.checked(BASE/'manifest.json', proof['selected_manifest']))
-        code = g.j.checked(g.PUBLISHED/'CODE-copied.bin', proof['published']['CODE-copied.bin'])
-        data = g.j.checked(g.PUBLISHED/'DATA-published.bin', proof['published']['DATA-published.bin'])
+        pair,pub,manifest_pin,pins=publication or (BASE,g.PUBLISHED,proof['selected_manifest'],proof['published'])
+        manifest = json.loads(g.j.checked(pair/'manifest.json', manifest_pin))
+        code = g.j.checked(pub/'CODE-copied.bin', pins['CODE-copied.bin'])
+        data = g.j.checked(pub/'DATA-published.bin', pins['DATA-published.bin'])
+        g.need(sha(code)==manifest['code']['sha256'],'Published CODE does not match the selected pair')
         prev = json.loads(g.j.checked(g.COLD/'current-pair-a/logical/checked-pair/manifest.json',
                           '9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6'))
         secs = [s for s in manifest['sections'] if s['component'] == 'rro-wire']
@@ -62,7 +64,7 @@ class Firmware:
             g.need(sha(bytes(u.mem_read(s['start'], s['end']-s['start']))) == s['sha256'],
                    'Published RRO section differs from linked bytes')
         self.execs = [(s['start'],s['end']) for s in secs if s['flags'] & 4]
-        symfile=BASE/'components/rro-wire.elf'
+        symfile=pair/'components/rro-wire.elf'
         g.j.checked(symfile,'58104f6d3ec2b92a3e8e345d7f3373467cf9350ea3672790061bd3f011e85c79')
         with symfile.open('rb') as f:
             e=ELFFile(f)

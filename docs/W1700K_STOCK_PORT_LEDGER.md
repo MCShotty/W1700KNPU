@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Versioned NPU Bundle And In-Flight CLOSE
+
+[TX5p1 evidence](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md):
+lock `3231bac8`. The native solver now upgrades the checked package to
+`20261124_p4-r1`. The cold Linux-to-RV32 path reached first publication
+at sequence 26 without restoring a broker. Four separate warm in-flight
+cases observed payload before descriptor readiness. Attached Linux returned
+one 4,096-byte mapping; unregister retained it. No physical drains or FIT.
+
 ## 2026-12-03 - Preserve The Result Of An Unacknowledged RRO CLOSE
 
 Promoted Linux provider fix `ded86e7e` as `r38721-merged-e5a5b349ed-tx5`.

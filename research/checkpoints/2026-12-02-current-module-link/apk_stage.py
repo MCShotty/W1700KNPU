@@ -105,10 +105,10 @@ def new_work(root, name):
     return work
 
 
-def verify_firmware_archive(build, work, archive, expected, dest):
+def verify_firmware_archive(build, work, archive, expected, dest, *, version='20261124-r4'):
     meta = apk_metadata(archive)
     require(meta['info']['name'] == FIRMWARE and meta['info']['arch'] == 'aarch64_cortex-a53' and
-            meta['info']['version'] == '20261124-r4' and meta['info']['depends'] == ['libc'],
+            meta['info']['version'] == version and meta['info']['depends'] == ['libc'],
             'Wrong firmware package identity or dependency')
     extract(build, work, archive, dest)
     fwroot = path_under(dest, 'lib/firmware/airoha', directory=True)

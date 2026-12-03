@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX5P1 Package And Ownership
+
+Selected `r38721-merged-e5a5b349ed-tx5p1`, lock `3231bac8`, kernel
+6.18.64. [Source cohort and boundaries](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md).
+The package upgrades normally. Cold first publication and a distinct
+warm in-flight teardown matrix passed; neither qualifies physical reuse.
+
 ## 2026-12-03 - TX5 Correlated RRO CLOSE
 
 Selected source `ded86e7e`, Linux 6.18.64, revision `r38721-merged-e5a5b349ed-tx5`.

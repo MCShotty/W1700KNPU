@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261203-e5a5-tx5",
+  "build_directory": ".build/openwrt-ubi2-20261203-e5a5-tx5p1",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "checked_npu_pair": {
     "code": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
@@ -347,7 +347,7 @@
       {
         "mode": "0o644",
         "path": "package/firmware/linux-firmware/airoha.mk",
-        "sha256": "08a315f156ae91df61e8fcf50a2129553eec4178a06241b646217818ae2c777f"
+        "sha256": "dd5064cac467eaabbbf6b6593784aa208d242cf4d9087e3ae2fb9f1f7f66e224"
       },
       {
         "mode": "0o644",
@@ -807,14 +807,14 @@
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "06458d2f65e83ecf5a6ac2a70a3aacb363b9ac8b650d83b79bcd906f10a28338"
+        "sha256": "dde40b79086ba7ff5dd1c959e231fa0c9dc3baa0b54c75c70d26f0ea7a696cfe"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261203-e5a5b349-checked-npu-tx5",
+  "snapshot": "ubi2-20261203-e5a5b349-checked-npu-tx5p1",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"
