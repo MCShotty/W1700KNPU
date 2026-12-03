@@ -75,6 +75,24 @@ for the second topic; neither topic ref changed. No merge, branch deletion
 or forced update was necessary. The official profile and its checksum list still agree on
 `db9d2bcf` for r38668; it is not a newly built project image.
 
+**Recheck at project `c2441c03`.** Fresh Git refs still give 0 official-only
+and 32 carrier-only commits. The clean-index replay gives OpenWrt tree
+`7a0c80e3` and LuCI tree `91b6b066` before our overlays. All 102 OpenWrt
+exports, five LuCI exports, 31 installed NPU components and the board
+configuration match the prepared tx4 tree. Ten package Makefiles and LuCI
+assets had been recorded as executable in project Git although the lock
+and prepared files say 0644. Only their repository modes changed. The
+export verifier now rejects this drift without writing to upstream Git
+object stores. Neither the firmware version nor the checked pair changed.
+
+GitHub advertised three heads. Local/remote main matched; the two topics
+had 0 incoming commits (231 and 225 behind respectively), both merge
+patches above still matched byte-for-byte, and there were 0 open PRs.
+All six detached build worktrees were clean and their tips were ancestors
+of main after restoring the scratch mount. No merge or deletion was needed.
+The [terminal receipts](../research/checkpoints/2026-12-03-tx4-world/TERMINAL.json)
+separate source sync from a successful image build.
+
 ## September 2026 record
 
 Status: source merge, complete image build and offline image verification pass.

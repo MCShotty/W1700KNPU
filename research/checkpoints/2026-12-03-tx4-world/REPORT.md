@@ -73,3 +73,19 @@ validates the package/module inspector but is never credited to tx4.
 Only `dispatch/world.json` after the actual world, full FIT/APK/module
 readback and linked-radio replay qualifies the new image. Neither a
 successful package build nor a running service qualifies the board.
+
+## Terminal outcome
+
+The [terminal readback](TERMINAL.json) supersedes the start notice. Attempt
+A wrote `dispatch/failure.json` at 06:09 UTC on December 3: the backing
+reserve check stopped the world during host ccache compilation. Its core
+and download receipts have the same lock and invocation as the launch.
+There is no `dispatch/world.json` or qualified tx4 FIT. The failure is not
+evidence of a compiler error or an unbootable image. Preserve this attempt;
+measure both backing volumes before admitting a new one.
+
+The separate predecessor raw replay stopped at the same guard at 06:10 UTC.
+Profiles 0 and 1 each have an independent verifier receipt; profile 2 does
+not. The directed tx4 RRO activation attempt B failed a Windows volume
+query before admission and produced no activation evidence. None of these
+outcomes establishes physical retirement. Nothing was flashed.

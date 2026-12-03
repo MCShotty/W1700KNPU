@@ -73,5 +73,10 @@ marker later, use [frontier.py](frontier.py) with the run, profile, full
 input pin, and `--progress SEQUENCE MARKER_SHA256`. Do not restart a job
 because an observation timed out.
 
+[Terminal readback](../2026-12-03-tx4-world/TERMINAL.json): profiles 0 and
+1 each verified 6,421 RPCs and 38 whole-pool checks on lock `e4e47ec3`.
+The backing-volume guard stopped the run before profile 2 qualified. This
+was the predecessor's run, not a full tx4 replay or a hardware observation.
+
 The independent [r38721 world compilation](../2026-12-03-selected-world/REPORT.md)
 uses its own fresh kernel, radio, userspace and NPU artifacts.

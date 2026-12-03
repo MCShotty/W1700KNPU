@@ -16,17 +16,20 @@ The tx4 build tools are frozen at linked project `8736683a`; its firmware
 inputs are identical to `4ee6901b` (lock `b29287ee`). See the
 [tx4 build report](research/checkpoints/2026-12-03-tx4-world/REPORT.md)
 and [upstream/PR diff](docs/NONOC_MERGE.md). The tx1 world and tx3 waiter
-both failed; tx3 never started. Do not restart them. The selected tx4
-compiler requires the corrected 163-file public cache, the checked tx4
-pair and its own qualified systemd unit. Check its live state and terminal
-receipt before starting anything. No board access or flashing.
+both failed; tx3 never started. Tx4 world A also stopped at the storage
+reserve. The [terminal readback](research/checkpoints/2026-12-03-tx4-world/TERMINAL.json)
+supersedes its start notice. Preserve all attempts; do not wait on or
+relaunch them. A new run needs measured headroom, the verified 163-file
+cache and its own output. If linked worktrees appear prunable after a WSL
+restart, verify and mount their C-backed scratch disk before touching Git
+worktree metadata. No board access or flashing.
 
 ## Selected TX4 Source
 
 Use lock `b29287ee`, revision `r38721-merged-e5a5b349ed-tx4`.
 The prepared source is under the linked project
-`.local/npu-build-scratch/native-c2/dec03-e5a5-tx4` at commit `4ee6901b`,
-in `.build/openwrt-ubi2-20261203-e5a5-tx4`. Run the build tools from
+`.local/npu-build-scratch/native-c2/dec03-e5a5-tx4` (prepared at `4ee6901b`,
+frozen at `8736683a`), in `.build/openwrt-ubi2-20261203-e5a5-tx4`. Run the build tools from
 that linked project; the ordinary WSL checkout owns GitHub main.
 Use the [native APK receipt](research/checkpoints/2026-12-03-npu-txdone-return/PACKAGE.json)
 and [published reset receipt](research/checkpoints/2026-12-03-npu-txdone-return/RESET.json).

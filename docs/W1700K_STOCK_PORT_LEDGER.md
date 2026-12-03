@@ -1,5 +1,27 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Rechecked Upstream And Closed The Build Status
+
+[Source and project diff](NONOC_MERGE.md): official `8f4c921a` is an
+ancestor of ubi2 `e5a5b349` (0/32). Five feeds and the builder match.
+Both GitHub topic patches match their original merges; no open PRs or
+incoming topic commits. Restoring the verified scratch mount exposed all
+six clean, already-contained detached worktrees. None was pruned.
+
+Ten non-executable package/UI files in the prepared tree had executable
+bits in project Git. Aligned the Git modes with the lock; no file content,
+firmware pin or board configuration changed. The export verifier now
+checks modes and uses a private object store. Both clean-index patch
+replays passed, as did all 107 exports, 31 component installations and
+311 host tests. The upstream allocator passed its eight isolated checks;
+the selected Wi-Fi service still does not register its four methods.
+
+[Terminal receipts](../research/checkpoints/2026-12-03-tx4-world/TERMINAL.json):
+tx4 world A and the older full raw run ended at the storage reserve.
+Only predecessor raw profiles 0 and 1 have independent readbacks.
+Directed tx4 RRO activation B failed admission; no new production CLOSE,
+physical retirement, world FIT, board access or flash was established.
+
 ## 2026-12-03 - Qualified TXFREE Ownership Across V2 STOP
 
 [Four cases](../research/checkpoints/2026-12-03-tx4-stop-ownership/REPORT.md)

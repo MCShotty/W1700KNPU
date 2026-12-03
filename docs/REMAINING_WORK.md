@@ -13,11 +13,14 @@ separate gates; keep the board disconnected.
 
 ## Current Build Gate
 
-Use the [tx4 compiler report](../research/checkpoints/2026-12-03-tx4-world/REPORT.md)
-for the selected full world and its postflight; tx1 failed and tx3 was
-withheld. Do not relaunch either predecessor. Upstream and both GitHub PRs
-are already integrated. The shared Wi-Fi MAC allocation caller migration
-and physical NPU/real-client checks below remain open.
+Tx4 world A [stopped at the storage reserve](../research/checkpoints/2026-12-03-tx4-world/TERMINAL.json).
+Measure backing-volume headroom before admitting a fresh attempt; retain
+the existing logs, limits and frozen inputs. The predecessor raw replay
+verified profiles 0 and 1, not 2; none qualifies tx4. The directed tx4
+RRO activation attempt B did not pass admission. No build or replay is
+waiting on a merge: official main, the board fork, all five feeds and both
+GitHub PRs are integrated. Shared Wi-Fi MAC allocation, a complete tx4
+FIT and physical NPU/real-client acceptance are still open.
 
 ## Selected TX4
 

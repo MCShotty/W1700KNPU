@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX4 Sync And Build Outcome
+
+[Upstream and PR diff](NONOC_MERGE.md): source lock `b29287ee` is current.
+The export replay covers all 107 locked OpenWrt/LuCI files and 31 NPU
+component installs. Ten executable bits were corrected in project Git;
+the prepared firmware inputs did not change. The [terminal readback](../research/checkpoints/2026-12-03-tx4-world/TERMINAL.json)
+supersedes the build start: no full tx4 FIT. Predecessor raw profiles 0
+and 1 verified, not 2. The directed tx4 RRO activation B was not admitted.
+Keep the board disconnected and preserve the original attempts.
+
 ## 2026-12-03 - TX4 Pending And In-Flight STOP
 
 [Joint guest and Linux readback](../research/checkpoints/2026-12-03-tx4-stop-ownership/OWNERSHIP.json):

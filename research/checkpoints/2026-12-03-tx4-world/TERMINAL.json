@@ -1,0 +1,49 @@
+{
+  "tx4_world": {
+    "attempt": "world-a",
+    "invocation": "3ccce5521f084905a42cd4083ead0aa0",
+    "source_lock_sha256": "b29287ee0a47d1eda74f60d920bf223fdc90768e3194945db0b327b1ae581c8b",
+    "completed_stages": [
+      "core",
+      "download"
+    ],
+    "failed_stage": "world",
+    "error": "ValueError('Insufficient backing reserve')",
+    "failure_receipt_sha256": "620f095beecc0b7e0a60d34f859a64a327169db19d78f345579e24ed2f684e15",
+    "verified_world": false
+  },
+  "predecessor_raw": {
+    "attempt": "full-raw-a",
+    "invocation": "8128b7c808444682a34f85ddb3b3901c",
+    "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+    "verified": [
+      {
+        "profile": 0,
+        "rpcs": 6421,
+        "whole_pool_checks": 38,
+        "terminal_sequence": 6442,
+        "verifier_sha256": "58d1f09e620342875784b021476a70262cdb59fd6817e932a2ab3f44684abb60"
+      },
+      {
+        "profile": 1,
+        "rpcs": 6421,
+        "whole_pool_checks": 38,
+        "terminal_sequence": 6442,
+        "verifier_sha256": "18c3616e35ea1938c4d12790c76615138395047039d42b4e76219e6d6926ff1e"
+      }
+    ],
+    "unverified_profiles": [
+      2
+    ],
+    "error": "ValueError('Insufficient backing reserve')",
+    "failure_receipt_sha256": "c10e283c20be5dc17b9f82395a9d9c866c2dd2f0f8c0886e4fa469c68b3c8d0e"
+  },
+  "tx4_rro_activation": {
+    "attempt": "activation-b",
+    "admitted": false,
+    "error": "Windows-backing-volume-query-failed",
+    "log_sha256": "80aa438af8fa59a1ca7be9de52b7a7af3de94ff60cd45d673b600a71bb0fcec0",
+    "verified_activation": false
+  },
+  "hardware_observed": false
+}

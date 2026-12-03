@@ -8,9 +8,9 @@ The original mapping is returned once when capacity becomes available.
 [What failed on tx3 and how tx4 was tested](research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md).
 The native [NPU APK](research/checkpoints/2026-12-03-npu-txdone-return/PACKAGE.json)
 and [Linux-to-firmware startup](research/checkpoints/2026-12-03-npu-txdone-return/RESET.json)
-are verified offline. The [full tx4 build](research/checkpoints/2026-12-03-tx4-world/WORLD-START.json)
-passed its core and download stages and entered `make world`. There is no
-qualified tx4 FIT or board boot at this checkpoint.
+are verified offline. The [full tx4 build](research/checkpoints/2026-12-03-tx4-world/TERMINAL.json)
+passed its core and download stages, then stopped at the storage-reserve
+guard during `make world`. There is no qualified tx4 FIT or board boot.
 The [upstream and topic-branch diff](docs/NONOC_MERGE.md) distinguishes
 the official shipped W1700K snapshot from the newer source we build, and
 identifies the shared Wi-Fi MAC allocator integration that is still missing.
