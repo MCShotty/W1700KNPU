@@ -1,0 +1,39 @@
+{
+  "unit": "w1700k-tx1-world-b.service",
+  "invocation": "2d8377a9cb5142898400d2c72d284cdf",
+  "source_lock_sha256": "274a8623522a185e183edc1768920bacf718e8af423c93f9d760696bd15b4df7",
+  "project_commit": "8c9ad0891c27429b9e57bbdbf4362b6ed7fb667e",
+  "launch_sha256": "2160f09010e5c0207f6f7811245ff70fb80c124a63771614e57aae73e5ee565f",
+  "source_inventory": {
+    "format": "w1700k-tree-jsonl-v1",
+    "entries": 40607,
+    "sha256": "85b09a0b41b01b0eacc2224331c5d27bab8e47e5084aac52d33a250e03a9bb01"
+  },
+  "core_done_sha256": "9e622ff98f4273be8efd941c5a55dd649429bc684bd18e605ba5f522d055c560",
+  "core_members": 26,
+  "core_sha256": "1cf89834941b57d1e8725b94924762c77c2a8ffc49394f6d0de730c6bd58304d",
+  "make": {
+    "cmake": {
+      "HOST-CMD": "bash ./configure --parallel=1",
+      "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx1/staging_dir/host/bin/ninja  -j1",
+      "HOST-FIRST": "Makefile"
+    },
+    "flex": {
+      "HOST-CMD": "bash ./configure",
+      "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx1/staging_dir/host/bin/ninja  -j1",
+      "HOST-FIRST": "Makefile"
+    },
+    "package_prereq": "passed"
+  },
+  "archive_roster": "48be2b9180b2f34f9e5aa919f103310701a8b015a679f5734eae53267ab7bcab",
+  "cache": "c466a81dac42c7198cccd97f12f4ff3ec7c1b6595dfceaf4b7f2b6edf6bf2629",
+  "hosts_reused": false,
+  "targets_reused": false,
+  "max_bytes": 1610612736,
+  "swap_max": 0,
+  "allowed_cpu": "0",
+  "download_prereq_passed": true,
+  "flock_built_inside_world": true,
+  "full_world": false,
+  "hardware": false
+}

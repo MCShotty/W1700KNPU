@@ -1,5 +1,12 @@
 # tx1 offline world
 
+[Attempt B](WORLD-START.json) runs from frozen project `8c9ad089` as
+`w1700k-tx1-world-b.service`, invocation `2d8377a9`, with one permitted
+CPU and no swap. Independent readback matched all 26 core objects, the
+archive and scoped make settings. The build passed actual package
+prerequisites and compiled its own host flock; this is not a finished
+FIT. Check `dec03-e5a5-tx1-audit/world-b/dispatch` for terminal evidence.
+
 Parent r38721 world A stopped at its own 1536 MiB no-swap cgroup cap on
 December 2 at 23:26:50 UTC. Its invocation, journal result, last build
 phase and the new probe are recorded in [WORLD-PROBE.json](WORLD-PROBE.json).

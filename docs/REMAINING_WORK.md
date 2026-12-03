@@ -7,6 +7,9 @@
    predecessor Kbuild; they are not the successor's world. Parent world A
    was OOM-killed in host CMake bootstrap. Keep its logs and partial files
    separate from newer output.
+   Monitor [attempt B](../research/checkpoints/2026-12-03-host-tx/WORLD-START.json)
+   (`2d8377a9`); its RV32 core, real package prerequisites and host flock
+   passed. Neither attempt A nor a progress marker is a finished image.
 2. The host TX owner, five-slot margin, single-span width and publication
    ordering have offline coverage. Still prove the downstream WFDMA/PPE
    consumer, TXFREE/token/SKB reclamation and physical DMA retirement.

@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - tx1 Compiler And Raw Handles
+
+Use [tx1 world B](../research/checkpoints/2026-12-03-host-tx/WORLD-START.json),
+not either failed world A. Its linked project is frozen at `8c9ad089`,
+its launch digest is `2160f090`, and its core has independently verified.
+The independent raw worker `8128b7c8` still belongs to parent `e4e47ec3`;
+its [verified checkpoint 168](../research/checkpoints/2026-12-03-host-tx/WORLD-PROBE.json)
+does not qualify a complete profile, finished tx1 image or hardware.
+
 ## 2026-12-03 - Selected Host TX Integration
 
 Use lock `274a8623` and [the tx1 qualification](../research/checkpoints/2026-12-03-host-tx/REPORT.md).

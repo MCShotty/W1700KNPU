@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - tx1 World B Passed The Prerequisite Gate
+
+Frozen tx1 source `8c9ad089`, lock `274a8623`. Parent world A was
+OOM-killed in unbounded host Ninja. First tx1 attempt A stopped at
+recursive package checks; the corrected build-only include leaves the
+real package makefile first and caps only CMake's bootstrap. Attempt B
+(`2d8377a9`, launch `2160f090`) passed the aggregate prerequisites and
+compiled its own host flock. Independent readback matched all 26 core
+members and archive `1cf89834`. The 294 repository tests and eight world
+fixture tests passed. The failed radio preparation's disposable 331 files
+and two links were verified against the successful copy before removing
+40.35 MiB from scratch; its diagnostic log remains. The parent runtime
+checkpoint verified 147 RPCs and ten whole-pool checks. Neither a full
+image, complete reset matrix nor physical retirement is claimed.
+[Build evidence and handles](../research/checkpoints/2026-12-03-host-tx/WORLD.md).
+
 ## 2026-12-03 - Host TX Publication On Current Non-OC Source
 
 Revision `r38721-merged-e5a5b349ed-tx1`, lock `274a8623`. Rechecked eight

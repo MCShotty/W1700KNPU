@@ -9,6 +9,8 @@ and publishes descriptors with device-visible ordering. Three AArch64 radio
 modules linked; the checked RV32 consumer accepted descriptors produced
 by that exact host module under emulation. There is no verified project
 FIT or board boot for this revision. [Diff, tests and limitations](research/checkpoints/2026-12-03-host-tx/REPORT.md).
+The [fresh tx1 world](research/checkpoints/2026-12-03-host-tx/WORLD.md)
+passed package prerequisites and independently reproduced the RV32 core.
 
 ## Preceding r38721 Source
 

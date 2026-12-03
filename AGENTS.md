@@ -10,6 +10,11 @@ The parent world A stopped at its cgroup memory limit during CMake's Ninja
 bootstrap; never resume it as tx1 or treat its staging directory as a FIT.
 The separate serial raw firmware job owns the parent lock; leave its inputs
 alone. Do not connect or flash the board for a source-only qualification.
+Check the [tx1 world receipt](research/checkpoints/2026-12-03-host-tx/WORLD-START.json):
+unit `w1700k-tx1-world-b.service`, invocation `2d8377a9`, private output
+`dec03-e5a5-tx1-audit/world-b`. Keep the linked source at `8c9ad089`
+fixed. Do not relaunch the parent or tx1 attempt A. Only the terminal
+`dispatch/world.json` qualifies its FIT; do not flash an intermediate file.
 
 ## Preceding UBI2 Source
 
