@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Restore-Verified Disk Cleanup
+
+[Cleanup and restoration map](maintenance/cleanup-20261203/REPORT.md).
+Retired 11,728 exact public vendor-cache duplicates from four terminal
+builds. The selected firmware, all four FIT hashes and all 2,932 keeper
+hashes were rechecked. With already-packed Git objects and APT caches,
+Ubuntu released 5.99 GiB; D: still measured 12.09 GiB free after trim.
+This changes storage, not firmware qualification. No flash or router access.
+The subsequent attended compaction obtained an exclusive offline handle.
+After restoring the working mounts, D: measured 17.52 GiB free, a settled
+gain of 5.43 GiB. Both scratch markers, the worktree, refs and all four
+image digests matched after restart. No persistent WSL setting changed.
+
 ## 2026-12-03 - Sync Official r38726 And Recheck Project Merges
 
 [Selected export and receipts](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md):
