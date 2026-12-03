@@ -3,6 +3,13 @@
 ## Selected TX4 Source
 
 Use lock `b29287ee`, revision `r38721-merged-e5a5b349ed-tx4`.
+The prepared source is under the linked project
+`.local/npu-build-scratch/native-c2/dec03-e5a5-tx4` at commit `4ee6901b`,
+in `.build/openwrt-ubi2-20261203-e5a5-tx4`. Run the build tools from
+that linked project; the ordinary WSL checkout owns GitHub main.
+Use the [native APK receipt](research/checkpoints/2026-12-03-npu-txdone-return/PACKAGE.json)
+and [published reset receipt](research/checkpoints/2026-12-03-npu-txdone-return/RESET.json).
+The latter ends with all eight harts parked; it is not a full reset workload.
 [TXFREE firmware, Linux return and build evidence](research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md).
 The source lock pins both raw firmware hashes. Do not substitute a
 reconstructed or earlier pair for the selected one. The tx1, tx3 and

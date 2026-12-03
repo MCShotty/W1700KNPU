@@ -1,0 +1,15 @@
+{
+  "source_commit": "4ee6901b31a66dcb4812bd18b1d43ca6a6c2fb80",
+  "source_lock": "b29287ee0a47d1eda74f60d920bf223fdc90768e3194945db0b327b1ae581c8b",
+  "config_sha256": "d41b2e3ef05be05f11b0bba8f0b2d09f760d02bed18fb80128d387eac611401b",
+  "refs": {
+    "openwrt": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+    "luci": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+    "packages": "0173baa15f9e3c38170590dd6a6ce15d25da8926",
+    "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+    "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+    "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+  },
+  "prepared": true,
+  "full_world": false
+}

@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX4 Package And Startup
+
+The selected source and checkout are unchanged at lock `b29287ee`.
+Use [the APK readback](../research/checkpoints/2026-12-03-npu-txdone-return/PACKAGE.json)
+and [initial raw startup](../research/checkpoints/2026-12-03-npu-txdone-return/RESET.json).
+A parked eight-hart guest is not a booted or recovered physical board.
+
 ## 2026-12-03 - TX4 Is The Selected Source
 
 Use [tx4 return-path qualification](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md),

@@ -6,7 +6,9 @@
 when either the firmware's private queue or Linux's receive ring is full.
 The original mapping is returned once when capacity becomes available.
 [What failed on tx3 and how tx4 was tested](research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md).
-This is verified offline. There is no qualified tx4 FIT or board boot.
+The native [NPU APK](research/checkpoints/2026-12-03-npu-txdone-return/PACKAGE.json)
+and [Linux-to-firmware startup](research/checkpoints/2026-12-03-npu-txdone-return/RESET.json)
+are verified offline. There is no qualified tx4 FIT or board boot.
 
 ## Preceding TX3 Source
 

@@ -1,0 +1,32 @@
+{
+  "actual_c_publication": true,
+  "boot_receipt_sha256": "f28f532cfc8beee40f7ffa099d87bfb7ef08a09fdb1d906650de79467ea3d608",
+  "cases": 60,
+  "full_cold_reset_matrix": false,
+  "loader_receipt_sha256": "3dfa60d4a8cda49b005c4ff78a6628f2a3d821b32977729451fa4423f0d5a110",
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "physical_boot": false,
+  "post_load_injection": false,
+  "provider_source": "44a71bbe0bbcc6cd5fbb2c412ef746f53a5475a95b8ab789060045ec425b6f66",
+  "published": {
+    "CODE-copied.bin": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+    "DATA-published.bin": "17ab0ec9faac8ab31de85feb8f76936d879cf18c678a4380344705edd031852d"
+  },
+  "rejected_loader_controls": 8,
+  "sanitizers": [
+    "address",
+    "undefined",
+    "leak"
+  ],
+  "selected_manifest": "19e703446b8abeca69ec2b270b0f9965802dccf738498544d09e38c1ecee9d04",
+  "source_lock": "b29287ee0a47d1eda74f60d920bf223fdc90768e3194945db0b327b1ae581c8b"
+}

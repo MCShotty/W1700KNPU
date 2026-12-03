@@ -5,7 +5,8 @@
 1. Produce a full tx4 world/FIT from `b29287ee` and independently verify
    its firmware hashes, DTB, selected packages and world-built modules.
    Do not start a competing compiler or reuse a predecessor FIT.
-2. Qualify fresh tx4 cold/reset behavior and pending-buffer ownership
+2. Extend the [verified tx4 published startup](../research/checkpoints/2026-12-03-npu-txdone-return/RESET.json)
+   through the full cold/reset workload and pending-buffer ownership
    across closure. Prove physical ordering, DMA retirement, recovery and
    real-client Wi-Fi/offload once board access is authorized.
 3. The [offline TXFREE checks](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md)

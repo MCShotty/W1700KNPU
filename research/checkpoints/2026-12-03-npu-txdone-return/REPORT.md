@@ -76,7 +76,27 @@ start with the qualified 8192 warm partition, not a new cold boot.
 The AArch64 modules are the unchanged tx3 radio built on verified
 predecessor Kbuild, not world-built tx4 modules.
 
-**Still open:** a tx4 world and FIT, current cold/reset replay, physical
+The [clean OpenWrt preparation](PREPARED.json) used all six pinned
+repositories and reproduced the complete board configuration. All 102
+OpenWrt exports, five LuCI exports and 31 installed component sources
+verified. The native package target produced the [checked NPU APK](PACKAGE.json)
+(`494809b6`, 186426 bytes). Extraction verified CODE, DATA and manifest;
+omitting DATA prevented the package from being built. This APK retains
+the upstream package version, so use the SHA-256, not the filename, to
+identify these bytes. No package was installed.
+
+The [loader and reset check](reset_check.py) ran the selected Airoha
+provider C source through 60 cases under ASan/UBSan/LeakSanitizer, and
+rejected eight mutants. The [RV32 startup receipt](RESET.json) uses
+the actual copied CODE and published DATA from that run. The first boot
+attempt exceeded the emulator's 10-second host wall limit and did not
+qualify. The successful retry reused the hash-pinned loader receipt
+read-only with a 120-second wall limit and unchanged instruction and
+state gates. All eight harts parked, without post-load code injection or
+synthetic plan/identity writes. It is an emulated initial startup, not
+the full cold/reset matrix or a board boot.
+
+**Still open:** a tx4 world and FIT, the full cold/reset workload, physical
 cache/PCIe ordering and DMA retirement, actual device-generated
 TXFREE, sustained client traffic, and boot/recovery. RX1 general data
 backpressure is not claimed fixed. Do not flash tx1, tx3, an APK, or

@@ -1,5 +1,17 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - TX4 APK And Published Reset
+
+The [tx4 preparation](../research/checkpoints/2026-12-03-npu-txdone-return/PREPARED.json)
+reproduced the config from all six pinned repos at linked project
+`4ee6901b`. The real [firmware APK](../research/checkpoints/2026-12-03-npu-txdone-return/PACKAGE.json)
+is `494809b6`; the extracted CODE, DATA and manifest matched, and the
+missing-DATA control produced no package. Sixty selected Linux loader
+cases passed and eight mutants were rejected. The [RV32 guest](../research/checkpoints/2026-12-03-npu-txdone-return/RESET.json)
+used that actual publication and parked all eight harts. The terminal
+host-timeout attempt was not credited. No full tx4 world, full reset
+matrix, board boot, flash or physical retirement was claimed.
+
 ## 2026-12-03 - Retain TXFREE Across Both Full Queues
 
 Selected tx4 lock `b29287ee`. Executed the real host partition, Linux

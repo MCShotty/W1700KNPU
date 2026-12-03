@@ -2,7 +2,11 @@
 
 ## Current comparison: 2026-12-03
 
-Project `r38721-merged-e5a5b349ed-tx3` (Linux 6.18.64, lock
+The selected [tx4 firmware](../research/checkpoints/2026-12-03-npu-txdone-return/REPORT.md)
+retains the upstream pins compared here. Its TXFREE retry, not a new
+upstream change, supersedes the tx3 return behavior.
+
+At the time of this diff, project `r38721-merged-e5a5b349ed-tx3` (Linux 6.18.64, lock
 `0bc1bb2f`) already includes the live [OpenWrt main tip](https://github.com/openwrt/openwrt/commit/8f4c921a7a322563a63dc4b140a2159aadff5bab).
 The [non-OC ubi2 tip](https://github.com/OpenWRT-fanboy/OpenW1700k/commit/e5a5b349ede66094990e7518f35c34cc86e1cad0)
 has 32 commits on top, with no upstream-only commits. All five feed tips
