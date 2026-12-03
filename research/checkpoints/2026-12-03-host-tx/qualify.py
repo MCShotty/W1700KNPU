@@ -98,7 +98,7 @@ def prepare(*, linked='dec03-e5a5-tx1', pin=LOCK, area=AREA):
     return dict(lock=pin, budget=budget, repositories=len(refs), config=digest(build / '.config'))
 
 
-def module(*, pin=LOCK, run=AREA / 'radio-b'):
+def module(*, pin=LOCK, run=AREA / 'radio-b', expected_changes=('dma.c','mt76.h','npu.c')):
     budget = admit()
     lockpath = ROOT / 'firmware/source-lock.json'
     need(digest(lockpath) == pin, 'Unexpected selected lock')
@@ -143,7 +143,7 @@ def module(*, pin=LOCK, run=AREA / 'radio-b'):
                 and not p.name.startswith('.prepared_')}
     before, after = roster(baseline), roster(mt)
     changed = sorted(n for n in before if before[n] != after.get(n))
-    need(before.keys() == after.keys() and changed == ['dma.c', 'mt76.h', 'npu.c'], 'Unintended source changes')
+    need(before.keys() == after.keys() and changed == sorted(expected_changes), 'Unintended source changes')
     args = ['PKG_BUILD_DIR=' + str(mt) if a.startswith('PKG_BUILD_DIR=') else a.replace(oldbuild, str(build))
             for a in command]
     with (run / 'build.log').open('xb') as log:

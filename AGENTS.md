@@ -2,6 +2,17 @@
 
 ## Active UBI2 Source
 
+Use `0bc1bb2f`, revision `r38721-merged-e5a5b349ed-tx3`, and the linked
+project `.local/npu-build-scratch/native-c2/dec03-e5a5-tx3`. Its prepared
+source is `.build/openwrt-ubi2-20261203-e5a5-tx3`; the normal WSL checkout
+owns GitHub main. [TX DMA ownership and build gates](research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
+Do not treat the tx1 world or the e4e47ec3 raw replay as tx3 evidence.
+The successor dispatcher verifies its own source, refuses a live predecessor,
+and checks the world's actual radio modules before writing a terminal receipt.
+Never flash tx1 or an intermediate artifact. Keep the board disconnected.
+
+## Preceding TX Source
+
 Use lock `274a8623`, revision `r38721-merged-e5a5b349ed-tx1`, official
 `8f4c921a`, UBI2 `e5a5b349` and Linux 6.18.64. The prepared checkout lives
 in `.local/npu-build-scratch/native-c2/dec03-e5a5-tx1/.build/openwrt-ubi2-20261203-e5a5-tx1`.

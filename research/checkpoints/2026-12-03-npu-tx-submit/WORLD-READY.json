@@ -1,0 +1,160 @@
+{
+  "lock": "0bc1bb2f7b2e4914fe4ce8a01b2f66f92272a6640272872e32b4e2f3c0b79f8e",
+  "probe_sha256": "422ca8575a1add60859e5d7b8ba5d0f848d003498bf8ef9b836a68e372cb4945",
+  "namespace": {
+    "uid": 1000,
+    "interfaces": [
+      "lo"
+    ],
+    "secret_home": false,
+    "windows": false,
+    "router_devices": false,
+    "source_ro": true,
+    "build_rw": true
+  },
+  "make": {
+    "cmake": {
+      "HOST-CMD": "bash ./configure --parallel=1",
+      "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx3/staging_dir/host/bin/ninja  -j1",
+      "HOST-FIRST": "Makefile"
+    },
+    "flex": {
+      "HOST-CMD": "bash ./configure",
+      "HOST-NINJA": "MAKEFLAGS=\"\" /project/.build/openwrt-ubi2-20261203-e5a5-tx3/staging_dir/host/bin/ninja  -j1",
+      "HOST-FIRST": "Makefile"
+    },
+    "package_prereq": "passed"
+  },
+  "postflight_on_standalone": {
+    "unstripped_modules": {
+      "mt76.ko": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+      "mt7996/mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57"
+    },
+    "checks": [
+      [
+        0,
+        33,
+        [
+          33
+        ],
+        513,
+        33
+      ],
+      [
+        0,
+        1500,
+        [
+          1500
+        ],
+        513,
+        1500
+      ],
+      [
+        0,
+        4096,
+        [
+          2048,
+          2048
+        ],
+        513,
+        4096
+      ],
+      [
+        0,
+        8191,
+        [
+          2048,
+          2048,
+          4095
+        ],
+        513,
+        8191
+      ],
+      [
+        1,
+        33,
+        [
+          33
+        ],
+        514,
+        33
+      ],
+      [
+        1,
+        1500,
+        [
+          1500
+        ],
+        514,
+        1500
+      ],
+      [
+        1,
+        4096,
+        [
+          2048,
+          2048
+        ],
+        514,
+        4096
+      ],
+      [
+        1,
+        8191,
+        [
+          2048,
+          2048,
+          4095
+        ],
+        514,
+        8191
+      ]
+    ],
+    "actual_radio_notification": false
+  },
+  "competing_compile_refused": true,
+  "forwarding": {
+    "source_sha256": "96c190ca17b13ea0761a88aaea421486dd969cc393d44f0bd522b90a60b0bdcd",
+    "matrices": [
+      {
+        "netfilter": 0,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 0,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 0,
+        "topology": 64,
+        "forward": 48,
+        "invalid": 4
+      },
+      {
+        "netfilter": 1,
+        "wed": 1,
+        "topology": 64,
+        "forward": 96,
+        "invalid": 4
+      }
+    ],
+    "rejected": [
+      "default",
+      "stale",
+      "wrong-band",
+      "no-cleanup"
+    ],
+    "kernel_services_modeled": true,
+    "throughput_measured": false,
+    "hardware": false
+  },
+  "full_world": false,
+  "hardware": false
+}

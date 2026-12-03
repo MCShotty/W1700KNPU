@@ -1,5 +1,23 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Real MT7996 Callback And Downstream TX Ownership
+
+Selected `r38721-merged-e5a5b349ed-tx3`, lock `0bc1bb2f`. The actual
+tx1 callback changed a 1,500-byte mapping's buffer view to 72 bytes before
+the host writer used it. Tx3 keeps the original mapping in the TXWI cache,
+writes the full length to the NPU, slices only the 12-bit FW-TXP wire
+entries when necessary, and unmaps the original span once. Native radio
+receipt `6103636e`, packet matrix `314da3b0`. The selected core,
+companion library and MT7996 driver all linked. The 54 linked-host paths
+included 36 corrected NPU submissions, 16 split descriptions, and one
+ordinary and one repeated modeled TXFREE per corrected case. Actual
+hart-3/2 workers and GDMA guard ran; the hardware effects and arrival of
+the completion were modeled. The 56 C cases/five mutants, 294 repository
+tests, eight world tests and 560 Wi-Fi forwarding cases passed. Successor
+preflight `422ca857` passed and refused a competing compiler. The tx1
+world and e4e47ec3 raw worker are separate. No tx3 FIT, physical traffic,
+DMA retirement or hardware boot is claimed. [Qualification](../research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
+
 ## 2026-12-03 - tx1 World B Passed The Prerequisite Gate
 
 Frozen tx1 source `8c9ad089`, lock `274a8623`. Parent world A was

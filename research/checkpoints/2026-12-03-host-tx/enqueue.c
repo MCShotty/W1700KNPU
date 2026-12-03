@@ -33,7 +33,7 @@ struct sk_buff { struct sk_buff *prev, *next, *frags; void *data; unsigned len, 
 struct ieee80211_tx_status { struct ieee80211_sta *sta; struct sk_buff *skb; };
 struct mt76_queue_buf { dma_addr_t addr; u16 len; };
 struct mt76_tx_info { struct sk_buff *skb; struct mt76_queue_buf buf[32]; int nbuf, info; };
-struct mt76_txwi_cache { int phy_idx, qid; dma_addr_t dma_addr; };
+struct mt76_txwi_cache { int phy_idx, qid; dma_addr_t dma_addr; struct sk_buff *skb; u16 npu_dma_len; u32 npu_dma_addr; };
 struct mt76_queue_entry { bool skip_buf0, skip_buf1; void *txwi, *skb; u16 wcid; };
 struct mt76_queue { struct mt76_queue_entry *entry; void *desc; int ndesc, queued; u16 head; bool npu; };
 struct mt76_dev;

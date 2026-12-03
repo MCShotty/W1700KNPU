@@ -1,0 +1,296 @@
+{
+  "source_lock_sha256": "0bc1bb2f7b2e4914fe4ce8a01b2f66f92272a6640272872e32b4e2f3c0b79f8e",
+  "config_sha256": "cd3b6880b61e9ed9cc733d460725270a46ce24d0c363122198c7a72432583944",
+  "upstream": {
+    "openwrt": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+    "luci": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+    "packages": "0173baa15f9e3c38170590dd6a6ce15d25da8926",
+    "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+    "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+    "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+  },
+  "source_exports": [
+    {
+      "component": "openwrt",
+      "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+      "tracked_patched_tree": "7a0c80e3186c8c9531c044ba784464e3d4dc384c",
+      "changed_files_verified": 102,
+      "passed": true
+    },
+    {
+      "component": "luci",
+      "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+      "tracked_patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9",
+      "changed_files_verified": 5,
+      "passed": true
+    }
+  ],
+  "prepared_files": 334,
+  "changes_from_901": [
+    "dma.c",
+    "mt76.h",
+    "mt7996/mac.c",
+    "npu.c"
+  ],
+  "radio_result_sha256": "6103636e2731f5efccfc66a2d361369a63911fd839f9f4a8b0a99b427e1c5f3f",
+  "kernel_receipt": "c68f9d9e2c24382b64eecb768131de10d8d2c5e6b25c0c4203c8dd0a8bbfd0ef",
+  "compiled_modules": {
+    "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+    "mt76.ko": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+    "mt7996/mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57"
+  },
+  "compiled_host": {
+    "module_sha256": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df"
+  },
+  "checked_firmware": {
+    "code": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+    "data": "ad905cb06b54b4f3f84308895c8de1bf9296ccec799bc20ef5aef0d14e000512",
+    "manifest": "9477d41f2d6af41e2968886a17dd7adb9cb035e66c21bbfb3ceb8373cdd43ad6"
+  },
+  "parents": {
+    "tx1": "274a8623522a185e183edc1768920bacf718e8af423c93f9d760696bd15b4df7",
+    "tx1_core": "afaabdcfc828feae163e17f20c3769257ae988fb0ced3f02778cb6567cff9022"
+  },
+  "packet_transcript_sha256": "314da3b05c83dc6048535e1747dbf8485873b01b9c3ca64f10e772e1d41f08d2",
+  "rows": 54,
+  "tx1_npu": 10,
+  "tx1_generic": 4,
+  "tx3_npu": 36,
+  "tx3_generic": 4,
+  "tx3_split": 16,
+  "tx3_normal_completions": 36,
+  "repeated_notifications": 36,
+  "backpressure": [
+    {
+      "group": 0,
+      "busy": true,
+      "advanced": false
+    },
+    {
+      "group": 1,
+      "busy": true,
+      "advanced": false
+    }
+  ],
+  "host_c": {
+    "actual": {
+      "cases": 56
+    },
+    "source_sha256": "7bd9af5c0f5619d378bd0e1f0e3567b691983ec1a025767e80fed16dec9bffb4",
+    "no-free-slot-reserve": "assertion rejected",
+    "ignore-owner": "assertion rejected",
+    "only-check-start": "assertion rejected",
+    "missing-publish-barrier": "assertion rejected",
+    "ignore-length": "assertion rejected"
+  },
+  "samples": [
+    {
+      "revision": "tx1",
+      "group": 1,
+      "length": 1500,
+      "token": 772,
+      "form": "fw-txp",
+      "coherent": true,
+      "npu": true,
+      "segments": [
+        1500
+      ],
+      "dma_addr": 42467456,
+      "full_map_length": 1500,
+      "txp_length": 1500,
+      "parser_length": 72,
+      "published_length": 72,
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "dma_sync": [],
+      "peer": {
+        "group": 1,
+        "full_mapping": 1500,
+        "host_length": 72,
+        "staged_length": 72,
+        "staged_token": 772,
+        "wire_token": 772,
+        "gdma": [
+          {
+            "hart": 3,
+            "channel": 0,
+            "size": 76
+          },
+          {
+            "hart": 2,
+            "channel": 1,
+            "size": 76
+          }
+        ],
+        "wire_txwi": 76,
+        "wire_parser": 72,
+        "wire_txp_length": 1500,
+        "working_slot_released": true,
+        "actual_payload_dma_or_tx_free": false
+      },
+      "txfree_chains": [
+        [
+          "mt7996_mac_tx_free",
+          "mt76_token_release",
+          "mt7996_txwi_free",
+          "__mt76_tx_complete_skb",
+          "mt76_put_txwi"
+        ],
+        [
+          "mt7996_mac_tx_free",
+          "mt76_token_release"
+        ]
+      ],
+      "unmapped_length": 1500,
+      "skb_completions": 1
+    },
+    {
+      "revision": "tx3",
+      "group": 1,
+      "length": 33,
+      "token": 769,
+      "form": "mac-txp",
+      "coherent": true,
+      "npu": true,
+      "segments": [
+        33
+      ],
+      "dma_addr": 42467456,
+      "full_map_length": 33,
+      "txp_length": 33,
+      "parser_length": 72,
+      "published_length": 33,
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt7996_mac_write_txwi",
+        "mt76_npu_dma_add_buf"
+      ],
+      "dma_sync": [],
+      "peer": {
+        "group": 1,
+        "full_mapping": 33,
+        "host_length": 33,
+        "staged_length": 33,
+        "staged_token": 0,
+        "wire_token": 769,
+        "gdma": [
+          {
+            "hart": 3,
+            "channel": 0,
+            "size": 76
+          },
+          {
+            "hart": 2,
+            "channel": 1,
+            "size": 76
+          }
+        ],
+        "wire_txwi": 76,
+        "wire_parser": 72,
+        "wire_txp_length": 33,
+        "working_slot_released": true,
+        "actual_payload_dma_or_tx_free": false
+      },
+      "txfree_chains": [
+        [
+          "mt7996_mac_tx_free",
+          "mt76_token_release",
+          "mt7996_txwi_free",
+          "__mt76_tx_complete_skb",
+          "mt76_put_txwi"
+        ],
+        [
+          "mt7996_mac_tx_free",
+          "mt76_token_release"
+        ]
+      ],
+      "unmapped_length": 33,
+      "skb_completions": 1
+    },
+    {
+      "revision": "tx3",
+      "group": 1,
+      "length": 8191,
+      "token": 777,
+      "form": "fw-txp",
+      "coherent": true,
+      "npu": true,
+      "segments": [
+        2048,
+        2048,
+        4095
+      ],
+      "dma_addr": 4294959105,
+      "full_map_length": 8191,
+      "txp_length": 8191,
+      "parser_length": 72,
+      "published_length": 8191,
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "dma_sync": [],
+      "peer": {
+        "group": 1,
+        "full_mapping": 8191,
+        "host_length": 8191,
+        "staged_length": 8191,
+        "staged_token": 777,
+        "wire_token": 777,
+        "gdma": [
+          {
+            "hart": 3,
+            "channel": 0,
+            "size": 76
+          },
+          {
+            "hart": 2,
+            "channel": 1,
+            "size": 76
+          }
+        ],
+        "wire_txwi": 76,
+        "wire_parser": 72,
+        "wire_txp_length": 8191,
+        "working_slot_released": true,
+        "actual_payload_dma_or_tx_free": false
+      },
+      "txfree_chains": [
+        [
+          "mt7996_mac_tx_free",
+          "mt76_token_release",
+          "mt7996_txwi_free",
+          "__mt76_tx_complete_skb",
+          "mt76_put_txwi"
+        ],
+        [
+          "mt7996_mac_tx_free",
+          "mt76_token_release"
+        ]
+      ],
+      "unmapped_length": 8191,
+      "skb_completions": 1
+    }
+  ],
+  "hardware": false,
+  "physical_dma_retirement": false,
+  "actual_radio_notification": false,
+  "world_fit": false
+}

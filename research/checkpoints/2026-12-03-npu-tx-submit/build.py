@@ -1,4 +1,4 @@
-"""Fresh tx2 source and cross-built radio modules; tx1 and its live world are read-only."""
+"""Prepare and compile the tx3 source; all precursor job inputs remain read-only."""
 import argparse
 import json
 from pathlib import Path
@@ -9,9 +9,9 @@ sys.path.insert(0, str(HERE.parent / '2026-12-03-host-tx'))
 import qualify
 from world_inputs import save, need, digest
 
-LOCK = 'aff61b86f486b6adbbf9de4cd6203e7df56f5e529ae44809c3ecb5ab192842e7'
-CONFIG = '298434508802f21384e9f2f94f9f4cd3dad7d89c2234d2cbc6d983979ec1bd15'
-LINK = 'dec03-e5a5-tx2'
+LOCK = '0bc1bb2f7b2e4914fe4ce8a01b2f66f92272a6640272872e32b4e2f3c0b79f8e'
+CONFIG = 'cd3b6880b61e9ed9cc733d460725270a46ce24d0c363122198c7a72432583944'
+LINK = 'dec03-e5a5-tx3'
 AREA = qualify.SCRATCH / (LINK + '-audit')
 
 
@@ -39,14 +39,15 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('phase', choices=('prepare', 'radio', 'both'))
     phase = cli.parse_args().phase
-    need(qualify.ROOT == qualify.SCRATCH / LINK, 'Run in the tx2 linked project')
+    need(qualify.ROOT == qualify.SCRATCH / LINK, 'Run in the tx3 linked project')
     for name in (('prepare','radio') if phase == 'both' else (phase,)):
         if name == 'prepare':
             record = qualify.prepare(linked=LINK, pin=LOCK, area=AREA)
             need(record['lock'] == LOCK and record['config'] == CONFIG, 'Wrong source or config')
         else:
             save(AREA / 'prepared-readback.json',readback())
-            record = qualify.module(pin=LOCK, run=AREA / 'radio')
+            record = qualify.module(pin=LOCK, run=AREA / 'radio',
+                                    expected_changes=('dma.c','mt76.h','mt7996/mac.c','npu.c'))
         file = AREA / (name + '-result.json')
         save(file,record)
         print(name, digest(file), flush=True)

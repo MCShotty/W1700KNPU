@@ -1,9 +1,11 @@
 """Execute the linked mt76 queue -> real indirect MT7996 prepare -> real descriptor publisher."""
 import hashlib
 import json
+import struct
 from pathlib import Path
 import sys
 
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_LITTLE_ENDIAN
 from elftools.elf.elffile import ELFFile
 from unicorn import (Uc, UcError, UC_ARCH_ARM64, UC_MODE_ARM, UC_HOOK_CODE, UC_PROT_EXEC,
                      UC_PROT_READ, UC_PROT_WRITE)
@@ -23,6 +25,7 @@ OLD = {'mt76.ko':'afaabdcfc828feae163e17f20c3769257ae988fb0ced3f02778cb6567cff90
        'mt7996/mt7996e.ko':'1a2b21b0b92946a27fa0de0f0be19cee73fdd656c37db72bd2ee34ee4531b5af'}
 QUEUE, ADMIT, PUB = 'mt76_dma_tx_queue_skb','mt76_npu_io_admit','mt76_npu_dma_add_buf'
 PREP, WCID = 'mt7996_tx_prepare_skb','mt7996_get_tx_wcid'
+MAC_FORMAT='mt7996_mac_write_txwi'
 TAKE, RELEASE, STATUS = 'mt76_token_consume','mt76_token_release','mt76_tx_status_skb_add'
 FREE, TXWI_FREE, FINISH, PUT = 'mt7996_mac_tx_free','mt7996_txwi_free','__mt76_tx_complete_skb','mt76_put_txwi'
 TASK, JIFFIES, OPS, CLEAN, EVENT, HW = 0x47000000,0x10f00000,0x47100000,0x47200000,0x47300000,0x47400000
@@ -66,11 +69,34 @@ class Module:
 
 
 def modules(folder, pins):
-    return [Module(folder/'mt76.ko',CORE,pins['mt76.ko'],{QUEUE,ADMIT,PUB,TAKE,RELEASE,STATUS,FINISH,PUT,'generic-add'}),
-            Module(folder/'mt7996/mt7996e.ko',RADIO,pins['mt7996/mt7996e.ko'],{PREP,WCID,FREE,TXWI_FREE})]
+    core=Module(folder/'mt76.ko',CORE,pins['mt76.ko'],{QUEUE,ADMIT,PUB,TAKE,RELEASE,STATUS,FINISH,PUT,'generic-add'})
+    pc,n=core.funcs[PUB]
+    ins=list(Cs(CS_ARCH_ARM64,CS_MODE_LITTLE_ENDIAN).disasm(bytes(core.code[pc-CORE:pc-CORE+n]),pc))
+    at,=[i for i,x in enumerate(ins) if (x.mnemonic,x.op_str)==('dmb','oshst')]
+    require(ins[at+1].mnemonic=='str' and ins[at+1].op_str.startswith('w'),'Expected a single release and owner store')
+    core.release=ins[at].address
+    return [core,Module(folder/'mt7996/mt7996e.ko',RADIO,pins['mt7996/mt7996e.ko'],{PREP,WCID,FREE,TXWI_FREE,MAC_FORMAT})]
 
 
-def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete=None):
+def txp(data,mac):
+    require(len(data)==76 and bool(int.from_bytes(data[28:32],'little')&(1<<27))==mac,'Wrong TXP format flag')
+    if mac:
+        idword,=struct.unpack_from('<I',data,32)
+        addr,word=struct.unpack_from('<II',data,40)
+        require(idword&0x8000 and word&0x8000,'MAC-TXP valid/last bits missing')
+        return idword&0x7fff, [(addr,word&4095)]
+    count=data[39]
+    require(1<=count<=6,'Wrong FW-TXP count')
+    spans=[]
+    for i in range(count):
+        addr,=struct.unpack_from('<I',data,40+4*i)
+        word,=struct.unpack_from('<H',data,64+2*i)
+        spans.append((addr|((word>>12)<<32),word&4095))
+    return int.from_bytes(data[34:36],'little'),spans
+
+
+def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete=None, mac=False,
+            dma_addr=BUFFER, mapping_owner=False):
     vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
     for image in images: image.install(vm)
     funcs=images[0].funcs | images[1].funcs
@@ -83,6 +109,8 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
         vm.mem_map(addr,sz,UC_PROT_READ|UC_PROT_WRITE)
     vm.mem_map(CLEAN,4096,UC_PROT_READ|UC_PROT_EXEC)
     vm.mem_write(CLEAN,bytes.fromhex('c0035fd6'))
+    if mapping_owner and npu:
+        vm.mem_write(TXWI,b'\xa5'*76)
     freelist=DEV+13360
     for addr,val,n in ((PHY,HW,8),(DEV,HW,8),(PHY+8,DEV,8),(PHY+36,group,1),(DEV+2240,BUS,8),(DEV+2248,DRIVER,8),
                        (DEV+64,Q,8),(DEV+80,Q,8),(DEV+96,Q,8),(DEV+2048,PHY,8),(DEV+16104,OPS,8),(OPS+48,CLEAN,8),
@@ -92,16 +120,23 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
                        (freelist,CACHE,8),(freelist+8,CACHE,8),(CACHE,freelist,8),(CACHE+8,freelist,8),
                        (CACHE+16,TXMAP,8),(Q+16,ENTRIES,8),(Q+32,RING,8),(Q+42,head,2),
                        (Q+48,depth,4),(Q+52,2,4),(Q+64,0x200|group if npu else 0,2),
-                       (SKB+40,0x4000,4),(SKB+112,length,4),(SKB+192,BODY,8),(SKB+200,BODY+128,8),
+                       (DEV+10076,0x79900000,4),(SKB+40,0 if mac else 0x4000,4),(SKB+112,length,4),
+                       (SKB+192,BODY,8),(SKB+200,BODY+128,8),
                        (SKB+188,0x3000,4)):
         put(vm,addr,val,n)
-    vm.mem_write(BODY+128,bytes.fromhex('0200000000020200000000010800')+bytes(length-14))
+    if mac:
+        frame=struct.pack('<HH6s6s6sHBB B HHH',0xd0,0,b'\x02peer0',b'\x02host0',b'\x02bss00',0,3,0,1,0x1002,0,0)
+        require(length==len(frame),'Expected a normal sized AddBA request')
+    else:
+        frame=bytes.fromhex('0200000000020200000000010800')+bytes(length-14)
+    vm.mem_write(BODY+128,frame)
     for reg,val in zip(A,(PHY,Q,0,SKB,0,0)):
         vm.reg_write(reg,val)
     vm.reg_write(arm.UC_ARM64_REG_SP,STACK+0x3f00)
     vm.reg_write(arm.UC_ARM64_REG_SP_EL0,TASK)
     vm.reg_write(A[30],END)
     visited=[]; calls=[]; maps=[]; synced=[]; history=[]
+    releases=[]
     ids={}; unmaps=[]; reports=[]; consumed=[]; cleanups=[]
     info=None; returned=None; before=None; after=None
     def getinfo(ptr):
@@ -112,6 +147,11 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
         if pc==CLEAN:
             require([u.reg_read(r) for r in A[:3]]==[DEV,Q,0],'Wrong queue cleanup callback')
             cleanups.append(Q);return
+        if pc==images[0].release:
+            slot=RING+head*208
+            require(npu and rd(u,slot)&1==0 and rd(u,slot+4)==dma_addr and
+                    u.mem_read(slot+16,76)==u.mem_read(TXWI,76),'Release precedes initialized descriptor')
+            releases.append(pc)
         require(any(a<=pc<a+n for a,n in funcs.values()),f'Unmodeled instruction {pc:#x} after {history[-4:]}')
         if pc in entry:
             visited.append(entry[pc])
@@ -134,9 +174,11 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
             u.mem_write(a[0],bytes(u.mem_read(a[1],a[2]))); result=a[0]
         elif name=='is_vmalloc_addr':
             require(a[0]==BODY+128,'Unexpected mapping storage')
+        elif name=='ieee80211_get_hdrlen_from_skb':
+            require(mac and a[0]==SKB,'Unexpected 802.11 header lookup'); result=24
         elif name=='dma_map_page_attrs':
             require(a[0]==DMA and a[2:6]==[128,length,1,0],'Wrong full-span DMA map')
-            maps.append((BUFFER,a[3])); result=BUFFER
+            maps.append((dma_addr,a[3])); result=dma_addr
         elif name=='idr_alloc':
             require(a[:4]==[DEV+0x4118,CACHE,0,4096] and 0<=token<4096 and not ids and
                     rd(u,CACHE+24,8)==SKB,'Wrong token allocation')
@@ -147,7 +189,7 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
             require(a[1]==0x200 and rd(u,TASK+16)>=0x200,'Unbalanced bottom-half enable')
             put(u,TASK+16,rd(u,TASK+16)-0x200)
         elif name=='dma_unmap_page_attrs':
-            require(a[:5]==[DMA,BUFFER,length,1,0],'Wrong TXP DMA unmap')
+            require(a[:5]==[DMA,dma_addr,length,1,0],'Wrong TXP DMA unmap')
             unmaps.append((a[1],a[2]))
         elif name=='ieee80211_tx_status_ext':
             require(a[0]==HW and rd(u,a[1]+16,8)==SKB,'Wrong SKB completion')
@@ -165,35 +207,46 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
     try: vm.emu_start(funcs[QUEUE][0],END,count=4000)
     except (UcError,ValueError) as exc: raise RuntimeError(f'{exc}; last PCs {[hex(n) for n in history[-8:]]}') from exc
     require(vm.reg_read(arm.UC_ARM64_REG_PC)==END and vm.reg_read(A[0])==head and rd(vm,Q+42,2)==0
-            and rd(vm,Q+52)==3 and before==(SKB,BUFFER,length,2) and after==(0,BUFFER,0x8000|72,2)
-            and maps==[(BUFFER,length)] and ids=={token:CACHE} and rd(vm,DEV+0x4000+306,2)==1 and
-            calls.count('idr_alloc')==1 and visited.count(STATUS)==1,
+            and rd(vm,Q+52)==3 and before==(SKB,dma_addr,length,2) and after==(0,dma_addr,0x8000|72,2)
+            and maps==[(dma_addr,length)] and ids=={token:CACHE} and rd(vm,DEV+0x4000+306,2)==1 and
+            calls.count('idr_alloc')==1 and visited.count(STATUS)==1 and len(releases)==int(npu),
             f'Unexpected callback or queue outcome: {before} -> {after}; {visited}')
     require(synced==([] if coherent else ['__dma_sync_single_for_cpu','__dma_sync_single_for_device']),
             'Streaming sync calls differ')
-    require(rd(vm,TXWI+34,2)==token and rd(vm,TXWI+40)==BUFFER and rd(vm,TXWI+64,2)==length and
-            rd(vm,TXWI+39,1)==1 and rd(vm,CACHE+24,8)==SKB,'MT7996 did not emit the FW-TXP mapping')
+    wire_token,spans=txp(bytes(vm.mem_read(TXWI,76)),mac)
+    remaining=length; expected=[]
+    while remaining:
+        chunk=2048 if remaining>4095 else remaining
+        expected.append((dma_addr+length-remaining,chunk));remaining-=chunk
+    require(wire_token==token and spans==expected and rd(vm,CACHE+24,8)==SKB,'Wrong token or DMA slices: '+str(spans))
+    if mapping_owner and npu:
+        require(rd(vm,CACHE+34,2)==length and rd(vm,CACHE+36)==dma_addr,'Missing original DMA owner')
+        if not mac:
+            require(all(rd(vm,TXWI+40+i*4)==rd(vm,TXWI+64+i*2,2)==0 for i in range(len(spans),6)),
+                    'Reused TXWI retained an unused segment')
+    chain=[QUEUE]+([ADMIT] if npu else [])+[PREP,TAKE,WCID,STATUS]+([MAC_FORMAT] if mac else [])
     if npu:
-        require(visited==[QUEUE,ADMIT,PREP,TAKE,WCID,STATUS,PUB],'Wrong NPU call chain: '+str(visited))
+        require(visited==chain+[PUB],'Wrong NPU call chain: '+str(visited))
         desc=bytes(vm.mem_read(RING+head*208,208))
         ctrl=int.from_bytes(desc[:4],'little'); span=(ctrl>>18)&8191
         require(ctrl&1 and span==(length if fixed else 72) and (ctrl>>1)&0x1ffff==76 and
-                desc[4:8]==BUFFER.to_bytes(4,'little') and desc[16:92]==vm.mem_read(TXWI,76),
+                desc[4:8]==dma_addr.to_bytes(4,'little') and desc[16:92]==vm.mem_read(TXWI,76),
                 f'NPU payload length {span}, expected {length if fixed else 72}')
     else:
-        require(visited[:5]==[QUEUE,PREP,TAKE,WCID,STATUS] and len(visited)==6 and 'dma_add_buf' in visited[-1],
+        require(visited[:-1]==chain and 'dma_add_buf' in visited[-1],
                 'Wrong native WFDMA call chain: '+str(visited))
         desc=bytes(vm.mem_read(RING+head*16,16)); ctrl=int.from_bytes(desc[4:8],'little'); span=ctrl&0x3fff
-        require(span==72 and int.from_bytes(desc[8:12],'little')==BUFFER,'Ordinary WFDMA parser changed')
-    row=dict(group=group,length=length,token=token,form='fw-txp',coherent=coherent,npu=npu,
+        require(span==72 and int.from_bytes(desc[8:12],'little')==dma_addr&0xffffffff,'Ordinary WFDMA parser changed')
+    row=dict(group=group,length=length,token=token,form='mac-txp' if mac else 'fw-txp',coherent=coherent,npu=npu,
+                     segments=[n for _,n in spans],dma_addr=dma_addr,
                      full_map_length=maps[0][1],txp_length=length,parser_length=after[2]&0x7fff,
                      published_length=span,call_chain=visited.copy(),dma_sync=synced)
     if complete:
         peer=complete(desc,row)
-        require(npu and peer['wire_txp_length']==length and peer['staged_token']==token and not unmaps,
+        require(npu and peer['wire_txp_length']==length and peer['wire_token']==token and not unmaps,
                 'Submission is not a TX completion')
         # A normal one-MSDU v5 hardware completion, followed by a repeat of the same notification.
-        for i,v in enumerate((1<<16,5<<16,peer['staged_token']|(0x7fff<<15))):put(vm,EVENT+i*4,v)
+        for i,v in enumerate((1<<16,5<<16,peer['wire_token']|(0x7fff<<15))):put(vm,EVENT+i*4,v)
         chains=[]
         for duplicate in (False,True):
             mark=len(visited)
@@ -204,10 +257,12 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
             chain=visited[mark:]; chains.append(chain)
             require(chain==([FREE,RELEASE] if duplicate else [FREE,RELEASE,TXWI_FREE,FINISH,PUT]) and
                     vm.reg_read(arm.UC_ARM64_REG_PC)==END and not ids and rd(vm,DEV+0x4000+306,2)==0 and
-                    unmaps==[(BUFFER,length)] and reports==consumed==[SKB] and rd(vm,CACHE+24,8)==0 and
+                    unmaps==[(dma_addr,length)] and reports==consumed==[SKB] and rd(vm,CACHE+24,8)==0 and
                     rd(vm,freelist,8)==rd(vm,freelist+8,8)==CACHE and rd(vm,TASK+16)==0 and
                     len(cleanups)==(4 if duplicate else 2),f'Incorrect completion/repeat: {chain}')
         row.update(peer=peer,txfree_chains=chains,unmapped_length=unmaps[0][1],skb_completions=len(reports))
+        if mapping_owner:
+            require(rd(vm,CACHE+34,2)==rd(vm,CACHE+36)==0,'Returned TXWI retained DMA ownership')
     return desc,row
 
 

@@ -126,9 +126,10 @@ class Peer:
                     'Backpressured shared stage was overwritten')
             return dict(group=lane,busy=True,advanced=False)
         expected_txwi=desc[16:92]
+        staged_token=int.from_bytes(expected_txwi[34:36],'little')
         require(copies==[(3,0,bus(hd+16),bus(META[lane]),76)] and pending is None and not done and
                 signals==[(3,MMIO+0xac+lane*16,0)] and not polled and rd(u,hostidx)==rd(u,pro,2)==0 and
-                rd(u,stage+4)==host.BUFFER and rd(u,stage+8,2)==row['token'] and
+                rd(u,stage+4)==row['dma_addr'] and rd(u,stage+8,2)==staged_token and
                 rd(u,stage+10,2)==row['published_length'] and rd(u,stage+12,1)==1 and
                 u.mem_read(META[lane],76)==expected_txwi,'Hart 3 staged a different packet')
         hart=2;execute(0xe87a,1)
@@ -136,12 +137,14 @@ class Peer:
         require(calls==[CODE+0xf0c4,CODE+0x53a6,self.guard,CODE+0xe87a,CODE+0x53a6,self.guard] and
                 copies[-1]==(2,1,bus(META[lane]),bus(wire),76) and len(copies)==2 and
                 pending is None and not done and u.mem_read(wire,76)==expected_txwi and
-                dmad==[bus(wire),0x004c4048,host.BUFFER,0] and signals[-1]==(2,REGS[lane]+8,0) and
+                dmad==[bus(wire),0x004c4048,row['dma_addr'],0] and signals[-1]==(2,REGS[lane]+8,0) and
                 len(signals)==2 and not polled and rd(u,stage+12,1)==rd(u,cons,2)==rd(u,widx,2)==0 and
                 rd(u,stage+8,2)==0xffff and rd(u,stage+4)==rd(u,stage+10,2)==0,
                 f'Hart 2 WFDMA handoff mismatch: dmad={dmad}, calls={calls}, copies={copies}, io={signals}')
+        token,spans=host.txp(bytes(u.mem_read(wire,76)),row['form']=='mac-txp')
+        require(token==row['token'] and [n for a,n in spans]==row['segments'],'Wire TXP geometry changed')
         return dict(group=lane,full_mapping=row['length'],host_length=row['published_length'],
-                    staged_length=row['published_length'],staged_token=row['token'],
+                    staged_length=row['published_length'],staged_token=staged_token,wire_token=token,
                     gdma=[dict(hart=h,channel=c,size=n) for h,c,s,d,n in copies],wire_txwi=dmad[1]>>16,
-                    wire_parser=dmad[1]&0x3fff,wire_txp_length=rd(u,wire+64,2),working_slot_released=True,
+                    wire_parser=dmad[1]&0x3fff,wire_txp_length=sum(n for a,n in spans),working_slot_released=True,
                     actual_payload_dma_or_tx_free=False)

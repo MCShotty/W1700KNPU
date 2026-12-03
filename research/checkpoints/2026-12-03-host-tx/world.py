@@ -1,6 +1,7 @@
 """Build the tx1 world without using failed host objects, older target modules, or network access."""
 import argparse
 from contextlib import ExitStack
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 
 from qualify import AREA, BASELINE, CK, HOST, LOCK, ROOT, SCRATCH, SOURCE, admit, digest, need, out
 from source_cache import catalog, ROSTER
@@ -26,14 +28,29 @@ NEW_PATCH = 'package/kernel/mt76/patches/902-w1700k-host-tx-publication.patch'
 MODULE = 'afaabdcfc828feae163e17f20c3769257ae988fb0ced3f02778cb6567cff9022'
 
 
-def inputs():
-    lock = json.loads(known(ROOT / 'firmware/source-lock.json', LOCK).read_bytes())
+@dataclass(frozen=True)
+class Selection:
+    linked: str = 'dec03-e5a5-tx1'
+    pin: str = LOCK
+    config: str = CONFIG
+    revision: str = 'r38721-merged-e5a5b349ed-tx1'
+    output: Path = AREA
+    evidence: Path = HERE/'EVIDENCE.json'
+    module: str = MODULE
+    previous: str = 'w1700k-e5a5-world-a.service'
+    runner: Path = HERE/'world.py'
+    extra_helpers: tuple = ()
+    radio_check: Callable | None = None
+
+
+def inputs(selection=Selection()):
+    lock = json.loads(known(ROOT / 'firmware/source-lock.json', selection.pin).read_bytes())
     old = json.loads(known(SOURCE.parents[1] / 'firmware/source-lock.json', BASELINE).read_bytes())
     build = ROOT / lock['build_directory']
     version = (ROOT / 'firmware/overlay/openwrt/version').read_text().strip()
-    need(ROOT == SCRATCH / 'dec03-e5a5-tx1' and build.resolve(strict=True) == build and
-         version == 'r38721-merged-e5a5b349ed-tx1', 'Wrong linked source')
-    known(build / '.config', CONFIG)
+    need(ROOT == SCRATCH / selection.linked and build.resolve(strict=True) == build and
+         version == selection.revision, 'Wrong linked source')
+    known(build / '.config', selection.config)
     need((SOURCE / '.config').read_bytes().replace(b'r38721-merged-e5a5b349ed"',version.encode()+b'"')
          == (build / '.config').read_bytes(), 'Another package selection changed')
     # Only these two export entries and the project build/revision labels may differ.
@@ -67,9 +84,9 @@ def inputs():
     pair = OLD/'current-pair-a'
     receipt = json.loads(known(pair/'result.json',PAIR).read_bytes())
     stage = pair/'logical/deploy/bin/fresh/package'
-    ev = json.loads((HERE/'EVIDENCE.json').read_bytes())
+    ev = json.loads(selection.evidence.read_bytes())
     need(receipt['source_lock_sha256']==BASELINE and receipt['compiled_components']==21 and receipt['private_compile']
-         and ev['source_lock_sha256']==LOCK and ev['compiled_host']['module_sha256']==MODULE and
+         and ev['source_lock_sha256']==selection.pin and ev['compiled_host']['module_sha256']==selection.module and
          set(receipt['staged']) == {p.name for p in stage.iterdir()}, 'Unbound staged pair')
     for n,pin in receipt['staged'].items():
         known(stage/n,pin)
@@ -102,21 +119,23 @@ def check_make(base, local, dest):
     return answers
 
 
-def execute(probe=False, attempt='b'):
+def execute(probe=False, attempt='b', selection=Selection()):
     need(attempt in (('a','b','c') if probe else ('a','b')),'Unknown attempt')
     with ExitStack() as locks:
         if not probe:
-            need(out('systemctl','--user','show','w1700k-e5a5-world-a','-p','ActiveState','--value')=='failed'
-                 and out('systemctl','--user','show','w1700k-e5a5-world-a','-p','Result','--value')=='oom-kill',
-                 'Predecessor not terminal OOM')
+            state=out('systemctl','--user','show',selection.previous,'-p','ActiveState','--value')
+            need(state in ('failed','inactive'), 'Predecessor world still active')
+            if selection.pin==LOCK:
+                need(state=='failed' and out('systemctl','--user','show',selection.previous,'-p','Result','--value')=='oom-kill',
+                     'Predecessor not terminal OOM')
             acquire_writers(locks)
         budget = admit(cap=(384<<20) if probe else CAP)
         budget = dict(budget['storage'], windows_available=budget['windows'],guest_available=budget['linux'],
                       required=budget['required'],pending=budget['pending'],jobs=1,
-                      guest_disk_free=shutil.disk_usage(AREA).free,output_budget=BUDGET)
-        lock,tree,revision,dl,stage,pair = inputs()
+                      guest_disk_free=shutil.disk_usage(selection.output).free,output_budget=BUDGET)
+        lock,tree,revision,dl,stage,pair = inputs(selection)
         known(HOST/'.local/npu-bwrap-xino-20261021/bin/bwrap',BWRAP)
-        run = AREA/(('world-probe-' if probe else 'world-')+attempt)
+        run = selection.output/(('world-probe-' if probe else 'world-')+attempt)
         run.mkdir(mode=0o700)
         dispatch = run/'dispatch'
         dispatch.mkdir()
@@ -131,20 +150,20 @@ def execute(probe=False, attempt='b'):
             namespace = preflight(base,local,dest)
             limits = check_make(base,local,dest)
             if probe:
-                save(dispatch/'probe.json',dict(lock=LOCK,namespace=namespace,make=limits,hardware=False))
+                save(dispatch/'probe.json',dict(lock=selection.pin,namespace=namespace,make=limits,hardware=False))
                 print('Probe:',digest(dispatch/'probe.json'),flush=True)
                 return
             lower = capture(tree.parent,dispatch/'lower.jsonl')
-            helpers = [HERE/n for n in ('world.py','qualify.py','serial-cmake.mk','EVIDENCE.json')]
+            helpers = [HERE/n for n in ('world.py','qualify.py','serial-cmake.mk')]+[selection.evidence,selection.runner,*selection.extra_helpers]
             helpers += [CK/'2026-12-03-selected-world'/n for n in
                         ('world_build.py','world_tree.py','world_inputs.py','source_cache.py','world_fit.py')]
             pins = {f.relative_to(ROOT).as_posix():digest(f) for f in helpers}
-            proof = dict(lock=LOCK,revision=revision,config=CONFIG,lower=lower,helpers=pins,
+            proof = dict(lock=selection.pin,revision=revision,config=selection.config,lower=lower,helpers=pins,
                          parent_archive_roster=ROSTER,public_cache=CACHE,parent_firmware=PAIR,
                          firmware=pair,budget=budget,namespace=namespace,make=limits,invocation=os.environ['INVOCATION_ID'],
                          inherited_host_objects=False,inherited_target_objects=False,world=False,hardware=False)
             save(dispatch/'launch.json',proof)
-            print('tx1 world admitted:',digest(dispatch/'launch.json'),flush=True)
+            print(revision,'world admitted:',digest(dispatch/'launch.json'),flush=True)
             end=time.monotonic()+DURATION
             make=['/usr/bin/make','-j1','-C',dest,'PKG_JOBS=-j1','V=s']
             core=['/usr/bin/make','-j1','-C',PROJECT/'firmware/npu','OUT='+str(dest/'bin/npu')]
@@ -155,13 +174,18 @@ def execute(probe=False, attempt='b'):
                     members=verify_core_objects(archive)
                     need(len(members)==26 and digest(archive/'libw1700k-npu.a')==
                          '1cf89834941b57d1e8725b94924762c77c2a8ffc49394f6d0de730c6bd58304d','Wrong compiled RV32 core')
-                save(dispatch/(phase+'-done.json'),dict(lock=LOCK,phase=phase,invocation=proof['invocation']))
+                save(dispatch/(phase+'-done.json'),dict(lock=selection.pin,phase=phase,invocation=proof['invocation']))
                 print('Completed',phase,flush=True)
             phase='postflight'
-            need(inventory(tree.parent)==lower and inputs()[-1]==pair and
+            need(inventory(tree.parent)==lower and inputs(selection)[-1]==pair and
                  all(digest(ROOT/n)==p for n,p in pins.items()),'Source or producer changed')
             fit=inspect_selected(run,pair,lock,tree.name,revision)
-            save(dispatch/'world.json',dict(lock=LOCK,launch=digest(dispatch/'launch.json'),fit=fit,hardware=False))
+            result=dict(lock=selection.pin,launch=digest(dispatch/'launch.json'),fit=fit,hardware=False)
+            if selection.radio_check:
+                phase='world-radio-replay'
+                result['world_radio_replay']=selection.radio_check(run,fit)
+                need(all(digest(ROOT/n)==p for n,p in pins.items()),'A radio verifier changed during replay')
+            save(dispatch/'world.json',result)
             print('Verified world:',digest(dispatch/'world.json'),flush=True)
         except BaseException as exc:
             save(dispatch/'failure.json',dict(phase=phase,passed=False,error=repr(exc),hardware=False))

@@ -2,6 +2,20 @@
 
 ## Current Source
 
+1. Build the full tx3 world/FIT on lock `0bc1bb2f`. Native radio, both RV32
+   handoffs, and ordinary/duplicate modeled TXFREE events are qualified.
+   The previous tx1 world can check host build behavior but cannot qualify
+   the corrected driver. [Inputs, build gate and results](../research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
+2. Prove actual PCIe/WFDMA payload consumption, physical retirement before
+   reuse, and device-generated completion under real clients, including
+   AddBA, maximum-sized frames, teardown and reset. The hardware parser's
+   72-byte access is not a measurement of how much payload the radio consumes.
+3. Retain the independent parent reset replay under its own source hash.
+   Boot/recovery, sustained Wi-Fi and physical offload remain unverified.
+   No flash or management-cable change is authorized by an offline test.
+
+## Preceding TX Source
+
 1. Build and independently inspect the full `tx1` world and FIT on
    lock `274a8623`. The freshly linked radio modules use a verified
    predecessor Kbuild; they are not the successor's world. Parent world A

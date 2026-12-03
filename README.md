@@ -2,7 +2,17 @@
 
 ## Current Source
 
-The current project revision is **r38721-merged-e5a5b349ed-tx1** (lock
+**r38721-merged-e5a5b349ed-tx3** (lock `0bc1bb2f`) keeps the same non-OC
+OpenWrt, Linux 6.18.64, Wi-Fi and LuCI selections. The NPU now keeps the
+full mapped frame length when MT7996 prepares its 72-byte parser view.
+Frames above 4,095 bytes use several TXP entries but one DMA mapping and
+one release. The linked Linux drivers and both checked firmware workers
+passed the [offline handoff and completion tests](research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
+There is no verified tx3 FIT or board boot yet. Do not flash tx1.
+
+## Previous TX Source
+
+The preceding project revision is **r38721-merged-e5a5b349ed-tx1** (lock
 `274a8623`). The OpenWrt, non-OC, kernel and feed pins are unchanged.
 The W1700K now validates the TX slot and DMA span before token allocation
 and publishes descriptors with device-visible ordering. Three AArch64 radio

@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - tx3 Full Payload And Completion
+
+Use lock `0bc1bb2f`, [tx3 source and evidence](../research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
+The checked hart-3 and hart-2 workers forward the actual Linux TXP.
+A real Linux parser consumes a modeled hardware completion; this is
+not physical DMA retirement. The outer payload length, the 72-byte WFDMA
+parser and the 12-bit TXP segments are separate. A MAC AddBA token must
+be taken from the outgoing MAC-TXP, not the temporary FW-format stage word.
+Do not flash the superseded tx1 world. The parent raw job is unchanged.
+
 ## 2026-12-03 - tx1 Compiler And Raw Handles
 
 Use [tx1 world B](../research/checkpoints/2026-12-03-host-tx/WORLD-START.json),

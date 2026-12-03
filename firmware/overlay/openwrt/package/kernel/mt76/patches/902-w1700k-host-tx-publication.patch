@@ -1,5 +1,5 @@
 diff --git a/dma.c b/dma.c
-index 31a196c..d0a8e53 100644
+index 31a196c..a463c7e 100644
 --- a/dma.c
 +++ b/dma.c
 @@ -663,6 +663,20 @@ error:
@@ -23,16 +23,15 @@ index 31a196c..d0a8e53 100644
  static int
  mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  		      enum mt76_txq_id qid, struct sk_buff *skb,
-@@ -675,6 +689,8 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -675,6 +689,7 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  		.skb = skb,
  	};
  	struct mt76_dev *dev = phy->dev;
 +	bool npu_tx = mt76_queue_is_npu_tx(q);
-+	struct mt76_queue_buf npu_payload;
  	struct ieee80211_hw *hw;
  	int len, n = 0, ret = -ENOMEM;
  	struct mt76_txwi_cache *t;
-@@ -684,19 +700,25 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -684,25 +699,32 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  
  	if (test_bit(MT76_RESET, &phy->state))
  		goto free_skb;
@@ -63,6 +62,13 @@ index 31a196c..d0a8e53 100644
  	t = mt76_get_txwi(dev);
  	if (!t)
  		goto free_skb;
+ 
+ 	t->phy_idx = phy->band_idx;
+ 	t->qid = qid;
++	t->npu_dma_len = 0;
+ 	txwi = mt76_get_txwi_ptr(dev, t);
+ 
+ 	skb->prev = skb->next = NULL;
 @@ -710,6 +732,11 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  		mt76_insert_hdr_pad(skb);
  
@@ -75,7 +81,7 @@ index 31a196c..d0a8e53 100644
  	addr = dma_map_single(dev->dma_dev, skb->data, len, DMA_TO_DEVICE);
  	if (unlikely(dma_mapping_error(dev->dma_dev, addr)))
  		goto free;
-@@ -719,6 +746,15 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -719,6 +746,16 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  	tx_info.buf[n].addr = addr;
  	tx_info.buf[n++].len = len;
  
@@ -85,18 +91,19 @@ index 31a196c..d0a8e53 100644
 +			goto unmap;
 +		}
 +		/* tx_prepare_skb repurposes buf[1] for the WFDMA parser window. */
-+		npu_payload = tx_info.buf[1];
++		t->npu_dma_addr = lower_32_bits(addr);
++		t->npu_dma_len = len;
 +	}
 +
  	skb_walk_frags(skb, iter) {
  		if (n == ARRAY_SIZE(tx_info.buf))
  			goto unmap;
-@@ -741,14 +777,14 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -741,14 +778,14 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  	dma_sync_single_for_cpu(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
  				DMA_TO_DEVICE);
  	ret = dev->drv->tx_prepare_skb(dev, txwi, qid, wcid, sta, &tx_info);
 +	if (npu_tx && ret >= 0)
-+		return mt76_npu_dma_add_buf(phy, q, &npu_payload, t);
++		return mt76_npu_dma_add_buf(phy, q, t);
 +
  	dma_sync_single_for_device(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
  				   DMA_TO_DEVICE);
@@ -109,33 +116,182 @@ index 31a196c..d0a8e53 100644
  	return mt76_dma_add_buf(dev, q, tx_info.buf, tx_info.nbuf,
  				tx_info.info, tx_info.skb, t);
  
+@@ -758,6 +795,11 @@ unmap:
+ 				 tx_info.buf[n].len, DMA_TO_DEVICE);
+ 
+ free:
++	if (npu_tx) {
++		t->npu_dma_len = 0;
++		t->npu_dma_addr = 0;
++		t->skb = NULL;
++	}
+ #ifdef CONFIG_NL80211_TESTMODE
+ 	/* fix tx_done accounting on queue overflow */
+ 	if (mt76_is_testmode_skb(dev, skb, &hw)) {
 diff --git a/mt76.h b/mt76.h
-index e616ded..faef61b 100644
+index e616ded..a3c96fc 100644
 --- a/mt76.h
 +++ b/mt76.h
-@@ -1784,8 +1784,7 @@ enum mt76_npu_rro_role {
+@@ -496,6 +496,9 @@ struct mt76_txwi_cache {
+ 
+ 	u8 qid;
+ 	u8 phy_idx;
++	/* Original streaming mapping; FW-TXP entries can be slices of it. */
++	u16 npu_dma_len;
++	u32 npu_dma_addr;
+ };
+ 
+ struct mt76_rx_tid {
+@@ -1784,8 +1787,7 @@ enum mt76_npu_rro_role {
  void mt76_npu_check_ppe(struct mt76_dev *dev, struct sk_buff *skb,
  			u32 info);
  int mt76_npu_dma_add_buf(struct mt76_phy *phy, struct mt76_queue *q,
 -			 struct sk_buff *skb, struct mt76_queue_buf *buf,
 -			 void *txwi_ptr);
-+			 struct mt76_queue_buf *buf, struct mt76_txwi_cache *t);
++			 struct mt76_txwi_cache *t);
  int mt76_npu_rx_queue_init(struct mt76_dev *dev, struct mt76_queue *q);
  int mt76_npu_fill_rx_queue(struct mt76_dev *dev, struct mt76_queue *q);
  void mt76_npu_queue_cleanup(struct mt76_dev *dev, struct mt76_queue *q);
-@@ -1826,9 +1825,8 @@ static inline void mt76_npu_check_ppe(struct mt76_dev *dev,
+@@ -1826,9 +1828,7 @@ static inline void mt76_npu_check_ppe(struct mt76_dev *dev,
  
  static inline int mt76_npu_dma_add_buf(struct mt76_phy *phy,
  				       struct mt76_queue *q,
 -				       struct sk_buff *skb,
- 				       struct mt76_queue_buf *buf,
+-				       struct mt76_queue_buf *buf,
 -				       void *txwi_ptr)
 +				       struct mt76_txwi_cache *t)
  {
  	return -EOPNOTSUPP;
  }
+diff --git a/mt7996/mac.c b/mt7996/mac.c
+index 981891d..cc07bbe 100644
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -727,6 +727,16 @@ mt7996_mac_write_txwi_8023(struct mt7996_dev *dev, __le32 *txwi,
+ 		txwi[3] |= cpu_to_le32(MT_TXD3_HW_AMSDU);
+ }
+ 
++static bool mt7996_tx_is_addba_req(struct sk_buff *skb)
++{
++	struct ieee80211_mgmt *mgmt = (void *)skb->data;
++
++	return skb->len >= IEEE80211_MIN_ACTION_SIZE(action_code) &&
++	       ieee80211_is_action(mgmt->frame_control) &&
++	       mgmt->u.action.category == WLAN_CATEGORY_BACK &&
++	       mgmt->u.action.action_code == WLAN_ACTION_ADDBA_REQ;
++}
++
+ static void
+ mt7996_mac_write_txwi_80211(struct mt7996_dev *dev, __le32 *txwi,
+ 			    struct sk_buff *skb,
+@@ -734,7 +744,6 @@ mt7996_mac_write_txwi_80211(struct mt7996_dev *dev, __le32 *txwi,
+ 			    struct mt76_wcid *wcid)
+ {
+ 	struct ieee80211_hdr *hdr = (struct ieee80211_hdr *)skb->data;
+-	struct ieee80211_mgmt *mgmt = (struct ieee80211_mgmt *)skb->data;
+ 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+ 	bool multicast = is_multicast_ether_addr(hdr->addr1);
+ 	u8 tid = skb->priority & IEEE80211_QOS_CTL_TID_MASK;
+@@ -745,10 +754,7 @@ mt7996_mac_write_txwi_80211(struct mt7996_dev *dev, __le32 *txwi,
+ 	u8 fc_type, fc_stype;
+ 	u32 val;
+ 
+-	if (ieee80211_is_action(fc) &&
+-	    skb->len >= IEEE80211_MIN_ACTION_SIZE(action_code) &&
+-	    mgmt->u.action.category == WLAN_CATEGORY_BACK &&
+-	    mgmt->u.action.action_code == WLAN_ACTION_ADDBA_REQ) {
++	if (mt7996_tx_is_addba_req(skb)) {
+ 		if (is_mt7990(&dev->mt76))
+ 			txwi[6] |= cpu_to_le32(FIELD_PREP(MT_TXD6_TID_ADDBA, tid));
+ 		else
+@@ -1004,6 +1010,18 @@ mt7996_tx_use_mgmt(struct mt7996_dev *dev, struct sk_buff *skb)
+ 	return false;
+ }
+ 
++static void mt7996_fw_txp_buf(struct mt76_connac_fw_txp *fw, int i,
++			      dma_addr_t addr, u16 len)
++{
++	u16 val = FIELD_PREP(MT_TXP_BUF_LEN, len);
++
++#ifdef CONFIG_ARCH_DMA_ADDR_T_64BIT
++	val |= FIELD_PREP(MT_TXP_DMA_ADDR_H, addr >> 32);
++#endif
++	fw->buf[i] = cpu_to_le32(addr);
++	fw->len[i] = cpu_to_le16(val);
++}
++
+ int mt7996_tx_prepare_skb(struct mt76_dev *mdev, void *txwi_ptr,
+ 			  enum mt76_txq_id qid, struct mt76_wcid *wcid,
+ 			  struct ieee80211_sta *sta,
+@@ -1064,6 +1082,10 @@ int mt7996_tx_prepare_skb(struct mt76_dev *mdev, void *txwi_ptr,
+ 	}
+ 
+ 	t = (struct mt76_txwi_cache *)(txwi + mdev->drv->txwi_size);
++	/* The single-buffer MAC-TXP is only needed for small AddBA requests. */
++	if (t->npu_dma_len > FIELD_MAX(MT_TXP_BUF_LEN) && !is_8023 &&
++	    !is_mt7990(mdev) && mt7996_tx_is_addba_req(tx_info->skb))
++		return -EMSGSIZE;
+ 	t->skb = tx_info->skb;
+ 
+ 	id = mt76_token_consume(mdev, &t);
+@@ -1152,19 +1174,28 @@ int mt7996_tx_prepare_skb(struct mt76_dev *mdev, void *txwi_ptr,
+ 		struct mt76_connac_txp_common *txp;
+ 
+ 		txp = (struct mt76_connac_txp_common *)(txwi + MT_TXD_SIZE);
+-		for (i = 0; i < nbuf; i++) {
+-			u16 len;
+-
+-			len = FIELD_PREP(MT_TXP_BUF_LEN, tx_info->buf[i + 1].len);
+-#ifdef CONFIG_ARCH_DMA_ADDR_T_64BIT
+-			len |= FIELD_PREP(MT_TXP_DMA_ADDR_H,
+-					  tx_info->buf[i + 1].addr >> 32);
+-#endif
+-
+-			txp->fw.buf[i] = cpu_to_le32(tx_info->buf[i + 1].addr);
+-			txp->fw.len[i] = cpu_to_le16(len);
++		if (t->npu_dma_len) {
++			dma_addr_t addr = t->npu_dma_addr;
++			u16 left = t->npu_dma_len;
++
++			/* Split only the wire description, not the DMA mapping. */
++			BUILD_BUG_ON(MT_TXP_MAX_BUF_NUM * 2048 <
++				     FIELD_MAX(NPU_TX_DMA_DESC_LEN_MASK));
++			memset(&txp->fw, 0, sizeof(txp->fw));
++			for (i = 0; left; i++) {
++				u16 len = left > FIELD_MAX(MT_TXP_BUF_LEN) ? 2048 : left;
++
++				mt7996_fw_txp_buf(&txp->fw, i, addr, len);
++				addr += len;
++				left -= len;
++			}
++			txp->fw.nbuf = i;
++		} else {
++			for (i = 0; i < nbuf; i++)
++				mt7996_fw_txp_buf(&txp->fw, i, tx_info->buf[i + 1].addr,
++						  tx_info->buf[i + 1].len);
++			txp->fw.nbuf = nbuf;
+ 		}
+-		txp->fw.nbuf = nbuf;
+ 
+ 		txp->fw.flags = cpu_to_le16(MT_CT_INFO_FROM_HOST);
+ 
+@@ -1278,6 +1309,14 @@ mt7996_txp_skb_unmap(struct mt76_dev *mdev, struct mt76_txwi_cache *t)
+ 	dma_addr_t addr;
+ 	u32 val;
+ 
++	if (t->npu_dma_len) {
++		dma_unmap_single(mdev->dma_dev, t->npu_dma_addr, t->npu_dma_len,
++				 DMA_TO_DEVICE);
++		t->npu_dma_len = 0;
++		t->npu_dma_addr = 0;
++		return;
++	}
++
+ 	if (!(le32_to_cpu(txwi[7]) & MT_TXD7_MAC_TXD)) {
+ 		struct mt76_connac_fw_txp *fw;
+ 		int i;
 diff --git a/npu.c b/npu.c
-index 224c2fa..341614f 100644
+index 224c2fa..87f5e61 100644
 --- a/npu.c
 +++ b/npu.c
 @@ -331,31 +331,33 @@ unlock:
@@ -144,7 +300,7 @@ index 224c2fa..341614f 100644
  int mt76_npu_dma_add_buf(struct mt76_phy *phy, struct mt76_queue *q,
 -			 struct sk_buff *skb, struct mt76_queue_buf *buf,
 -			 void *txwi_ptr)
-+			 struct mt76_queue_buf *buf, struct mt76_txwi_cache *t)
++			 struct mt76_txwi_cache *t)
  {
 -	u16 txwi_len = min_t(u16, phy->dev->drv->txwi_size, NPU_TXWI_LEN);
 +	struct mt76_dev *dev = phy->dev;
@@ -169,13 +325,13 @@ index 224c2fa..341614f 100644
 -	q->head = (q->head + 1) % q->ndesc;
 +	int head = q->head;
 +	u32 ctrl = FIELD_PREP(NPU_TX_DMA_DESC_VEND_LEN_MASK, txwi_len) |
-+		   FIELD_PREP(NPU_TX_DMA_DESC_LEN_MASK, buf->len) |
++		   FIELD_PREP(NPU_TX_DMA_DESC_LEN_MASK, t->npu_dma_len) |
 +		   NPU_TX_DMA_DESC_DONE_MASK;
 +
 +	memcpy(desc[head].txwi, mt76_get_txwi_ptr(dev, t), txwi_len);
 +	dma_sync_single_for_device(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
 +				   DMA_TO_DEVICE);
-+	desc[head].addr = lower_32_bits(buf->addr);
++	desc[head].addr = t->npu_dma_addr;
 +	q->entry[head].skip_buf0 = true;
 +	q->entry[head].skip_buf1 = true;
 +	q->entry[head].txwi = NULL;
