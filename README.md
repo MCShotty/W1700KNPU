@@ -2,6 +2,16 @@
 
 ## Current Source: OpenWrt r38728
 
+**r38728-merged-3e2654d3e6-tx6p1**, Linux **6.18.64**. The [checked RX
+startup fix and native PCI replay](research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)
+reject an empty or partial NPU RX ring before enabling its polling. All 16
+DMA queues initialize when memory is available. The host posted its first
+ROM patch-semaphore command; no radio MCU response or physical traffic was
+observed. The core kmod upgrades to `r3`, with unchanged NPU firmware and
+kernel ABI. No full current image or hardware boot is qualified.
+
+## Predecessor: tx6
+
 **r38728-merged-3e2654d3e6-tx6**, Linux **6.18.64**. The checked NPU
 now parks its coordinator before Linux publishes ring addresses. In
 [the matched native probe](research/checkpoints/2026-12-03-cold-probe/REPORT.md),

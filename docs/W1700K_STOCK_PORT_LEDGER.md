@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - TX6p1 Requires A Fully Posted Cold RX Ring
+
+[Source, package and matched controls](../research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md).
+The old host accepted 17/511 RX1 pages. Under the same cold exchanges the
+new driver returns -ENOMEM before enabling that poller; empty RX0 stops
+before RX1 allocation. The healthy PCI caller constructed all 16 queues and
+posted 7,670 distinct pages. A separate fresh reset issued the first 68-byte
+WM patch-semaphore command (producer 1, consumer 0). No reply was supplied.
+The core module rebuilt twice identically; its extracted r3 APK retains the
+r2 kernel ABI. Source lock `b9765e92`, unchanged NPU CODE/DATA. 345 host
+tests passed; the IRQ fixture passed 364 cases and rejected 11 mutants.
+No full FIT, physical drain, board connection, flash, or real wireless client.
+
 ## 2026-12-03 - Primary PCI Probe Constructs TX0
 
 [Native owner, controls and scope](../research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md).

@@ -1,6 +1,18 @@
 # Remaining W1700K Work
 
-## After The TX6 PCI Probe Enters DMA Setup
+## After The TX6p1 Radio Command
+
+The [checked PCI/DMA and radio-command replay](../research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)
+now reaches the WM patch-semaphore response wait. The healthy path constructed
+16 queues; short cold NPU RX refill fails before enabling that queue's polling.
+Next, distinguish a modeled receive frame passed through native Linux parsing
+from an independently observed radio ROM reply. Verify patch selection, transfer
+and radio firmware startup before TX buffer staging and the full RRO initializer.
+Then validate band-1 TX1, TXFREE and in-flight CLOSE on the same reset-born
+owner. CPU exclusion, the five physical engine drains, a full current FIT,
+board boot and real Wi-Fi traffic are not established. Keep Ethernet disconnected.
+
+## Predecessor TX6 PCI Entry
 
 The [primary PCI caller and reset-born firmware](../research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md)
 now own TX0. The next instruction boundary is the first WM queue allocation.

@@ -26,9 +26,9 @@ def symbols(path):
                 for s in elf.get_section_by_name('.symtab').iter_symbols() if s.name]
 
 
-def make(folder):
+def make(folder, modules=MODULES):
     deps, owners = {}, {}
-    for path, pin, _, _ in MODULES:
+    for path, pin, _, _ in modules:
         g.j.checked(path, pin)
         with path.open('rb') as f:
             elf = l.ELFFile(f)
@@ -45,11 +45,11 @@ def make(folder):
     need(len(hooks)*16 <= 0x10000, 'Too many external symbols')
     # The cache pointer array is data, not a callable kernel-service slot.
     hooks['kmalloc_caches'] = 0x18000000
-    outputs = [folder/(p.stem+'.elf') for p, *_ in MODULES]
+    outputs = [folder/(p.stem+'.elf') for p, *_ in modules]
     resolved = dict(hooks)
     for phase in range(2):
         found = {}
-        for (path, _, base, entry), out in zip(MODULES, outputs):
+        for (path, _, base, entry), out in zip(modules, outputs):
             # Pass one supplies only symbol addresses. Pass two binds the exports;
             # GNU ld performs all call, ADRP, data and table relocations itself.
             argv = ['aarch64-linux-gnu-ld', '--no-relax', '-Ttext-segment='+hex(base-65536),

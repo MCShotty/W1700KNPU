@@ -1,0 +1,523 @@
+{
+  "runs": {
+    "previous": {
+      "label": "prior-matched",
+      "result_sha256": "cd149e6b58e109305470df0e2f1dac522e3e7cc46cb4ecce75d43534a4768f44",
+      "inputs_sha256": "9c78067a868140199a034a6a6e22fd3a5acd52353fc7ea014d31be22a43031f2",
+      "wire_sha256": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "0aaa2a6921a5953ab0f4519520615fe9dfeb98e8c17ec502c9a135fac7e7c53a",
+      "core": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+      "boundary": "mt7996_mcu_init",
+      "starve": [
+        "npu-rx1",
+        17
+      ],
+      "npu_return": 0,
+      "queues": 16,
+      "rings": [
+        2198077440,
+        1024,
+        0,
+        0,
+        2198044672,
+        2198061056
+      ],
+      "rx_irqs": [
+        70,
+        71
+      ],
+      "npu_napi_enabled": [
+        true,
+        true
+      ],
+      "posted": [
+        511,
+        17
+      ],
+      "posted_total": 7176,
+      "posted_sha256": "a8df60ab9c2fc13f2d412517407588da17c08ba4398780412ce67ba66a56242b",
+      "retained_bytes": 871424,
+      "tasklet_schedules": 1,
+      "actual_mcu_reply": false
+    },
+    "healthy": {
+      "label": "healthy-main",
+      "result_sha256": "679686df652985b6b281b2319bbeb09bca9e56fba3b3dd6a93df524e301deee5",
+      "inputs_sha256": "50a72435cdbe5c6b5869231405b0fa914dc2c4df725c2e381f34d1de46f1568e",
+      "wire_sha256": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "core": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+      "boundary": "mt7996_mcu_init",
+      "starve": null,
+      "npu_return": 0,
+      "queues": 16,
+      "rings": [
+        2198077440,
+        1024,
+        0,
+        0,
+        2198044672,
+        2198061056
+      ],
+      "rx_irqs": [
+        70,
+        71
+      ],
+      "npu_napi_enabled": [
+        true,
+        true
+      ],
+      "posted": [
+        511,
+        511
+      ],
+      "posted_total": 7670,
+      "posted_sha256": "773ef14f69315cabaa599b4ada9843614e9ea9315726e852b10880287594cf20",
+      "retained_bytes": 871424,
+      "tasklet_schedules": 1,
+      "actual_mcu_reply": false
+    },
+    "partial": {
+      "label": "fixed-partial",
+      "result_sha256": "1c8b6a0eb89a4440af427b5e8fa060fa9494d43bf9f59ff86f15970b6475712f",
+      "inputs_sha256": "50a72435cdbe5c6b5869231405b0fa914dc2c4df725c2e381f34d1de46f1568e",
+      "wire_sha256": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "core": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+      "boundary": "npu-rx-init-error",
+      "starve": [
+        "npu-rx1",
+        17
+      ],
+      "npu_return": -12,
+      "queues": 16,
+      "rings": [
+        2198077440,
+        1024,
+        0,
+        0,
+        2198044672,
+        2198061056
+      ],
+      "rx_irqs": [
+        70,
+        71
+      ],
+      "npu_napi_enabled": [
+        true,
+        false
+      ],
+      "posted": [
+        511,
+        17
+      ],
+      "posted_total": 7176,
+      "posted_sha256": "a8df60ab9c2fc13f2d412517407588da17c08ba4398780412ce67ba66a56242b",
+      "retained_bytes": 871424,
+      "tasklet_schedules": 0,
+      "actual_mcu_reply": false
+    },
+    "empty": {
+      "label": "fixed-empty",
+      "result_sha256": "a1be6dd6d416dcfb91378fa738d039469032e51ee075fa783c039c02202499ae",
+      "inputs_sha256": "e312f4890c02e13cb3771bc2761ade05418ea8779685bf8fe70f07927287d7f7",
+      "wire_sha256": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "core": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+      "boundary": "npu-rx-init-error",
+      "starve": [
+        "npu-rx0",
+        0
+      ],
+      "npu_return": -12,
+      "queues": 15,
+      "rings": [
+        2198077440,
+        1024,
+        0,
+        0,
+        2198044672,
+        0
+      ],
+      "rx_irqs": [
+        70
+      ],
+      "npu_napi_enabled": [
+        false
+      ],
+      "posted": [
+        0,
+        null
+      ],
+      "posted_total": 6648,
+      "posted_sha256": "2b274fbf7cb5128163bc557b4081fe939b3c012de0cc8c7f81da2573e280fa51",
+      "retained_bytes": 838656,
+      "tasklet_schedules": 0,
+      "actual_mcu_reply": false
+    },
+    "mcu": {
+      "label": "radio-command",
+      "result_sha256": "7894f51d55ffe17901790ddbaee46dfab6f7f0624cc984cdf1683d49692c2515",
+      "inputs_sha256": "5ad052639fe43ccb0abad826c0381546cd557181a447369dcd3a0b44f158bcb5",
+      "wire_sha256": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "core": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+      "boundary": "mcu-wait",
+      "starve": null,
+      "npu_return": 0,
+      "queues": 16,
+      "rings": [
+        2198077440,
+        1024,
+        0,
+        0,
+        2198044672,
+        2198061056
+      ],
+      "rx_irqs": [
+        70,
+        71
+      ],
+      "npu_napi_enabled": [
+        true,
+        true
+      ],
+      "posted": [
+        511,
+        511
+      ],
+      "posted_total": 7670,
+      "posted_sha256": "773ef14f69315cabaa599b4ada9843614e9ea9315726e852b10880287594cf20",
+      "retained_bytes": 871424,
+      "tasklet_schedules": 1,
+      "actual_mcu_reply": false
+    }
+  },
+  "manifest": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+  "loader": "c327c68910e270d20abcd5b71b6ea87d5a131298881c2da119410bf37b503048",
+  "module_pins": {
+    "mt76.ko": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+    "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+    "mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57",
+    "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118"
+  },
+  "native_export_count": 130,
+  "masks": [
+    255,
+    255,
+    255
+  ],
+  "mailbox_count": 8,
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "drain_state": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "radio_mcu": {
+    "native": [
+      "mt7996_mcu_init",
+      "mt7996_mcu_init_firmware",
+      "mt76_connac_mcu_patch_sem_ctrl",
+      "mt7996_mcu_send_message",
+      "mt76_dma_tx_queue_skb_raw",
+      "mt76_mcu_get_response"
+    ],
+    "command": "PATCH_SEM_CONTROL",
+    "op": "GET",
+    "command_id": 16,
+    "sequence": 1,
+    "qid": 17,
+    "bytes": 68,
+    "packet_sha256": "d158d42bfaed8d4ffc9f7e663715172910d430c43014e5c9185841e28bf9acb7",
+    "descriptor_sha256": "e6f3fced3d50b027fba00b818cc58ed8641c27c25a59b0ee99fe3e3944c1be8c",
+    "dma": 2262827008,
+    "producer_index": 1,
+    "consumer_index": 0,
+    "modeled_rom_download_ready": true,
+    "actual_mcu_reply": false,
+    "physical_irq": false,
+    "kernel": [
+      "__alloc_skb",
+      "skb_put",
+      "skb_push",
+      "is_vmalloc_addr",
+      "dma_map_page_attrs"
+    ]
+  },
+  "normal": {
+    "coherent_reserved_pages": 125,
+    "entries_bytes": 476160,
+    "provider_queue_bytes": 871424,
+    "descriptor_sha256": "23f2033ea2c2dc209cb839897e68882036204a457046d734e27c5d2ab83e418a",
+    "posted_pages": 7670,
+    "posted_sha256": "773ef14f69315cabaa599b4ada9843614e9ea9315726e852b10880287594cf20",
+    "posted": {
+      "wm-event": 511,
+      "wa-event": 1023,
+      "main": 1535,
+      "main-wa": 511,
+      "band2": 1535,
+      "band2-wa": 511,
+      "rro0": 0,
+      "txfree0": 511,
+      "rro2": 0,
+      "txfree2": 511,
+      "npu-rx0": 511,
+      "npu-rx1": 511
+    },
+    "checked_event_dma": 2197905408,
+    "event_serial": 17,
+    "mailboxes": [
+      2197815296,
+      2197819392,
+      2197823488,
+      2197827584,
+      2197831680,
+      2197835776,
+      2197839872,
+      2197843968
+    ],
+    "bidirectional_checks": true,
+    "physical_drains": false
+  },
+  "rings": [
+    {
+      "name": "tx0",
+      "hw": 21,
+      "n": 1024,
+      "stride": 208,
+      "buf": 0,
+      "bar": 869456,
+      "event": false,
+      "dma": 2198077440
+    },
+    {
+      "name": "wm",
+      "hw": 17,
+      "n": 256,
+      "stride": 16,
+      "buf": 0,
+      "bar": 869392,
+      "event": false,
+      "dma": 2197848064
+    },
+    {
+      "name": "wa",
+      "hw": 20,
+      "n": 256,
+      "stride": 16,
+      "buf": 0,
+      "bar": 869440,
+      "event": false,
+      "dma": 2197852160
+    },
+    {
+      "name": "download",
+      "hw": 16,
+      "n": 128,
+      "stride": 16,
+      "buf": 0,
+      "bar": 869376,
+      "event": false,
+      "dma": 2197856256
+    },
+    {
+      "name": "wm-event",
+      "hw": 0,
+      "n": 512,
+      "stride": 16,
+      "buf": 2368,
+      "bar": 869632,
+      "event": false,
+      "dma": 2197864448
+    },
+    {
+      "name": "wa-event",
+      "hw": 1,
+      "n": 1024,
+      "stride": 16,
+      "buf": 2368,
+      "bar": 869648,
+      "event": false,
+      "dma": 2197880832
+    },
+    {
+      "name": "main",
+      "hw": 4,
+      "n": 1536,
+      "stride": 16,
+      "buf": 2048,
+      "bar": 869696,
+      "event": false,
+      "dma": 2197913600
+    },
+    {
+      "name": "main-wa",
+      "hw": 2,
+      "n": 512,
+      "stride": 16,
+      "buf": 2048,
+      "bar": 869664,
+      "event": false,
+      "dma": 2197872640
+    },
+    {
+      "name": "band2",
+      "hw": 5,
+      "n": 1536,
+      "stride": 16,
+      "buf": 2048,
+      "bar": 869712,
+      "event": false,
+      "dma": 2197946368
+    },
+    {
+      "name": "band2-wa",
+      "hw": 3,
+      "n": 512,
+      "stride": 16,
+      "buf": 2048,
+      "bar": 869680,
+      "event": false,
+      "dma": 2197897216
+    },
+    {
+      "name": "rro0",
+      "hw": 8,
+      "n": 1536,
+      "stride": 16,
+      "buf": 2120,
+      "bar": 869760,
+      "event": false,
+      "dma": 2197979136
+    },
+    {
+      "name": "txfree0",
+      "hw": 9,
+      "n": 512,
+      "stride": 16,
+      "buf": 2120,
+      "bar": 869776,
+      "event": true,
+      "dma": 2197905408
+    },
+    {
+      "name": "rro2",
+      "hw": 6,
+      "n": 1024,
+      "stride": 16,
+      "buf": 2120,
+      "bar": 869728,
+      "event": false,
+      "dma": 2198011904
+    },
+    {
+      "name": "txfree2",
+      "hw": 7,
+      "n": 512,
+      "stride": 16,
+      "buf": 2120,
+      "bar": 869744,
+      "event": false,
+      "dma": 2198028288
+    },
+    {
+      "name": "npu-rx0",
+      "hw": 0,
+      "n": 512,
+      "stride": 24,
+      "buf": 2120,
+      "bar": 0,
+      "event": false,
+      "dma": 2198044672
+    },
+    {
+      "name": "npu-rx1",
+      "hw": 0,
+      "n": 512,
+      "stride": 24,
+      "buf": 2120,
+      "bar": 0,
+      "event": false,
+      "dma": 2198061056
+    }
+  ],
+  "package": {
+    "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+    "export": {
+      "openwrt": {
+        "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+        "patched_tree": "abc967301a8d49c7a144df3c62647ecbf80667e9",
+        "checked_paths": 117
+      },
+      "luci": {
+        "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+        "patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9",
+        "checked_paths": 5
+      },
+      "component_installs": 31,
+      "feeds": 5,
+      "defconfig": "29b577dd1c152d29b3ce6bcd26ab4638981f23c246c4cd7d1acc1a3c72634b98"
+    },
+    "parent": {
+      "archive": "kmod-mt76-core-6.18.64.2026.10.28~0936617d-r2.apk",
+      "sha256": "660d4e1e4b2a1138c7d1cf4629c9c197a786f936c205e2b960582f3136c512a8",
+      "version": "6.18.64.2026.10.28~0936617d-r2",
+      "module": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+      "installed": "85de0224161e469f0257daec582e121a1a57c18e8dbaf50191c14f7a6c2b7905",
+      "depends": [
+        "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+        "kmod-airoha-eth",
+        "kmod-mac80211"
+      ]
+    },
+    "selected": {
+      "archive": "kmod-mt76-core-6.18.64.2026.10.28~0936617d-r3.apk",
+      "sha256": "779b6761c8afc0f42e17dcab40cb372f63578471c8f6c485ffca47ae9a56c157",
+      "version": "6.18.64.2026.10.28~0936617d-r3",
+      "module": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+      "installed": "ac1e9fe40609a1e189eca651394166676b026a4a319df971938f7020c9a1f2f0",
+      "depends": [
+        "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+        "kmod-airoha-eth",
+        "kmod-mac80211"
+      ]
+    },
+    "version_order": "<",
+    "full_fit": false,
+    "board": false
+  },
+  "build": {
+    "parent": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+    "corrected": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+    "repeat": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+    "patch": "db96e3cd14aec12441454349dd004884bdc7245eba7d42e19c7d2a1f9fb16227",
+    "unchanged_objects": 16,
+    "receipt": "e109514374ea83a9c835b4f3c645517b7193f051e1f44a0e603acd835f7a9dc6"
+  },
+  "full_fit": false,
+  "board": false,
+  "actual_radio_firmware_reply": false,
+  "tx1": false,
+  "physical_traffic": false
+}

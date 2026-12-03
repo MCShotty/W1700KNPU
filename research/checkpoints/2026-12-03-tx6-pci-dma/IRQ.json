@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "actual": {
+    "passed": true,
+    "cases": 364,
+    "handler_fault_cases": 96,
+    "start_fault_cases": 48,
+    "rearm_fault_cases": 48,
+    "stop_fault_cases": 96,
+    "late_start_fault_cases": 2,
+    "ordinary_poll_cases": 19,
+    "returncode": 0,
+    "source_sha256": "92d470756160244a392d33086743d2497ee6e3c1d4275a30414112b3140f4c74",
+    "binary_sha256": "8a04010b9268886f869011733e1f10aacd726eaacae2ae7f468640ff7aa064c2",
+    "log_sha256": "91a1a6dfae46d990ab3371bc34a6fbbdc957797fed1db5dc30f820fbae6fe6cf"
+  },
+  "mutants": [
+    {
+      "name": "missing-fault-depth",
+      "rejected": true
+    },
+    {
+      "name": "missing-sticky-error",
+      "rejected": true
+    },
+    {
+      "name": "accept-mask-readback-mismatch",
+      "rejected": true
+    },
+    {
+      "name": "schedule-after-ack-error",
+      "rejected": true
+    },
+    {
+      "name": "lose-late-start-fault",
+      "rejected": true
+    },
+    {
+      "name": "shared-auto-enabled-registration",
+      "rejected": true
+    },
+    {
+      "name": "missing-permanent-IRQ-unregistration",
+      "rejected": true
+    },
+    {
+      "name": "IRQ-zero-mistaken-for-unrequested",
+      "rejected": true
+    },
+    {
+      "name": "mask-error-skips-CPU-unbind",
+      "rejected": true
+    },
+    {
+      "name": "late-registration-not-closed",
+      "rejected": true
+    },
+    {
+      "name": "short-cold-refill-accepted",
+      "rejected": true
+    }
+  ],
+  "sanitizers": [
+    "address",
+    "undefined",
+    "leak"
+  ],
+  "physical_IRQ_or_DMA_contract": false,
+  "hardware": false,
+  "original_receipt_sha256": "81549c10000bf06c2cf0d3e70e7df0d8c37758270487d88018e68344bd202e63"
+}

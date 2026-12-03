@@ -1,6 +1,20 @@
 # W1700KNPU Workspace
 
-## Selected OpenWrt And TX6
+## Selected OpenWrt And TX6p1
+
+Use `r38728-merged-3e2654d3e6-tx6p1`, lock `b9765e92`, Linux 6.18.64.
+The [native PCI/DMA and radio-command receipts](research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)
+use the corrected `kmod-mt76-core` release `r3`. NPU CODE/DATA and its APK
+are unchanged. The current source was checked in a temporary copy-on-write
+view; the persistent tx6 directory below is its predecessor, not a tx6p1 FIT.
+Resume at the radio ROM patch-semaphore response wait on the same PCI owner.
+Do not count a modeled response as real MCU acceptance, or ring construction
+as DMA quiescence. Keep the board disconnected.
+Use the SubQ API for delegated exploration and the OpenAI API directly
+with `gpt-6.2-sol`, reasoning `max`, for other delegated work. Do not
+fall back to subscription agents. Verify suggestions against native evidence.
+
+## Predecessor TX6
 
 Use `r38728-merged-3e2654d3e6-tx6`, source lock `0aaa2a69`, Linux
 6.18.64, NPU APK `20261124_p4-r2`. The regular WSL checkout owns GitHub
@@ -15,9 +29,6 @@ Resume the [native PCI owner](research/checkpoints/2026-12-03-tx6-pci-ownership/
 at the first WM queue after TX0. Keep the primary PCI caller running through
 DMA setup, radio MCU initialization, TX staging and RRO before band-1 TX1;
 do not reuse diagnostic mailbox transcripts as reset or hardware evidence.
-For delegated exploration use the SubQ API. For other delegated work use
-the OpenAI API directly with `gpt-6.2-sol`, reasoning `max`; do not
-fall back to subscription agents. Verify suggestions against native evidence.
 
 ## Predecessor TX5P1
 

@@ -41,9 +41,18 @@ index 7e6c919..7d6597b 100644
  endef
  
 diff --git a/package/kernel/mt76/Makefile b/package/kernel/mt76/Makefile
-index 3fcd4c9..aea8517 100644
+index 3fcd4c9..872d0f4 100644
 --- a/package/kernel/mt76/Makefile
 +++ b/package/kernel/mt76/Makefile
+@@ -1,7 +1,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=mt76
+-PKG_RELEASE:=2
++PKG_RELEASE:=3
+ 
+ PKG_LICENSE:=BSD-3-Clause-Clear
+ PKG_LICENSE_FILES:=
 @@ -17,6 +17,7 @@ PKG_USE_NINJA:=0
  PKG_BUILD_PARALLEL:=1
  

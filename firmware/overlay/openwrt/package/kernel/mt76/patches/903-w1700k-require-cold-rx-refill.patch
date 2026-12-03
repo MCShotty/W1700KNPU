@@ -1,0 +1,14 @@
+--- a/npu.c
++++ b/npu.c
+@@ -449,6 +449,11 @@ int mt76_npu_rx_queue_init(struct mt76_dev *dev, struct mt76_queue *q)
+ 	state->blocked |= BIT(index);
+ 	spin_unlock_irqrestore(&dev->mmio.irq_lock, flags);
+ 	mt76_npu_fill_rx_queue(dev, q);
++	/* Keep the IRQ masked if the checked cold ring is only partly backed. */
++	if (READ_ONCE(dev->npu_dma.hold) && q->queued != q->ndesc - 1) {
++		err = -ENOMEM;
++		goto out;
++	}
+ 	if (!mt76_napi_enable(dev, qid))
+ 		err = -ESHUTDOWN;
+ out:

@@ -36,6 +36,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--name', required=True)
     parser.add_argument('--mutants', action='store_true')
+    parser.add_argument('--cold-refill', action='store_true')
     parser.add_argument('--mt76-root', type=Path, default=CONSUMER.parent)
     parser.add_argument('--harness', type=Path, default=HARNESS)
     args = parser.parse_args()
@@ -79,6 +80,10 @@ def main():
     for token in ('/* ACTUAL_TYPES */', '/* ACTUAL_BODIES */'):
         assert template.count(token) == 1
     source = template.replace('/* ACTUAL_TYPES */', constants + '\n' + types)
+    refill = 'READ_ONCE(dev->npu_dma.hold) && q->queued != q->ndesc - 1'
+    if args.cold_refill:
+        assert function(consumer, 'mt76_npu_rx_queue_init').count(refill) == 1
+        source = '#define TEST_COLD_REFILL 1\n' + source
     environment = dict(os.environ, ASAN_OPTIONS='detect_leaks=1:halt_on_error=1', UBSAN_OPTIONS='halt_on_error=1')
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
 
@@ -138,6 +143,8 @@ def main():
             '\tif (mt76_npu_disable_irqs(dev)) { mutex_unlock(&dev->mutex); return; }'))
         mutate('late-registration-not-closed', 'err = state->closing ? -ESHUTDOWN : state->error;',
             'err = state->error;')
+        if args.cold_refill:
+            mutate('short-cold-refill-accepted', refill, 'false')
         for name, candidate in variants:
             mutants.append(dict(name=name, **execute(candidate, name, False)))
     assert all(sha(ROOT / name) == expected for name, expected in inputs.items())

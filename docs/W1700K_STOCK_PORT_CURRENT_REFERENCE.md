@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX6p1 Checked Radio Startup
+
+Use `r38728-merged-3e2654d3e6-tx6p1`, source lock `b9765e92`, kernel 6.18.64,
+core kmod `r3`. The [selected native package and five reset runs](../research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)
+prove a fully posted cold ring is required and that the healthy host queues
+its first WM patch-semaphore request. The NPU pair and firmware APK did not
+change. No physical MCU reply, complete image, radio registration or traffic.
+
 ## 2026-12-03 - TX6 PCI Owns TX0
 
 The [compiled primary PCI probe and fresh firmware reset](../research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md)

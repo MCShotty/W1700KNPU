@@ -9,6 +9,10 @@ admission routines without changing their wire ABI or drain semantics.
 [Matched probe, queue and gate checks](../../research/checkpoints/2026-12-03-cold-probe/REPORT.md)
 describe the before/after behavior and the remaining hardware gates.
 
+The [tx6p1 radio driver correction](../../research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)
+uses that same checked pair. It refuses to enable polling on a short cold
+RX refill; it does not change the firmware wire format or assert a drain.
+
 ## Canonical PCIe Tail And INODE Owners
 
 The normal Makefile now builds22 RV32 objects, including `cold-pcie-tail.c/.h`

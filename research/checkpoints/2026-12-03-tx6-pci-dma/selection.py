@@ -1,0 +1,6 @@
+"""Pinned radio-only successor; the raw NPU pair and kernel are unchanged."""
+LOCK='b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0'
+FIXED='2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261'
+PATCH='db96e3cd14aec12441454349dd004884bdc7245eba7d42e19c7d2a1f9fb16227'
+PARENT='4c61dfa5a671b6861ceb2e14d6d196e6dd599c03'
+PARENT_LOCK='0aaa2a6921a5953ab0f4519520615fe9dfeb98e8c17ec502c9a135fac7e7c53a'

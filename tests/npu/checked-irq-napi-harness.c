@@ -31,6 +31,7 @@ struct regmap { int unused; };
 #define IRQF_SHARED 0x80u
 #define IRQF_NO_AUTOEN 0x80000u
 #define GFP_KERNEL 0
+#define READ_ONCE(x) (x)
 #define MT76_NPU_RX_BUF_SIZE 2048
 /* Symbolic routing tags;not a physical ordinary-queue register mask. */
 #define MT_INT_RX(q) (0xb4000000u | (u32)(q))
@@ -39,11 +40,12 @@ struct regmap { int unused; };
 /* ACTUAL_TYPES */
 
 struct mt76_dev;
-struct mt76_queue { struct mt76_dev *dev; unsigned int flags; };
+struct mt76_queue { struct mt76_dev *dev; unsigned int flags; int ndesc, queued; };
 struct napi_struct { unsigned int qid; bool added, enabled; };
 struct queue_ops { int (*alloc)(struct mt76_dev *,struct mt76_queue *,int,int,int,int); };
 struct mt76_dev {
     struct { struct airoha_npu *npu; spinlock_t irq_lock; struct mt76_npu_irq npu_irq; } mmio;
+    struct { bool hold; } npu_dma;
     struct mt76_queue q_rx[__MT_RXQ_MAX];
     struct napi_struct napi[__MT_RXQ_MAX];
     struct queue_ops *queue_ops;
@@ -59,6 +61,7 @@ static struct device device;
 static int mutex_depth, spin_depth, rcu_depth, rcu_locks, rcu_unlocks;
 static unsigned int schedules, ordinary, errors_logged, stage_failure, stage_calls;
 static unsigned int allocations, names, requests, fills, fail_allocation, fail_name, fail_request, frees;
+static int available_pages;
 static unsigned int enables[2], disables[2], depth[2];
 static bool claimed[2], late_fault, late_done, active_handler;
 static int late_queue, target_queue;
@@ -123,10 +126,11 @@ static bool mt76_napi_enable(struct mt76_dev *dev,unsigned int qid) {
 }
 static void mt76_npu_fill_rx_queue(struct mt76_dev *dev,struct mt76_queue *q) {
     assert(dev==&chip.mt76 && mutex_depth==1);fills++;
+    q->queued=available_pages < q->ndesc-1 ? available_pages : q->ndesc-1;
 }
 static int allocate(struct mt76_dev *dev,struct mt76_queue *q,int id,int count,int bytes,int reg) {
     assert(dev==&chip.mt76 && mutex_depth==1 && count==512 && bytes==MT76_NPU_RX_BUF_SIZE);
-    allocations++;q->dev=dev;return fail_allocation?-ENOMEM:0;
+    allocations++;q->dev=dev;q->ndesc=count;return fail_allocation?-ENOMEM:0;
 }
 static struct queue_ops queue_ops={allocate};
 static const char *devm_kasprintf(struct device *dev,gfp_t flags,const char *format,int q) {
@@ -207,6 +211,7 @@ static void reset(void) {
     fail_allocation=fail_name=fail_request=accesses=rcu_locks=rcu_unlocks=frees=0;
     mask_bits[0]=unrelated[0]=0x5a000008u;mask_bits[1]=unrelated[1]=0xa5000020u;pending=0x80030005u;
     chip.mt76.mmio.npu=&npu;chip.mt76.queue_ops=&queue_ops;chip.mt76.dev=&device;
+    chip.mt76.npu_dma.hold=true;available_pages=511;
     npu.regmap=&map;npu.irqs[0]=91;npu.irqs[1]=92;
     npu.ops.wlan_irq_read=airoha_npu_wlan_irq_read_checked;
     npu.ops.wlan_irq_ack=airoha_npu_wlan_irq_ack_checked;
@@ -341,6 +346,21 @@ int main(void) {
         reset();running();
         assert(mt76_npu_irq_handler(92-q,&chip.mt76.q_rx[MT_RXQ_NPU0+q])==IRQ_NONE && !schedules);cases++;
     }
+#ifdef TEST_COLD_REFILL
+    for(int i=0;i<2;i++) {
+        int q=MT_RXQ_NPU0+i;
+        reset();available_pages=i?17:0;
+        assert(mt76_npu_rx_queue_init(&chip.mt76,&chip.mt76.q_rx[q])==-ENOMEM);
+        assert(chip.mt76.q_rx[q].queued==available_pages && chip.mt76.napi[q].added && !chip.mt76.napi[q].enabled);
+        assert(claimed[i] && !enables[i] && !schedules);
+        mt76_npu_shutdown_irqs(&chip.mt76);
+        assert(frees==1 && !claimed[i]);mt76_npu_shutdown_irqs(&chip.mt76);assert(frees==1);
+        cases++;
+        reset();chip.mt76.npu_dma.hold=false;available_pages=17;
+        assert(!mt76_npu_rx_queue_init(&chip.mt76,&chip.mt76.q_rx[q]) && chip.mt76.napi[q].enabled);
+        cases++;
+    }
+#endif
     for(int partial=0;partial<=2;partial++) {
         reset();
         for(int q=0;q<partial;q++)assert(!mt76_npu_rx_queue_init(&chip.mt76,&chip.mt76.q_rx[MT_RXQ_NPU0+q]));
