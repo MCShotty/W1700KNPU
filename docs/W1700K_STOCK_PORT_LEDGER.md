@@ -1,5 +1,24 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Paired PCI Radio Parity And First Independent NPU RRO Publication
+
+[Native driver comparison, paired probe and independent NPU staging](../research/checkpoints/2026-12-04-radio-start-compare/REPORT.md).
+All 867 stock transport calls and serialized packets match across the old
+and current drivers in three PCI topologies. Pairing adds the band-1
+ownership handshake and shifts four queue register windows; the ready
+read is still on the primary BAR. A fresh current probe returns `-EIO`,
+releases four handlers and two vector allocations, and refuses reprobe of
+both retained identities. The historical 7991 companion enabled at
+5.0 GT/s x1; no physical recognition register sample was captured.
+
+A separate fresh NPU reset stops at radio MCU entry. A test caller
+executes production TX preparation, RRO OPEN, three ENROLLs and the first
+PUBLISH. Six TX buffers and three 64 KiB extents are owned; all 49,155
+RV memory effects and the identical 30,356-byte host/firmware journals
+were checked. The journal is BUILDING; no radio registration, hardware
+activation or physical drain. All 452 host regressions passed. No firmware
+or driver changes, board contact, new FIT or flash. Source lock `644bab4d`.
+
 ## 2026-12-04 - Native PCI Errors Retain DMA; Earlier Board Used The Same Radio Files
 
 [Two full native probe returns and a physical evidence recheck](../research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md).

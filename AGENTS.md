@@ -8,8 +8,15 @@ continues the [bounded FWDL cleanup](research/checkpoints/2026-12-04-fwdl-retire
 through WM, DSP and WA. The [failed-probe and historical board check](research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md)
 now covers the entire native timeout and queue-full unwind. The earlier
 board boot contained all four current radio files; its registered PHY
-supports readiness on that older stack only. For the remaining positive
-path, compare the old and current start commands and register accesses.
+supports readiness on that older stack only. The [paired PCI and cross-version comparison](research/checkpoints/2026-12-04-radio-start-compare/REPORT.md)
+matches all 867 packets and the actual ready-read path. Use the paired
+5.0 GT/s x1 topology when testing the current CPU/NPU path. The missing
+positive evidence is a device-origin ready transition, not a different
+firmware filename or start option in the tested cases.
+The independent NPU caller on a separate fresh reset prepares six TX
+buffers and publishes V3 RRO element 0. Resume that work at element 1,
+slot 3. Its original PCI frame never entered radio startup; do not cite
+the staged buffers or first publication as post-MCU registration.
 Do not install an old ready bit in the current PCI owner or reuse a
 buffer on a modeled control reply, claim a physical drain, or connect the
 board. The verified exports used a temporary overlay, not a persistent

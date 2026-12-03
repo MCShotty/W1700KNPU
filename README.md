@@ -12,7 +12,12 @@ return the original PCI errors and retain DMA ownership. The September
 physical boot contained the same four radio files and passed its older
 driver's registration gate. Consumer progress and radio replies on tx6p2
 were modeled; a running current radio, hardware boot and new full image
-are not qualified.
+are not qualified. The [paired PCI comparison](research/checkpoints/2026-12-04-radio-start-compare/REPORT.md)
+matches all 867 old/current driver packets on the checked inputs. Pairing
+the companion routes band 0 to PCIe1 and moves four queue register windows;
+the ready read still uses the primary BAR. A separate NPU caller on a fresh
+reset prepares six TX buffers and publishes the first V3 RRO element.
+Linux and firmware journals match; the original radio frame was not advanced.
 
 ## Predecessor: tx6p1
 

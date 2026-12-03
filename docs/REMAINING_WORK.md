@@ -1,6 +1,27 @@
 # Remaining W1700K Work
 
-## After The TX6p2 Failed Probe
+## After The Paired PCI Comparison
+
+The [cross-version module comparison and paired probe](../research/checkpoints/2026-12-04-radio-start-compare/REPORT.md)
+match 867 serialized packets and the complete direct ready-read path.
+Do not repeat a filename/start-option comparison as proof of a physical
+ready transition. The historical supplier enabled at 5.0 GT/s x1; its
+recognition read was not recorded. Use the paired current case for the
+different queue register windows and both retained PCI identities.
+Keep the original post-MCU registration path gated on independent
+readiness evidence. No board access, physical DMA retirement or client
+traffic is authorized or established by these offline comparisons.
+
+For the independent NPU path, start at V3 element 1 (allocation slot 3).
+The fresh paired endpoint has six enrolled TX buffers, two BA extents and
+one published element, with byte-identical host/RV journals. Advance the
+remaining 127 element arrays, eight MSDU extents and the session extent;
+check all remaining 128 publications before hardware activation. Prefer
+the actual radio constructor or a source-identical isolated wrapper. Do
+not preload an old journal, promote projected pool capacity to allocation
+evidence, or confuse this separate caller with successful PCI registration.
+
+## Preceding TX6p2 Failed Probe
 
 The [current native unwind and older physical comparison](../research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md)
 close the negative paths: ready timeout returns `-EIO`, queue backpressure

@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p2 Paired PCI And Radio Startup Comparison
+
+The [two measured driver cohorts](../research/checkpoints/2026-12-04-radio-start-compare/REPORT.md)
+issue identical ROM/WM/DSP/WA controls and scatter bytes. The fresh paired
+NPU/PCI probe reproduces all 867 serialized packets; band 0 routes to
+PCIe1 and four queue-register offsets move by `0x4000`. The ready register
+does not move. The original PCI probe times out and both retained identities
+refuse reprobe. On a separate fresh reset an independent NPU client
+prepares six TX buffers, opens V3 RRO and publishes the first element.
+Host and RV journals agree on three allocations and one confirmation,
+not a completed RRO setup. This is not a current positive radio or
+hardware test. Source lock `644bab4d` is unchanged.
+
 ## 2026-12-04 - TX6p2 Ready Timeout And Historical Comparison
 
 The [native failed probes and September binary check](../research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md)
