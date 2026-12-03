@@ -57,10 +57,17 @@ def verify(pair,kbuild,radio,project=ROOT,*,lock_pin=LOCK,firmware=CHECKED,manif
     checked(lock,lock_pin)
     product=json.loads(checked(radio.parents[1]/'radio-result.json',TX3))
     require(product['lock']==LOCK,'Wrong tx3 radio receipt')
-    pins=product['products'];out=peer.Peer(pair,pins=firmware,manifest_pin=manifest_pin)
-    incoming=ReturnPeer(pair,pins=firmware,manifest_pin=manifest_pin,retry=retry)
     require(hashlib.sha256((kbuild.parent/'kernel-result.json').read_bytes()).hexdigest()==
             'c68f9d9e2c24382b64eecb768131de10d8d2c5e6b25c0c4203c8dd0a8bbfd0ef','Wrong Linux build')
+    return driver_cases(pair,kbuild,radio,pins=product['products'],lock_pin=lock_pin,firmware=firmware,
+                        manifest_pin=manifest_pin,retry=retry,originals=originals)
+
+
+def driver_cases(pair,kbuild,radio,*,pins,lock_pin,firmware,manifest_pin,retry,originals):
+    """Run the same guest matrix after the caller binds these modules to their producer."""
+    require(__debug__,'Native kernel readback requires assertions enabled')
+    out=peer.Peer(pair,pins=firmware,manifest_pin=manifest_pin)
+    incoming=ReturnPeer(pair,pins=firmware,manifest_pin=manifest_pin,retry=retry)
     images=host.modules(radio,pins,extra_core=(linux.POLL,linux.FILL,linux.FINISH_POLL,'mt76_rx_complete',linux.MASK),
                         extra_radio=(linux.RX,linux.WORK,linux.RESET))
     geometry=linux.partition(images,linux.raw_ops(radio/'mt7996/mt7996e.ko'))

@@ -46,6 +46,32 @@ def raw_ops(path):
     return data
 
 
+def partition_sites(images):
+    core,radio=images
+    def find(obj,symbol,pattern):
+        base,size=obj.partition_symbols[symbol];pat=bytes.fromhex(pattern)
+        hits=[pc for pc in range(base,base+size-len(pat)+1,4)
+              if obj.code[pc-obj.base:pc-obj.base+len(pat)]==pat]
+        require(len(hits)==1,'Missing or ambiguous partition instruction sequence in '+symbol)
+        return hits[0]
+    def word(obj,pc):
+        return struct.unpack_from('<I',obj.code,pc-obj.base)[0]
+    def target(pc,value,bits):
+        imm=(value>>5)&((1<<bits)-1)
+        return pc+4*(imm-(1<<bits) if imm&(1<<(bits-1)) else imm)
+    size=find(core,'mt76_alloc_device','00144079c06e0279')
+    cmd=find(radio,'__mt7996_npu_hw_init','17008452f76b00b9e3a30191e00315aaa65e41f905988152840080522204805201008052c0003fd6f303002a')
+    write=find(radio,'__mt7996_npu_hw_init','c05e67b9e1318f12d76a0279')
+    branch=word(radio,cmd+44)
+    require(branch&0xff00001f==0x34000000 and target(cmd+44,branch,19)==write,'Wrong command-33 success branch')
+    latch=find(core,'mt76_npu_init','2000805220b32939')
+    pc,n=core.partition_symbols['mt76_npu_init']
+    hold,=[a for a in range(pc,pc+n,4) if word(core,a)&0xfff8001f==0x37000000 and target(a,word(core,a),14)==latch]
+    back=word(core,latch+8);disp=back&0x3ffffff
+    require(back>>26==5 and latch+8+4*(disp-(1<<26) if disp&(1<<25) else disp)==hold+4,'Wrong binding continuation')
+    return size,cmd,write,hold
+
+
 def partition(images,ops):
     """Execute the real scalar load/store and command-33 call site, including the failure branch."""
     vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
@@ -56,25 +82,26 @@ def partition(images,ops):
     vm.mem_write(host.DRIVER,ops);put(vm,PROVIDER+696,host.CLEAN,8)
     base=host.DEV+0x4000
     vm.reg_write(A[0],host.DRIVER);vm.reg_write(A[22],base)
-    vm.emu_start(host.CORE+0x43b4,host.CORE+0x43bc,count=2)
+    site,cmd,write,hold=partition_sites(images)
+    vm.emu_start(site,site+8,count=2)
     size=rd(vm,base+310,2);require(size==HOST_COUNT,'Linked driver size copy')
     results=[]
-    for error,end in ((-5,0x20494),(0,0x20534)):
+    for error,end in ((-5,cmd+48),(0,write+12)):
         vm.reg_write(SP,host.STACK+0x3000);vm.reg_write(A[21],PROVIDER);vm.reg_write(A[22],base)
-        vm.emu_start(host.RADIO+0x20464,host.CLEAN,count=30)
+        vm.emu_start(cmd,host.CLEAN,count=30)
         args=[vm.reg_read(r) for r in A[:6]]
         require(vm.reg_read(PC)==host.CLEAN and args[:3]==[PROVIDER,0,33] and args[4:]==[4,0xcc0],
                 'Wrong function, core, operation or payload width')
         value=rd(vm,args[3]);require(value==HARDWARE_COUNT,'Wrong hardware partition')
-        require(vm.reg_read(A[30])==host.RADIO+0x2048c,'Wrong transport return address')
-        vm.reg_write(A[0],error&0xffffffff);vm.emu_start(vm.reg_read(A[30]),host.RADIO+end,count=16)
-        require(vm.reg_read(PC)==host.RADIO+end and rd(vm,base+308,2)==(0 if error else value),
+        require(vm.reg_read(A[30])==cmd+40,'Wrong transport return address')
+        vm.reg_write(A[0],error&0xffffffff);vm.emu_start(vm.reg_read(A[30]),end,count=16)
+        require(vm.reg_read(PC)==end and rd(vm,base+308,2)==(0 if error else value),
                 f'Partition result {error}: PC {vm.reg_read(PC):#x}, start {rd(vm,base+308,2)}, x22 {vm.reg_read(A[22]):#x}')
         results.append(dict(transport_result=error,opcode=33,value=value,host_start=rd(vm,base+308,2)))
     flags=[]
     for classified in (0,1):
         put(vm,HOLD,0,1);vm.reg_write(A[25],host.DEV+0x6000);vm.reg_write(A[0],classified)
-        vm.emu_start(host.CORE+0xf00c,host.CORE+0xf010,count=8)
+        vm.emu_start(hold,hold+4,count=8)
         flags.append(rd(vm,HOLD,1))
     require(flags==[0,1],'Provider classification did not latch before endpoint binding')
     return dict(size=size,start=results[-1]['host_start'],command=results,checked_hold=flags[-1])

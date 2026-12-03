@@ -27,7 +27,7 @@ def inspect(run,pair):
     return inspect_selected(run,pair,lock,dirname,(ROOT/'firmware/overlay/openwrt/version').read_text().strip())
 
 
-def inspect_selected(run,pair,lock,dirname,revision):
+def inspect_selected(run,pair,lock,dirname,revision,*,image_check=None):
     out=run/'artifacts/targets/airoha/an7581';profiles=out/'profiles.json'
     doc=json.loads(profiles.read_bytes());board=doc['profiles']['gemtek_w1700k-ubi']
     need(doc['target']=='airoha/an7581' and doc['linux_kernel']['version']==lock['kernel']=='6.18.64' and
@@ -73,8 +73,11 @@ def inspect_selected(run,pair,lock,dirname,revision):
             pin=hashlib.sha256(read('lib/modules/'+lock['kernel']+'/'+name+'.ko')).hexdigest()
             need(pin==digest(target),'Rootfs module is not the world module: '+name)
             mods[name]=dict(linked_sha256=digest(raw),packaged_sha256=pin)
-    return dict(image=image.name,image_sha256=digest(image),bytes=image.stat().st_size,profiles_sha256=digest(profiles),
+        audit=image_check(run,doc,image,files['rootfs'],installed,mods,tmp) if image_check else None
+    result=dict(image=image.name,image_sha256=digest(image),bytes=image.stat().st_size,profiles_sha256=digest(profiles),
                 revision=revision,fit_config=config,fit_components=parts,board=model,compatible=compat,memory_regions=stem,
                 modules=mods,checked_pair=pair,installed_packages=len(installed),
                 selected_packages={k:installed[k] for k in sorted(REQUIRED)},wpad_sha256=hashlib.sha256(wpad).hexdigest(),
                 wpad_needed=libs,hardware=False,boot_tested=False)
+    if image_check:result['rootfs_audit']=audit
+    return result

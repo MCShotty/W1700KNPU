@@ -39,6 +39,9 @@ class Module:
             elf=ELFFile(f); syms=elf.get_section_by_name('.symtab')
             require(elf['e_machine']=='EM_AARCH64' and elf.little_endian,'Wrong radio ABI')
             text=elf.get_section_by_name('.text'); idx=elf.get_section_index('.text'); self.code=bytearray(text.data())
+            self.partition_symbols={s.name:(base+s['st_value'],s['st_size']) for s in syms.iter_symbols()
+                                    if s['st_shndx']==idx and s.name in
+                                    ('mt76_alloc_device','mt76_npu_init','__mt7996_npu_hw_init')}
             self.funcs={s.name:(base+s['st_value'],s['st_size']) for s in syms.iter_symbols()
                         if s['st_shndx']==idx and (s.name in names or
                         ('generic-add' in names and s.name.startswith('mt76_dma_add_buf.')))}

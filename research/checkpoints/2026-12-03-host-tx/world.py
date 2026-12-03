@@ -41,6 +41,9 @@ class Selection:
     runner: Path = HERE/'world.py'
     extra_helpers: tuple = ()
     radio_check: Callable | None = None
+    selected_firmware: Callable | None = None
+    other_predecessors: tuple = ()
+    image_check: Callable | None = None
 
 
 def inputs(selection=Selection()):
@@ -55,6 +58,8 @@ def inputs(selection=Selection()):
          == (build / '.config').read_bytes(), 'Another package selection changed')
     # Only these two export entries and the project build/revision labels may differ.
     for key in set(old) | set(lock):
+        if key=='checked_npu_pair' and selection.selected_firmware is not None and key not in old:
+            continue
         if key not in ('build_directory','snapshot','openwrt'):
             need(old[key] == lock[key], 'Changed upstream, component or feed: '+key)
     def entries(doc):
@@ -81,6 +86,14 @@ def inputs(selection=Selection()):
          {p.name for p in dl.iterdir()} == expected.keys(), 'Invalid parent source cache')
     for n,pin in expected.items():
         known(dl/n,pin)
+    if selection.selected_firmware:
+        stage,files=selection.selected_firmware(lock)
+        need(set(files)=={p.name for p in stage.iterdir()} and
+             files.get('en7581_MT7996_npu_rv32.bin')==lock['checked_npu_pair']['code'] and
+             files.get('en7581_MT7996_npu_data.bin')==lock['checked_npu_pair']['data'],
+             'Selected firmware does not match the source lock')
+        for n,pin in files.items():known(stage/n,pin)
+        return lock,build,version,dl,stage,files
     pair = OLD/'current-pair-a'
     receipt = json.loads(known(pair/'result.json',PAIR).read_bytes())
     stage = pair/'logical/deploy/bin/fresh/package'
@@ -119,15 +132,20 @@ def check_make(base, local, dest):
     return answers
 
 
+def check_predecessors(selection):
+    for unit in (*selection.other_predecessors,selection.previous):
+        state=out('systemctl','--user','show',unit,'-p','ActiveState','--value')
+        need(state in ('failed','inactive'), 'Predecessor world still active: '+unit)
+    if selection.pin==LOCK:
+        need(state=='failed' and out('systemctl','--user','show',selection.previous,'-p','Result','--value')=='oom-kill',
+             'Predecessor not terminal OOM')
+
+
 def execute(probe=False, attempt='b', selection=Selection()):
     need(attempt in (('a','b','c') if probe else ('a','b')),'Unknown attempt')
     with ExitStack() as locks:
         if not probe:
-            state=out('systemctl','--user','show',selection.previous,'-p','ActiveState','--value')
-            need(state in ('failed','inactive'), 'Predecessor world still active')
-            if selection.pin==LOCK:
-                need(state=='failed' and out('systemctl','--user','show',selection.previous,'-p','Result','--value')=='oom-kill',
-                     'Predecessor not terminal OOM')
+            check_predecessors(selection)
             acquire_writers(locks)
         budget = admit(cap=(384<<20) if probe else CAP)
         budget = dict(budget['storage'], windows_available=budget['windows'],guest_available=budget['linux'],
@@ -148,6 +166,14 @@ def execute(probe=False, attempt='b', selection=Selection()):
             local = env() | dict(GIT_ALLOW_PROTOCOL='file',CCACHE_MAXSIZE='2G',CARGO_BUILD_JOBS='1',GOMAXPROCS='1',
                                  CMAKE_BUILD_PARALLEL_LEVEL='1',MAKEFILES='/run/w1700k-serial-cmake.mk')
             namespace = preflight(base,local,dest)
+            if selection.selected_firmware:
+                inspect_stage = ('import hashlib,json,sys; from pathlib import Path; '
+                                 'print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() '
+                                 'for p in Path(sys.argv[1]).iterdir()}))')
+                mounted=json.loads(subprocess.check_output(base+['/usr/bin/python3','-B','-c',inspect_stage,
+                                  dest/'bin/npu-checked'],env=local,text=True))
+                need(mounted==pair,'Selected mount does not contain the required pair')
+                namespace=dict(namespace,mounted_firmware=mounted)
             limits = check_make(base,local,dest)
             if probe:
                 save(dispatch/'probe.json',dict(lock=selection.pin,namespace=namespace,make=limits,hardware=False))
@@ -159,9 +185,12 @@ def execute(probe=False, attempt='b', selection=Selection()):
                         ('world_build.py','world_tree.py','world_inputs.py','source_cache.py','world_fit.py')]
             pins = {f.relative_to(ROOT).as_posix():digest(f) for f in helpers}
             proof = dict(lock=selection.pin,revision=revision,config=selection.config,lower=lower,helpers=pins,
-                         parent_archive_roster=ROSTER,public_cache=CACHE,parent_firmware=PAIR,
+                         parent_archive_roster=ROSTER,public_cache=CACHE,
                          firmware=pair,budget=budget,namespace=namespace,make=limits,invocation=os.environ['INVOCATION_ID'],
                          inherited_host_objects=False,inherited_target_objects=False,world=False,hardware=False)
+            if selection.selected_firmware:
+                proof['selected_firmware_receipt']=digest(selection.evidence)
+            else:proof['parent_firmware']=PAIR
             save(dispatch/'launch.json',proof)
             print(revision,'world admitted:',digest(dispatch/'launch.json'),flush=True)
             end=time.monotonic()+DURATION
@@ -179,7 +208,7 @@ def execute(probe=False, attempt='b', selection=Selection()):
             phase='postflight'
             need(inventory(tree.parent)==lower and inputs(selection)[-1]==pair and
                  all(digest(ROOT/n)==p for n,p in pins.items()),'Source or producer changed')
-            fit=inspect_selected(run,pair,lock,tree.name,revision)
+            fit=inspect_selected(run,pair,lock,tree.name,revision,image_check=selection.image_check)
             result=dict(lock=selection.pin,launch=digest(dispatch/'launch.json'),fit=fit,hardware=False)
             if selection.radio_check:
                 phase='world-radio-replay'
