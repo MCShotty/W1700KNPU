@@ -1,4 +1,4 @@
-"""Recreate the five-commit official delta on the selected UBI2 + TX5p1 export."""
+"""Recreate the reviewed official delta on the selected UBI2 + TX5p1 export."""
 import argparse
 import hashlib
 import json
@@ -11,7 +11,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[3]
 PARENT = '4a40fed622415f883a8c059bd2c09065a7c874cb'
 OLD = '8f4c921a7a322563a63dc4b140a2159aadff5bab'
-TIP = 'c0ed13f6e07f450eba52abdcbd6f31b36438e1ac'
+FT_TIP = 'c0ed13f6e07f450eba52abdcbd6f31b36438e1ac'
+TIP = '3e2654d3e69b35e07d1648afd049b47ff0fee870'
 CARRIER = 'e5a5b349ede66094990e7518f35c34cc86e1cad0'
 WIFI = 'package/network/config/wifi-scripts/'
 AP = WIFI+'files-ucode/usr/share/ucode/wifi/ap.uc'
@@ -23,7 +24,12 @@ DIRECT = {'package/network/services/dnsmasq/patches/200-ubus_dns.patch',
           'package/utils/nvram/Makefile','package/utils/nvram/files/nvram-bcm53xx.init',
           'target/linux/bcm53xx/base-files/etc/board.d/01_leds','target/linux/bcm53xx/base-files/etc/board.d/02_network',
           'target/linux/bcm53xx/image/Makefile','target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch'}
-LABEL = b'r38726-merged-c0ed13f6e0-tx5p1'
+TAIL = {'target/linux/apm821xx/patches-6.18/712-net-ibm-emac-use-page_pool-for-RX-buffers.patch',
+        'target/linux/apm821xx/patches-6.18/714-net-ibm-emac-fix-TX-skb-double-free-in-emac_full_tx_.patch',
+        'target/linux/apm821xx/patches-6.18/715-net-ibm-emac-fix-MR0-write-in-emac_rx_enable.patch',
+        'target/linux/qualcommbe/patches-6.18/0368-net-ethernet-qualcomm-edma-spread-Rx-ring-interrupts-over-cores.patch'}
+DIRECT |= TAIL
+LABEL = b'r38728-merged-3e2654d3e6-tx5p1'
 PATCH, LOCK, CFG, VERSION = ('firmware/patches/openwrt.patch','firmware/source-lock.json',
                              'firmware/build.config','firmware/overlay/openwrt/version')
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -56,7 +62,9 @@ def sync(repo, write=False, stage=None):
          sha(old[PATCH])=='4c507cc9c414028ea93eebd0b874c736faf5645fcab9a5da12a0cff8afac0232','Wrong input')
     lock = json.loads(old[LOCK])
     need(git(repo,'merge-base',TIP,CARRIER).decode().strip()==OLD and
-         git(repo,'rev-list','--left-right','--count',TIP+'...'+CARRIER).split()==[b'5',b'32'],'Unexpected ancestry')
+         git(repo,'rev-list','--left-right','--count',TIP+'...'+CARRIER).split()==[b'7',b'32'] and
+         git(repo,'merge-base',FT_TIP,TIP).decode().strip()==FT_TIP,'Unexpected ancestry')
+    need(set(git(repo,'diff','--name-only','--no-renames',FT_TIP,TIP).decode().splitlines())==TAIL,'Unreviewed tail')
     names = set(git(repo,'diff','--no-renames','--name-only',OLD,TIP).decode().splitlines())
     need(names==DIRECT|{AFE,AP,MK},'Unreviewed upstream delta')
     orig = git(repo,'rev-parse','--path-format=absolute','--git-path','objects').decode().strip()
@@ -122,8 +130,8 @@ def sync(repo, write=False, stage=None):
         need(not entry(after,DUP) and not (ROOT/'firmware/overlay/openwrt'/DUP).exists(),'Duplicate survives')
         pins['version']['sha256']=sha(LABEL+b'\n')
         lock['openwrt']['changed_files']=[pins[p] for p in sorted(pins)]
-    lock.update(official_openwrt_integrated=TIP, snapshot='ubi2-20261203-c0ed13f6-checked-npu-tx5p1',
-                build_directory='.build/openwrt-ubi2-20261203-c0ed-tx5p1')
+    lock.update(official_openwrt_integrated=TIP, snapshot='ubi2-20261203-3e2654d3-checked-npu-tx5p1',
+                build_directory='.build/openwrt-ubi2-20261203-3e26-tx5p1')
     need(old[CFG].count(old[VERSION].strip())==1,'Unexpected config label')
     result={PATCH:patch,LOCK:(json.dumps(lock,indent=2)+'\n').encode(),
             CFG:old[CFG].replace(old[VERSION].strip(),LABEL),VERSION:LABEL+b'\n'}
@@ -136,7 +144,7 @@ def sync(repo, write=False, stage=None):
         for n,buf in result.items():
             (ROOT/n).write_bytes(buf)
     need(all(((stage or ROOT)/n).read_bytes()==buf for n,buf in result.items()),'Integrated export differs')
-    return dict(parent=PARENT,common=OLD,official=TIP,carrier=CARRIER,official_only=5,carrier_only=32,
+    return dict(parent=PARENT,common=OLD,official=TIP,carrier=CARRIER,official_only=7,carrier_only=32,
                 before=before,after=after,direct=sorted(DIRECT|{AFE}),adapted=[MK,AP],local_prepublication_fix=HOSTAPD,removed_duplicate=DUP,
                 commits=git(repo,'rev-list','--reverse',OLD+'..'+TIP).decode().splitlines(),
                 sha256={n:sha(buf) for n,buf in result.items()})

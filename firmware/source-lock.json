@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261203-c0ed-tx5p1",
+  "build_directory": ".build/openwrt-ubi2-20261203-3e26-tx5p1",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "checked_npu_pair": {
     "code": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
@@ -290,7 +290,7 @@
   },
   "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
   "official_openwrt_base": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
-  "official_openwrt_integrated": "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac",
+  "official_openwrt_integrated": "3e2654d3e69b35e07d1648afd049b47ff0fee870",
   "openwrt": {
     "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "changed_files": [
@@ -831,6 +831,21 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/apm821xx/patches-6.18/712-net-ibm-emac-use-page_pool-for-RX-buffers.patch",
+        "sha256": "23dc717abed5ed7e934e658a4a6377cc20ac8dbb117c14474dc4e1fff4af161a"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/apm821xx/patches-6.18/714-net-ibm-emac-fix-TX-skb-double-free-in-emac_full_tx_.patch",
+        "sha256": "cf750a1e2f05207932967c7a5ca4aa337cdb2e8a7050183e9d3b206897912763"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/apm821xx/patches-6.18/715-net-ibm-emac-fix-MR0-write-in-emac_rx_enable.patch",
+        "sha256": "c73e2156e846f9d542b0aefdeb420e48280e04303f143ba36e10c3acfe78d7c7"
+      },
+      {
+        "mode": "0o644",
         "path": "target/linux/bcm53xx/base-files/etc/board.d/01_leds",
         "sha256": "ee22de62cdddcf36b0ae54b262b236c57051ffdf5629da513aaae88cd4825531"
       },
@@ -851,15 +866,20 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/qualcommbe/patches-6.18/0368-net-ethernet-qualcomm-edma-spread-Rx-ring-interrupts-over-cores.patch",
+        "sha256": "0ca2c155667d4f45c4be26a044df9e9c014e7c41f92a33b5afc4a4ea87e4c721"
+      },
+      {
+        "mode": "0o644",
         "path": "version",
-        "sha256": "bbb047d087cce3eb12760858067754b323b84fd44fc18247016d53e36c2dfb09"
+        "sha256": "ec433e6837e6df52f9cbcea7a4a1d8445a4a02ee98a7392581ab7d913a02ca64"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261203-c0ed13f6-checked-npu-tx5p1",
+  "snapshot": "ubi2-20261203-3e2654d3-checked-npu-tx5p1",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

@@ -2,21 +2,25 @@
   "source": {
     "parent": "4a40fed622415f883a8c059bd2c09065a7c874cb",
     "common": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
-    "official": "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac",
+    "official": "3e2654d3e69b35e07d1648afd049b47ff0fee870",
     "carrier": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
-    "official_only": 5,
+    "official_only": 7,
     "carrier_only": 32,
     "before": "2c6d6029f1c59632535e8c40de83b360affdc720",
-    "after": "4db09bf0afd3abe5968b74ddea467b5648b26cf5",
+    "after": "324813cd77c1087b4e391c247b9c3431683654b7",
     "direct": [
       "package/network/services/dnsmasq/patches/200-ubus_dns.patch",
       "package/utils/nvram/Makefile",
       "package/utils/nvram/files/nvram-bcm53xx.init",
       "target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-reg.patch",
+      "target/linux/apm821xx/patches-6.18/712-net-ibm-emac-use-page_pool-for-RX-buffers.patch",
+      "target/linux/apm821xx/patches-6.18/714-net-ibm-emac-fix-TX-skb-double-free-in-emac_full_tx_.patch",
+      "target/linux/apm821xx/patches-6.18/715-net-ibm-emac-fix-MR0-write-in-emac_rx_enable.patch",
       "target/linux/bcm53xx/base-files/etc/board.d/01_leds",
       "target/linux/bcm53xx/base-files/etc/board.d/02_network",
       "target/linux/bcm53xx/image/Makefile",
-      "target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch"
+      "target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch",
+      "target/linux/qualcommbe/patches-6.18/0368-net-ethernet-qualcomm-edma-spread-Rx-ring-interrupts-over-cores.patch"
     ],
     "adapted": [
       "package/network/config/wifi-scripts/Makefile",
@@ -29,16 +33,18 @@
       "e989c8100d9266488a46b968d7baf8c88459a828",
       "5d7eac1ff646008b48272444ec7ba2ff53d7e681",
       "94372472e8fe1029096416521a2925c59ce15837",
-      "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac"
+      "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac",
+      "b29d0ce49380a1d75883bcadd373ee19303e43c2",
+      "3e2654d3e69b35e07d1648afd049b47ff0fee870"
     ],
     "sha256": {
-      "firmware/patches/openwrt.patch": "7a1077c907208b31981a962ddc9cf8d658c52569b604691a98f5a6bbbd620b03",
-      "firmware/source-lock.json": "4fdf77bbf9b554697a513d26bb2640522210e2d48170e6c4ffa7a8fe0b3a5d1d",
-      "firmware/build.config": "768c1e16add1c809bc9c884c48a0db8a5545171d3a159d49275c7f0d841abc0b",
-      "firmware/overlay/openwrt/version": "bbb047d087cce3eb12760858067754b323b84fd44fc18247016d53e36c2dfb09"
+      "firmware/patches/openwrt.patch": "4faf5b90ca2b4fd2da643eff92c91e4199eb43a67d52d3fcc2c092c055edfa2f",
+      "firmware/source-lock.json": "68910d19cf49666b4ad2fc9c56508c35d50fdd2ff168d67aa20202436c96b188",
+      "firmware/build.config": "069b602feb9113af3bd2068f3d83b73db0fff57eded675bc68fb00e8f8be08fd",
+      "firmware/overlay/openwrt/version": "ec433e6837e6df52f9cbcea7a4a1d8445a4a02ee98a7392581ab7d913a02ca64"
     },
     "verified_exports": {
-      "openwrt": 112,
+      "openwrt": 116,
       "luci": 5
     },
     "components": 31,
@@ -59,7 +65,7 @@
     "board_tested": false
   },
   "roaming": {
-    "official": "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac",
+    "official": "3e2654d3e69b35e07d1648afd049b47ff0fee870",
     "cases": {
       "official": [
         "enterprise",
@@ -126,7 +132,7 @@
     "components": 31,
     "exports": {
       "luci": 5,
-      "openwrt": 112
+      "openwrt": 116
     },
     "extracted": {
       "en7581_MT7996_npu_data.bin": "870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425",
@@ -157,10 +163,10 @@
       "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
       "version": "20261124_p4-r1"
     },
-    "source_lock": "4fdf77bbf9b554697a513d26bb2640522210e2d48170e6c4ffa7a8fe0b3a5d1d"
+    "source_lock": "68910d19cf49666b4ad2fc9c56508c35d50fdd2ff168d67aa20202436c96b188"
   },
   "project_review": {
-    "main_at_review": "797828507e7d997e300119379090f53ad4a47a4d",
+    "main_at_review": "0a33c64445629940cd762e5ca779ea414952c71f",
     "all_open_prs": 0,
     "compared_using": "git diff --no-renames --binary --full-index (fork..head versus merge^1..merge)",
     "pulls": [
@@ -195,5 +201,47 @@
         "diff_sha256": "e3243925b5523a8389ee8a1a69684c9714f03477ef545a7e4cbb154642e6b34d"
       }
     ]
-  }
+  },
+  "board_inputs": {
+    "previous_config": "768c1e16add1c809bc9c884c48a0db8a5545171d3a159d49275c7f0d841abc0b",
+    "selected_config": "069b602feb9113af3bd2068f3d83b73db0fff57eded675bc68fb00e8f8be08fd",
+    "only_config_delta": "CONFIG_VERSION_CODE",
+    "equal_scopes": {
+      "target/linux/airoha": {
+        "paths": 281,
+        "manifest_sha256": "c5bff5ccf5de89501f7d515b906e6fbb39e8d5521e2d004f4734465ff228a4a5"
+      },
+      "target/linux/generic": {
+        "paths": 717,
+        "manifest_sha256": "4f03552824ec5c26dceb23ceb2764dfd38bd006a9cfc10199cdb5ed14cb00214"
+      },
+      "package/kernel/mt76": {
+        "paths": 13,
+        "manifest_sha256": "c3135404fdbd09dc539b3ec1ec5f43cf75c718e0a7c7201fae558b2aeefe69fb"
+      },
+      "package/firmware/linux-firmware": {
+        "paths": 23,
+        "manifest_sha256": "2a52e118e595f22ab9279b68f7537bdb1f2688741cb3c47b78ff78f546dd535d"
+      }
+    },
+    "full_image": false,
+    "hardware": false
+  },
+  "index_replay": [
+    {
+      "component": "openwrt",
+      "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+      "tracked_patched_tree": "324813cd77c1087b4e391c247b9c3431683654b7",
+      "changed_files_verified": 116,
+      "passed": true
+    },
+    {
+      "component": "luci",
+      "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+      "tracked_patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9",
+      "changed_files_verified": 5,
+      "passed": true
+    }
+  ],
+  "host_tests": 323
 }

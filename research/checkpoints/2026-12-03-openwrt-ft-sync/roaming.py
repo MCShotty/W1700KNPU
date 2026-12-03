@@ -73,6 +73,7 @@ def run(tree,repo,target,qemu):
             program+="try {if(!refused) iface_roaming(c);} catch(e) {refused=errors[0];}\n"
             program+='out['+json.dumps(n)+']={refused,r0:c.r0kh,r1:c.r1kh};}\n'
         rows=execute(program+"print(sprintf('%J',out));")
+        need(set(rows)==set(CASES)-({'empty_radius_fallback'} if official else set()),'Incomplete roaming matrix')
         for n,r in rows.items():
             expected=CASES[n][1]
             need((r.get('refused') or None)==('FT_KEY_CANT_BE_DERIVED' if expected=='refused' else None),'Wrong refusal: '+n)

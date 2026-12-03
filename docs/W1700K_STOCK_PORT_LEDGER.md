@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - OpenWrt r38728 Board Inputs Verified
+
+[Source and native receipts](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md).
+Lock `68910d19` integrates official `3e2654d3` on carrier `e5a5b349`.
+The additional Qualcomm and IBM patches do not enter the Airoha build:
+all 1,034 selected source paths match r38726 and only the release label
+changed in defconfig. The native NPU APK is byte-identical; missing DATA
+still prevents packaging. Both PR diffs match their existing merges and
+323 host tests pass. There is no new full image or hardware qualification.
+
 ## 2026-12-03 - Restore-Verified Disk Cleanup
 
 [Cleanup and restoration map](maintenance/cleanup-20261203/REPORT.md).

@@ -1,9 +1,9 @@
 # Remaining W1700K Work
 
-## After OpenWrt r38726
+## After OpenWrt r38728
 
 The [upstream sync](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
-is complete. The two project PRs are already merged. The
+is complete through `3e2654d3`. The two project PRs are already merged. The
 [ownership checkpoint](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md)
 now reaches the first cold publication and, separately, covers all four
 in-flight CLOSE cases. Next: join complete cold activation to real queue

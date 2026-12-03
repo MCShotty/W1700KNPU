@@ -1,10 +1,10 @@
 # W1700K NPU and OpenWrt Workbench
 
-## Current Source: OpenWrt r38726
+## Current Source: OpenWrt r38728
 
-**r38726-merged-c0ed13f6e0-tx5p1**, Linux **6.18.64**. The
+**r38728-merged-3e2654d3e6-tx5p1**, Linux **6.18.64**. The
 [upstream and branch comparison](research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
-integrates five new official commits while preserving UBI2, the project UI,
+integrates seven new official commits while preserving UBI2, the project UI,
 radio work and checked NPU firmware. Enterprise/PPSK fast roaming now
 uses the normalized RADIUS setting. The [versioned NPU bundle and DMA
 tests](research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md)

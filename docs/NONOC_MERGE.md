@@ -2,8 +2,12 @@
 
 ## Current comparison: 2026-12-03
 
-The selected project now integrates **five newer official commits** through
-[`c0ed13f6`](https://github.com/openwrt/openwrt/commit/c0ed13f6e07f450eba52abdcbd6f31b36438e1ac).
+The selected project now integrates **seven newer official commits** through
+[`3e2654d3`](https://github.com/openwrt/openwrt/commit/3e2654d3e69b35e07d1648afd049b47ff0fee870).
+The last two affect Qualcomm EDMA and IBM EMAC, not the selected Airoha
+target. All 1,034 paths in the Airoha, generic Linux, mt76 and linux-firmware
+source directories match the preceding prepared tree; only the config's
+release label changed.
 The live carrier is still `e5a5b349`, with 32 carrier-only commits. The
 [source, NPU and PR comparison](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
 distinguishes the new roaming and audio integration from the unchanged

@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - OpenWrt r38728 With The Checked TX5P1 Bundle
+
+Selected `r38728-merged-3e2654d3e6-tx5p1`, lock `68910d19`, Linux
+6.18.64. The [upstream source and PR readback](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
+includes the two non-Airoha commits. The selected board inputs and NPU
+package are unchanged apart from the distribution version label. This is
+not a full image or boot qualification; keep the router disconnected.
+
 ## 2026-12-03 - OpenWrt r38726 With The Checked TX5P1 Bundle
 
 Selected `r38726-merged-c0ed13f6e0-tx5p1`, lock `4fdf77bb`, kernel
