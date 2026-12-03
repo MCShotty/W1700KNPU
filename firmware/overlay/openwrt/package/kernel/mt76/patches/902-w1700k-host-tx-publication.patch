@@ -1,5 +1,5 @@
 diff --git a/dma.c b/dma.c
-index 31a196c..6120472 100644
+index 31a196c..d0a8e53 100644
 --- a/dma.c
 +++ b/dma.c
 @@ -663,6 +663,20 @@ error:
@@ -23,15 +23,16 @@ index 31a196c..6120472 100644
  static int
  mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  		      enum mt76_txq_id qid, struct sk_buff *skb,
-@@ -675,6 +689,7 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -675,6 +689,8 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  		.skb = skb,
  	};
  	struct mt76_dev *dev = phy->dev;
 +	bool npu_tx = mt76_queue_is_npu_tx(q);
++	struct mt76_queue_buf npu_payload;
  	struct ieee80211_hw *hw;
  	int len, n = 0, ret = -ENOMEM;
  	struct mt76_txwi_cache *t;
-@@ -684,19 +699,25 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -684,19 +700,25 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  
  	if (test_bit(MT76_RESET, &phy->state))
  		goto free_skb;
@@ -62,7 +63,7 @@ index 31a196c..6120472 100644
  	t = mt76_get_txwi(dev);
  	if (!t)
  		goto free_skb;
-@@ -710,6 +731,11 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -710,6 +732,11 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  		mt76_insert_hdr_pad(skb);
  
  	len = skb_headlen(skb);
@@ -74,24 +75,28 @@ index 31a196c..6120472 100644
  	addr = dma_map_single(dev->dma_dev, skb->data, len, DMA_TO_DEVICE);
  	if (unlikely(dma_mapping_error(dev->dma_dev, addr)))
  		goto free;
-@@ -719,6 +745,11 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -719,6 +746,15 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  	tx_info.buf[n].addr = addr;
  	tx_info.buf[n++].len = len;
  
-+	if (npu_tx && addr > U32_MAX - (len - 1)) {
-+		ret = -ERANGE;
-+		goto unmap;
++	if (npu_tx) {
++		if (addr > U32_MAX - (len - 1)) {
++			ret = -ERANGE;
++			goto unmap;
++		}
++		/* tx_prepare_skb repurposes buf[1] for the WFDMA parser window. */
++		npu_payload = tx_info.buf[1];
 +	}
 +
  	skb_walk_frags(skb, iter) {
  		if (n == ARRAY_SIZE(tx_info.buf))
  			goto unmap;
-@@ -741,14 +772,14 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+@@ -741,14 +777,14 @@ mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
  	dma_sync_single_for_cpu(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
  				DMA_TO_DEVICE);
  	ret = dev->drv->tx_prepare_skb(dev, txwi, qid, wcid, sta, &tx_info);
 +	if (npu_tx && ret >= 0)
-+		return mt76_npu_dma_add_buf(phy, q, &tx_info.buf[1], t);
++		return mt76_npu_dma_add_buf(phy, q, &npu_payload, t);
 +
  	dma_sync_single_for_device(dev->dma_dev, t->dma_addr, dev->drv->txwi_size,
  				   DMA_TO_DEVICE);

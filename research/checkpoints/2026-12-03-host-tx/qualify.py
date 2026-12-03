@@ -67,14 +67,14 @@ def admit(wait=120, *, cap=384 << 20):
         time.sleep(8)
 
 
-def prepare():
+def prepare(*, linked='dec03-e5a5-tx1', pin=LOCK, area=AREA):
     budget = admit()
     lockpath = ROOT / 'firmware/source-lock.json'
-    need(ROOT == SCRATCH / 'dec03-e5a5-tx1' and digest(lockpath) == LOCK and
+    need(ROOT == SCRATCH / linked and digest(lockpath) == pin and
          digest(SOURCE.parents[1] / 'firmware/source-lock.json') == BASELINE, 'Wrong project source')
     lock = json.loads(lockpath.read_bytes())
     build = ROOT / lock['build_directory']
-    run = AREA / 'prep'
+    run = area / 'prep'
     need(not build.exists(), 'Refusing to modify a prepared checkout')
     for p in (run / 'home', run / 'build', build.parent):
         p.mkdir(parents=True, exist_ok=True)
@@ -84,8 +84,8 @@ def prepare():
     refs = [(SOURCE, lock['openwrt']['url'], lock['openwrt']['base'])] + [
         (SOURCE / 'feeds' / n, row['url'], row['commit']) for n, row in lock['feeds'].items()]
     local.update(GIT_CONFIG_COUNT=str(len(refs)), GIT_ALLOW_PROTOCOL='file')
-    for i, (repo, url, pin) in enumerate(refs):
-        need(out('git', '-C', repo, 'rev-parse', 'HEAD') == pin, 'Wrong public source')
+    for i, (repo, url, commit) in enumerate(refs):
+        need(out('git', '-C', repo, 'rev-parse', 'HEAD') == commit, 'Wrong public source')
         mount = '/sources/' + str(i)
         cmd += ['--ro-bind', repo / '.git', mount]
         local['GIT_CONFIG_KEY_' + str(i)] = 'url.file://' + mount + '.insteadOf'
@@ -95,13 +95,13 @@ def prepare():
         subprocess.run(cmd + ['/usr/bin/python3', '-B', '/project/tools/prepare_build.py'],
                        env=local, check=True, stdout=log, stderr=subprocess.STDOUT, timeout=1200, umask=0o022)
     need((build / '.config').read_bytes() == (ROOT / 'firmware/build.config').read_bytes(), 'Config drift')
-    return dict(lock=LOCK, budget=budget, repositories=len(refs), config=digest(build / '.config'))
+    return dict(lock=pin, budget=budget, repositories=len(refs), config=digest(build / '.config'))
 
 
-def module():
+def module(*, pin=LOCK, run=AREA / 'radio-b'):
     budget = admit()
     lockpath = ROOT / 'firmware/source-lock.json'
-    need(digest(lockpath) == LOCK, 'Unexpected selected lock')
+    need(digest(lockpath) == pin, 'Unexpected selected lock')
     build = ROOT / json.loads(lockpath.read_bytes())['build_directory']
     need((build / '.config').read_bytes() == (ROOT / 'firmware/build.config').read_bytes(), 'Wrong config')
     archive = SCRATCH / 'dec03-e5a5-audit/mt76-dl/mt76-2026.10.28~0936617d.tar.zst'
@@ -116,7 +116,6 @@ def module():
     stage = OLD_RADIO / 'work/stage'
     hostbin = HOST / '.build/merged-openwrt/staging_dir/host/bin'
     tc = next(a.split('=', 1)[1] for a in command if a.startswith('TOOLCHAIN_DIR='))
-    run = AREA / 'radio-b'
     run.mkdir(mode=0o700)
     mt = run / 'mt76'
     mt.mkdir()
@@ -152,7 +151,7 @@ def module():
                        stdout=log, stderr=subprocess.STDOUT, timeout=1200)
     products = {p.relative_to(mt).as_posix():digest(p) for p in sorted(mt.rglob('*.ko'))}
     need({'mt76.ko', 'mt76-connac-lib.ko', 'mt7996/mt7996e.ko'} <= products.keys(), 'Radio modules missing')
-    return dict(lock=LOCK, budget=budget, archive=digest(archive), kernel_receipt=digest(OLD_KBUILD.parent /
+    return dict(lock=pin, budget=budget, archive=digest(archive), kernel_receipt=digest(OLD_KBUILD.parent /
                 'kernel-result.json'), sources=len(after), changed=changed,
                 patches=[p.name for p in patches], products=products)
 
