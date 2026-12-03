@@ -7,6 +7,8 @@ project `.local/npu-build-scratch/native-c2/dec03-e5a5-tx3`. Its prepared
 source is `.build/openwrt-ubi2-20261203-e5a5-tx3`; the normal WSL checkout
 owns GitHub main. [TX DMA ownership and build gates](research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
 Do not treat the tx1 world or the e4e47ec3 raw replay as tx3 evidence.
+For upstream sync, compare official main, the non-OC ubi2 source and the
+published W1700K image separately. See the [current comparison](docs/NONOC_MERGE.md).
 The successor dispatcher verifies its own source, refuses a live predecessor,
 and checks the world's actual radio modules before writing a terminal receipt.
 Never flash tx1 or an intermediate artifact. Keep the board disconnected.

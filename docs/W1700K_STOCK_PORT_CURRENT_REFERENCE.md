@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - Which Upstream Is Current
+
+[Current source, shipped W1700K image and topic-branch comparison](NONOC_MERGE.md):
+tx3 already contains both live source tips. The official W1700K snapshot
+is r38668 on Linux 6.18.64; its module and firmware hashes do not qualify
+a tx3 build or a physical completion. No additional GitHub topic was pending.
+
 ## 2026-12-03 - tx3 Full Payload And Completion
 
 Use lock `0bc1bb2f`, [tx3 source and evidence](../research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).

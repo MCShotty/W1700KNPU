@@ -9,6 +9,9 @@ Frames above 4,095 bytes use several TXP entries but one DMA mapping and
 one release. The linked Linux drivers and both checked firmware workers
 passed the [offline handoff and completion tests](research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
 There is no verified tx3 FIT or board boot yet. Do not flash tx1.
+The [current upstream comparison](docs/NONOC_MERGE.md) separates what
+official OpenWrt already ships from our checked driver and the Wi-Fi
+userspace work that still needs porting.
 
 ## Previous TX Source
 

@@ -1,0 +1,69 @@
+{
+  "profile_sha256": "48e8c62d9647fd92fd2b0529eaf8c1f07ed79df5f38c6ceec1484c87ff95c412",
+  "snapshot": {
+    "configuration": "config-1",
+    "device_packages": [
+      "airoha-en7581-mt7996-npu-firmware",
+      "fitblk",
+      "kmod-hwmon-nct7802",
+      "kmod-mt7996-firmware",
+      "wpad-basic-mbedtls",
+      "rtl826x-firmware",
+      "rtl8261c-firmware"
+    ],
+    "fit_sha256": "db9d2bcf1b0436faa49204bb98552150e0384d666fc67d2aec0e10009f46a1cd",
+    "hardware_tested": false,
+    "kernel": "6.18.64",
+    "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+    "modules": {
+      "mt76": {
+        "defined": {
+          "mt76_npu_alloc_queue_mem": false,
+          "mt76_npu_init": true,
+          "mt76_npu_net_setup_tc": true,
+          "mt76_npu_rx_poll": true,
+          "mt76_npu_rx_queue_init": true
+        },
+        "sha256": "3b5094f9af356a7cc93ca88a2bed897108f629f771689f4dd91123c152ffee30"
+      },
+      "mt7996e": {
+        "defined": {
+          "mt7996_npu_hw_init": true,
+          "mt7996_npu_hw_stop": true,
+          "mt7996_npu_rro_reset_join": false,
+          "mt7996_npu_rx_queues_init": true
+        },
+        "sha256": "1187e9685df1d2dfd82a7a18d14ba1a6d07438997dd627c83eeb4f0b0ce82280"
+      }
+    },
+    "npu_memory_names": [
+      "binary",
+      "pkt",
+      "tx-pkt",
+      "tx-bufid",
+      "ba"
+    ],
+    "npu_status": "okay",
+    "original_pair": {
+      "data": {
+        "bytes": 3084,
+        "matches_checked_original": true,
+        "sha256": "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1"
+      },
+      "rv32": {
+        "bytes": 122336,
+        "matches_checked_original": true,
+        "sha256": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643"
+      }
+    },
+    "revision": "r38668-83fbea0d3a",
+    "txbufid_reg": "0 90c00000 0 6800"
+  },
+  "unchanged_from_previous_snapshot": {
+    "device_packages": true,
+    "modules": true,
+    "npu_memory_names": true,
+    "original_pair": true,
+    "txbufid_reg": true
+  }
+}

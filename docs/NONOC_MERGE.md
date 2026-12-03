@@ -1,5 +1,45 @@
 # Unified Experimental Non-OC Merge
 
+## Current comparison: 2026-12-03
+
+Project `r38721-merged-e5a5b349ed-tx3` (Linux 6.18.64, lock
+`0bc1bb2f`) already includes the live [OpenWrt main tip](https://github.com/openwrt/openwrt/commit/8f4c921a7a322563a63dc4b140a2159aadff5bab).
+The [non-OC ubi2 tip](https://github.com/OpenWRT-fanboy/OpenW1700k/commit/e5a5b349ede66094990e7518f35c34cc86e1cad0)
+has 32 commits on top, with no upstream-only commits. All five feed tips
+and the board-build workflow match the lock. Official and carrier mt76
+select the same `0936617d` source and archive hash. No source upgrade was
+available. The [latest published non-OC release](https://github.com/w1700k/builds/releases/tag/ubi2_2026.12.02_r38718-5f46dfd279)
+is r38718; published images and branch tips are separate comparisons.
+
+| Area | Verified difference and decision |
+| --- | --- |
+| Official firmware | [25.12.6](https://downloads.openwrt.org/releases/25.12.6/targets/) does not publish an Airoha target. The [official AN7581 snapshot](https://downloads.openwrt.org/snapshots/targets/airoha/an7581/) does. Its W1700K FIT is now **r38668-83fbea0d3a**, SHA-256 `db9d2bcf1b0436faa49204bb98552150e0384d666fc67d2aec0e10009f46a1cd`. Both the live profile and checksum list matched the downloaded image. The two radio modules, original vendor CODE/DATA and five NPU memory names match the previous official snapshot. The current official source is 21 commits ahead of that image's source. |
+| Shared NPU driver | Official already ships NPU RX polling, queue initialization, TC setup and MT7996 HW init/stop. Reuse upstream's coherent mailbox, BA reserved-memory setup, shared-queue BQL, PPE flush-error handling and QDMA retry. These do not replace a checked firmware loader or prove when a radio has stopped reading a TX mapping. |
+| Project NPU path | Our build installs the checked CODE/DATA and pair manifest, uses a sixth 16 MiB coherent pool and retains ownership of exposed mappings. The official DT has a `0x6800` TX buffer-ID reservation versus our `0xe000`. Keep our full-length TX and single DMA-owner tracking. The carrier's lost-TXFREE timer is not a completion witness; it must not release held checked mappings. Neither image inspection nor software tests establish physical retirement. |
+| Wi-Fi userspace | Official netifd imports `wireless-macaddr.uc` for shared MAC allocation; our selected netifd does not. Nineteen existing carrier wifi-scripts files and the two hostapd/supplicant ucode files differ from the prepared tree. Port the shared allocator together with its callers and test AP/STA/MLO add, rollback and teardown. Replacing just one script would mix APIs. The radio source and LuCI changes are already integrated. |
+
+Compared the contents and modes of every upstream file in the Airoha
+kernel and mt76 patch directories against prepared tx3: **170/171**
+official files match (the carrier modifies the HSUART patch), and **191/192**
+carrier files match (our pre-boost CPU power-domain patch differs).
+These counts exclude our additional patches. All **102** locked OpenWrt
+exports, **5** LuCI exports, **31** component installations and the complete
+board configuration matched the prepared tree. [Official FIT readback](../research/checkpoints/2026-12-03-npu-tx-submit/OPENWRT-SNAPSHOT.json);
+[earlier driver-level comparison](../research/checkpoints/2026-12-02-openwrt-upgrade/REPORT.md).
+
+**Project branches and PRs.** After fetching all GitHub heads, both topic
+tips and their merges were ancestors of project `main` at `5e07bd76`.
+There were no open PRs or incoming topic commits. The binary patch from
+the original fork point to each tip exactly matched its first-parent
+merge diff: [#1](https://github.com/MCShotty/W1700KNPU/pull/1) (80 paths,
+SHA-256 `5cd87bfab554b762b7533d9d71a1122d5440c1d9833f6dcd5f28b24b2c8bde02`)
+and [#2](https://github.com/MCShotty/W1700KNPU/pull/2) (32 paths,
+`056121180317cc84a3827d6077b63e2552a59341a5e25ecb8a3b71cf5700b42d`).
+No branch needed merging or deleting. No project FIT or board test was
+produced by this comparison.
+
+## September 2026 record
+
 Status: source merge, complete image build and offline image verification pass.
 The subsequent user-authorized flash passes basic boot and wired management,
 with matching FIT readback and unchanged protected data. Wi-Fi remains blocked

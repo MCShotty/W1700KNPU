@@ -15,6 +15,9 @@
 3. Retain the independent parent reset replay under its own source hash.
    Boot/recovery, sustained Wi-Fi and physical offload remain unverified.
    No flash or management-cable change is authorized by an offline test.
+4. Port [upstream's shared Wi-Fi MAC allocator](NONOC_MERGE.md) with its
+   netifd/hostapd/supplicant callers. Verify address uniqueness and release
+   during AP/STA/MLO add, rollback and teardown without losing our MLO behavior.
 
 ## Preceding TX Source
 

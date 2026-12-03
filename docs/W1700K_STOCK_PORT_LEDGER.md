@@ -1,5 +1,17 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Live Upstream, Shipped NPU And Project PRs
+
+The [source and pull-request diff](NONOC_MERGE.md) found no incoming
+OpenWrt, carrier, feed, workflow or topic commits. Both GitHub PRs are
+already merged with byte-identical patches. The [new official FIT
+readback](../research/checkpoints/2026-12-03-npu-tx-submit/OPENWRT-SNAPSHOT.json)
+is for `r38668-83fbea0d3a`, SHA-256 `db9d2bcf`, not the prior official
+image or our tx3 candidate. Its radio modules and vendor pair did not
+change. Our source lock, 102 + 5 exports, 31 component installs and
+resolved board config verified unchanged. The shared Wi-Fi MAC allocator
+is still a userspace port, not a missing radio driver. No board access.
+
 ## 2026-12-03 - tx3 Build Dependency And Parent Replay
 
 The [tx3 one-shot dependency](../research/checkpoints/2026-12-03-npu-tx-submit/QUEUE.json)
