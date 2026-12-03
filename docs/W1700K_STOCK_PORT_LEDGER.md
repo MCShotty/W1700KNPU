@@ -1,5 +1,22 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - TX4 World Entered Compilation
+
+[Actual compiler observation](../research/checkpoints/2026-12-03-tx4-world/WORLD-START.json):
+`w1700k-tx4-world-a.service`, invocation `3ccce552`, launch `e09a1091`.
+The selected 163-source mount, firmware pair, seven radio cases and real
+compiler exclusion passed. The 26-member RV32 core reproduced and the
+offline download phase finished; an actual `make world` was running. No
+terminal tx4 FIT, physical boot or flash. The separate raw worker was
+not disturbed.
+
+The [source-bound Wi-Fi check](../research/checkpoints/2026-12-03-tx4-world/WIFI-SYNC.json)
+verified eight allocator behaviors with modeled I/O. All four upstream MAC
+methods are absent from our service despite identical allocator/ACL bytes.
+Selected hostapd passed 32 transaction and 24 membership cases, with seven
+and three rejected mutations respectively. This is not a migrated caller
+stack or real-client validation.
+
 ## 2026-12-03 - TX4 Upstream, Branch And Compiler Audit
 
 Rechecked the [upstream and topic diffs](NONOC_MERGE.md). The official,

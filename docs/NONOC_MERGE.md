@@ -21,12 +21,29 @@ select the same `0936617d` source and archive hash. No source upgrade was
 available. The [latest published non-OC release](https://github.com/w1700k/builds/releases/tag/ubi2_2026.12.02_r38718-5f46dfd279)
 is r38718; published images and branch tips are separate comparisons.
 
+The higher-numbered carrier release tracks are not new kernels on ubi2.
+Its [kernel73 target](https://github.com/OpenWRT-fanboy/OpenW1700k/blob/fb404695ae06d7454123d9f6415683a91135328f/target/linux/airoha/Makefile)
+offers testing kernel 7.3.7; the [kernel74 target](https://github.com/OpenWRT-fanboy/OpenW1700k/blob/77decf180297315f113feb7f1ed022fee686d633/target/linux/airoha/Makefile)
+offers 7.4-rc5. Both list 6.18 as the default kernel series. Selecting
+either testing kernel would be a new kernel port, not a fast-forward of
+official main or the selected non-OC board source.
+
 | Area | Verified difference and decision |
 | --- | --- |
 | Official firmware | [25.12.6](https://downloads.openwrt.org/releases/25.12.6/targets/) does not publish an Airoha target. The [official AN7581 snapshot](https://downloads.openwrt.org/snapshots/targets/airoha/an7581/) does. Its W1700K FIT is now **r38668-83fbea0d3a**, SHA-256 `db9d2bcf1b0436faa49204bb98552150e0384d666fc67d2aec0e10009f46a1cd`. Both the live profile and checksum list matched the downloaded image. The two radio modules, original vendor CODE/DATA and five NPU memory names match the previous official snapshot. The current official source is 21 commits ahead of that image's source. |
 | Shared NPU driver | Official already ships NPU RX polling, queue initialization, TC setup and MT7996 HW init/stop. Reuse upstream's coherent mailbox, BA reserved-memory setup, shared-queue BQL, PPE flush-error handling and QDMA retry. These do not replace a checked firmware loader or prove when a radio has stopped reading a TX mapping. |
 | Project NPU path | Our build installs the checked CODE/DATA and pair manifest, uses a sixth 16 MiB coherent pool and retains ownership of exposed mappings. The official DT has a `0x6800` TX buffer-ID reservation versus our `0xe000`. Keep our full-length TX and single DMA-owner tracking. The carrier's lost-TXFREE timer is not a completion witness; it must not release held checked mappings. Neither image inspection nor software tests establish physical retirement. |
 | Wi-Fi userspace | The netifd package recipe and source pin (`a1e39a45`) are identical. The difference is in **wifi-scripts**: official `lib/netifd/wireless.uc` imports the shared MAC allocator and exposes get, sync, release, list and owner-disconnect handling. Our overlay contains the allocator file but does not wire those calls. Against prepared tx4, 20 of 35 official wifi-scripts files, 19 of 36 carrier files, and both hostapd/supplicant ucode files differ. The allocator and its AP/STA/MLO callers need one tested migration; copying the file alone adds no behavior. |
+
+The [tx4 Wi-Fi contract replay](../research/checkpoints/2026-12-03-tx4-world/WIFI-SYNC.json)
+found that the allocator itself and the wpad ACL are byte-identical to
+official. Its bookkeeping passed eight offline checks, including a refused
+cross-owner collision, retention on rename, and different release semantics
+for static versus dynamic entries. The selected service registers **none of
+the four** upstream RPC methods. Our existing hostapd transaction and radio
+membership paths passed 32 and 24 cases respectively on the locked source.
+These are reference and regression checks, not an integrated allocator or
+a successful radio connection.
 
 Compared the contents and modes of every upstream file in the Airoha
 kernel and mt76 patch directories against prepared tx3: **170/171**

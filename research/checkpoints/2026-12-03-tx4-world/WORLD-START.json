@@ -1,0 +1,49 @@
+{
+  "observed_utc": "2026-12-03T03:56:24+00:00",
+  "unit": "w1700k-tx4-world-a.service",
+  "invocation": "3ccce5521f084905a42cd4083ead0aa0",
+  "dispatcher_pid_at_observation": 611258,
+  "make_world_pids_at_observation": [
+    619624
+  ],
+  "systemd_start": "Thu 2026-12-03 03:45:24 UTC",
+  "memory_max_bytes": 1610612736,
+  "memory_swap_max_bytes": 0,
+  "source_lock": "b29287ee0a47d1eda74f60d920bf223fdc90768e3194945db0b327b1ae581c8b",
+  "frozen_project": "8736683ac9ad08eb23a2d28b21a2a3675680eca5",
+  "revision": "r38721-merged-e5a5b349ed-tx4",
+  "source_cache": {
+    "files": 163,
+    "pins_sha256": "c8ed16325599c3abeeed1c2a23a8d9e843f157622428515a9ea3b17c7ab28be7",
+    "lz4_download": "passed"
+  },
+  "firmware": {
+    "en7581_MT7996_npu_rv32.bin": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+    "en7581_MT7996_npu_data.bin": "870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425",
+    "w1700k-npu-pair.json": "19e703446b8abeca69ec2b270b0f9965802dccf738498544d09e38c1ecee9d04"
+  },
+  "readiness_sha256": "f99ce83744ee60f8cef6665008f62344cb8d8b71ca2f6b3c61681d20c2861890",
+  "probe_sha256": "beae15266121a6c08b8f9de00d3b46016ccdf882757e0536a68be33899ce8816",
+  "launch_sha256": "e09a1091886248d47591f83e7cfd43dbbec537a2fd031bfee352b32b822e78e5",
+  "native_radio_cases": 7,
+  "denied_compiler": "wrong cgroup",
+  "predecessor_audit": {
+    "units": {
+      "w1700k-tx1-world-b.service": "2d8377a9cb5142898400d2c72d284cdf",
+      "w1700k-tx3-after-parent.service": "490e7e526869413abf748af9de576904",
+      "w1700k-tx3-world-a.service": ""
+    },
+    "parent_log": "1b75ba400eef8c9e25b3f527023db5e7f508d6a0b6de81141c0a3325b923feea",
+    "waiter_failure": "cbbbaa5087bf779d9b6d0e9596990e359048fdecb3f4e016d62ceb115a4b0874",
+    "missing": "lz4-1.10.0.tar.zst"
+  },
+  "completed_phase_receipts": {
+    "core": "e72cdf86106cd211f99b87f6332280c491acb157d541f903fc931c1856d8a472",
+    "download": "9e2bc5e2ff65ea74aa8db7277ec7772da7816075a651d513cdd0fae1386be3c0"
+  },
+  "core_members": 26,
+  "core_sha256": "1cf89834941b57d1e8725b94924762c77c2a8ffc49394f6d0de730c6bd58304d",
+  "phase_at_observation": "make world",
+  "qualified_fit": false,
+  "hardware": false
+}

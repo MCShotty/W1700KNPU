@@ -8,6 +8,15 @@ the shipped W1700K snapshot, the board-specific carrier and the two GitHub
 PRs. All upstream pins were already current. Only the project goes on top;
 do not merge an unrelated OpenWrt repository into this integration repository.
 
+The [Wi-Fi receipt](WIFI-SYNC.json) distinguishes byte-identical allocator
+and ACL files from the missing service and caller integration. The
+[reference replay](wifi_compare.py) exercised eight real allocator behaviors
+with modeled PHY/sysfs, an empty interface list, and logging. Existing tx4
+hostapd code separately passed 32 transaction cases (1,195 assertions,
+seven rejected mutations) and 24 membership cases (three rejected mutations).
+These results identify what the upstream mechanism can replace and establish
+the behaviors its eventual migration needs to preserve; no radio was used.
+
 ## Why the old compiler stopped
 
 The tx1 world and its tx3 waiter both exited with status 1 at 03:08:57 UTC.
@@ -37,6 +46,23 @@ Unpinned or conflicting hashes, unexpected files and modified bytes are
 rejected. This covers registered OpenWrt sources, not the outcome of a
 future compiler or a guarantee that arbitrary package code will never
 attempt an additional fetch.
+
+## Build start
+
+The [observed tx4 build](WORLD-START.json) is
+`w1700k-tx4-world-a.service`, invocation `3ccce552`, frozen checkout
+`8736683a`. The real build namespace read back all 163 archives and the
+selected CODE, DATA and manifest. The probe rejected execution from its
+384 MiB cgroup; the compiler uses a 1,536 MiB limit, no swap and one CPU.
+The historical inspector fixture contained 218 packages and 78 modules,
+and all seven independent tx4 radio replay cases passed before launch.
+
+The new build reproduced the 26-member RV32 core (`1cf89834`), finished
+the offline download stage, and was observed executing `make world` inside
+that service. It did not inherit host or target objects. Output is private
+to `.local/npu-build-scratch/native-c2/dec03-e5a5-tx4-world/world-a`.
+Do not restart it or flash an intermediate file. Check the current unit
+state and terminal receipt, not the PID recorded at the time of observation.
 
 ## What counts as success
 

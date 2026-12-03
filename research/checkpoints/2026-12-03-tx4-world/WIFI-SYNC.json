@@ -1,0 +1,69 @@
+{
+  "official": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
+  "equal_sources": {
+    "package/network/config/wifi-scripts/files/lib/netifd/wireless-macaddr.uc": "7f1c7e78220b0062f876bf48f5251bbe02850b634340e2cfc23543da33b9644c",
+    "package/network/services/hostapd/files/wpad_acl.json": "04fe5a758a5a1ecf92359b0d95c099548ee977649d8c60f49e7ca5c2d5bfa020",
+    "package/network/config/netifd/Makefile": "40b0ce402a200c1cf6a48710e15b9edf81deedf73677621d95f6ee50a5368279"
+  },
+  "rpc_methods": {
+    "official": [
+      "macaddr_get",
+      "macaddr_list",
+      "macaddr_release",
+      "macaddr_sync"
+    ],
+    "selected": []
+  },
+  "selected_wireless_uc": "9e23a875daedabad9343500671bea955d02f734677b04695bba21ee491959944",
+  "official_wireless_uc": "32620c888230e4329e3d8cc91fe3e53ab8435e45b1f07855de2d3b2d08cb4810",
+  "allocator_checks": {
+    "distinct_owners": true,
+    "stable_requery": true,
+    "reject_duplicate": true,
+    "rename_retains": true,
+    "dynamic_release_stales": true,
+    "static_claim": true,
+    "static_owner_exit_removes": true,
+    "dynamic_owner_exit_stales": true
+  },
+  "harness_sha256": "a9e70be9ef01d9513fc1da99b7852dae4fff27c6707744c7e52027458d25fd50",
+  "ucode_sha256": "b869f64f58713d2daa8a53bc5fd95fbd580b03743f0aa8661d5d57f0b6f2a4f9",
+  "modeled": [
+    "PHY sysfs",
+    "empty nl80211 interface list",
+    "logging"
+  ],
+  "client_tested": false,
+  "selected_lock": "b29287ee0a47d1eda74f60d920bf223fdc90768e3194945db0b327b1ae581c8b",
+  "selected_mlo": {
+    "transaction": {
+      "passed": 32,
+      "source_sha256": "e9bdbed02f2072121083130d1de0dc91996c95217550fd5604fcc641d96e6338",
+      "harness_sha256": "b906be72bcfd8fa5787a7f5068d545d44e118daac969ff5877f3ffcf501f7790",
+      "receipt_sha256": "6b5026c9c55935b495cad4dd652594b17268b400930f1311d5aeede649db1f23",
+      "rejected_mutations": [
+        "allow-concurrent-mutation",
+        "forget-series-finished",
+        "ignore-pending-failure",
+        "omit-rollback-detach-targets",
+        "omit-rollback-old-map",
+        "remove-finish-owner-check",
+        "remove-pending-one-shot"
+      ],
+      "assertions": 1195,
+      "source_lock_matches": true
+    },
+    "membership": {
+      "passed": 24,
+      "source_sha256": "e9bdbed02f2072121083130d1de0dc91996c95217550fd5604fcc641d96e6338",
+      "harness_sha256": "ef8b752363eb4028911327c3c9438961c5581bf36693709b8f512c886fdb3631",
+      "receipt_sha256": "cd06e5c6795b8563e4ee79f1e9abc1fca82e7096cf5df6d4ed96886708b7622b",
+      "rejected_mutations": [
+        "remove-admission-guard",
+        "remove-phy-identity",
+        "remove-reload-filter"
+      ],
+      "historical_control_failures": 12
+    }
+  }
+}
