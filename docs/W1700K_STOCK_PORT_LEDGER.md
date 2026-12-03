@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX6p2 Bounds Normal FWDL Retirement
+
+[Selected driver, package and fresh reset receipts](../research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md).
+Normal MT7996 firmware-download cleanup now checks the consumer against
+the locked outstanding queue. A partial modeled read retired four of ten
+buffers; a repeated observation retired none; a later advance retired
+the remaining six. A second reset held the consumer stationary and
+retained all ten. No backing was reused and neither run proves a physical drain.
+Both native hosts checked the selected WM file and posted the 76-byte
+request for its first 137,488-byte region. No WM payload or ready signal.
+
+Core r4 rebuilt twice identically; the native r3-to-r4 APK upgrade kept
+the kernel ABI and NPU pair. The actual C selector passed 2,436,478
+sanitized checks. All 408 host tests passed. Selected source lock
+`644bab4d`. No full FIT, board contact, flash or real wireless client.
+
 ## 2026-12-04 - TX6p1 Radio Replies And Worker Review
 
 [Native results and scope](../research/checkpoints/2026-12-03-tx6p1-radio-response/REPORT.md).

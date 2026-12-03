@@ -1,6 +1,17 @@
 # W1700KNPU Workspace
 
-## Selected OpenWrt And TX6p1
+## Selected OpenWrt And TX6p2
+
+Use `r38728-merged-3e2654d3e6-tx6p2`, source lock `644bab4d`,
+Linux 6.18.64, core kmod r4. The [FWDL cleanup and WM request](research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
+separate host retirement from physical device completion. Resume at the
+first WM region response wait, not the ROM patch-semaphore wait. Keep the
+original PCI owner; qualify per-chunk cleanup across wrap. Do not reuse a
+buffer on a modeled control reply, claim a physical drain, or connect the
+board. The verified exports used a temporary overlay, not a persistent
+tx6p2 world. Delegation instructions below still apply.
+
+## Predecessor TX6p1
 
 Use `r38728-merged-3e2654d3e6-tx6p1`, lock `b9765e92`, Linux 6.18.64.
 The [native PCI/DMA and radio-command receipts](research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)

@@ -13,6 +13,11 @@ The [tx6p1 radio driver correction](../../research/checkpoints/2026-12-03-tx6-pc
 uses that same checked pair. It refuses to enable polling on a short cold
 RX refill; it does not change the firmware wire format or assert a drain.
 
+The [tx6p2 firmware-download cleanup](../../research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
+also keeps the NPU pair unchanged. Normal MT7996 FWDL retirement requires
+a coherent consumer observation. Host unmaps and skb frees in the
+disconnected replay are not proof of physical radio completion.
+
 ## Canonical PCIe Tail And INODE Owners
 
 The normal Makefile now builds22 RV32 objects, including `cold-pcie-tail.c/.h`

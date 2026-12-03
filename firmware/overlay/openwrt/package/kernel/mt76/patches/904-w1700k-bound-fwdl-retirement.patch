@@ -1,0 +1,51 @@
+--- a/dma.c
++++ b/dma.c
+@@ -420,5 +420,32 @@
+ }
+ 
++static int
++mt76_dma_tx_cleanup_last(struct mt76_dev *dev, struct mt76_queue *q)
++{
++	int last, tail, submitted, completed;
++
++	if (q != dev->q_mcu[MT_MCUQ_FWDL] || !is_mt7996(dev))
++		return mt76_dma_read_dma_idx(q, -1);
++
++	/* Snapshot the published window while enqueue cannot move its head. */
++	spin_lock_bh(&q->lock);
++	tail = q->tail;
++	last = mt76_dma_read_dma_idx(q, tail);
++	submitted = (int)q->head - tail;
++	if (submitted < 0)
++		submitted += q->ndesc;
++	completed = last - tail;
++	if (completed < 0)
++		completed += q->ndesc;
++
++	if (q->head >= q->ndesc || tail >= q->ndesc ||
++	    submitted != q->queued || completed > submitted)
++		last = tail;
++	spin_unlock_bh(&q->lock);
++
++	return last;
++}
++
+ static void
+ mt76_dma_tx_cleanup(struct mt76_dev *dev, struct mt76_queue *q, bool flush)
+ {
+@@ -432,7 +459,7 @@
+ 	if (flush)
+ 		last = -1;
+ 	else
+-		last = mt76_dma_read_dma_idx(q, -1);
++		last = mt76_dma_tx_cleanup_last(dev, q);
+ 
+ 	while (q->queued > 0 && q->tail != last) {
+ 		mt76_dma_tx_cleanup_idx(dev, q, q->tail, &entry);
+@@ -446,5 +473,5 @@
+ 
+ 		if (!flush && q->tail == last)
+-			last = mt76_dma_read_dma_idx(q, -1);
++			last = mt76_dma_tx_cleanup_last(dev, q);
+ 	}
+ 	spin_unlock_bh(&q->cleanup_lock);

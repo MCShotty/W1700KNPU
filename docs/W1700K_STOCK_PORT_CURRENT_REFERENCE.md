@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p2 FWDL Retirement And First WM Region
+
+Use `r38728-merged-3e2654d3e6-tx6p2`, source lock `644bab4d`, mt76 core
+r4, Linux 6.18.64. The [bounded cleanup and native WM lookup](../research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
+continue the same PCI owner beyond ROM release. Progress and no-progress
+controls distinguish host unmap/free from real radio consumption. Start
+at the first WM region response wait. Actual WM/DSP/WA startup, physical
+drains, production FIT and hardware acceptance are still unverified.
+
 ## 2026-12-04 - TX6p1 Host Posts The ROM Patch
 
 The [native host replay and independent worker checks](../research/checkpoints/2026-12-03-tx6p1-radio-response/REPORT.md)

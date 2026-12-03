@@ -1,0 +1,488 @@
+{
+  "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "firmware_pair": {
+    "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+    "data": "e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13"
+  },
+  "build": {
+    "parent": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+    "corrected": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+    "repeat": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+    "patch": "da2691b448c16b01232ac0384a22e9b06e3ab33bd93a052c14a263f2c22db5ef",
+    "change": [
+      "./dma.o"
+    ],
+    "unchanged_objects": 16,
+    "source": "01da6d476656b1aea3209fc17bd7f4b272ea318b44d64b81074ba160658f3472",
+    "lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee"
+  },
+  "package": {
+    "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+    "export": {
+      "openwrt": {
+        "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+        "patched_tree": "e66030db5ef71b595e6c9386f6b5fd2fb23f5845",
+        "checked_paths": 118
+      },
+      "luci": {
+        "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+        "patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9",
+        "checked_paths": 5
+      },
+      "component_installs": 31,
+      "feeds": 5,
+      "defconfig": "78928e81262986bf289170f16fd80badb9c5d05526bd7b57b73b4e2533c47873"
+    },
+    "parent": {
+      "archive": "kmod-mt76-core-6.18.64.2026.10.28~0936617d-r3.apk",
+      "sha256": "779b6761c8afc0f42e17dcab40cb372f63578471c8f6c485ffca47ae9a56c157",
+      "version": "6.18.64.2026.10.28~0936617d-r3",
+      "module": "2ea7ccc6f9c7cf24b30afd90122090645a69e5608d8e123075e58433b1845261",
+      "installed": "ac1e9fe40609a1e189eca651394166676b026a4a319df971938f7020c9a1f2f0",
+      "depends": [
+        "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+        "kmod-airoha-eth",
+        "kmod-mac80211"
+      ]
+    },
+    "selected": {
+      "archive": "kmod-mt76-core-6.18.64.2026.10.28~0936617d-r4.apk",
+      "sha256": "a7e437c5fe12a93eb6ff5fef8c18a8b432870de104e4a0dcda8accc93c278701",
+      "version": "6.18.64.2026.10.28~0936617d-r4",
+      "module": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+      "installed": "963faf6ac3813bec41d6b331b04f1808f83f884f8c05c7fcdef66d753ace8ed6",
+      "depends": [
+        "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+        "kmod-airoha-eth",
+        "kmod-mac80211"
+      ]
+    },
+    "full_fit": false,
+    "hardware": false
+  },
+  "runs": {
+    "split": {
+      "label": "split-a",
+      "result_sha256": "8ec4f16118bb5e73ad6b5ea81c1368ddbc14bae6c58aafe571581417e3a48966",
+      "wire_sha256": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_manifest": "f34fb0e8c0e0f97d5ec3ef6f023b69337b9c3668a73149559d97598033d67da1",
+      "profile": "split",
+      "patch_boundary": "wm-file-request",
+      "posted": [
+        {
+          "slot": 0,
+          "skb": 1611513856,
+          "dma": 2263613504,
+          "length": 4096,
+          "sha256": "997eb9bab106c25903d9329e925d7cf9ceb97c4d6bc4d8cd7fa011ee39bb004c"
+        },
+        {
+          "slot": 1,
+          "skb": 1611522048,
+          "dma": 2263875648,
+          "length": 4096,
+          "sha256": "56649fe0771a0dd6f872cd445d26b4e6a959fce1a212ae2d710941ef5a4c300b"
+        },
+        {
+          "slot": 2,
+          "skb": 1611530240,
+          "dma": 2264137792,
+          "length": 4096,
+          "sha256": "b29ed3d92f6850e1d75aa2f14affeaca7ad3cbaea30e31e913693beef8d9a1bf"
+        },
+        {
+          "slot": 3,
+          "skb": 1611538432,
+          "dma": 2264399936,
+          "length": 4096,
+          "sha256": "f58a7b03eeb67bcf71e48bc414c3d64402725c6030b2e3c64ad1ad04727a5ba7"
+        },
+        {
+          "slot": 4,
+          "skb": 1611546624,
+          "dma": 2264662080,
+          "length": 4096,
+          "sha256": "eace06f7e2d0753e34b1733b4e3733d4af6a83f357960c9e9d1dbaebc8e99e53"
+        },
+        {
+          "slot": 5,
+          "skb": 1611554816,
+          "dma": 2264924224,
+          "length": 4096,
+          "sha256": "aef76539b71f2522bced1b17f93cdcbe81909c3f79c96e94c952b23e6c9775c5"
+        },
+        {
+          "slot": 6,
+          "skb": 1611563008,
+          "dma": 2265186368,
+          "length": 4096,
+          "sha256": "e087d179e7801fdf6dc14ce1d987cae4b16af359816f62560f792a7cf4d7173d"
+        },
+        {
+          "slot": 7,
+          "skb": 1611571200,
+          "dma": 2265448512,
+          "length": 4096,
+          "sha256": "92f0a4ea5251859ef2d22ceb64a5f1478ffd2b95edf9785a654b94b021d448ff"
+        },
+        {
+          "slot": 8,
+          "skb": 1611579392,
+          "dma": 2265710656,
+          "length": 4096,
+          "sha256": "bd3e2984223fc7f9c6146041e1795aec7cfd13c796b29e2bf127682a61cbd3b9"
+        },
+        {
+          "slot": 9,
+          "skb": 1611587584,
+          "dma": 2265972800,
+          "length": 192,
+          "sha256": "89d92c81a6843351efc3fe04405e146c6cc8fce5f83e356b9c1707eb6897d8ba"
+        }
+      ],
+      "epochs": [
+        {
+          "consumer": 0,
+          "tail_before": 0,
+          "queued_before": 10,
+          "unmaps": [],
+          "frees": [],
+          "tail_after": 0,
+          "queued_after": 10,
+          "cleared": [],
+          "pending": [
+            1611513856,
+            1611522048,
+            1611530240,
+            1611538432,
+            1611546624,
+            1611554816,
+            1611563008,
+            1611571200,
+            1611579392,
+            1611587584
+          ]
+        },
+        {
+          "consumer": 4,
+          "tail_before": 0,
+          "queued_before": 10,
+          "unmaps": [
+            [
+              2263613504,
+              4096
+            ],
+            [
+              2263875648,
+              4096
+            ],
+            [
+              2264137792,
+              4096
+            ],
+            [
+              2264399936,
+              4096
+            ]
+          ],
+          "frees": [
+            1611513856,
+            1611522048,
+            1611530240,
+            1611538432
+          ],
+          "tail_after": 4,
+          "queued_after": 6,
+          "cleared": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "pending": [
+            1611546624,
+            1611554816,
+            1611563008,
+            1611571200,
+            1611579392,
+            1611587584
+          ]
+        },
+        {
+          "consumer": 4,
+          "tail_before": 4,
+          "queued_before": 6,
+          "unmaps": [],
+          "frees": [],
+          "tail_after": 4,
+          "queued_after": 6,
+          "cleared": [],
+          "pending": [
+            1611546624,
+            1611554816,
+            1611563008,
+            1611571200,
+            1611579392,
+            1611587584
+          ]
+        },
+        {
+          "consumer": 10,
+          "tail_before": 4,
+          "queued_before": 6,
+          "unmaps": [
+            [
+              2264662080,
+              4096
+            ],
+            [
+              2264924224,
+              4096
+            ],
+            [
+              2265186368,
+              4096
+            ],
+            [
+              2265448512,
+              4096
+            ],
+            [
+              2265710656,
+              4096
+            ],
+            [
+              2265972800,
+              192
+            ]
+          ],
+          "frees": [
+            1611546624,
+            1611554816,
+            1611563008,
+            1611571200,
+            1611579392,
+            1611587584
+          ],
+          "tail_after": 10,
+          "queued_after": 0,
+          "cleared": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "pending": []
+        }
+      ],
+      "release": {
+        "posted": 10,
+        "retired": 10,
+        "retained": 0,
+        "epochs": 4,
+        "physical_completion": false
+      },
+      "device_cursor_origin": "modeled",
+      "cleanup_scheduled": true,
+      "nested_bh_returns": 26,
+      "source_file": "mediatek/mt7996/mt7996_wm.bin",
+      "file_hash": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+      "file_check": 0,
+      "first_region": {
+        "target": 9528320,
+        "length": 137488,
+        "mode": 2147483657
+      },
+      "wm_command": {
+        "cmd": 1,
+        "seq": 15,
+        "bytes": 76,
+        "producer": 5,
+        "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+      },
+      "wm_payload_published": false,
+      "hardware": false,
+      "live_kernel_skbs": 0,
+      "live_streaming_leases": 0,
+      "streaming_backing_reused": false,
+      "physical_quiescence": false
+    },
+    "stationary": {
+      "label": "stationary-a",
+      "result_sha256": "6db936376a70e1c913add22201ed722bc715a4332e98eb98fa9399baae97d828",
+      "wire_sha256": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_manifest": "f34fb0e8c0e0f97d5ec3ef6f023b69337b9c3668a73149559d97598033d67da1",
+      "profile": "stationary",
+      "patch_boundary": "wm-file-request",
+      "posted": [
+        {
+          "slot": 0,
+          "skb": 1611513856,
+          "dma": 2263613504,
+          "length": 4096,
+          "sha256": "997eb9bab106c25903d9329e925d7cf9ceb97c4d6bc4d8cd7fa011ee39bb004c"
+        },
+        {
+          "slot": 1,
+          "skb": 1611522048,
+          "dma": 2263875648,
+          "length": 4096,
+          "sha256": "56649fe0771a0dd6f872cd445d26b4e6a959fce1a212ae2d710941ef5a4c300b"
+        },
+        {
+          "slot": 2,
+          "skb": 1611530240,
+          "dma": 2264137792,
+          "length": 4096,
+          "sha256": "b29ed3d92f6850e1d75aa2f14affeaca7ad3cbaea30e31e913693beef8d9a1bf"
+        },
+        {
+          "slot": 3,
+          "skb": 1611538432,
+          "dma": 2264399936,
+          "length": 4096,
+          "sha256": "f58a7b03eeb67bcf71e48bc414c3d64402725c6030b2e3c64ad1ad04727a5ba7"
+        },
+        {
+          "slot": 4,
+          "skb": 1611546624,
+          "dma": 2264662080,
+          "length": 4096,
+          "sha256": "eace06f7e2d0753e34b1733b4e3733d4af6a83f357960c9e9d1dbaebc8e99e53"
+        },
+        {
+          "slot": 5,
+          "skb": 1611554816,
+          "dma": 2264924224,
+          "length": 4096,
+          "sha256": "aef76539b71f2522bced1b17f93cdcbe81909c3f79c96e94c952b23e6c9775c5"
+        },
+        {
+          "slot": 6,
+          "skb": 1611563008,
+          "dma": 2265186368,
+          "length": 4096,
+          "sha256": "e087d179e7801fdf6dc14ce1d987cae4b16af359816f62560f792a7cf4d7173d"
+        },
+        {
+          "slot": 7,
+          "skb": 1611571200,
+          "dma": 2265448512,
+          "length": 4096,
+          "sha256": "92f0a4ea5251859ef2d22ceb64a5f1478ffd2b95edf9785a654b94b021d448ff"
+        },
+        {
+          "slot": 8,
+          "skb": 1611579392,
+          "dma": 2265710656,
+          "length": 4096,
+          "sha256": "bd3e2984223fc7f9c6146041e1795aec7cfd13c796b29e2bf127682a61cbd3b9"
+        },
+        {
+          "slot": 9,
+          "skb": 1611587584,
+          "dma": 2265972800,
+          "length": 192,
+          "sha256": "89d92c81a6843351efc3fe04405e146c6cc8fce5f83e356b9c1707eb6897d8ba"
+        }
+      ],
+      "epochs": [
+        {
+          "consumer": 0,
+          "tail_before": 0,
+          "queued_before": 10,
+          "unmaps": [],
+          "frees": [],
+          "tail_after": 0,
+          "queued_after": 10,
+          "cleared": [],
+          "pending": [
+            1611513856,
+            1611522048,
+            1611530240,
+            1611538432,
+            1611546624,
+            1611554816,
+            1611563008,
+            1611571200,
+            1611579392,
+            1611587584
+          ]
+        },
+        {
+          "consumer": 0,
+          "tail_before": 0,
+          "queued_before": 10,
+          "unmaps": [],
+          "frees": [],
+          "tail_after": 0,
+          "queued_after": 10,
+          "cleared": [],
+          "pending": [
+            1611513856,
+            1611522048,
+            1611530240,
+            1611538432,
+            1611546624,
+            1611554816,
+            1611563008,
+            1611571200,
+            1611579392,
+            1611587584
+          ]
+        }
+      ],
+      "release": {
+        "posted": 10,
+        "retired": 0,
+        "retained": 10,
+        "epochs": 2,
+        "physical_completion": false
+      },
+      "device_cursor_origin": "modeled",
+      "cleanup_scheduled": true,
+      "nested_bh_returns": 12,
+      "source_file": "mediatek/mt7996/mt7996_wm.bin",
+      "file_hash": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+      "file_check": 0,
+      "first_region": {
+        "target": 9528320,
+        "length": 137488,
+        "mode": 2147483657
+      },
+      "wm_command": {
+        "cmd": 1,
+        "seq": 15,
+        "bytes": 76,
+        "producer": 5,
+        "sha256": "a6b23bf6b8db2afd1de86fa70437f8d667e138d5964898703a0f3f9242a7af23"
+      },
+      "wm_payload_published": false,
+      "hardware": false,
+      "live_kernel_skbs": 10,
+      "live_streaming_leases": 10,
+      "streaming_backing_reused": false,
+      "physical_quiescence": false
+    }
+  },
+  "portable_guard_cases": 2436478,
+  "layout": {
+    "source": "95691d2a42ddab9e6929658c790562357209afbfb159865213313b8243bffbd0",
+    "compiler": "7f770a9b898c9c2ffce1bea614e10a520d0ee55f2dfcc3b6d9a35d9da76e06d4",
+    "result": "pass"
+  },
+  "worker": {
+    "model": "gpt-6.2-sol",
+    "effort": "max",
+    "children": 1,
+    "files": {
+      "retire_witness.py": "ed93fa261fd05f542ba0756b431a4166b63a9e8326a5beafb2a7828d3123a312",
+      "test_retire_witness.py": "556f6db5d4bb20e8a39156acb62f1e1c381a1dd24793470d151c271369511a79"
+    }
+  },
+  "physical_completion": false,
+  "full_fit": false,
+  "radio_boot": false
+}

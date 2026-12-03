@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261203-3e26-tx6p1",
+  "build_directory": ".build/openwrt-ubi2-20261204-3e26-tx6p2",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "checked_npu_pair": {
     "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
@@ -353,7 +353,7 @@
       {
         "mode": "0o644",
         "path": "package/kernel/mt76/Makefile",
-        "sha256": "9e3c849f9fa270eff50679f16dfa60dc11e7a66636fefbdad648bfc2fcd443f5"
+        "sha256": "ad51df7f16aeb17bda927021d10468d7c27c9fa59f5b847576de414779932f15"
       },
       {
         "mode": "0o644",
@@ -374,6 +374,11 @@
         "mode": "0o644",
         "path": "package/kernel/mt76/patches/903-w1700k-require-cold-rx-refill.patch",
         "sha256": "db96e3cd14aec12441454349dd004884bdc7245eba7d42e19c7d2a1f9fb16227"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/kernel/mt76/patches/904-w1700k-bound-fwdl-retirement.patch",
+        "sha256": "da2691b448c16b01232ac0384a22e9b06e3ab33bd93a052c14a263f2c22db5ef"
       },
       {
         "mode": "0o644",
@@ -878,14 +883,14 @@
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "4af80269e64594371314823e7da685e816d6abbb2776df57bdc8a714c686f3a2"
+        "sha256": "9c0b74782fdf22eb600dc3f71837ae565d2abdd77e4bfd5dd138d455dcec84a8"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261203-3e2654d3-checked-npu-tx6p1",
+  "snapshot": "ubi2-20261204-3e2654d3-checked-npu-tx6p2",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

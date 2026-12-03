@@ -1,6 +1,20 @@
 # Remaining W1700K Work
 
-## After The TX6p1 ROM Patch Publication
+## After The TX6p2 WM Region Request
+
+Resume at command 1, sequence 15 on the original reset-born PCI owner.
+The [r4 driver and two native controls](../research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
+check host retirement of ROM patch buffers and reach the first WM region
+wait. The selected 137,488-byte region has not been published. Exercise
+the real per-chunk sender and cleanup together, including stationary,
+partial and wrapping progress, across all 654 WM chunks. Verify each
+remaining region, DSP/WA selection, and firmware-ready transition before
+post-MCU TX staging/RRO, TX1, TXFREE and in-flight CLOSE. Keep the distinction
+between a modeled consumer and actual device ownership. Explicit flush,
+physical drains and recovery, a complete selected FIT, board boot and
+client traffic are not qualified. Keep the board disconnected.
+
+## Preceding TX6p1 ROM Patch Publication
 
 Continue at the native WM RAM file request in the
 [qualified host replay](../research/checkpoints/2026-12-03-tx6p1-radio-response/REPORT.md).

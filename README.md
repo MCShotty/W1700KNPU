@@ -2,6 +2,15 @@
 
 ## Current Source: OpenWrt r38728
 
+**r38728-merged-3e2654d3e6-tx6p2**, Linux **6.18.64**, mt76 core **r4**.
+The [FWDL retirement check](research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
+keeps normal MT7996 download cleanup within the observed consumer prefix.
+The native host checks the pinned WM file and posts its first region
+request. The consumer and radio replies were modeled; no hardware boot
+or new full image is qualified.
+
+## Predecessor: tx6p1
+
 **r38728-merged-3e2654d3e6-tx6p1**, Linux **6.18.64**. The [checked RX
 startup fix and native PCI replay](research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)
 reject an empty or partial NPU RX ring before enabling its polling. All 16
