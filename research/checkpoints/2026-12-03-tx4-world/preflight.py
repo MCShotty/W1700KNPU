@@ -38,7 +38,7 @@ def probe(attempt):
     radio=json.loads(d.known(rb,d.check.TX3).read_bytes());k=d.SCRATCH/'current-2cca-kernel-c/kbuild'
     d.known(k.parent/'kernel-result.json','c68f9d9e2c24382b64eecb768131de10d8d2c5e6b25c0c4203c8dd0a8bbfd0ef')
     lock=json.loads(d.known(d.ROOT/'firmware/source-lock.json',d.LOCK).read_bytes())
-    standalone=d.radio_matrix(None,k,stage,radio['products'],lock)
+    standalone=d.radio_matrix(k,stage,radio['products'],lock)
     hist=historical();sel=d.selection();units=(*sel.other_predecessors,sel.previous)
     for blocker in units:
         def status(*args):

@@ -74,12 +74,13 @@ def selected_stage(lock):
     return stage,pair
 
 
-def radio_matrix(platform,kbuild,radio,pins,lock):
+def radio_matrix(kbuild,radio,pins,lock):
     need(kbuild.resolve(strict=True)==kbuild and radio.resolve(strict=True)==radio,'Unexpected world object root')
     proof=check.driver_cases(PAIR,kbuild,radio,pins=pins,lock_pin=LOCK,firmware=tuple(lock['checked_npu_pair'][n] for n in ('code','data')),
                              manifest_pin=NEW_MANIFEST,retry=True,originals=ORIGINAL)
     expected=receipts()['TX4.json']['return_matrix']
-    need(proof['rows']==expected['rows'] and proof['geometry']==expected['geometry'] and
+    rows=json.loads(json.dumps(proof['rows']))
+    need(rows==expected['rows'] and proof['geometry']==expected['geometry'] and
          proof['kernel_linked_functions'].keys()==expected['kernel_linked_functions'].keys(),
          'Selected kernel or radio behavior differs from tx4')
     return dict(radio=pins,kernel_objects=proof['kernel_objects'],kernel_functions=proof['kernel_linked_functions'],
@@ -95,7 +96,7 @@ def world_radio(run,fit):
     radio=plat/'mt76-2026.10.28~0936617d'
     pins={p:fit['modules'][n]['linked_sha256'] for p,n in [('mt76.ko','mt76'),('mt76-connac-lib.ko','mt76-connac-lib'),
                                                          ('mt7996/mt7996e.ko','mt7996e')]}
-    result=radio_matrix(plat,kernel,radio,pins,lock)
+    result=radio_matrix(kernel,radio,pins,lock)
     return dict(result,from_world_objects=True,world_kernel_sha256=digest(kernel/'vmlinux'))
 
 
