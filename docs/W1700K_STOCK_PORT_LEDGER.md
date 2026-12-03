@@ -11,6 +11,9 @@ image or our tx3 candidate. Its radio modules and vendor pair did not
 change. Our source lock, 102 + 5 exports, 31 component installs and
 resolved board config verified unchanged. The shared Wi-Fi MAC allocator
 is still a userspace port, not a missing radio driver. No board access.
+An order-dependent import in the caller/Wi-Fi tests was fixed by declaring
+both checkpoint helper directories. The targeted groups passed in both
+orders, and all 294 host tests passed on the canonical checkout.
 
 ## 2026-12-03 - tx3 Build Dependency And Parent Replay
 

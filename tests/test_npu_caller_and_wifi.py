@@ -3,10 +3,14 @@ from pathlib import Path
 import hashlib
 import sys
 import unittest
+from unittest import mock
 
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'research/checkpoints/2026-12-02-current-module-link'))
-import caller_trace as c
-import wifi_package as wifi
+CHECKPOINTS = Path(__file__).resolve().parents[1] / 'research/checkpoints'
+# The carrier checks can have already imported refresh_inputs with a temporary search path.
+with mock.patch.object(sys, 'path', [str(CHECKPOINTS / '2026-12-02-current-module-link'),
+                                     str(CHECKPOINTS / '2026-12-02-npu-module-build'), *sys.path]):
+    import caller_trace as c
+    import wifi_package as wifi
 
 
 class CallerOrder(unittest.TestCase):
