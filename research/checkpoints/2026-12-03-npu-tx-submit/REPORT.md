@@ -93,3 +93,10 @@ target. With tx1 still compiling it refused a competing full build. The
 postflight code passed its eight standalone controls, and the existing
 Wi-Fi forwarding matrix passed 560 cases across four WED/netfilter
 configurations and rejected four altered implementations.
+
+The optional [one-shot build dependency](queue_world.py) binds a pidfd to
+the exact tx1 world B invocation and uses 32 MiB or less with no swap.
+It never stops or restarts the parent. Only a matching successful parent
+FIT and unchanged frozen tx3 source allow it to dispatch a clean tx3
+world. Missing or failed terminal evidence leaves the child unstarted.
+An explicit early replacement must stop the waiting dependency first.
