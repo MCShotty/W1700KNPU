@@ -6,6 +6,8 @@
    handoffs, and ordinary/duplicate modeled TXFREE events are qualified.
    The previous tx1 world can check host build behavior but cannot qualify
    the corrected driver. [Inputs, build gate and results](../research/checkpoints/2026-12-03-npu-tx-submit/REPORT.md).
+   The [one-shot dependency](../research/checkpoints/2026-12-03-npu-tx-submit/QUEUE.json)
+   waits for tx1 world B. Do not start another tx3 compiler or mutate its frozen worktree.
 2. Prove actual PCIe/WFDMA payload consumption, physical retirement before
    reuse, and device-generated completion under real clients, including
    AddBA, maximum-sized frames, teardown and reset. The hardware parser's

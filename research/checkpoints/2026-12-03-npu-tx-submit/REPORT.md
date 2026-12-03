@@ -100,3 +100,8 @@ It never stops or restarts the parent. Only a matching successful parent
 FIT and unchanged frozen tx3 source allow it to dispatch a clean tx3
 world. Missing or failed terminal evidence leaves the child unstarted.
 An explicit early replacement must stop the waiting dependency first.
+The [admission receipt](QUEUE.json) confirmed the kernel PID handle and
+an inactive child: `w1700k-tx3-after-parent.service` (`490e7e52`) waits on
+tx1 world B (`2d8377a9`), with frozen tx3 source `48924eae`. It is not
+a running tx3 compiler or a finished FIT. The separate parent raw replay
+independently passed marker 291, 270 RPCs and 19 whole-pool checks.

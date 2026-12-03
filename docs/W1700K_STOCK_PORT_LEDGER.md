@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - tx3 Build Dependency And Parent Replay
+
+The [tx3 one-shot dependency](../research/checkpoints/2026-12-03-npu-tx-submit/QUEUE.json)
+is live with a 32 MiB, no-swap cap, invocation `490e7e52`; its kernel
+pidfd refers to the actual tx1 compiler service's main PID 343159. The tx3
+child had no process and no output tree at admission. Freeze linked source
+`48924eae`. Only successful parent terminal evidence allows automatic
+dispatch. A failed predecessor must not silently kick off another build.
+The original full raw worker's marker 291 verified 270 RPCs and 19
+whole-pool checks; it is not a completed matrix or a tx3 hardware result.
+
 ## 2026-12-03 - Real MT7996 Callback And Downstream TX Ownership
 
 Selected `r38721-merged-e5a5b349ed-tx3`, lock `0bc1bb2f`. The actual

@@ -1,0 +1,36 @@
+{
+  "queue": "w1700k-tx3-after-parent.service",
+  "waiting": {
+    "frozen_head": "48924eae1977fd3942f5875f2ef92d65b298edf0",
+    "child": "w1700k-tx3-world-a.service",
+    "child_lock": "0bc1bb2f7b2e4914fe4ce8a01b2f66f92272a6640272872e32b4e2f3c0b79f8e",
+    "child_started": false,
+    "queue_invocation": "490e7e526869413abf748af9de576904",
+    "parent": "w1700k-tx1-world-b.service",
+    "parent_pid": 343159,
+    "parent_invocation": "2d8377a9cb5142898400d2c72d284cdf",
+    "parent_launch": "2160f09010e5c0207f6f7811245ff70fb80c124a63771614e57aae73e5ee565f",
+    "pidfd": true
+  },
+  "waiting_sha256": "70bb18b477d536f2b801500ae16961808385aacea258c118f440f707e5fb9f5a",
+  "observed_pidfd_target": 343159,
+  "queue_memory_cap": 33554432,
+  "queue_swap_cap": 0,
+  "child_compiling": false,
+  "parent_raw": {
+    "source_lock_sha256": "e4e47ec3301d06d1d557f33e3ad24ab255dc419daef8cb5620a6e35eb2c1b800",
+    "inputs_sha256": "e69273f6ec6d9143fb3ef1b233e39534c065acca5bf033e51a96dce51263c794",
+    "invocation": "8128b7c808444682a34f85ddb3b3901c",
+    "profile": 0,
+    "marker": "progress-291.json",
+    "marker_sha256": "c3f20b37ea8b9f365a045cb539fef77c1003975bd530d308d9a2752e89d2a315",
+    "sequence": 291,
+    "verified_rpcs": 270,
+    "whole_pool_checks": 19,
+    "complete_profile": false,
+    "complete_matrix": false,
+    "world_modules_bound": false,
+    "physical_retirement": false
+  },
+  "hardware": false
+}

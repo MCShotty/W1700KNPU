@@ -10,6 +10,11 @@ Do not treat the tx1 world or the e4e47ec3 raw replay as tx3 evidence.
 The successor dispatcher verifies its own source, refuses a live predecessor,
 and checks the world's actual radio modules before writing a terminal receipt.
 Never flash tx1 or an intermediate artifact. Keep the board disconnected.
+The [queued tx3 build](research/checkpoints/2026-12-03-npu-tx-submit/QUEUE.json)
+is `w1700k-tx3-after-parent.service`, invocation `490e7e52`. Its source
+worktree must remain at `48924eae` until terminal. It waits on the actual
+tx1 PID and does not run a second compiler. Check the parent, dependency
+and child handles before starting or canceling anything.
 
 ## Preceding TX Source
 
