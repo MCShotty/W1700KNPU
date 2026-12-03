@@ -1,0 +1,199 @@
+{
+  "source": {
+    "parent": "4a40fed622415f883a8c059bd2c09065a7c874cb",
+    "common": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
+    "official": "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac",
+    "carrier": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+    "official_only": 5,
+    "carrier_only": 32,
+    "before": "2c6d6029f1c59632535e8c40de83b360affdc720",
+    "after": "4db09bf0afd3abe5968b74ddea467b5648b26cf5",
+    "direct": [
+      "package/network/services/dnsmasq/patches/200-ubus_dns.patch",
+      "package/utils/nvram/Makefile",
+      "package/utils/nvram/files/nvram-bcm53xx.init",
+      "target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-reg.patch",
+      "target/linux/bcm53xx/base-files/etc/board.d/01_leds",
+      "target/linux/bcm53xx/base-files/etc/board.d/02_network",
+      "target/linux/bcm53xx/image/Makefile",
+      "target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch"
+    ],
+    "adapted": [
+      "package/network/config/wifi-scripts/Makefile",
+      "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc"
+    ],
+    "local_prepublication_fix": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc",
+    "removed_duplicate": "target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-regm.patch",
+    "commits": [
+      "6896c32b637443fe91cc2f79525da9b97b4f7c1b",
+      "e989c8100d9266488a46b968d7baf8c88459a828",
+      "5d7eac1ff646008b48272444ec7ba2ff53d7e681",
+      "94372472e8fe1029096416521a2925c59ce15837",
+      "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac"
+    ],
+    "sha256": {
+      "firmware/patches/openwrt.patch": "7a1077c907208b31981a962ddc9cf8d658c52569b604691a98f5a6bbbd620b03",
+      "firmware/source-lock.json": "4fdf77bbf9b554697a513d26bb2640522210e2d48170e6c4ffa7a8fe0b3a5d1d",
+      "firmware/build.config": "768c1e16add1c809bc9c884c48a0db8a5545171d3a159d49275c7f0d841abc0b",
+      "firmware/overlay/openwrt/version": "bbb047d087cce3eb12760858067754b323b84fd44fc18247016d53e36c2dfb09"
+    },
+    "verified_exports": {
+      "openwrt": 112,
+      "luci": 5
+    },
+    "components": 31,
+    "feeds": {
+      "luci": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+      "packages": "0173baa15f9e3c38170590dd6a6ce15d25da8926",
+      "routing": "ea8633da9c461a9bdc62a0323439d31180762e03",
+      "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+      "video": "cad79c97f6aa54949a9a5846a8fb69924bc034e8"
+    },
+    "config_matches": true,
+    "afe_kernel": "6.18.64",
+    "afe_paths": {
+      "sound/soc/mediatek/common/mtk-afe-fe-dai.c": "925a8866c0d016b9b238fc0879ac50a91f0d9423553fe06c9ec188e0c5a05086",
+      "sound/soc/mediatek/common/mtk-base-afe.h": "ac3c352ebe8d09a2c46eb72ac0de676face2e2417064e46315415c7697a425ce"
+    },
+    "full_image": false,
+    "board_tested": false
+  },
+  "roaming": {
+    "official": "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac",
+    "cases": {
+      "official": [
+        "enterprise",
+        "explicit_holders",
+        "ft_disabled",
+        "local_psk",
+        "missing",
+        "partial_holders",
+        "personal_fallback",
+        "ppsk_remote",
+        "radius_precedes_key",
+        "wpa1"
+      ],
+      "board": [
+        "empty_radius_fallback",
+        "enterprise",
+        "explicit_holders",
+        "ft_disabled",
+        "local_psk",
+        "missing",
+        "partial_holders",
+        "personal_fallback",
+        "ppsk_remote",
+        "radius_precedes_key",
+        "wpa1"
+      ]
+    },
+    "configuration": [
+      {
+        "calls": [],
+        "errors": [
+          "FT_KEY_CANT_BE_DERIVED"
+        ]
+      },
+      {
+        "calls": [
+          "rename",
+          "write",
+          "configure"
+        ],
+        "errors": []
+      }
+    ],
+    "network": false,
+    "hardware": false,
+    "instrumented": [
+      "netifd notification",
+      "configuration file IO",
+      "hostapd ubus",
+      "unrelated radio setup"
+    ],
+    "sources": {
+      "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc": "d9667445a2c3491529e301dbebd2a381597dd2511b1ff7a0db82ad820b1b8615",
+      "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc": "0a70fc3990b1be567e03f6fa7404414c7d14139ef0eaa6aed761552873e89e59",
+      "official_ap": "e7d642b41869b3661fbae4b3875e46ac7e1d1b9b5f4ea93fc907caa2a1216171"
+    },
+    "target_ucode": "80d8a85fc9c0ee1a361d08dbe497c029cf87e2497cf025a65d0f20a94f599378",
+    "digest_module": "0333317ff0f563a5a0cb7a01925bf5ca5e1dab236f08ccf88b3a624293ec6fde"
+  },
+  "native_package": {
+    "archive": "airoha-en7581-mt7996-npu-firmware-20261124_p4-r1.apk",
+    "archive_sha256": "06217781406c5638c65b2ab9b8b55d8721981a5ee94f5ab10ec2c57fd3cec5b8",
+    "bytes": 186431,
+    "components": 31,
+    "exports": {
+      "luci": 5,
+      "openwrt": 112
+    },
+    "extracted": {
+      "en7581_MT7996_npu_data.bin": "870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425",
+      "en7581_MT7996_npu_rv32.bin": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+      "w1700k-npu-pair.json": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37"
+    },
+    "full_image": false,
+    "hardware": false,
+    "installed": false,
+    "missing_data_refused": true,
+    "package": {
+      "arch": "aarch64_cortex-a53",
+      "depends": [
+        "libc"
+      ],
+      "description": "Airoha EN7581+MT7996 NPU firmware",
+      "hashes": "7994f8169f34101d57fbcf5f654ec2e088093ff7",
+      "installed-size": 1228282,
+      "maintainer": "Felix Fietkau <nbd@nbd.name>",
+      "name": "airoha-en7581-mt7996-npu-firmware",
+      "origin": "feeds/base/firmware/linux-firmware",
+      "provides": [
+        "airoha-en7581-mt7996-npu-firmware-any"
+      ],
+      "tags": [
+        "openwrt:section=firmware"
+      ],
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
+      "version": "20261124_p4-r1"
+    },
+    "source_lock": "4fdf77bbf9b554697a513d26bb2640522210e2d48170e6c4ffa7a8fe0b3a5d1d"
+  },
+  "project_review": {
+    "main_at_review": "797828507e7d997e300119379090f53ad4a47a4d",
+    "all_open_prs": 0,
+    "compared_using": "git diff --no-renames --binary --full-index (fork..head versus merge^1..merge)",
+    "pulls": [
+      {
+        "url": "https://github.com/MCShotty/W1700KNPU/pull/1",
+        "number": 1,
+        "state": "closed",
+        "merged": true,
+        "base": "main",
+        "head": "codex/npu-cold-memory-cloud-validation-20260930",
+        "merge_commit_sha": "eb31bae8e3f687255adc9807b9ab416f64c1de0f",
+        "merged_at": "2026-10-01T00:59:40Z",
+        "fork": "59e75a84267f24a13d5fbb917ac3d608405a286a",
+        "head_oid": "19855dd9ad87bce5439b610ab2b82f2e5964f9e5",
+        "incoming": 0,
+        "paths": 80,
+        "diff_sha256": "45c1b6fc5c43b89e8c037a2cb701fdef0943d4eba7ae1fdc35094ccd374a9118"
+      },
+      {
+        "url": "https://github.com/MCShotty/W1700KNPU/pull/2",
+        "number": 2,
+        "state": "closed",
+        "merged": true,
+        "base": "main",
+        "head": "codex/npu-cold-page-ownership-20261001",
+        "merge_commit_sha": "87a8a2eab65f25d25f0dfe9cbae9b6e3694565c2",
+        "merged_at": "2026-10-01T17:59:55Z",
+        "fork": "eabfedbfb39fd387677a71fd71d6747d55aaed87",
+        "head_oid": "936894b71e9c47e68d6441336f544a920ff4f9cf",
+        "incoming": 0,
+        "paths": 32,
+        "diff_sha256": "e3243925b5523a8389ee8a1a69684c9714f03477ef545a7e4cbb154642e6b34d"
+      }
+    ]
+  }
+}

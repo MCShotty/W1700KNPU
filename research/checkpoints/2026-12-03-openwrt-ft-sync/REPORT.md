@@ -1,0 +1,17 @@
+# Official OpenWrt sync on UBI2
+
+**Selected source:** `r38726-merged-c0ed13f6e0-tx5p1`, Linux **6.18.64**, lock `4fdf77bb`. [Machine-readable comparison, native package and test results](EVIDENCE.json).
+
+[Official main](https://github.com/openwrt/openwrt/commit/c0ed13f6e07f450eba52abdcbd6f31b36438e1ac) added five commits after `8f4c921a`. The [non-OC source](https://github.com/OpenWRT-fanboy/OpenW1700k/commit/e5a5b349ede66094990e7518f35c34cc86e1cad0) retained 32 board commits and did not move. This repository exports patches and overlays rather than sharing an OpenWrt Git history. Its lock therefore retains `e5a5b349` as the fetchable carrier and records `c0ed13f6` as the integrated official tip. Do not merge the upstream Git graph into this project repository. The five feeds, mt76 source, checked RV32 CODE/DATA, NPU package version, board configuration (except version label) and kernel series stay pinned.
+
+| Upstream change | Integration and check |
+| --- | --- |
+| [AN7581 AFE driver fix](https://github.com/openwrt/openwrt/commit/6896c32b) | Replaced the carrier's differently named backport with the official file. Only hunk captions differed. Applying it to both affected Linux files without fuzz reproduced the carrier result byte for byte. No duplicate patch remains. |
+| [Enterprise / PPSK fast roaming](https://github.com/openwrt/openwrt/commit/c0ed13f6e07f450eba52abdcbd6f31b36438e1ac) | Adopted the normalized RADIUS secret and wifi-scripts release 6. Preserved the carrier's `uloop` dependency and our AP/MLO code. An empty secret falls back to the configured key; missing credentials now stop the attempted config before renaming the live file. |
+| dnsmasq, Linksys EA6900 and nvram | Took the seven unrelated upstream files/modes verbatim: the refreshed dnsmasq hunk, EA6900 board support, and nvram partial-boot handling. These do not add an NPU engine or change the W1700K kernel version. |
+
+**NPU comparison.** None of the five new commits changes the NPU, mt76, firmware bytes or DMA contract. Keep the [prior upstream feature comparison](../../../docs/NONOC_MERGE.md) and [the cold / in-flight results](../2026-12-03-tx5-cold-inflight/REPORT.md) separate from this sync. The independent package build and missing-DATA control passed on the selected tree; the archive is byte-identical to tx5p1. The upstream shared Wi-Fi MAC allocator is not yet wired into our service. There is still no current full FIT, physical drain proof, or client-roaming result.
+
+**Qualification.** Replayed the cumulative patches into a clean Git index and independently materialized all locked board/FEED sources and defconfig. Verified 112 OpenWrt files, five LuCI files, 31 component installs and five Git feed tips. Under AArch64 QEMU, real OpenWrt ucode and its digest module evaluated ten upstream and eleven local roaming cases. The selected hostapd setup, with mocked filesystem, ubus and unrelated radio calls, made no publication calls for an invalid configuration; a valid configuration renamed, wrote, then notified hostapd. This exercised the configuration path, not a real radio. Full host discovery passed 319 tests.
+
+**Project branches and PRs.** Both remote topics and both corresponding merges are already in `main`. Binary diffs from each PR fork point to its head exactly matched the first-parent merge diff: [#1, 80 paths](https://github.com/MCShotty/W1700KNPU/pull/1), [#2, 32 paths](https://github.com/MCShotty/W1700KNPU/pull/2). Zero open PRs or topic-only commits; no redundant merge, deletion, or force push.

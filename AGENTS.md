@@ -1,6 +1,18 @@
 # W1700KNPU Workspace
 
-## Selected TX5 Source
+## Selected OpenWrt And TX5P1
+
+Use `r38726-merged-c0ed13f6e0-tx5p1`, source lock `4fdf77bb`,
+carrier `e5a5b349`, integrated official tip `c0ed13f6`, Linux 6.18.64.
+The prepared tree is in the C-backed linked checkout `dec03-c0ed-tx5p1`
+under `.build/openwrt-ubi2-20261203-c0ed-tx5p1`. The regular WSL checkout
+owns GitHub main. [Upstream receipts](research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
+and [TX5p1 replay](research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md)
+document the distinct qualification boundaries. Verify the scratch mount
+after restarting WSL. Preserve the checked package, previous images and
+storage reserve. Do not flash or treat a modeled completion as a drain.
+
+## Preceding TX5 Source
 
 Use revision `r38721-merged-e5a5b349ed-tx5`, lock `ded86e7e`.
 Its dedicated project checkout is `.local/npu-build-scratch/native-c2/dec03-e5a5-tx5`

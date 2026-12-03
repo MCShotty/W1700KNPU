@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261203-e5a5-tx5p1",
+  "build_directory": ".build/openwrt-ubi2-20261203-c0ed-tx5p1",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "checked_npu_pair": {
     "code": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
@@ -290,7 +290,7 @@
   },
   "mt76": "0936617dc529ff9da0385221d3fa6de732231177",
   "official_openwrt_base": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
-  "official_openwrt_integrated": "8f4c921a7a322563a63dc4b140a2159aadff5bab",
+  "official_openwrt_integrated": "c0ed13f6e07f450eba52abdcbd6f31b36438e1ac",
   "openwrt": {
     "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "changed_files": [
@@ -370,6 +370,11 @@
         "sha256": "629e4e2dd1bfc90fa14a69865236a9afdce055d03f948308277ef1099cdf9481"
       },
       {
+        "mode": "0o644",
+        "path": "package/network/config/wifi-scripts/Makefile",
+        "sha256": "a23da45d00036ac097f364c9dde918f6330d9f59c6a136ec87955983349ede12"
+      },
+      {
         "mode": "0o755",
         "path": "package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh",
         "sha256": "21eb1e6c95ddeb4a2639d3fe4ae21700677bd8ebd6ab7378ba2a5f9191f047b1"
@@ -387,7 +392,7 @@
       {
         "mode": "0o644",
         "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc",
-        "sha256": "b06deab04b9fe8864c0ef0acaab210ee17303aee5d8212b13808c787a0613082"
+        "sha256": "d9667445a2c3491529e301dbebd2a381597dd2511b1ff7a0db82ad820b1b8615"
       },
       {
         "mode": "0o644",
@@ -397,7 +402,7 @@
       {
         "mode": "0o644",
         "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc",
-        "sha256": "79004ebbb01a637a824806c7254170d55ba7a418bb137f370a305b9b4c2a4a86"
+        "sha256": "0a70fc3990b1be567e03f6fa7404414c7d14139ef0eaa6aed761552873e89e59"
       },
       {
         "mode": "0o644",
@@ -476,6 +481,11 @@
       },
       {
         "mode": "0o644",
+        "path": "package/network/services/dnsmasq/patches/200-ubus_dns.patch",
+        "sha256": "3920a5e8b0e589d0b426036f67aa69537e2cb88e428c4110779708fd85e68365"
+      },
+      {
+        "mode": "0o644",
         "path": "package/network/services/hostapd/files/hostapd.uc",
         "sha256": "e9bdbed02f2072121083130d1de0dc91996c95217550fd5604fcc641d96e6338"
       },
@@ -483,6 +493,16 @@
         "mode": "0o644",
         "path": "package/network/services/hostapd/files/wpa_supplicant.uc",
         "sha256": "25d7b0281498623ad5cc39453f2cbe668a41285c739986d08d7ea5ce92deb877"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/utils/nvram/Makefile",
+        "sha256": "c21a0164b16fc384e827324f68130373814342cd14604f1e05447d2ddce9a10a"
+      },
+      {
+        "mode": "0o755",
+        "path": "package/utils/nvram/files/nvram-bcm53xx.init",
+        "sha256": "209f001e0fe91c76a74666c077bfb678876e33bdcfb760c895ee72794d49dc02"
       },
       {
         "mode": "0o644",
@@ -761,6 +781,11 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-reg.patch",
+        "sha256": "2c3a7dbdbcc5001310288edc1944de40d3e4c4a819325e1cc5693e1dc843cf29"
+      },
+      {
+        "mode": "0o644",
         "path": "target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch",
         "sha256": "bc9d1c3d77152e6f41c38a0d1398099487a9aaeb7c10ab30779bfc2bacb7f862"
       },
@@ -806,15 +831,35 @@
       },
       {
         "mode": "0o644",
+        "path": "target/linux/bcm53xx/base-files/etc/board.d/01_leds",
+        "sha256": "ee22de62cdddcf36b0ae54b262b236c57051ffdf5629da513aaae88cd4825531"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/bcm53xx/base-files/etc/board.d/02_network",
+        "sha256": "d8630bea88a2ee2bc09fb459380ff752efe51429415b06e77cd9ea93a131cb94"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/bcm53xx/image/Makefile",
+        "sha256": "f977b4cfb4679f5453e8343c96ffc13711966b0b6346201a69374d191e7386a7"
+      },
+      {
+        "mode": "0o644",
+        "path": "target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch",
+        "sha256": "f6778b621a2a739b0ddfbc4137f20cb2f11b9f5c73f2822556ad36ae7420f0e5"
+      },
+      {
+        "mode": "0o644",
         "path": "version",
-        "sha256": "dde40b79086ba7ff5dd1c959e231fa0c9dc3baa0b54c75c70d26f0ea7a696cfe"
+        "sha256": "bbb047d087cce3eb12760858067754b323b84fd44fc18247016d53e36c2dfb09"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261203-e5a5b349-checked-npu-tx5p1",
+  "snapshot": "ubi2-20261203-c0ed13f6-checked-npu-tx5p1",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

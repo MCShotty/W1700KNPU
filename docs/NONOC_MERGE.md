@@ -2,7 +2,15 @@
 
 ## Current comparison: 2026-12-03
 
-The current project revision is [tx5](../research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md).
+The selected project now integrates **five newer official commits** through
+[`c0ed13f6`](https://github.com/openwrt/openwrt/commit/c0ed13f6e07f450eba52abdcbd6f31b36438e1ac).
+The live carrier is still `e5a5b349`, with 32 carrier-only commits. The
+[source, NPU and PR comparison](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
+distinguishes the new roaming and audio integration from the unchanged
+kernel, mt76, five feeds and checked NPU pair. No project topic or PR
+had outstanding work to merge. Older statements below describe their own checkpoints.
+
+The previous project revision was [tx5](../research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md).
 Its provider CLOSE acknowledgement patch is local to the project. The
 OpenWrt, ubi2, mt76, kernel, five feed and RV32 pair pins are unchanged
 from the tx4 upstream/PR comparison below.

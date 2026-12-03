@@ -1,5 +1,17 @@
 # Remaining W1700K Work
 
+## After OpenWrt r38726
+
+The [upstream sync](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
+is complete. The two project PRs are already merged. The
+[ownership checkpoint](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md)
+now reaches the first cold publication and, separately, covers all four
+in-flight CLOSE cases. Next: join complete cold activation to real queue
+installation, establish CPU exclusion and all five physical drain witnesses,
+and verify recovery without prematurely releasing DMA. Build a full current
+FIT only after the existing storage admission passes. The upstream shared
+MAC allocator migration, hardware boot and real Wi-Fi clients remain separate.
+
 ## After TX5 CLOSE
 
 [The production close and unregister path](../research/checkpoints/2026-12-03-tx4-rro-close/REPORT.md)

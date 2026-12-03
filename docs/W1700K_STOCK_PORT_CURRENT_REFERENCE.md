@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - OpenWrt r38726 With The Checked TX5P1 Bundle
+
+Selected `r38726-merged-c0ed13f6e0-tx5p1`, lock `4fdf77bb`, kernel
+6.18.64. [Upstream and PR diff](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md).
+Use the native package and source proofs; there is no selected bootable
+image qualification. Keep the router disconnected.
+
 ## 2026-12-03 - TX5P1 Package And Ownership
 
 Selected `r38721-merged-e5a5b349ed-tx5p1`, lock `3231bac8`, kernel

@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Sync Official r38726 And Recheck Project Merges
+
+[Selected export and receipts](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md):
+lock `4fdf77bb`, official `c0ed13f6`, UBI2 `e5a5b349`. Integrated
+five official commits, including a single equivalent AFE backport and
+the normalized Wi-Fi FT secret. Invalid FT settings leave the live config
+untouched. Verified all five feeds, 112 OpenWrt files, five LuCI files,
+31 components, the native NPU APK and 319 host tests. Both topic diffs
+match their first-parent merges; zero open PRs. No full FIT or board run.
+
 ## 2026-12-03 - Versioned NPU Bundle And In-Flight CLOSE
 
 [TX5p1 evidence](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md):

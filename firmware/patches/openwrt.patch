@@ -86,6 +86,19 @@ index 3fcd4c9..aea8517 100644
    endif
  endif
  ifdef CONFIG_PACKAGE_kmod-mt7925-common
+diff --git a/package/network/config/wifi-scripts/Makefile b/package/network/config/wifi-scripts/Makefile
+index e65a440..5e3d28a 100644
+--- a/package/network/config/wifi-scripts/Makefile
++++ b/package/network/config/wifi-scripts/Makefile
+@@ -9,7 +9,7 @@ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=wifi-scripts
+ PKG_VERSION:=1.0
+-PKG_RELEASE:=5
++PKG_RELEASE:=6
+ PKG_LICENSE:=GPL-2.0
+ 
+ PKG_MAINTAINER:=Felix Fietkau <nbd@nbd.name>
 diff --git a/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh b/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh
 index 65629ce..c7db4e3 100755
 --- a/package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh
@@ -507,7 +520,7 @@ index 6f8c59f..4a1cff6 100644
  		}
  	}
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
-index 755b182..51e2fe1 100644
+index 755b182..f2fa4bf 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/ap.uc
 @@ -4,136 +4,11 @@ import * as libuci from 'uci';
@@ -892,12 +905,12 @@ index 755b182..51e2fe1 100644
 -	for (let k, sta in stas) {
 -		if (!sta.config.mac || !sta.config.key)
 -			continue;
-+	let path = `/var/run/hostapd-${config.ifname}.sae`;
- 
+-
 -		for (let mac in sta.config.mac) {
 -			if (mac == '00:00:00:00:00:00')
 -				mac = 'ff:ff:ff:ff:ff:ff';
--
++	let path = `/var/run/hostapd-${config.ifname}.sae`;
+ 
 -			push(lines, `${sta.config.key}|mac=${mac}` + (sta.config.vid ? `|vlanid=${sta.config.vid}` : ''));
 +	let file = fs.open(path, 'w');
 +	for (let k, sta in stas)
@@ -921,7 +934,7 @@ index 755b182..51e2fe1 100644
  }
  
  function iface_eap_server(config) {
-@@ -555,11 +403,14 @@ function iface_roaming(config) {
+@@ -555,12 +403,18 @@ function iface_roaming(config) {
  		return;
  
  	set_default(config, 'mobility_domain', substr(md5(config.ssid + '\n'), 0, 4));
@@ -931,13 +944,18 @@ index 755b182..51e2fe1 100644
  
  	if (!config.ft_psk_generate_local) {
  		if (!config.r0kh || !config.r1kh) {
-+			if (!config.auth_secret && !config.key)
+-			let ft_key = md5(`${config.mobility_domain}/${config.auth_secret ?? config.key}`);
++			let secret = config.auth_server_shared_secret || config.key;
++			if (!secret) {
 +				netifd.setup_failed('FT_KEY_CANT_BE_DERIVED');
++				die('FT_KEY_CANT_BE_DERIVED');
++			}
 +
- 			let ft_key = md5(`${config.mobility_domain}/${config.auth_secret ?? config.key}`);
++			let ft_key = md5(`${config.mobility_domain}/${secret}`);
  
  			set_default(config, 'r0kh', [ 'ff:ff:ff:ff:ff:ff,*,' + ft_key ]);
-@@ -608,7 +459,7 @@ function iface_mfp(config) {
+ 			set_default(config, 'r1kh', [ '00:00:00:00:00:00,00:00:00:00:00:00,' + ft_key ]);
+@@ -608,7 +462,7 @@ function iface_mfp(config) {
  	set_default(config, 'beacon_prot', 1);
  
  	append_vars(config, [
@@ -946,7 +964,7 @@ index 755b182..51e2fe1 100644
  		'assoc_sa_query_max_timeout', 'assoc_sa_query_retry_timeout'
  	]);
  }
-@@ -661,8 +512,7 @@ function iface_key_caching(config) {
+@@ -661,8 +515,7 @@ function iface_key_caching(config) {
  			'rsn_preauth', 'rsn_preauth_interfaces'
  		]);
  	} else {
@@ -956,7 +974,7 @@ index 755b182..51e2fe1 100644
  	}
  
  	if (!config.okc && !config.fils)
-@@ -710,45 +560,34 @@ function iface_rates(config) {
+@@ -710,45 +563,34 @@ function iface_rates(config) {
  		append(key, map(config[key], x => x / 100))
  }
  
@@ -1014,7 +1032,7 @@ index 755b182..51e2fe1 100644
  
  	iface_rrm(config);
  
-@@ -797,8 +636,6 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
+@@ -797,8 +639,6 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
  		append_vars(config, ['rsn_override_omit_rsnxe']);
  	}
  
@@ -1023,7 +1041,7 @@ index 755b182..51e2fe1 100644
  	/* raw options */
  	for (let raw in config.hostapd_bss_options)
  		append_raw(raw);
-@@ -807,10 +644,6 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
+@@ -807,10 +647,6 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
  		append_raw('mld_ap=1');
  		if (data.config.radio != null)
  			append_raw('mld_link_id=' + data.config.radio);
@@ -1034,7 +1052,7 @@ index 755b182..51e2fe1 100644
  	}
  
  	if (config.default_macaddr)
-@@ -818,15 +651,3 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
+@@ -818,15 +654,3 @@ export function generate(interface, data, config, vlans, stas, phy_features) {
  	else if (config.random_macaddr)
  		append_raw('#random_macaddr');
  };
@@ -1070,7 +1088,7 @@ index e477b1f..a59f764 100644
  	config_data = '';
  	network_data = '';
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
-index 5d53e95..fdbd3ce 100644
+index 5d53e95..5624808 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
 +++ b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc
 @@ -10,13 +10,438 @@ import * as iface from 'wifi.iface';
@@ -1615,7 +1633,7 @@ index 5d53e95..fdbd3ce 100644
  	device_htmode_append(config);
  
  	if (config.ieee80211ax || config.ieee80211be)
-@@ -570,18 +992,16 @@ let iface_idx = 0;
+@@ -570,22 +992,17 @@ let iface_idx = 0;
  function setup_interface(interface, data, config, vlans, stas, phy_features, fixup) {
  	config = { ...config, fixup };
  
@@ -1634,13 +1652,17 @@ index 5d53e95..fdbd3ce 100644
 +export function setup(data, mlo_snapshot) {
  	let file_name = `/var/run/hostapd-${data.phy}${data.vif_phy_suffix}.conf`;
  
+-	flush_config();
 +	mlo_snapshot ??= mlo_setup_snapshot(data);
 +	validate_mlo_setup(mlo_snapshot ?? data);
-+
- 	flush_config();
  
- 	if (fs.stat(file_name))
-@@ -608,12 +1028,13 @@ export function setup(data) {
+-	if (fs.stat(file_name))
+-		fs.rename(file_name, file_name + '.prev');
++	flush_config();
+ 
+ 	data.config.phy = data.phy;
+ 
+@@ -608,15 +1025,19 @@ export function setup(data) {
  		interface.config.network_bridge = interface.bridge;
  		interface.config.network_ifname = interface['bridge-ifname'];
  
@@ -1657,6 +1679,12 @@ index 5d53e95..fdbd3ce 100644
  		has_ap = true;
  	}
  
++	if (fs.stat(file_name))
++		fs.rename(file_name, file_name + '.prev');
++
+ 	let config = dump_config(file_name);
+ 
+ 	let msg = {
 diff --git a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc b/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc
 index b9291f3..491c41a 100644
 --- a/package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/iface.uc
@@ -3731,6 +3759,19 @@ index 5158b84..d5867e1 100644
  
  	return find_phy_by_path(phys, config.path) ??
  	       find_phy_by_macaddr(phys, config.macaddr) ??
+diff --git a/package/network/services/dnsmasq/patches/200-ubus_dns.patch b/package/network/services/dnsmasq/patches/200-ubus_dns.patch
+index c7195be..e21416a 100644
+--- a/package/network/services/dnsmasq/patches/200-ubus_dns.patch
++++ b/package/network/services/dnsmasq/patches/200-ubus_dns.patch
+@@ -42,7 +42,7 @@
+  /* ipset.c */
+ --- a/src/forward.c
+ +++ b/src/forward.c
+-@@ -803,7 +803,7 @@ static size_t process_reply(struct dns_h
++@@ -820,7 +820,7 @@ static size_t process_reply(struct dns_h
+  	  cache_secure = 0;
+  	}
+        
 diff --git a/package/network/services/hostapd/files/hostapd.uc b/package/network/services/hostapd/files/hostapd.uc
 index c76fac2..9daf202 100644
 --- a/package/network/services/hostapd/files/hostapd.uc
@@ -7397,6 +7438,31 @@ index 26a29af..e30138e 100644
  			iface_channel_switch(ifname, iface, info);
  	},
  	wps_credentials: function(ifname, iface, cred) {
+diff --git a/package/utils/nvram/Makefile b/package/utils/nvram/Makefile
+index e54d3cf..069c7ee 100644
+--- a/package/utils/nvram/Makefile
++++ b/package/utils/nvram/Makefile
+@@ -8,7 +8,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_NAME:=nvram
+-PKG_RELEASE:=15
++PKG_RELEASE:=16
+ 
+ PKG_BUILD_DIR := $(BUILD_DIR)/$(PKG_NAME)
+ 
+diff --git a/package/utils/nvram/files/nvram-bcm53xx.init b/package/utils/nvram/files/nvram-bcm53xx.init
+index c97c493..1dafd17 100755
+--- a/package/utils/nvram/files/nvram-bcm53xx.init
++++ b/package/utils/nvram/files/nvram-bcm53xx.init
+@@ -9,6 +9,7 @@ clear_partialboots() {
+ 	# clear partialboots
+ 
+ 	case $(board_name) in
++		linksys,ea6900|\
+ 		linksys,ea9200|\
+ 		linksys,panamera)
+ 			COMMIT=1
 diff --git a/package/utils/ucode/Makefile b/package/utils/ucode/Makefile
 index 97357b3..6dfb79c 100644
 --- a/package/utils/ucode/Makefile
@@ -7589,6 +7655,194 @@ index 14c7239..a856193 100644
    UBINIZE_OPTS := -E 5
    BLOCKSIZE := 128k
    PAGESIZE := 2048
+diff --git a/target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-reg.patch b/target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-reg.patch
+new file mode 100644
+index 0000000..2edf8fe
+--- /dev/null
++++ b/target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-reg.patch
+@@ -0,0 +1,88 @@
++From b49799e403137b12fb9e57671901fe9d56f73d99 Mon Sep 17 00:00:00 2001
++From: Christian Marangi <ansuelsmth@gmail.com>
++Date: Tue, 8 Sep 2026 11:04:45 +0200
++Subject: [PATCH] ASoC: mediatek: common: permit to provide dedicated regmap
++ for irq
++
++Some SoC might require dedicated regmap to configure some specific IRQ
++register.
++
++Add an extra entry in the base_afe_irq struct and use the specific
++regmap if defined.
++
++If not defined then the global AFE regmap is used instead.
++
++Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
++Link: https://patch.msgid.link/20260908090448.3332-4-ansuelsmth@gmail.com
++Signed-off-by: Mark Brown <broonie@kernel.org>
++---
++ sound/soc/mediatek/common/mtk-afe-fe-dai.c | 14 +++++++++-----
++ sound/soc/mediatek/common/mtk-base-afe.h   |  2 ++
++ 2 files changed, 11 insertions(+), 5 deletions(-)
++
++--- a/sound/soc/mediatek/common/mtk-afe-fe-dai.c
+++++ b/sound/soc/mediatek/common/mtk-afe-fe-dai.c
++@@ -204,11 +204,15 @@ int mtk_afe_fe_trigger(struct snd_pcm_su
++ 	struct mtk_base_afe_irq *irqs = &afe->irqs[memif->irq_usage];
++ 	const struct mtk_base_irq_data *irq_data = irqs->irq_data;
++ 	unsigned int counter = runtime->period_size;
+++	struct regmap *regmap = afe->regmap;
++ 	int fs;
++ 	int ret;
++ 
++ 	dev_dbg(afe->dev, "%s %s cmd=%d\n", __func__, memif->data->name, cmd);
++ 
+++	if (irqs->regmap)
+++		regmap = irqs->regmap;
+++
++ 	switch (cmd) {
++ 	case SNDRV_PCM_TRIGGER_START:
++ 	case SNDRV_PCM_TRIGGER_RESUME:
++@@ -220,7 +224,7 @@ int mtk_afe_fe_trigger(struct snd_pcm_su
++ 		}
++ 
++ 		/* set irq counter */
++-		mtk_regmap_update_bits(afe->regmap, irq_data->irq_cnt_reg,
+++		mtk_regmap_update_bits(regmap, irq_data->irq_cnt_reg,
++ 				       irq_data->irq_cnt_maskbit, counter,
++ 				       irq_data->irq_cnt_shift);
++ 
++@@ -230,12 +234,12 @@ int mtk_afe_fe_trigger(struct snd_pcm_su
++ 		if (fs < 0)
++ 			return -EINVAL;
++ 
++-		mtk_regmap_update_bits(afe->regmap, irq_data->irq_fs_reg,
+++		mtk_regmap_update_bits(regmap, irq_data->irq_fs_reg,
++ 				       irq_data->irq_fs_maskbit, fs,
++ 				       irq_data->irq_fs_shift);
++ 
++ 		/* enable interrupt */
++-		mtk_regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+++		mtk_regmap_update_bits(regmap, irq_data->irq_en_reg,
++ 				       1, 1, irq_data->irq_en_shift);
++ 
++ 		return 0;
++@@ -248,10 +252,10 @@ int mtk_afe_fe_trigger(struct snd_pcm_su
++ 		}
++ 
++ 		/* disable interrupt */
++-		mtk_regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+++		mtk_regmap_update_bits(regmap, irq_data->irq_en_reg,
++ 				       1, 0, irq_data->irq_en_shift);
++ 		/* and clear pending IRQ */
++-		mtk_regmap_write(afe->regmap, irq_data->irq_clr_reg,
+++		mtk_regmap_write(regmap, irq_data->irq_clr_reg,
++ 				 1 << irq_data->irq_clr_shift);
++ 		return ret;
++ 	default:
++--- a/sound/soc/mediatek/common/mtk-base-afe.h
+++++ b/sound/soc/mediatek/common/mtk-base-afe.h
++@@ -153,6 +153,8 @@ struct mtk_base_afe_memif {
++ struct mtk_base_afe_irq {
++ 	const struct mtk_base_irq_data *irq_data;
++ 	int irq_occupyed;
+++
+++	struct regmap *regmap;
++ };
++ 
++ struct mtk_base_afe_dai {
+diff --git a/target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-regm.patch b/target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-regm.patch
+deleted file mode 100644
+index 63b176e..0000000
+--- a/target/linux/airoha/patches-6.18/250-00-v7.4-ASoC-mediatek-common-permit-to-provide-dedicated-regm.patch
++++ /dev/null
+@@ -1,88 +0,0 @@
+-From b49799e403137b12fb9e57671901fe9d56f73d99 Mon Sep 17 00:00:00 2001
+-From: Christian Marangi <ansuelsmth@gmail.com>
+-Date: Tue, 8 Sep 2026 11:04:45 +0200
+-Subject: [PATCH] ASoC: mediatek: common: permit to provide dedicated regmap
+- for irq
+-
+-Some SoC might require dedicated regmap to configure some specific IRQ
+-register.
+-
+-Add an extra entry in the base_afe_irq struct and use the specific
+-regmap if defined.
+-
+-If not defined then the global AFE regmap is used instead.
+-
+-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+-Link: https://patch.msgid.link/20260908090448.3332-4-ansuelsmth@gmail.com
+-Signed-off-by: Mark Brown <broonie@kernel.org>
+----
+- sound/soc/mediatek/common/mtk-afe-fe-dai.c | 14 +++++++++-----
+- sound/soc/mediatek/common/mtk-base-afe.h   |  2 ++
+- 2 files changed, 11 insertions(+), 5 deletions(-)
+-
+---- a/sound/soc/mediatek/common/mtk-afe-fe-dai.c
+-+++ b/sound/soc/mediatek/common/mtk-afe-fe-dai.c
+-@@ -204,11 +204,15 @@ int mtk_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
+- 	struct mtk_base_afe_irq *irqs = &afe->irqs[memif->irq_usage];
+- 	const struct mtk_base_irq_data *irq_data = irqs->irq_data;
+- 	unsigned int counter = runtime->period_size;
+-+	struct regmap *regmap = afe->regmap;
+- 	int fs;
+- 	int ret;
+- 
+- 	dev_dbg(afe->dev, "%s %s cmd=%d\n", __func__, memif->data->name, cmd);
+- 
+-+	if (irqs->regmap)
+-+		regmap = irqs->regmap;
+-+
+- 	switch (cmd) {
+- 	case SNDRV_PCM_TRIGGER_START:
+- 	case SNDRV_PCM_TRIGGER_RESUME:
+-@@ -220,7 +224,7 @@ int mtk_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
+- 		}
+- 
+- 		/* set irq counter */
+--		mtk_regmap_update_bits(afe->regmap, irq_data->irq_cnt_reg,
+-+		mtk_regmap_update_bits(regmap, irq_data->irq_cnt_reg,
+- 				       irq_data->irq_cnt_maskbit, counter,
+- 				       irq_data->irq_cnt_shift);
+- 
+-@@ -230,12 +234,12 @@ int mtk_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
+- 		if (fs < 0)
+- 			return -EINVAL;
+- 
+--		mtk_regmap_update_bits(afe->regmap, irq_data->irq_fs_reg,
+-+		mtk_regmap_update_bits(regmap, irq_data->irq_fs_reg,
+- 				       irq_data->irq_fs_maskbit, fs,
+- 				       irq_data->irq_fs_shift);
+- 
+- 		/* enable interrupt */
+--		mtk_regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+-+		mtk_regmap_update_bits(regmap, irq_data->irq_en_reg,
+- 				       1, 1, irq_data->irq_en_shift);
+- 
+- 		return 0;
+-@@ -248,10 +252,10 @@ int mtk_afe_fe_trigger(struct snd_pcm_substream *substream, int cmd,
+- 		}
+- 
+- 		/* disable interrupt */
+--		mtk_regmap_update_bits(afe->regmap, irq_data->irq_en_reg,
+-+		mtk_regmap_update_bits(regmap, irq_data->irq_en_reg,
+- 				       1, 0, irq_data->irq_en_shift);
+- 		/* and clear pending IRQ */
+--		mtk_regmap_write(afe->regmap, irq_data->irq_clr_reg,
+-+		mtk_regmap_write(regmap, irq_data->irq_clr_reg,
+- 				 1 << irq_data->irq_clr_shift);
+- 		return ret;
+- 	default:
+---- a/sound/soc/mediatek/common/mtk-base-afe.h
+-+++ b/sound/soc/mediatek/common/mtk-base-afe.h
+-@@ -153,6 +153,8 @@ struct mtk_base_afe_memif {
+- struct mtk_base_afe_irq {
+- 	const struct mtk_base_irq_data *irq_data;
+- 	int irq_occupyed;
+-+
+-+	struct regmap *regmap;
+- };
+- 
+- struct mtk_base_afe_dai {
 diff --git a/target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch b/target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch
 index a24f982..357ad31 100644
 --- a/target/linux/airoha/patches-6.18/940-pmdomain-airoha-Add-Airoha-CPU-PM-Domain-support.patch
@@ -7602,3 +7856,251 @@ index a24f982..357ad31 100644
  +	unsigned int posdiv, pcw_int;
  +	unsigned long flags;
  +	u32 val, old_chg, cleared;
+diff --git a/target/linux/bcm53xx/base-files/etc/board.d/01_leds b/target/linux/bcm53xx/base-files/etc/board.d/01_leds
+index 53fd011..77d36de 100644
+--- a/target/linux/bcm53xx/base-files/etc/board.d/01_leds
++++ b/target/linux/bcm53xx/base-files/etc/board.d/01_leds
+@@ -4,6 +4,9 @@
+ board_config_update
+ 
+ case "$(board_name)" in
++linksys,ea6900)
++	ucidef_set_led_netdev "wan" "WAN" "white:wan" "wan" "link"
++	;;
+ meraki,mx64|\
+ meraki,mx64-a0)
+ 	ucidef_set_led_netdev "wan" "WAN Port" "green:activity-9" "wan"
+diff --git a/target/linux/bcm53xx/base-files/etc/board.d/02_network b/target/linux/bcm53xx/base-files/etc/board.d/02_network
+index df1e561..938a461 100644
+--- a/target/linux/bcm53xx/base-files/etc/board.d/02_network
++++ b/target/linux/bcm53xx/base-files/etc/board.d/02_network
+@@ -73,6 +73,7 @@ bcm53xx_setup_macs()
+ 	buffalo,wzr-1750dhp|\
+ 	dlink,dir-890l|\
+ 	linksys,ea6500-v2|\
++	linksys,ea6900|\
+ 	netgear,r6250-v1|\
+ 	netgear,r6300-v2|\
+ 	netgear,r6400-v1|\
+diff --git a/target/linux/bcm53xx/image/Makefile b/target/linux/bcm53xx/image/Makefile
+index 8f193a3..8d0b531 100644
+--- a/target/linux/bcm53xx/image/Makefile
++++ b/target/linux/bcm53xx/image/Makefile
+@@ -343,6 +343,14 @@ define Device/linksys_ea6500-v2
+ endef
+ TARGET_DEVICES += linksys_ea6500-v2
+ 
++define Device/linksys_ea6900
++  DEVICE_VENDOR := Linksys
++  DEVICE_MODEL := EA6900
++  DEVICE_VARIANT := v1
++  DEVICE_PACKAGES := $(USB3_PACKAGES)
++endef
++TARGET_DEVICES += linksys_ea6900
++
+ define Device/linksys_ea9200
+   DEVICE_VENDOR := Linksys
+   DEVICE_MODEL := EA9200
+diff --git a/target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch b/target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch
+new file mode 100644
+index 0000000..51f9f1e
+--- /dev/null
++++ b/target/linux/bcm53xx/patches-6.18/327-ARM-dts-BCM5301X-add-Linksys-EA6900.patch
+@@ -0,0 +1,197 @@
++From 62101ab40f2f67e2a3470603b2bde3fc11c4a44f Mon Sep 17 00:00:00 2001
++From: Erik Conijn <egc112@msn.com>
++Date: Fri, 30 Oct 2026 14:06:58 +0100
++Subject: [PATCH] ARM: dts: BCM5301X: add Linksys EA6900
++
++Linksys EA6900: BCM4708A0, 256 MiB RAM, 128 MiB NAND (BCH-8), two
++BCM4360 radios (2.4 GHz and 5 GHz) on PCIe, WAN on switch port 0 and
++LAN 1-4 on ports 1-4.
++
++GPIOs from the CFE default nvram: WPS button 7, reset button 11, USB
++VBUS 9 (usbport1 = the USB 3.0 socket) and 10 (usbport2 = the USB 2.0
++socket), active high. Each socket's VBUS switch is the vbus-supply of the
++USB core that serves it, as on the other boards with a VBUS regulator.
++The logo LED has two drivers: GPIO 6 (active low, the power/status LED)
++and GPIO 8 (active high, used as the WAN LED), found by testing.
++
++The CPU port is switch port 8 (IMP0, gmac2), the switch's management
++port. The board's nvram has only et0macaddr, so gmac2 takes that one.
++gmac2 is enabled here and does not rely on bcm-ns.dtsi enabling every
++GMAC.
++
++Assisted-by: Claude:claude-opus-5-5
++Signed-off-by: Erik Conijn <egc112@msn.com>
++---
++ arch/arm/boot/dts/broadcom/Makefile           |   1 +
++ .../dts/broadcom/bcm4708-linksys-ea6900.dts   | 155 ++++++++++++++++++
++ 2 files changed, 156 insertions(+)
++ create mode 100644 arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6900.dts
++
++--- a/arch/arm/boot/dts/broadcom/Makefile
+++++ b/arch/arm/boot/dts/broadcom/Makefile
++@@ -57,6 +57,7 @@ dtb-$(CONFIG_ARCH_BCM_5301X) += \
++ 	bcm4708-buffalo-wzr-1166dhp2.dtb \
++ 	bcm4708-linksys-ea6300-v1.dtb \
++ 	bcm4708-linksys-ea6500-v2.dtb \
+++	bcm4708-linksys-ea6900.dtb \
++ 	bcm4708-luxul-xap-1510.dtb \
++ 	bcm4708-luxul-xwc-1000.dtb \
++ 	bcm4708-netgear-r6250.dtb \
++--- /dev/null
+++++ b/arch/arm/boot/dts/broadcom/bcm4708-linksys-ea6900.dts
++@@ -0,0 +1,155 @@
+++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+++/*
+++ * Broadcom BCM470X / BCM5301X ARM platform code.
+++ * DTS for Linksys EA6900
+++ *
+++ * BCM4708A0, 256 MiB RAM, 128 MiB NAND (BCH-8), two BCM4360 radios
+++ * (2.4 GHz and 5 GHz) on PCIe. Switch: WAN on port 0, LAN 1-4 on
+++ * ports 1-4.
+++ */
+++
+++/dts-v1/;
+++
+++#include <dt-bindings/leds/common.h>
+++
+++#include "bcm4708.dtsi"
+++#include "bcm5301x-nand-cs0-bch8.dtsi"
+++
+++/ {
+++	compatible = "linksys,ea6900", "brcm,bcm4708";
+++	model = "Linksys EA6900";
+++
+++	chosen {
+++		bootargs = "console=ttyS0,115200";
+++	};
+++
+++	memory@0 {
+++		device_type = "memory";
+++		reg = <0x00000000 0x08000000>,
+++		      <0x88000000 0x08000000>;
+++	};
+++
+++	nvram@1c080000 {
+++		compatible = "brcm,nvram";
+++		reg = <0x1c080000 0x100000>;
+++
+++		et0macaddr: et0macaddr {
+++			#nvmem-cell-cells = <1>;
+++		};
+++	};
+++
+++	leds {
+++		compatible = "gpio-leds";
+++
+++		led-power {
+++			color = <LED_COLOR_ID_WHITE>;
+++			function = LED_FUNCTION_POWER;
+++			gpios = <&chipcommon 6 GPIO_ACTIVE_LOW>;
+++			linux,default-trigger = "default-on";
+++		};
+++
+++		/*
+++		 * Lights the same logo LED as led-power. Undriven, the pin
+++		 * floats high and keeps the logo lit, which hides the status
+++		 * blinking of led-power.
+++		 */
+++		led-wan {
+++			color = <LED_COLOR_ID_WHITE>;
+++			function = LED_FUNCTION_WAN;
+++			gpios = <&chipcommon 8 GPIO_ACTIVE_HIGH>;
+++		};
+++	};
+++
+++	gpio-keys {
+++		compatible = "gpio-keys";
+++
+++		button-wps {
+++			label = "WPS";
+++			linux,code = <KEY_WPS_BUTTON>;
+++			gpios = <&chipcommon 7 GPIO_ACTIVE_LOW>;
+++		};
+++
+++		button-restart {
+++			label = "Reset";
+++			linux,code = <KEY_RESTART>;
+++			gpios = <&chipcommon 11 GPIO_ACTIVE_LOW>;
+++		};
+++	};
+++
+++	/* GPIO 10 = VBUS of the USB 2.0 socket (port 2) */
+++	usb2_power: regulator-usb2 {
+++		compatible = "regulator-fixed";
+++		regulator-name = "usb2-vcc";
+++		regulator-min-microvolt = <5000000>;
+++		regulator-max-microvolt = <5000000>;
+++		gpios = <&chipcommon 10 GPIO_ACTIVE_HIGH>;
+++		enable-active-high;
+++	};
+++
+++	/* GPIO 9 = VBUS of the USB 3.0 socket (port 1) */
+++	usb3_power: regulator-usb3 {
+++		compatible = "regulator-fixed";
+++		regulator-name = "usb3-vcc";
+++		regulator-min-microvolt = <5000000>;
+++		regulator-max-microvolt = <5000000>;
+++		gpios = <&chipcommon 9 GPIO_ACTIVE_HIGH>;
+++		enable-active-high;
+++	};
+++};
+++
+++&usb2 {
+++	vbus-supply = <&usb2_power>;
+++};
+++
+++&usb3 {
+++	vbus-supply = <&usb3_power>;
+++};
+++
+++&usb3_phy {
+++	status = "okay";
+++};
+++
+++&gmac2 {
+++	status = "okay";
+++
+++	nvmem-cells = <&et0macaddr 0>;
+++	nvmem-cell-names = "mac-address";
+++};
+++
+++&srab {
+++	status = "okay";
+++
+++	ports {
+++		port@0 {
+++			label = "wan";
+++		};
+++
+++		port@1 {
+++			label = "lan1";
+++		};
+++
+++		port@2 {
+++			label = "lan2";
+++		};
+++
+++		port@3 {
+++			label = "lan3";
+++		};
+++
+++		port@4 {
+++			label = "lan4";
+++		};
+++
+++		port@5 {
+++			status = "disabled";
+++		};
+++
+++		port@7 {
+++			status = "disabled";
+++		};
+++
+++		port@8 {
+++			label = "cpu";
+++		};
+++	};
+++};

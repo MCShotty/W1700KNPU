@@ -1,6 +1,17 @@
 # W1700K NPU and OpenWrt Workbench
 
-## Current Source: tx5
+## Current Source: OpenWrt r38726
+
+**r38726-merged-c0ed13f6e0-tx5p1**, Linux **6.18.64**. The
+[upstream and branch comparison](research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
+integrates five new official commits while preserving UBI2, the project UI,
+radio work and checked NPU firmware. Enterprise/PPSK fast roaming now
+uses the normalized RADIUS setting. The [versioned NPU bundle and DMA
+tests](research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md)
+distinguish a completed host mapping from a physical drain. The source,
+package and offline tests are qualified; no new full image or router boot.
+
+## Predecessor: tx5
 
 **r38721-merged-e5a5b349ed-tx5**, Linux 6.18.64, fixes the host result
 of an unacknowledged RRO CLOSE. A second call no longer turns a transport
