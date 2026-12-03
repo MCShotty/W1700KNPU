@@ -1,6 +1,23 @@
 # Remaining W1700K Work
 
-## After The TX6p2 Radio Start Requests
+## After The TX6p2 Failed Probe
+
+The [current native unwind and older physical comparison](../research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md)
+close the negative paths: ready timeout returns `-EIO`, queue backpressure
+returns `-ENOMEM`, and both keep DMA ownership and reject re-probe. The
+September W1700K boot used a filesystem containing all four selected
+radio files and reached success-only PHY registration with an older kernel
+and NPU. It did not capture the numeric ready read or qualify tx6p2.
+
+For the positive path, compare the old installed driver's ROM/RAM command
+selection, WM/DSP/WA start options and register read path against the
+current native trace. Keep any modeled post-ready experiment separate
+from an independently evidenced ready transition. Only then join normal
+FWDL cleanup, MCU commands, TX staging and RRO on a successful PCI owner.
+Full current FIT, physical DMA retirement and real-client tests remain
+open. Keep the board disconnected.
+
+## Preceding TX6p2 Radio Start Requests
 
 Begin at the [native radio-ready poll](../research/checkpoints/2026-12-04-wm-stream/REPORT.md),
 after the three pinned files and all 832 data submissions. The caller

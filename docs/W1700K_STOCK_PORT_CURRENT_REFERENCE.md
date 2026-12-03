@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p2 Ready Timeout And Historical Comparison
+
+The [native failed probes and September binary check](../research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md)
+keep source lock `644bab4d`. On fresh offline resets the full radio-ready
+poll returns false after 101 state-1 reads; PCI returns `-EIO`. A separate
+stationary run returns `-ENOMEM` with 126 FWDL buffers intact. Both refuse
+same-device reprobe before PCI enable. The September physical boot image
+contains the same ROM/WM/DSP/WA and its older driver reached success-only
+PHY registration. No direct hardware-ready sample or current successful
+attachment, physical drain, FIT or real-client validation.
+
 ## 2026-12-04 - TX6p2 Three-File Radio Download
 
 The [full host transfer and stationary control](../research/checkpoints/2026-12-04-wm-stream/REPORT.md)

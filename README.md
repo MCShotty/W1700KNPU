@@ -7,8 +7,12 @@ The [FWDL retirement check](research/checkpoints/2026-12-04-fwdl-retirement/REPO
 keeps normal MT7996 download cleanup within the observed consumer prefix.
 The [full radio download replay](research/checkpoints/2026-12-04-wm-stream/REPORT.md)
 posts all 832 WM/DSP/WA payload chunks across six ring wraps. The host
-then waits for radio readiness. Consumer progress and radio replies were
-modeled; no running radio, hardware boot or new full image is qualified.
+then waits for radio readiness. The [timeout and queue-full replays](research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md)
+return the original PCI errors and retain DMA ownership. The September
+physical boot contained the same four radio files and passed its older
+driver's registration gate. Consumer progress and radio replies on tx6p2
+were modeled; a running current radio, hardware boot and new full image
+are not qualified.
 
 ## Predecessor: tx6p1
 

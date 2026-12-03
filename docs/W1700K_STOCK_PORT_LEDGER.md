@@ -1,5 +1,23 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Native PCI Errors Retain DMA; Earlier Board Used The Same Radio Files
+
+[Two full native probe returns and a physical evidence recheck](../research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md).
+The selected platform probe installs 28 compiled callbacks. Two fresh
+resets reproduce the previous transfer traces. An unchanged not-ready
+register yields 101 reads/delays, native false and `-EIO` back through
+PCI. Stationary FWDL returns `-ENOMEM` with 126 live buffers. The three
+IRQ handlers and 11 NAPI instances are removed; all 16 queue rings keep
+their contents and both same-device reprobes return `-EBUSY` before
+PCI enable. No RRO owner existed, so CLOSE issued no wire operation.
+
+The September flash-matched FIT's retained SquashFS contains byte-identical
+ROM/WM/DSP/WA. The older installed module and post-boot PHY debugfs read
+support an inferred successful old ready poll, not a numerical register
+capture or current hardware test. All 443 host tests passed. Source lock
+`644bab4d`, NPU pair and radio modules unchanged; no board access, new
+FIT, flash, physical drain or client traffic in this work.
+
 ## 2026-12-04 - TX6p2 Sends WM, DSP And WA On The Original Queue
 
 [Checked stock inputs, native submissions, cleanup and readiness](../research/checkpoints/2026-12-04-wm-stream/REPORT.md).

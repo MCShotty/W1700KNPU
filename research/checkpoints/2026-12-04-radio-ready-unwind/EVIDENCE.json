@@ -1,0 +1,131 @@
+{
+  "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "modules": {
+    "mt76.ko": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+    "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+    "mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57",
+    "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118"
+  },
+  "predecessor": "528ae3d2bbd7c8cb5f1dc713ad9f45d46647bcb4b4f5b6fbd7b696d8a2f323c4",
+  "frozen_manifest": "1d7ec8cc1daeb12f78a50c6fe335a940db161a7a60caa599b24603b1655c7128",
+  "runs": {
+    "chain": {
+      "label": "ready-a",
+      "result": "2053b0a27e6beb275ac8af6e4960119942eefc8829f43569ece13d30776b5090",
+      "wire": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "transfer_trace": "cd8be73fe27409253c9b4e4d8d5e1caca2f7b3475126ddad6572d9b38aeac8eb",
+      "poll": {
+        "reads": 101,
+        "sleeps": 101,
+        "success": false
+      },
+      "mcu_error": -5,
+      "pci_error": -5,
+      "reprobe": -16,
+      "retained": {
+        "queue_count": 16,
+        "ring_bytes_sha256": "f1dab25692a0c5c9ea18e259585d6a164cf4a6a4b85ca3d8ff7bf14699c3f096",
+        "fw_buffers_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "held": true,
+        "rro_open": false,
+        "fw_slots": 0,
+        "fw_entries": 0,
+        "fw_leases": 0,
+        "rx_buffers": 7670
+      },
+      "callbacks": 28,
+      "napi_removed": 11,
+      "irqs_freed": 3,
+      "pools_detached": 12,
+      "close_return": 0,
+      "new_wire_calls": 0
+    },
+    "hold": {
+      "label": "hold-a",
+      "result": "e5fbd0400cf44551625ff3bb10772eee5394f3c4e79356ae98d43372fbfa41cd",
+      "wire": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "transfer_trace": "fafebe1073e9634c8adc7d8a7f9aa88850075146558867d8bfcea9972297748b",
+      "poll": null,
+      "mcu_error": -12,
+      "pci_error": -12,
+      "reprobe": -16,
+      "retained": {
+        "queue_count": 16,
+        "ring_bytes_sha256": "702eab843ae64d93d015356fe60aa992c29fd9a0c6d8941c55fc9716f3c6047f",
+        "fw_buffers_sha256": "c5b3cbe01e400df740f7ef984618ff72788cbaddd398c6f0917aeb9a602acd3c",
+        "held": true,
+        "rro_open": false,
+        "fw_slots": 126,
+        "fw_entries": 126,
+        "fw_leases": 126,
+        "rx_buffers": 7670
+      },
+      "callbacks": 28,
+      "napi_removed": 11,
+      "irqs_freed": 3,
+      "pools_detached": 12,
+      "close_return": 0,
+      "new_wire_calls": 0
+    }
+  },
+  "historical": {
+    "revision": "r36536-merged-288d79449f",
+    "kernel": "6.18.52",
+    "board": "gemtek,w1700k-ubi",
+    "fit": "132a35c746e008345032d1c862ea1ace1ef7a27d87a3fd363b8225045554e670",
+    "rootfs": "6249800d8d59b1a36a02a7e974581e4e3cf6defb52b1b8368234f7f0d5af301e",
+    "source_archive": "983ba810fd6947c9c05bc3ce79ff8e383255115cd0273837d9f4a93f3cbd04da",
+    "mt7996e": "678a4f350a7349ee28ef3585812381d106f0c31104634d2739b21cad75279ecd",
+    "mt76": "9ef3d7c14b93a762a000154e7559c4f430bf8f90fbfa5fade8caedb95efd22f8",
+    "files": {
+      "mt7996_rom_patch.bin": {
+        "bytes": 37216,
+        "sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400"
+      },
+      "mt7996_wm.bin": {
+        "bytes": 2666168,
+        "sha256": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+        "build_time": "20260721003035",
+        "version": "____000000"
+      },
+      "mt7996_dsp.bin": {
+        "bytes": 192688,
+        "sha256": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+        "build_time": "20260721002848",
+        "version": "____000000"
+      },
+      "mt7996_wa.bin": {
+        "bytes": 510064,
+        "sha256": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448",
+        "build_time": "20260721002917",
+        "version": "____000000"
+      }
+    },
+    "same_boot_markers": [
+      "WM",
+      "DSP",
+      "WA"
+    ],
+    "duplicated_dmesg": true,
+    "other_packaged_variants": false,
+    "debugfs": "/sys/kernel/debug/ieee80211/phy0/mt76/npu_state",
+    "binary": {
+      "section": ".text",
+      "ready_poll": "0xffac",
+      "error": -5,
+      "mcu_check": "0x281c",
+      "mt76_check": "0x2d20",
+      "driver_debugfs_call": "0x2e38",
+      "npu_state_create": "0x1baac",
+      "success_edges_individually_required": true
+    },
+    "hardware_ready_inferred": true,
+    "direct_ready_register_capture": false,
+    "runtime_radio_file_hashes_measured": false,
+    "tx6p2_hardware": false,
+    "client_traffic": false
+  },
+  "current_board": false,
+  "physical_drain": false,
+  "current_fit": false
+}

@@ -5,10 +5,12 @@
 Use `r38728-merged-3e2654d3e6-tx6p2`, source lock `644bab4d`,
 Linux 6.18.64, core kmod r4. The [full RAM transfer](research/checkpoints/2026-12-04-wm-stream/REPORT.md)
 continues the [bounded FWDL cleanup](research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
-through WM, DSP and WA. Resume at the unsatisfied radio-ready poll:
-the native read saw modeled state 1, not required state 7. Keep the
-original PCI owner and distinguish modeled start replies from device
-readiness before post-MCU registration. Do not reuse a
+through WM, DSP and WA. The [failed-probe and historical board check](research/checkpoints/2026-12-04-radio-ready-unwind/REPORT.md)
+now covers the entire native timeout and queue-full unwind. The earlier
+board boot contained all four current radio files; its registered PHY
+supports readiness on that older stack only. For the remaining positive
+path, compare the old and current start commands and register accesses.
+Do not install an old ready bit in the current PCI owner or reuse a
 buffer on a modeled control reply, claim a physical drain, or connect the
 board. The verified exports used a temporary overlay, not a persistent
 tx6p2 world. Delegation instructions below still apply.
