@@ -1,5 +1,26 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Qualified TXFREE Ownership Across V2 STOP
+
+[Four cases](../research/checkpoints/2026-12-03-tx4-stop-ownership/REPORT.md)
+joined Linux-published tx4 raw startup and six genuine boot callbacks to
+a bound ARM64 control client, real RV32 worker gates, and the native Linux
+IDR/NAPI return. The initial empty epoch used modeled WFDMA backing and
+five explicit empty-platform reports; the tested STOP epoch received none.
+The driver emitted both HIF register layouts; hart 2 read both modeled
+indices before refresh.
+
+Private FIFO and host-ring stalls retained token 8194, denied reset and
+performed no unmap. An already-submitted 24-byte GDMA copy was interrupted
+between status polls: Linux observed no completion before or during STOP,
+then exactly one 4,096-byte unmap after the owner finished. The running
+control still delivered normally. The three raw gate bodies matched
+their ELF bytes, nine altered receipts were rejected, and both standalone
+seven-case matrices exactly reproduced their previous transcripts. The full
+host suite passed all 304 tests with isolated writable fixture directories.
+No firmware change, world FIT, physical DMA witness, RRO CLOSE, board
+access or flash.
+
 ## 2026-12-03 - TX4 World Entered Compilation
 
 [Actual compiler observation](../research/checkpoints/2026-12-03-tx4-world/WORLD-START.json):

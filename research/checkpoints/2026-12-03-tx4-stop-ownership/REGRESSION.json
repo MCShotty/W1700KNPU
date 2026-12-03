@@ -1,0 +1,10 @@
+{
+  "tx3": {
+    "rows": 7,
+    "normalized_sha256": "78d024ab4900269ee2d8eac72ba9c2551bd0d467c7fafa40feed71b8a748c120"
+  },
+  "tx4": {
+    "rows": 7,
+    "normalized_sha256": "c563a571cde19450697164c61bbc5c3832c2f9203e28cefa37618cb9c66805a0"
+  }
+}

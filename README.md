@@ -15,6 +15,12 @@ The [upstream and topic-branch diff](docs/NONOC_MERGE.md) distinguishes
 the official shipped W1700K snapshot from the newer source we build, and
 identifies the shared Wi-Fi MAC allocator integration that is still missing.
 
+[TX ownership across V2 STOP](research/checkpoints/2026-12-03-tx4-stop-ownership/REPORT.md)
+is now verified offline on the selected firmware. A stalled notification
+stays owned. A copy already in progress can finish and return its one
+Linux mapping, but neither result establishes that the hardware queues
+are drained or safe to reuse.
+
 ## Preceding TX3 Source
 
 **r38721-merged-e5a5b349ed-tx3** (lock `0bc1bb2f`) keeps the same non-OC

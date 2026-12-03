@@ -1,5 +1,15 @@
 # W1700KNPU Workspace
 
+## TX4 Pending TX Across V2 STOP
+
+Use [the joint ownership replay](research/checkpoints/2026-12-03-tx4-stop-ownership/REPORT.md)
+for the private FIFO, full RX0 ring and already-issued channel-3 copy.
+The selected lock is still `b29287ee`. All three STOP cases reached eight
+parked harts with no drain reports for that epoch. A completed individual
+TX mapping is not a global drain. The harness schedules V2 STOP; do not
+treat it as production RRO CLOSE, a full cold attach, or physical retirement.
+Leave the frozen compiler and earlier raw replay inputs unchanged.
+
 ## TX4 Build And Upstream Sync
 
 The tx4 build tools are frozen at linked project `8736683a`; its firmware

@@ -1,5 +1,16 @@
 # Remaining W1700K Work
 
+## After TX4 STOP
+
+The [selected hot TX ownership checks](../research/checkpoints/2026-12-03-tx4-stop-ownership/REPORT.md)
+now cover V2 STOP before forwarding and during an already-issued copy.
+The next closure gate is the **production RRO CLOSE/teardown caller with a
+live owner**, including queue installation from the complete cold/reset
+sequence and the five actual engine drain witnesses. The one-mapping
+return, IRQ mask, status word or eight parked harts cannot authorize queue
+recycling or recovery. The full tx4 FIT and real-client acceptance remain
+separate gates; keep the board disconnected.
+
 ## Current Build Gate
 
 Use the [tx4 compiler report](../research/checkpoints/2026-12-03-tx4-world/REPORT.md)

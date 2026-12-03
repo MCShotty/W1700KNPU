@@ -1,0 +1,314 @@
+{
+  "source_lock": "b29287ee0a47d1eda74f60d920bf223fdc90768e3194945db0b327b1ae581c8b",
+  "manifest": "19e703446b8abeca69ec2b270b0f9965802dccf738498544d09e38c1ecee9d04",
+  "firmware": {
+    "code": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+    "data": "870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425"
+  },
+  "radio": {
+    "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+    "mt76.ko": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+    "mt7996/mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57"
+  },
+  "base_elf": "e1803e859c0975076aca6a790b013dae0c6ed9a7ff959aa14c408a262bb890ac",
+  "gates": {
+    "gate_core2_startup": {
+      "site": "0x8400ec7e",
+      "target": "0x84045744",
+      "bytes": 308,
+      "raw_sha256": "3ac38645d01dc3febcb611f8b1000a051bd5e4e069799bdbfb4bd40dd1f0ed4c"
+    },
+    "gate_core3_outer": {
+      "site": "0x8400e4d4",
+      "target": "0x84045bdc",
+      "bytes": 260,
+      "raw_sha256": "71e8c7a14a4160b3b8ed1e8ca062950e17552e2c665b087eb088305821000919"
+    },
+    "gate_core4_outer": {
+      "site": "0x8400d144",
+      "target": "0x84045de4",
+      "bytes": 260,
+      "raw_sha256": "a690096fcba09dc1ac55f9772c3df116e18d93f5c436450ca6f2856bdbff13c4"
+    }
+  },
+  "dispatcher_sources": {
+    "research/checkpoints/2026-12-03-tx4-stop-ownership/run.py": "fd7d43d687d067fe2071ce626ec08daa276d7a60371bd7a908f1e6e978eeffb1",
+    "research/checkpoints/2026-12-03-tx4-stop-ownership/admit.py": "fbc95f16952a0009d3b884c35964f417c8fb8d23e87b506c68a0a55a824e2ff4",
+    "research/checkpoints/2026-12-03-tx4-stop-ownership/cases.py": "a43b556ee49685d842f2b8595b8a458ded4c1fcc3552e26ef902e6c9335714bc",
+    "research/checkpoints/2026-12-03-tx4-stop-ownership/lifecycle.py": "d8197a2d52298994e341170ae2aa357e927e0372a1e269d234a463968a762aa9",
+    "research/checkpoints/2026-12-03-tx4-stop-ownership/fixture_layout.py": "02ee4279fffaba5832c9ed7ce8f60fcca81052dda389f9869dd2f38692937952",
+    "research/checkpoints/2026-12-03-npu-txdone-return/return_peer.py": "1cc6a3e4ebfd7b45645a23ac621b0d3af834ec778e0b02f0b23db7dcf21ac810",
+    "research/checkpoints/2026-12-03-npu-txdone-return/linux_return.py": "394257b8df896ec35fed700e5b9e56e61a057efa9433ee6ba9a50d96462a10ad"
+  },
+  "run_receipts": {
+    "boot.json": "05ad10783d387b639332dc6e5aa2d1a66666ee337283f661e312d31936b43896",
+    "host.json": "7fedeebe1d96ad90352b78158296996ade7619276afabfd8e32f379aa7b46169",
+    "inflight.json": "bea26ccf686972a2f7b659b57d2879c40c330b140545faa1b612d689ba549615",
+    "private.json": "f1e0b104356565630377ad5755ff876603c76e10486ca114827d0b2e72f5a5de",
+    "running.json": "9364fb1ea45c299798c6a6f107ea4b694fa565536a535cf8f09c34f06f595483"
+  },
+  "bootstrap": {
+    "initial_parked": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "initial_refresh": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "bootstrap_steps": 6,
+    "request_base": 2197815296,
+    "initial_bind": [
+      63,
+      0,
+      844255566,
+      2,
+      80,
+      1,
+      1,
+      826366246,
+      655894552,
+      0,
+      39,
+      255,
+      255,
+      31,
+      1,
+      1,
+      2,
+      305419896,
+      2596069104,
+      0
+    ],
+    "empty_epoch_reports": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "warm_queue_publication_modeled": true,
+    "fast_register_reads": [
+      [
+        537740332,
+        33
+      ],
+      [
+        537740380,
+        11
+      ]
+    ],
+    "compiled_driver_layouts": [
+      {
+        "hif_offset": 0,
+        "bar_base": 536870912,
+        "bar_bytes": 1048576,
+        "calls": [
+          [
+            0,
+            19,
+            537740320
+          ],
+          [
+            2,
+            19,
+            537740368
+          ],
+          [
+            0,
+            33,
+            8192
+          ]
+        ]
+      },
+      {
+        "hif_offset": 16384,
+        "bar_base": 536870912,
+        "bar_bytes": 1048576,
+        "calls": [
+          [
+            0,
+            19,
+            537740320
+          ],
+          [
+            2,
+            19,
+            537756752
+          ],
+          [
+            0,
+            33,
+            8192
+          ]
+        ]
+      }
+    ]
+  },
+  "cases": {
+    "private": {
+      "host_token": 8194,
+      "dma_address": 42467456,
+      "payload_length": 4096,
+      "dma_unmapped_length": 0,
+      "rx_polls": [
+        0
+      ],
+      "linux_waits": [
+        "private"
+      ],
+      "reset_errno": -95,
+      "partial_status": [
+        239,
+        0,
+        0,
+        1,
+        1
+      ],
+      "parked_status": [
+        255,
+        0,
+        0,
+        1,
+        1
+      ],
+      "pending": [
+        1,
+        5,
+        24
+      ],
+      "new_drain_reports": 0,
+      "packet_sha256": "fa28d6edb074831d0b55eda6ed41a335b099c2be561a12efce6ee1aa0dd453f4",
+      "fixture_offset": 134217728
+    },
+    "host": {
+      "host_token": 8194,
+      "dma_address": 42467456,
+      "payload_length": 4096,
+      "dma_unmapped_length": 0,
+      "rx_polls": [
+        0
+      ],
+      "linux_waits": [
+        "host"
+      ],
+      "reset_errno": -95,
+      "partial_status": [
+        247,
+        0,
+        0,
+        1,
+        1
+      ],
+      "parked_status": [
+        255,
+        0,
+        0,
+        1,
+        1
+      ],
+      "pending": [
+        0,
+        0,
+        0
+      ],
+      "new_drain_reports": 0,
+      "packet_sha256": "fa28d6edb074831d0b55eda6ed41a335b099c2be561a12efce6ee1aa0dd453f4",
+      "fixture_offset": 134217728
+    },
+    "running": {
+      "host_token": 8194,
+      "dma_address": 42467456,
+      "payload_length": 4096,
+      "dma_unmapped_length": 4096,
+      "rx_polls": [
+        1,
+        1
+      ],
+      "linux_waits": [
+        "private",
+        "host"
+      ],
+      "reset_errno": null
+    },
+    "inflight": {
+      "host_token": 8194,
+      "dma_address": 42467456,
+      "payload_length": 4096,
+      "dma_unmapped_length": 4096,
+      "rx_polls": [
+        1
+      ],
+      "linux_waits": [
+        "dma-before-stop",
+        "dma-stopped"
+      ],
+      "reset_errno": null,
+      "partial_status": [
+        247,
+        0,
+        0,
+        1,
+        1
+      ],
+      "parked_status": [
+        255,
+        0,
+        0,
+        1,
+        1
+      ],
+      "pending": [
+        0,
+        0,
+        0
+      ],
+      "new_drain_reports": 0,
+      "packet_sha256": "fa28d6edb074831d0b55eda6ed41a335b099c2be561a12efce6ee1aa0dd453f4",
+      "fixture_offset": 134217728,
+      "suspended_pc": "0x840444da",
+      "instruction": "33755500",
+      "transfer": [
+        2264934528,
+        2267021312,
+        24
+      ],
+      "owner_semaphore": null,
+      "changed_by_finishing_owner": [
+        "host_bus",
+        "host_cursor",
+        "host_descriptor",
+        "host_page",
+        "pool_count",
+        "private_consumer",
+        "private_record"
+      ]
+    }
+  },
+  "rejected_transcript_controls": {
+    "premature-hart3-park": "Worker acknowledged early or stale drain credited",
+    "park-counted-as-drain": "Worker acknowledged early or stale drain credited",
+    "lost-private-packet": "Incorrect retained packet or backing",
+    "changed-packet-alias": "Incorrect retained packet or backing",
+    "unmap-without-notification": "Incorrect Linux retention",
+    "different-live-descriptor": "Incomplete mid-copy handoff",
+    "wrong-page-dma-sync": "Incomplete mid-copy handoff",
+    "owner-changed-unrelated-ring": "Incomplete mid-copy handoff",
+    "double-unmap": "Unqualified running control"
+  },
+  "v2_stop": true,
+  "rro_close_tested": false,
+  "world_modules": false,
+  "hardware": false
+}

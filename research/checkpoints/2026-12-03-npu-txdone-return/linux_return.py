@@ -131,10 +131,12 @@ class Kernel:
 
 
 class ReturnPath:
-    def __init__(self,kernel,geometry,firmware,*,busy=False,stop_at_reset=False):
+    def __init__(self,kernel,geometry,firmware,*,busy=False,stop_at_reset=False,observe_copy=False):
         require(not stop_at_reset or busy,'Reset control requires an outstanding mapping')
+        require(not observe_copy or (firmware.retry and not busy),'Unexpected in-flight DMA schedule')
         self.kernel,self.geometry,self.firmware,self.busy=kernel,geometry,firmware,busy
         self.stop_at_reset=stop_at_reset
+        self.observe_copy=observe_copy
         self.pool=[];self.owned=set();self.deferred=[];self.freed=set()
         self.allocs=[];self.removes=[];self.refills=[];self.acks=[];self.rx_consumed=[];self.rx_sync=[]
         self.grace=False;self.phase='setup';self.rx_page=None;self.driver_calls=[];self.irqs=[];self.cpu_masks=[]
@@ -273,16 +275,24 @@ class ReturnPath:
             require(self.driver_calls==['mutex_lock','mt76_update_survey','mutex_unlock','mt76_beacon_mon_check',
                                         'mt76_tx_status_check','ieee80211_queue_delayed_work']
                     and self.owner(token)==host.CACHE and not unmaps,'Checked watchdog reaped a live TX')
-        def no_event(stage):
+        def no_event(stage,observed=None):
             self.phase='waiting';mark=len(visited)
+            if observed is not None:
+                wire,page=observed
+                require(self.observe_copy and len(wire)==24 and 4<len(page)<=1800 and
+                        int.from_bytes(wire[12:16],'little')==self.rx_dma,'Not the currently posted Linux page')
+                vm.mem_write(desc,wire);vm.mem_write(self.rx_page,page)
             require(self.call(self.funcs[POLL][0],NAPI,1)==0 and self.owner(token)==host.CACHE and
                     not (unmaps or reports or consumed or self.rx_consumed or self.acks or self.removes),
                     'Linux released a notification still owned by firmware')
             waits.append(dict(stage=stage,work=0,host_chain=visited[mark:],token_still_owned=True))
-            if stage=='host':watchdog()
+            if observed is not None:
+                waits[-1].update(observed_descriptor=wire.hex(),observed_page=page.hex())
+            if stage=='host' or (self.stop_at_reset and stage=='private'):watchdog()
         modes=(['private-busy','host-busy'] if self.busy else [])+['ready','repeat']
         if self.firmware.retry:
             modes=['stay-busy'] if self.stop_at_reset else (['both-busy','repeat'] if self.busy else ['ready','repeat'])
+        if self.observe_copy:modes=['ready']
         for mode in modes:
             slot=rd(vm,RXQ+44,2);entry=ENTRIES+40*slot;desc=RING+24*slot
             tokens=[token] if mode=='repeat' else [start-1,token,3,start+HOST_COUNT-1]
@@ -327,7 +337,7 @@ class ReturnPath:
                         not rd(vm,host.DEV+26832+28,1) and rd(vm,HOLD,1)==1 and self.owner(token)==host.CACHE and
                         not (unmaps or reports or consumed or self.deferred) and rd(vm,host.CACHE+24,8)==host.SKB and
                         rd(vm,host.CACHE+34,2)==row['length'],'Masking interrupts retired live DMA')
-                result=dict(events=trace,reset_errno=-95,irq_calls=self.irqs,held_across_watchdog=True,
+                result=dict(events=trace,reset_errno=-95,irq_calls=self.irqs,held_across_watchdog=bool(self.driver_calls),
                             tx_mapping_still_owned=True,unmapped_length=0,posted_pages=511,replenished_pages=0)
                 if self.firmware.retry:result.update(blocked_polls=waits)
                 return result
@@ -336,14 +346,16 @@ class ReturnPath:
             require(self.call(self.kernel.functions['idr_remove'],IDR,value)==RESERVED+8*(value-start),'Wrong primed owner')
         self.grace=True
         for head,callback in self.deferred:self.call(callback,head)
-        require(self.freed==self.owned and len(self.rx_consumed)==2 and len(cleanups)==4 and
+        receive_count=1 if self.observe_copy else 2
+        require(self.freed==self.owned and len(self.rx_consumed)==receive_count and len(cleanups)==2*receive_count and
                 rd(vm,host.DEV+13360,8)==rd(vm,host.DEV+13368,8)==host.CACHE,'Unbalanced return')
-        require(len(self.rx_sync)==(0 if row['coherent'] else 2),'RX page DMA sync count')
+        require(len(self.rx_sync)==(0 if row['coherent'] else receive_count),'RX page DMA sync count')
         result=dict(events=trace,rcu_nodes=len(self.freed),idr_range=[start,start+HOST_COUNT],posted_pages=511,
                     replenished_pages=len(self.refills)-511,rx_sync=self.rx_sync,
                     held_across_watchdog=bool(self.driver_calls),
                     unmapped_length=unmaps[0][1],tx_status_reports=len(reports),rx_event_skbs=len(self.rx_consumed))
         if self.firmware.retry:
-            require([r['stage'] for r in waits]==(['private','host'] if self.busy else []),'Missing Linux backpressure polls')
+            expected=['dma-before-stop','dma-stopped'] if self.observe_copy else (['private','host'] if self.busy else [])
+            require([r['stage'] for r in waits]==expected,'Missing Linux backpressure polls')
             result.update(blocked_polls=waits)
         return result

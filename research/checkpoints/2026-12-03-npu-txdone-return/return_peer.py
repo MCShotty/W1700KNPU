@@ -24,6 +24,7 @@ FORWARD=CODE+0xa3f6
 POOL_ID,REPLACEMENT=5,9
 HARDWARE_COUNT,HOST_COUNT=8192,16384
 PENDING=CODE+0x53000
+HOT_FIXTURES=(TXDONE,IDMAP,PACKET_IDS,HW_IDS,PRIVATE,DEVREG,HOST_RING,STATS,STACK,STOP)
 
 
 def notification(tokens, version=5):
@@ -53,7 +54,9 @@ class ReturnPeer:
             require(row['symbol']==sym and self.code[addr-CODE:addr-CODE+len(after)]==after,'Wrong installed hook')
 
     def receive(self, tokens, *,limit=HARDWARE_COUNT,mode='ready',version=5,host_slot=511,posted=None,on_wait=None,
-                followup=False,other_queue=False):
+                followup=False,other_queue=False,joint=None):
+        TXDONE,IDMAP,PACKET_IDS,HW_IDS,PRIVATE,DEVREG,HOST_RING,STATS,STACK,STOP=(
+            joint.fixtures(HOT_FIXTURES) if joint is not None else HOT_FIXTURES)
         require(mode in ('ready','empty','no-replacement','host-busy','private-busy','both-busy','stay-busy')
                 and (self.retry or mode not in ('both-busy','stay-busy')),'Unknown normal ring state')
         require(0 <= host_slot < 512,'Invalid host ring slot')
@@ -65,21 +68,29 @@ class ReturnPeer:
         require(not (ctrl or info or reserved or w4 or w5) and host_dma%4096==0 and
                 bus(HOSTBUF)<=host_dma<bus(HOSTBUF)+514*4096,'Invalid host-provided receive page')
         hostbuf=uncached(host_dma)
-        n=len(packet);u=Uc(UC_ARCH_RISCV,UC_MODE_RISCV32)
+        n=len(packet);u=joint.cpu if joint is not None else Uc(UC_ARCH_RISCV,UC_MODE_RISCV32)
         reg=lambda a:u.reg_read(a)
         rd32=lambda a:rd(u,a)
         areas=[(CODE,(len(self.code)+4095)&~4095,RX),(DATA,0x10000,RW),(STOP,4096,RX),(MMIO,4096,RW),
                (LOCKS,4096,RW),(GDMA,4096,RW),(TXDONE,8192,RW),(IDMAP,4096,RW),(PACKET_IDS,0x8000,RW),
                (HW_IDS,0x4000,RW),(PRIVATE,8192,RW),(DEVREG,4096,RW),(HOST_RING,512*24,RW),
                (STATS,0x4000,RW),(STACK,0x4000,RW)]
-        for addr,size,perm in areas:u.mem_map(addr,size,perm)
+        for addr,size,perm in areas:
+            if joint is None:u.mem_map(addr,size,perm)
+            else:joint.attach(addr,size,perm)
         if self.retry:u.mem_protect(PENDING,4096,RW)
         backing=[]
         for addr,size in ((PACKET,0x8000),(hostbuf,8192 if followup else 4096)):
             mem=ctypes.create_string_buffer(size);backing.append(mem)
             for alias in (addr,bus(addr)):u.mem_map_ptr(alias,size,RW,ctypes.addressof(mem))
-        u.mem_write(CODE,self.code);u.mem_write(DATA,self.data)
-        u.emu_start(CODE+0x18,CODE+0x20,count=2)
+        if joint is not None:joint.packet_backing=backing
+        if joint is None:
+            u.mem_write(CODE,self.code);u.mem_write(DATA,self.data)
+            u.emu_start(CODE+0x18,CODE+0x20,count=2)
+        else:
+            require(self.retry and bytes(u.mem_read(INVOKE,8))==self.code[INVOKE-CODE:INVOKE-CODE+8],
+                    'Joint machine must already contain the selected TX worker')
+            joint.begin_hot()
         gp=reg(R[3]);require(gp==DATA+0x13a8,'Unknown firmware gp')
         hart=0;attempts=[];held=None;copies=[];cache=[];events=[];calls=[];ctl=done=0;gd={}
         polls=0;pending=None;missed=False
@@ -153,31 +164,64 @@ class ReturnPeer:
                 require(self.code[0xb3ba:0xb3be]==bytes.fromhex('738029fc'),'Cache instruction changed')
                 cache.append(reg(R[19]));vm.reg_write(rv.UC_RISCV_REG_PC,pc+4)
             else:calls.append((hart,pc))
+        def route(fn):
+            if joint is None:return fn
+            def active(*args):
+                if joint.hot:return fn(*args)
+            return active
         for addr in (CODE+0x4212,CODE+0x48f4,CODE+0xb3ba,CODE+0x4d80,CODE+0x4b96,CODE+0x4d0e,
                      CODE+0xac30,CODE+0xf8be,CODE+0xf528,CODE+0x53a6,
                      self.hooks[CODE+0x4d80]['target'],self.hooks[CODE+0x53a6]['target']):
-            u.hook_add(UC_HOOK_CODE,hook,begin=addr,end=addr)
-        u.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,lock_io,begin=LOCKS,end=LOCKS+4095)
-        u.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,gdma,begin=GDMA,end=GDMA+4095)
+            u.hook_add(UC_HOOK_CODE,route(hook),begin=addr,end=addr)
+        u.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,route(lock_io),begin=LOCKS,end=LOCKS+4095)
+        u.hook_add(UC_HOOK_MEM_READ|UC_HOOK_MEM_WRITE,route(gdma),begin=GDMA,end=GDMA+4095)
         for addr in (DEVREG+8,MMIO+0x188):
-            u.hook_add(UC_HOOK_MEM_WRITE,signal,begin=addr,end=addr+3)
+            u.hook_add(UC_HOOK_MEM_WRITE,route(signal),begin=addr,end=addr+3)
         state_writes=[]
         if self.retry:
             def pending_store(vm,_,addr,width,value,opaque):
                 require(hart==4 and width==4 and addr in (PENDING,PENDING+4,PENDING+8),'Outside single pending owner')
                 state_writes.append((addr-PENDING,value))
-            u.hook_add(UC_HOOK_MEM_WRITE,pending_store,begin=PENDING,end=PENDING+4095)
+            u.hook_add(UC_HOOK_MEM_WRITE,route(pending_store),begin=PENDING,end=PENDING+4095)
         def call(pc,arg=0):
             finish=STOP
             if self.retry and pc==INVOKE:
                 pc=CODE+0xd172;finish=pc+4
             u.reg_write(R[1],STOP);u.reg_write(R[2],STACK+0x3e00);u.reg_write(R[10],arg)
             u.reg_write(rv.UC_RISCV_REG_MSTATUS,8)
-            try:u.emu_start(pc,finish,count=30000)
+            try:
+                if joint is not None and joint.stop_stage=='inflight' and pc==FORWARD:
+                    def observed():
+                        return (bytes(u.mem_read(hdesc,24)),bytes(u.mem_read(hostbuf,n+4)))
+                    def engine():
+                        return dict(pending=pending,polls=polls,done=done,control=ctl,semaphore=held,copies=list(copies),
+                                    returned=calls.count((3,CODE+0x4d0e)),cursor=rd32(MMIO+0x188))
+                    joint.during_copy(pc,finish,owner_fields('host'),engine,observed,on_wait,
+                                      (bus(src),host_dma,n),packet,posted,host_slot)
+                else:u.emu_start(pc,finish,count=30000)
             except (ValueError,UcError) as exc:raise RuntimeError(f'hart {hart}, pc {reg(rv.UC_RISCV_REG_PC):#x}, {exc}') from exc
             require(reg(rv.UC_RISCV_REG_PC)==finish and held is None and reg(R[2])==STACK+0x3e00,
                     f'Worker did not return balanced: hart {hart}, pc {reg(rv.UC_RISCV_REG_PC):#x}')
             return reg(R[10])
+        def owner_fields(stage):
+            fields={'pending':(PENDING,12),'source_packet':(src,n),'host_descriptor':(hdesc,24),
+                    'host_page':(hostbuf,n+4),'source_bus':(bus(src),n),'host_bus':(host_dma,n+4),
+                    'radio_descriptor':(txd,16),'replacement':(IDMAP+511*2,2),
+                    'private_producer':(s(0x1f4e),2),'private_consumer':(s(0x2cec),2),
+                    'pool_count':(gp+0x7d8,2),'returned_ids':(gp+0x7ec,2),'host_cursor':(MMIO+0x188,4),
+                    'radio_credit':(DEVREG+8,4)}
+            if stage=='host':fields['private_record']=(private,12)
+            if followup:fields['next_radio_descriptor']=(TXDONE,16)
+            return fields
+        def close(stage):
+            if joint is None or joint.stop_stage!=stage:return None
+            # Only an unrelated slot becomes available. Never clear the target's packet or FIFO entry.
+            def capacity():
+                if stage=='private':u.mem_write(private,bytes(12))
+                else:put(u,HOST_RING+((host_slot+2)%512)*24,0)
+            require(held is None and not pending and not copies,'Close did not start at a balanced worker boundary')
+            result=joint.close(stage,owner_fields(stage),capacity)
+            return dict(result,stage=stage,firmware_ids_returned=local,delivered=False,host_must_retain=True)
         # This is a post-initialization replay. The partition writer is checked separately.
         require(rd32(gp-0x7e8)==28672 and limit==HARDWARE_COUNT,'Unexpected token partition preimage')
         put(u,gp-0x7e8,limit)
@@ -205,6 +249,8 @@ class ReturnPeer:
                 if followup:require(rd32(TXDONE+4)==(1<<31)|(n<<16) and rd(u,IDMAP,2)==6,
                                     'Later radio completion consumed before pending one')
             if on_wait:on_wait('private')
+            stopped=close('private')
+            if stopped is not None:return None,stopped
             # Other queue owners have drained. Do not manufacture or re-inject the target packet.
             u.mem_write(private,bytes(12))
             require(call(INVOKE)==1 and rd32(PENDING)==0 and state_writes[-1]==(0,0) and
@@ -240,6 +286,8 @@ class ReturnPeer:
                         calls.count((3,CODE+0x4d0e))==0 and not copies and bytes(u.mem_read(hdesc,24))==posted and
                         bytes(u.mem_read(src,n))==packet,'Full host ring retired an unforwarded packet')
             if on_wait:on_wait('host')
+            stopped=close('host')
+            if stopped is not None:return None,stopped
             if mode=='stay-busy':
                 return None,dict(mode=mode,consumed=True,delivered=False,private_owner_retained=True,host_must_retain=True)
             put(u,HOST_RING+((host_slot+2)%512)*24,0)
@@ -253,7 +301,8 @@ class ReturnPeer:
             return None,dict(mode=mode,consumed=True,delivered=False,host_must_retain=True,firmware_ids_returned=local)
         ctrl=rd32(hdesc);info=rd32(hdesc+4)
         returned=bytes(u.mem_read(hostbuf,n)); descriptor=bytes(u.mem_read(hdesc,24))
-        if self.retry and not followup:
+        copy_stop=joint is not None and joint.stop_stage=='inflight'
+        if self.retry and not followup and not copy_stop:
             hart=4;require(call(INVOKE)==0 and rd32(PENDING)==0,'Spurious pending republish')
             hart=3;call(FORWARD,0)
             require(calls.count((3,CODE+0x4d0e))==1 and calls.count((4,CODE+0x4b96))==len(local)
@@ -268,6 +317,7 @@ class ReturnPeer:
                  hardware=False)
         if self.retry:result.update(pending_writes=state_writes,private_retry_polls=3 if private_blocked else 0,
                                     host_retry_polls=3 if host_blocked else 0,packet_returns=1)
+        if copy_stop:result['inflight_stop']=joint.inflight_receipt
         if followup:
             next_slot=(host_slot+1)%512;put(u,HOST_RING+24*next_slot+12,host_dma+4096)
             hart=4;require(call(INVOKE)==1 and rd32(s(0x3974))==1 and rd32(PRIVATE)==6 and

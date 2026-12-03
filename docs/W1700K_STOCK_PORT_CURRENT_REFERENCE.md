@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX4 Pending And In-Flight STOP
+
+[Joint guest and Linux readback](../research/checkpoints/2026-12-03-tx4-stop-ownership/OWNERSHIP.json):
+a stopped private or host queue kept Linux token 8194 and its 4,096-byte
+mapping. When the 24-byte notification copy was already in flight, two
+real Linux polls did no work before modeled device completion, then one
+unmap followed publication. The epoch advanced to two; all eight parked,
+zero current drains. This is V2 STOP on warm modeled queues, not RRO CLOSE
+or hardware/recovery qualification. No change to lock `b29287ee`.
+
 ## 2026-12-03 - TX4 Source And Build Inputs
 
 Selected tx4, Linux 6.18.64: [upstream and PR readback](NONOC_MERGE.md),
