@@ -11,6 +11,11 @@ tests](research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md)
 distinguish a completed host mapping from a physical drain. The source,
 package and offline tests are qualified; no new full image or router boot.
 
+[Complete cold RRO ownership and native ring handoff](research/checkpoints/2026-12-03-r38728-live-owner/REPORT.md):
+139 extents and 129 publications survived delivered and lost CLOSE. In a
+separate run, the RV32 ring cache pointed at the same RX0 ring and posted
+page Linux populated. The full PCI probe order and physical drains remain open.
+
 ## Predecessor: tx5
 
 **r38721-merged-e5a5b349ed-tx5**, Linux 6.18.64, fixes the host result

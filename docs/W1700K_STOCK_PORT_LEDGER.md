@@ -1,5 +1,20 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Complete Cold RRO And Native RX0 Handoff
+
+[Terminal receipts and limitations](../research/checkpoints/2026-12-03-r38728-live-owner/REPORT.md).
+At lock `68910d19`, the reset-born firmware and compiled Linux control
+path completed all 270 profile-0 RRO operations. Both CLOSE branches at
+sequence 292 retained 139 extents, 129 pointers and 8,396,800 published
+bytes; neither reported a CPU join or physical drain. Separately, Linux
+installed RX0, posted 511 descriptors, and supplied the same ring and page
+backing selected by the original RV32 wait under two publication orders.
+The cold replay still supplies bootstrap ring registers; a complete PCI
+probe, physical retirement and board boot remain open. No flash.
+332 host tests and 15 separate map/mapper tests passed. The [WSL REA 7
+and Ghidra 12.2 launcher](maintenance/rea-20261203/REPORT.md) was also
+verified through a real, network-isolated arithmetic decompilation.
+
 ## 2026-12-03 - OpenWrt r38728 Board Inputs Verified
 
 [Source and native receipts](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md).

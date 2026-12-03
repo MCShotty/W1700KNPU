@@ -1,0 +1,32 @@
+#!/bin/sh
+# Local workstation launcher; do not write into an unmounted WSL directory.
+set -eu
+umask 077
+mount=/mnt/wsl/w1700k-native-c2
+if [ "$(findmnt -nr -M "$mount" -o UUID,FSTYPE)" != "b0b1bc48-d684-4090-a8cf-1ecb2939c36d ext4" ]; then
+    echo "REA 7: the W1700K ext4 scratch mount is unavailable; restore it before starting." >&2
+    exit 1
+fi
+tools=$mount/host-tools
+runtime=$tools/rea-wsl-7.0.0-runtime
+node=$runtime/node/bin/node
+entry=$tools/rea-agents-7.0.0/node_modules/rea-agents/scripts/rea.mjs
+export GHIDRA_INSTALL_DIR="${GHIDRA_INSTALL_DIR:-$runtime/ghidra_12.2_PUBLIC}"
+export JAVA_HOME="${JAVA_HOME:-$runtime/jdk-25.0.5.1+2}"
+export REA_ANALYSIS_PROVIDER="${REA_ANALYSIS_PROVIDER:-ghidra}"
+export GHIDRA_HEADLESS_MAXMEM="${GHIDRA_HEADLESS_MAXMEM:-768M}"
+export REA_GHIDRA_STARTUP_TIMEOUT_MS="${REA_GHIDRA_STARTUP_TIMEOUT_MS:-330000}"
+export PATH="$JAVA_HOME/bin:$PATH"
+if [ ! -x "$node" ] || [ ! -r "$entry" ] || [ ! -x "$JAVA_HOME/bin/java" ] || [ ! -x "$GHIDRA_INSTALL_DIR/support/analyzeHeadless" ]; then
+    echo "REA 7: verified Node, Java or Ghidra installation missing." >&2
+    exit 1
+fi
+if [ -z "${TMPDIR:-}" ]; then
+    TMPDIR=$tools/rea-runtime-$(id -u)
+    if [ ! -d "$TMPDIR" ] || [ -L "$TMPDIR" ] || [ "$(stat -c '%u:%a' "$TMPDIR")" != "$(id -u):700" ]; then
+        echo "REA 7: expected a private, user-owned ext4 temporary directory." >&2
+        exit 1
+    fi
+    export TMPDIR
+fi
+exec "$node" "$entry" "$@"

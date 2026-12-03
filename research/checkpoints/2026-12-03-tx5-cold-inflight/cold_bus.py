@@ -30,9 +30,9 @@ sha=lambda b:hashlib.sha256(b).hexdigest()
 
 
 class Bus:
-    def __init__(self,plan,blob,lib,stack):
+    def __init__(self,plan,blob,lib,stack,lock_pin=i.LOCK):
         self.plan,self.lib,self.stack=plan,lib,stack
-        lock=json.loads(g.j.checked(ROOT/'firmware/source-lock.json',i.LOCK))
+        lock=json.loads(g.j.checked(ROOT/'firmware/source-lock.json',lock_pin))
         loader=json.loads(g.j.checked(PUB/'result.json',LOADER))
         start=json.loads(g.j.checked(PUB.parent/'tx5-startup/result.json',START))
         need(loader['passed'] and start['passed'] and not start['post_load_elf_injection'] and
@@ -134,7 +134,7 @@ class Bus:
     send=close
 
 
-def close_cases(arm,peer,through,tmp):
+def close_cases(arm,peer,through,tmp,audit=None):
     # Fork only at a stopped, single-threaded instruction boundary. Each child
     # inherits the actual booted owner; no saved register or journal image is loaded.
     gc.collect();need(len(list(Path('/proc/self/task').iterdir()))==1,'Multithreaded guest fork boundary')
@@ -154,9 +154,11 @@ def close_cases(arm,peer,through,tmp):
                 need(a[2:]==b[2:] and a[2:9]==(3,state[3],state[4],state[5]+1,state[6],state[5]+1,1) and
                      not any(a[9:]) and local[60:]==remote[60:]==before[60:] and
                      peer.h.get32(g.j.SESSION+16)==through+1,'A CLOSE released an owner or asserted a drain')
-                path.write_text(json.dumps(dict(mode=mode,returns=result,deliveries=arm.doorbell,ack_reads=arm.readbacks,
+                report=dict(mode=mode,returns=result,deliveries=arm.doorbell,ack_reads=arm.readbacks,
                           firmware_retirement_calls=peer.retirements,wire_sequence=arm.sequence,
-                          host=sha(local),firmware=sha(remote),retained_extents=a[3],cpu_joined=a[9],drains=list(a[10:]))))
+                          host=sha(local),firmware=sha(remote),retained_extents=a[3],cpu_joined=a[9],drains=list(a[10:]))
+                if audit is not None:report['map_after_close']=audit()
+                path.write_text(json.dumps(report))
             except BaseException:
                 import traceback;traceback.print_exc();os._exit(1)
             os._exit(0)
@@ -174,13 +176,19 @@ def observer(work):
     return ct.CDLL(str(out))
 
 
-def run(through):
-    need(through==26,'Only the bounded first-publication workload is qualified by this launcher')
+def machine(tmp,stack,lock_pin):
     plan,_,_,rows=i.fw.live();blob=g.source_trace()
     pin=json.loads(g.j.checked(i.BUILD/'result.json',i.KRESULT))['builds']['corrected']['ko_sha256']
+    lib=observer(tmp);elfs,hooks=l.make(tmp,i.BUILD/'corrected/airoha_npu.ko',pin)
+    arm=hc.Host(elfs,hooks,plan);peer=Bus(plan,blob,lib,stack,lock_pin)
+    peer.arm=arm;arm.live_wire=peer.wire
+    return arm,peer,rows,blob
+
+
+def run(through):
+    need(through==26,'Only the bounded first-publication workload is qualified by this launcher')
     with tempfile.TemporaryDirectory() as tmp,ExitStack() as stack:
-        tmp=Path(tmp);lib=observer(tmp);elfs,hooks=l.make(tmp,i.BUILD/'corrected/airoha_npu.ko',pin)
-        arm=hc.Host(elfs,hooks,plan);peer=Bus(plan,blob,lib,stack);peer.arm=arm;arm.live_wire=peer.wire
+        tmp=Path(tmp);arm,peer,rows,blob=machine(tmp,stack,i.LOCK)
         arm.initialize(rows,blob,through=through)
         before=g.words(peer.journal()[:60])
         need(before[2:7]==((1,3,1,1,0) if through==26 else (2,139,129,129,1)),'Wrong initialized phase')

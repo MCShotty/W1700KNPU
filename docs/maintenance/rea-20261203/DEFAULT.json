@@ -1,0 +1,16 @@
+{
+  "server": {
+    "name": "rea",
+    "version": "7.0.0"
+  },
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.2"
+  },
+  "sample_sha256": "d7bd97afebc13478dde286e091fcdcb778dd9611886576ff858562e2c18b0dff",
+  "evidence_id": "ev_6c3ee7db1a9d95fce11f9c264282d0a44e838f2c7c5e0865ee37420208fe09f8",
+  "procedure": "sum_of_inputs",
+  "closed": true,
+  "seconds": 88.155
+}

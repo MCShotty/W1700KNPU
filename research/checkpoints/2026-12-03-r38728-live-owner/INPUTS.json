@@ -1,0 +1,7 @@
+{
+  "research/checkpoints/2026-12-03-r38728-live-owner/full_activation.py": "fc4fcb4416cf31efb19661bc48d182632cc2a0f29e2b4f65b8216b42948d6a7f",
+  "research/checkpoints/2026-12-03-r38728-live-owner/live_map.py": "75d15dac41d5185bee412da5f90ffb5783bdc2e29a0a49160011c4361e1f9a68",
+  "research/checkpoints/2026-12-03-tx5-cold-inflight/cold_bus.py": "fa2ff9cc6a9450b8ff5d132ca34c73db624912aa1532512107f847860f7768a7",
+  "research/checkpoints/2026-12-03-tx5-cold-inflight/native_mailbox.py": "b3e7d47e82ac3babc692465574b3c95040719296a5bf5363a6da7141c72810f8",
+  "research/checkpoints/2026-12-03-tx5-cold-inflight/observe.c": "2285b58eb15bdb310e641ea7df23a65aed50c78b9149e275b28ea107bae0ab14"
+}

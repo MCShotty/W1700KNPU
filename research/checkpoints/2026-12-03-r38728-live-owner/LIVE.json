@@ -1,0 +1,113 @@
+{
+  "source_lock": "68910d19cf49666b4ad2fc9c56508c35d50fdd2ff168d67aa20202436c96b188",
+  "package_sha256": "06217781406c5638c65b2ab9b8b55d8721981a5ee94f5ab10ec2c57fd3cec5b8",
+  "manifest": "caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37",
+  "loader": "eee473ceff563e48f4f6ce37b578b6cfa544bfb857ab91f353f48c07c0fb3788",
+  "caller_receipt": "7cc708652bfdc3d4a2f103c910aa27718b6eeb9cd46b8a8c8c4790acf981cef6",
+  "through": 291,
+  "prefix": 21,
+  "bootstrap_callbacks": 6,
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "operations": {
+    "1": 1,
+    "2": 139,
+    "3": 129,
+    "4": 1
+  },
+  "mapped": {
+    "extents": 139,
+    "publications": 129,
+    "published_bytes": 8396800,
+    "content_kinds": 2,
+    "map_sha256": "df3be28277e4c932a9a29f615b7b360ec123d2d67316fe6f937adbcecb0e6dc7",
+    "owner_roster_sha256": "adcae210a55e565a109577592dcbd3ca2d929e17a36df9ac26091e0660077432"
+  },
+  "memory_totals": [
+    129,
+    258,
+    3146752,
+    3146752
+  ],
+  "last_broker": "ba3a42ac96c6a4a391f854474b8e34eb7bd2323d0e504df4e698b4702eaacc6d",
+  "wire_receipt_sha256": "93014d336ef771a5f0cf0e8430de3d8a4ff74d06db72db330211299c5a82895b",
+  "close_cases": [
+    {
+      "mode": "normal",
+      "returns": [
+        0,
+        0
+      ],
+      "deliveries": 1,
+      "ack_reads": 1,
+      "firmware_retirement_calls": 1,
+      "wire_sequence": 292,
+      "host": "e0812c3d4e97ccf6fb71db70a3630e86faebf5a8ec010c0f70fdf7f159ee18d0",
+      "firmware": "e0812c3d4e97ccf6fb71db70a3630e86faebf5a8ec010c0f70fdf7f159ee18d0",
+      "retained_extents": 139,
+      "cpu_joined": 0,
+      "drains": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "map_after_close": {
+        "extents": 139,
+        "publications": 129,
+        "published_bytes": 8396800,
+        "content_kinds": 2,
+        "map_sha256": "df3be28277e4c932a9a29f615b7b360ec123d2d67316fe6f937adbcecb0e6dc7",
+        "owner_roster_sha256": "adcae210a55e565a109577592dcbd3ca2d929e17a36df9ac26091e0660077432"
+      }
+    },
+    {
+      "mode": "reply-lost",
+      "returns": [
+        -5,
+        -5
+      ],
+      "deliveries": 1,
+      "ack_reads": 0,
+      "firmware_retirement_calls": 1,
+      "wire_sequence": 292,
+      "host": "6a1b75f5d191469dcaa902a1daedc0fc7083eea12aaf0358838e3040bd22de01",
+      "firmware": "e0812c3d4e97ccf6fb71db70a3630e86faebf5a8ec010c0f70fdf7f159ee18d0",
+      "retained_extents": 139,
+      "cpu_joined": 0,
+      "drains": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "map_after_close": {
+        "extents": 139,
+        "publications": 129,
+        "published_bytes": 8396800,
+        "content_kinds": 2,
+        "map_sha256": "df3be28277e4c932a9a29f615b7b360ec123d2d67316fe6f937adbcecb0e6dc7",
+        "owner_roster_sha256": "adcae210a55e565a109577592dcbd3ca2d929e17a36df9ac26091e0660077432"
+      }
+    }
+  ],
+  "negative_map_controls": [
+    "duplicate",
+    "swapped"
+  ],
+  "inserted_broker_snapshot": false,
+  "actual_linux_control": true,
+  "actual_rv32_dispatch": true,
+  "simulated_allocator": true,
+  "hardware": false
+}

@@ -12,6 +12,13 @@ document the distinct qualification boundaries. Verify the scratch mount
 after restarting WSL. Preserve the checked package, previous images and
 storage reserve. Do not flash or treat a modeled completion as a drain.
 
+Read the [full cold owner and ring handoff](research/checkpoints/2026-12-03-r38728-live-owner/REPORT.md)
+before resuming the NPU path. The RRO broker is reset-born, but its bootstrap
+still publishes Wi-Fi ring fixtures. The separate native RX0 handoff starts
+with a bound endpoint. Join these through the original probe before making
+a cold queue or hardware claim. The [active REA runtime](docs/maintenance/rea-20261203/REPORT.md)
+on the C-backed ext4 mount is protected; do not prune it as build scratch.
+
 ## Preceding TX5 Source
 
 Use revision `r38721-merged-e5a5b349ed-tx5`, lock `ded86e7e`.
@@ -3640,10 +3647,12 @@ leaves the ledger unchanged.
 - Use bounded standalone prompts for authorized subagents; do not fork this
   accumulated task history by default. Keep large evidence in files and return
   concise summaries/hashes so duplicate histories do not exhaust the drives.
-- Use GPT-6 Luna/max for exploration and GPT-6 Sol/max for implementation.
-  Prefer the requested v2 flow; when unavailable, the user explicitly authorized
-  the exposed v1 interface with those models. Do not substitute user-owned chats
-  for subagents. Close finished workers and retain their exact work scope.
+- Send delegated exploration to SubQAI's API and independently verify its
+  findings. For delegated implementation, tests or other work, use the
+  OpenAI API with the explicitly authorized API key, `gpt-6.2-sol`, and
+  `max` reasoning. Do not use subscription-backed Codex agents, substitute
+  user-owned chats, or fall back to another model or billing route. Keep
+  provider receipts locally; never log credentials or send protected input.
 - Use the authorized GitHub connector if native Git authentication is absent;
   do not extract connector credentials. Existing Windows Git authentication
   pushed successfully when WSL lacked push credentials. Reuse configured

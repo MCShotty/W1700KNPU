@@ -1,0 +1,353 @@
+{
+  "inputs": {
+    "firmware/source-lock.json": "68910d19cf49666b4ad2fc9c56508c35d50fdd2ff168d67aa20202436c96b188",
+    ".local/npu-build-scratch/native-c2/dec03-e5a5-tx3-audit/radio/mt76/mt76.ko": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+    ".local/npu-build-scratch/native-c2/dec03-tx4-rro-close/kbuild-a/corrected/airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29"
+  },
+  "cases": [
+    {
+      "allocation": {
+        "pc": "0x110016f8",
+        "text_offset": "0x16f8",
+        "function": "airoha_npu_wlan_alloc_queue_mem",
+        "cpu": "0x48000000",
+        "dma": "0x86110000",
+        "bytes": 12288
+      },
+      "queue": {
+        "address": "0x40003de8",
+        "id": 19,
+        "provider_index": 0,
+        "depth": 512,
+        "stride": 24
+      },
+      "order": [
+        "coherent-allocation",
+        "page-pool-create",
+        "base-installed",
+        "masked-irq",
+        "first-descriptor",
+        "napi-enable"
+      ],
+      "register_writes": [
+        {
+          "pc": "0x10000de4",
+          "text_offset": "0xde4",
+          "function": "mt76_dma_queue_reset",
+          "regmap_offset": "0x30d188",
+          "guest_mmio": "0x1ec0d188",
+          "value": "0x0"
+        },
+        {
+          "pc": "0x10000dc0",
+          "text_offset": "0xdc0",
+          "function": "mt76_dma_queue_reset",
+          "regmap_offset": "0x30d18c",
+          "guest_mmio": "0x1ec0d18c",
+          "value": "0x0"
+        },
+        {
+          "pc": "0x10000c50",
+          "text_offset": "0xc50",
+          "function": "mt76_dma_sync_idx",
+          "regmap_offset": "0x30d184",
+          "guest_mmio": "0x1ec0d184",
+          "value": "0x200"
+        },
+        {
+          "pc": "0x10000c24",
+          "text_offset": "0xc24",
+          "function": "mt76_dma_sync_idx",
+          "regmap_offset": "0x30d180",
+          "guest_mmio": "0x1ec0d180",
+          "value": "0x86110000"
+        }
+      ],
+      "posted": 511,
+      "first_descriptor": {
+        "pc": "0x1000fb0c",
+        "text_offset": "0xfb0c",
+        "function": "mt76_npu_fill_rx_queue",
+        "slot": 0,
+        "address": "0x4800000c",
+        "page_dma": "0x87000000"
+      },
+      "first_descriptor_hex": "000000000000000000000000000000870000000000000000",
+      "dma_view_verified": true,
+      "native": {
+        "mt76_dma_attach": {
+          "pc": "0x100007a0",
+          "text_offset": "0x7a0",
+          "function": "mt76_dma_attach"
+        },
+        "mt76_npu_rx_queue_init": {
+          "pc": "0x1000fbc0",
+          "text_offset": "0xfbc0",
+          "function": "mt76_npu_rx_queue_init"
+        },
+        "mt76_dma_alloc_queue": {
+          "pc": "0x10000dec",
+          "text_offset": "0xdec",
+          "function": "mt76_dma_alloc_queue"
+        },
+        "mt76_npu_alloc_queue_mem": {
+          "pc": "0x10010730",
+          "text_offset": "0x10730",
+          "function": "mt76_npu_alloc_queue_mem"
+        },
+        "airoha_npu_wlan_alloc_queue_mem": {
+          "pc": "0x110014ac",
+          "text_offset": "0x14ac",
+          "function": "airoha_npu_wlan_alloc_queue_mem"
+        },
+        "mt76_create_page_pool": {
+          "pc": "0x100040a0",
+          "text_offset": "0x40a0",
+          "function": "mt76_create_page_pool"
+        },
+        "mt76_dma_queue_magic_cnt_init.isra.0": {
+          "pc": "0x10000ab0",
+          "text_offset": "0xab0",
+          "function": "mt76_dma_queue_magic_cnt_init.isra.0"
+        },
+        "mt76_npu_queue_setup": {
+          "pc": "0x100106ec",
+          "text_offset": "0x106ec",
+          "function": "mt76_npu_queue_setup"
+        },
+        "airoha_npu_wlan_queue_addr_get": {
+          "pc": "0x110005e8",
+          "text_offset": "0x5e8",
+          "function": "airoha_npu_wlan_queue_addr_get"
+        },
+        "mt76_dma_queue_reset": {
+          "pc": "0x10000cc4",
+          "text_offset": "0xcc4",
+          "function": "mt76_dma_queue_reset"
+        },
+        "mt76_dma_sync_idx": {
+          "pc": "0x10000ba4",
+          "text_offset": "0xba4",
+          "function": "mt76_dma_sync_idx"
+        },
+        "mt76_dma_read_dma_idx": {
+          "pc": "0x10000844",
+          "text_offset": "0x844",
+          "function": "mt76_dma_read_dma_idx"
+        },
+        "mt76_napi_add": {
+          "pc": "0x10005b50",
+          "text_offset": "0x5b50",
+          "function": "mt76_napi_add"
+        },
+        "mt76_npu_fill_rx_queue": {
+          "pc": "0x1000fa44",
+          "text_offset": "0xfa44",
+          "function": "mt76_npu_fill_rx_queue"
+        },
+        "mt76_napi_enable": {
+          "pc": "0x10005100",
+          "text_offset": "0x5100",
+          "function": "mt76_napi_enable"
+        }
+      },
+      "modeled_kernel_calls": {
+        "mutex_lock": 6,
+        "__kvmalloc_node_noprof": 1,
+        "dma_alloc_attrs": 1,
+        "mutex_unlock": 6,
+        "memset": 1,
+        "page_pool_create": 1,
+        "regmap_write": 4,
+        "regmap_read": 1,
+        "devm_kasprintf": 1,
+        "netif_napi_add_weight_locked": 1,
+        "devm_request_threaded_irq": 1,
+        "page_pool_alloc_frag": 511,
+        "napi_enable": 1
+      }
+    },
+    {
+      "allocation": {
+        "pc": "0x110016f8",
+        "text_offset": "0x16f8",
+        "function": "airoha_npu_wlan_alloc_queue_mem",
+        "cpu": "0x48000000",
+        "dma": "0x86920000",
+        "bytes": 12288
+      },
+      "queue": {
+        "address": "0x40003de8",
+        "id": 19,
+        "provider_index": 0,
+        "depth": 512,
+        "stride": 24
+      },
+      "order": [
+        "coherent-allocation",
+        "page-pool-create",
+        "base-installed",
+        "masked-irq",
+        "first-descriptor",
+        "napi-enable"
+      ],
+      "register_writes": [
+        {
+          "pc": "0x10000de4",
+          "text_offset": "0xde4",
+          "function": "mt76_dma_queue_reset",
+          "regmap_offset": "0x30d188",
+          "guest_mmio": "0x1ec0d188",
+          "value": "0x0"
+        },
+        {
+          "pc": "0x10000dc0",
+          "text_offset": "0xdc0",
+          "function": "mt76_dma_queue_reset",
+          "regmap_offset": "0x30d18c",
+          "guest_mmio": "0x1ec0d18c",
+          "value": "0x0"
+        },
+        {
+          "pc": "0x10000c50",
+          "text_offset": "0xc50",
+          "function": "mt76_dma_sync_idx",
+          "regmap_offset": "0x30d184",
+          "guest_mmio": "0x1ec0d184",
+          "value": "0x200"
+        },
+        {
+          "pc": "0x10000c24",
+          "text_offset": "0xc24",
+          "function": "mt76_dma_sync_idx",
+          "regmap_offset": "0x30d180",
+          "guest_mmio": "0x1ec0d180",
+          "value": "0x86920000"
+        }
+      ],
+      "posted": 511,
+      "first_descriptor": {
+        "pc": "0x1000fb0c",
+        "text_offset": "0xfb0c",
+        "function": "mt76_npu_fill_rx_queue",
+        "slot": 0,
+        "address": "0x4800000c",
+        "page_dma": "0x87000000"
+      },
+      "first_descriptor_hex": "000000000000000000000000000000870000000000000000",
+      "dma_view_verified": true,
+      "native": {
+        "mt76_dma_attach": {
+          "pc": "0x100007a0",
+          "text_offset": "0x7a0",
+          "function": "mt76_dma_attach"
+        },
+        "mt76_npu_rx_queue_init": {
+          "pc": "0x1000fbc0",
+          "text_offset": "0xfbc0",
+          "function": "mt76_npu_rx_queue_init"
+        },
+        "mt76_dma_alloc_queue": {
+          "pc": "0x10000dec",
+          "text_offset": "0xdec",
+          "function": "mt76_dma_alloc_queue"
+        },
+        "mt76_npu_alloc_queue_mem": {
+          "pc": "0x10010730",
+          "text_offset": "0x10730",
+          "function": "mt76_npu_alloc_queue_mem"
+        },
+        "airoha_npu_wlan_alloc_queue_mem": {
+          "pc": "0x110014ac",
+          "text_offset": "0x14ac",
+          "function": "airoha_npu_wlan_alloc_queue_mem"
+        },
+        "mt76_create_page_pool": {
+          "pc": "0x100040a0",
+          "text_offset": "0x40a0",
+          "function": "mt76_create_page_pool"
+        },
+        "mt76_dma_queue_magic_cnt_init.isra.0": {
+          "pc": "0x10000ab0",
+          "text_offset": "0xab0",
+          "function": "mt76_dma_queue_magic_cnt_init.isra.0"
+        },
+        "mt76_npu_queue_setup": {
+          "pc": "0x100106ec",
+          "text_offset": "0x106ec",
+          "function": "mt76_npu_queue_setup"
+        },
+        "airoha_npu_wlan_queue_addr_get": {
+          "pc": "0x110005e8",
+          "text_offset": "0x5e8",
+          "function": "airoha_npu_wlan_queue_addr_get"
+        },
+        "mt76_dma_queue_reset": {
+          "pc": "0x10000cc4",
+          "text_offset": "0xcc4",
+          "function": "mt76_dma_queue_reset"
+        },
+        "mt76_dma_sync_idx": {
+          "pc": "0x10000ba4",
+          "text_offset": "0xba4",
+          "function": "mt76_dma_sync_idx"
+        },
+        "mt76_dma_read_dma_idx": {
+          "pc": "0x10000844",
+          "text_offset": "0x844",
+          "function": "mt76_dma_read_dma_idx"
+        },
+        "mt76_napi_add": {
+          "pc": "0x10005b50",
+          "text_offset": "0x5b50",
+          "function": "mt76_napi_add"
+        },
+        "mt76_npu_fill_rx_queue": {
+          "pc": "0x1000fa44",
+          "text_offset": "0xfa44",
+          "function": "mt76_npu_fill_rx_queue"
+        },
+        "mt76_napi_enable": {
+          "pc": "0x10005100",
+          "text_offset": "0x5100",
+          "function": "mt76_napi_enable"
+        }
+      },
+      "modeled_kernel_calls": {
+        "mutex_lock": 6,
+        "__kvmalloc_node_noprof": 1,
+        "dma_alloc_attrs": 1,
+        "mutex_unlock": 6,
+        "memset": 1,
+        "page_pool_create": 1,
+        "regmap_write": 4,
+        "regmap_read": 1,
+        "devm_kasprintf": 1,
+        "netif_napi_add_weight_locked": 1,
+        "devm_request_threaded_irq": 1,
+        "page_pool_alloc_frag": 511,
+        "napi_enable": 1
+      }
+    }
+  ],
+  "forged_base": {
+    "rejected": "Native desc_base does not name the coherent allocation",
+    "expected_dma": "0x86110000",
+    "attempted": {
+      "pc": "0x10000c24",
+      "text_offset": "0xc24",
+      "function": "mt76_dma_sync_idx",
+      "regmap_offset": "0x30d180",
+      "guest_mmio": "0x1ec0d180",
+      "value": "0x86111000"
+    },
+    "base_installed": false,
+    "posted": 0
+  },
+  "limitations": [
+    "Checked provider/endpoint state and IRQ capability fields are modeled preconditions.",
+    "Kernel locks, coherent allocation, page pool, regmap, IRQ and NAPI primitives are modeled.",
+    "Only the RX0 caller, selected mt76 helpers, provider allocator and queue getter execute natively.",
+    "No RX1, PCI probe, mailbox, RV32, original boot ordering, physical DMA or board execution."
+  ]
+}

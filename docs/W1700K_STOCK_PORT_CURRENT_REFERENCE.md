@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - r38728 Cold Ownership And Ring Register Order
+
+[Cold and ring receipts](../research/checkpoints/2026-12-03-r38728-live-owner/REPORT.md).
+The complete profile-0 RRO owner survives both CLOSE outcomes. Separate
+native Linux/RV32 tests establish RX0 descriptor and page identity and
+the TX1-before-RX1 firmware polling order. They start with a checked
+endpoint already bound; the cold broker run still supplies boot ring
+registers. Join the actual PCI probe before claiming reset-to-traffic.
+Keep the router disconnected and retain all exposed DMA.
+
 ## 2026-12-03 - OpenWrt r38728 With The Checked TX5P1 Bundle
 
 Selected `r38728-merged-3e2654d3e6-tx5p1`, lock `68910d19`, Linux

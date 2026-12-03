@@ -4,11 +4,13 @@
 
 The [upstream sync](../research/checkpoints/2026-12-03-openwrt-ft-sync/REPORT.md)
 is complete through `3e2654d3`. The two project PRs are already merged. The
-[ownership checkpoint](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md)
-now reaches the first cold publication and, separately, covers all four
-in-flight CLOSE cases. Next: join complete cold activation to real queue
-installation, establish CPU exclusion and all five physical drain witnesses,
-and verify recovery without prematurely releasing DMA. Build a full current
+[full cold owner](../research/checkpoints/2026-12-03-r38728-live-owner/REPORT.md)
+now covers all 270 profile-0 operations and both CLOSE outcomes. Separately,
+the native RX0 initializer installed 511 posted descriptors and the RV32
+cached that exact ring. Next: execute the original PCI probe through the
+TX1/RX1 wait without preloaded registers; join the resulting queues to the
+same cold RRO owner and the [in-flight packet cases](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md).
+Establish CPU exclusion and five actual DMA drains before recovery or reuse. Build a full current
 FIT only after the existing storage admission passes. The upstream shared
 MAC allocator migration, hardware boot and real Wi-Fi clients remain separate.
 

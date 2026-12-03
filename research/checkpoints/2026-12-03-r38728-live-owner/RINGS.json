@@ -1,0 +1,465 @@
+{
+  "source_lock": "68910d19cf49666b4ad2fc9c56508c35d50fdd2ff168d67aa20202436c96b188",
+  "code_sha256": "af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f",
+  "radio_sha256": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+  "provider_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+  "entry": 2214656050,
+  "cases": [
+    {
+      "order": [
+        "TX0",
+        "TX1",
+        "RX0",
+        "RX1"
+      ],
+      "stages": [
+        {
+          "after": "empty",
+          "waiting": "TX1",
+          "recent_reads": [
+            [
+              2214656054,
+              515952816
+            ],
+            [
+              2214656054,
+              515952816
+            ]
+          ]
+        },
+        {
+          "after": "TX0",
+          "waiting": "TX1",
+          "recent_reads": [
+            [
+              2214656054,
+              515952816
+            ],
+            [
+              2214656054,
+              515952816
+            ]
+          ]
+        },
+        {
+          "after": "TX1",
+          "waiting": "RX1",
+          "recent_reads": [
+            [
+              2214656128,
+              515953040
+            ],
+            [
+              2214656128,
+              515953040
+            ]
+          ]
+        },
+        {
+          "after": "RX0",
+          "waiting": "RX1",
+          "recent_reads": [
+            [
+              2214656128,
+              515953040
+            ],
+            [
+              2214656128,
+              515953040
+            ]
+          ]
+        },
+        {
+          "after": "RX1",
+          "waiting": null,
+          "recent_reads": [
+            [
+              2214656138,
+              515953024
+            ],
+            [
+              2214656162,
+              515953040
+            ]
+          ]
+        }
+      ],
+      "dma": [
+        2299527168,
+        2299789312,
+        2300051456,
+        2300313600
+      ],
+      "cached": [
+        1225785344,
+        1226047488,
+        1226309632,
+        1226571776
+      ],
+      "linux_regmap": [
+        [
+          "regmap_write",
+          3199144,
+          0,
+          3588
+        ],
+        [
+          "regmap_write",
+          3199148,
+          0,
+          3552
+        ],
+        [
+          "regmap_write",
+          3199140,
+          1024,
+          3184
+        ],
+        [
+          "regmap_write",
+          3199136,
+          2299527168,
+          3140
+        ],
+        [
+          "regmap_read",
+          3199148,
+          0,
+          2260
+        ],
+        [
+          "regmap_write",
+          3199160,
+          0,
+          3588
+        ],
+        [
+          "regmap_write",
+          3199164,
+          0,
+          3552
+        ],
+        [
+          "regmap_write",
+          3199156,
+          512,
+          3184
+        ],
+        [
+          "regmap_write",
+          3199152,
+          2299789312,
+          3140
+        ],
+        [
+          "regmap_read",
+          3199164,
+          0,
+          2260
+        ],
+        [
+          "regmap_write",
+          3199368,
+          0,
+          3556
+        ],
+        [
+          "regmap_write",
+          3199372,
+          0,
+          3520
+        ],
+        [
+          "regmap_write",
+          3199364,
+          512,
+          3152
+        ],
+        [
+          "regmap_write",
+          3199360,
+          2300051456,
+          3108
+        ],
+        [
+          "regmap_read",
+          3199372,
+          0,
+          2228
+        ],
+        [
+          "regmap_write",
+          3199384,
+          0,
+          3588
+        ],
+        [
+          "regmap_write",
+          3199388,
+          0,
+          3552
+        ],
+        [
+          "regmap_write",
+          3199380,
+          512,
+          3184
+        ],
+        [
+          "regmap_write",
+          3199376,
+          2300313600,
+          3140
+        ],
+        [
+          "regmap_read",
+          3199388,
+          0,
+          2260
+        ]
+      ],
+      "provider_calls": 4,
+      "rx0_posted": 511,
+      "rx0_allocation": {
+        "pc": "0x110016f8",
+        "text_offset": "0x16f8",
+        "function": "airoha_npu_wlan_alloc_queue_mem",
+        "cpu": "0x48000000",
+        "dma": "0x89180000",
+        "bytes": 12288
+      },
+      "descriptor_sha256": "fa351daccf47b2cd5f437b79fb6d2b3f76f812ea471653ac7507f555bebddbc7",
+      "shared_ring_and_page_canaries": true
+    },
+    {
+      "order": [
+        "RX0",
+        "RX1",
+        "TX0",
+        "TX1"
+      ],
+      "stages": [
+        {
+          "after": "empty",
+          "waiting": "TX1",
+          "recent_reads": [
+            [
+              2214656054,
+              515952816
+            ],
+            [
+              2214656054,
+              515952816
+            ]
+          ]
+        },
+        {
+          "after": "RX0",
+          "waiting": "TX1",
+          "recent_reads": [
+            [
+              2214656054,
+              515952816
+            ],
+            [
+              2214656054,
+              515952816
+            ]
+          ]
+        },
+        {
+          "after": "RX1",
+          "waiting": "TX1",
+          "recent_reads": [
+            [
+              2214656054,
+              515952816
+            ],
+            [
+              2214656054,
+              515952816
+            ]
+          ]
+        },
+        {
+          "after": "TX0",
+          "waiting": "TX1",
+          "recent_reads": [
+            [
+              2214656054,
+              515952816
+            ],
+            [
+              2214656054,
+              515952816
+            ]
+          ]
+        },
+        {
+          "after": "TX1",
+          "waiting": null,
+          "recent_reads": [
+            [
+              2214656138,
+              515953024
+            ],
+            [
+              2214656162,
+              515953040
+            ]
+          ]
+        }
+      ],
+      "dma": [
+        2319450112,
+        2319712256,
+        2319974400,
+        2320236544
+      ],
+      "cached": [
+        1245708288,
+        1245970432,
+        1246232576,
+        1246494720
+      ],
+      "linux_regmap": [
+        [
+          "regmap_write",
+          3199368,
+          0,
+          3556
+        ],
+        [
+          "regmap_write",
+          3199372,
+          0,
+          3520
+        ],
+        [
+          "regmap_write",
+          3199364,
+          512,
+          3152
+        ],
+        [
+          "regmap_write",
+          3199360,
+          2319974400,
+          3108
+        ],
+        [
+          "regmap_read",
+          3199372,
+          0,
+          2228
+        ],
+        [
+          "regmap_write",
+          3199384,
+          0,
+          3588
+        ],
+        [
+          "regmap_write",
+          3199388,
+          0,
+          3552
+        ],
+        [
+          "regmap_write",
+          3199380,
+          512,
+          3184
+        ],
+        [
+          "regmap_write",
+          3199376,
+          2320236544,
+          3140
+        ],
+        [
+          "regmap_read",
+          3199388,
+          0,
+          2260
+        ],
+        [
+          "regmap_write",
+          3199144,
+          0,
+          3588
+        ],
+        [
+          "regmap_write",
+          3199148,
+          0,
+          3552
+        ],
+        [
+          "regmap_write",
+          3199140,
+          1024,
+          3184
+        ],
+        [
+          "regmap_write",
+          3199136,
+          2319450112,
+          3140
+        ],
+        [
+          "regmap_read",
+          3199148,
+          0,
+          2260
+        ],
+        [
+          "regmap_write",
+          3199160,
+          0,
+          3588
+        ],
+        [
+          "regmap_write",
+          3199164,
+          0,
+          3552
+        ],
+        [
+          "regmap_write",
+          3199156,
+          512,
+          3184
+        ],
+        [
+          "regmap_write",
+          3199152,
+          2319712256,
+          3140
+        ],
+        [
+          "regmap_read",
+          3199164,
+          0,
+          2260
+        ]
+      ],
+      "provider_calls": 4,
+      "rx0_posted": 511,
+      "rx0_allocation": {
+        "pc": "0x110016f8",
+        "text_offset": "0x16f8",
+        "function": "airoha_npu_wlan_alloc_queue_mem",
+        "cpu": "0x48000000",
+        "dma": "0x8a480000",
+        "bytes": 12288
+      },
+      "descriptor_sha256": "fa351daccf47b2cd5f437b79fb6d2b3f76f812ea471653ac7507f555bebddbc7",
+      "shared_ring_and_page_canaries": true
+    }
+  ],
+  "regmap_modeled": true,
+  "allocator_modeled": true,
+  "full_probe": false,
+  "hardware": false
+}

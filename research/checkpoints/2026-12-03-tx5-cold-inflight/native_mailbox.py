@@ -86,11 +86,17 @@ class CloseGuest(j.Joint):
 def map_span(h,dma,n,*,prefix=False):
     a=alias(dma);size=(n+4095)&~4095
     need(a%4096==0 and n>0 and h.request_alias<=a<a+size<=h.request_alias+(16<<20),'Invalid coherent extent')
-    for page in range(a,a+size,4096):
+    existing=list(h.cpu.mem_regions());runs=[];pages=range(a,a+size,4096)
+    for page in pages:
         need(page not in h.bound_pages,'Repeated modeled allocation')
-        exists=any(lo<=page and page+4095<=hi for lo,hi,_ in h.cpu.mem_regions())
-        if exists:need(prefix and h.request_alias<=page<h.request_alias+8192,'Unrelated live mapping')
-        else:h.cpu.mem_map(page,4096)
-        h.bound_pages.add(page)
+        overlaps=[(lo,hi) for lo,hi,_ in existing if lo<=page+4095 and page<=hi]
+        if overlaps:
+            need(prefix and h.request_alias<=page<h.request_alias+8192 and len(overlaps)==1 and
+                 overlaps[0][0]<=page and page+4095<=overlaps[0][1],'Unrelated live mapping')
+        elif runs and runs[-1][0]+runs[-1][1]==page:runs[-1][1]+=4096
+        else:runs.append([page,4096])
+    # One map per fresh contiguous extent; preserve the per-page ownership check.
+    for start,length in runs:h.cpu.mem_map(start,length)
+    h.bound_pages.update(pages)
     need(not any(h.cpu.mem_read(a,n)),'Nonempty newly mapped coherent allocation')
     return a
