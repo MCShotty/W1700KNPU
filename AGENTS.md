@@ -11,6 +11,14 @@ Two RX queues are installed; neither a hardware drain nor a TX packet
 has been observed on this new owner. Do not flash or recycle DMA based
 on these offline checks.
 
+Resume the [native PCI owner](research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md)
+at the first WM queue after TX0. Keep the primary PCI caller running through
+DMA setup, radio MCU initialization, TX staging and RRO before band-1 TX1;
+do not reuse diagnostic mailbox transcripts as reset or hardware evidence.
+For delegated exploration use the SubQ API. For other delegated work use
+the OpenAI API directly with `gpt-6.2-sol`, reasoning `max`; do not
+fall back to subscription agents. Verify suggestions against native evidence.
+
 ## Predecessor TX5P1
 
 Predecessor `r38728-merged-3e2654d3e6-tx5p1`, source lock `68910d19`,

@@ -1,0 +1,292 @@
+{
+  "modules": {
+    "mt76.ko": "810b7312d3cce8ea7c7f61067638a1ee1acf83f76c54c240b6d04cb0298790df",
+    "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+    "mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57",
+    "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118"
+  },
+  "selected_lock": "0aaa2a6921a5953ab0f4519520615fe9dfeb98e8c17ec502c9a135fac7e7c53a",
+  "loader": "c327c68910e270d20abcd5b71b6ea87d5a131298881c2da119410bf37b503048",
+  "manifest": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+  "linked_driver_exports": 130,
+  "immutable_prefix_sha256": "f04f8d9942e45fba080b90e45045191cb18e7b896920014e6d07282b21f25f47",
+  "repeat_and_failure": [
+    {
+      "run": "tx0-main-a",
+      "result_sha256": "a51e2fc4d8f2bf781c9bac1bd870dea9dc28cb785c3d5b7de4022bc9555ca705",
+      "inputs_sha256": "63f46bfbdf4fa789bc33b82a082fc4bf42702bec327d21e1689055c43a6ef5d5"
+    },
+    {
+      "run": "tx0-main-b",
+      "result_sha256": "a6bdd97fdc946493856fdbe5fea58e23eb48b36300a0cdd3ab187fb5635ab3dc",
+      "inputs_sha256": "5a190ea0221ddad74a79fd061c9ce7a1fa922aed0b68e64b094c8dc1913c3811"
+    },
+    {
+      "run": "tx0-no-desc",
+      "result_sha256": "51980aeba79a7d3ebf86cba01942dce6807aec38699f7ca8519f674b7ad82c2d",
+      "inputs_sha256": "74dafcbe673fe25f8e42f76b059e5137a1238bdf99ac6405691a252410aef36a"
+    }
+  ],
+  "pci_cases": {
+    "pcim_enable_device": {
+      "rc": -5,
+      "boundary": null,
+      "events": [
+        "mt7996_pci_probe",
+        "pcim_enable_device"
+      ]
+    },
+    "pcim_iomap_regions": {
+      "rc": -5,
+      "boundary": null,
+      "events": [
+        "mt7996_pci_probe",
+        "pcim_enable_device",
+        "pcim_iomap_regions"
+      ]
+    },
+    "dma_set_mask": {
+      "rc": -5,
+      "boundary": null,
+      "events": [
+        "mt7996_pci_probe",
+        "pcim_enable_device",
+        "pcim_iomap_regions",
+        "dma_set_mask"
+      ]
+    },
+    "dma_set_coherent_mask": {
+      "rc": -5,
+      "boundary": null,
+      "events": [
+        "mt7996_pci_probe",
+        "pcim_enable_device",
+        "pcim_iomap_regions",
+        "dma_set_mask",
+        "dma_set_coherent_mask"
+      ]
+    },
+    "ieee80211_alloc_hw_nm": {
+      "rc": -12,
+      "boundary": null,
+      "events": [
+        "mt7996_pci_probe",
+        "pcim_enable_device",
+        "pcim_iomap_regions",
+        "dma_set_mask",
+        "dma_set_coherent_mask",
+        "mt7996_mmio_probe",
+        "mt76_alloc_device"
+      ]
+    },
+    "primary": {
+      "rc": null,
+      "boundary": "mt76_npu_init",
+      "events": [
+        "mt7996_pci_probe",
+        "pcim_enable_device",
+        "pcim_iomap_regions",
+        "dma_set_mask",
+        "dma_set_coherent_mask",
+        "mt7996_mmio_probe",
+        "mt76_alloc_device",
+        "mt76_mmio_init",
+        "mt7996_wfsys_reset",
+        "try_module_get",
+        "mt76_npu_init"
+      ]
+    }
+  },
+  "positive": {
+    "mode": "reset-to-pci-owner",
+    "firmware_status": [
+      255
+    ],
+    "windows": [
+      2198077440,
+      1024,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wires": 12,
+    "elapsed_polls": 1,
+    "hardware": false,
+    "real_irqs": false,
+    "tx0": {
+      "ndesc": 1024,
+      "descriptor_stride": 208,
+      "entry_stride": 40,
+      "coherent_bytes": 212992,
+      "reserved_pages": 64,
+      "retained_queue_objects": 1,
+      "retained_descriptors": 1,
+      "dma": 2198077440,
+      "wfdma_offset": 869456,
+      "queue_aliases": 5,
+      "registers": [
+        [
+          "regmap_write",
+          3199144,
+          0
+        ],
+        [
+          "regmap_write",
+          3199148,
+          0
+        ],
+        [
+          "regmap_write",
+          3199140,
+          1024
+        ],
+        [
+          "regmap_write",
+          3199136,
+          2198077440
+        ],
+        [
+          "regmap_read",
+          3199148,
+          0
+        ]
+      ],
+      "shared_canary": true,
+      "kernel": [
+        "__kmalloc_cache_noprof",
+        "__kvmalloc_node_noprof",
+        "dma_alloc_attrs",
+        "regmap_write",
+        "regmap_write",
+        "regmap_write",
+        "regmap_write",
+        "regmap_read"
+      ]
+    }
+  },
+  "positive_order": [
+    "mt7996_pci_probe",
+    "pcim_enable_device",
+    "pcim_iomap_regions",
+    "dma_set_mask",
+    "dma_set_coherent_mask",
+    "mt7996_mmio_probe",
+    "mt76_alloc_device",
+    "mt76_mmio_init",
+    "mt7996_wfsys_reset",
+    "try_module_get",
+    "mt76_npu_init",
+    "airoha_npu_get",
+    "try_module_get",
+    "airoha_npu_wlan_bind_endpoint_session",
+    "pci_dev_get",
+    "pci_alloc_irq_vectors",
+    "devm_request_threaded_irq",
+    "mt7996_register_device",
+    "mt7996_dma_init",
+    "mt7996_init_tx_queues",
+    "mt76_connac_init_tx_queues",
+    "mt76_init_queue",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_init_queue"
+  ],
+  "failure": {
+    "mode": "reset-to-pci-owner",
+    "firmware_status": [
+      255
+    ],
+    "windows": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "wires": 12,
+    "elapsed_polls": 1,
+    "hardware": false,
+    "real_irqs": false,
+    "tx0": {
+      "fault": "descriptor",
+      "native_error": -12,
+      "retained_queue_objects": 1,
+      "retained_descriptors": 0,
+      "registers": [],
+      "kernel": [
+        "__kmalloc_cache_noprof",
+        "__kvmalloc_node_noprof",
+        "dma_alloc_attrs",
+        "kvfree"
+      ]
+    }
+  },
+  "diagnostic_allocation_refusals": {
+    "object": {
+      "fault": "object",
+      "native_error": -12,
+      "retained_queue_objects": 0,
+      "retained_descriptors": 0,
+      "registers": [],
+      "kernel": [
+        "__kmalloc_cache_noprof"
+      ]
+    },
+    "entry": {
+      "fault": "entry",
+      "native_error": -12,
+      "retained_queue_objects": 1,
+      "retained_descriptors": 0,
+      "registers": [],
+      "kernel": [
+        "__kmalloc_cache_noprof",
+        "__kvmalloc_node_noprof"
+      ]
+    },
+    "descriptor": {
+      "fault": "descriptor",
+      "native_error": -12,
+      "retained_queue_objects": 1,
+      "retained_descriptors": 0,
+      "registers": [],
+      "kernel": [
+        "__kmalloc_cache_noprof",
+        "__kvmalloc_node_noprof",
+        "dma_alloc_attrs",
+        "kvfree"
+      ]
+    }
+  },
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "drain_state": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "rv_pc": 2214884574,
+  "physical_board": false,
+  "radio_mcu": false,
+  "tx1": false,
+  "physical_packet": false
+}

@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-03 - Primary PCI Probe Constructs TX0
+
+[Native owner, controls and scope](../research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md).
+Two independent tx6 resets reached the first WM queue after the real PCI
+caller bound its NPU, retained the endpoint, requested the modeled radio
+IRQ, and constructed TX0. One 1,024-by-208-byte ring was visible to both
+CPUs and mirrored in both register windows. Five early probe refusals and
+three allocation failure controls are distinct from physical testing.
+A third fresh MCU-independent NPU reset reproduced the descriptor refusal
+with zero published ring words. All 340 host tests passed, including the
+five portable PCI receipt checks.
+No NPU or OpenWrt version change, no physical IRQ/drain or router access.
+Complete DMA, radio MCU, RRO, TX1 and TXFREE/CLOSE still need joining.
+
 ## 2026-12-03 - TX6 Fixes The Cold NPU Probe Order
 
 [Matched predecessor, selected probe and package](../research/checkpoints/2026-12-03-cold-probe/REPORT.md).

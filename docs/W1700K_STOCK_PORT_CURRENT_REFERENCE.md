@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-03 - TX6 PCI Owns TX0
+
+The [compiled primary PCI probe and fresh firmware reset](../research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md)
+reach TX0 via device registration and DMA setup: 1,024 shared descriptors,
+WFDMA ring 21, NPU ring 0. Stop at the first WM queue. The earlier RX-only
+checkpoint is independent. No selected-version change, radio MCU, TX1,
+physical DMA drain, complete probe, full FIT or hardware test.
+
 ## 2026-12-03 - r38728 TX6 Checked Startup
 
 Use `r38728-merged-3e2654d3e6-tx6`, lock `0aaa2a69`, Linux 6.18.64.

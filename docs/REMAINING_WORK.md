@@ -1,18 +1,17 @@
 # Remaining W1700K Work
 
-## After The TX6 Probe
+## After The TX6 PCI Probe Enters DMA Setup
 
-The [selected firmware and real Linux NPU entry](../research/checkpoints/2026-12-03-cold-probe/REPORT.md)
-now reach endpoint binding and RX0/RX1 refill without fixture ring bases.
-Next: run the containing PCI/DMA initialization, including both TX queues,
-then the complete RRO initializer, TXFREE and in-flight CLOSE on that same
-reset-born owner. The TX path crosses `mt7996_init_tx_queues` into the
-retained `mt76-connac-lib.ko` (`d3150552`, `mt76_connac_init_tx_queues`
-at .text+0x67ec). TX0 is created in DMA setup and TX1 in band-1 registration;
-do not substitute a queue object with an already populated DMA address.
-Distinguish the hardware mailbox doorbell count from the
-authenticated control sequence: six legacy setup commands advance only
-the former. Do not restore a broker or manufacture a release/drain.
+The [primary PCI caller and reset-born firmware](../research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md)
+now own TX0. The next instruction boundary is the first WM queue allocation.
+Continue the same native call through WM/WA/download, RX and the TXFREE-event
+queue, then both NPU RX refills. Cross the real radio MCU boundary before
+TX-buffer staging and the complete RRO initializer. Only then does band-1
+registration construct TX1; band 2 shares it. Continue through HW initialization,
+TXFREE, in-flight CLOSE and retention on that owner. Do not splice independent
+receipts, preload ring registers or treat a fixture MCU reply as real evidence.
+The [older RX-only probe](../research/checkpoints/2026-12-03-cold-probe/REPORT.md)
+remains valid for its own entry point. Neither run proves physical drains.
 
 The five physical engine witnesses, CPU exclusion/recovery, complete
 selected FIT, hardware cold boot and real-client Wi-Fi are still open.

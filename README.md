@@ -10,6 +10,12 @@ and installed both RX queues with 511 posted pages each. The native APK
 upgrades to `20261124_p4-r2`. No current full image or hardware boot has
 been qualified.
 
+The [native PCI replay](research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md)
+now follows a fresh reset through PCI attachment, device registration
+and TX0 construction: 1,024 shared descriptors on WFDMA ring 21.
+It stops before the next queue. The RX-only test above is a separate run;
+TX1, radio MCU bring-up and actual traffic are not established here.
+
 ## Predecessor: tx5p1
 
 **r38728-merged-3e2654d3e6-tx5p1**, Linux **6.18.64**. The
