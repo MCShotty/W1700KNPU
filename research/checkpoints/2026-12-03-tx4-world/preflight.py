@@ -53,17 +53,20 @@ def probe(attempt):
     # This unit cannot admit a 1536 MiB compiler even if the live predecessor exits mid-probe.
     denied=subprocess.run([sys.executable,'-B',d.HERE/'dispatch.py','--world','--attempt','a'],
                           text=True,capture_output=True,timeout=140)
-    d.need(denied.returncode and 'Predecessor world still active:' in denied.stderr and not (d.AREA/'world-a').exists(),
-           'Real competing compiler not refused')
-    who=denied.stderr.split('Predecessor world still active:')[-1].strip()
-    d.need(who in units and d.frozen()==head,'Unexpected predecessor or worktree change')
+    d.need(denied.returncode and 'Not the selected compiler cgroup' in denied.stderr and
+           not (d.AREA/'world-a').exists() and d.frozen()==head,'Probe could authorize a compiler')
+    reviewed=d.reviewed_predecessors()
+    cached=json.loads((d.HERE/'SOURCE-CACHE.json').read_bytes())['authority']
+    d.need(result['namespace']['public_archives']==dict(files=cached['total'],pins_sha256=cached['pins_sha256'],
+           lz4_download='passed'),'Missing selected archive readback')
     d.save(d.AREA/'ready.json',dict(source_lock=d.LOCK,frozen_head=head,probe_only=True,probe_sha256=d.digest(file),
            config=d.CONFIG,firmware=package['extracted'],native_apk_sha256=package['archive_sha256'],namespace=result['namespace'],
-           make=result['make'],test_cases=len(standalone['cases']),standalone_replay=standalone,predecessor_denial=who,
+           make=result['make'],test_cases=len(standalone['cases']),standalone_replay=standalone,compiler_denial='wrong cgroup',
+           predecessors=reviewed,cache_receipt=d.digest(d.HERE/'SOURCE-CACHE.json'),
            all_scheduler_exclusions=list(units),historical_inventory=hist,full_world=False,hardware=False))
     print('Qualified tx4 world launcher:',d.digest(d.AREA/'ready.json'),flush=True)
 
 
 if __name__=='__main__':
-    c=argparse.ArgumentParser(description=__doc__);c.add_argument('--attempt',choices=('a','b','c'),default='a')
+    c=argparse.ArgumentParser(description=__doc__);c.add_argument('--attempt',choices=tuple('abcdef'),default='c')
     probe(c.parse_args().attempt)

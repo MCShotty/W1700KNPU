@@ -14,6 +14,7 @@ from world_inputs import digest,known,need,save
 import check
 from successor import LOCK,NEW_MANIFEST
 import roster
+import public_inputs
 
 HOST=Path('/home/captain/W1700KNPU');SCRATCH=HOST/'.local/npu-build-scratch/native-c2'
 LINK='dec03-e5a5-tx4'; AREA=SCRATCH/'dec03-e5a5-tx4-world'
@@ -115,11 +116,39 @@ def budgets():
     qualify.UNITS.update({WORLD_UNIT+n+'.service':1536<<20 for n in 'ab'})
 
 
+def reviewed_predecessors():
+    old=SCRATCH/'dec03-e5a5-tx1-audit/world-b/dispatch'
+    waiter=SCRATCH/'dec03-e5a5-tx3-audit/after-parent-a'
+    files=[(old/'launch.json','2160f09010e5c0207f6f7811245ff70fb80c124a63771614e57aae73e5ee565f'),
+           (old/'failure.json','629a38b70d2ddb300791956e3f59710a6afff03b64b4426e8354f2fdb34d7f24'),
+           (old/'world.log','1b75ba400eef8c9e25b3f527023db5e7f508d6a0b6de81141c0a3325b923feea'),
+           (waiter/'failure.json','cbbbaa5087bf779d9b6d0e9596990e359048fdecb3f4e016d62ceb115a4b0874')]
+    for path,pin in files:known(path,pin)
+    need('ERROR: tools/lz4 failed to build.' in files[2][0].read_text(errors='replace') and
+         not (old/'world.json').exists() and not (waiter.parent/'world-a').exists(),'Unexpected predecessor output')
+    invokes={PARENT:'2d8377a9cb5142898400d2c72d284cdf',OLD_WAIT:'490e7e526869413abf748af9de576904',OLD_CHILD:''}
+    for unit,inv in invokes.items():
+        props=['ActiveState','MainPID','InvocationID','Result','ExecMainStatus']
+        state=dict(l.split('=',1) for l in subprocess.check_output(['systemctl','--user','show',unit,
+                   *['--property='+p for p in props]],text=True).splitlines())
+        need([state[p] for p in props]==(['failed','0',inv,'exit-code','1'] if inv else
+             ['inactive','0','','success','0']), 'Predecessor status changed: '+unit)
+    return dict(units=invokes,parent_log=files[2][1],waiter_failure=files[3][1],missing='lz4-1.10.0.tar.zst')
+
+
+def compiler_unit(attempt):
+    group=Path('/proc/self/cgroup').read_text().strip().split('::',1)[1]
+    need(Path(group).name==WORLD_UNIT+attempt+'.service','Not the selected compiler cgroup')
+    qualify.growth(group,1536<<20)
+
+
 def selection():
     return Selection(linked=LINK,pin=LOCK,config=CONFIG,revision=REV,output=AREA,evidence=RET/'PACKAGE.json',
                      module=STANDALONE,previous=PARENT,other_predecessors=(OLD_WAIT,OLD_CHILD),
                      runner=HERE/'dispatch.py',selected_firmware=selected_stage,image_check=image_check,
-                     radio_check=world_radio,extra_helpers=(HERE/'roster.py',RET/'successor.py',RET/'check.py',
+                     source_cache=public_inputs.selected,cache_check=public_inputs.mounted,
+                     radio_check=world_radio,extra_helpers=(HERE/'roster.py',HERE/'public_inputs.py',HERE/'source_closure.py',
+                     HERE/'SOURCE-CACHE.json',RET/'successor.py',RET/'check.py',
                      RET/'linux_return.py',RET/'return_peer.py',CK/'2026-12-03-npu-tx-submit/peer.py',
                      CK/'2026-12-03-npu-tx-submit/host.py',CK/'2026-12-03-host-tx/wire.py',
                      ROOT/'tests/npu/test_tx_token_kernel_native.py',ROOT/'tools/verify_merged_image.py'))
@@ -128,13 +157,16 @@ def selection():
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__);mode=cli.add_mutually_exclusive_group(required=True)
     mode.add_argument('--probe',action='store_true');mode.add_argument('--world',action='store_true')
-    cli.add_argument('--attempt',choices=('a','b','c'),default='a');a=cli.parse_args()
+    cli.add_argument('--attempt',choices=tuple('abcdef'),default='a');a=cli.parse_args()
     head=frozen();budgets()
     if a.world:
         check_predecessors(selection())
+        compiler_unit(a.attempt)
         ready=json.loads((AREA/'ready.json').read_bytes())
         need(ready['source_lock']==LOCK and ready['frozen_head']==head and ready['probe_only'] is True and
-             ready['test_cases']==7 and ready['predecessor_denial'] and ready['historical_inventory']['modules']>0,
+             ready['test_cases']==7 and ready['compiler_denial']=='wrong cgroup' and
+             ready['predecessors']==reviewed_predecessors() and
+             ready['cache_receipt']==digest(HERE/'SOURCE-CACHE.json') and ready['historical_inventory']['modules']>0,
              'Missing qualification for this dispatcher')
     AREA.mkdir(exist_ok=True,mode=0o700)
     execute(a.probe,a.attempt,selection())

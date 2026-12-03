@@ -44,6 +44,8 @@ class Selection:
     selected_firmware: Callable | None = None
     other_predecessors: tuple = ()
     image_check: Callable | None = None
+    source_cache: Callable | None = None
+    cache_check: Callable | None = None
 
 
 def inputs(selection=Selection()):
@@ -86,6 +88,8 @@ def inputs(selection=Selection()):
          {p.name for p in dl.iterdir()} == expected.keys(), 'Invalid parent source cache')
     for n,pin in expected.items():
         known(dl/n,pin)
+    if selection.source_cache:
+        dl=selection.source_cache(build,dl,expected)
     if selection.selected_firmware:
         stage,files=selection.selected_firmware(lock)
         need(set(files)=={p.name for p in stage.iterdir()} and
@@ -142,7 +146,7 @@ def check_predecessors(selection):
 
 
 def execute(probe=False, attempt='b', selection=Selection()):
-    need(attempt in (('a','b','c') if probe else ('a','b')),'Unknown attempt')
+    need(attempt in (tuple('abcdef') if probe else ('a','b')),'Unknown attempt')
     with ExitStack() as locks:
         if not probe:
             check_predecessors(selection)
@@ -166,6 +170,8 @@ def execute(probe=False, attempt='b', selection=Selection()):
             local = env() | dict(GIT_ALLOW_PROTOCOL='file',CCACHE_MAXSIZE='2G',CARGO_BUILD_JOBS='1',GOMAXPROCS='1',
                                  CMAKE_BUILD_PARALLEL_LEVEL='1',MAKEFILES='/run/w1700k-serial-cmake.mk')
             namespace = preflight(base,local,dest)
+            if selection.cache_check:
+                namespace=dict(namespace,public_archives=selection.cache_check(base,local,dest))
             if selection.selected_firmware:
                 inspect_stage = ('import hashlib,json,sys; from pathlib import Path; '
                                  'print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() '
@@ -191,6 +197,9 @@ def execute(probe=False, attempt='b', selection=Selection()):
             if selection.selected_firmware:
                 proof['selected_firmware_receipt']=digest(selection.evidence)
             else:proof['parent_firmware']=PAIR
+            if selection.source_cache:
+                proof['parent_public_cache']=proof.pop('public_cache')
+                proof['selected_public_cache']=namespace['public_archives']
             save(dispatch/'launch.json',proof)
             print(revision,'world admitted:',digest(dispatch/'launch.json'),flush=True)
             end=time.monotonic()+DURATION
