@@ -7,9 +7,11 @@ The [native PCI/DMA and radio-command receipts](research/checkpoints/2026-12-03-
 use the corrected `kmod-mt76-core` release `r3`. NPU CODE/DATA and its APK
 are unchanged. The current source was checked in a temporary copy-on-write
 view; the persistent tx6 directory below is its predecessor, not a tx6p1 FIT.
-Resume at the radio ROM patch-semaphore response wait on the same PCI owner.
-Do not count a modeled response as real MCU acceptance, or ring construction
-as DMA quiescence. Keep the board disconnected.
+Resume at the WM RAM file request on the same PCI owner. The
+[radio response replay and worker review](research/checkpoints/2026-12-03-tx6p1-radio-response/REPORT.md)
+separate host ROM patch publication from radio-side consumption. The ten
+download skbs remain outstanding. Do not turn a modeled response into MCU
+acceptance or a DMA drain. Keep the board disconnected.
 Use the SubQ API for delegated exploration and the OpenAI API directly
 with `gpt-6.2-sol`, reasoning `max`, for other delegated work. Do not
 fall back to subscription agents. Verify suggestions against native evidence.

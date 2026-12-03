@@ -1,6 +1,20 @@
 # Remaining W1700K Work
 
-## After The TX6p1 Radio Command
+## After The TX6p1 ROM Patch Publication
+
+Continue at the native WM RAM file request in the
+[qualified host replay](../research/checkpoints/2026-12-03-tx6p1-radio-response/REPORT.md).
+Verify RAM image selection and publication for WM, DSP and WA. Account for
+device consumption and the firmware-ready transition separately: none of
+the ten FWDL buffers was retired by the ROM patch replay. The selected WM
+image needs 654 submissions; only 116 more fit without consumption. Observe
+the device index and native TX cleanup before reusing a slot. Do not free
+buffers based on a simulated release. Continue TX staging, RRO, band-1
+TX1, TXFREE and in-flight CLOSE on that owner. Physical drains, a verified
+current FIT, board boot and real-client traffic are still open. Keep the
+board disconnected.
+
+## Preceding TX6p1 Radio Command
 
 The [checked PCI/DMA and radio-command replay](../research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md)
 now reaches the WM patch-semaphore response wait. The healthy path constructed

@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 
@@ -18,18 +19,25 @@ DATA=HERE.parent/'2026-12-03-cold-probe'
 def launch(label, args=()):
     if not re.fullmatch('[a-z][a-z0-9-]{0,24}',label):raise ValueError('Invalid run label')
     opt=list(args); parent=opt[:1]==['--parent']
-    if (opt[1:] if parent else opt) not in ([],['--starve','zero'],['--starve','partial'],['--stop','mcu-wait']):
+    reply=len(opt)==2 and opt[0]=='--response' and opt[1] in (
+        'accepted','stale-then-accepted','short-then-accepted','already-loaded','denied',
+        'patch-release','patch-release-denied')
+    if not reply and (opt[1:] if parent else opt) not in ([],['--starve','zero'],['--starve','partial'],['--stop','mcu-wait']):
         raise ValueError('Unrecognized live run; diagnostic transcripts are not admissible')
     sys.path.insert(0,str(ROOT/'tools'))
     import npu_successor_replay as replay
     replay.scratch_mount()
     os.umask(0o077)
-    if AREA.is_symlink():raise ValueError('Unexpected scratch symlink')
-    AREA.mkdir(exist_ok=True)
-    out=AREA/label;out.mkdir();proof=out/'proof';proof.mkdir();frozen=out/'inputs';frozen.mkdir()
+    extra=HERE.parent/'2026-12-03-tx6p1-radio-response'
+    area=ROOT/'.local/maintenance-disk-20261203/radio-response-runs' if reply else AREA
+    if area.resolve()!=area or (reply and shutil.disk_usage('/mnt/d').free <= (16<<30)+(8<<20)):
+        raise ValueError('Unapproved output filesystem or insufficient reserve')
+    area.mkdir(exist_ok=True)
+    out=area/label;out.mkdir();proof=out/'proof';proof.mkdir();frozen=out/'inputs';frozen.mkdir()
     pins=json.loads((DATA/'HARNESS.json').read_text())
     sources=[*HERE.glob('*.py'),PCI/'pci_owner.py',PCI/'native_link.py',PCI/'joined.py',
              ROOT/'tests/npu/verify_coherent_budget.py',HERE.parent/'2026-12-03-r38728-live-owner/ring_contract.py']
+    if reply:sources.extend(extra.glob('*.py'))
     for f in sources:pins[str(f.relative_to(ROOT))]=hashlib.sha256(f.read_bytes()).hexdigest()
     binds=[]
     for name,pin in pins.items():
@@ -53,7 +61,8 @@ def launch(label, args=()):
         '--tmpfs','/tmp','--ro-bind',pair,logical,'--ro-bind',priv,logical/'official/extracted/lib/firmware/airoha',
         '--ro-bind',priv,ROOT/'.local/npu-quiescence/firmware',*binds,'--bind',proof,proof,'--chdir',ROOT,
         '/usr/bin/env','-i','HOME=/tmp','PATH='+PATH,'LC_ALL=C','PYTHONDONTWRITEBYTECODE=1',
-        'PYTHONPATH='+py,'NPU_EMULATION_TIMEOUT_US=120000000','/usr/bin/python3','-B',HERE/'run.py',proof,*args],check=True)
+        'PYTHONPATH='+py,'NPU_EMULATION_TIMEOUT_US=120000000','/usr/bin/python3','-B',
+        extra/'receive.py' if reply else HERE/'run.py',proof,*args],check=True)
     if not (proof/'result.json').is_file():raise ValueError('No terminal result')
 
 

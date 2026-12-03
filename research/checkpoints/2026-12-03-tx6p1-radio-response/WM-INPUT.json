@@ -1,0 +1,51 @@
+{
+  "name": "mediatek/mt7996/mt7996_wm.bin",
+  "sha256": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+  "file_bytes": 2666168,
+  "source_archive": "3a3844097e66021f21f0ec8508cb740ef6536a2243f74c47fd5a898edb26839f",
+  "package_sha256": "0c61e55dc7d5aa1ce485e378730ddc53ee1dc31c0fe51b8f3478ab5c3e35e9ef",
+  "selected_driver": {
+    "dma.c": "ce9e6a95af1163addcacc061d4d1635a10de06a922f630e150349175f993d4de",
+    "mcu.c": "e0c3fc3323c0482afbd3a943676e5091e5832da4a1e2f711303183f886f4c79a",
+    "mt7996/mcu.c": "7ce321020d0a41a1c58503cd448d69abfe520a4bbe00fd35cd938ab3504219f5"
+  },
+  "region_bytes": [
+    137488,
+    32720,
+    736208,
+    798672,
+    511952,
+    115664,
+    12752,
+    146384,
+    173776
+  ],
+  "payload_bytes": 2665616,
+  "bytes_between_payload_and_table": 156,
+  "observed_prior_ring": {
+    "entries": 128,
+    "outstanding": 10,
+    "room_without_retirement": 116
+  },
+  "no_retirement_projection": {
+    "chunks_by_region": [
+      34,
+      8,
+      180,
+      195,
+      125,
+      29,
+      4,
+      36,
+      43
+    ],
+    "total_chunks": 654,
+    "first_without_space": {
+      "region_index": 2,
+      "chunk_one_based": 75
+    }
+  },
+  "wm_transfer_observed": false,
+  "device_consumption_observed": false,
+  "host_evidence_sha256": "5b6adda66b99c5b45b179092f401001d51825d14e3f86a3a40907e87c3e2dce8"
+}

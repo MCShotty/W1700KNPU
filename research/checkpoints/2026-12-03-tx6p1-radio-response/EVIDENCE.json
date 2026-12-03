@@ -1,0 +1,763 @@
+{
+  "qualification": {
+    "profiles": 7,
+    "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+    "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+    "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+    "queued_payload_sha256": "566f8ed9abd2b3d7424486599572eb9befc20f0e58fa623e91397979419e1474",
+    "queued_bytes": 37056,
+    "chunks": 10,
+    "physical_reply": false,
+    "physical_completion": false
+  },
+  "runs": {
+    "accepted": {
+      "mode": "native-reset",
+      "result_hash": "673b5705a85ff1c125905c77cb12301493be452f2ace142096fa7ec8a5c23949",
+      "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "parser_results": [
+        2
+      ],
+      "ingress_lengths": [
+        44
+      ],
+      "requests_file": true,
+      "patch_check": 0,
+      "download_cmd": 5,
+      "next_request_seq": 2,
+      "physical_reply": false,
+      "physical_irq": false,
+      "transfer": null
+    },
+    "stale-then-accepted": {
+      "mode": "native-reset",
+      "result_hash": "8f4278d7df6de633f68385648736c065d463ddfe36e0b63b9b6d92500b30b89c",
+      "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "parser_results": [
+        -11,
+        2
+      ],
+      "ingress_lengths": [
+        44,
+        44
+      ],
+      "requests_file": true,
+      "patch_check": 0,
+      "download_cmd": 5,
+      "next_request_seq": 2,
+      "physical_reply": false,
+      "physical_irq": false,
+      "transfer": null
+    },
+    "short-then-accepted": {
+      "mode": "native-reset",
+      "result_hash": "426a53debcc883aa28d953d2f592b37bf28d7174623cdb12639c326feb183ba4",
+      "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "parser_results": [
+        2
+      ],
+      "ingress_lengths": [
+        40,
+        41,
+        43,
+        44
+      ],
+      "requests_file": true,
+      "patch_check": 0,
+      "download_cmd": 5,
+      "next_request_seq": 2,
+      "physical_reply": false,
+      "physical_irq": false,
+      "transfer": null
+    },
+    "already-loaded": {
+      "mode": "native-reset",
+      "result_hash": "21f868bc1c5fbdc060ffc2eef0a4fdae8fcc48e28ccc6aff08fb7905e731087a",
+      "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "parser_results": [
+        1
+      ],
+      "ingress_lengths": [
+        44
+      ],
+      "requests_file": false,
+      "patch_check": null,
+      "download_cmd": null,
+      "next_request_seq": null,
+      "physical_reply": false,
+      "physical_irq": false,
+      "transfer": null
+    },
+    "denied": {
+      "mode": "native-reset",
+      "result_hash": "8a3b59ee5ef840a0a01679090466c315069d41242995d1737bae6e02f9c28e05",
+      "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "parser_results": [
+        0
+      ],
+      "ingress_lengths": [
+        44
+      ],
+      "requests_file": false,
+      "patch_check": null,
+      "download_cmd": null,
+      "next_request_seq": null,
+      "physical_reply": false,
+      "physical_irq": false,
+      "transfer": null
+    },
+    "patch-release": {
+      "mode": "native-reset",
+      "result_hash": "a578d7e6f378a2f9a072697b5b0407861b295e3448e47377e82783718e18a30b",
+      "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "parser_results": [
+        2
+      ],
+      "ingress_lengths": [
+        44
+      ],
+      "requests_file": true,
+      "patch_check": 0,
+      "download_cmd": 5,
+      "next_request_seq": 2,
+      "physical_reply": false,
+      "physical_irq": false,
+      "transfer": {
+        "bytes": 37056,
+        "sha256": "566f8ed9abd2b3d7424486599572eb9befc20f0e58fa623e91397979419e1474",
+        "chunk_lengths": [
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          192
+        ],
+        "chunk_hashes": [
+          "997eb9bab106c25903d9329e925d7cf9ceb97c4d6bc4d8cd7fa011ee39bb004c",
+          "56649fe0771a0dd6f872cd445d26b4e6a959fce1a212ae2d710941ef5a4c300b",
+          "b29ed3d92f6850e1d75aa2f14affeaca7ad3cbaea30e31e913693beef8d9a1bf",
+          "f58a7b03eeb67bcf71e48bc414c3d64402725c6030b2e3c64ad1ad04727a5ba7",
+          "eace06f7e2d0753e34b1733b4e3733d4af6a83f357960c9e9d1dbaebc8e99e53",
+          "aef76539b71f2522bced1b17f93cdcbe81909c3f79c96e94c952b23e6c9775c5",
+          "e087d179e7801fdf6dc14ce1d987cae4b16af359816f62560f792a7cf4d7173d",
+          "92f0a4ea5251859ef2d22ceb64a5f1478ffd2b95edf9785a654b94b021d448ff",
+          "bd3e2984223fc7f9c6146041e1795aec7cfd13c796b29e2bf127682a61cbd3b9",
+          "89d92c81a6843351efc3fe04405e146c6cc8fce5f83e356b9c1707eb6897d8ba"
+        ],
+        "radio_parses": [
+          2,
+          0,
+          0,
+          3
+        ],
+        "wm_cids": [
+          5,
+          7,
+          16
+        ],
+        "wm_seqs": [
+          2,
+          13,
+          14
+        ],
+        "release_status": 3,
+        "next_file": "mediatek/mt7996/mt7996_wm.bin",
+        "linux_file_released": true,
+        "fwdl_consumer_idx": 0,
+        "physical_completion": false
+      }
+    },
+    "patch-release-denied": {
+      "mode": "native-reset",
+      "result_hash": "f7f00da7f65a92d8646a104e421156f0198d7f864b4f1d46b668786df79ec4db",
+      "wire_hash": "04a72fe99c0e52b68c6666f8403d04b906eaa791cdef3b2ca01e75d51e885fa9",
+      "source_lock": "b9765e92c3edcee83f20cdb798c811b05ca867153e711e8bba5a46b7d654fdd0",
+      "rom_sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "parser_results": [
+        2
+      ],
+      "ingress_lengths": [
+        44
+      ],
+      "requests_file": true,
+      "patch_check": 0,
+      "download_cmd": 5,
+      "next_request_seq": 2,
+      "physical_reply": false,
+      "physical_irq": false,
+      "transfer": {
+        "bytes": 37056,
+        "sha256": "566f8ed9abd2b3d7424486599572eb9befc20f0e58fa623e91397979419e1474",
+        "chunk_lengths": [
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          4096,
+          192
+        ],
+        "chunk_hashes": [
+          "997eb9bab106c25903d9329e925d7cf9ceb97c4d6bc4d8cd7fa011ee39bb004c",
+          "56649fe0771a0dd6f872cd445d26b4e6a959fce1a212ae2d710941ef5a4c300b",
+          "b29ed3d92f6850e1d75aa2f14affeaca7ad3cbaea30e31e913693beef8d9a1bf",
+          "f58a7b03eeb67bcf71e48bc414c3d64402725c6030b2e3c64ad1ad04727a5ba7",
+          "eace06f7e2d0753e34b1733b4e3733d4af6a83f357960c9e9d1dbaebc8e99e53",
+          "aef76539b71f2522bced1b17f93cdcbe81909c3f79c96e94c952b23e6c9775c5",
+          "e087d179e7801fdf6dc14ce1d987cae4b16af359816f62560f792a7cf4d7173d",
+          "92f0a4ea5251859ef2d22ceb64a5f1478ffd2b95edf9785a654b94b021d448ff",
+          "bd3e2984223fc7f9c6146041e1795aec7cfd13c796b29e2bf127682a61cbd3b9",
+          "89d92c81a6843351efc3fe04405e146c6cc8fce5f83e356b9c1707eb6897d8ba"
+        ],
+        "radio_parses": [
+          2,
+          0,
+          0,
+          0
+        ],
+        "wm_cids": [
+          5,
+          7,
+          16
+        ],
+        "wm_seqs": [
+          2,
+          13,
+          14
+        ],
+        "release_status": 0,
+        "next_file": null,
+        "linux_file_released": true,
+        "fwdl_consumer_idx": 0,
+        "physical_completion": false
+      }
+    }
+  },
+  "source": {
+    "accepted": {
+      "label": "v3-accepted",
+      "harness": "fa37d5ec8eb7691faf4283d3f91189700ca1c9bdaa9dc2923f2e01e01cb5955c",
+      "ingress": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "doorbell": "8618c4c0a69213319fd52bec184d34280dd59284890164bef7b5709a2c27bb92"
+    },
+    "stale-then-accepted": {
+      "label": "v3-stale",
+      "harness": "4847a7a79f468f9422b936604ef4805ac59f0779ca92075b8b418616bd7c0ae3",
+      "ingress": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 2,
+          "status": 2,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        },
+        {
+          "index": 1,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237665280,
+          "replacement": 2263093248,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "doorbell": "8618c4c0a69213319fd52bec184d34280dd59284890164bef7b5709a2c27bb92"
+    },
+    "short-then-accepted": {
+      "label": "v2-short",
+      "harness": "502c53764e765789d2686e85dee9cd76810f4ee15f8bcae26327d87c52fd6bc0",
+      "ingress": [
+        {
+          "index": 0,
+          "length": 40,
+          "event_id": 4,
+          "seq": 1,
+          "status": null,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb"
+          ]
+        },
+        {
+          "index": 1,
+          "length": 41,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237665280,
+          "replacement": 2263093248,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb"
+          ]
+        },
+        {
+          "index": 2,
+          "length": 43,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237669376,
+          "replacement": 2263097344,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb"
+          ]
+        },
+        {
+          "index": 3,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237673472,
+          "replacement": 2263101440,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "doorbell": "8618c4c0a69213319fd52bec184d34280dd59284890164bef7b5709a2c27bb92"
+    },
+    "already-loaded": {
+      "label": "v2-loaded",
+      "harness": "502c53764e765789d2686e85dee9cd76810f4ee15f8bcae26327d87c52fd6bc0",
+      "ingress": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 1,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "doorbell": null
+    },
+    "denied": {
+      "label": "v2-denied",
+      "harness": "69ed8bfe9789363215bb789264d681a63b13730be86e55b29bb5bc97cbe40f9d",
+      "ingress": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 0,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "doorbell": null
+    },
+    "patch-release": {
+      "label": "v3-patch-ok",
+      "harness": "21904fc259db8501c32753a7ebbd459e964aa46ad1dfc30d8762b19b0c1dde2f",
+      "ingress": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "doorbell": "8618c4c0a69213319fd52bec184d34280dd59284890164bef7b5709a2c27bb92"
+    },
+    "patch-release-denied": {
+      "label": "v4-patch-refused",
+      "harness": "17589e7076a5fd4ad5c37420915c7689a151bab8fa409eecde32ed6a3f138f32",
+      "ingress": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "doorbell": "8618c4c0a69213319fd52bec184d34280dd59284890164bef7b5709a2c27bb92"
+    }
+  },
+  "patch": {
+    "name": "mediatek/mt7996/mt7996_rom_patch.bin",
+    "archive": "3a3844097e66021f21f0ec8508cb740ef6536a2243f74c47fd5a898edb26839f",
+    "member": "mt76-2026.10.28~0936617d/firmware/mt7996/mt7996_rom_patch.bin",
+    "retained_apk": "0c61e55dc7d5aa1ce485e378730ddc53ee1dc31c0fe51b8f3478ab5c3e35e9ef",
+    "layout": {
+      "bytes": 37216,
+      "sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+      "hw_sw_ver": 2316339728,
+      "patch_ver": 4294967295,
+      "n_region": 1,
+      "regions": [
+        {
+          "index": 0,
+          "type": 196610,
+          "offset": 160,
+          "declared_size": 37056,
+          "target": 9437184,
+          "length": 37056,
+          "key_info": 16777216,
+          "align_len": 0,
+          "sha256": "566f8ed9abd2b3d7424486599572eb9befc20f0e58fa623e91397979419e1474"
+        }
+      ]
+    }
+  },
+  "reviewed_runtime": {
+    "sha256": "24a56e6f5d6464ab683995094a29f87141706910058fd8dffb8f2feba69f8ef6",
+    "files": 37
+  },
+  "predecessor_evidence_sha256": "e91a626298c1ca3ffa0ad216458056f523b73bef8d40e06bd19b15f74a183c33",
+  "worker_review_sha256": "ceb36af7e59a3245ebc2577d982d5bf8989401978a3501d8c5d8dee95532b1d7",
+  "final_paths": {
+    "patch-release": {
+      "boundary": "wm-file-request",
+      "native": [
+        "__mt76_mcu_send_firmware",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_connac_mcu_start_patch",
+        "mt76_connac_mcu_patch_sem_ctrl",
+        "release_firmware",
+        "request_firmware:WM"
+      ],
+      "wm_controls": [
+        {
+          "cmd": 5,
+          "seq": 2,
+          "bytes": 76,
+          "producer": 2,
+          "sha256": "8618c4c0a69213319fd52bec184d34280dd59284890164bef7b5709a2c27bb92"
+        },
+        {
+          "cmd": 7,
+          "seq": 13,
+          "bytes": 68,
+          "producer": 3,
+          "sha256": "b7de677cf32d2f07edf3e56dbad51c1c0bb8fbb04fcd07e0f09851a131ff55eb"
+        },
+        {
+          "cmd": 16,
+          "seq": 14,
+          "bytes": 68,
+          "producer": 4,
+          "sha256": "60a303e05e3a38ff363da63abbe5cd0fcc4342aa45300d7a7b8d7a99cad106fe"
+        }
+      ],
+      "rx": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        },
+        {
+          "index": 1,
+          "length": 44,
+          "event_id": 1,
+          "seq": 2,
+          "status": 0,
+          "page": 2237665280,
+          "replacement": 2263093248,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        },
+        {
+          "index": 2,
+          "length": 44,
+          "event_id": 1,
+          "seq": 13,
+          "status": 0,
+          "page": 2237669376,
+          "replacement": 2263097344,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        },
+        {
+          "index": 3,
+          "length": 44,
+          "event_id": 4,
+          "seq": 14,
+          "status": 3,
+          "page": 2237673472,
+          "replacement": 2263101440,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "fwdl": {
+        "entries": 128,
+        "outstanding": 10,
+        "room_without_retirement": 116
+      }
+    },
+    "patch-release-denied": {
+      "boundary": "release-error",
+      "native": [
+        "__mt76_mcu_send_firmware",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_dma_tx_queue_skb_raw",
+        "mt76_connac_mcu_start_patch",
+        "mt76_connac_mcu_patch_sem_ctrl",
+        "release_firmware"
+      ],
+      "wm_controls": [
+        {
+          "cmd": 5,
+          "seq": 2,
+          "bytes": 76,
+          "producer": 2,
+          "sha256": "8618c4c0a69213319fd52bec184d34280dd59284890164bef7b5709a2c27bb92"
+        },
+        {
+          "cmd": 7,
+          "seq": 13,
+          "bytes": 68,
+          "producer": 3,
+          "sha256": "b7de677cf32d2f07edf3e56dbad51c1c0bb8fbb04fcd07e0f09851a131ff55eb"
+        },
+        {
+          "cmd": 16,
+          "seq": 14,
+          "bytes": 68,
+          "producer": 4,
+          "sha256": "60a303e05e3a38ff363da63abbe5cd0fcc4342aa45300d7a7b8d7a99cad106fe"
+        }
+      ],
+      "rx": [
+        {
+          "index": 0,
+          "length": 44,
+          "event_id": 4,
+          "seq": 1,
+          "status": 2,
+          "page": 2237661184,
+          "replacement": 2263089152,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        },
+        {
+          "index": 1,
+          "length": 44,
+          "event_id": 1,
+          "seq": 2,
+          "status": 0,
+          "page": 2237665280,
+          "replacement": 2263093248,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        },
+        {
+          "index": 2,
+          "length": 44,
+          "event_id": 1,
+          "seq": 13,
+          "status": 0,
+          "page": 2237669376,
+          "replacement": 2263097344,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        },
+        {
+          "index": 3,
+          "length": 44,
+          "event_id": 4,
+          "seq": 14,
+          "status": 0,
+          "page": 2237673472,
+          "replacement": 2263101440,
+          "kernel_syncs": 1,
+          "trace": [
+            "mt76_dma_rx_poll",
+            "mt7996_rx_check",
+            "mt7996_queue_rx_skb",
+            "mt7996_mcu_rx_event",
+            "mt76_mcu_rx_event"
+          ]
+        }
+      ],
+      "fwdl": {
+        "entries": 128,
+        "outstanding": 10,
+        "room_without_retirement": 116
+      }
+    }
+  },
+  "firmware_version": "r38728-merged-3e2654d3e6-tx6p1",
+  "physical_radio": false,
+  "wm_ram_loaded": false,
+  "tx1": false,
+  "hardware_drains": false,
+  "full_fit": false
+}

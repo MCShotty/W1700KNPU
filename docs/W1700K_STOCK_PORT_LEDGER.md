@@ -1,5 +1,24 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX6p1 Radio Replies And Worker Review
+
+[Native results and scope](../research/checkpoints/2026-12-03-tx6p1-radio-response/REPORT.md).
+Seven independent resets ran the same reviewed 37-file source set. The
+compiled driver rejected stale and short responses as expected, then queued
+the exact 37,056 ROM patch bytes in ten buffers. A modeled successful
+release reached the WM file request; refusal returned an error. Neither
+case advanced the FWDL consumer. Do not reclaim the outstanding buffers.
+
+[Eight API deliveries](../research/checkpoints/2026-12-03-tx6p1-radio-response/REVIEW.json)
+were checked against the selected C layouts, native behavior, pinned bytes
+and reference tests. Five implementations changed during integration/review.
+53 compiler layout checks passed; eight deliberately incorrect variants
+were rejected. All 398 host tests passed. Earlier frozen sources and the
+interrupted zero-byte receipt do not qualify the reviewed implementation.
+The identified WM file needs 654 submissions; only 116 more fit without
+retirement. That is a projection, not observed WM traffic. No firmware or
+source-lock change, new FIT, board contact, flash or physical drain.
+
 ## 2026-12-03 - TX6p1 Requires A Fully Posted Cold RX Ring
 
 [Source, package and matched controls](../research/checkpoints/2026-12-03-tx6-pci-dma/REPORT.md).

@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p1 Host Posts The ROM Patch
+
+The [native host replay and independent worker checks](../research/checkpoints/2026-12-03-tx6p1-radio-response/REPORT.md)
+continue the same primary PCI probe through native WM response dispatch.
+The selected driver posts 37,056 verified patch bytes. A modeled successful
+release reaches the request for `mt7996_wm.bin`; the download consumer index
+is still zero. The source lock, firmware and package did not change. No
+physical radio response, RAM firmware startup, DMA drain, FIT or board test.
+
 ## 2026-12-03 - TX6p1 Checked Radio Startup
 
 Use `r38728-merged-3e2654d3e6-tx6p1`, source lock `b9765e92`, kernel 6.18.64,

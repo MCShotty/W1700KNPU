@@ -10,7 +10,7 @@ class Mcu:
     def __init__(self, w):
         self.w,self.host,self.u=w,w.host,w.u
         self.skb=self.head=self.dma=self.size=0
-        self.ops=[];self.native=[]
+        self.ops=[];self.native=[];self.resume_one_wait=False
         for name in ('mt7996_mcu_init','mt7996_mcu_init_firmware','mt76_connac_mcu_patch_sem_ctrl',
                      'mt7996_mcu_send_message','mt76_dma_tx_queue_skb_raw','mt76_mcu_get_response'):
             p=self.host.sym[name][0]
@@ -21,6 +21,9 @@ class Mcu:
                     # A read-only radio ROM download-ready status, not a command reply.
                     put(u,BAR+0xe00f0,1)
                 if name=='mt76_mcu_get_response':
+                    if self.resume_one_wait:
+                        self.resume_one_wait=False
+                        return
                     self.host.reached=True;self.host.retargs=[u.reg_read(l.A[0])];u.emu_stop()
             self.u.hook_add(UC_HOOK_CODE,hit,begin=p,end=p)
 

@@ -1,0 +1,152 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning": "max",
+  "requests": 8,
+  "children": 9,
+  "workers": {
+    "rom-layout": {
+      "module": "rom_layout",
+      "files": {
+        "rom_layout.py": {
+          "delivered": "dd2b28e972a84a507c9d2ee18df5b8f19ca25cb72e0405de156f27da76522e49",
+          "reviewed": "dd2b28e972a84a507c9d2ee18df5b8f19ca25cb72e0405de156f27da76522e49"
+        },
+        "test_rom_layout.py": {
+          "delivered": "5414796bfa0714306f83c1ddd65bd17f40a4eb09ace745b0b3e650fd843173b8",
+          "reviewed": "5414796bfa0714306f83c1ddd65bd17f40a4eb09ace745b0b3e650fd843173b8"
+        }
+      },
+      "children": 1,
+      "test": "test_rom_layout.InspectPatchTests.test_big_endian_fields_and_consumed_bytes",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    },
+    "response-witness": {
+      "module": "response_witness",
+      "files": {
+        "response_witness.py": {
+          "delivered": "1779300794ae4a3004f31ab4feb1de48a44e6ec66449d7296e3ccb5413af67a0",
+          "reviewed": "e895d672a5263ad39fe31187e9c66969f18248c56755b05fe50d335f691a85d6"
+        },
+        "test_response_witness.py": {
+          "delivered": "fc94038fd0d66f10cd39bf51f7a68c5f2e6b5635267f856e2591a2f6906e2b55",
+          "reviewed": "3942a80ec43d28c4b93358d0ee43fc67af575d0a2f4f6799a8146c09758d419f"
+        }
+      },
+      "children": 1,
+      "test": "test_response_witness.ResponseWitnessTests.test_summaries",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    },
+    "skb-queue": {
+      "module": "skb_queue",
+      "files": {
+        "skb_queue.py": {
+          "delivered": "9f2a777e3fac4d9f861a806e6ff14c5b2fd7adc8f3d67d7f70c0516ad52928ff",
+          "reviewed": "9f2a777e3fac4d9f861a806e6ff14c5b2fd7adc8f3d67d7f70c0516ad52928ff"
+        },
+        "test_skb_queue.py": {
+          "delivered": "0d4e062ff190b1f8f8dd7f3fdda462118396aa8a38df498a74f1b515b41e2901",
+          "reviewed": "0d4e062ff190b1f8f8dd7f3fdda462118396aa8a38df498a74f1b515b41e2901"
+        }
+      },
+      "children": 1,
+      "test": "test_independent.IndependentContracts.test_fifo_against_deque",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    },
+    "linear-tx": {
+      "module": "linear_skb",
+      "files": {
+        "linear_skb.py": {
+          "delivered": "f456e657be48485929ebfc53d255e9710b03b7b9af3a014c0f1e9ee29995d55c",
+          "reviewed": "355e64758440cce368bc6c890e7940bdfc15ab27564899ce654a4897f3b81dc0"
+        },
+        "test_linear_skb.py": {
+          "delivered": "26ad9eebff1efd46b7ab48fc255f558cf4cd54d5bb8d408278f7ba0c20f65975",
+          "reviewed": "26ad9eebff1efd46b7ab48fc255f558cf4cd54d5bb8d408278f7ba0c20f65975"
+        }
+      },
+      "children": 1,
+      "test": "test_independent.IndependentContracts.test_skb_refusals_precede_guest_writes",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    },
+    "wm-rx-ring": {
+      "module": "wm_rx_ring",
+      "files": {
+        "wm_rx_ring.py": {
+          "delivered": "609937ca5ecf28d1adf3bc0c8bb424515b8d9eb150d296c1c0b71225b68382d0",
+          "reviewed": "4b0f8b52726a29ebec6363215af6cc8fe020e6109236d5b8ef602a6a7f662c97"
+        },
+        "test_wm_rx_ring.py": {
+          "delivered": "cd948b6c462927b0baaa0bdf9aa151aaa7ecf248833324fc304a8e319173a087",
+          "reviewed": "1e03a9e8dbe480bbc535639de17891fa829179b0cfceee52bdd8361fa9f9d20d"
+        }
+      },
+      "children": 2,
+      "test": "test_independent.IndependentContracts.test_rx_completion_requires_distinct_live_storage_and_a_posted_slot",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    },
+    "scatter-skb": {
+      "module": "scatter_skb",
+      "files": {
+        "scatter_skb.py": {
+          "delivered": "be30835ac02e1debea43e1e46cd5c32acb6e1ab6c8d624395b047b80e26b7512",
+          "reviewed": "2f2045a9bc92593f5baf00b643485666bfe038f1c6ccd09ab25be25ba8c92b0a"
+        },
+        "test_scatter_skb.py": {
+          "delivered": "d2f335b86358462030597d343bff196877d8be39c57f97d63061ca7f3341be5c",
+          "reviewed": "d2f335b86358462030597d343bff196877d8be39c57f97d63061ca7f3341be5c"
+        }
+      },
+      "children": 1,
+      "test": "test_scatter_skb.ScatterTests.test_replay",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    },
+    "scatter-audit": {
+      "module": "scatter_audit",
+      "files": {
+        "scatter_audit.py": {
+          "delivered": "b2afd837da339d8dbb2b5b38b7bbb96c32d0eaa3fe2ff1afcbad40043c013e13",
+          "reviewed": "855d867291ec51aa28b56c40de13df936f7d3f844a113feaf275b66aa5f3e74d"
+        },
+        "test_scatter_audit.py": {
+          "delivered": "f210ba098db1245430545c62bd2f284224567232f11682287dc9aa9e1b107ee3",
+          "reviewed": "f210ba098db1245430545c62bd2f284224567232f11682287dc9aa9e1b107ee3"
+        }
+      },
+      "children": 1,
+      "test": "test_independent.IndependentContracts.test_no_ring_reuse_without_consumption",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    },
+    "replay-qualification": {
+      "module": "qual_radio",
+      "files": {
+        "qual_radio.py": {
+          "delivered": "7b42d6a8f8b24bc17c0f531f5bd0af4f10bafccc2042962fd6490e2d60047b62",
+          "reviewed": "7b42d6a8f8b24bc17c0f531f5bd0af4f10bafccc2042962fd6490e2d60047b62"
+        },
+        "test_qual_radio.py": {
+          "delivered": "cc8435b0b622be84003edf601c852e94b2dc22935c6bc4569886cfeff034c1cb",
+          "reviewed": "cc8435b0b622be84003edf601c852e94b2dc22935c6bc4569886cfeff034c1cb"
+        }
+      },
+      "children": 1,
+      "test": "test_review_checks.ReviewControls.test_unobserved_consumer_cannot_move",
+      "baseline": "passed",
+      "altered_implementation": "rejected"
+    }
+  },
+  "abi": {
+    "compiler": "7f770a9b898c9c2ffce1bea614e10a520d0ee55f2dfcc3b6d9a35d9da76e06d4",
+    "kbuild": "792057ca0c4d555defc4c0b69e513004c02f824cb8a8b976f02913429410d390",
+    "assertions": "5cb570b38139e0e2506f2d48e31a46ee5519a19925eec7b95a3008612b3893a0",
+    "result": "pass"
+  },
+  "file_hash_format": "UTF-8, LF, exactly one trailing newline",
+  "hardware_tested": false
+}

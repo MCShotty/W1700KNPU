@@ -1,5 +1,6 @@
 """Execute the native PCI caller; replayed traffic is accepted only in diagnostic mode."""
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
@@ -27,7 +28,9 @@ def cohort(parent, module):
     return ((module/'mt76.ko',FIXED,*MODULES[0][2:]),*MODULES[1:]),LOCK,lock
 
 
-def run(out, prefix=None, stop='mt7996_mcu_init', starve=None, parent=False, module=None):
+def run(out, prefix=None, stop='mt7996_mcu_init', starve=None, parent=False, module=None, *, on_radio_wait=None, mcu_factory=None):
+    if on_radio_wait is not None:
+        need(stop=='mcu-wait' and not parent and not starve,'Continuation requires the selected healthy WM wait')
     code,data=published()
     modules,lock_pin,lock=cohort(parent,module or g.S/'dec03-tx6-pci-dma/radio-a')
     manifest=json.loads(g.j.checked(PAIR/'logical/checked-pair/manifest.json',MANIFEST))
@@ -47,7 +50,7 @@ def run(out, prefix=None, stop='mt7996_mcu_init', starve=None, parent=False, mod
         if stop=='mcu-wait':
             from radio_mcu import Mcu
             need(not starve,'MCU transport test requires a complete cold refill')
-            world.mcu=Mcu(world)
+            world.mcu=(mcu_factory or Mcu)(world)
         world.prepare()
         try:
             row=host.execute()
@@ -71,6 +74,10 @@ def run(out, prefix=None, stop='mt7996_mcu_init', starve=None, parent=False, mod
                        parked=g.j.words(peer.h.cpu,g.j.STATE+20,8),drain_state=g.j.words(peer.h.cpu,g.j.STATE+52,13))
         doc['verified']=verify(world,wire,host.stop,parent)
         if world.mcu:doc['radio_mcu']=world.mcu.result()
+        if on_radio_wait is not None:
+            # The next native call mutates the same device. Preserve the observed wait.
+            doc=deepcopy(doc)
+            doc['response']=on_radio_wait(world,wire,doc['radio_mcu'])
         (out/'result.json').write_text(json.dumps(doc,indent=2)+'\n')
         print('At',host.stop,doc['mode'],'with',len(world.rows),'queues',flush=True)
 

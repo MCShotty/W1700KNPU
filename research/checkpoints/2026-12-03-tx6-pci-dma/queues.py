@@ -140,6 +140,7 @@ class World:
             need(r and r['idx'] is not None and rd(u,a+16,8)==DMA_DEV and
                  rd(u,a+24,8)==MT+0x960+r['idx']*496 and rd(u,a+36)==PAGE,'Invalid streaming page pool')
             answer=h.alloc(256);r['pool']=answer
+            put(u,answer+32,rd(u,a+32))
             self.pools[answer]=dict(r=r,used=0,va=0,dma=0)
         elif name=='page_pool_alloc_frag':
             pp=self.pools[a]; row=pp['r']; index=pp['used']
@@ -175,7 +176,7 @@ class World:
             answer=0
         elif name=='netif_napi_add_weight_locked':
             need(a in self.netdevs and b not in self.napis and d==64,'Duplicate or incorrect NAPI addition')
-            self.napis[b]=[a,h.where(c),False];answer=0
+            self.napis[b]=[a,h.where(c),False];put(u,b+48,a,8);answer=0
         elif name=='napi_enable':
             need(a in self.napis and not self.napis[a][2],'Enabling unowned NAPI')
             self.napis[a][2]=True;answer=0
