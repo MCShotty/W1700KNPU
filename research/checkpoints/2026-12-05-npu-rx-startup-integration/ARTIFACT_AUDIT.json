@@ -1,0 +1,2216 @@
+{
+  "pair": "4dc9b2b9cc24e9d6e35dd2e0f511049621ce7df03281b5c4e58cddb56ddf0cc9",
+  "physical": false,
+  "ppe": {
+    "experimental-w20": {
+      "call_sites": [
+        [
+          "0x84005eb2",
+          "0x84008c94"
+        ],
+        [
+          "0x84008c9a",
+          "0x84007c08"
+        ],
+        [
+          "0x84008ca0",
+          "0x840075d6"
+        ]
+      ],
+      "candidate": {
+        "code_sha256": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e",
+        "data_sha256": "8544957cbfb079b4e904a2dcfe7344cdf7f99b9fee62f0e817751752bf21adce",
+        "production_selected": false,
+        "role": "experimental-w20"
+      },
+      "checked_cfg": {
+        "0x84005eae": {
+          "calls": [
+            "0x84008c94"
+          ],
+          "end": "0x84005ebe",
+          "reachable_instructions": 7,
+          "returns": [
+            "0x84005ebc"
+          ]
+        },
+        "0x840075d6": {
+          "calls": [],
+          "end": "0x8400762c",
+          "reachable_instructions": 31,
+          "returns": [
+            "0x8400761a",
+            "0x8400762a"
+          ]
+        },
+        "0x84007c08": {
+          "calls": [],
+          "end": "0x84007e6c",
+          "reachable_instructions": 197,
+          "returns": [
+            "0x84007d94",
+            "0x84007e30"
+          ]
+        },
+        "0x84008c94": {
+          "calls": [
+            "0x840075d6",
+            "0x84007c08"
+          ],
+          "end": "0x84008f6e",
+          "reachable_instructions": 231,
+          "returns": [
+            "0x84008e70",
+            "0x84008ee0"
+          ]
+        }
+      },
+      "hook_comparison": {
+        "registration": {
+          "candidate_sha256": "14a7d91bbccb9f2f522c84c4dd13664e3e17fbc53d554924cb841964738300d5",
+          "candidate_site": {
+            "op": "jal",
+            "rd": 0,
+            "target": "0x84044f70"
+          },
+          "differing_subranges": [
+            [
+              "0x84003f2e",
+              "0x84003f32"
+            ]
+          ],
+          "legacy_stub_anchors": {
+            "continuation": "0x84003f32",
+            "tail_target": "0x84003254"
+          },
+          "matched_dispatcher_store_range": [
+            "0x84003fa0",
+            "0x84003fac"
+          ],
+          "range": [
+            "0x84003f00",
+            "0x84003fb8"
+          ],
+          "retail_sha256": "457923464d1f58a92c2d0f47209d963d5f2495fc7527a80d8f9f3ac26eccb9da",
+          "retail_site": {
+            "op": "jal",
+            "rd": 1,
+            "target": "0x84003254"
+          },
+          "stored_dispatcher": "0x840060a8"
+        },
+        "s1_startup_gate_anchor": {
+          "candidate": {
+            "op": "jal",
+            "rd": 1,
+            "target": "0x84047000"
+          },
+          "matches_catalogue_site_and_jal_target": true,
+          "range": [
+            "0x8400e37a",
+            "0x8400e37e"
+          ],
+          "retail_bytes_equal_candidate": false
+        }
+      },
+      "initialized_table": {
+        "handler": "0x84005eae",
+        "range": [
+          "0x3e90012c",
+          "0x3e900140"
+        ],
+        "selector_2_slot": "0x3e900134",
+        "sha256": "3bbc9e26a30688d8d0bc67c4c3b9ee549464d192ec2feaa4f8d93a1ad0c4d43f"
+      },
+      "matched_code_intervals": {
+        "0x84003cd6": {
+          "end": "0x84003e46",
+          "sha256": "bc09dcfce72582bcc6348506dc2f42940481949b176d65756ed3295fcc5d4ae7"
+        },
+        "0x84005eae": {
+          "end": "0x84005ebe",
+          "sha256": "875e47b71732ad2afc0501d59fe1a8a208401b8206bce64f90eb3f2c20f09136"
+        },
+        "0x840060a8": {
+          "end": "0x84006170",
+          "sha256": "418b6257916480d524aa8d5d1878e4928dca8e90bc5caff6f83fcc36685f9346"
+        },
+        "0x840075d6": {
+          "end": "0x8400762c",
+          "sha256": "1958cab128e1c318d5c12a6c667c9479a32404e1eaaf5f3c23bde440b02dcafc"
+        },
+        "0x84007c08": {
+          "end": "0x84007e6c",
+          "sha256": "b2651750a54be3511135837522aac65bfb59dc9c484a515b21121c648b6971a2"
+        },
+        "0x84008c94": {
+          "end": "0x84008f6e",
+          "sha256": "5ae392c5453a4780413fee93b4399f95f85fc14294629aea76643ade47b3ddd9"
+        }
+      },
+      "normal_return_a0": 1,
+      "operation": [
+        5,
+        1,
+        2
+      ],
+      "retail": {
+        "code_sha256": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+        "data_sha256": "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1"
+      }
+    },
+    "selected-tx7": {
+      "call_sites": [
+        [
+          "0x84005eb2",
+          "0x84008c94"
+        ],
+        [
+          "0x84008c9a",
+          "0x84007c08"
+        ],
+        [
+          "0x84008ca0",
+          "0x840075d6"
+        ]
+      ],
+      "candidate": {
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "data_sha256": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+        "production_selected": true,
+        "role": "selected-tx7"
+      },
+      "checked_cfg": {
+        "0x84005eae": {
+          "calls": [
+            "0x84008c94"
+          ],
+          "end": "0x84005ebe",
+          "reachable_instructions": 7,
+          "returns": [
+            "0x84005ebc"
+          ]
+        },
+        "0x840075d6": {
+          "calls": [],
+          "end": "0x8400762c",
+          "reachable_instructions": 31,
+          "returns": [
+            "0x8400761a",
+            "0x8400762a"
+          ]
+        },
+        "0x84007c08": {
+          "calls": [],
+          "end": "0x84007e6c",
+          "reachable_instructions": 197,
+          "returns": [
+            "0x84007d94",
+            "0x84007e30"
+          ]
+        },
+        "0x84008c94": {
+          "calls": [
+            "0x840075d6",
+            "0x84007c08"
+          ],
+          "end": "0x84008f6e",
+          "reachable_instructions": 231,
+          "returns": [
+            "0x84008e70",
+            "0x84008ee0"
+          ]
+        }
+      },
+      "hook_comparison": {
+        "registration": {
+          "candidate_sha256": "14a7d91bbccb9f2f522c84c4dd13664e3e17fbc53d554924cb841964738300d5",
+          "candidate_site": {
+            "op": "jal",
+            "rd": 0,
+            "target": "0x84044f70"
+          },
+          "differing_subranges": [
+            [
+              "0x84003f2e",
+              "0x84003f32"
+            ]
+          ],
+          "legacy_stub_anchors": {
+            "continuation": "0x84003f32",
+            "tail_target": "0x84003254"
+          },
+          "matched_dispatcher_store_range": [
+            "0x84003fa0",
+            "0x84003fac"
+          ],
+          "range": [
+            "0x84003f00",
+            "0x84003fb8"
+          ],
+          "retail_sha256": "457923464d1f58a92c2d0f47209d963d5f2495fc7527a80d8f9f3ac26eccb9da",
+          "retail_site": {
+            "op": "jal",
+            "rd": 1,
+            "target": "0x84003254"
+          },
+          "stored_dispatcher": "0x840060a8"
+        },
+        "s1_startup_gate_anchor": {
+          "candidate": {
+            "op": "jal",
+            "rd": 1,
+            "target": "0x84047000"
+          },
+          "matches_catalogue_site_and_jal_target": true,
+          "range": [
+            "0x8400e37a",
+            "0x8400e37e"
+          ],
+          "retail_bytes_equal_candidate": false
+        }
+      },
+      "initialized_table": {
+        "handler": "0x84005eae",
+        "range": [
+          "0x3e90012c",
+          "0x3e900140"
+        ],
+        "selector_2_slot": "0x3e900134",
+        "sha256": "3bbc9e26a30688d8d0bc67c4c3b9ee549464d192ec2feaa4f8d93a1ad0c4d43f"
+      },
+      "matched_code_intervals": {
+        "0x84003cd6": {
+          "end": "0x84003e46",
+          "sha256": "bc09dcfce72582bcc6348506dc2f42940481949b176d65756ed3295fcc5d4ae7"
+        },
+        "0x84005eae": {
+          "end": "0x84005ebe",
+          "sha256": "875e47b71732ad2afc0501d59fe1a8a208401b8206bce64f90eb3f2c20f09136"
+        },
+        "0x840060a8": {
+          "end": "0x84006170",
+          "sha256": "418b6257916480d524aa8d5d1878e4928dca8e90bc5caff6f83fcc36685f9346"
+        },
+        "0x840075d6": {
+          "end": "0x8400762c",
+          "sha256": "1958cab128e1c318d5c12a6c667c9479a32404e1eaaf5f3c23bde440b02dcafc"
+        },
+        "0x84007c08": {
+          "end": "0x84007e6c",
+          "sha256": "b2651750a54be3511135837522aac65bfb59dc9c484a515b21121c648b6971a2"
+        },
+        "0x84008c94": {
+          "end": "0x84008f6e",
+          "sha256": "5ae392c5453a4780413fee93b4399f95f85fc14294629aea76643ade47b3ddd9"
+        }
+      },
+      "normal_return_a0": 1,
+      "operation": [
+        5,
+        1,
+        2
+      ],
+      "retail": {
+        "code_sha256": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+        "data_sha256": "61a75afb052feed2ceb2f3023e16f50317c05c78f9c8e564bf01924ce39c7ec1"
+      }
+    }
+  },
+  "production_selected": false,
+  "raw_link": {
+    "allowed_code_windows": [
+      [
+        2214942270,
+        2214942278
+      ],
+      [
+        2214942322,
+        2214942330
+      ],
+      [
+        2214942366,
+        2214942374
+      ],
+      [
+        2214942382,
+        2214942390
+      ],
+      [
+        2214942768,
+        2214942776
+      ],
+      [
+        2214943488,
+        2214944184
+      ]
+    ],
+    "call_bindings": [
+      {
+        "auipc": 2214942270,
+        "jalr": 2214942274,
+        "link": 1,
+        "new": 2214943974,
+        "old": 2214656690,
+        "section": ".cold_prefix",
+        "symbol": "w19_ring_lookup"
+      },
+      {
+        "auipc": 2214942322,
+        "jalr": 2214942326,
+        "link": 1,
+        "new": 2214943974,
+        "old": 2214656690,
+        "section": ".cold_prefix",
+        "symbol": "w19_ring_lookup"
+      },
+      {
+        "auipc": 2214942366,
+        "jalr": 2214942370,
+        "link": 1,
+        "new": 2214943488,
+        "old": 2214634428,
+        "section": ".cold_prefix",
+        "symbol": "w19_id_ring_init"
+      },
+      {
+        "auipc": 2214942382,
+        "jalr": 2214942386,
+        "link": 1,
+        "new": 2214943558,
+        "old": 2214633416,
+        "section": ".cold_prefix",
+        "symbol": "w19_rx_setup_9fc8"
+      },
+      {
+        "auipc": 2214942768,
+        "jalr": 2214942772,
+        "link": 0,
+        "new": 2214944082,
+        "old": 2214658986,
+        "section": ".cold_leaf",
+        "symbol": "w19_memfill"
+      },
+      {
+        "auipc": 2214942930,
+        "jalr": 2214942934,
+        "link": 1,
+        "new": 2214639912,
+        "old": 2214639912,
+        "section": ".cold_leaf",
+        "symbol": "w19_b928"
+      },
+      {
+        "auipc": 2214942970,
+        "jalr": 2214942974,
+        "link": 1,
+        "new": 2214640302,
+        "old": 2214640302,
+        "section": ".cold_leaf",
+        "symbol": "w19_baae"
+      }
+    ],
+    "checked_anchors": [
+      {
+        "end": 2214639950,
+        "pc": 2214639918,
+        "rd": 1,
+        "return_pc": 2214639922,
+        "start": 2214639912,
+        "symbol": "w19_b928",
+        "target": 2214613504
+      },
+      {
+        "end": 2214640342,
+        "pc": 2214640308,
+        "rd": 1,
+        "return_pc": 2214640312,
+        "start": 2214640302,
+        "symbol": "w19_baae",
+        "target": 2214613504
+      }
+    ],
+    "child_transfers": [
+      {
+        "end": 2214942212,
+        "form": "jal",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_bridge",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942208,
+        "status": "static-target",
+        "target": 2214942224,
+        "transfer_pc": 2214942208
+      },
+      {
+        "end": 2214942224,
+        "form": "jal",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w17_bridge",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942220,
+        "status": "static-target",
+        "target": 2214650746,
+        "transfer_pc": 2214942220
+      },
+      {
+        "end": 2214942246,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214942720,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942238,
+        "status": "static-target",
+        "target": 2214942720,
+        "transfer_pc": 2214942242
+      },
+      {
+        "end": 2214942262,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214942776,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942254,
+        "status": "static-target",
+        "target": 2214942776,
+        "transfer_pc": 2214942258
+      },
+      {
+        "end": 2214942278,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214943974,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942270,
+        "status": "static-target",
+        "target": 2214943974,
+        "transfer_pc": 2214942274
+      },
+      {
+        "end": 2214942288,
+        "form": "c.bnez",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942286,
+        "status": "static-target",
+        "target": 2214942314,
+        "transfer_pc": 2214942286
+      },
+      {
+        "end": 2214942314,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214611188,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942306,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214942310
+      },
+      {
+        "end": 2214942330,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214943974,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942322,
+        "status": "static-target",
+        "target": 2214943974,
+        "transfer_pc": 2214942326
+      },
+      {
+        "end": 2214942340,
+        "form": "c.bnez",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942338,
+        "status": "static-target",
+        "target": 2214942366,
+        "transfer_pc": 2214942338
+      },
+      {
+        "end": 2214942366,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214611188,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942358,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214942362
+      },
+      {
+        "end": 2214942374,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214943488,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942366,
+        "status": "static-target",
+        "target": 2214943488,
+        "transfer_pc": 2214942370
+      },
+      {
+        "end": 2214942382,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214943006,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942374,
+        "status": "static-target",
+        "target": 2214943006,
+        "transfer_pc": 2214942378
+      },
+      {
+        "end": 2214942390,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214943558,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942382,
+        "status": "static-target",
+        "target": 2214943558,
+        "transfer_pc": 2214942386
+      },
+      {
+        "end": 2214942402,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942400,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214942400
+      },
+      {
+        "end": 2214942744,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_l2_init",
+        "pre_mask_target": 2214611188,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942736,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214942740
+      },
+      {
+        "end": 2214942776,
+        "form": "auipc/jalr",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w18_l2_init",
+        "pre_mask_target": 2214944082,
+        "rd": 0,
+        "reason": null,
+        "rs1": 6,
+        "site": 2214942768,
+        "status": "static-target",
+        "target": 2214944082,
+        "transfer_pc": 2214942772
+      },
+      {
+        "end": 2214942930,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942926,
+        "status": "static-target",
+        "target": 2214942856,
+        "transfer_pc": 2214942926
+      },
+      {
+        "end": 2214942938,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214639912,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942930,
+        "status": "static-target",
+        "target": 2214639912,
+        "transfer_pc": 2214942934
+      },
+      {
+        "end": 2214942948,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214634340,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942940,
+        "status": "static-target",
+        "target": 2214634340,
+        "transfer_pc": 2214942944
+      },
+      {
+        "end": 2214942978,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214640302,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942970,
+        "status": "static-target",
+        "target": 2214640302,
+        "transfer_pc": 2214942974
+      },
+      {
+        "end": 2214942990,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214613504,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942982,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214942986
+      },
+      {
+        "end": 2214943006,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943004,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214943004
+      },
+      {
+        "end": 2214943038,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": 2214613504,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943030,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214943034
+      },
+      {
+        "end": 2214943104,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943100,
+        "status": "static-target",
+        "target": 2214943078,
+        "transfer_pc": 2214943100
+      },
+      {
+        "end": 2214943196,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": 2214605396,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943188,
+        "status": "static-target",
+        "target": 2214605396,
+        "transfer_pc": 2214943192
+      },
+      {
+        "end": 2214943256,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943254,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214943254
+      },
+      {
+        "end": 2214639922,
+        "form": "jal",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w19_b928",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214639918,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214639918
+      },
+      {
+        "end": 2214639950,
+        "form": "jal",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w19_b928",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214639946,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214639946
+      },
+      {
+        "end": 2214640312,
+        "form": "jal",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w19_baae",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214640308,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214640308
+      },
+      {
+        "end": 2214640336,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_baae",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214640332,
+        "status": "static-target",
+        "target": 2214640328,
+        "transfer_pc": 2214640332
+      },
+      {
+        "end": 2214640342,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w19_baae",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214640340,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214640340
+      },
+      {
+        "end": 2214943512,
+        "form": "c.jalr",
+        "kind": "indirect-call",
+        "locally_reachable": true,
+        "owner": "w19_id_ring_init",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": "register target",
+        "rs1": 14,
+        "site": 2214943510,
+        "status": "unresolved",
+        "target": null,
+        "transfer_pc": 2214943510
+      },
+      {
+        "end": 2214943536,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_id_ring_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943532,
+        "status": "static-target",
+        "target": 2214943524,
+        "transfer_pc": 2214943532
+      },
+      {
+        "end": 2214943558,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w19_id_ring_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943556,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214943556
+      },
+      {
+        "end": 2214943634,
+        "form": "c.jalr",
+        "kind": "indirect-call",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": "register target",
+        "rs1": 14,
+        "site": 2214943632,
+        "status": "unresolved",
+        "target": null,
+        "transfer_pc": 2214943632
+      },
+      {
+        "end": 2214943692,
+        "form": "c.bnez",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943690,
+        "status": "static-target",
+        "target": 2214943718,
+        "transfer_pc": 2214943690
+      },
+      {
+        "end": 2214943712,
+        "form": "c.jalr",
+        "kind": "indirect-call",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": "register target",
+        "rs1": 9,
+        "site": 2214943710,
+        "status": "unresolved",
+        "target": null,
+        "transfer_pc": 2214943710
+      },
+      {
+        "end": 2214943718,
+        "form": "c.beqz",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943716,
+        "status": "static-target",
+        "target": 2214943700,
+        "transfer_pc": 2214943716
+      },
+      {
+        "end": 2214943796,
+        "form": "c.jalr",
+        "kind": "indirect-call",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": "register target",
+        "rs1": 25,
+        "site": 2214943794,
+        "status": "unresolved",
+        "target": null,
+        "transfer_pc": 2214943794
+      },
+      {
+        "end": 2214943800,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943796,
+        "status": "static-target",
+        "target": 2214943862,
+        "transfer_pc": 2214943796
+      },
+      {
+        "end": 2214943860,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943856,
+        "status": "static-target",
+        "target": 2214943898,
+        "transfer_pc": 2214943856
+      },
+      {
+        "end": 2214943862,
+        "form": "c.j",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943860,
+        "status": "static-target",
+        "target": 2214943886,
+        "transfer_pc": 2214943860
+      },
+      {
+        "end": 2214943882,
+        "form": "c.jalr",
+        "kind": "indirect-call",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": "register target",
+        "rs1": 23,
+        "site": 2214943880,
+        "status": "unresolved",
+        "target": null,
+        "transfer_pc": 2214943880
+      },
+      {
+        "end": 2214943886,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943882,
+        "status": "static-target",
+        "target": 2214943898,
+        "transfer_pc": 2214943882
+      },
+      {
+        "end": 2214943898,
+        "form": "c.j",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943896,
+        "status": "static-target",
+        "target": 2214943786,
+        "transfer_pc": 2214943896
+      },
+      {
+        "end": 2214943930,
+        "form": "c.bnez",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943928,
+        "status": "static-target",
+        "target": 2214943762,
+        "transfer_pc": 2214943928
+      },
+      {
+        "end": 2214943974,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w19_rx_setup_9fc8",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943972,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214943972
+      },
+      {
+        "end": 2214943990,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943986,
+        "status": "static-target",
+        "target": 2214944070,
+        "transfer_pc": 2214943986
+      },
+      {
+        "end": 2214944010,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944006,
+        "status": "static-target",
+        "target": 2214944024,
+        "transfer_pc": 2214944006
+      },
+      {
+        "end": 2214944020,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944016,
+        "status": "static-target",
+        "target": 2214944070,
+        "transfer_pc": 2214944016
+      },
+      {
+        "end": 2214944024,
+        "form": "c.j",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944022,
+        "status": "static-target",
+        "target": 2214944028,
+        "transfer_pc": 2214944022
+      },
+      {
+        "end": 2214944028,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944024,
+        "status": "static-target",
+        "target": 2214944044,
+        "transfer_pc": 2214944024
+      },
+      {
+        "end": 2214944042,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944038,
+        "status": "static-target",
+        "target": 2214944024,
+        "transfer_pc": 2214944038
+      },
+      {
+        "end": 2214944044,
+        "form": "c.j",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944042,
+        "status": "static-target",
+        "target": 2214944010,
+        "transfer_pc": 2214944042
+      },
+      {
+        "end": 2214944048,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944044,
+        "status": "static-target",
+        "target": 2214944070,
+        "transfer_pc": 2214944044
+      },
+      {
+        "end": 2214944070,
+        "form": "c.jalr",
+        "kind": "indirect-call",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": "register target",
+        "rs1": 14,
+        "site": 2214944068,
+        "status": "unresolved",
+        "target": null,
+        "transfer_pc": 2214944068
+      },
+      {
+        "end": 2214944082,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w19_ring_lookup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214944080,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214944080
+      },
+      {
+        "end": 2214944088,
+        "form": "c.beqz",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944086,
+        "status": "static-target",
+        "target": 2214944124,
+        "transfer_pc": 2214944086
+      },
+      {
+        "end": 2214944094,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944090,
+        "status": "static-target",
+        "target": 2214944124,
+        "transfer_pc": 2214944090
+      },
+      {
+        "end": 2214944116,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944112,
+        "status": "static-target",
+        "target": 2214944106,
+        "transfer_pc": 2214944112
+      },
+      {
+        "end": 2214944124,
+        "form": "c.j",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944122,
+        "status": "static-target",
+        "target": 2214944126,
+        "transfer_pc": 2214944122
+      },
+      {
+        "end": 2214944132,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944128,
+        "status": "static-target",
+        "target": 2214944166,
+        "transfer_pc": 2214944128
+      },
+      {
+        "end": 2214944166,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944162,
+        "status": "static-target",
+        "target": 2214944150,
+        "transfer_pc": 2214944162
+      },
+      {
+        "end": 2214944168,
+        "form": "c.beqz",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944166,
+        "status": "static-target",
+        "target": 2214944182,
+        "transfer_pc": 2214944166
+      },
+      {
+        "end": 2214944182,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214944178,
+        "status": "static-target",
+        "target": 2214944172,
+        "transfer_pc": 2214944178
+      },
+      {
+        "end": 2214944184,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w19_memfill",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214944182,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214944182
+      }
+    ],
+    "code_base": 2214592512,
+    "gate": {
+      "pc": 2214650746,
+      "rd": 1,
+      "target": 2214883328
+    },
+    "hook": {
+      "pc": 2214650678,
+      "rd": 0,
+      "target": 2214942208
+    },
+    "indirect_targets": "not resolved",
+    "inherited_overlay_ranges": [
+      [
+        2214936636,
+        2214936944
+      ],
+      [
+        2214937088,
+        2214937446
+      ],
+      [
+        2214937600,
+        2214939254
+      ],
+      [
+        2214939392,
+        2214940288
+      ],
+      [
+        2214941184,
+        2214941644
+      ]
+    ],
+    "inherited_rx_fences": "protected by whole original CODE envelope; exact native fence PCs not asserted",
+    "input_sha256": {
+      "child_code": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e",
+      "child_raw_data": "8544957cbfb079b4e904a2dcfe7344cdf7f99b9fee62f0e817751752bf21adce",
+      "elf": "6a511447a4e549637dd60d74647c7d9067020f0e723692ca7b5902b8aa2a7e4a",
+      "parent_code": "27be42175bf845f0580f2897176a6b0712eed65ff91200ee1f42e5ec44ee701c",
+      "parent_raw_data": "3ce199e557fa135875b30ac5b0ad180ca5313b06dfbb0b09d3aa6f02e66cc6f2",
+      "selected_manifest": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54"
+    },
+    "linked_rx_fence_pcs": [],
+    "loader_views": {
+      "prior": {
+        "code_sha256": "27be42175bf845f0580f2897176a6b0712eed65ff91200ee1f42e5ec44ee701c",
+        "runtime_data_sha256": "ed315171418a8772860cd7d8008d70d8ed8dad32a707b2e8c710da14e0aa67cd"
+      },
+      "selected": {
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "runtime_data_sha256": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6"
+      },
+      "startup": {
+        "code_sha256": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e",
+        "runtime_data_sha256": "0c631a0e0fd7e348c67438cb6a9b48904cd559f4615eec1a6087321bced062d8"
+      }
+    },
+    "new_functions": [
+      {
+        "end": 2214943558,
+        "native": 2214634428,
+        "start": 2214943488,
+        "symbol": "w19_id_ring_init"
+      },
+      {
+        "end": 2214943974,
+        "native": 2214633416,
+        "start": 2214943558,
+        "symbol": "w19_rx_setup_9fc8"
+      },
+      {
+        "end": 2214944082,
+        "native": 2214656690,
+        "start": 2214943974,
+        "symbol": "w19_ring_lookup"
+      },
+      {
+        "end": 2214944184,
+        "native": 2214658986,
+        "start": 2214944082,
+        "symbol": "w19_memfill"
+      }
+    ],
+    "new_section": [
+      2214943488,
+      2214944184
+    ],
+    "original_body_comparison_envelope": [
+      2214592512,
+      2214942208
+    ],
+    "original_selected_route_sites": {
+      "allocator_entry": 2214613504,
+      "stats_site": 2214634394
+    },
+    "parent_transfers": [
+      {
+        "end": 2214942212,
+        "form": "jal",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_bridge",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942208,
+        "status": "static-target",
+        "target": 2214942224,
+        "transfer_pc": 2214942208
+      },
+      {
+        "end": 2214942224,
+        "form": "jal",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w17_bridge",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942220,
+        "status": "static-target",
+        "target": 2214650746,
+        "transfer_pc": 2214942220
+      },
+      {
+        "end": 2214942246,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214942720,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942238,
+        "status": "static-target",
+        "target": 2214942720,
+        "transfer_pc": 2214942242
+      },
+      {
+        "end": 2214942262,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214942776,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942254,
+        "status": "static-target",
+        "target": 2214942776,
+        "transfer_pc": 2214942258
+      },
+      {
+        "end": 2214942278,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214656690,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942270,
+        "status": "static-target",
+        "target": 2214656690,
+        "transfer_pc": 2214942274
+      },
+      {
+        "end": 2214942288,
+        "form": "c.bnez",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942286,
+        "status": "static-target",
+        "target": 2214942314,
+        "transfer_pc": 2214942286
+      },
+      {
+        "end": 2214942314,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214611188,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942306,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214942310
+      },
+      {
+        "end": 2214942330,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214656690,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942322,
+        "status": "static-target",
+        "target": 2214656690,
+        "transfer_pc": 2214942326
+      },
+      {
+        "end": 2214942340,
+        "form": "c.bnez",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942338,
+        "status": "static-target",
+        "target": 2214942366,
+        "transfer_pc": 2214942338
+      },
+      {
+        "end": 2214942366,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214611188,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942358,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214942362
+      },
+      {
+        "end": 2214942374,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214634428,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942366,
+        "status": "static-target",
+        "target": 2214634428,
+        "transfer_pc": 2214942370
+      },
+      {
+        "end": 2214942382,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214943006,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942374,
+        "status": "static-target",
+        "target": 2214943006,
+        "transfer_pc": 2214942378
+      },
+      {
+        "end": 2214942390,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": 2214633416,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942382,
+        "status": "static-target",
+        "target": 2214633416,
+        "transfer_pc": 2214942386
+      },
+      {
+        "end": 2214942402,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w17_setup",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942400,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214942400
+      },
+      {
+        "end": 2214942744,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_l2_init",
+        "pre_mask_target": 2214611188,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942736,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214942740
+      },
+      {
+        "end": 2214942776,
+        "form": "auipc/jalr",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w18_l2_init",
+        "pre_mask_target": 2214658986,
+        "rd": 0,
+        "reason": null,
+        "rs1": 6,
+        "site": 2214942768,
+        "status": "static-target",
+        "target": 2214658986,
+        "transfer_pc": 2214942772
+      },
+      {
+        "end": 2214942930,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214942926,
+        "status": "static-target",
+        "target": 2214942856,
+        "transfer_pc": 2214942926
+      },
+      {
+        "end": 2214942938,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214639912,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942930,
+        "status": "static-target",
+        "target": 2214639912,
+        "transfer_pc": 2214942934
+      },
+      {
+        "end": 2214942948,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214634340,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942940,
+        "status": "static-target",
+        "target": 2214634340,
+        "transfer_pc": 2214942944
+      },
+      {
+        "end": 2214942978,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214640302,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942970,
+        "status": "static-target",
+        "target": 2214640302,
+        "transfer_pc": 2214942974
+      },
+      {
+        "end": 2214942990,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": 2214613504,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214942982,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214942986
+      },
+      {
+        "end": 2214943006,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w18_tables_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943004,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214943004
+      },
+      {
+        "end": 2214943038,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": 2214613504,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943030,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214943034
+      },
+      {
+        "end": 2214943104,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214943100,
+        "status": "static-target",
+        "target": 2214943078,
+        "transfer_pc": 2214943100
+      },
+      {
+        "end": 2214943196,
+        "form": "auipc/jalr",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": 2214605396,
+        "rd": 1,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943188,
+        "status": "static-target",
+        "target": 2214605396,
+        "transfer_pc": 2214943192
+      },
+      {
+        "end": 2214943256,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w18_aux_init",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214943254,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214943254
+      },
+      {
+        "end": 2214639922,
+        "form": "jal",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w19_b928",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214639918,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214639918
+      },
+      {
+        "end": 2214639950,
+        "form": "jal",
+        "kind": "jump",
+        "locally_reachable": true,
+        "owner": "w19_b928",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214639946,
+        "status": "static-target",
+        "target": 2214611188,
+        "transfer_pc": 2214639946
+      },
+      {
+        "end": 2214640312,
+        "form": "jal",
+        "kind": "call",
+        "locally_reachable": true,
+        "owner": "w19_baae",
+        "pre_mask_target": null,
+        "rd": 1,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214640308,
+        "status": "static-target",
+        "target": 2214613504,
+        "transfer_pc": 2214640308
+      },
+      {
+        "end": 2214640336,
+        "form": "branch",
+        "kind": "branch",
+        "locally_reachable": true,
+        "owner": "w19_baae",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 0,
+        "site": 2214640332,
+        "status": "static-target",
+        "target": 2214640328,
+        "transfer_pc": 2214640332
+      },
+      {
+        "end": 2214640342,
+        "form": "c.jr",
+        "kind": "return",
+        "locally_reachable": true,
+        "owner": "w19_baae",
+        "pre_mask_target": null,
+        "rd": 0,
+        "reason": null,
+        "rs1": 1,
+        "site": 2214640340,
+        "status": "return-shape",
+        "target": null,
+        "transfer_pc": 2214640340
+      }
+    ],
+    "physical": false,
+    "previous_receipt_sha256": "e2f3f9a36d2329b7d907d366920a648b57908ee8e7b4dfe66fda4f2106298d9c",
+    "promotion": "not performed",
+    "proved_outgoing": {},
+    "raw_data_code_digest_offsets": [
+      25664,
+      25696
+    ],
+    "receipt_production_selected": false,
+    "receipt_sha256": "4dc9b2b9cc24e9d6e35dd2e0f511049621ce7df03281b5c4e58cddb56ddf0cc9",
+    "relocations": [
+      {
+        "auipc": 2214942270,
+        "base_register": 1,
+        "end": 2214942278,
+        "form": "auipc/jalr",
+        "jalr": 2214942274,
+        "kind": "call",
+        "link": 1,
+        "new": 2214943974,
+        "new_target": 2214943974,
+        "old": 2214656690,
+        "old_target": 2214656690,
+        "owner": "w17_setup",
+        "section": ".cold_prefix",
+        "site": 2214942270,
+        "symbol": "w19_ring_lookup",
+        "transfer_pc": 2214942274
+      },
+      {
+        "auipc": 2214942322,
+        "base_register": 1,
+        "end": 2214942330,
+        "form": "auipc/jalr",
+        "jalr": 2214942326,
+        "kind": "call",
+        "link": 1,
+        "new": 2214943974,
+        "new_target": 2214943974,
+        "old": 2214656690,
+        "old_target": 2214656690,
+        "owner": "w17_setup",
+        "section": ".cold_prefix",
+        "site": 2214942322,
+        "symbol": "w19_ring_lookup",
+        "transfer_pc": 2214942326
+      },
+      {
+        "auipc": 2214942366,
+        "base_register": 1,
+        "end": 2214942374,
+        "form": "auipc/jalr",
+        "jalr": 2214942370,
+        "kind": "call",
+        "link": 1,
+        "new": 2214943488,
+        "new_target": 2214943488,
+        "old": 2214634428,
+        "old_target": 2214634428,
+        "owner": "w17_setup",
+        "section": ".cold_prefix",
+        "site": 2214942366,
+        "symbol": "w19_id_ring_init",
+        "transfer_pc": 2214942370
+      },
+      {
+        "auipc": 2214942382,
+        "base_register": 1,
+        "end": 2214942390,
+        "form": "auipc/jalr",
+        "jalr": 2214942386,
+        "kind": "call",
+        "link": 1,
+        "new": 2214943558,
+        "new_target": 2214943558,
+        "old": 2214633416,
+        "old_target": 2214633416,
+        "owner": "w17_setup",
+        "section": ".cold_prefix",
+        "site": 2214942382,
+        "symbol": "w19_rx_setup_9fc8",
+        "transfer_pc": 2214942386
+      },
+      {
+        "auipc": 2214942768,
+        "base_register": 6,
+        "end": 2214942776,
+        "form": "auipc/jalr",
+        "jalr": 2214942772,
+        "kind": "jump",
+        "link": 0,
+        "new": 2214944082,
+        "new_target": 2214944082,
+        "old": 2214658986,
+        "old_target": 2214658986,
+        "owner": "w18_l2_init",
+        "section": ".cold_leaf",
+        "site": 2214942768,
+        "symbol": "w19_memfill",
+        "transfer_pc": 2214942772
+      }
+    ],
+    "reservation_gaps": [
+      [
+        2214942402,
+        2214942720
+      ],
+      [
+        2214943256,
+        2214943488
+      ],
+      [
+        2214944184,
+        2214944768
+      ]
+    ],
+    "reservations_checked": 120,
+    "runtime": "memory identity only",
+    "sections": {
+      ".checked_base": {
+        "bytes": 38,
+        "end": 2214639950,
+        "sha256": "b10dc830c76c42ec025c39d6cae8bae00190ec569ec04f0bc57f1973c24f5896",
+        "start": 2214639912
+      },
+      ".checked_slots": {
+        "bytes": 40,
+        "end": 2214640342,
+        "sha256": "04f08b9c2e841f1d73896264b4123ad0db80af5721f3658cca606a3719af7b75",
+        "start": 2214640302
+      },
+      ".cold_leaf": {
+        "bytes": 536,
+        "end": 2214943256,
+        "sha256": "2c1944ff35e1cb949e14d652d8eae8ef7b6bed2450cb367eb705739da3396df7",
+        "start": 2214942720
+      },
+      ".cold_prefix": {
+        "bytes": 194,
+        "end": 2214942402,
+        "sha256": "a04b1e6f8211b78859ec3c7c73b939deb8f1764bd9714b688c8f40d69b7866b3",
+        "start": 2214942208
+      },
+      ".rx_startup": {
+        "bytes": 696,
+        "end": 2214944184,
+        "sha256": "6ca652acf669a449bc662c125581f0944d63ce10df0ab4c44abd0da0240a2b62",
+        "start": 2214943488
+      }
+    },
+    "stationary_calls": [
+      {
+        "auipc": 2214942930,
+        "base_register": 1,
+        "end": 2214942938,
+        "form": "auipc/jalr",
+        "jalr": 2214942934,
+        "kind": "call",
+        "link": 1,
+        "new": 2214639912,
+        "new_target": 2214639912,
+        "old": 2214639912,
+        "old_target": 2214639912,
+        "owner": "w18_tables_init",
+        "section": ".cold_leaf",
+        "site": 2214942930,
+        "symbol": "w19_b928",
+        "transfer_pc": 2214942934
+      },
+      {
+        "auipc": 2214942970,
+        "base_register": 1,
+        "end": 2214942978,
+        "form": "auipc/jalr",
+        "jalr": 2214942974,
+        "kind": "call",
+        "link": 1,
+        "new": 2214640302,
+        "new_target": 2214640302,
+        "old": 2214640302,
+        "old_target": 2214640302,
+        "owner": "w18_tables_init",
+        "section": ".cold_leaf",
+        "site": 2214942970,
+        "symbol": "w19_baae",
+        "transfer_pc": 2214942974
+      }
+    ],
+    "unchanged_code_ranges": [
+      [
+        2214592512,
+        2214942270
+      ],
+      [
+        2214942278,
+        2214942322
+      ],
+      [
+        2214942330,
+        2214942366
+      ],
+      [
+        2214942374,
+        2214942382
+      ],
+      [
+        2214942390,
+        2214942768
+      ],
+      [
+        2214942776,
+        2214943488
+      ],
+      [
+        2214944184,
+        2215691756
+      ]
+    ],
+    "verdict": "final experimental static composition verified"
+  },
+  "rejected": "3015d684da0e53888eb2fda6ab8da7a2a8964abb13ed695e42a2ef6b23f0f463",
+  "wrong_inputs": [
+    "elf",
+    "child_code",
+    "receipt",
+    "child_raw_data",
+    "parent_raw_data"
+  ]
+}

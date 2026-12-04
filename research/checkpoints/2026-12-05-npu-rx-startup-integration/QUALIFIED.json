@@ -1,0 +1,65 @@
+{
+  "01-rx-id-allocator": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w19_rx_id_pop_4c16": 144
+        },
+        "object_sha256": "fbffb2a424af387ee0549076726fdc33b77faded90c9c5c8bb3c43b71b2df41b"
+      }
+    }
+  },
+  "02-aux-recycle": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w19_aux_recycle_4d0e": 118,
+          "w19_aux_recycle_b074": 54
+        },
+        "object_sha256": "a9ddae7a4e75fcfb6fcf723d3d4d196da0c70a4755138e20b2e9278f507e42b9"
+      }
+    }
+  },
+  "03-six-call-audit": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "04-reset-ownership": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "05-stop-transaction": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "06-host-ingress-owner": {
+    "skipped": 0,
+    "tests": 6
+  },
+  "07-ppe-ingress-route": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "08-retail-vs-control": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "09-aux-native-replay": {
+    "skipped": 0,
+    "tests": 8
+  },
+  "10-selected-stats": {
+    "skipped": 0,
+    "tests": 8
+  },
+  "11-registration-machine": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "12-composition-failures": {
+    "skipped": 0,
+    "tests": 8
+  }
+}

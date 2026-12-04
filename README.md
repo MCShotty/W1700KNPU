@@ -2,9 +2,9 @@
 
 ## Current Source: OpenWrt r38728
 
-The [next twelve startup workers](research/checkpoints/2026-12-05-npu-startup-workers/REPORT.md) independently exercised the real ID/descriptor and two-ring RX setup paths. Their new source candidates are not yet linked into the firmware pair below.
+The [integrated startup pair](research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) now executes four reconstructed C routines and two byte-identical in-place callers after checked-loader publication. The emulated reset issued 2,048 real RX IDs in order. An earlier draft passed the loader but chose the wrong allocator path.
 
-The latest [cold-start firmware reconstruction](research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) executed three new C initializers under the checked loader and reached the unchanged admission gate. [The host-ring and gate investigation](research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md) separates valid r7 ring programming from actual generation release. Neither experiment changes the shipping selection.
+The [STOP ownership investigation](research/checkpoints/2026-12-05-npu-ingress-workers/REPORT.md) separates the observed software close from legacy radio controls and external retirement. Both the [earlier cold initializers](research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) and the integrated RX pair reach the unchanged gate. Neither changes the shipping selection.
 
 **r38728-merged-3e2654d3e6-tx7**, Linux **6.18.64**, mt76 **r7**.
 The [selected NPU RX fix](research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)

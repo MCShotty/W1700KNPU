@@ -1,0 +1,801 @@
+{
+  "mode": "final",
+  "physical": false,
+  "production_selected": false,
+  "schema": "w20-reset-final",
+  "scope": "loaded-rv32-reset-observation/no-manual-release",
+  "views": {
+    "prior": {
+      "clear_words": 65536,
+      "closed_samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "coordinator": {
+        "discovered": true,
+        "hart": 0,
+        "identity_sha256": "63c29b9a12a4f16ab589f71220e622a1395c3830109177f19b025b29dda4ceba",
+        "plan_sha256": "051e7669bf75a33ea870d5b769296409e032a30b4ee3673ed6a3bf2675e2364f",
+        "queried": true,
+        "reset_pc": "0x8400420a",
+        "version_after_discover": 1111
+      },
+      "descriptor_event_count": 8192,
+      "descriptor_events_sha256": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "events": "632537db6d9a9530274626b4f69efdc7593fa16a04cb5cc8c4f72d9598dcba43",
+      "footprint": {
+        "allocation_failures": 0,
+        "id_table": {
+          "bytes": 16384,
+          "entries": 8192,
+          "start": "0x3e8a9c70"
+        },
+        "l2_sha256": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+        "native_tx_count_register": "0x400",
+        "register_seed": "0x0",
+        "rx_descriptors": {
+          "entries": 2048,
+          "start": "0x3e880000",
+          "stride": 32
+        },
+        "tx_descriptors": {
+          "entries_per_ring": 1024,
+          "rings": 2,
+          "start": "0x3e891000",
+          "stride": 32
+        },
+        "tx_packet_pointers": {
+          "backing_packet_memory_accessed": false,
+          "first": "0x8cc00000",
+          "last_end": "0x8d000000",
+          "reservation_end": "0x90c00000",
+          "valid_entries": 2048
+        },
+        "whole_l2_compared_bytes": 262144
+      },
+      "gate": [
+        {
+          "label": "public",
+          "pc": 2214650672,
+          "ra": 2214592884,
+          "sp": 2214731216
+        },
+        {
+          "label": "gate_call",
+          "pc": 2214650746,
+          "ra": 2214942212,
+          "sp": 2214731200
+        },
+        {
+          "label": "gate",
+          "pc": 2214883328,
+          "ra": 2214650750,
+          "sp": 2214731200
+        }
+      ],
+      "getters": [
+        {
+          "decisions": [
+            {
+              "a0": 1,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 1,
+              "caller_arg": 2214639922,
+              "pc": 2214913216,
+              "route": "checked"
+            }
+          ],
+          "id": 1,
+          "owner": "anchors",
+          "ra": 2214639922,
+          "returned": 1048670240,
+          "sp": 2214731152
+        },
+        {
+          "decisions": [
+            {
+              "a0": 11,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 11,
+              "caller_arg": 2214634358,
+              "pc": 2214913216,
+              "route": "checked"
+            }
+          ],
+          "id": 11,
+          "owner": null,
+          "ra": 2214634358,
+          "returned": 1048973408,
+          "sp": 2214731152
+        },
+        {
+          "decisions": [
+            {
+              "a0": 25,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 25,
+              "caller_arg": 2214640312,
+              "pc": 2214913216,
+              "route": "checked"
+            }
+          ],
+          "id": 25,
+          "owner": "strided",
+          "ra": 2214640312,
+          "returned": 2214985728,
+          "sp": 2214731152
+        },
+        {
+          "decisions": [
+            {
+              "a0": 265,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 265,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 265,
+          "owner": null,
+          "ra": 2214942990,
+          "returned": 1049347184,
+          "sp": 2214731168
+        },
+        {
+          "decisions": [
+            {
+              "a0": 262,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 262,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 262,
+          "owner": "ids",
+          "ra": 2214634440,
+          "returned": 1049271408,
+          "sp": 2214731168
+        },
+        {
+          "decisions": [
+            {
+              "a0": 385,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 385,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 385,
+          "owner": null,
+          "ra": 2214943038,
+          "returned": 1049100288,
+          "sp": 2214731168
+        },
+        {
+          "decisions": [
+            {
+              "a0": 386,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 386,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 386,
+          "owner": "rx",
+          "ra": 2214633470,
+          "returned": 1049169920,
+          "sp": 2214731120
+        }
+      ],
+      "ids_constructed": 8192,
+      "observer_writes": false,
+      "owner": "prior",
+      "physical": false,
+      "popped_ids_sha256": "cc76b029564c7257d6c27e130546ac40603f1e3ae5efc1106b2656294f599ec5",
+      "pops": 2048,
+      "post_clear": {
+        "resume": 2214942776,
+        "stop": 2214942776
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "27be42175bf845f0580f2897176a6b0712eed65ff91200ee1f42e5ec44ee701c"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "ed315171418a8772860cd7d8008d70d8ed8dad32a707b2e8c710da14e0aa67cd"
+        }
+      },
+      "publication": [
+        [
+          1024,
+          531958024,
+          4,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          4,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          4,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          4,
+          0
+        ]
+      ],
+      "source_calls": [
+        {
+          "args": [
+            1049100288,
+            0,
+            262144
+          ],
+          "pc": 2214658986,
+          "ra": 2214942246,
+          "returned": 1049100288,
+          "role": "fill",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214639912,
+          "ra": 2214942938,
+          "returned": 0,
+          "role": "anchors",
+          "sp": 2214731168
+        },
+        {
+          "args": [],
+          "pc": 2214640302,
+          "ra": 2214942978,
+          "returned": 2215018496,
+          "role": "strided",
+          "sp": 2214731168
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            3
+          ],
+          "pc": 2214656690,
+          "ra": 2214942278,
+          "returned": 1048694848,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            4
+          ],
+          "pc": 2214656690,
+          "ra": 2214942330,
+          "returned": 1048825952,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214634428,
+          "ra": 2214942374,
+          "returned": 1049287792,
+          "role": "ids",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214633416,
+          "ra": 2214942390,
+          "returned": 0,
+          "role": "rx",
+          "sp": 2214731184
+        }
+      ],
+      "stats": [
+        {
+          "a0": 2,
+          "label": "mode",
+          "pc": 2214634340,
+          "ra": 2214942948
+        }
+      ]
+    },
+    "startup": {
+      "clear_words": 65536,
+      "closed_samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "coordinator": {
+        "discovered": true,
+        "hart": 0,
+        "identity_sha256": "63c29b9a12a4f16ab589f71220e622a1395c3830109177f19b025b29dda4ceba",
+        "plan_sha256": "051e7669bf75a33ea870d5b769296409e032a30b4ee3673ed6a3bf2675e2364f",
+        "queried": true,
+        "reset_pc": "0x8400420a",
+        "version_after_discover": 1111
+      },
+      "descriptor_event_count": 8192,
+      "descriptor_events_sha256": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "events": "632537db6d9a9530274626b4f69efdc7593fa16a04cb5cc8c4f72d9598dcba43",
+      "footprint": {
+        "allocation_failures": 0,
+        "id_table": {
+          "bytes": 16384,
+          "entries": 8192,
+          "start": "0x3e8a9c70"
+        },
+        "l2_sha256": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+        "native_tx_count_register": "0x400",
+        "register_seed": "0x0",
+        "rx_descriptors": {
+          "entries": 2048,
+          "start": "0x3e880000",
+          "stride": 32
+        },
+        "tx_descriptors": {
+          "entries_per_ring": 1024,
+          "rings": 2,
+          "start": "0x3e891000",
+          "stride": 32
+        },
+        "tx_packet_pointers": {
+          "backing_packet_memory_accessed": false,
+          "first": "0x8cc00000",
+          "last_end": "0x8d000000",
+          "reservation_end": "0x90c00000",
+          "valid_entries": 2048
+        },
+        "whole_l2_compared_bytes": 262144
+      },
+      "gate": [
+        {
+          "label": "public",
+          "pc": 2214650672,
+          "ra": 2214592884,
+          "sp": 2214731216
+        },
+        {
+          "label": "gate_call",
+          "pc": 2214650746,
+          "ra": 2214942212,
+          "sp": 2214731200
+        },
+        {
+          "label": "gate",
+          "pc": 2214883328,
+          "ra": 2214650750,
+          "sp": 2214731200
+        }
+      ],
+      "getters": [
+        {
+          "decisions": [
+            {
+              "a0": 1,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 1,
+              "caller_arg": 2214639922,
+              "pc": 2214913216,
+              "route": "checked"
+            }
+          ],
+          "id": 1,
+          "owner": "anchors",
+          "ra": 2214639922,
+          "returned": 1048670240,
+          "sp": 2214731152
+        },
+        {
+          "decisions": [
+            {
+              "a0": 11,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 11,
+              "caller_arg": 2214634358,
+              "pc": 2214913216,
+              "route": "checked"
+            }
+          ],
+          "id": 11,
+          "owner": null,
+          "ra": 2214634358,
+          "returned": 1048973408,
+          "sp": 2214731152
+        },
+        {
+          "decisions": [
+            {
+              "a0": 25,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 25,
+              "caller_arg": 2214640312,
+              "pc": 2214913216,
+              "route": "checked"
+            }
+          ],
+          "id": 25,
+          "owner": "strided",
+          "ra": 2214640312,
+          "returned": 2214985728,
+          "sp": 2214731152
+        },
+        {
+          "decisions": [
+            {
+              "a0": 265,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 265,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 265,
+          "owner": null,
+          "ra": 2214942990,
+          "returned": 1049347184,
+          "sp": 2214731168
+        },
+        {
+          "decisions": [
+            {
+              "a0": 262,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 262,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 262,
+          "owner": "ids",
+          "ra": 2214943512,
+          "returned": 1049271408,
+          "sp": 2214731168
+        },
+        {
+          "decisions": [
+            {
+              "a0": 385,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 385,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 385,
+          "owner": null,
+          "ra": 2214943038,
+          "returned": 1049100288,
+          "sp": 2214731168
+        },
+        {
+          "decisions": [
+            {
+              "a0": 386,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 386,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 386,
+          "owner": "rx",
+          "ra": 2214943634,
+          "returned": 1049169920,
+          "sp": 2214731104
+        }
+      ],
+      "ids_constructed": 8192,
+      "observer_writes": false,
+      "owner": "startup",
+      "physical": false,
+      "popped_ids_sha256": "cc76b029564c7257d6c27e130546ac40603f1e3ae5efc1106b2656294f599ec5",
+      "pops": 2048,
+      "post_clear": {
+        "resume": 2214942776,
+        "stop": 2214942776
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "0c631a0e0fd7e348c67438cb6a9b48904cd559f4615eec1a6087321bced062d8"
+        }
+      },
+      "publication": [
+        [
+          1024,
+          531958024,
+          4,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          4,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          4,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          4,
+          0
+        ]
+      ],
+      "source_calls": [
+        {
+          "args": [
+            1049100288,
+            0,
+            262144
+          ],
+          "pc": 2214944082,
+          "ra": 2214942246,
+          "returned": 1049100288,
+          "role": "fill",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214639912,
+          "ra": 2214942938,
+          "returned": 0,
+          "role": "anchors",
+          "sp": 2214731168
+        },
+        {
+          "args": [],
+          "pc": 2214640302,
+          "ra": 2214942978,
+          "returned": 2215018496,
+          "role": "strided",
+          "sp": 2214731168
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            3
+          ],
+          "pc": 2214943974,
+          "ra": 2214942278,
+          "returned": 1048694848,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            4
+          ],
+          "pc": 2214943974,
+          "ra": 2214942330,
+          "returned": 1048825952,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214943488,
+          "ra": 2214942374,
+          "returned": 1049287792,
+          "role": "ids",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214943558,
+          "ra": 2214942390,
+          "returned": 0,
+          "role": "rx",
+          "sp": 2214731184
+        }
+      ],
+      "stats": [
+        {
+          "a0": 2,
+          "label": "mode",
+          "pc": 2214634340,
+          "ra": 2214942948
+        }
+      ]
+    }
+  }
+}

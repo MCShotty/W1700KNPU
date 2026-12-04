@@ -1,0 +1,32 @@
+{
+  "boot": "c7a00b5adc5500a5996af9d097dfccf6bd1cae1e5ed9e77a2be5a558bfb37301",
+  "elf": "6a511447a4e549637dd60d74647c7d9067020f0e723692ca7b5902b8aa2a7e4a",
+  "procedures": {
+    "w19_b928": {
+      "assembly": "820f6e02e6ea60463df870b9da05783f44d09d39a4b32202ef641f24152f12c5",
+      "bytes": 38,
+      "checked_return": 2214639922,
+      "dossier": "ev_55d2ff85189e0e7716b246ace00758200f5e48c2cbc73f68ce4ce573d88a6657",
+      "getter_jal": 2214639918,
+      "pc": 2214639912,
+      "pseudocode": "8f0d08a24a19f8bfdb9f29890178f73d463aeb945239aa562777283daa486f5a"
+    },
+    "w19_baae": {
+      "assembly": "36d4aa3453ac444fcda10ce7d573abe89c4bcb0c96db71be419dd5bde4437f68",
+      "bytes": 40,
+      "checked_return": 2214640312,
+      "dossier": "ev_8a507bc1bb948656a9f6569d39cd9c151a32f7c6f042007eb45cc74e1ae1052f",
+      "getter_jal": 2214640308,
+      "pc": 2214640302,
+      "pseudocode": "d78885d728b6b44c7073644ff9d4f4a1a685a58b9ebbc402a1990d22196860c5"
+    },
+    "w19_rx_setup_9fc8": {
+      "assembly": "1d7ac69a2404fafb4b589b202b143deb0910334b30feb07411559dba4ae1a76d",
+      "bytes": 416,
+      "dossier": "ev_93aeb6a09f334f734e42e285bc496e298a8fb7b0b1978266d6e127aa31a8d89e",
+      "pc": 2214943558,
+      "pseudocode": "c113b7195621b409a81fb4afb93dca228fcd9eeb3893c9c45c75967adc090b64"
+    }
+  },
+  "scope": "Static linked code; independent guarded reset trace; no device"
+}

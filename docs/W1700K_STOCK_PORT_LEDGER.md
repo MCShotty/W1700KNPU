@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - RX Startup Caller Identity And STOP Ownership
+
+The [experimental firmware pair](../research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) integrates four RX startup C routines (696 new bytes) and two checked allocator callers (38 and 40 bytes of byte-identical in-place assembly). A genuine reset exposed why the loader-valid 808-byte draft was wrong: moving ID 1's caller changed the dispatcher decision. The corrected pair preserved the natural return addresses, passed two checked loads, and refused five bad pairs before copy or I/O. Fresh parent/child reset compared the full 256 KiB L2 result, 8,192 initialized IDs, 2,048 popped IDs, both ring publications and the closed eight-hart gate. Both selected RX fences survive; neither the firmware selection nor its source lock changed.
+
+The [new STOP capture and native control probes](../research/checkpoints/2026-12-05-npu-ingress-workers/REPORT.md) distinguish the measured software close on exchange 9, the isolated legacy SET 4 flag stores and selector 6's buffer-reset wait. The first ten replies matched the previous 339-exchange capture. The observed STOP returned epoch 1 without an engine completion. Three-image PPE execution, host-side joins, and bounded radio-side polls do not allow pending TX reuse. Two direct API cohorts delivered 24 distinct roles, independently qualified with 168 Python tests and eight hosted C/RV32 builds. The external stop-generation witness, full FIT, physical boot/IRQ/TXFREE and real client validation remain open.
+
 ## 2026-12-05 - Cold Initialization And Host Ring Ownership
 
 The [new setup prefix](../research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md) retained the actual selected gate at `0x8400e37a`. The experimental [three-function pair](../research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) then relinked only the calls for L2 initialization, the sixteen-row queue table and the 2,048-slot auxiliary ring. The matched pair rebuilt and passed the actual loader; all five cross/mutation controls failed before publication. On real RV32 reset execution the coordinator ran the full 256 KiB clear, registered the auxiliary handler, entered the unchanged gate and all eight harts parked. Experimental CODE `27be4217`, not selected for production.

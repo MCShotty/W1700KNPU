@@ -1,0 +1,150 @@
+{
+  "mode": "draft",
+  "physical": false,
+  "production_selected": false,
+  "schema": "w20-reset-draft",
+  "scope": "loaded-rv32-reset-observation/no-manual-release",
+  "views": {
+    "prior": {
+      "calls": [
+        {
+          "args": [
+            1049100288,
+            0,
+            262144
+          ],
+          "pc": 2214658986,
+          "ra": 2214942246,
+          "returned": 1049100288,
+          "role": "fill",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214639912,
+          "ra": 2214942938,
+          "role": "anchors",
+          "sp": 2214731168
+        }
+      ],
+      "cut": {
+        "actual_route": "checked",
+        "id": 1,
+        "pc": 2214913216,
+        "ra": 2214639922
+      },
+      "gate": [
+        {
+          "label": "public",
+          "pc": 2214650672,
+          "ra": 2214592884,
+          "sp": 2214731216
+        }
+      ],
+      "getters": [
+        {
+          "decisions": [
+            {
+              "a0": 1,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 1,
+              "caller_arg": 2214639922,
+              "pc": 2214913216,
+              "route": "checked"
+            }
+          ],
+          "id": 1,
+          "owner": "anchors",
+          "ra": 2214639922,
+          "sp": 2214731152
+        }
+      ],
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "27be42175bf845f0580f2897176a6b0712eed65ff91200ee1f42e5ec44ee701c"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "ed315171418a8772860cd7d8008d70d8ed8dad32a707b2e8c710da14e0aa67cd"
+        }
+      },
+      "source": "prior"
+    },
+    "startup": {
+      "calls": [
+        {
+          "args": [
+            1049100288,
+            0,
+            262144
+          ],
+          "pc": 2214944194,
+          "ra": 2214942246,
+          "returned": 1049100288,
+          "role": "fill",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214944082,
+          "ra": 2214942938,
+          "role": "anchors",
+          "sp": 2214731168
+        }
+      ],
+      "cut": {
+        "actual_route": "fallback",
+        "id": 1,
+        "pc": 2214613508,
+        "ra": 2214944106
+      },
+      "gate": [
+        {
+          "label": "public",
+          "pc": 2214650672,
+          "ra": 2214592884,
+          "sp": 2214731216
+        }
+      ],
+      "getters": [
+        {
+          "decisions": [
+            {
+              "a0": 1,
+              "pc": 2214914564,
+              "route": "dispatch"
+            },
+            {
+              "a0": 1,
+              "pc": 2214613508,
+              "route": "fallback"
+            }
+          ],
+          "id": 1,
+          "owner": "anchors",
+          "ra": 2214944106,
+          "sp": 2214731152
+        }
+      ],
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "196a123fd30e105d0a56ddccedf2a56b03ba380cfc16cdc52d6dced4988913c6"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "8d163b78c1bbe3316eb051041f2b5fd454c20cdf07c5a7551b69a5c25e871e3e"
+        }
+      },
+      "source": "startup"
+    }
+  }
+}

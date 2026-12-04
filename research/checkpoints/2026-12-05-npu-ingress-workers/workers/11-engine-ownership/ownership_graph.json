@@ -1,0 +1,188 @@
+{
+  "schema": "w1700k.offline.engine-ownership/1",
+  "scope": "Edges name ownership obligations, not asserted physical wiring or a complete producer inventory. A role is not proof that its selected-platform implementation was observed. Measurements below are targets for a later approved passive capture; this proposal only reads receipts.",
+  "decision": {
+    "platform_retirement_proven": false,
+    "reclaimable_proven": false,
+    "pending_tx_owner": "retain",
+    "rule": "Require containment of new submissions and positive retirement of already accepted work from the same actor, build, instance, queues and cut, including final DMA/publication visibility. Do not promote a software or historical proxy. Cold init also requires independent containment of previous users (s8)."
+  },
+  "sources": {
+    "s1": "research/checkpoints/2026-12-05-npu-ingress-workers/INTERFACES.md",
+    "s2": "research/checkpoints/2026-12-04-npu-cold-admission/CONTROL_EDGES.json",
+    "s3": "research/checkpoints/2026-12-04-npu-cold-admission/DRAIN_READS.json",
+    "s4": "research/checkpoints/2026-12-04-npu-cold-admission/OWNERSHIP.json",
+    "s5": "research/checkpoints/2026-11-18-npu-pci-stop-status/EVIDENCE.json",
+    "s6": "research/checkpoints/2026-11-18-npu-ppe-stop/EVIDENCE.json",
+    "s7": "research/checkpoints/2026-12-04-tx7-joint-irq/JOINT.json",
+    "s8": "firmware/npu/barrier.h"
+  },
+  "identity": {
+    "selected": {
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "pair": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+      "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "loader": "bf700bcb07f9d4646439cef5aa1cf38c9a8fc01bb3eaca98a2f06ce83dde2231",
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105"
+    },
+    "cold_predicate": {
+      "linked_base": "e1803e859c0975076aca6a790b013dae0c6ed9a7ff959aa14c408a262bb890ac",
+      "owner": "ce7fe3dc3996ffb359b8cd4628f77d58efb755238f225b347f05c879d8fb3740",
+      "wire_report": "58f45cca4c54a6f2ee7fa60d2292015fd02fa1ccfc635efad2513222be69cca6"
+    },
+    "adapter_map": {
+      "geometry": "92ab8103bf02cb07788a5c52a38edf078cf371b5cef085cfa5d358af21f8c993",
+      "host_window": "7febe75d89030fe5f0aeb9755830058e478a58609becec07c12a156fb500a15e"
+    },
+    "history": {
+      "nov_pci_module": "cb1d9f0f4e0f1187f17b5a722c007e1d5b14c0ec6e2e4669e200e8f52d98429b",
+      "nov_ppe_q9_code": "e6bc914ccc087e963a431279fc5759006e7449183da63b97a4c4f9770ae6e525",
+      "joint_predecessor": "f2225f0dfcd6369f5b4e732742897db7d0cad497e55c7ee66d1d8a7d6bc2e446",
+      "tx6p2_wire": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+    },
+    "binding": "s2 selected CODE and manifest match the s7 selected CODE and pair and s7 raw bundle. s3 and s4 keep their own receipt identities. Matching queue identifiers, wire transcript, reply values, addresses or numeric epochs are not a common live owner/generation. s5 'current' is local to the November receipt; s6 explicitly does not establish the newly linked candidate's identity."
+  },
+  "observations": {
+    "offline_scope": {"source": "s1", "lines": [[3,5]], "kind": "scope", "fact": "Host CPU admission and external ingress retirement are distinct; no hardware execution here."},
+    "control_edges": {"source": "s2", "lines": [[8,13],[14,70],[170,221]], "kind": "selected_static_scan", "fact": "Direct matches include STOP from admission_close/control, control from the dispatch gate, and poll from admission_idle/cold-ring gate; no listed direct sites for retire_irq, record_drain, prepare, release or arm. Scan covers the listed/selected direct transfer forms only; no exclusion of indirect paths, arbitrary writes or hardware actors."},
+    "cold_status": {"source": "s3", "lines": [[422,525]], "kind": "software_control_snapshot", "fact": "DISCOVER/BIND/STOP show epoch 1, parked=0; STATUS shows parked=255, drain/armed/released/ready=0. Hardware false, no mutator called, no writable shared barrier in predicate run. Serial is not an engine generation."},
+    "cold_reads": {"source": "s3", "lines": [[3,59],[60,219],[222,420],[512,525]], "kind": "compiled_predicates_on_copied_owner_words", "fact": "first-discovery returns 0/0 at parked.0=0. first-status and terminal at epoch 1 recheck fault/request/released after eight parked slots, workers_parked=1 and reclaimable=0 at the first drain word INGRESS=0 (PC 2214855382). Stale argument 2 versus request 1 fails both before reading slots or domains. Zero INGRESS is not a physical occupancy sample; later domain words were not reached."},
+    "r7_geometry": {"source": "s4", "lines": [[2,46]], "kind": "hosted_writes_and_separate_geometry", "fact": "301-wire host run: TX0 after 12, RX0/RX1 after 23, TX1 after 301. Valid r7 geometry separately checked on recorded words, retail TX1 count 1024; arm_return=285215860 on all four. The queue/DMA/register mapping is not an idle, ownership-return or barrier-arm acknowledgement."},
+    "pci_stock": {"source": "s5", "lines": [[16,57]], "kind": "historical_static_host", "fact": "Started bit cleared before dispatch; callback result unchecked; PCI traffic-stop slot .data+0x138 has no relocation and returns -95. Stock PDMA implementation polls PCI BAR 0xd7044 mask 1 at most 101 busy samples; idle return 0 can also occur with missing accessor. Timeout returns 1 and still shuts down interrupts. No live bus/DMA data."},
+    "pci_nov_module": {"source": "s5", "lines": [[2,17]], "kind": "historical_static_host", "fact": "Pinned November module shows enable idle poll, cleanup disable then release, and reset sleep then TX cleanup call sites. These are ordered instructions, not observed stop acknowledgement or DMA retirement."},
+    "ppe_deinit": {"source": "s6", "lines": [[2,64],[101,103]], "kind": "historical_static_firmware", "fact": "Operation [5,1,2], initial slot 0x3e900134, handler 0x84005eae -> 0x84008c94 -> {0x840075d6,0x84007c08}; reply constant 1. No board execution or physical tunnel drain proof."},
+    "ppe_qdma_host": {"source": "s6", "lines": [[91,103]], "kind": "historical_static_host", "fact": "Host discards PPE result. QDMA busy mask 0xa and timeout path still reaches TX cleanup. Physical PPE/QDMA results unproven, same-as-newly-linked candidate unproven."},
+    "joint_identity": {"source": "s7", "lines": [[81,179],[308,319],[1740,1746],[1827,1827]], "kind": "selected_guest_identity", "fact": "joint7-b pinned raw reset, no prefix or post-load ELF injection, same selected CODE/pair as s2. Prior comparison has equal wire and four equal queue returns, but distinct constructors and normalized lock/manifest. No current radio-ready, device IRQ, physical drain or guest hardware timing."},
+    "joint_cpu_cut": {"source": "s7", "lines": [[180,306]], "kind": "selected_guest_differential", "fact": "Same wire 339 queue call and pending owner at first-doorbell cut 532. Active producer 0->1 with provider write [3199160,1]; stopped admission -108, stop -95, queue return still 0, producer stays 0, no provider kick, consumer 0, owner not retired. This is a CPU publication cut, not an assertion of no enqueue."},
+    "joint_pending_tx": {"source": "s7", "lines": [[1700,1742]], "kind": "selected_guest_pending_owner", "fact": "96-byte packet, token 8192, one Linux token, producer 1 / consumer 0; provider_index_register field 3199152 is distinct from the first-doorbell write address. No physical TX/drain, completion, TXFREE or packet retirement."},
+    "joint_hold": {"source": "s7", "lines": [[321,421],[671,771],[1485,1546],[1597,1623]], "kind": "selected_guest_dma_poll", "fact": "Guest mt7996_dma_hold_npu writes at offsets 868872 and 885256 with modeled reads. Busy: 101 reads/waits and -110; forced: one read and -95. L1 includes host RRO close/join but -22. All retain the pending owner with consumer=0, no TXFREE, drain, ready or release."},
+    "joint_irq": {"source": "s7", "lines": [[948,1053],[1157,1289],[1291,1409]], "kind": "selected_guest_irq_schedule", "fact": "IRQ 70/71 join windows with disjoint frames at cuts 80/412. Held1 runs the modeled late poll/rearm path without provider/BAR writes. Separate IRQ mode: CPU/source-mask handling, W1C at 3199024 and injected reassertion 65536. Mask/ack plus local join does not prove the physical source stopped publishing."},
+    "joint_rro": {"source": "s7", "lines": [[1485,1546],[1597,1613],[1747,1781]], "kind": "selected_guest_host_service", "fact": "Local L1 joins with queue stop, work, NAPI and grace operations. Host RRO queues zero in the recorded call, not a radio buffer occupancy observation."},
+    "joint_status": {"source": "s7", "lines": [[484,494],[1279,1289],[1686,1696]], "kind": "software_control_snapshot", "fact": "Second STATUS wire 341, sequence 335, generation 1, parked=255, drained/armed/released/ready=0. The generation is software control state, not hardware completion identity."},
+    "barrier_contract": {"source": "s8", "lines": [[6,15],[24,51]], "kind": "source_interface", "fact": "Eight hart slots, five distinct drain domains. Serialized coordinator owns control/domain words; each hart owns its parked/ready slots. Any owner can latch fault; independent containment required for cold init. The interface is not proof that a platform actor wrote a drain."}
+  },
+  "generations": {
+    "cold_request": {"observable": true, "space": "s3 software request/epoch and hart parked values", "sample": 1},
+    "joint_control": {"observable": true, "space": "s7 software STATUS generation", "sample": 1},
+    "rule": "These are per-receipt software namespaces, not a cross-run join key. A platform generation is not observable on any edge here. A future proof needs a matching owner-generated epoch or a demonstrated equivalent cut keyed by selected build, boot/reset, instance and non-aliased queue/descriptor phase. A seq, address, token or single ring index is not that key."
+  },
+  "nodes": {
+    "host_cpu": "Linux mt76/mt7996 upstream submitting, kicking, refill/RRO/work contexts",
+    "external_mac": "Radio-side MAC/firmware receive and reorder producers; selected stop actor not pinned by a live trace",
+    "external_wfdma": "External Wi-Fi PCI DMA engine(s), not EN7581 host adapter or EN7581 QDMA",
+    "en7581_adapter": "EN7581-side provider/host ring adapter role; its physical retire interface is not identified",
+    "ppe": "EN7581 PPE and tunnel-path owner",
+    "qdma": "EN7581 QDMA descriptor/DMA owner, distinct from PPE pipeline",
+    "rv32": "Eight RV32 firmware worker harts, one slot owner per hart",
+    "host_irq": "Host mt76 IRQ 70/71 handler and deferred poll contexts",
+    "irq_publisher_unknown": "Actual device/provider-side publishers of IRQ causes; producer set not bound by the receipt",
+    "copy_owner_unknown": "Actor able to finish COPY transfers; no positive ownership binding in these receipts",
+    "adapter_rings": "Host-visible RX0/RX1/TX0/TX1 descriptor queues and dependent mappings",
+    "ingress_boundary": "Work or frames that can still arrive at the NPU-side ingress boundary",
+    "wifi_mappings": "Wi-Fi DMA-visible resources and associated pending TX ownership",
+    "tunnel_work": "PPE pipeline/tunnel outstanding work and destinations",
+    "qdma_mappings": "QDMA rings and retained buffers/mappings",
+    "barrier_slots": "Coordinator-observed shared per-hart park/ready slots",
+    "copy_mappings": "Buffers still reachable by outstanding copy transfers"
+  },
+  "edges": {
+    "cpu_admission": {
+      "owner": "host_cpu", "from": "host_cpu", "to": "adapter_rings",
+      "observed_operation": "Guest host admission closes the observed late kick; software STOP requests parking; local L1 joins work/NAPI/RRO. An enqueued owner can remain pending.",
+      "evidence": ["offline_scope","control_edges","cold_status","joint_cpu_cut","joint_rro"],
+      "software_generations": ["cold_request","joint_control"], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "A selected-build same-cut close-and-join acknowledgement for every CPU producer/critical section (including refill and deferred work), with the final accepted producer position fixed and no later CPU publication. STOP alone provides neither that coverage nor device retirement.",
+      "next_measurement": "At an already recorded STOP cut, align admission/queue-lock and final producer-write traces with IRQ/NAPI/work/refill joins; check the last admitted caller on each queue."
+    },
+    "mac_ingress": {
+      "owner": "external_mac", "from": "external_mac", "to": "ingress_boundary",
+      "observed_operation": "Host traffic-stop and RRO-close evidence only; stock PCI traffic-stop is unsupported. No selected radio-side receive-stop or FIFO retirement observed.",
+      "evidence": ["offline_scope","pci_stock","joint_identity","joint_rro"],
+      "software_generations": [], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Selected radio MAC/firmware acknowledgement that RX admission to each relevant route is closed, plus retirement or accounted discard of all accepted MAC/FIFO/reorder frames up to the final handoff. Local host RRO emptiness is not that signal.",
+      "next_measurement": "Identify the selected radio's producer-side close acknowledgement; correlate a passive per-route RX/reorder outstanding and last handoff trace to the same cut."
+    },
+    "wfdma_retire": {
+      "owner": "external_wfdma", "from": "external_wfdma", "to": "wifi_mappings",
+      "observed_operation": "Stock PDMA idle/timeout code and selected guest DMA hold/poll attempts only. The guest busy timeout and forced path both retain token 8192; no physical TXFREE.",
+      "evidence": ["pci_stock","pci_nov_module","joint_identity","joint_hold","joint_pending_tx"],
+      "software_generations": [], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Verified read from the selected external engine after it has stopped fetching, with per-queue RX/TX completion through the last accepted descriptor, no outstanding DMA/posted write, and matching device completion/TXFREE for a published TX owner. A success return without an accessor is not a sample; adapter or QDMA idle is not WFDMA retirement.",
+      "next_measurement": "Resolve the exact BAR/engine/queue accessor; correlate read-safe DMA consumer/outstanding observations and device TXFREE to last posted descriptors and their wrap/reset identity."
+    },
+    "adapter_retire": {
+      "owner": "en7581_adapter", "from": "en7581_adapter", "to": "adapter_rings",
+      "observed_operation": "Hosted RX/TX ring programming and separately replayed geometry, with TX1 pending in the selected guest. Queue IDs and regmap values correlate; no live adapter consumer movement or ownership-return observation.",
+      "evidence": ["r7_geometry","joint_cpu_cut","joint_pending_tx","joint_identity"],
+      "software_generations": [], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "EN7581 adapter's own stopped/no-new-fetch acknowledgement and coherent consumer or descriptor ownership return through the last published tail for RX0/RX1/TX0/TX1, including final mapping accesses/writebacks. Ring base/arm return, a host producer write and a radio BAR poll are not this acknowledgement.",
+      "next_measurement": "Use the s4 per-ring map to identify the adapter's consumer/ownership fields; compare last host producer and adapter-side completion/visibility for the same ring phase and boot."
+    },
+    "ppe_tunnel_retire": {
+      "owner": "ppe", "from": "ppe", "to": "tunnel_work",
+      "observed_operation": "Historical deinit handler and reply constant; the host discards the PPE result. No positive selected PPE/tunnel retire observation.",
+      "evidence": ["ppe_deinit","ppe_qdma_host"],
+      "software_generations": [], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Same-instance PPE input-close acknowledgement and owner-produced evidence that accepted pipeline/tunnel work through the cut has finished or been accounted for, with no remaining tunnel queues, recirculation or destination writes. QDMA idle and deinit reply 1 are not this signal.",
+      "next_measurement": "First bind handler and result plumbing to the selected image; correlate ingress-close and final per-path PPE/tunnel completion/outstanding observations."
+    },
+    "qdma_retire": {
+      "owner": "qdma", "from": "qdma", "to": "qdma_mappings",
+      "observed_operation": "Historical QDMA busy-mask 0xa polling path can reach TX cleanup on timeout; no selected hardware retirement measurement.",
+      "evidence": ["ppe_qdma_host"],
+      "software_generations": [], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Selected QDMA instance with submissions/fetch closed, device descriptor completion up to the final accepted TX tail on each affected ring, and no remaining DMA accesses including writeback. A timeout reaching cleanup or a PPE/PCI idle indication cannot attest to it.",
+      "next_measurement": "Resolve the selected driver's QDMA engine and poll result path; preserve status and compare per-ring hardware completion to saved software tails with outstanding DMA accounted for."
+    },
+    "worker_park": {
+      "owner": "rv32", "from": "rv32", "to": "barrier_slots",
+      "observed_operation": "Compiled predicates on copied owner words accept worker park at epoch 1 with all eight slots equal to 1; reject the stale argument; park does not imply reclaimable.",
+      "evidence": ["barrier_contract","control_edges","cold_reads","cold_status","joint_status"],
+      "software_generations": ["cold_request","joint_control"], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Actual selected-instance same-epoch handoff by every hart at a safe boundary after its last resource access/publication, with no resumed use or intervening release/fault. Independent device-owned drain proofs still needed even after all harts park.",
+      "next_measurement": "Trace each hart's last access and park-slot store together with request/released/fault reads and poll PC in the same selected boot. Do not write barrier state."
+    },
+    "host_irq_join": {
+      "owner": "host_irq", "from": "host_irq", "to": "adapter_rings",
+      "observed_operation": "In guest held-handler windows each in-flight handler joins; modeled late poll rearm emits no provider/BAR writes. These are host-side joins, not source silence.",
+      "evidence": ["joint_irq","joint_rro","joint_status"],
+      "software_generations": ["joint_control"], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Actual joins of handlers and all deferred publications for the sampled cut, with no queued late callback that can access the rings and with later device publications separately excluded.",
+      "next_measurement": "Correlate IRQ 70/71 entry/exit, synchronize/grace and final NAPI/work/rearm publication events to one cut."
+    },
+    "irq_publication": {
+      "owner": "irq_publisher_unknown", "from": "irq_publisher_unknown", "to": "host_irq",
+      "observed_operation": "Only modeled mask/read/ack plus an injected reassertion; s7 has no device IRQ. Static scan does not find a direct retire_irq site in scope.",
+      "evidence": ["joint_identity","joint_irq","control_edges"],
+      "software_generations": [], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Binding to all actual producer-side causes/routes followed by their own publication-close acknowledgement and completion of earlier posted status/IRQ events through the cut, with no possible reassert after final acknowledgement. Host masks or a zero status sample alone are insufficient.",
+      "next_measurement": "Locate which actor asserts each cause; align a passive producer-side cause/mask/status trace with the host's last ack and handler/deferred join."
+    },
+    "copy_retire": {
+      "owner": "copy_owner_unknown", "from": "copy_owner_unknown", "to": "copy_mappings",
+      "observed_operation": "COPY is a named domain only here. Predicate reads cut off at INGRESS; no selected copy engine acknowledgement is in the receipts.",
+      "evidence": ["barrier_contract","cold_reads"],
+      "software_generations": [], "platform_generation_observable": false, "platform_retirement": "unproven",
+      "missing_positive": "Identify the actual copy submitter and completer, evidence of closed submission and completion/visibility of the last accepted copy with no outstanding source or destination access at the cut.",
+      "next_measurement": "Map selected copy submit/completion endpoints, then pair last accepted copy ID with its completion and final visibility observation in a trace."
+    }
+  },
+  "barrier_domains": {
+    "INGRESS": {"predicate_read": "zero_at_first_status_and_terminal", "related_obligations": ["cpu_admission","mac_ingress","adapter_retire"]},
+    "COPY": {"predicate_read": "not_reached", "related_obligations": ["copy_retire"]},
+    "PPE_TUNNEL": {"predicate_read": "not_reached", "related_obligations": ["ppe_tunnel_retire","qdma_retire"]},
+    "WIFI_DMA": {"predicate_read": "not_reached", "related_obligations": ["wfdma_retire"]},
+    "IRQ_PUBLICATION": {"predicate_read": "not_reached", "related_obligations": ["irq_publication","host_irq_join"]}
+  },
+  "negative_controls": {
+    "cpu_stop_not_retirement": ["joint_cpu_cut","joint_pending_tx"],
+    "park_or_status_not_domain_ack": ["cold_reads","cold_status","joint_status","barrier_contract"],
+    "wrong_engine_or_timeout_not_ack": ["pci_stock","joint_hold","ppe_qdma_host"],
+    "geometry_or_publication_not_completion": ["r7_geometry","joint_pending_tx"],
+    "reply_constant_not_ppe_drain": ["ppe_deinit","ppe_qdma_host"],
+    "irq_mask_ack_not_source_retirement": ["joint_irq","joint_identity"],
+    "prior_or_same_wire_not_same_owner": ["joint_identity","pci_nov_module","ppe_qdma_host"]
+  }
+}

@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Integrated RX Startup And Early STOP
+
+The [corrected experimental pair](../research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) adds 696 bytes of C-built RV32 and reconstructs 78 bytes of checked callers in place. On two fresh loader-published resets, parent and child matched 2,048 ordinary ID pops, 8,192 ordered descriptor events, both ring publications and the closed gate. An 808-byte draft passed the loader but fell back on ID 1; do not use it. Production TX7 and lock `fcc181b2` remain selected.
+
+The [separate selected STOP trace](../research/checkpoints/2026-12-05-npu-ingress-workers/REPORT.md) matched exchanges 1 through 10 against the prior 339-exchange owner. The gate received the actual mailbox packet, closed already-closed CPU admission and read the existing epoch without writing a drain. Legacy software stop and buffer-reset polling are different paths. External retirement, READY, FIT and physical traffic remain unproved.
+
 ## 2026-12-05 - Executed Cold Initialization
 
 The latest [experimental firmware pair](../research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) contains 536 new RV32 bytes reached by the real coordinator after checked-loader publication. The [host-adapter and cold-gate checkpoint](../research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md) confirms that r7 programs all four bases and its measured ring geometry passes. Track generation-specific retirement and device-originated events separately; neither a valid ring nor an all-parked observation is permission to rearm. TX7 remains selected.

@@ -1,0 +1,16 @@
+{
+  "12-poll-execution": {
+    "poll_execution.py": {
+      "submitted": "93191f9e08cb1e930e5b957b6963b19d6f2c3e824882d7460c2d7b59efc985a4",
+      "integrated": "6bff73953aedcdd2643177bbf50a83240e01bb9255315f1151d1c9c9631363b8"
+    },
+    "test_poll_execution.py": {
+      "submitted": "1d638aae7ebdd9462f31fb093640338460c25b02f6a61cf40a61cb1e198a6d80",
+      "integrated": "f7482e2295dd0641862697cfb5dcfa7c2140b1f835eb01e8bdc1b1c7a9ff8099"
+    },
+    "POLL_EXECUTION.md": {
+      "submitted": "bbaae8627806342d6beff381187530ce1cc69a770df6c12b89dedcd08d383938",
+      "integrated": "f21049d49e03c2d27d68bbc50a60d136faa7a033855d9ecbd25d0a0b65bc9727"
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "control_checks": {
+    "1": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [],
+      "effect": "snapshot-only",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": false
+    },
+    "10": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [
+        "INGRESS"
+      ],
+      "effect": "snapshot-only",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": true
+    },
+    "13": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [
+        "INGRESS"
+      ],
+      "effect": "snapshot-only",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": true
+    },
+    "23": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [
+        "INGRESS"
+      ],
+      "effect": "snapshot-only",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": true
+    },
+    "24": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [
+        "INGRESS"
+      ],
+      "effect": "snapshot-only",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": true
+    },
+    "31": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [
+        "INGRESS"
+      ],
+      "effect": "snapshot-only",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": true
+    },
+    "8": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [],
+      "effect": "bind-session",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": false
+    },
+    "9": {
+      "closed_active_zero_at_both_samples": true,
+      "compatible_worker_park_progress_not_attributed_to_control": [],
+      "drain_fields_reached_by_model": [],
+      "effect": "idempotent-stop-already-closed",
+      "epoch_argument": 1,
+      "reclaimable_by_words": false,
+      "workers_parked_by_words": false
+    }
+  },
+  "coverage": {
+    "envelope_counts": {
+      "cold-setup": 55,
+      "control-v2": 8,
+      "native-bootstrap": 6,
+      "rro": 270
+    },
+    "envelope_only_rows": 331,
+    "semantic_v2_serials": [
+      1,
+      8,
+      9,
+      10,
+      13,
+      23,
+      24,
+      31
+    ]
+  },
+  "full_owner": "ce7fe3dc3996ffb359b8cd4628f77d58efb755238f225b347f05c879d8fb3740",
+  "lineage": {
+    "boot_linked_to_discovery": true,
+    "checked_v2_sequences_strictly_increasing_after_discovery": true,
+    "discover_nonce_equals_bind_nonce": true,
+    "nonce_linked_to_bind": true
+  },
+  "mailbox": {
+    "api": 0,
+    "authorizes_reclaim_or_restart": false,
+    "caps": 39,
+    "cpu_packet_span": [
+      1124073472,
+      1124073552
+    ],
+    "function": 0,
+    "gate_a3": 1124073472,
+    "gate_a4": 80,
+    "gate_pc": 2214870802,
+    "host_packet_span": [
+      2197815296,
+      2197815376
+    ],
+    "incoming_flags": 1,
+    "mailbox_base": 515948544,
+    "outgoing_flags": 7,
+    "packet_bytes": 80,
+    "plan_bytes": 256,
+    "reply_magic": 844255566,
+    "request_magic": 843272526,
+    "serial": 9,
+    "status": 0,
+    "version": 2,
+    "wire_sha256": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+  },
+  "mutations": [
+    "wrong-physical-base",
+    "wrong-destination",
+    "unknown-bus-load",
+    "missing-retired-register",
+    "wrong-flags"
+  ],
+  "ownership_graph": {
+    "edge_platform_retirement": {
+      "adapter_retire": "unproven",
+      "copy_retire": "unproven",
+      "cpu_admission": "unproven",
+      "host_irq_join": "unproven",
+      "irq_publication": "unproven",
+      "mac_ingress": "unproven",
+      "ppe_tunnel_retire": "unproven",
+      "qdma_retire": "unproven",
+      "wfdma_retire": "unproven",
+      "worker_park": "unproven"
+    },
+    "pending_tx_owner": "retain",
+    "platform_retirement_proven": false,
+    "reclaimable_proven": false,
+    "sources": [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s8"
+    ],
+    "verification": "named_receipt_consistency_only",
+    "worker_probe": {
+      "epoch": 1,
+      "first_drain_read": "INGRESS",
+      "first_drain_value": 0,
+      "parked_predicate": 1,
+      "reclaimable_predicate": 0
+    }
+  },
+  "scope": "Same-owner mailbox/STOP capture and separately pinned host, PPE and radio observations. No independent engine drain was seen.",
+  "stop_prefix": "56f0e77eb1536354ea2f61d43ed896298e406136fae9ab0ee626a4623a6debfe"
+}

@@ -1,0 +1,99 @@
+{
+  "01-native-anchors": {
+    "skipped": 0,
+    "tests": 2
+  },
+  "02-caller-identity": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "03-soc-locks": {
+    "hosted": true,
+    "rv32": {
+      "soc_semaphore.c": {
+        "functions": {
+          "w19_sem_release_651c": 38,
+          "w19_sem_try_acquire_64b4": 74
+        },
+        "object_sha256": "19e802d1b3ad56a70e29b51a39e8ca2b64a41eb6c0e3ef52e3769edee8da1ffa"
+      }
+    }
+  },
+  "04-buffer-init": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "buffer_init_4ccc": 8,
+          "buffer_init_4e76": 386,
+          "fixed_metadata": 144
+        },
+        "object_sha256": "f4fffc4a81fe998fcb7227cce2d4e3f6b48c040bf21840406d9213752a6122d8"
+      }
+    }
+  },
+  "05-buffer-maintenance": {
+    "hosted": true,
+    "rv32": {
+      "buffer_maintenance.c": {
+        "functions": {
+          "bm_4b96": 128,
+          "bm_4e1c": 100
+        },
+        "object_sha256": "6deb40562d911132e4ca290ef6e6663d6ef91e8d2e671eb175c7b28c6fa9bfc7"
+      }
+    }
+  },
+  "06-fallback-catalog": {
+    "hosted": true,
+    "rv32": {
+      "fallback_4ff8.c": {
+        "functions": {
+          "fallback_4ff8_model": 456
+        },
+        "object_sha256": "5094ce0d350b3d1013945b74c585651885accd328094f9bf38c3a553ca39ad10"
+      }
+    }
+  },
+  "07-region-accounting": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "npu_diag_4f8e": 106
+        },
+        "object_sha256": "1705ef26f24412368b8ed75fcba914df5b795beed4384bfe09653a6ed32078aa"
+      }
+    },
+    "skipped": 0,
+    "tests": 12
+  },
+  "08-register-quiesce": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w19_990e": 72,
+          "w19_9960": 128
+        },
+        "object_sha256": "923110dbd4eb26fb95622610bc5452b5b5a529bd08c1d32727aa52223248e5fb"
+      }
+    }
+  },
+  "09-rro-ingress-loop": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "10-mailbox-alias": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "11-engine-ownership": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "12-poll-execution": {
+    "skipped": 0,
+    "tests": 9
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "confirmed_responses": 98,
+  "effort": "max",
+  "model": "gpt-6.2-sol",
+  "route": "https://api.openai.com/v1/responses",
+  "workers": {
+    "01-rx-id-allocator": {
+      "files": {
+        "README.md": "c0c2f0b89c8a3d893f8d852c497c55a589ae603dc774fb7fce4ceb50c346682d",
+        "routine.c": "5ba901926f6030374b38ac856a91684a40676aaa9f09594408cf2b5f81064704",
+        "routine.h": "73f12011d5527a036388f55403dd76e80a60dd6a585739539fb84152a6a8695c",
+        "rx_id_pop_arch.h": "8cd800e7e14ee52e58d35b9709c3dc87180a94a55992e640abbeb43f67056f44",
+        "test.c": "6557bd60c1797a115d09e8d58c7f3575bd21cee5af0ed1b507b1285c271de830"
+      },
+      "integrated": {
+        "README.md": "c0c2f0b89c8a3d893f8d852c497c55a589ae603dc774fb7fce4ceb50c346682d",
+        "routine.c": "5ba901926f6030374b38ac856a91684a40676aaa9f09594408cf2b5f81064704",
+        "routine.h": "73f12011d5527a036388f55403dd76e80a60dd6a585739539fb84152a6a8695c",
+        "rx_id_pop_arch.h": "8cd800e7e14ee52e58d35b9709c3dc87180a94a55992e640abbeb43f67056f44",
+        "test.c": "6557bd60c1797a115d09e8d58c7f3575bd21cee5af0ed1b507b1285c271de830"
+      },
+      "runs": [
+        {
+          "completed": 4,
+          "digest": "b53b97109dd7b421b9b4f8d871ee9f8dbab4c1b4d7ea542db86a90ec5a050556",
+          "files": {
+            "README.md": "c0c2f0b89c8a3d893f8d852c497c55a589ae603dc774fb7fce4ceb50c346682d",
+            "routine.c": "5ba901926f6030374b38ac856a91684a40676aaa9f09594408cf2b5f81064704",
+            "routine.h": "73f12011d5527a036388f55403dd76e80a60dd6a585739539fb84152a6a8695c",
+            "rx_id_pop_arch.h": "8cd800e7e14ee52e58d35b9709c3dc87180a94a55992e640abbeb43f67056f44",
+            "test.c": "6557bd60c1797a115d09e8d58c7f3575bd21cee5af0ed1b507b1285c271de830"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "02-aux-recycle": {
+      "files": {
+        "README.md": "347ad80972cffc542f8b463eedf0e73999e6788701926a4b6b91d99817717020",
+        "aux_recycle.h": "78aae007e2ab2c0d9fd12506635bc24eb6c39cb7a4dda5914eac26de6f86de62",
+        "callback_fixture.c": "2da41850b5c27ecdf91afb76e99917a7eca826ed7fd230182d2975871da88480",
+        "routine.c": "22b8546f4ff6a2bd106bb05672708631d01179ee3acd886805529f1d4711b519",
+        "test.c": "bf1ac4e903d8ad082408d4dad5b7c9bbff1e5087816506b282fa1caa8f0ca3ee",
+        "w19.h": "b297ef737aeb53c83734025f7cdc6040136c0da41dcce9969c3ce64c48cf099c"
+      },
+      "integrated": {
+        "README.md": "347ad80972cffc542f8b463eedf0e73999e6788701926a4b6b91d99817717020",
+        "aux_recycle.h": "78aae007e2ab2c0d9fd12506635bc24eb6c39cb7a4dda5914eac26de6f86de62",
+        "callback_fixture.c": "2da41850b5c27ecdf91afb76e99917a7eca826ed7fd230182d2975871da88480",
+        "routine.c": "22b8546f4ff6a2bd106bb05672708631d01179ee3acd886805529f1d4711b519",
+        "test.c": "bf1ac4e903d8ad082408d4dad5b7c9bbff1e5087816506b282fa1caa8f0ca3ee",
+        "w19.h": "b297ef737aeb53c83734025f7cdc6040136c0da41dcce9969c3ce64c48cf099c"
+      },
+      "runs": [
+        {
+          "completed": 3,
+          "digest": "03ee7e9c5c964b93dcda60b682ff4814123823dd4c476ffe0e57a641988d3eb5",
+          "files": {
+            "README.md": "347ad80972cffc542f8b463eedf0e73999e6788701926a4b6b91d99817717020",
+            "aux_recycle.h": "78aae007e2ab2c0d9fd12506635bc24eb6c39cb7a4dda5914eac26de6f86de62",
+            "callback_fixture.c": "2da41850b5c27ecdf91afb76e99917a7eca826ed7fd230182d2975871da88480",
+            "routine.c": "22b8546f4ff6a2bd106bb05672708631d01179ee3acd886805529f1d4711b519",
+            "test.c": "bf1ac4e903d8ad082408d4dad5b7c9bbff1e5087816506b282fa1caa8f0ca3ee",
+            "w19.h": "b297ef737aeb53c83734025f7cdc6040136c0da41dcce9969c3ce64c48cf099c"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "03-six-call-audit": {
+      "files": {
+        "SIX_CALL_AUDIT.md": "aac6149fb58e6f0ef68fe23d3e9fae3879bf9588a299acc7cb58b857eca8a7c9",
+        "six_call_audit.py": "025e3c31bf8c9296c6c1d624a7ddb3e29ee9476247434c8afc8311b1a82732bc",
+        "test_six_call_audit.py": "7558628cc8e2815ac3aaa5fd06e47209221d742e4d5e236dc54ba87ecfe5dc1f"
+      },
+      "integrated": {
+        "SIX_CALL_AUDIT.md": "aac6149fb58e6f0ef68fe23d3e9fae3879bf9588a299acc7cb58b857eca8a7c9",
+        "six_call_audit.py": "025e3c31bf8c9296c6c1d624a7ddb3e29ee9476247434c8afc8311b1a82732bc",
+        "test_six_call_audit.py": "7558628cc8e2815ac3aaa5fd06e47209221d742e4d5e236dc54ba87ecfe5dc1f"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "059f4ad1589b19979825d559ea304310647ec5ed217d8d96bdf832aaefbd9258",
+          "files": {
+            "SIX_CALL_AUDIT.md": "a4ce97fb33abb08b94b8d4f998fef9a8632cdaef08ae9639f04e1998cd1d639e",
+            "six_call_audit.py": "d0c34dd8be3f5ac742a21c8affe3940a253d4d29c676b480fece1c94d30a6b9a",
+            "test_six_call_audit.py": "b96b51220186a0fbcf92c5fdd564fc9f427f6d7d3375c4c11924c98e0b719fc0"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 11,
+          "digest": "25788b574d70d7ad3c8ccf429428def7ffb881339061193a4ef543f1675a80fd",
+          "files": {
+            "SIX_CALL_AUDIT.md": "aac6149fb58e6f0ef68fe23d3e9fae3879bf9588a299acc7cb58b857eca8a7c9",
+            "six_call_audit.py": "025e3c31bf8c9296c6c1d624a7ddb3e29ee9476247434c8afc8311b1a82732bc",
+            "test_six_call_audit.py": "7558628cc8e2815ac3aaa5fd06e47209221d742e4d5e236dc54ba87ecfe5dc1f"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "04-reset-ownership": {
+      "files": {
+        "README.md": "7cd934919fca2c66c67056ec796a4f7904ac30f449f6210ac01c3b1848928e67",
+        "reset_ownership.py": "02e5a2e0c6f7788523e0ee810fba6afbb278b5f15c7d25608a6c62a4230e114f",
+        "test_reset_ownership.py": "47bc1f089125cb77442528cd79ca1a016f6168ac9e6a595fe7e8de8a8397676a"
+      },
+      "integrated": {
+        "README.md": "7cd934919fca2c66c67056ec796a4f7904ac30f449f6210ac01c3b1848928e67",
+        "reset_ownership.py": "02e5a2e0c6f7788523e0ee810fba6afbb278b5f15c7d25608a6c62a4230e114f",
+        "test_reset_ownership.py": "47bc1f089125cb77442528cd79ca1a016f6168ac9e6a595fe7e8de8a8397676a"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "56ee66652e99d1e185670b184987d7c88a0c1a6187e6381d8bc1fd1078b0f7aa",
+          "files": {
+            "README.md": "7cd934919fca2c66c67056ec796a4f7904ac30f449f6210ac01c3b1848928e67",
+            "reset_ownership.py": "02e5a2e0c6f7788523e0ee810fba6afbb278b5f15c7d25608a6c62a4230e114f",
+            "test_reset_ownership.py": "47bc1f089125cb77442528cd79ca1a016f6168ac9e6a595fe7e8de8a8397676a"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "05-stop-transaction": {
+      "files": {
+        "README.md": "7e0e2130546539d14989943c2604dd57ecc864519115711d1dca4a7f47c6f067",
+        "stop_event.py": "c238111c35916643283db43fb53aaedd3e8ec2bdc16e12dad7bfb7bdc75e9719",
+        "test_stop_event.py": "a306b9ea95893422d2f465a39082a2dd6ee9107a2b0e256e9a9af78c2465f139"
+      },
+      "integrated": {
+        "README.md": "4267def08747ae04ca989ebba3614ea4cec67fb59e69c8656f40cf2c9aa71e40",
+        "stop_event.py": "652482424ec339c42c3005400704e2c764de71b5c271a790a59b4c2d81cd6cce",
+        "test_stop_event.py": "d83095d7fade926bbeded073c9312fe655b2238c338fcd79a3ab1a09c57f110b"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "2ebc7a36b64e8c90f17c6208793882d6a00c84fb1b392cb1d7b1cc64bf67b9eb",
+          "files": {
+            "README.md": "7e0e2130546539d14989943c2604dd57ecc864519115711d1dca4a7f47c6f067",
+            "stop_event.py": "c238111c35916643283db43fb53aaedd3e8ec2bdc16e12dad7bfb7bdc75e9719",
+            "test_stop_event.py": "a306b9ea95893422d2f465a39082a2dd6ee9107a2b0e256e9a9af78c2465f139"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "06-host-ingress-owner": {
+      "files": {
+        "TRACE.md": "a458ec7e4e5c9ddcc4055e214e104d0cfd84096ba3630ae9661a8a6c18b020b8",
+        "host_ingress.py": "669fc92c349d71bf1ba8ae3ba46db4ee423ddfe43f1f3261833ae37cab3386d7",
+        "test_host_ingress.py": "dd5759c86f3901d2956b26152736a676796df9c9be8dc6832c0109e6003da331"
+      },
+      "integrated": {
+        "TRACE.md": "a458ec7e4e5c9ddcc4055e214e104d0cfd84096ba3630ae9661a8a6c18b020b8",
+        "host_ingress.py": "78cb383adb073031e3e313a7583d96794a85ced5482477d9a89e56b6e59da74c",
+        "test_host_ingress.py": "1bd4e5eed24fca189abb35c5fee7d09d7eff319c16f0480e16f755a8bd4d8a81"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "7eda23cd740d7dc86ede9dcf1a17be2e36cac354b88ea86c8693ef1225854f25",
+          "files": {
+            "TRACE.md": "a458ec7e4e5c9ddcc4055e214e104d0cfd84096ba3630ae9661a8a6c18b020b8",
+            "host_ingress.py": "669fc92c349d71bf1ba8ae3ba46db4ee423ddfe43f1f3261833ae37cab3386d7",
+            "test_host_ingress.py": "dd5759c86f3901d2956b26152736a676796df9c9be8dc6832c0109e6003da331"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "07-ppe-ingress-route": {
+      "files": {
+        "PPE-INGRESS.md": "5e8049d183a70fe3852b25bb77a5eae7d6cb5bf6f0247c25e4a282815b2ad95c",
+        "test_verify_ppe_ingress.py": "c7295271ec5324d1f1a4e0a75b64eb0f3c6cb996e243611efe2579cf1fd04142",
+        "verify_ppe_ingress.py": "b6f8ce942663f9bff031153935f9e33fbbbb27982b228e6b1dc936ad3c08d264"
+      },
+      "integrated": {
+        "PPE-INGRESS.md": "5e8049d183a70fe3852b25bb77a5eae7d6cb5bf6f0247c25e4a282815b2ad95c",
+        "test_verify_ppe_ingress.py": "c7295271ec5324d1f1a4e0a75b64eb0f3c6cb996e243611efe2579cf1fd04142",
+        "verify_ppe_ingress.py": "b6f8ce942663f9bff031153935f9e33fbbbb27982b228e6b1dc936ad3c08d264"
+      },
+      "runs": [
+        {
+          "completed": 6,
+          "digest": "28735ef1f81b3f7903a729f7d4c0a923df48f9f00ba92f2bd15393890b21a946",
+          "files": {
+            "PPE-INGRESS.md": "5e8049d183a70fe3852b25bb77a5eae7d6cb5bf6f0247c25e4a282815b2ad95c",
+            "test_verify_ppe_ingress.py": "a61faa05a2ab321a0fb24e0a765fe69f624241c3d0f788190d27c519e0b00a46",
+            "verify_ppe_ingress.py": "a3706527dc1d12fa72c9898d903508f9ff34bf8e1cfafeddc786c83c4145e190"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 14,
+          "digest": "1e04b49602488c5211194ec5881ad6d6540b98b2dd4a193eb6dcbaaf65912d13",
+          "files": {
+            "PPE-INGRESS.md": "5e8049d183a70fe3852b25bb77a5eae7d6cb5bf6f0247c25e4a282815b2ad95c",
+            "test_verify_ppe_ingress.py": "c7295271ec5324d1f1a4e0a75b64eb0f3c6cb996e243611efe2579cf1fd04142",
+            "verify_ppe_ingress.py": "b6f8ce942663f9bff031153935f9e33fbbbb27982b228e6b1dc936ad3c08d264"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "08-retail-vs-control": {
+      "files": {
+        "RETAIL_VS_CONTROL.md": "bf3e6e8c0f2e87ddcef4d26bcd8fe4a8f3335788202cb6f7a3ec6ab28bf2d50e",
+        "retail_vs_control.py": "d677d3d33d0318e226cbaedcc44a8b888fcc673672c55ccd88dc9447e2a78194",
+        "test_retail_vs_control.py": "241086c074ad1e48f07029f61a7d77fb45f8c39693a253e3c1513a70035c9ed5"
+      },
+      "integrated": {
+        "RETAIL_VS_CONTROL.md": "bf3e6e8c0f2e87ddcef4d26bcd8fe4a8f3335788202cb6f7a3ec6ab28bf2d50e",
+        "retail_vs_control.py": "d677d3d33d0318e226cbaedcc44a8b888fcc673672c55ccd88dc9447e2a78194",
+        "test_retail_vs_control.py": "241086c074ad1e48f07029f61a7d77fb45f8c39693a253e3c1513a70035c9ed5"
+      },
+      "runs": [
+        {
+          "completed": 5,
+          "digest": "d2729bc090e791dac9130340234b55ccd7ebb3c00928cc34b8a15a5e91db7ed3",
+          "files": {
+            "RETAIL_VS_CONTROL.md": "bf3e6e8c0f2e87ddcef4d26bcd8fe4a8f3335788202cb6f7a3ec6ab28bf2d50e",
+            "retail_vs_control.py": "d677d3d33d0318e226cbaedcc44a8b888fcc673672c55ccd88dc9447e2a78194",
+            "test_retail_vs_control.py": "241086c074ad1e48f07029f61a7d77fb45f8c39693a253e3c1513a70035c9ed5"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "09-aux-native-replay": {
+      "files": {
+        "README.md": "7784a0e362f2f5589e8ccf52cd8996140df9eb5bcc7bd2c4b9aa5ca3ca0e7a70",
+        "aux_cases.py": "3a7cb8f7ea7d3db13b10ed859140bdc0c9430b7f0b40077b486ab83e50777047",
+        "aux_layout.ld": "5e152c37ff24bba9ea1fa6172b6ccf631351ecb63758076f44452467153d00ca",
+        "aux_replay.py": "f90d4562f030791236cf321dfd3a2db6f360ff1608e74dd9625280a55b542950",
+        "test_aux_replay.py": "6a10761670717958fc91b004739166bd783050a6e39c600434c17ca5b4454e57"
+      },
+      "integrated": {
+        "README.md": "7784a0e362f2f5589e8ccf52cd8996140df9eb5bcc7bd2c4b9aa5ca3ca0e7a70",
+        "aux_cases.py": "3a7cb8f7ea7d3db13b10ed859140bdc0c9430b7f0b40077b486ab83e50777047",
+        "aux_layout.ld": "5e152c37ff24bba9ea1fa6172b6ccf631351ecb63758076f44452467153d00ca",
+        "aux_replay.py": "f90d4562f030791236cf321dfd3a2db6f360ff1608e74dd9625280a55b542950",
+        "test_aux_replay.py": "6a10761670717958fc91b004739166bd783050a6e39c600434c17ca5b4454e57"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "657449ffc9ca5400170290f9d220a0056cb9d049070ce56e07aa1719e86b79ab",
+          "files": {
+            "README.md": "7784a0e362f2f5589e8ccf52cd8996140df9eb5bcc7bd2c4b9aa5ca3ca0e7a70",
+            "aux_cases.py": "3a7cb8f7ea7d3db13b10ed859140bdc0c9430b7f0b40077b486ab83e50777047",
+            "aux_layout.ld": "5e152c37ff24bba9ea1fa6172b6ccf631351ecb63758076f44452467153d00ca",
+            "aux_replay.py": "f90d4562f030791236cf321dfd3a2db6f360ff1608e74dd9625280a55b542950",
+            "test_aux_replay.py": "6a10761670717958fc91b004739166bd783050a6e39c600434c17ca5b4454e57"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "10-selected-stats": {
+      "files": {
+        "SELECTED_STATS.md": "f4e233657119b577eba5c7faab9062f1794286ede6cda50dad368405e25a09ea",
+        "selected_stats.py": "79a2b073dca55191fa39e145d0c8a59346ba2ba95125c7c3aa5bb787dfe005bd",
+        "test_selected_stats.py": "f1b02762bb5280001d2f284f36e6b288f42621d18580363109f09c97c849d682"
+      },
+      "integrated": {
+        "SELECTED_STATS.md": "f4e233657119b577eba5c7faab9062f1794286ede6cda50dad368405e25a09ea",
+        "selected_stats.py": "79a2b073dca55191fa39e145d0c8a59346ba2ba95125c7c3aa5bb787dfe005bd",
+        "test_selected_stats.py": "f1b02762bb5280001d2f284f36e6b288f42621d18580363109f09c97c849d682"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "8cf634a28d41a0c6ac24784fd24bb94b7b3401ca3cc9fd5bfa0d73a4be86b1ce",
+          "files": {
+            "SELECTED_STATS.md": "f4e233657119b577eba5c7faab9062f1794286ede6cda50dad368405e25a09ea",
+            "selected_stats.py": "79a2b073dca55191fa39e145d0c8a59346ba2ba95125c7c3aa5bb787dfe005bd",
+            "test_selected_stats.py": "f1b02762bb5280001d2f284f36e6b288f42621d18580363109f09c97c849d682"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "11-registration-machine": {
+      "files": {
+        "README.md": "342b7357ca827aa405dda53d8171ce82b7d361b99f85af9b63d665ff7975d54f",
+        "host_bridge.c": "e51af36745e6821be4659b02f237ecd534f5404d1111890288f1e7a3ece7f8f2",
+        "irq_registration.h": "a2feb63b42daef9c45dd521f646e65312e0089ca14729cdc59ca18168afaaf1c",
+        "routine.c": "db5503493cf8c35db21604c802d8114f1aa45a918f3027831526c1c1b98a532b",
+        "test_w19_irq.py": "1e37cee1e48cb4474fd9125e75daaff69d621c92bece9fd8031613e610b903bb",
+        "w19.h": "b297ef737aeb53c83734025f7cdc6040136c0da41dcce9969c3ce64c48cf099c",
+        "w19_irq_oracle.py": "9d9a232e2009cedc45c45f760f884b3e978736dd1a6c4afe42edbdd5e560c3ac"
+      },
+      "integrated": {
+        "README.md": "342b7357ca827aa405dda53d8171ce82b7d361b99f85af9b63d665ff7975d54f",
+        "host_bridge.c": "e51af36745e6821be4659b02f237ecd534f5404d1111890288f1e7a3ece7f8f2",
+        "irq_registration.h": "a2feb63b42daef9c45dd521f646e65312e0089ca14729cdc59ca18168afaaf1c",
+        "routine.c": "db5503493cf8c35db21604c802d8114f1aa45a918f3027831526c1c1b98a532b",
+        "test_w19_irq.py": "1e37cee1e48cb4474fd9125e75daaff69d621c92bece9fd8031613e610b903bb",
+        "w19.h": "b297ef737aeb53c83734025f7cdc6040136c0da41dcce9969c3ce64c48cf099c",
+        "w19_irq_oracle.py": "9d9a232e2009cedc45c45f760f884b3e978736dd1a6c4afe42edbdd5e560c3ac"
+      },
+      "runs": [
+        {
+          "completed": 6,
+          "digest": "923429ddae0f3cabc70960c8771257a0789f7cdd47f1e4a049791191a79890e5",
+          "files": {
+            "README.md": "342b7357ca827aa405dda53d8171ce82b7d361b99f85af9b63d665ff7975d54f",
+            "host_bridge.c": "e51af36745e6821be4659b02f237ecd534f5404d1111890288f1e7a3ece7f8f2",
+            "irq_registration.h": "a2feb63b42daef9c45dd521f646e65312e0089ca14729cdc59ca18168afaaf1c",
+            "routine.c": "db5503493cf8c35db21604c802d8114f1aa45a918f3027831526c1c1b98a532b",
+            "test_w19_irq.py": "1e37cee1e48cb4474fd9125e75daaff69d621c92bece9fd8031613e610b903bb",
+            "w19.h": "b297ef737aeb53c83734025f7cdc6040136c0da41dcce9969c3ce64c48cf099c",
+            "w19_irq_oracle.py": "9d9a232e2009cedc45c45f760f884b3e978736dd1a6c4afe42edbdd5e560c3ac"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "12-composition-failures": {
+      "files": {
+        "README.md": "c93d925708f2b0d508bf5d936a5b849af11697fd4cfe9201ccbd91bf9d9227c4",
+        "rx-local.example.json": "b4eda4d73d235f73278d83fa15bdcecb772d854b135f88fbdcf5089f7379e2b0",
+        "rx_cpu.py": "5ddb431c34b0b904d05143ac3b341e15ad6ac93cd19796f768921ca49df3e8dd",
+        "rx_replay.py": "6ed96e01058daa3451124e37b97a2a961b2798e5a74d09244150ca6622f68c3a",
+        "rx_reset.py": "3d4e182987ba588a2094ffaa0c73977b4571bbd1b598dab0916145a8ad0c5296",
+        "test_rx.py": "f114b41b4b6c551c92ee11215cc43bf85e61a3a3a43d2ca5d92baece38df26db",
+        "w19_reference.py": "9448e124137769f40d76b4ba15a0e7c49a19dc333aa7cad4d7399b22b824ad35"
+      },
+      "integrated": {
+        "README.md": "c93d925708f2b0d508bf5d936a5b849af11697fd4cfe9201ccbd91bf9d9227c4",
+        "rx-local.example.json": "b4eda4d73d235f73278d83fa15bdcecb772d854b135f88fbdcf5089f7379e2b0",
+        "rx_cpu.py": "5ddb431c34b0b904d05143ac3b341e15ad6ac93cd19796f768921ca49df3e8dd",
+        "rx_replay.py": "6ed96e01058daa3451124e37b97a2a961b2798e5a74d09244150ca6622f68c3a",
+        "rx_reset.py": "3d4e182987ba588a2094ffaa0c73977b4571bbd1b598dab0916145a8ad0c5296",
+        "test_rx.py": "f114b41b4b6c551c92ee11215cc43bf85e61a3a3a43d2ca5d92baece38df26db",
+        "w19_reference.py": "9448e124137769f40d76b4ba15a0e7c49a19dc333aa7cad4d7399b22b824ad35"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "20c8a0aa2cc58096965bd5eeca2af5e2174094a5d5e8e8e17dce017eed105d2e",
+          "files": {
+            "README.md": "c93d925708f2b0d508bf5d936a5b849af11697fd4cfe9201ccbd91bf9d9227c4",
+            "rx-local.example.json": "b4eda4d73d235f73278d83fa15bdcecb772d854b135f88fbdcf5089f7379e2b0",
+            "rx_cpu.py": "5ddb431c34b0b904d05143ac3b341e15ad6ac93cd19796f768921ca49df3e8dd",
+            "rx_replay.py": "6ed96e01058daa3451124e37b97a2a961b2798e5a74d09244150ca6622f68c3a",
+            "rx_reset.py": "3d4e182987ba588a2094ffaa0c73977b4571bbd1b598dab0916145a8ad0c5296",
+            "test_rx.py": "f114b41b4b6c551c92ee11215cc43bf85e61a3a3a43d2ca5d92baece38df26db",
+            "w19_reference.py": "9448e124137769f40d76b4ba15a0e7c49a19dc333aa7cad4d7399b22b824ad35"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    }
+  }
+}

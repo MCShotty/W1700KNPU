@@ -1,0 +1,526 @@
+{
+  "checked_stop": "56f0e77eb1536354ea2f61d43ed896298e406136fae9ab0ee626a4623a6debfe",
+  "drain_credited": false,
+  "limit": "Actual selected STOP is a separate early-owner observation. Legacy SET4 executes only on isolated CPU state. SET6 stops before the first wait. The waits are separately executed with bounded input traces, not on a live owner or hardware.",
+  "native": {
+    "retail": {
+      "code": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+      "results": {
+        "4": {
+          "diagnostic_return_modeled": true,
+          "events": [
+            {
+              "a0": 2214710352,
+              "pc": 2214611188,
+              "ra": 2214650412,
+              "role": "diagnostic"
+            }
+          ],
+          "pcs_sha256": "772e49df3fa379dd538c4c4c63353d73216dedcb413378a68326b5b02b867dda",
+          "queued_buffer_reset_executed": false,
+          "returned": true,
+          "selector": 4,
+          "status_stores": [
+            {
+              "pc": 2214650418,
+              "value": 1,
+              "width": 1,
+              "word": 18165
+            },
+            {
+              "pc": 2214650426,
+              "value": 0,
+              "width": 4,
+              "word": 18156
+            },
+            {
+              "pc": 2214650434,
+              "value": 0,
+              "width": 4,
+              "word": 18160
+            },
+            {
+              "pc": 2214650442,
+              "value": 0,
+              "width": 1,
+              "word": 18169
+            },
+            {
+              "pc": 2214650454,
+              "value": 0,
+              "width": 1,
+              "word": 18168
+            },
+            {
+              "pc": 2214650462,
+              "value": 0,
+              "width": 1,
+              "word": 18170
+            }
+          ],
+          "steps": 33,
+          "stop": 1144782848
+        },
+        "6": {
+          "diagnostic_return_modeled": true,
+          "events": [
+            {
+              "a0": 2214710420,
+              "pc": 2214611188,
+              "ra": 2214650030,
+              "role": "diagnostic"
+            },
+            {
+              "a0": 0,
+              "pc": 2214631694,
+              "ra": 2214650034,
+              "role": "index_wait"
+            }
+          ],
+          "pcs_sha256": "77263eef484e6f455e3b4ebdf3e0e49e1c9f633a39b44f75a4606438facb9969",
+          "queued_buffer_reset_executed": false,
+          "returned": false,
+          "selector": 6,
+          "status_stores": [],
+          "steps": 18,
+          "stop": 2214631694
+        }
+      }
+    },
+    "selected": {
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "results": {
+        "4": {
+          "diagnostic_return_modeled": true,
+          "events": [
+            {
+              "a0": 2214710352,
+              "pc": 2214611188,
+              "ra": 2214650412,
+              "role": "diagnostic"
+            }
+          ],
+          "pcs_sha256": "772e49df3fa379dd538c4c4c63353d73216dedcb413378a68326b5b02b867dda",
+          "queued_buffer_reset_executed": false,
+          "returned": true,
+          "selector": 4,
+          "status_stores": [
+            {
+              "pc": 2214650418,
+              "value": 1,
+              "width": 1,
+              "word": 18165
+            },
+            {
+              "pc": 2214650426,
+              "value": 0,
+              "width": 4,
+              "word": 18156
+            },
+            {
+              "pc": 2214650434,
+              "value": 0,
+              "width": 4,
+              "word": 18160
+            },
+            {
+              "pc": 2214650442,
+              "value": 0,
+              "width": 1,
+              "word": 18169
+            },
+            {
+              "pc": 2214650454,
+              "value": 0,
+              "width": 1,
+              "word": 18168
+            },
+            {
+              "pc": 2214650462,
+              "value": 0,
+              "width": 1,
+              "word": 18170
+            }
+          ],
+          "steps": 33,
+          "stop": 1144782848
+        },
+        "6": {
+          "diagnostic_return_modeled": true,
+          "events": [
+            {
+              "a0": 2214710420,
+              "pc": 2214611188,
+              "ra": 2214650030,
+              "role": "diagnostic"
+            },
+            {
+              "a0": 0,
+              "pc": 2214631694,
+              "ra": 2214650034,
+              "role": "index_wait"
+            }
+          ],
+          "pcs_sha256": "77263eef484e6f455e3b4ebdf3e0e49e1c9f633a39b44f75a4606438facb9969",
+          "queued_buffer_reset_executed": false,
+          "returned": false,
+          "selector": 6,
+          "status_stores": [],
+          "steps": 18,
+          "stop": 2214631694
+        }
+      }
+    },
+    "startup": {
+      "code": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e",
+      "results": {
+        "4": {
+          "diagnostic_return_modeled": true,
+          "events": [
+            {
+              "a0": 2214710352,
+              "pc": 2214611188,
+              "ra": 2214650412,
+              "role": "diagnostic"
+            }
+          ],
+          "pcs_sha256": "772e49df3fa379dd538c4c4c63353d73216dedcb413378a68326b5b02b867dda",
+          "queued_buffer_reset_executed": false,
+          "returned": true,
+          "selector": 4,
+          "status_stores": [
+            {
+              "pc": 2214650418,
+              "value": 1,
+              "width": 1,
+              "word": 18165
+            },
+            {
+              "pc": 2214650426,
+              "value": 0,
+              "width": 4,
+              "word": 18156
+            },
+            {
+              "pc": 2214650434,
+              "value": 0,
+              "width": 4,
+              "word": 18160
+            },
+            {
+              "pc": 2214650442,
+              "value": 0,
+              "width": 1,
+              "word": 18169
+            },
+            {
+              "pc": 2214650454,
+              "value": 0,
+              "width": 1,
+              "word": 18168
+            },
+            {
+              "pc": 2214650462,
+              "value": 0,
+              "width": 1,
+              "word": 18170
+            }
+          ],
+          "steps": 33,
+          "stop": 1144782848
+        },
+        "6": {
+          "diagnostic_return_modeled": true,
+          "events": [
+            {
+              "a0": 2214710420,
+              "pc": 2214611188,
+              "ra": 2214650030,
+              "role": "diagnostic"
+            },
+            {
+              "a0": 0,
+              "pc": 2214631694,
+              "ra": 2214650034,
+              "role": "index_wait"
+            }
+          ],
+          "pcs_sha256": "77263eef484e6f455e3b4ebdf3e0e49e1c9f633a39b44f75a4606438facb9969",
+          "queued_buffer_reset_executed": false,
+          "returned": false,
+          "selector": 6,
+          "status_stores": [],
+          "steps": 18,
+          "stop": 2214631694
+        }
+      }
+    }
+  },
+  "physical": false,
+  "wait_suites": {
+    "selected": {
+      "cases": {
+        "990e_equal_nonzero": {
+          "events": 3,
+          "outcome": "returned",
+          "pending": null,
+          "stop_pc": 1194328064,
+          "trace_sha256": "80c364f4add1f274d9461d56150f035ebc5349cd613f42721a3bda3356f4dbb4"
+        },
+        "990e_moving_peer": {
+          "events": 9,
+          "outcome": "returned",
+          "pending": null,
+          "stop_pc": 1194328064,
+          "trace_sha256": "df8161599bd4185cc57aa93ad153fa9a930dfafc4f6be6ee51eecf6a934da054"
+        },
+        "990e_pending_peer": {
+          "events": 4,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            1049642688,
+            4
+          ],
+          "stop_pc": 2214631738,
+          "trace_sha256": "db8ae40ee5ea4e453b765bf34b77ab92e8e69a9108d9a7c02bbc274c799b5d40"
+        },
+        "990e_pending_wait": {
+          "events": 3,
+          "outcome": "incomplete",
+          "pending": [
+            "wait_return",
+            2214606610,
+            2214631734
+          ],
+          "stop_pc": 2214606610,
+          "trace_sha256": "de06d2c27d0207123cd9614a0e8940b2d1dda234a7683fed76ef3d395e220c8f"
+        },
+        "990e_still_unequal": {
+          "events": 18,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531957772,
+            4
+          ],
+          "stop_pc": 2214631734,
+          "trace_sha256": "4b2aa7c5bae09cbfcd89ed16e251a44542dd51ba27d7f465268389775ceca4e2"
+        },
+        "990e_upper_difference": {
+          "events": 6,
+          "outcome": "returned",
+          "pending": null,
+          "stop_pc": 1194328064,
+          "trace_sha256": "ef713aba5662780560a524d623f13b11023ca2583cda40749082684c082a53a7"
+        },
+        "9960_busy_then_quiet": {
+          "events": 10,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "09fe1d87b46a2405ca5d7cc76694616855cc6f040bedf84f6d24b28c49559063"
+        },
+        "9960_pending_after_inner_clear": {
+          "events": 5,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531959780,
+            4
+          ],
+          "stop_pc": 2214631798,
+          "trace_sha256": "35848c71ec35c45158116f6ead2afeab951d52f2ddce4b72e2131cbdf1e5e9a2"
+        },
+        "9960_pending_after_quiet": {
+          "events": 3,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531959780,
+            4
+          ],
+          "stop_pc": 2214631798,
+          "trace_sha256": "0b5ff2b3777d687f58d274204b7e7c7c78bce6d3743a896e21aa90cf52f9bc21"
+        },
+        "9960_pending_final_wait": {
+          "events": 5,
+          "outcome": "incomplete",
+          "pending": [
+            "wait_return",
+            2214606610,
+            2214631816
+          ],
+          "stop_pc": 2214606610,
+          "trace_sha256": "66c48f300e8de2b1a1897aeaf6f80e93ae5207b403a1a9fdad3680638eeab6c4"
+        },
+        "9960_reasserted": {
+          "events": 10,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "203d49051e86c7894553a22f5376e6136d5eb39b4009e1a3c1ff863503494a10"
+        },
+        "9960_still_busy": {
+          "events": 13,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531959780,
+            4
+          ],
+          "stop_pc": 2214631838,
+          "trace_sha256": "e313072035196ddb973e53e447b7512690f152f84e12fdecc6392f2661f9b1c8"
+        },
+        "9960_upper_only": {
+          "events": 6,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "3517eebd95f190e6f85ff589fcda35e58faca6f22f499ab7cb8c60cf8520457b"
+        },
+        "9960_zero": {
+          "events": 6,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "637b3b2836924ccf01687b13b0a79c657fa742c79f0e4538650714576ee4817f"
+        }
+      },
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "label": "production-tx7"
+    },
+    "startup": {
+      "cases": {
+        "990e_equal_nonzero": {
+          "events": 3,
+          "outcome": "returned",
+          "pending": null,
+          "stop_pc": 1194328064,
+          "trace_sha256": "80c364f4add1f274d9461d56150f035ebc5349cd613f42721a3bda3356f4dbb4"
+        },
+        "990e_moving_peer": {
+          "events": 9,
+          "outcome": "returned",
+          "pending": null,
+          "stop_pc": 1194328064,
+          "trace_sha256": "df8161599bd4185cc57aa93ad153fa9a930dfafc4f6be6ee51eecf6a934da054"
+        },
+        "990e_pending_peer": {
+          "events": 4,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            1049642688,
+            4
+          ],
+          "stop_pc": 2214631738,
+          "trace_sha256": "db8ae40ee5ea4e453b765bf34b77ab92e8e69a9108d9a7c02bbc274c799b5d40"
+        },
+        "990e_pending_wait": {
+          "events": 3,
+          "outcome": "incomplete",
+          "pending": [
+            "wait_return",
+            2214606610,
+            2214631734
+          ],
+          "stop_pc": 2214606610,
+          "trace_sha256": "de06d2c27d0207123cd9614a0e8940b2d1dda234a7683fed76ef3d395e220c8f"
+        },
+        "990e_still_unequal": {
+          "events": 18,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531957772,
+            4
+          ],
+          "stop_pc": 2214631734,
+          "trace_sha256": "4b2aa7c5bae09cbfcd89ed16e251a44542dd51ba27d7f465268389775ceca4e2"
+        },
+        "990e_upper_difference": {
+          "events": 6,
+          "outcome": "returned",
+          "pending": null,
+          "stop_pc": 1194328064,
+          "trace_sha256": "ef713aba5662780560a524d623f13b11023ca2583cda40749082684c082a53a7"
+        },
+        "9960_busy_then_quiet": {
+          "events": 10,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "09fe1d87b46a2405ca5d7cc76694616855cc6f040bedf84f6d24b28c49559063"
+        },
+        "9960_pending_after_inner_clear": {
+          "events": 5,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531959780,
+            4
+          ],
+          "stop_pc": 2214631798,
+          "trace_sha256": "35848c71ec35c45158116f6ead2afeab951d52f2ddce4b72e2131cbdf1e5e9a2"
+        },
+        "9960_pending_after_quiet": {
+          "events": 3,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531959780,
+            4
+          ],
+          "stop_pc": 2214631798,
+          "trace_sha256": "0b5ff2b3777d687f58d274204b7e7c7c78bce6d3743a896e21aa90cf52f9bc21"
+        },
+        "9960_pending_final_wait": {
+          "events": 5,
+          "outcome": "incomplete",
+          "pending": [
+            "wait_return",
+            2214606610,
+            2214631816
+          ],
+          "stop_pc": 2214606610,
+          "trace_sha256": "66c48f300e8de2b1a1897aeaf6f80e93ae5207b403a1a9fdad3680638eeab6c4"
+        },
+        "9960_reasserted": {
+          "events": 10,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "203d49051e86c7894553a22f5376e6136d5eb39b4009e1a3c1ff863503494a10"
+        },
+        "9960_still_busy": {
+          "events": 13,
+          "outcome": "incomplete",
+          "pending": [
+            "read",
+            531959780,
+            4
+          ],
+          "stop_pc": 2214631838,
+          "trace_sha256": "e313072035196ddb973e53e447b7512690f152f84e12fdecc6392f2661f9b1c8"
+        },
+        "9960_upper_only": {
+          "events": 6,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "3517eebd95f190e6f85ff589fcda35e58faca6f22f499ab7cb8c60cf8520457b"
+        },
+        "9960_zero": {
+          "events": 6,
+          "outcome": "tail_boundary",
+          "pending": null,
+          "stop_pc": 2214612508,
+          "trace_sha256": "637b3b2836924ccf01687b13b0a79c657fa742c79f0e4538650714576ee4817f"
+        }
+      },
+      "code": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e",
+      "label": "experimental-rx-startup"
+    }
+  }
+}

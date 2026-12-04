@@ -1,0 +1,19 @@
+{
+  "schema": "rx-startup-local/v1",
+  "w18_export": "w18-views",
+  "startup_view": "startup-view",
+  "rx_call_pc": "REPLACE_WITH_PROVEN_LINKING_PC",
+  "startup": {
+    "parent_code": "27be42175bf845f0580f2897176a6b0712eed65ff91200ee1f42e5ec44ee701c",
+    "parent_data": "3ce199e557fa135875b30ac5b0ad180ca5313b06dfbb0b09d3aa6f02e66cc6f2",
+    "code": "REPLACE_WITH_APPROVED_RAW_CODE_ID",
+    "raw_data": "REPLACE_WITH_APPROVED_RAW_DATA_ID",
+    "copied": "REPLACE_WITH_CHECKED_LOADER_COPIED_ID",
+    "runtime_data": "REPLACE_WITH_CHECKED_LOADER_RUNTIME_DATA_ID",
+    "rx": {
+      "pc": "REPLACE_WITH_LINKED_RX_SYMBOL_PC",
+      "bytes": 0
+    }
+  },
+  "include_reset_tapes": false
+}

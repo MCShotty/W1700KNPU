@@ -1,0 +1,204 @@
+{
+  "hardware_irq": false,
+  "pair": "4dc9b2b9cc24e9d6e35dd2e0f511049621ce7df03281b5c4e58cddb56ddf0cc9",
+  "physical": false,
+  "results": {
+    "selected": {
+      "cases": [
+        {
+          "a0": 1516993677,
+          "case": "zero-count",
+          "counters": {
+            "index": 7,
+            "stat_04": 4294967295,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544960
+          },
+          "event_digest": "1e0d57a2b1e85e45fda1f826a0e90f4af9bc8e2540e538398aac9190c4e40e5f",
+          "events": 1,
+          "status_stores": 0
+        },
+        {
+          "a0": 1516993677,
+          "case": "initial-busy",
+          "counters": {
+            "index": 7,
+            "stat_04": 4294967295,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544960
+          },
+          "event_digest": "99684993552d7f4d09abfdb2aebc05b5be9b51df206ecea0579367945f211de0",
+          "events": 2,
+          "status_stores": 0
+        },
+        {
+          "a0": 2461794329,
+          "case": "direct-budget",
+          "counters": {
+            "index": 8,
+            "stat_04": 0,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967295,
+            "total": 0
+          },
+          "event_digest": "ab085fbb0b4ac324cb0fd953e9cd6a249c55584cd8e7d3c14407f1b79a4c694d",
+          "events": 19,
+          "status_stores": 1
+        },
+        {
+          "a0": 0,
+          "case": "dispatch-zero-budget",
+          "counters": {
+            "index": 7,
+            "stat_04": 4294967295,
+            "stat_08": 66,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544960
+          },
+          "event_digest": "f0da5780a48f89ea8430864be149530f19dc302d8444c0114134c076f87e48be",
+          "events": 12,
+          "status_stores": 1
+        },
+        {
+          "a0": 1874875441,
+          "case": "dispatch-fallback-then-busy",
+          "counters": {
+            "index": 0,
+            "stat_04": 4294967295,
+            "stat_08": 67,
+            "stat_0c": 258,
+            "stat_18": 4294967295,
+            "total": 270544961
+          },
+          "event_digest": "2f2f2038db94832f19f9741605925690818bdb7633096d06291a40ad4e220218",
+          "events": 40,
+          "status_stores": 2
+        },
+        {
+          "a0": 0,
+          "case": "fallback-null-stats",
+          "counters": {
+            "index": 8,
+            "stat_04": 4294967295,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544961
+          },
+          "event_digest": "55bc6aa7550353711ade0fe84fb29f1c2615a73e137dd4e93f9a8cbd2c3a9d8b",
+          "events": 22,
+          "status_stores": 1
+        }
+      ],
+      "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "external_irq_delivery_tested": false,
+      "irq_synthesized": false,
+      "linked_elf_sha256": "d4fc760d6497a2983e4a8307d6c3de5c1878db07b38620ffcd2912cb08abdfe5"
+    },
+    "startup": {
+      "cases": [
+        {
+          "a0": 1516993677,
+          "case": "zero-count",
+          "counters": {
+            "index": 7,
+            "stat_04": 4294967295,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544960
+          },
+          "event_digest": "1e0d57a2b1e85e45fda1f826a0e90f4af9bc8e2540e538398aac9190c4e40e5f",
+          "events": 1,
+          "status_stores": 0
+        },
+        {
+          "a0": 1516993677,
+          "case": "initial-busy",
+          "counters": {
+            "index": 7,
+            "stat_04": 4294967295,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544960
+          },
+          "event_digest": "99684993552d7f4d09abfdb2aebc05b5be9b51df206ecea0579367945f211de0",
+          "events": 2,
+          "status_stores": 0
+        },
+        {
+          "a0": 2461794329,
+          "case": "direct-budget",
+          "counters": {
+            "index": 8,
+            "stat_04": 0,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967295,
+            "total": 0
+          },
+          "event_digest": "ab085fbb0b4ac324cb0fd953e9cd6a249c55584cd8e7d3c14407f1b79a4c694d",
+          "events": 19,
+          "status_stores": 1
+        },
+        {
+          "a0": 0,
+          "case": "dispatch-zero-budget",
+          "counters": {
+            "index": 7,
+            "stat_04": 4294967295,
+            "stat_08": 66,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544960
+          },
+          "event_digest": "f0da5780a48f89ea8430864be149530f19dc302d8444c0114134c076f87e48be",
+          "events": 12,
+          "status_stores": 1
+        },
+        {
+          "a0": 1874875441,
+          "case": "dispatch-fallback-then-busy",
+          "counters": {
+            "index": 0,
+            "stat_04": 4294967295,
+            "stat_08": 67,
+            "stat_0c": 258,
+            "stat_18": 4294967295,
+            "total": 270544961
+          },
+          "event_digest": "2f2f2038db94832f19f9741605925690818bdb7633096d06291a40ad4e220218",
+          "events": 40,
+          "status_stores": 2
+        },
+        {
+          "a0": 0,
+          "case": "fallback-null-stats",
+          "counters": {
+            "index": 8,
+            "stat_04": 4294967295,
+            "stat_08": 65,
+            "stat_0c": 257,
+            "stat_18": 4294967294,
+            "total": 270544961
+          },
+          "event_digest": "55bc6aa7550353711ade0fe84fb29f1c2615a73e137dd4e93f9a8cbd2c3a9d8b",
+          "events": 22,
+          "status_stores": 1
+        }
+      ],
+      "code_sha256": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e",
+      "external_irq_delivery_tested": false,
+      "irq_synthesized": false,
+      "linked_elf_sha256": "d4fc760d6497a2983e4a8307d6c3de5c1878db07b38620ffcd2912cb08abdfe5"
+    }
+  },
+  "worker_object": "ad7315cdf8f739986ac5b8cb24b105687215a938c54ca2096d7949b7f65551eb"
+}

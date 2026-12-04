@@ -2,6 +2,11 @@
 
 ## Selected OpenWrt And TX7
 
+Start at the [integrated RX startup pair](research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md)
+and [measured STOP path](research/checkpoints/2026-12-05-npu-ingress-workers/REPORT.md).
+Preserve the real allocation-caller links at `0x8400b932` and `0x8400bab8`: the relocated draft passed the loader but chose fallback.
+Checked STOP, legacy SET 4 and the buffer-reset wait are different paths. None proves an external ingress drain.
+
 Start cold-start follow-up at the [checked source initializers](research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) and the [host-adapter/gate evidence](research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md). All four r7 host ring bases were actually published in the offline host window and their geometry passed native validation. Do not substitute retail TX1's 1024-entry layout for r7's 512-entry layout, or treat all-eight-parked as a drain or permission to start.
 
 Use `r38728-merged-3e2654d3e6-tx7`, lock `fcc181b2`, Linux 6.18.64,
