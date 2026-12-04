@@ -1,10 +1,10 @@
 # Experimental NPU Components
 
-The [RX publication checkpoint](../../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)
-traces the selected firmware through both host RX rings and tests a
-two-fence candidate separately. It is **not** part of the selected
-tx6p5 firmware pair. CPU/RV ordering and physical retirement are
-different contracts.
+The [TX7 RX publication checkpoint](../../research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)
+selects [rx-publish.S](rx-publish.S) in the actual pair. Both host RX
+rings use the two fences. The [preceding TX6p5 experiment](../../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)
+tested the same instructions without including them in that release.
+Neither hart ordering nor Linux loader acceptance proves physical retirement.
 
 ## Checked Startup Gate
 

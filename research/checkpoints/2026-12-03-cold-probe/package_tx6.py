@@ -31,10 +31,11 @@ def stage():
     stage_checked_pair(dest,out,'tx6',expected=pins)
 
 
-def solver(before,after,manifest):
+def solver(before,after,manifest,*,parent_hash=PARENT_HASH,previous_manifest='caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37',
+           previous='20261124_p4-r1',selected=NEW):
     tools=ROOT/'.build/merged-openwrt';apk=tools/'staging_dir/host/bin/apk'
     deps=tools/'bin/targets/airoha/an7581/packages'
-    need(os.statvfs('/').f_flag & os.ST_RDONLY and sha(before)==PARENT_HASH,'Invalid solver environment')
+    need(os.statvfs('/').f_flag & os.ST_RDONLY and sha(before)==parent_hash,'Invalid solver environment')
     def call(*args):
         return subprocess.check_output([apk,'--no-network','--no-cache','--allow-untrusted',*args],
                                        text=True,timeout=60,stderr=subprocess.PIPE)
@@ -50,12 +51,12 @@ def solver(before,after,manifest):
     call(*base,'--repository',a,'add','--initdb','--usermode',*flags,NAME)
     files=root/'lib/firmware/airoha'
     start=sha(files/'w1700k-npu-pair.json')
-    need(start=='caad0d2da0fda7a85d1faa19c6f497fab2da8a6e29fe78f9afbc8bcb9a212f37','Wrong starting bundle')
+    need(start==previous_manifest,'Wrong starting bundle')
     call(*base,'--repository',b,'upgrade',*flags)
     pins=json.loads((ROOT/'firmware/source-lock.json').read_bytes())['checked_npu_pair']
     final=[sha(files/n) for n in ('en7581_MT7996_npu_rv32.bin','en7581_MT7996_npu_data.bin','w1700k-npu-pair.json')]
     need(final==[pins['code'],pins['data'],manifest],'Normal solver upgrade did not select all three payloads')
-    return dict(previous='20261124_p4-r1',selected=NEW,previous_archive=sha(before),selected_archive=sha(after),
+    return dict(previous=previous,selected=selected,previous_archive=sha(before),selected_archive=sha(after),
                 previous_manifest=start,upgraded_files=final,installed_on_router=False,scripts_executed=False)
 
 

@@ -2,6 +2,16 @@
 
 ## Current Source: OpenWrt r38728
 
+**r38728-merged-3e2654d3e6-tx7**, Linux **6.18.64**, mt76 **r7**.
+The [selected NPU RX fix](research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)
+orders descriptor metadata before ownership and ownership before the
+producer index. The complete firmware pair rebuilt reproducibly,
+passed the Linux loader, and started eight emulated harts from that
+loader's memory. The offline package manager upgraded all three
+bundle files together. No new full FIT, physical boot or client result.
+
+## Predecessor: tx6p5
+
 **r38728-merged-3e2654d3e6-tx6p5**, Linux **6.18.64**, mt76 **r7**.
 The [publication and shutdown checkpoint](research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)
 fixes a late Linux TX doorbell after stop. The complete predecessor

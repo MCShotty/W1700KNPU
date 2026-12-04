@@ -15,7 +15,7 @@ index 9246562..3b3c9e7 100644
  
  include $(INCLUDE_DIR)/package.mk
 diff --git a/package/firmware/linux-firmware/airoha.mk b/package/firmware/linux-firmware/airoha.mk
-index 7e6c919..7d6597b 100644
+index 7e6c919..7464326 100644
 --- a/package/firmware/linux-firmware/airoha.mk
 +++ b/package/firmware/linux-firmware/airoha.mk
 @@ -29,12 +29,18 @@ endef
@@ -26,7 +26,7 @@ index 7e6c919..7d6597b 100644
 +define Package/airoha-en7581-mt7996-npu-firmware
 +  $(call Package/firmware-default,Airoha EN7581+MT7996 NPU firmware,,LICENSE.airoha)
 +  # Bump the local revision when the checked firmware bundle changes.
-+  VERSION:=$(PKG_VERSION)_p$(PKG_RELEASE)-r2
++  VERSION:=$(PKG_VERSION)_p$(PKG_RELEASE)-r3
 +endef
 +
  define Package/airoha-en7581-mt7996-npu-firmware/install

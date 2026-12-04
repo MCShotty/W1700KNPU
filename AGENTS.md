@@ -1,6 +1,19 @@
 # W1700KNPU Workspace
 
-## Selected OpenWrt And TX6p5
+## Selected OpenWrt And TX7
+
+Use `r38728-merged-3e2654d3e6-tx7`, lock `fcc181b2`, Linux 6.18.64,
+mt76 r7 and the checked NPU firmware package `20261124_p4-r3`.
+The [RX pair and loader checkpoint](research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)
+promotes the two RV32 RX publication fences. Its image profile is v3;
+the actual Linux loader ABI is still v2. The old CODE/DATA/manifest
+must not be mixed with this bundle. Eight harts parked on the
+loader-published bytes. Separate RX snapshots reached the selected
+ARM64 driver; they are not evidence of a physical IRQ or shared-bus
+retirement. Keep the board disconnected; do not credit a drain, force
+READY, or reuse a pending token on any of these results.
+
+## Predecessor TX6p5
 
 Use `r38728-merged-3e2654d3e6-tx6p5`, source lock `87bbd340`, Linux
 6.18.64 and mt76 release r7. The [pending-stop and publication report](research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)

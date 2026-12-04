@@ -1,11 +1,12 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261204-3e26-tx6p5",
+  "build_directory": ".build/openwrt-ubi2-20261204-3e26-tx7",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "checked_npu_pair": {
-    "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
-    "data": "e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13"
+    "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf"
   },
+  "checked_npu_rx_publish": "owner-fences-v1",
   "checked_npu_startup": "park-before-rings-v1",
   "component_sources": [
     {
@@ -348,7 +349,7 @@
       {
         "mode": "0o644",
         "path": "package/firmware/linux-firmware/airoha.mk",
-        "sha256": "53b7626be607dafa1a3758788d010b1fb46ed28d22437d1078c7b399ea41f1fe"
+        "sha256": "798dd3ee0c01ca196b0cda2ad3a153fe5e263546f212356d3cc3374d62f82c30"
       },
       {
         "mode": "0o644",
@@ -898,14 +899,14 @@
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "293c75d4ba0fb31646c9098dfc37ef453a443f6dae74e695f8c8b62e971b5fff"
+        "sha256": "7140c550b1b551c91ad9e2d3bcf883dae57b902c69753e027f52e98169709457"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261204-3e2654d3-checked-npu-tx6p5",
+  "snapshot": "ubi2-20261204-3e2654d3-checked-npu-tx7",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

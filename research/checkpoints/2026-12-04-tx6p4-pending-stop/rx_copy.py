@@ -11,17 +11,25 @@ from rx_publication import CODE,HERE,MMIO,PAYLOAD,R,RINGS,RW,STACK,STATS,STOP,WR
 from test_gdma_copy_guard import CompletionDevice
 
 
-def finish(u,code,group,head,*,early):
+def finish(u,code,group,head,*,early,capture=None):
     buf=0x47200000;slot=RINGS[group]+24*head;idx=MMIO+0x188+16*group
     frame=bytes.fromhex('02000000000202000000000188b5')+bytes(range(82))
     for addr in (buf,PAYLOAD):u.mem_map(addr,4096,RW)
     u.mem_write(PAYLOAD,frame);u.mem_write(buf,bytes([0xa5])*100);before=bytes(u.mem_read(slot,24))
+    def snapshot(phase):
+        if capture:
+            capture(phase,bytes(u.mem_read(slot,24)),bytes(u.mem_read(buf,100)),rd(u,idx))
+    snapshot('posted')
     h=SimpleNamespace(cpu=u,put32=lambda a,v:put(u,a,v),get32=lambda a:rd(u,a),pause_on_launch=False,fault_on_launch=False)
     dev=CompletionDevice(h,channel=3,early_done=early,idle_at=5)
     events=[];order=[];calls=[];paused=False
     def instructions(vm,pc,n,_):
         if pc in (WRITER,CODE+0x53a6):calls.append(pc)
-        if events and n==4 and bytes(vm.mem_read(pc,4))==bytes.fromhex('0f00f00f'):order.append('fence')
+        if events and n==4 and bytes(vm.mem_read(pc,4))==bytes.fromhex('0f00f00f'):
+            order.append('fence')
+            if capture:
+                require(len(events) in (2,3),'Unexpected publication fence')
+                snapshot('metadata-only' if len(events)==2 else 'owner-visible')
         if pc==CODE+0x4212:
             require(code[0x4212:0x4216]==bytes.fromhex('732540f1'),'Unexpected hart-ID source')
             vm.reg_write(R[10],3);vm.reg_write(rv.UC_RISCV_REG_PC,pc+4)
@@ -46,7 +54,7 @@ def finish(u,code,group,head,*,early):
                 dev.control&2 and dev.done&8 and not dev.finished and not dev.copies and not events and
                 bytes(u.mem_read(buf,100))==bytes([0xa5])*100 and bytes(u.mem_read(slot,24))==before and
                 rd(u,idx)==head,'Early DONE escaped before modeled visibility')
-        paused=True;u.emu_start(pc,STOP,count=10000)
+        snapshot('early-done');paused=True;u.emu_start(pc,STOP,count=10000)
     after=bytes(u.mem_read(slot,24));owner=int.from_bytes(after[:4],'little');next_head=(head+1)%512
     require(calls==[WRITER,CODE+0x53a6] and u.reg_read(rv.UC_RISCV_REG_PC)==STOP and u.reg_read(R[10])==0
             and u.reg_read(R[2])==STACK+4096 and u.reg_read(rv.UC_RISCV_REG_MSTATUS)&8 and
@@ -57,6 +65,7 @@ def finish(u,code,group,head,*,early):
             and before[4:12]==bytes(8) and after[12:]==before[12:] and
             rd(u,idx)==next_head==events[-1][2] and rd(u,STATS+8192+0x38)==1,'Incomplete RX publication')
     state=struct.pack('<32I',*[u.reg_read(reg) for reg in R[1:]],u.reg_read(rv.UC_RISCV_REG_MSTATUS))
+    snapshot('published')
     return dict(group=group,head=head,next=next_head,early_done=early,held_before_visible=paused,copy=dev.summary(),
                 payload_bytes=len(frame),payload=sha256(frame).hexdigest(),owner=owner,order=events,publication=order,
                 returned_registers_descriptor=sha256(state+after).hexdigest(),physical=False)

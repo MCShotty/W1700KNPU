@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX7 RX Ordering Reaches The Loader
+
+Selected source `fcc181b2`, mt76 r7 unchanged and NPU APK
+`20261124_p4-r3`. The [pair, loader and consumer report](../research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)
+binds 18 changed CODE bytes and only the embedded CODE digest in DATA.
+The 16-byte RX component is selected by default. The checked image
+profile is v3; the Linux pair ABI and runtime layout remain v2.
+The actual loader passed all 60 cases and eight broken variants, and
+both new/old cross-pairs were rejected before copying anything.
+Its published memory booted all eight emulated harts without an ELF
+overlay or a synthetic identity. Exact RX0/RX1 publication snapshots
+reached the selected ARM64 poller. Early DONE was not consumed.
+No board boot, physical IRQ, drain acknowledgement or client result.
+
 ## 2026-12-04 - TX6p5 Orders Checked CPU Publishers
 
 Selected source `87bbd340`, mt76 r7, unchanged checked NPU pair and

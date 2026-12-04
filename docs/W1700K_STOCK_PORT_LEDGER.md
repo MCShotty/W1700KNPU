@@ -1,5 +1,30 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX7 Selects The Ordered RX Firmware Pair
+
+[Complete source, ELF, raw pair, loader, RX consumption and normal APK upgrade](../research/checkpoints/2026-12-04-rx-order-pair/REPORT.md).
+The default builder now puts the two RX publication fences in a
+dedicated 16-byte executable section. All 22 existing components and
+172 preceding hooks match; only 18 CODE bytes and the 32-byte CODE
+digest in DATA differ. New source lock `fcc181b2`, mt76 remains r7.
+The package solver upgraded `20261124_p4-r2` to `20261124_p4-r3`
+without scripts and installed the exact CODE, DATA and manifest.
+
+The linked image matrix includes 25 groups, including ELF symbol/section
+ownership and instruction mutation checks. The actual Linux loader
+passed its 60 cases, rejected eight broken implementations, and refused
+both cross-revision pairs with zero copies or exposure. Actual copied
+CODE and provisioned DATA started all eight RV32 harts, with the same
+boot results as the preceding pair. Both receiver rings preserved their
+congestion behavior. Across 36 scheduled Linux RX snapshots, eight final
+publications and eight owner-marked slots still showing the old producer
+index reached the radio callback. Eight metadata-only and twelve
+posted/early-DONE snapshots consumed nothing.
+All 508 repository regressions and 25 image groups passed. Three independent
+loader runs produced identical receipts; both the default and explicit
+builds booted. The aggregate receipt and four predecessor receipts reproduced.
+No physical IRQ, device drain, current full FIT, flash or client test.
+
 ## 2026-12-04 - TX6p5 CPU Publication And RX Firmware Ordering
 
 [Driver, firmware and reproduction report](../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md).

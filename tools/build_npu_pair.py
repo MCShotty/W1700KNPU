@@ -29,9 +29,11 @@ from test_barrier_workers import SITES as WORKER_SITES
 from test_barrier_core5 import SITES as CORE5_SITES
 
 
-def source_inputs():
+def source_inputs(*, rx_publish=False):
     sources = {Path(__file__), ROOT / 'tools/npu_image.py',
                ROOT / 'tests/npu/rro-wire-native-abi.h'}
+    if rx_publish:
+        sources.update(ROOT / 'firmware/npu' / f for f in ('rx-publish.S', 'rx-publish.ld'))
     for directory, patterns in ((ROOT / 'firmware/npu', ('*.c', '*.h')),
                                 (ROOT / 'tests/npu', ('*.c', '*.S', '*.ld'))):
         for pattern in patterns:
@@ -60,6 +62,8 @@ def hook_plan(code, components):
     put(0x840053a6, 'base', 'npu_emulation_gdma_copy', '93174500')
     if 'cold-rings' in components:
         put(image.COLD_RING_CALL, 'cold-rings', 'w1700k_cold_ring_gate', 'ef10804b', rd=1)
+    if 'rx-publish' in components:
+        put(image.RX_PUBLISH_SITE, 'rx-publish', image.RX_PUBLISH_SYMBOL, image.RX_PUBLISH_BEFORE)
     reset, allocator = composition.reset, composition.allocator
     put(reset.CALL, 'reset', 'npu_emulation_allocator_reset_prepare', reset.PREIMAGES[reset.CALL], rd=1)
     put(reset.SKIP, 'reset', before=reset.PREIMAGES[reset.SKIP], target=0x840052e4)
@@ -109,15 +113,36 @@ def build_cold_rings(destination, base):
     return path
 
 
+def build_rx_publish(destination):
+    path = destination / 'rx-publish.elf'
+    source = ROOT / 'firmware/npu'
+    lld = shutil.which('ld.lld') or ROOT / '.local/npu-barrier/lld/usr/lib/llvm-21/bin/ld.lld'
+    composition.run([shutil.which('clang'), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+                     '-nostdlib', f'--ld-path={lld}', '-Wl,--no-relax,--build-id=none',
+                     '-Wl,-T,' + str(source / 'rx-publish.ld'), source / 'rx-publish.S', '-o', path])
+    return path
+
+
 def selected_cold_rings(lock):
     startup = lock.get('checked_npu_startup', 'native-ring-wait')
     image.require(startup in ('native-ring-wait', 'park-before-rings-v1'), 'unknown-checked-startup')
     return startup == 'park-before-rings-v1'
 
 
-def build(destination, *, firmware_directory=None, cold_ring_gate=None):
-    if cold_ring_gate is None:
-        cold_ring_gate = selected_cold_rings(json.loads((ROOT / 'firmware/source-lock.json').read_bytes()))
+def selected_rx_publish(lock):
+    mode = lock.get('checked_npu_rx_publish', 'native')
+    image.require(mode in ('native', 'owner-fences-v1'), 'unknown-checked-rx-publish')
+    return mode == 'owner-fences-v1'
+
+
+def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publish=None):
+    if cold_ring_gate is None or rx_publish is None:
+        lock = json.loads((ROOT / 'firmware/source-lock.json').read_bytes())
+        if cold_ring_gate is None:
+            cold_ring_gate = selected_cold_rings(lock)
+        if rx_publish is None:
+            rx_publish = selected_rx_publish(lock)
+    image.require(not rx_publish or cold_ring_gate, 'rx-publish-requires-cold-rings')
     destination = destination.resolve()
     image.require(any(destination.is_relative_to(ROOT / name) for name in ('.local', '.build')), 'output-outside-build-storage')
     image.require(not destination.exists(), 'output-exists')
@@ -129,7 +154,7 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None):
     image.require((image.sha(original_code), image.sha(original_data)) == (image.CODE_SHA, image.DATA_SHA),
                   'wrong-original-pair')
     destination.mkdir(parents=True)
-    inputs = source_inputs()
+    inputs = source_inputs(rx_publish=rx_publish)
     paths, parts = composition.build(destination=destination / 'components', negative_controls=False,
                                      rro_wire=True)
     page_dir, rx_dir, packet_dir, tx_dir, descriptor_dir = [destination / name for name in ('page', 'rx', 'packet', 'tx', 'descriptor')]
@@ -165,6 +190,8 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None):
                           'cold-rx-pcie': rx_pcie_path, 'cold-pcie-tail': tail_path, 'cold-inode': inode_path}
     if cold_ring_gate:
         components['cold-rings'] = build_cold_rings(destination, parts['base'])
+    if rx_publish:
+        components['rx-publish'] = build_rx_publish(destination)
     layout = composition.memory_layout(components, original_code_bytes=len(original_code), negative_controls=False)
     hooks = hook_plan(original_code, components)
     edits = [dict(site=0x8401b230, before=struct.pack('<I', 58879).hex(),
@@ -175,7 +202,7 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None):
              dict(address=composition.boot.SESSION, bytes=20, purpose='fresh V2 session storage'),
              dict(address=composition.boot.LOADER, bytes=8, purpose='fresh per-boot identity')]
     code, data, manifest = image.assemble(original_code, original_data, components, hooks, edits, initializers, slots)
-    image.require(source_inputs() == inputs, 'sources-changed-during-build')
+    image.require(source_inputs(rx_publish=rx_publish) == inputs, 'sources-changed-during-build')
     manifest['inputs'] = inputs | {str(code_input.relative_to(ROOT)): image.sha(original_code),
                                   str(data_input.relative_to(ROOT)): image.sha(original_data)}
     manifest['memory_layout'] = layout
@@ -193,10 +220,13 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--cold-ring-gate', action='store_const', const=True, default=None,
                         help='explicitly request the coordinator handoff before selecting a new lock')
+    parser.add_argument('--rx-publish', action=argparse.BooleanOptionalAction, default=None,
+                        help='qualify an explicit RX ordering profile before selecting its source lock')
     parser.add_argument('--firmware-directory', type=Path,
                         help='Pinned original MT7996 pair directory inside the workspace')
     args = parser.parse_args()
-    path, manifest = build(args.output, firmware_directory=args.firmware_directory, cold_ring_gate=args.cold_ring_gate)
+    path, manifest = build(args.output, firmware_directory=args.firmware_directory,
+                           cold_ring_gate=args.cold_ring_gate, rx_publish=args.rx_publish)
     print(json.dumps(dict(output=str(path), code=manifest['code'], data=manifest['data'], hooks=len(manifest['hooks']),
                           loader_provisioned=False)))
 

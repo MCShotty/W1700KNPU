@@ -1,0 +1,89 @@
+{
+  "changed_exports": [
+    "package/firmware/linux-firmware/airoha.mk",
+    "version"
+  ],
+  "export": {
+    "component_installs": 31,
+    "defconfig": "b20893e8e237eb0ab863288e463f9dc370ea9927bbe66b3cbbd14ec222155a33",
+    "feeds": 5,
+    "luci": {
+      "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+      "checked_paths": 5,
+      "patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9"
+    },
+    "openwrt": {
+      "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+      "checked_paths": 121,
+      "patched_tree": "55d045f922b709786aecef9278e45b9f53a00d0d"
+    }
+  },
+  "full_fit": false,
+  "manifest": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+  "mt76_unchanged": true,
+  "package": {
+    "archive": "airoha-en7581-mt7996-npu-firmware-20261124_p4-r3.apk",
+    "archive_sha256": "34c3288f0b14b634f4b288221eec197b302ab4adba6212f348fc43afc5a26c49",
+    "bytes": 188021,
+    "components": 31,
+    "exports": {
+      "luci": 5,
+      "openwrt": 121
+    },
+    "extracted": {
+      "en7581_MT7996_npu_data.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "en7581_MT7996_npu_rv32.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "w1700k-npu-pair.json": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54"
+    },
+    "full_image": false,
+    "hardware": false,
+    "installed": false,
+    "missing_data_refused": true,
+    "package": {
+      "arch": "aarch64_cortex-a53",
+      "depends": [
+        "libc"
+      ],
+      "description": "Airoha EN7581+MT7996 NPU firmware",
+      "hashes": "31010a7a76512c35a64c6e567085c3eebb0728e7",
+      "installed-size": 1230785,
+      "maintainer": "Felix Fietkau <nbd@nbd.name>",
+      "name": "airoha-en7581-mt7996-npu-firmware",
+      "origin": "feeds/base/firmware/linux-firmware",
+      "provides": [
+        "airoha-en7581-mt7996-npu-firmware-any"
+      ],
+      "tags": [
+        "openwrt:section=firmware"
+      ],
+      "url": "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git",
+      "version": "20261124_p4-r3"
+    },
+    "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105"
+  },
+  "pair": {
+    "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf"
+  },
+  "parent_lock": "87bbd3400c39e197335bd367ee540cd1cdc37e1a8a0819d70926ba0b672b05ce",
+  "parent_refused_by_new_lock": true,
+  "physical": false,
+  "release": "ubi2-20261204-3e2654d3-checked-npu-tx7",
+  "repeated_archive": true,
+  "selected_default_build": true,
+  "solver": {
+    "installed_on_router": false,
+    "previous": "20261124_p4-r2",
+    "previous_archive": "b0729a42e62bc3c29dd6b32e4c2b6637fec61639a64eb61210da395d19ab1caf",
+    "previous_manifest": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+    "scripts_executed": false,
+    "selected": "20261124_p4-r3",
+    "selected_archive": "34c3288f0b14b634f4b288221eec197b302ab4adba6212f348fc43afc5a26c49",
+    "upgraded_files": [
+      "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54"
+    ]
+  },
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105"
+}

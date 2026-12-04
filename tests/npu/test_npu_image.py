@@ -159,8 +159,10 @@ class ImageTests(unittest.TestCase):
         binding = self.manifest['rro_binding']
         symbols = image.symbols(self.components['rro-wire'])
         pins = image.sha(self.raw_code), image.sha(self.raw_data)
-        count = 168 if pins == image.TX3_PAIR else 171 if pins == image.TX5_PAIR else 172
+        predecessors = {image.TX3_PAIR: 168, image.TX5_PAIR: 171, image.TX6_PAIR: 172}
+        count = predecessors.get(pins, 173)
         self.assertEqual((image.PAIR_VERSION, len(self.raw_data), len(self.manifest['hooks'])), (2, 0x6480, count))
+        self.assertEqual(self.manifest['profile'] == image.RX_PUBLISH_PROFILE, count == 173)
         for veneer, target, name in (
                 ('mailbox_veneer', 'mailbox_target', 'npu_emulation_rro_mailbox'),
                 ('cold_ready_veneer', 'cold_ready_target', 'npu_emulation_rro_cold_ready')):
@@ -173,6 +175,28 @@ class ImageTests(unittest.TestCase):
         self.assertEqual((bss['start'], bss['end'] - bss['start']),
                          (binding['session_address'], image.RRO_SESSION_BYTES))
         self.assertEqual(symbols['npu_emulation_rro_session_state'], bss['start'])
+
+    def test_rx_publish_symbol_owns_actual_executable_bytes(self):
+        if self.manifest['profile'] != image.RX_PUBLISH_PROFILE:
+            self.assertNotIn('rx-publish',self.components)
+            return
+        name='rx-publish';e=image.elf(self.components[name]);off=image.RX_PUBLISH_ENTRY-image.CODE
+        image.check_rx_publish_elf(e,self.raw_code[off:off+16])
+        def field(where,value):
+            def mutate(elf,raw):
+                sec=elf.get_section_index('.rx_publish')
+                struct.pack_into('<I',raw,elf['e_shoff']+sec*elf['e_shentsize']+where,value)
+            return mutate
+        def symbol_section(elf,raw):
+            syms=elf.get_section_by_name('.symtab')
+            i,=[i for i,s in enumerate(syms.iter_symbols()) if s.name==image.RX_PUBLISH_SYMBOL]
+            struct.pack_into('<H',raw,syms['sh_offset']+i*syms['sh_entsize']+14,elf.get_section_index('.symtab'))
+        def wrong_body(elf,raw):
+            pos=elf.get_section_by_name('.rx_publish')['sh_offset']+2
+            raw[pos:pos+4]=bytes.fromhex('13000000')
+        for bad in (field(8,7),field(12,image.RX_PUBLISH_ENTRY+4),symbol_section):
+            self.mutated_elf(name,bad,'wrong-rx-publish-elf-section',assemble=True)
+        self.mutated_elf(name,wrong_body,'wrong-rx-publish-elf-bytes',assemble=True)
 
     def test_cold_ring_entry_matches_linked_target(self):
         hook = [r for r in self.manifest['hooks'] if r['site'] == image.COLD_RING_CALL]

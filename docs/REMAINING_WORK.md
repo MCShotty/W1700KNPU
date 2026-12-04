@@ -1,6 +1,28 @@
 # Remaining W1700K Work
 
-## After TX6p5 CPU Publication
+## After TX7 RX Publication
+
+The [complete RX pair and loader qualification](../research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)
+closes the first TX6p5 task below. The real builder, source lock,
+firmware APK, checked Linux loader, RV32 reset, both receive producers
+and the compiled ARM64 RX consumer now agree. Do not redo the isolated
+sidecar as a substitute for this selected pair.
+
+1. Run the complete r7 PCI/NPU owner with the TX7 loader publication,
+   including a submitted packet, a delayed scheduler kick, and a held
+   IRQ at stop. The full 339-message pending-stop run used r6; TX7's
+   eight-hart boot and phase snapshots are not that joined run.
+2. Trace the SoC mechanism that converts an RX producer update into a
+   host IRQ and excludes later writes for the same generation. The
+   RV32 fences order hart stores; the IRQ status, cache fabric and
+   other bus masters have independent lifetimes. A scheduled Linux poll
+   consumed an owner-marked slot before the RV producer-index write; do
+   not infer that a stale index means neither side could observe ownership.
+3. Device-origin radio-ready, physical DMA/TXFREE, current complete FIT
+   and actual-client traffic remain unqualified. Preserve retained
+   backing and keep the board disconnected.
+
+## Preceding TX6p5 CPU Publication
 
 Read the [pending-owner, RX writer and package report](../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md).
 The previous full-r6 cold-run requirement is met: four independent

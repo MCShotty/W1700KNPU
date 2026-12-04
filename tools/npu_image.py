@@ -17,6 +17,11 @@ ORIGINAL_CODE_BYTES, ORIGINAL_DATA_BYTES = 122336, 3084
 TX5_PAIR = ('af4cd9ec50cebea293a3de19b3fd1e5dc3b7d6812d8a7410ffb32b311982102f',
             '870648c78fedfca7eee6ed516b4af56e27c79317ae1bde4bd7db1e4931545425')
 COLD_RING_CALL, COLD_RING_ENTRY = CODE + 0xe37a, CODE + 0x47000
+TX6_PAIR = ('49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4',
+            'e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13')
+RX_PUBLISH_SITE, RX_PUBLISH_ENTRY = CODE + 0xf5fe, CODE + 0x5402c
+RX_PUBLISH_SYMBOL, RX_PUBLISH_BEFORE = 'w1700k_rx_publish_owner', 'a2471cc0'
+RX_PUBLISH_PROFILE = 'mt7996-native-cold-v3'
 COMPONENTS = frozenset(('base', 'bridge', 'reset', 'allocator', 'txdone', 'order', 'headers',
                         'egress', 'packets', 'cold-pages', 'rx-stats', 'cold-packets', 'cold-tx', 'cold-descriptor', 'cold-tx-buffer', 'cold-rx-event', 'cold-txdone', 'cold-rx-pcie', 'cold-pcie-tail', 'cold-inode', 'rro-wire'))
 TXDONE_RETURN = {0xb0a8: ('w1700k_txdone_retry', '97978fba'),
@@ -91,6 +96,27 @@ def jal(site, target, rd=0):
     return struct.pack('<I', word)
 
 
+def rx_publish_body():
+    displaced = bytes.fromhex(RX_PUBLISH_BEFORE)
+    fence = bytes.fromhex('0f00f00f')
+    return displaced[:2] + fence + displaced[2:] + fence + jal(RX_PUBLISH_ENTRY + 12, RX_PUBLISH_SITE + 4)
+
+
+def check_rx_publish_elf(binary, packed=None):
+    symbols_ = binary.get_section_by_name('.symtab').get_symbol_by_name(RX_PUBLISH_SYMBOL) or []
+    require(len(symbols_) == 1, 'wrong-rx-publish-symbol')
+    sym = symbols_[0]
+    require(sym['st_info']['type'] == 'STT_FUNC' and isinstance(sym['st_shndx'], int) and
+            binary['e_entry'] == sym['st_value'] == RX_PUBLISH_ENTRY and sym['st_size'] == 16, 'wrong-rx-publish-symbol')
+    allocated = [i for i,s in enumerate(binary.iter_sections()) if s['sh_flags'] & 2 and s['sh_size']]
+    section = binary.get_section(sym['st_shndx'])
+    require(allocated == [sym['st_shndx']] and section.name == '.rx_publish' and
+            (section['sh_type'], section['sh_flags'], section['sh_addr'], section['sh_size']) ==
+            ('SHT_PROGBITS', 6, RX_PUBLISH_ENTRY, 16), 'wrong-rx-publish-elf-section')
+    body = section.data()
+    require(body == rx_publish_body() and (packed is None or packed == body), 'wrong-rx-publish-elf-bytes')
+
+
 def boundary(data, address):
     decoder = Cs(CS_ARCH_RISCV, CS_MODE_RISCV32 | CS_MODE_RISCVC)
     instructions = list(decoder.disasm(data, address))
@@ -109,10 +135,13 @@ def descriptor(code, payload):
     return struct.pack('<16I', *fields) + hashlib.sha256(code).digest() + hashlib.sha256(payload).digest()
 
 
-def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=False):
+def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=False, rx_publish=False):
     sites = HOOK_SITES - {CODE + off for off in TXDONE_RETURN} if previous else HOOK_SITES
     if cold_rings:
         sites = sites | {COLD_RING_CALL}
+    if rx_publish:
+        require(cold_rings and not previous, 'rx-publish-requires-cold-rings')
+        sites = sites | {RX_PUBLISH_SITE}
     require(len(hooks) == len(sites) and {p['site'] for p in hooks} == sites, 'incomplete-hook-set')
     for patch in hooks:
         return_hook = TXDONE_RETURN.get(patch['site'] - CODE)
@@ -124,6 +153,10 @@ def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=Fal
         if patch['site'] == COLD_RING_CALL:
             require((patch['before'],patch.get('component'),patch.get('symbol'),patch['target']) ==
                     ('ef10804b','cold-rings','w1700k_cold_ring_gate',COLD_RING_ENTRY), 'wrong-cold-ring-hook')
+        if patch['site'] == RX_PUBLISH_SITE or patch.get('component') == 'rx-publish':
+            require((patch['site'], patch['before'], patch.get('component'), patch.get('symbol'), patch['target']) ==
+                    (RX_PUBLISH_SITE, RX_PUBLISH_BEFORE, 'rx-publish', RX_PUBLISH_SYMBOL, RX_PUBLISH_ENTRY),
+                    'wrong-rx-publish-hook')
     require(len(edits) == 1 and all(edits[0].get(k) == v for k, v in BRIDGE_EDIT.items()), 'wrong-data-edit')
     require(len(initializers) == 1 and initializers[0]['address'] == STARTUP_ADDRESS and
             bytes.fromhex(initializers[0]['bytes']) == STARTUP_BYTES, 'wrong-startup-initializer')
@@ -150,14 +183,18 @@ def check_target(patch, sections):
 def assemble(code, data, components, patches, edits=(), initializers=(), loader_slots=()):
     require(sha(code) == CODE_SHA and sha(data) == DATA_SHA, 'wrong-original-pair')
     cold_rings = 'cold-rings' in components
-    profile(patches, edits, initializers, loader_slots, cold_rings=cold_rings)
-    require(set(components) == COMPONENTS | ({'cold-rings'} if cold_rings else set()), 'incomplete-components')
+    rx_publish = 'rx-publish' in components
+    profile(patches, edits, initializers, loader_slots, cold_rings=cold_rings, rx_publish=rx_publish)
+    require(set(components) == COMPONENTS | ({'cold-rings'} if cold_rings else set()) |
+            ({'rx-publish'} if rx_publish else set()), 'incomplete-components')
     sections, occupied, tables, sizes = [], [], {}, {}
     provenance = {}
     for name, path in components.items():
         binary = elf(path)
         tables[name] = {s.name: s['st_value'] for s in binary.get_section_by_name('.symtab').iter_symbols() if s.name}
         sizes[name] = {s.name: s['st_size'] for s in binary.get_section_by_name('.symtab').iter_symbols() if s.name}
+        if name == 'rx-publish':
+            check_rx_publish_elf(binary)
         provenance[name] = dict(path=str(path), sha256=sha(Path(path).read_bytes()))
         for section in binary.iter_sections():
             if not section['sh_flags'] & 2 or not section['sh_size']:
@@ -249,7 +286,7 @@ def assemble(code, data, components, patches, edits=(), initializers=(), loader_
         require(output_data[address - SRAM:address - SRAM + size] == bytes(size), 'provisioned-loader-slot')
     require(length == DESCRIPTOR_OFFSET, 'descriptor-overlap')
     output_data.extend(descriptor(output_code, output_data))
-    manifest = dict(format='w1700k-npu-pair-v2', profile='mt7996-native-cold-v2',
+    manifest = dict(format='w1700k-npu-pair-v2', profile=RX_PUBLISH_PROFILE if rx_publish else 'mt7996-native-cold-v2',
         original=dict(code_sha256=CODE_SHA, data_sha256=DATA_SHA),
         code=dict(base=CODE, bytes=len(output_code), sha256=sha(output_code)),
         data=dict(base=SRAM, bytes=len(output_data), sha256=sha(output_data)),
@@ -265,7 +302,9 @@ def assemble(code, data, components, patches, edits=(), initializers=(), loader_
 
 def validate(code, data, manifest):
     """Check byte/manifest consistency, not authenticity or physical suitability."""
-    require(manifest['format'] == 'w1700k-npu-pair-v2' and manifest['profile'] == 'mt7996-native-cold-v2', 'wrong-profile')
+    rx_publish = manifest['profile'] == RX_PUBLISH_PROFILE
+    require(manifest['format'] == 'w1700k-npu-pair-v2' and
+            manifest['profile'] in ('mt7996-native-cold-v2', RX_PUBLISH_PROFILE), 'wrong-profile')
     binding = manifest.get('rro_binding')
     require(isinstance(binding, dict) and set(binding) ==
             {'mailbox_veneer', 'cold_ready_veneer', 'mailbox_target', 'cold_ready_target',
@@ -291,8 +330,8 @@ def validate(code, data, manifest):
                   code[call:call+4] == jal(COLD_RING_CALL, COLD_RING_ENTRY, 1))
     previous = not cold_rings and not any(p['site']-CODE in TXDONE_RETURN for p in hooks) and not any(
         r['section'] == '.txdone_return_state' for r in manifest['sections'])
-    components = COMPONENTS | ({'cold-rings'} if cold_rings else set())
-    profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings)
+    components = COMPONENTS | ({'cold-rings'} if cold_rings else set()) | ({'rx-publish'} if rx_publish else set())
+    profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings, rx_publish=rx_publish)
     original = bytearray(code[:ORIGINAL_CODE_BYTES])
     for patch in hooks:
         site, before = patch['site'], bytes.fromhex(patch['before'])
@@ -322,6 +361,15 @@ def validate(code, data, manifest):
         require(not row['zero_fill'] or payload == bytes(len(payload)), 'nonzero-bss')
         expected_code[start - CODE:end - CODE] = payload
     require(found == set(manifest['components']) == components, 'incomplete-components')
+    if rx_publish:
+        rows = [r for r in manifest['sections'] if r['component'] == 'rx-publish']
+        require(len(rows) == 1, 'wrong-rx-publish-section')
+        row, entry = rows[0], RX_PUBLISH_ENTRY
+        require((row['section'], row['start'], row['end'], row['flags']) ==
+                ('.rx_publish', entry, entry + 16, 6) and row['zero_fill'] is False, 'wrong-rx-publish-section')
+        require(any(s['component'] == 'order' and s['section'] == '.text' and s['flags'] == 6 and s['end'] == entry
+                    for s in manifest['sections']), 'wrong-rx-publish-placement')
+        require(code[entry-CODE:entry-CODE+16] == rx_publish_body(), 'rx-publish-readback')
     page = CODE + 0x53000
     state = [row for row in manifest['sections'] if overlaps((row['start'], row['end']), (page, page + 4096))]
     if not previous:
@@ -353,5 +401,8 @@ def validate(code, data, manifest):
         require(data[offset:offset + slot['bytes']] == bytes(slot['bytes']), 'provisioned-loader-slot')
     require(data[:DESCRIPTOR_OFFSET] == expected_data, 'unaccounted-data')
     require(data[DESCRIPTOR_OFFSET:] == descriptor(code, expected_data), 'loader-descriptor-readback')
-    # Diagnose corruption at its actual boundary before the final legacy pin guard.
-    require(cold_rings or pair_hashes in (TX3_PAIR, TX5_PAIR), 'unrecognized-legacy-pair')
+    # Check historical identities only after diagnosing actual structural errors.
+    if cold_rings:
+        require(rx_publish or pair_hashes == TX6_PAIR, 'unrecognized-cold-predecessor')
+    else:
+        require(pair_hashes in (TX3_PAIR, TX5_PAIR), 'unrecognized-legacy-pair')
