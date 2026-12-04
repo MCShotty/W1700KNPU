@@ -1,6 +1,18 @@
 # W1700KNPU Workspace
 
-## Selected OpenWrt And TX6p4
+## Selected OpenWrt And TX6p5
+
+Use `r38728-merged-3e2654d3e6-tx6p5`, source lock `87bbd340`, Linux
+6.18.64 and mt76 release r7. The [pending-stop and publication report](research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)
+distinguishes the complete r6 cold emulator run from the r7 host code.
+The selected core closes the delayed TX doorbell and joins CPU IRQ and
+RCU publishers. It does not supply a hardware drain. An uncertain
+register write keeps the token owned. The checked NPU pair is unchanged:
+the RV32 RX publication fences are an offline candidate, not an
+installed component. Keep the board disconnected; never force READY,
+release workers, or reuse mappings on idle or a locally cleared IRQ.
+
+## Predecessor TX6p4
 
 Use `r38728-merged-3e2654d3e6-tx6p4`, lock `f2225f0d`, Linux 6.18.64,
 and mt76 release r6. The [checked radio hold and stock copy-controller

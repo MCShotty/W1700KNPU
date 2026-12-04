@@ -1,6 +1,28 @@
 # Remaining W1700K Work
 
-## After The TX6p4 Radio Fetch Stop
+## After TX6p5 CPU Publication
+
+Read the [pending-owner, RX writer and package report](../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md).
+The previous full-r6 cold-run requirement is met: four independent
+shutdowns kept token 8192 and its mappings, including after a modeled
+IRQ reassertion. The selected r7 core fixes split TX kicks and joins
+CPU users. Its packet and concurrency comparisons are not a full r7
+cold run. Do not repeat the r6 mailbox prefix as proof of device drain.
+
+1. Integrate the tested RV32 RX publication fences into a separately
+   built pair. Bind the exact site, component extent, manifest, loader
+   and kernel consumer; rerun positive RX0/RX1 and congested controls
+   on that pair before selecting it. The sidecar has not been promoted.
+2. Exercise the complete r7 core in the joined owner, including a
+   delayed scheduler kick after a real TX submission and a held IRQ.
+   Keep the original radio PCI frame separate from the NPU caller.
+3. Trace what turns each NPU RX producer update into a host IRQ and
+   what excludes later writes for a specific generation. Neither the
+   producer pulse, the copy guard, a CPU grace period nor a W1C is
+   that evidence. Device-origin radio-ready, physical TXFREE and real
+   client traffic remain unresolved. Keep the board disconnected.
+
+## Preceding TX6p4 Radio Fetch Stop
 
 The [radio stop implementation and stock copy-controller probe](../research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)
 close a radio-local part of reset: IRQ admission, TX/RX fetch gates on

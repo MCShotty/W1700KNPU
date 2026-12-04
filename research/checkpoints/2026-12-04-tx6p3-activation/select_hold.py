@@ -65,8 +65,8 @@ def export(out):
                 packages=apkdoc,export=result,firmware_pair_unchanged=True,full_fit=False,physical=False)
 
 
-def launch(label,action):
-    need(re.fullmatch('hold-'+('apk' if action=='package' else 'export')+'-[a-z]+',label),'Invalid output')
+def launch(label,action,runner=__file__,prefix='hold'):
+    need(re.fullmatch(re.escape(prefix)+'-'+('apk' if action=='package' else 'export')+'-[a-z]+',label),'Invalid output')
     build.old.retire.space();need(shutil.disk_usage('/mnt/c').free>(40<<30)+(24<<20),'Insufficient disk reserve')
     out=AREA/label;out.mkdir(mode=0o700)
     args=['bwrap','--unshare-all','--die-with-parent','--ro-bind','/','/','--proc','/proc','--dev','/dev',
@@ -74,7 +74,7 @@ def launch(label,action):
         '--overlay-src',p.KBUILD,'--tmp-overlay',p.KBUILD,'--ro-bind',p.ABI,p.KBUILD/'.vermagic','--bind',out,out,
         '--chdir',ROOT,'/usr/bin/env','-i','HOME=/tmp','LC_ALL=C','PATH=/usr/bin:/bin',
         'PYTHONPATH='+':'.join(str(ROOT/k) for k in ('tools','tests','tests/npu','.local/npu-reset/python-lib')),
-        '/usr/bin/python3','-B',__file__,action,label,'--inner']
+        '/usr/bin/python3','-B',runner,action,label,'--inner']
     with (out/'check.log').open('xb') as f:subprocess.run(args,stdout=f,stderr=subprocess.STDOUT,check=True)
     return get(out/(action+'.json'))
 

@@ -1,0 +1,716 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "mode": "forced",
+      "source": "8068485733d2d9d714bd5dfd2c919ff55d3df01cde4154a87886a7b65a1c1f02",
+      "status": 1
+    },
+    {
+      "attempt": 2,
+      "mode": "forced",
+      "source": "a0d87c6d1e8cf00f45937d7ea6a1c0411f5a9b67b84ad255457012de4201d44c",
+      "status": 0
+    },
+    {
+      "attempt": 3,
+      "mode": "l1",
+      "source": "a0d87c6d1e8cf00f45937d7ea6a1c0411f5a9b67b84ad255457012de4201d44c",
+      "status": 0
+    },
+    {
+      "attempt": 4,
+      "mode": "busy",
+      "source": "a0d87c6d1e8cf00f45937d7ea6a1c0411f5a9b67b84ad255457012de4201d44c",
+      "status": 0
+    },
+    {
+      "attempt": 5,
+      "mode": "irq",
+      "source": "a0d87c6d1e8cf00f45937d7ea6a1c0411f5a9b67b84ad255457012de4201d44c",
+      "status": 0
+    }
+  ],
+  "compared_tx6p2": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5",
+  "compared_tx6p3": "761a11a9ce8e4ed27de132169847d44bd588004c2b63c740d786ec7dae9fddba",
+  "constructor": "92cb8f2f8dde5d2a742209de1093cc377eb7696d1733d28da8da43570e20d545",
+  "current_radio_ready": false,
+  "drain": false,
+  "first_status": {
+    "armed": 0,
+    "capabilities": 39,
+    "drained": 0,
+    "generation": 1,
+    "operation": 3,
+    "parked": 255,
+    "ready": 0,
+    "received_v2_status": true,
+    "reclaim": false,
+    "released": 0,
+    "retained": true,
+    "sequence": 334,
+    "token": 8192,
+    "wire": 340
+  },
+  "frozen_manifest": "44ace4d943f4d123a2407263c8f4f884c7440ba37522504698a95d2d5fde3ce9",
+  "full_fit": false,
+  "full_module": true,
+  "guest_hardware_timing": false,
+  "hardware_messages": 38,
+  "hardware_return": 0,
+  "irq_requested": 3,
+  "irqs": [
+    70,
+    71
+  ],
+  "label": "hold-a",
+  "modes": {
+    "busy": {
+      "actions": [
+        "mt7996_dma_hold_npu",
+        "mt76_npu_disable_irqs",
+        "__mt76_poll",
+        "mt76_npu_io_admit"
+      ],
+      "admission": -108,
+      "after": [
+        337641472,
+        337641472
+      ],
+      "armed": 0,
+      "before": [
+        337641477,
+        337641477
+      ],
+      "busy_reads": 101,
+      "consumer": 0,
+      "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+      "drained": 0,
+      "host_services": [],
+      "irq_after": [
+        0,
+        0
+      ],
+      "irq_before": [
+        65536,
+        131072
+      ],
+      "irq_events": [
+        [
+          "cpu-mask",
+          70
+        ],
+        [
+          "cpu-mask",
+          71
+        ],
+        [
+          "mask",
+          3199028,
+          65536,
+          0
+        ],
+        [
+          "read",
+          3199028,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          0
+        ],
+        [
+          "mask",
+          3199032,
+          131072,
+          0
+        ],
+        [
+          "read",
+          3199032,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          0
+        ]
+      ],
+      "journal_unchanged": true,
+      "late_status": 0,
+      "local_rro_joined": false,
+      "mode": "busy",
+      "parked": 255,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "physical": false,
+      "producer": 1,
+      "rc": -110,
+      "ready": 0,
+      "released": 0,
+      "retained": true,
+      "second_status": 341,
+      "second_status_sequence": 335,
+      "status": {
+        "armed": 0,
+        "capabilities": 39,
+        "drained": 0,
+        "generation": 1,
+        "parked": 255,
+        "ready": 0,
+        "released": 0,
+        "sequence": 335,
+        "wire": 341
+      },
+      "token": 8192,
+      "txfree": false,
+      "waits": 101,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "forced": {
+      "actions": [
+        "mt7996_dma_hold_npu",
+        "mt76_npu_disable_irqs",
+        "__mt76_poll",
+        "mt76_npu_io_admit"
+      ],
+      "admission": -108,
+      "after": [
+        337641472,
+        337641472
+      ],
+      "armed": 0,
+      "before": [
+        337641477,
+        337641477
+      ],
+      "busy_reads": 1,
+      "consumer": 0,
+      "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+      "drained": 0,
+      "host_services": [],
+      "irq_after": [
+        0,
+        0
+      ],
+      "irq_before": [
+        65536,
+        131072
+      ],
+      "irq_events": [
+        [
+          "cpu-mask",
+          70
+        ],
+        [
+          "cpu-mask",
+          71
+        ],
+        [
+          "mask",
+          3199028,
+          65536,
+          0
+        ],
+        [
+          "read",
+          3199028,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          0
+        ],
+        [
+          "mask",
+          3199032,
+          131072,
+          0
+        ],
+        [
+          "read",
+          3199032,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          0
+        ]
+      ],
+      "journal_unchanged": true,
+      "late_status": 0,
+      "local_rro_joined": false,
+      "mode": "forced",
+      "parked": 255,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "physical": false,
+      "producer": 1,
+      "rc": -95,
+      "ready": 0,
+      "released": 0,
+      "retained": true,
+      "second_status": 341,
+      "second_status_sequence": 335,
+      "status": {
+        "armed": 0,
+        "capabilities": 39,
+        "drained": 0,
+        "generation": 1,
+        "parked": 255,
+        "ready": 0,
+        "released": 0,
+        "sequence": 335,
+        "wire": 341
+      },
+      "token": 8192,
+      "txfree": false,
+      "waits": 0,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "irq": {
+      "actions": [
+        "mt7996_dma_hold_npu",
+        "mt76_npu_disable_irqs",
+        "__mt76_poll",
+        "mt76_npu_io_admit"
+      ],
+      "admission": -108,
+      "after": [
+        337641472,
+        337641472
+      ],
+      "armed": 0,
+      "before": [
+        337641477,
+        337641477
+      ],
+      "busy_reads": 1,
+      "consumer": 0,
+      "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+      "drained": 0,
+      "host_services": [],
+      "irq_after": [
+        0,
+        0
+      ],
+      "irq_before": [
+        65536,
+        131072
+      ],
+      "irq_events": [
+        [
+          "cpu-mask",
+          70
+        ],
+        [
+          "cpu-mask",
+          71
+        ],
+        [
+          "mask",
+          3199028,
+          65536,
+          0
+        ],
+        [
+          "read",
+          3199028,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          196608
+        ],
+        [
+          "w1c",
+          3199024,
+          65536,
+          196608,
+          131072
+        ],
+        [
+          "mask",
+          3199032,
+          131072,
+          0
+        ],
+        [
+          "read",
+          3199032,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          131072
+        ],
+        [
+          "w1c",
+          3199024,
+          131072,
+          131072,
+          0
+        ],
+        [
+          "injected-reassertion",
+          3199024,
+          65536
+        ]
+      ],
+      "journal_unchanged": true,
+      "late_status": 65536,
+      "local_rro_joined": false,
+      "mode": "irq",
+      "parked": 255,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "physical": false,
+      "producer": 1,
+      "rc": -95,
+      "ready": 0,
+      "released": 0,
+      "retained": true,
+      "second_status": 341,
+      "second_status_sequence": 335,
+      "status": {
+        "armed": 0,
+        "capabilities": 39,
+        "drained": 0,
+        "generation": 1,
+        "parked": 255,
+        "ready": 0,
+        "released": 0,
+        "sequence": 335,
+        "wire": 341
+      },
+      "token": 8192,
+      "txfree": false,
+      "waits": 0,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "l1": {
+      "actions": [
+        "mt7996_npu_hw_stop",
+        "mt7996_npu_rro_reset_close",
+        "mt7996_npu_rro_reset_join",
+        "mt7996_dma_hold_npu",
+        "mt76_npu_disable_irqs",
+        "__mt76_poll",
+        "mt76_npu_io_admit"
+      ],
+      "admission": -108,
+      "after": [
+        337641472,
+        337641472
+      ],
+      "armed": 0,
+      "before": [
+        337641477,
+        337641477
+      ],
+      "busy_reads": 1,
+      "consumer": 0,
+      "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+      "drained": 0,
+      "host_services": [
+        "_dev_info",
+        "ieee80211_stop_queues",
+        "__wake_up",
+        "__local_bh_enable_ip",
+        "disable_delayed_work_sync",
+        "__local_bh_enable_ip",
+        "disable_delayed_work_sync",
+        "__local_bh_enable_ip",
+        "disable_delayed_work_sync",
+        "enable_delayed_work",
+        "enable_delayed_work",
+        "enable_delayed_work",
+        "__local_bh_enable_ip",
+        "__local_bh_enable_ip",
+        "__local_bh_enable_ip",
+        "cancel_work_sync",
+        "__local_bh_enable_ip",
+        "cancel_work_sync",
+        "synchronize_rcu",
+        "__local_bh_enable_ip",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "synchronize_rcu",
+        "_dev_err"
+      ],
+      "irq_after": [
+        0,
+        0
+      ],
+      "irq_before": [
+        65536,
+        131072
+      ],
+      "irq_events": [
+        [
+          "cpu-mask",
+          70
+        ],
+        [
+          "cpu-mask",
+          71
+        ],
+        [
+          "mask",
+          3199028,
+          65536,
+          0
+        ],
+        [
+          "read",
+          3199028,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          0
+        ],
+        [
+          "mask",
+          3199032,
+          131072,
+          0
+        ],
+        [
+          "read",
+          3199032,
+          0
+        ],
+        [
+          "read",
+          3199024,
+          0
+        ]
+      ],
+      "journal_unchanged": true,
+      "late_status": 0,
+      "local_rro_joined": true,
+      "mode": "l1",
+      "parked": 255,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "physical": false,
+      "producer": 1,
+      "rc": -22,
+      "ready": 0,
+      "released": 0,
+      "retained": true,
+      "second_status": 341,
+      "second_status_sequence": 335,
+      "status": {
+        "armed": 0,
+        "capabilities": 39,
+        "drained": 0,
+        "generation": 1,
+        "parked": 255,
+        "ready": 0,
+        "released": 0,
+        "sequence": 335,
+        "wire": 341
+      },
+      "token": 8192,
+      "txfree": false,
+      "waits": 0,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    }
+  },
+  "original_radio_pci_at_mcu": true,
+  "packet": {
+    "actions": [
+      "mt76_dma_tx_queue_skb",
+      "mt76_npu_io_admit",
+      "mt7996_tx_prepare_skb",
+      "mt76_token_consume",
+      "mt76_npu_dma_add_buf",
+      "mt76_dma_kick_queue"
+    ],
+    "bytes": 96,
+    "completed": false,
+    "consumer": 0,
+    "coordinator_still_parked": true,
+    "ctrl": 25165977,
+    "descriptor_sha256": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+    "linux_token_count": 1,
+    "packet_sha256": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+    "physical_drains": 0,
+    "physical_tx": false,
+    "producer": 1,
+    "provider_index_register": 3199152,
+    "radio_commands": 0,
+    "streaming_maps": 2,
+    "synchronization": [
+      [
+        "__dma_sync_single_for_cpu",
+        2263089152,
+        76
+      ],
+      [
+        "__dma_sync_single_for_device",
+        2263089152,
+        76
+      ]
+    ],
+    "token": 8192,
+    "tree_nodes": 3,
+    "txfree": false,
+    "txwi_bytes": 76
+  },
+  "parent_fingerprint": "de5ed6e789e8a7a37b3b6c91e64fa06c883801a6845ac40d5c2f8e968e5f1f70",
+  "pending_stop": {
+    "api": 24,
+    "barrier": {
+      "npu_barrier_arm": 0,
+      "npu_barrier_prepare": 0,
+      "npu_barrier_reclaimable": 0,
+      "npu_barrier_release": 0,
+      "npu_barrier_workers_parked": 1
+    },
+    "new_wire": 0,
+    "physical_drains": 0,
+    "rc": -22,
+    "retained": true,
+    "reused": false,
+    "selector": 4,
+    "token": 8192,
+    "txfree": false
+  },
+  "physical": false,
+  "physical_tx": false,
+  "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+  "radio_entry": 352342624,
+  "radio_entry_hash": "de31a3d61851e800545d5ae1345ebf42de6705f3179cfdab91deda9ad9a08cc4",
+  "requests": 339,
+  "rro": {
+    "bar_writes": [],
+    "body": "de31a3d61851e800545d5ae1345ebf42de6705f3179cfdab91deda9ad9a08cc4",
+    "credits": [
+      1535,
+      1023,
+      255,
+      511,
+      1023,
+      1535
+    ],
+    "entry": 352342624,
+    "generic_refills": 0,
+    "host_pollers": [
+      19,
+      20
+    ],
+    "module": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+    "napi_masks": [
+      3752167,
+      3752167
+    ],
+    "native_admissions": 1,
+    "queued": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rc": 0,
+    "wire": 339
+  },
+  "rro_repeat": true,
+  "source_lock": "f2225f0dfcd6369f5b4e732742897db7d0cad497e55c7ee66d1d8a7d6bc2e446",
+  "tail": {
+    "334": {
+      "comparisons": 14,
+      "credits": 0,
+      "inode_published": 0,
+      "reader": 20998,
+      "scan_words": 272974
+    },
+    "335": {
+      "comparisons": 40,
+      "credits": 1,
+      "inode_published": 0,
+      "reader": 21012,
+      "scan_words": 818922
+    },
+    "336": {
+      "comparisons": 41,
+      "credits": 1,
+      "inode_published": 0,
+      "reader": 21013,
+      "scan_words": 839920
+    },
+    "337": {
+      "comparisons": 77,
+      "credits": 5,
+      "inode_published": 0,
+      "reader": 21025,
+      "scan_words": 1595848
+    },
+    "338": {
+      "comparisons": 24752,
+      "credits": 0,
+      "inode_published": 1030,
+      "reader": 37500,
+      "scan_words": 519721498
+    },
+    "339": {
+      "comparisons": 179,
+      "credits": 0,
+      "inode_published": 1036,
+      "reader": 21119,
+      "scan_words": 3737644
+    }
+  },
+  "wire": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+}

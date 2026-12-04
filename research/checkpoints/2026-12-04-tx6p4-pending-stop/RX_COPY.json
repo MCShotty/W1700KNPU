@@ -1,0 +1,615 @@
+{
+  "body": "98c48f8546f6131516ee2e103cd03dfae08cd085245ed023932d1025ca67dfc0",
+  "bytes": 500,
+  "cases": [
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": false,
+      "group": 0,
+      "head": 37,
+      "held_before_visible": false,
+      "next": 38,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656662,
+          0,
+          38,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "442d5892322cb1f86357385ed9dd48f4fe96831024eadce5d403baafadc98f3d"
+    },
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": true,
+      "group": 0,
+      "head": 37,
+      "held_before_visible": true,
+      "next": 38,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656662,
+          0,
+          38,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "442d5892322cb1f86357385ed9dd48f4fe96831024eadce5d403baafadc98f3d"
+    },
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": false,
+      "group": 0,
+      "head": 511,
+      "held_before_visible": false,
+      "next": 0,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656662,
+          0,
+          0,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "442d5892322cb1f86357385ed9dd48f4fe96831024eadce5d403baafadc98f3d"
+    },
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": true,
+      "group": 0,
+      "head": 511,
+      "held_before_visible": true,
+      "next": 0,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656662,
+          0,
+          0,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "442d5892322cb1f86357385ed9dd48f4fe96831024eadce5d403baafadc98f3d"
+    },
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": false,
+      "group": 1,
+      "head": 37,
+      "held_before_visible": false,
+      "next": 38,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656616,
+          0,
+          38,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "70d09a6d26ef8fbfcf9a32dbc164c93f84b7bcf1e6e2e21b76ec65184e0ec2c0"
+    },
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": true,
+      "group": 1,
+      "head": 37,
+      "held_before_visible": true,
+      "next": 38,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656616,
+          0,
+          38,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "70d09a6d26ef8fbfcf9a32dbc164c93f84b7bcf1e6e2e21b76ec65184e0ec2c0"
+    },
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": false,
+      "group": 1,
+      "head": 511,
+      "held_before_visible": false,
+      "next": 0,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656616,
+          0,
+          0,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "70d09a6d26ef8fbfcf9a32dbc164c93f84b7bcf1e6e2e21b76ec65184e0ec2c0"
+    },
+    {
+      "copy": {
+        "copies": 1,
+        "enable": false,
+        "irq_enabled_accesses": 0,
+        "launches": 1,
+        "overwrote_busy": false,
+        "post_done_reads": 5,
+        "pre_control_reads": 1,
+        "writes": [
+          [
+            "0x204",
+            "0x8"
+          ],
+          [
+            "0x30",
+            "0x87000000"
+          ],
+          [
+            "0x34",
+            "0x87200000"
+          ],
+          [
+            "0x38",
+            "0x600023"
+          ],
+          [
+            "0x204",
+            "0x8"
+          ]
+        ]
+      },
+      "early_done": true,
+      "group": 1,
+      "head": 511,
+      "held_before_visible": true,
+      "next": 0,
+      "order": [
+        [
+          2214655482,
+          8,
+          66,
+          "descriptor"
+        ],
+        [
+          2214655484,
+          4,
+          65553,
+          "descriptor"
+        ],
+        [
+          2214655488,
+          0,
+          3145921,
+          "descriptor"
+        ],
+        [
+          2214656616,
+          0,
+          0,
+          "index"
+        ]
+      ],
+      "owner": 3145921,
+      "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+      "payload_bytes": 96,
+      "physical": false,
+      "publication": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ],
+      "returned_registers_descriptor": "70d09a6d26ef8fbfcf9a32dbc164c93f84b7bcf1e6e2e21b76ec65184e0ec2c0"
+    }
+  ],
+  "device_irq_observed": false,
+  "drain_witness": false,
+  "entry": 2214656190,
+  "ghidra": "08b3cf7e1da9a7e2ce39a184bedb74e271397be4425707070764de5f86059a5e",
+  "modeled_copy_engine": true,
+  "real_descriptor_and_cursor": true,
+  "selected": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+  "stock": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+  "writer": 2214655272
+}

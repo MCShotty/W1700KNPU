@@ -1,0 +1,392 @@
+{
+  "candidate": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+  "candidate_body": "__mt76_dma_tx_queue_skb",
+  "host_fixture": true,
+  "identical": true,
+  "modeled_idr": true,
+  "parent": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+  "physical": false,
+  "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+  "rows": [
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": true,
+      "descriptor": "81b90cb938c35663073c0e3cf98ca334283eb75b7ffa1b31855fea5276f85e5c",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "fw-txp",
+      "full_map_length": 96,
+      "group": 0,
+      "head_after": 0,
+      "length": 96,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 96,
+      "segments": [
+        96
+      ],
+      "slot": 1023,
+      "token": 8192,
+      "txp_length": 96
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": false,
+      "descriptor": "cb1c87bfb7f6db0a6633f3e6399944d9e13012edff008e460096068e503ba2e8",
+      "dma_addr": 42467456,
+      "dma_sync": [
+        "__dma_sync_single_for_cpu",
+        "__dma_sync_single_for_device"
+      ],
+      "form": "fw-txp",
+      "full_map_length": 1500,
+      "group": 0,
+      "head_after": 0,
+      "length": 1500,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 1500,
+      "segments": [
+        1500
+      ],
+      "slot": 1023,
+      "token": 8192,
+      "txp_length": 1500
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": true,
+      "descriptor": "8fee49fb773e5dbd85bd203e9844a095270e71727210bd292c2abf5125e5ed0e",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "fw-txp",
+      "full_map_length": 4096,
+      "group": 0,
+      "head_after": 0,
+      "length": 4096,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 4096,
+      "segments": [
+        2048,
+        2048
+      ],
+      "slot": 1023,
+      "token": 8192,
+      "txp_length": 4096
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": false,
+      "descriptor": "0ad68b36d00964cdbb2a5ba51408bf952047b8e67f4847d023f3a76e9b0f5e8a",
+      "dma_addr": 42467456,
+      "dma_sync": [
+        "__dma_sync_single_for_cpu",
+        "__dma_sync_single_for_device"
+      ],
+      "form": "fw-txp",
+      "full_map_length": 7935,
+      "group": 0,
+      "head_after": 0,
+      "length": 7935,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 7935,
+      "segments": [
+        2048,
+        2048,
+        3839
+      ],
+      "slot": 1023,
+      "token": 8192,
+      "txp_length": 7935
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt7996_mac_write_txwi",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": true,
+      "descriptor": "caa72a80f90c008c518830bfaabb7d961cd82d8f2543566f723c81581460e60c",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "mac-txp",
+      "full_map_length": 33,
+      "group": 0,
+      "head_after": 0,
+      "length": 33,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 33,
+      "segments": [
+        33
+      ],
+      "slot": 1023,
+      "token": 8192,
+      "txp_length": 33
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": false,
+      "coherent": true,
+      "descriptor": "78dcfbd8e50bba69da26cbd2e22af7800e424ab58e8e0bac76d5ca1579bbc6fb",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "fw-txp",
+      "full_map_length": 96,
+      "group": 0,
+      "head_after": 0,
+      "length": 96,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 96,
+      "segments": [
+        96
+      ],
+      "slot": 1023,
+      "token": 257,
+      "txp_length": 96
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": true,
+      "descriptor": "81b90cb938c35663073c0e3cf98ca334283eb75b7ffa1b31855fea5276f85e5c",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "fw-txp",
+      "full_map_length": 96,
+      "group": 1,
+      "head_after": 0,
+      "length": 96,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 96,
+      "segments": [
+        96
+      ],
+      "slot": 511,
+      "token": 8192,
+      "txp_length": 96
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": false,
+      "descriptor": "cb1c87bfb7f6db0a6633f3e6399944d9e13012edff008e460096068e503ba2e8",
+      "dma_addr": 42467456,
+      "dma_sync": [
+        "__dma_sync_single_for_cpu",
+        "__dma_sync_single_for_device"
+      ],
+      "form": "fw-txp",
+      "full_map_length": 1500,
+      "group": 1,
+      "head_after": 0,
+      "length": 1500,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 1500,
+      "segments": [
+        1500
+      ],
+      "slot": 511,
+      "token": 8192,
+      "txp_length": 1500
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": true,
+      "descriptor": "8fee49fb773e5dbd85bd203e9844a095270e71727210bd292c2abf5125e5ed0e",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "fw-txp",
+      "full_map_length": 4096,
+      "group": 1,
+      "head_after": 0,
+      "length": 4096,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 4096,
+      "segments": [
+        2048,
+        2048
+      ],
+      "slot": 511,
+      "token": 8192,
+      "txp_length": 4096
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": false,
+      "descriptor": "0ad68b36d00964cdbb2a5ba51408bf952047b8e67f4847d023f3a76e9b0f5e8a",
+      "dma_addr": 42467456,
+      "dma_sync": [
+        "__dma_sync_single_for_cpu",
+        "__dma_sync_single_for_device"
+      ],
+      "form": "fw-txp",
+      "full_map_length": 7935,
+      "group": 1,
+      "head_after": 0,
+      "length": 7935,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 7935,
+      "segments": [
+        2048,
+        2048,
+        3839
+      ],
+      "slot": 511,
+      "token": 8192,
+      "txp_length": 7935
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt7996_mac_write_txwi",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": true,
+      "coherent": true,
+      "descriptor": "caa72a80f90c008c518830bfaabb7d961cd82d8f2543566f723c81581460e60c",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "mac-txp",
+      "full_map_length": 33,
+      "group": 1,
+      "head_after": 0,
+      "length": 33,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 33,
+      "segments": [
+        33
+      ],
+      "slot": 511,
+      "token": 8192,
+      "txp_length": 33
+    },
+    {
+      "call_chain": [
+        "mt76_dma_tx_queue_skb",
+        "mt76_npu_io_admit",
+        "mt7996_tx_prepare_skb",
+        "mt76_token_consume",
+        "mt7996_get_tx_wcid",
+        "mt76_tx_status_skb_add",
+        "mt76_npu_dma_add_buf"
+      ],
+      "checked": false,
+      "coherent": true,
+      "descriptor": "78dcfbd8e50bba69da26cbd2e22af7800e424ab58e8e0bac76d5ca1579bbc6fb",
+      "dma_addr": 42467456,
+      "dma_sync": [],
+      "form": "fw-txp",
+      "full_map_length": 96,
+      "group": 1,
+      "head_after": 0,
+      "length": 96,
+      "npu": true,
+      "parser_length": 72,
+      "published_length": 96,
+      "segments": [
+        96
+      ],
+      "slot": 511,
+      "token": 257,
+      "txp_length": 96
+    }
+  ]
+}

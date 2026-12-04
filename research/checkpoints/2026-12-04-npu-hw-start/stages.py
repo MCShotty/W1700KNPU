@@ -284,9 +284,10 @@ class Start:
             write(out/'status.json',dict(status=rc,parent_unchanged=True,parent=live,source=pin))
             print('Programmed-owner probe',out.name,rc,flush=True);return rc
         rx=branch(root/'refill',self.refill)
-        for i in range(1,9):
-            lane=root/'packet_lane.py'
-            if i>1:
+        modes=list(getattr(self,'packet_modes',(None,)));lane=root/'packet_lane.py';rc=0
+        limit=16 if len(modes)>1 else 8
+        for i in range(1,limit+1):
+            if i>1 and rc:
                 marker=self.trial/f'packet-{i:02d}.json';until=time.monotonic()+210
                 while not marker.exists():
                     if (self.trial.parent/'finish').exists() or time.monotonic()>until:
@@ -295,12 +296,16 @@ class Start:
                 pin=json.loads(marker.read_bytes());lane=self.trial/f'packet-{i:02d}.py'
                 need(sha256(lane.read_bytes()).hexdigest()==pin,'Changed retry source')
             def packet():
+                self.packet_mode=modes[0]
+                if self.packet_mode:write(self.out/'mode.json',dict(mode=self.packet_mode,attempt=i))
                 for name in ('packet.elf','kernel.elf','packet-layout.json'):
                     (self.out/name).symlink_to(root/name)
                 runpy.run_path(str(lane))['exercise'](self)
             rc=branch(root/f'packet-{i:02d}',packet,sha256(lane.read_bytes()).hexdigest())
             if not rc:
-                need(not rx,'Unqualified native RX refill observation');return
+                need(not rx,'Unqualified native RX refill observation')
+                modes.pop(0)
+                if not modes:return
         raise ValueError('No successful packet lane')
 
 

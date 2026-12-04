@@ -1,6 +1,6 @@
 {
   "board": "gemtek,w1700k-ubi",
-  "build_directory": ".build/openwrt-ubi2-20261204-3e26-tx6p4",
+  "build_directory": ".build/openwrt-ubi2-20261204-3e26-tx6p5",
   "builder_commit": "b110c93e3702ad4c5ce05293198f34715296b4ac",
   "checked_npu_pair": {
     "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
@@ -353,7 +353,7 @@
       {
         "mode": "0o644",
         "path": "package/kernel/mt76/Makefile",
-        "sha256": "2d8063ff72977b462d43c6a9b91fae58ae9ec051584fc28a7e4976bbe7f0e455"
+        "sha256": "fab7dddad18f967696c9149830ad2343752bc8c31da6267a37b9acc503a947a9"
       },
       {
         "mode": "0o644",
@@ -389,6 +389,11 @@
         "mode": "0o644",
         "path": "package/kernel/mt76/patches/906-w1700k-quiesce-checked-radio-dma.patch",
         "sha256": "398aae46378606437729cb023d202fbfbe2f917d18b82d0e06052b2f8a340231"
+      },
+      {
+        "mode": "0o644",
+        "path": "package/kernel/mt76/patches/907-w1700k-join-checked-npu-publishers.patch",
+        "sha256": "72119d66bfec33ff46cbbf9b8c428d9efb55f009e5a57f3cbba1179c0dce0898"
       },
       {
         "mode": "0o644",
@@ -893,14 +898,14 @@
       {
         "mode": "0o644",
         "path": "version",
-        "sha256": "2cd171024ba55424a6450566ad8ff0ae18cd7d5177518a13ef075a24b5af52b4"
+        "sha256": "293c75d4ba0fb31646c9098dfc37ef453a443f6dae74e695f8c8b62e971b5fff"
       }
     ],
     "local_head": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
     "url": "https://github.com/OpenWRT-fanboy/OpenW1700k.git"
   },
   "schema": 2,
-  "snapshot": "ubi2-20261204-3e2654d3-checked-npu-tx6p4",
+  "snapshot": "ubi2-20261204-3e2654d3-checked-npu-tx6p5",
   "upstream_branch": "ubi2",
   "upstream_release": null,
   "wlan_npu": "enabled in unified experimental build; physical recovery and full parity remain unverified"

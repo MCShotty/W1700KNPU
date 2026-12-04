@@ -1,0 +1,1006 @@
+{
+  "body": "98c48f8546f6131516ee2e103cd03dfae08cd085245ed023932d1025ca67dfc0",
+  "bytes": 500,
+  "cases": [
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          0
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          0
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          0
+        ],
+        [
+          2214656572,
+          "write",
+          515953032,
+          511
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          0
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          0
+        ],
+        [
+          2214656572,
+          "write",
+          515953032,
+          511
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          0
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          37
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          37
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          37
+        ],
+        [
+          2214656378,
+          "write",
+          515953032,
+          36
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          37
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          37
+        ],
+        [
+          2214656378,
+          "write",
+          515953032,
+          36
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          37
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          510
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          510
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          510
+        ],
+        [
+          2214656378,
+          "write",
+          515953032,
+          509
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          510
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          510
+        ],
+        [
+          2214656378,
+          "write",
+          515953032,
+          509
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          510
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          511
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          511
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656306,
+          "read",
+          515953032,
+          511
+        ],
+        [
+          2214656378,
+          "write",
+          515953032,
+          510
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          511
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 0,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656306,
+          "read",
+          515953032,
+          511
+        ],
+        [
+          2214656378,
+          "write",
+          515953032,
+          510
+        ],
+        [
+          2214656386,
+          "write",
+          515953032,
+          511
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          0
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          0
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          0
+        ],
+        [
+          2214656684,
+          "write",
+          515953048,
+          511
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          0
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 0,
+      "lookahead": 2,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          0
+        ],
+        [
+          2214656684,
+          "write",
+          515953048,
+          511
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          0
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          37
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          37
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          37
+        ],
+        [
+          2214656542,
+          "write",
+          515953048,
+          36
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          37
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 37,
+      "lookahead": 39,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          37
+        ],
+        [
+          2214656542,
+          "write",
+          515953048,
+          36
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          37
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          510
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          510
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          510
+        ],
+        [
+          2214656542,
+          "write",
+          515953048,
+          509
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          510
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 510,
+      "lookahead": 0,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          510
+        ],
+        [
+          2214656542,
+          "write",
+          515953048,
+          509
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          510
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          511
+        ]
+      ],
+      "reloaded": false,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": false,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          511
+        ]
+      ],
+      "reloaded": true,
+      "returned": null,
+      "status_accessed": false,
+      "writer_entry": true
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656472,
+          "read",
+          515953048,
+          511
+        ],
+        [
+          2214656542,
+          "write",
+          515953048,
+          510
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          511
+        ]
+      ],
+      "reloaded": false,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    },
+    {
+      "busy": true,
+      "descriptor_changed": false,
+      "group": 1,
+      "head": 511,
+      "lookahead": 1,
+      "registers": [
+        [
+          2214656212,
+          "read",
+          515953024,
+          23068672
+        ],
+        [
+          2214656216,
+          "read",
+          515953040,
+          24117248
+        ],
+        [
+          2214656472,
+          "read",
+          515953048,
+          511
+        ],
+        [
+          2214656542,
+          "write",
+          515953048,
+          510
+        ],
+        [
+          2214656550,
+          "write",
+          515953048,
+          511
+        ]
+      ],
+      "reloaded": true,
+      "returned": -1,
+      "status_accessed": false,
+      "writer_entry": false
+    }
+  ],
+  "drain_witness": false,
+  "entry": 2214656190,
+  "ghidra": "08b3cf7e1da9a7e2ce39a184bedb74e271397be4425707070764de5f86059a5e",
+  "irq_causality_observed": false,
+  "ready_branch_stops_before_writer": true,
+  "selected": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+  "stock": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+  "writer": 2214655272
+}

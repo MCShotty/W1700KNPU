@@ -99,7 +99,7 @@ def txp(data,mac):
 
 
 def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete=None, mac=False,
-            dma_addr=BUFFER, mapping_owner=False, return_path=None):
+            dma_addr=BUFFER, mapping_owner=False, return_path=None, checked=False):
     vm=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
     for image in images: image.install(vm)
     funcs=images[0].funcs | images[1].funcs
@@ -127,6 +127,11 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
                        (SKB+192,BODY,8),(SKB+200,BODY+128,8),
                        (SKB+188,0x3000,4)):
         put(vm,addr,val,n)
+    start,capacity=(8192,16384) if checked else (0,4096)
+    if checked:
+        require(npu and return_path is None,'Checked fixture owns its token partition')
+        put(vm,DEV+27244,1,1)
+        put(vm,DEV+0x4134,start,2);put(vm,DEV+0x4136,capacity,2)
     if mac:
         frame=struct.pack('<HH6s6s6sHBB B HHH',0xd0,0,b'\x02peer0',b'\x02host0',b'\x02bss00',0,3,0,1,0x1002,0,0)
         require(length==len(frame),'Expected a normal sized AddBA request')
@@ -187,7 +192,7 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
             require(a[0]==DMA and a[2:6]==[128,length,1,0],'Wrong full-span DMA map')
             maps.append((dma_addr,a[3])); result=dma_addr
         elif name=='idr_alloc':
-            require(a[:4]==[DEV+0x4118,CACHE,0,4096] and 0<=token<4096 and not ids and
+            require(a[:4]==[DEV+0x4118,CACHE,start,start+capacity] and start<=token<start+capacity and not ids and
                     rd(u,CACHE+24,8)==SKB,'Wrong token allocation')
             ids[token]=CACHE; result=token
         elif name=='idr_remove':
@@ -240,7 +245,8 @@ def enqueue(images, *, npu, group, length, token, fixed, coherent=True, complete
         if not mac:
             require(all(rd(vm,TXWI+40+i*4)==rd(vm,TXWI+64+i*2,2)==0 for i in range(len(spans),6)),
                     'Reused TXWI retained an unused segment')
-    chain=[QUEUE]+([ADMIT] if npu else [])+[PREP,TAKE,WCID,STATUS]+([MAC_FORMAT] if mac else [])
+    split='__mt76_dma_tx_queue_skb'
+    chain=[QUEUE]+([split] if split in funcs else [])+([ADMIT] if npu else [])+[PREP,TAKE,WCID,STATUS]+([MAC_FORMAT] if mac else [])
     if npu:
         require(visited==chain+[PUB],'Wrong NPU call chain: '+str(visited))
         desc=bytes(vm.mem_read(RING+head*208,208))

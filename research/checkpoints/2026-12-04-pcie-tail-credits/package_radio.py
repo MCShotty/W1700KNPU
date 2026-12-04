@@ -17,12 +17,12 @@ DEP={'kmod-mt76-connac':'00e09079a9e55ccd740a9807cc662bbee12c2de710064cb7e7f115e
      'kmod-mac80211':'d2d6a900da804e7ff6ed9aa11265d86a1239782c8a46b7475df1651d3e32ee6b'}
 
 
-def archive(d,ko,stamp):
+def archive(d,ko,stamp,core=None):
     sys.path.insert(0,str(p.LINK))
     import apk_stage as apk
     from verify_merged_image import KMOD_OBJCOPY_ARGS
     (d/'src/mt7996').mkdir(parents=True);shutil.copyfile(ko,d/'src/mt7996/mt7996e.ko')
-    modules={'kmod-mt76-core':(f.AREA.parent/'fwdl-retirement/core-a/mt76.ko','bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89'),
+    modules={'kmod-mt76-core':core or (f.AREA.parent/'fwdl-retirement/core-a/mt76.ko','bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89'),
              'kmod-mt76-connac':(p.M/'mt76-connac-lib.ko','d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118')}
     for module,pin in modules.values():
         need(sha(module)==pin,'Different radio dependency');shutil.copyfile(module,d/'src'/module.name)

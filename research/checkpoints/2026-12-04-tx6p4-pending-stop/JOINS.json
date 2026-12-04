@@ -1,0 +1,32 @@
+{
+  "device_drain": false,
+  "modeled_kernel_services": true,
+  "outcomes": [
+    "admitted-publisher-joined",
+    "earlier-doorbell-ordered",
+    "uncertain-write-held"
+  ],
+  "passed": 24,
+  "rejected_mutants": [
+    "no-irq-join",
+    "no-grace",
+    "unprotected-publisher",
+    "late-kick",
+    "ignore-write-error",
+    "doorbell-outside-lock"
+  ],
+  "selected_functions": {
+    "dma.c": [
+      "mt76_dma_kick_queue",
+      "mt76_dma_tx_queue_skb"
+    ],
+    "npu.c": [
+      "mt76_npu_io_admit",
+      "mt76_npu_irq_fault_locked",
+      "mt76_npu_tx_kick",
+      "mt76_npu_irq_block_locked",
+      "mt76_npu_disable_irqs"
+    ]
+  },
+  "source": "deb4aa2d2193c6ec3521799b57e1d484f4e017c4fec630681b15709ff2ddf7b8"
+}

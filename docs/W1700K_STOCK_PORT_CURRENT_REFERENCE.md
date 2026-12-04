@@ -1,5 +1,23 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p5 Orders Checked CPU Publishers
+
+Selected source `87bbd340`, mt76 r7, unchanged checked NPU pair and
+kernel ABI. The [implementation and firmware evidence](../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)
+show why checked stop must join admitted descriptor publishers and
+serialize the separate TX kick. An ambiguous provider write faults
+the host path without freeing the possible device owner.
+
+A complete r6 offline reset matched 339 startup transactions and
+posted TX1 token 8192. Forced reset, L1, BUSY timeout and pending IRQ
+branches retained it. V2 STATUS 340 and 341 both returned parked
+`0xff` and zero ready/drained/released/armed bits. The modeled
+IRQ source could reassert after W1C. The stock RV32 producer also
+pulses an index twice on congestion. An unselected two-fence
+candidate orders RX metadata, ownership and index stores in separate
+functional and memory-model checks. None qualifies physical IRQ
+delivery, a current radio boot, full FIT, or storage reuse.
+
 ## 2026-12-04 - TX6p4 Stops Radio Fetch Without Reclaim
 
 The [checked radio hold](../research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)

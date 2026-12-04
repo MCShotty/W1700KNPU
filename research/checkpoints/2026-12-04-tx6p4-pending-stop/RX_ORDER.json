@@ -1,0 +1,204 @@
+{
+  "cache_or_irq_visibility": false,
+  "cases": [
+    {
+      "image": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+      "litmus": [
+        {
+          "edge": "Meta",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "9b930a07c9d2cc913da50acc8b9b6459bb895cd8f829f0c7d9ad7fc8fcaf4378"
+        },
+        {
+          "edge": "Meta",
+          "fresh": true,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "f66bb0f9dbe7af809e6bb52078e4c662a2684cd216b363fb14950d981d889928"
+        },
+        {
+          "edge": "Owner",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "285183068df43cabec80facdf9431121359a9f8e324dc4173247826b38c90540"
+        },
+        {
+          "edge": "Owner",
+          "fresh": true,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "e88ca79c48ee0563e22b86eacd3548d3d5de49566db79875b069668a2bf34854"
+        }
+      ],
+      "mask": 0,
+      "matches_selected": true,
+      "native": 8,
+      "trace": [
+        "extra",
+        "info",
+        "owner",
+        "index"
+      ]
+    },
+    {
+      "image": "47e688a407f642ad966e485f2a8c7f467a12fb6caacdc214c9bffefe95cd7cfa",
+      "litmus": [
+        {
+          "edge": "Meta",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Never",
+          "positive": 0,
+          "source": "38d921e2c841b3ec2a3f060250248b5c3a2e81769e20f074128bbc4916c3270d"
+        },
+        {
+          "edge": "Meta",
+          "fresh": true,
+          "negative": 2,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "9f30c3d1d5628e326f5b4864098eafbdf9535ff0af12dcf7d701f5fb739916ef"
+        },
+        {
+          "edge": "Owner",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "aff61c77005950c3a834d309d46275b76b0a389a1ddb6919af11913cc3acfc25"
+        },
+        {
+          "edge": "Owner",
+          "fresh": true,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "089cacfee3a56d50d58dff1a1c6f6e6cd77aa876cae4fb3b3898f4cb165de77f"
+        }
+      ],
+      "mask": 1,
+      "matches_selected": true,
+      "native": 8,
+      "trace": [
+        "extra",
+        "info",
+        "fence",
+        "owner",
+        "index"
+      ]
+    },
+    {
+      "image": "c2cbff3e99179a19d8a22a852f3fb9cfd09f0982e43febd787377c53978243ef",
+      "litmus": [
+        {
+          "edge": "Meta",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "3c95a9b1857b6265ba77b3bc5e00c7bb639d544e046170aef15798eaa7572134"
+        },
+        {
+          "edge": "Meta",
+          "fresh": true,
+          "negative": 3,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "8c62a548651e2154263dead246a28ee40249457e94b881603d4fa46fbb66f9fc"
+        },
+        {
+          "edge": "Owner",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Never",
+          "positive": 0,
+          "source": "c71e3b1f291de01dd3697f5e30d9bbc031a397da89cf667d34f40c57bc784bd1"
+        },
+        {
+          "edge": "Owner",
+          "fresh": true,
+          "negative": 2,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "a486c2811a9128414a9c9c615e3a8c4432fd8b03c083cfee4501fd1e654bad82"
+        }
+      ],
+      "mask": 2,
+      "matches_selected": true,
+      "native": 8,
+      "trace": [
+        "extra",
+        "info",
+        "owner",
+        "fence",
+        "index"
+      ]
+    },
+    {
+      "image": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "litmus": [
+        {
+          "edge": "Meta",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Never",
+          "positive": 0,
+          "source": "f37c75db24518405e6c7ebcea24c289339a10a3fc360ce077d34802fc4f081d4"
+        },
+        {
+          "edge": "Meta",
+          "fresh": true,
+          "negative": 2,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "0e76a864ddaced5e78946d2d516f831ab901e76097b39a40381c97bfdfb66500"
+        },
+        {
+          "edge": "Owner",
+          "fresh": false,
+          "negative": 3,
+          "observation": "Never",
+          "positive": 0,
+          "source": "ab1347c0a802446945c2403b754af6037568453b25fb127823af5c81a668e5cb"
+        },
+        {
+          "edge": "Owner",
+          "fresh": true,
+          "negative": 2,
+          "observation": "Sometimes",
+          "positive": 1,
+          "source": "d2d39010b79f231d9eae80836bafa07c1824780e10a514425a19abcb3e156992"
+        }
+      ],
+      "mask": 3,
+      "matches_selected": true,
+      "native": 8,
+      "trace": [
+        "extra",
+        "info",
+        "fence",
+        "owner",
+        "fence",
+        "index"
+      ]
+    }
+  ],
+  "congestion_comparisons": 8,
+  "drain_witness": false,
+  "elf": "5f6a2c0287f692d5496e3d3e9af57a2b98e8fa3c6818337b0205e54631b35117",
+  "installed": false,
+  "memory_projection_only": true,
+  "model_commit": "1ca343e16a2038e406d1ac674e7e3a1b722b36c7",
+  "selected": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+  "sidecar": 2214936620,
+  "sidecar_bytes": 16,
+  "site": 2214655486,
+  "source": "60b3fde6f8bbf7ab0ac0ffebf7794c548f771283e281529b14cdba5818cb0533"
+}

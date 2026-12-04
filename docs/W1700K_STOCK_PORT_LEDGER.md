@@ -1,5 +1,33 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX6p5 CPU Publication And RX Firmware Ordering
+
+[Driver, firmware and reproduction report](../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md).
+A fresh full r6 emulator run matched the preceding 339 startup
+exchanges through the 38 hardware messages. Four children independently
+posted a 96-byte TX1 frame and retained token 8192, two mappings and
+cursors 1/0 through forced reset, L1, BUSY timeout, and IRQ reassertion.
+On each, STATUS 341 reported generation 1, sequence 335, parked 255,
+all four remaining masks zero. CPU IRQ acknowledgement did not prove
+that no interrupt or DMA could arrive later.
+
+The r6 scheduler could ring an already-enqueued queue after stop.
+On checked r7 queues the doorbell is ordered against stop and an
+uncertain register write is latched without retry or unmap. IRQ/RCU
+joins cover earlier CPU publishers. Twelve compiled enqueue A/B cases
+matched; 24 ordered concurrency runs passed and six mutants failed.
+Only two module objects changed. The unsigned r7 package reproduced;
+121 OpenWrt paths and exact defconfig verified. Lock `87bbd340`.
+
+Original RX0/RX1 RV32 execution showed the congestion pulse and the
+successful metadata/owner/index sequence. A 16-byte experimental
+producer sidecar preserves native results and removes both stale-read
+outcomes in the ordered main-memory model. It is not selected or
+deployed. NPU pair and kernel ABI unchanged. No physical drain,
+current radio-ready, full FIT, board contact or client validation.
+All 502 repository regressions passed; the r5 and r6 audits and six
+independent native/concurrency/firmware receipts reproduced byte-for-byte.
+
 ## 2026-12-04 - TX6p4 Radio Quiescence And Stock Copy Owner
 
 [Radio reset, current cohort and stock CPU copy-controller work](../research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md).

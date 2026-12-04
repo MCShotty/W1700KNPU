@@ -2,6 +2,16 @@
 
 ## Current Source: OpenWrt r38728
 
+**r38728-merged-3e2654d3e6-tx6p5**, Linux **6.18.64**, mt76 **r7**.
+The [publication and shutdown checkpoint](research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)
+fixes a late Linux TX doorbell after stop. The complete predecessor
+emulator run retained the same packet through four shutdown paths;
+none provided a physical drain. The selected NPU pair has not changed.
+A separate, unselected RV32 candidate orders host RX descriptor fields
+and producer indices. No new full FIT, board boot, or real-client result.
+
+## Predecessor: tx6p4
+
 **r38728-merged-3e2654d3e6-tx6p4**, Linux **6.18.64**, mt76 release **r6**.
 The [checked reset change](research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)
 stops TX/RX fetch on both radio DMA windows after host quiescence.

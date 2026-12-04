@@ -1,0 +1,144 @@
+--- a/dma.c
++++ b/dma.c
+@@ -412,6 +412,11 @@
+ static void
+ mt76_dma_kick_queue(struct mt76_dev *dev, struct mt76_queue *q)
+ {
++	if (mt76_queue_is_npu_tx(q) && READ_ONCE(dev->npu_dma.hold)) {
++		mt76_npu_tx_kick(dev, q);
++		return;
++	}
++
+ 	wmb();
+ 	if (mt76_queue_is_emi(q))
+ 		*q->emi_cpu_idx = cpu_to_le16(q->head);
+@@ -705,7 +710,7 @@
+ }
+ 
+ static int
+-mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
++__mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
+ 		      enum mt76_txq_id qid, struct sk_buff *skb,
+ 		      struct mt76_wcid *wcid, struct ieee80211_sta *sta)
+ {
+@@ -848,6 +853,26 @@
+ 
+ 	return ret;
+ }
++
++static int
++mt76_dma_tx_queue_skb(struct mt76_phy *phy, struct mt76_queue *q,
++		      enum mt76_txq_id qid, struct sk_buff *skb,
++		      struct mt76_wcid *wcid, struct ieee80211_sta *sta)
++{
++	int ret;
++
++	if (!mt76_queue_is_npu_tx(q) || !READ_ONCE(phy->dev->npu_dma.hold))
++		return __mt76_dma_tx_queue_skb(phy, q, qid, skb, wcid, sta);
++
++	/* Join an already-admitted descriptor publisher at checked shutdown.
++	 * Firmware can read the descriptor before the separate producer kick.
++	 */
++	rcu_read_lock();
++	ret = __mt76_dma_tx_queue_skb(phy, q, qid, skb, wcid, sta);
++	rcu_read_unlock();
++
++	return ret;
++}
+ 
+ static int
+ mt76_dma_rx_fill_buf(struct mt76_dev *dev, struct mt76_queue *q,
+--- a/npu.c
++++ b/npu.c
+@@ -266,6 +266,40 @@
+ 	return state->error;
+ }
+ 
++void mt76_npu_tx_kick(struct mt76_dev *dev, struct mt76_queue *q)
++{
++	struct mt76_npu_irq *state = &dev->mmio.npu_irq;
++	struct airoha_npu *npu;
++	unsigned long flags;
++	int err;
++
++	rcu_read_lock();
++	npu = rcu_dereference(dev->mmio.npu);
++	spin_lock_irqsave(&dev->mmio.irq_lock, flags);
++	if (!state->running || state->closing || state->error)
++		goto unlock;
++
++	/* The burst scheduler can drop the queue lock between enqueue and
++	 * kick. Order the final doorbell against stop, not just enqueue.
++	 */
++	if (!npu) {
++		err = -ENODEV;
++	} else if (!q->wed_regs) {
++		err = -EINVAL;
++	} else {
++		wmb();
++		err = regmap_write(npu->regmap,
++				   q->wed_regs + offsetof(struct mt76_queue_regs, cpu_idx),
++				   q->head);
++	}
++	/* An error can follow a visible write; never unwind the TX token. */
++	if (err)
++		mt76_npu_irq_fault_locked(dev, npu, err);
++unlock:
++	spin_unlock_irqrestore(&dev->mmio.irq_lock, flags);
++	rcu_read_unlock();
++}
++
+ static void mt76_npu_irq_block_locked(struct mt76_dev *dev)
+ {
+ 	struct mt76_npu_irq *state = &dev->mmio.npu_irq;
+@@ -670,7 +704,7 @@
+ {
+ 	struct mt76_npu_irq *state = &dev->mmio.npu_irq;
+ 	struct airoha_npu *npu;
+-	unsigned long flags;
++	unsigned long flags, requested;
+ 	unsigned int q;
+ 	int err = 0;
+ 
+@@ -698,8 +732,20 @@
+ 		err = mt76_npu_irq_fault_locked(dev, npu, err);
+ 	else if (state->error)
+ 		err = state->error;
++	requested = state->requested;
+ 	spin_unlock_irqrestore(&dev->mmio.irq_lock, flags);
+ 
++	if (READ_ONCE(dev->npu_dma.hold)) {
++		/* dev->mutex stabilizes the requested lines. The handler uses
++		 * irq_lock, not this mutex. Join CPU users even on mask failure.
++		 * This does not drain the device or release its DMA storage.
++		 */
++		for (q = 0; q < ARRAY_SIZE(state->line); q++)
++			if (requested & BIT(q))
++				synchronize_irq(state->line[q]);
++		synchronize_rcu();
++	}
++
+ 	return err;
+ }
+ EXPORT_SYMBOL_GPL(mt76_npu_disable_irqs);
+--- a/mt76.h
++++ b/mt76.h
+@@ -1796,6 +1796,7 @@
+ int mt76_npu_start_irqs(struct mt76_dev *dev);
+ int mt76_npu_rearm_irq(struct mt76_dev *dev, enum mt76_rxq_id qid);
+ int mt76_npu_io_admit(struct mt76_dev *dev);
++void mt76_npu_tx_kick(struct mt76_dev *dev, struct mt76_queue *q);
+ int mt76_npu_irq_error(struct mt76_dev *dev);
+ int mt76_npu_init(struct mt76_dev *dev, phys_addr_t phy_addr, u64 bar_bytes, int type);
+ void mt76_npu_deinit(struct mt76_dev *dev);
+@@ -1869,6 +1870,10 @@
+ 	return -EOPNOTSUPP;
+ }
+ 
++static inline void mt76_npu_tx_kick(struct mt76_dev *dev, struct mt76_queue *q)
++{
++}
++
+ static inline int mt76_npu_irq_error(struct mt76_dev *dev)
+ {
+ 	return 0;

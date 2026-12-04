@@ -1,5 +1,11 @@
 # Experimental NPU Components
 
+The [RX publication checkpoint](../../research/checkpoints/2026-12-04-tx6p4-pending-stop/REPORT.md)
+traces the selected firmware through both host RX rings and tests a
+two-fence candidate separately. It is **not** part of the selected
+tx6p5 firmware pair. CPU/RV ordering and physical retirement are
+different contracts.
+
 ## Checked Startup Gate
 
 The tx6 checked pair links [cold-ring-gate.c](cold-ring-gate.c) at the

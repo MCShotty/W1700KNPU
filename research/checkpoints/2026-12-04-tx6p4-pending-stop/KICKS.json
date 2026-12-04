@@ -1,0 +1,636 @@
+{
+  "build": {
+    "hardware": false,
+    "headers_layout_unchanged": true,
+    "module": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+    "objects": [
+      "./dma.o",
+      "./npu.o"
+    ],
+    "parent": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+    "patch": "72119d66bfec33ff46cbbf9b8c428d9efb55f009e5a57f3cbba1179c0dce0898",
+    "repeat": true,
+    "unchanged": 15
+  },
+  "candidate": {
+    "active": {
+      "admission": 0,
+      "bar": [],
+      "case": "active",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": 0,
+      "events": [],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 1,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 1,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": [
+        [
+          3199144,
+          1,
+          0
+        ],
+        [
+          3199144,
+          1,
+          0
+        ]
+      ]
+    },
+    "ambiguous-write": {
+      "admission": -5,
+      "bar": [],
+      "case": "ambiguous-write",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": -5,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 1,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": [
+        [
+          3199144,
+          1,
+          -5
+        ]
+      ]
+    },
+    "close": {
+      "admission": -108,
+      "bar": [],
+      "case": "close",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": 0,
+      "events": [],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 1,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": []
+    },
+    "lost-write": {
+      "admission": -5,
+      "bar": [],
+      "case": "lost-write",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": -5,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": [
+        [
+          3199144,
+          1,
+          -5
+        ]
+      ]
+    },
+    "mask-error": {
+      "admission": -5,
+      "bar": [],
+      "case": "mask-error",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": -5,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ],
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ],
+        [
+          "synchronize_irq",
+          70
+        ],
+        [
+          "synchronize_irq",
+          71
+        ],
+        [
+          "synchronize_rcu"
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": -5,
+      "writes": []
+    },
+    "missing": {
+      "admission": -19,
+      "bar": [],
+      "case": "missing",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": -19,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": []
+    },
+    "partial": {
+      "admission": -108,
+      "bar": [],
+      "case": "partial",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": 0,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "synchronize_irq",
+          70
+        ],
+        [
+          "synchronize_rcu"
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": 0,
+      "writes": []
+    },
+    "stopped": {
+      "admission": -108,
+      "bar": [],
+      "case": "stopped",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": 0,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ],
+        [
+          "synchronize_irq",
+          70
+        ],
+        [
+          "synchronize_irq",
+          71
+        ],
+        [
+          "synchronize_rcu"
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": 0,
+      "writes": []
+    },
+    "unmarked": {
+      "admission": -108,
+      "bar": [],
+      "case": "unmarked",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": 0,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 1,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": 0,
+      "writes": [
+        [
+          3199144,
+          1,
+          0
+        ],
+        [
+          3199144,
+          1,
+          0
+        ]
+      ]
+    },
+    "unregistered": {
+      "admission": -108,
+      "bar": [],
+      "case": "unregistered",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": 0,
+      "events": [
+        [
+          "synchronize_rcu"
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": 0,
+      "writes": []
+    },
+    "wm": {
+      "admission": 0,
+      "bar": [
+        [
+          869400,
+          1
+        ],
+        [
+          869400,
+          1
+        ]
+      ],
+      "case": "wm",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "error": 0,
+      "events": [],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 1,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": []
+    }
+  },
+  "parent": {
+    "active": {
+      "admission": 0,
+      "bar": [],
+      "case": "active",
+      "core": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+      "error": 0,
+      "events": [],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 1,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 1,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": [
+        [
+          3199144,
+          1,
+          0
+        ],
+        [
+          3199144,
+          1,
+          0
+        ]
+      ]
+    },
+    "ambiguous-write": {
+      "admission": 0,
+      "bar": [],
+      "case": "ambiguous-write",
+      "core": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+      "error": 0,
+      "events": [],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 1,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 1,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": [
+        [
+          3199144,
+          1,
+          -5
+        ],
+        [
+          3199144,
+          1,
+          -5
+        ]
+      ]
+    },
+    "lost-write": {
+      "admission": 0,
+      "bar": [],
+      "case": "lost-write",
+      "core": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+      "error": 0,
+      "events": [],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 1,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": [
+        [
+          3199144,
+          1,
+          -5
+        ],
+        [
+          3199144,
+          1,
+          -5
+        ]
+      ]
+    },
+    "stopped": {
+      "admission": -108,
+      "bar": [],
+      "case": "stopped",
+      "core": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+      "error": 0,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 1,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": 0,
+      "writes": [
+        [
+          3199144,
+          1,
+          0
+        ],
+        [
+          3199144,
+          1,
+          0
+        ]
+      ]
+    },
+    "unmarked": {
+      "admission": -108,
+      "bar": [],
+      "case": "unmarked",
+      "core": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+      "error": 0,
+      "events": [
+        [
+          "disable_irq_nosync",
+          70
+        ],
+        [
+          "disable_irq_nosync",
+          71
+        ],
+        [
+          "irq-mask",
+          3199028
+        ],
+        [
+          "irq-mask",
+          3199032
+        ]
+      ],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 1,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 0,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": 0,
+      "writes": [
+        [
+          3199144,
+          1,
+          0
+        ],
+        [
+          3199144,
+          1,
+          0
+        ]
+      ]
+    },
+    "wm": {
+      "admission": 0,
+      "bar": [
+        [
+          869400,
+          1
+        ],
+        [
+          869400,
+          1
+        ]
+      ],
+      "case": "wm",
+      "core": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+      "error": 0,
+      "events": [],
+      "pci_prefix": 23,
+      "physical": false,
+      "producer": 0,
+      "projected_head": true,
+      "queue_lock_released": true,
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "retired": false,
+      "running": 1,
+      "scheduler_tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+      "stop": null,
+      "writes": []
+    }
+  },
+  "physical": false
+}

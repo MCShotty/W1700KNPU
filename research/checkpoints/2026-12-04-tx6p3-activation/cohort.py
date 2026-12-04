@@ -61,16 +61,17 @@ def return_identity(elf,pc):
         return (sym.name,pc-sym['st_value'],sec.data()[off:off+4].hex())
 
 
-def compare_result(h,w,wire,out):
-    ref=AREA/'tail-c/proof/result.json';need(sha(ref)==live.RESULT,'Changed predecessor constructor')
+def compare_result(h,w,wire,out,*,reference=None,reference_hash=live.RESULT,old_lock=PARENT,
+                   new_lock=LOCK,radio=R5,select_modules=modules):
+    ref=reference or AREA/'tail-c/proof/result.json';need(sha(ref)==reference_hash,'Changed predecessor constructor')
     old=get(ref);now=get(out/'result.json');a=deepcopy(old);b=deepcopy(now)
-    need(a.pop('lock')==PARENT and b.pop('lock')==LOCK and len(a['queues'])==len(b['queues'])==4,
+    need(a.pop('lock')==old_lock and b.pop('lock')==new_lock and len(a['queues'])==len(b['queues'])==4,
          'Invalid constructor receipt')
     relocated=[]
     with tempfile.TemporaryDirectory() as tmp:
         f=Path(tmp);oldp=f/'old';newp=f/'new';oldp.mkdir();newp.mkdir()
-        oldelf,=[e for e in c._dma.make(oldp,modules(False))[0] if e.name=='mt7996e.elf']
-        newelf,=[e for e in c._dma.make(newp,modules(True))[0] if e.name=='mt7996e.elf']
+        oldelf,=[e for e in c._dma.make(oldp,select_modules(False))[0] if e.name=='mt7996e.elf']
+        newelf,=[e for e in c._dma.make(newp,select_modules(True))[0] if e.name=='mt7996e.elf']
         for before,after in zip(a['queues'],b['queues'],strict=True):
             p=before.pop('ret');q=after.pop('ret')
             left=return_identity(oldelf,p);right=return_identity(newelf,q)
@@ -84,9 +85,9 @@ def compare_result(h,w,wire,out):
                  'Guest does not contain the selected complete-module entry')
     bad=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k)]
     need(not bad,'Unexpected constructor differences: '+str(bad))
-    proof=dict(lock=LOCK,radio=R5,core=CORE,entry=entry,entry_bytes=len(body),entry_sha256=sha256(body).hexdigest(),
+    proof=dict(lock=new_lock,radio=radio,core=CORE,entry=entry,entry_bytes=len(body),entry_sha256=sha256(body).hexdigest(),
                pci_frame_stopped=True,returns=relocated,constructor=sha(out/'result.json'),
-               parent=live.RESULT,wire=sha(out/'wire.json'))
+               parent=reference_hash,wire=sha(out/'wire.json'))
     (out/'selected-cohort.json').write_text(json.dumps(proof,sort_keys=True,indent=2)+'\n')
     live.exercise(h,w,wire,out,proof['constructor'])
 

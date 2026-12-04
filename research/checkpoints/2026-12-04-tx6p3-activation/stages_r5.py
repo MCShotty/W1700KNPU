@@ -11,6 +11,8 @@ NAMES=('rro0','rro2','msdu0','msdu1','msdu2','rro-ind')
 
 
 class Start(hw.Start):
+    radio=R5
+    series='r5'
     def rro(self,label):
         h,w,u=self.h,self.w,self.u;rows={r['name']:r for r in w.rows}
         def sample():
@@ -32,15 +34,15 @@ class Start(hw.Start):
                  'Current radio changed firmware credits or host pollers')
         finally:
             for hook in hs:u.hook_del(hook)
-        hw.write(self.out/(label+'.json'),dict(module=R5,entry=pc,body=sha256(u.mem_read(pc,636)).hexdigest(),
+        hw.write(self.out/(label+'.json'),dict(module=self.radio,entry=pc,body=sha256(u.mem_read(pc,636)).hexdigest(),
              rc=rc,credits=[x[2] for x in before],queued=[x[4] for x in before],generic_refills=0,
              host_pollers=[19,20],napi_masks=masks,bar_writes=writes,native_admissions=len(adm),wire=wire))
 
     def branches(self):
-        self.rro('r5-start')
+        self.rro(self.series+'-start')
         super().branches()
 
-    def refill(self):self.rro('r5-duplicate')
+    def refill(self):self.rro(self.series+'-duplicate')
 
     def rpc(self,serial,packet):
         if self.stage!='v2-status':return super().rpc(serial,packet)

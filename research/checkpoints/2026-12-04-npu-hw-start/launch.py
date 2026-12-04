@@ -16,6 +16,18 @@ AREA=prev.AREA.parent/'npu-hw-start'
 BASE=prev.AREA/'full-d'
 FROZEN='047deeb72b919ebb491d79b3d95a14cd5f71da532094a730c9574d628464219d'
 EVID='44f550ab86fa7f677ed26b473fb6ed388e6c35b745408996ce775041091a928f'
+R5DIR=HERE.parent/'2026-12-04-tx6p3-activation'
+R6DIR=HERE.parent/'2026-12-04-tx6p4-pending-stop'
+R6LOCK='f2225f0dfcd6369f5b4e732742897db7d0cad497e55c7ee66d1d8a7d6bc2e446'
+
+
+def profile_dir(out):
+    p=out/'cohort.json'
+    if not p.is_file():return None
+    lock=json.loads(p.read_bytes())['lock']
+    if lock==R6LOCK:return R6DIR
+    need(lock==json.loads((R5DIR/'TX6P4.json').read_bytes())['parent_lock'],'Unknown frozen cohort')
+    return R5DIR
 
 
 def launch(out,extended=False,current=False):
@@ -31,21 +43,32 @@ def launch(out,extended=False,current=False):
         (files/pin).write_bytes(src.read_bytes());(files/pin).chmod(0o444)
     entry=HERE/'live.py'
     if current:
-        cur=HERE.parent/'2026-12-04-tx6p3-activation'
+        successor=current=='r6';cur=R5DIR
         entry=cur/'cohort.py'
         receipt=HERE.parent/'2026-12-04-pcie-tail-credits/TX6P3.json'
         check=json.loads(receipt.read_bytes())
+        snapshot='db82588c9ea9a3efa61a84ea0a0221aab3ab2645'
+        extra=[]
+        if successor:
+            extra=[entry,receipt,cur/'CURRENT.json',cur/'TX6P4.json',cur/'probe.py',
+                   AREA/'radio-hold-b/mt7996e.ko',AREA/'radio-hold-b/module.json',
+                   AREA/'r6-caller/caller.elf',AREA/'r6-caller/caller.json',
+                   AREA/'current-a/proof/result.json',R6DIR/'stages_r6.py']
+            entry=R6DIR/'r6_cohort.py';new=json.loads((cur/'TX6P4.json').read_bytes())
+            need(new['parent_lock']==check['source_lock'] and new['source_lock']==R6LOCK,'Wrong successor')
+            snapshot='129027ceabeaf8d48b3a0c5cdb9ecb7c7beba64e'
         new_lock=ROOT/'firmware/source-lock.json'
         lock_bytes=new_lock.read_bytes()
+        need(pins['firmware/source-lock.json']==check['parent_lock'],'Wrong constructor baseline')
+        if successor:check=new
         if hashlib.sha256(lock_bytes).hexdigest()!=check['source_lock']:
-            lock_bytes=subprocess.check_output(['git','show','db82588c9ea9a3efa61a84ea0a0221aab3ab2645:firmware/source-lock.json'],cwd=ROOT)
-        need(extended and hashlib.sha256(lock_bytes).hexdigest()==check['source_lock'] and
-             pins['firmware/source-lock.json']==check['parent_lock'],'Wrong initial cohort selection')
+            lock_bytes=subprocess.check_output(['git','show',snapshot+':firmware/source-lock.json'],cwd=ROOT)
+        need(extended and hashlib.sha256(lock_bytes).hexdigest()==check['source_lock'],'Wrong initial cohort selection')
         pin=check['source_lock'];pins['firmware/source-lock.json']=pin
         (files/pin).write_bytes(lock_bytes);(files/pin).chmod(0o444)
         for src in (entry,cur/'stages_r5.py',HERE/'stages.py',HERE/'packet_lane.py',receipt,
                     AREA/'rro-fix-a/mt7996e.ko',AREA/'rro-fix-a/module.json',
-                    AREA/'tail-c/proof/result.json'):
+                    AREA/'tail-c/proof/result.json',*extra):
             pin=sha(src);pins[str(src.relative_to(ROOT))]=pin
             if not (files/pin).exists():(files/pin).write_bytes(src.read_bytes());(files/pin).chmod(0o444)
         (out/'cohort.json').write_text(json.dumps(dict(lock=check['source_lock'],radio=check['module']['module'],
@@ -81,8 +104,8 @@ def launch(out,extended=False,current=False):
 def submit(out,number,profile):
     if (out/'budget.json').exists():need(number==1 and profile=='packet-scan','Single measured-scan trial only')
     need(1<=number<=12,'Trial outside range');d=out/'trials'/f'{number:02d}';d.mkdir()
-    selected=HERE.parent/'2026-12-04-tx6p3-activation' if (out/'cohort.json').is_file() else None
-    for name,src in [('stages.py',selected/'stages_r5.py' if selected else HERE/'stages.py'),
+    selected=profile_dir(out);stage=(selected/('stages_r6.py' if selected==R6DIR else 'stages_r5.py')) if selected else HERE/'stages.py'
+    for name,src in [('stages.py',stage),
                      ('radio.o',AREA/'build/radio.o'),('layout.json',AREA/'build/layout.json')]:
         b=src.read_bytes();(d/name).write_bytes(b);(d/name).chmod(0o444)
     extra={}
@@ -103,12 +126,13 @@ def submit(out,number,profile):
 
 
 def retry(out,number,case,guard=False):
-    need(1<=number<=12 and 2<=case<=8,'Invalid packet retry')
+    selected=profile_dir(out)
+    need(1<=number<=12 and 2<=case<=(16 if selected==R6DIR else 8),'Invalid packet retry')
     d=out/'trials'/f'{number:02d}';need(json.loads((d/'profile.json').read_bytes())['profile'] in ('packet','packet-scan'),'Not a packet trial')
     src=d/f'packet-{case:02d}.py'
     current=(out/'cohort.json').is_file()
     need(not current or not guard,'Use the whole r5 module in the current run')
-    data=((HERE.parent/'2026-12-04-tx6p3-activation/probe.py') if current else HERE/'packet_lane.py').read_bytes()
+    data=((selected/'probe.py') if current else HERE/'packet_lane.py').read_bytes()
     if guard:
         token=b'R5_TRIAL = False\n';need(data.count(token)==1,'Missing r5 inspection switch')
         data=data.replace(token,b'R5_TRIAL = True\n')
@@ -123,14 +147,16 @@ if __name__=='__main__':
     p.add_argument('--case',type=int)
     p.add_argument('--single-extended',action='store_true')
     p.add_argument('--tx6p3',action='store_true',help='Select the full r5 radio and current source lock')
+    p.add_argument('--tx6p4',action='store_true',help='Select the full r6 radio and its source lock')
     p.add_argument('--check-r5',action='store_true')
     p.add_argument('--number',type=int);p.add_argument('--profile',choices=('queues','start','traffic','packet','packet-scan'),default='start');a=p.parse_args()
     need(re.fullmatch('[a-z][a-z0-9-]{0,16}',a.label) and AREA.resolve()==AREA,'Invalid destination')
     os.umask(0o077);out=AREA/a.label
     need(not a.single_extended or a.action=='run','The budget is selected only at launch')
     need(not a.check_r5 or a.action=='retry','The r5 comparison is an independently pinned hardware branch')
-    need(not a.tx6p3 or a.action=='run' and a.single_extended,'Current cohort needs one extended launch')
-    if a.action=='run':launch(out,a.single_extended,a.tx6p3)
+    need(not(a.tx6p3 and a.tx6p4) and (not(a.tx6p3 or a.tx6p4) or a.action=='run' and a.single_extended),
+         'Select one cohort for one extended launch')
+    if a.action=='run':launch(out,a.single_extended,'r6' if a.tx6p4 else a.tx6p3)
     elif a.action=='submit':submit(out,a.number,a.profile)
     elif a.action=='retry':retry(out,a.number,a.case,a.check_r5)
     else:(out/'trials/finish').touch(exist_ok=False)
