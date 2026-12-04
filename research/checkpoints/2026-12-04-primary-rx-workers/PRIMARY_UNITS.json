@@ -1,0 +1,62 @@
+{
+  "01-primary-source": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 7
+  },
+  "02-primary-oracle": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 10
+  },
+  "03-native-differential": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 17
+  },
+  "04-primary-real-service": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 12
+  },
+  "05-primary-hosted-witness": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": null
+  },
+  "06-primary-linux": {
+    "optional_skips": 1,
+    "passed": true,
+    "unittest_cases": 14
+  },
+  "07-primary-sampling": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": null
+  },
+  "08-primary-layout": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 17
+  },
+  "09-primary-cold-scope": {
+    "optional_skips": 2,
+    "passed": true,
+    "unittest_cases": 14
+  },
+  "10-order-through-loader": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 14
+  },
+  "11-primary-owner": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 8
+  },
+  "12-primary-caller": {
+    "optional_skips": 0,
+    "passed": true,
+    "unittest_cases": 6
+  }
+}

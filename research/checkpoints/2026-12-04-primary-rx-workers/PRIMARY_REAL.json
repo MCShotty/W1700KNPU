@@ -1,0 +1,4227 @@
+{
+  "evidence": {
+    "observations": [
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8400faa2",
+          "0x8400faa2"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0x0",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 2,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 2,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8400f98e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          },
+          {
+            "attempts": 3,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 3,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8400faa2",
+          "0x8400f98e",
+          "0x8400faa2"
+        ],
+        "scheduler_returns": 3,
+        "scheduler_words": [
+          "0x0",
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 3,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 3,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 3,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 3,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          0
+        ],
+        "host_producer_writes": [
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8400f9b8"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8400fa32"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 1,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          },
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 1,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          1
+        ],
+        "host_producer_writes": [
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8400fa32",
+          "0x8400f9b8"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 1,
+          "+0x8c": 2,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 2,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "selected"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0x0",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 2,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 2,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          },
+          {
+            "attempts": 3,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 3,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 3,
+        "scheduler_words": [
+          "0x0",
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 3,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 3,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 3,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 3,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          0
+        ],
+        "host_producer_writes": [
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 1,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          },
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 1,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          1
+        ],
+        "host_producer_writes": [
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 1,
+          "+0x8c": 2,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 2,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "reader"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0x0",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 2,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 2,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          },
+          {
+            "attempts": 3,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 3,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 3,
+        "scheduler_words": [
+          "0x0",
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 3,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 3,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 3,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 3,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          0
+        ],
+        "host_producer_writes": [
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 1,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          },
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 1,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          1
+        ],
+        "host_producer_writes": [
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x8400a574",
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 1,
+          "+0x8c": 2,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 2,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x8400a574"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "consumer"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x840552ea",
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0x0",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 2,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 2,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 2,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          },
+          {
+            "attempts": 3,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 2,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [
+          "0x8400a5b6",
+          "0x840528bc",
+          "0x840528c0",
+          "0x8400a4fa",
+          "0x8400a4fc",
+          "0x8400a4fe",
+          "0x8400a500",
+          "0x8400a502",
+          "0x8400a504",
+          "0x8400a506",
+          "0x8400a508",
+          "0x8400a50a",
+          "0x8400a50c",
+          "0x8400a50e",
+          "0x8400a510",
+          "0x8400a512",
+          "0x8400a514",
+          "0x8400a516"
+        ],
+        "drained": 2,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 2,
+        "gdma_launches": 2,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          1
+        ],
+        "host_producer_writes": [
+          0,
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 3,
+        "scheduler_links": [
+          "0x840552ea",
+          "0x840552ea",
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 3,
+        "scheduler_words": [
+          "0x0",
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 3,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 2,
+          "+0x34": 2,
+          "+0x38": 2,
+          "+0x6c": 0,
+          "+0x8c": 3,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 3,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 2,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 3,
+            "+0xec": 1
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 2,
+            "+0x38": 2,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a6000",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": true,
+        "lane": 0,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 1,
+            "host_producer": 0
+          }
+        ],
+        "case": "ok",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          0
+        ],
+        "host_producer_writes": [
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          }
+        ],
+        "case": "busy",
+        "defer_trace": [],
+        "drained": 1,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          0
+        ],
+        "host_producer_writes": [
+          511,
+          0
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e"
+        ],
+        "scheduler_returns": 1,
+        "scheduler_words": [
+          "0xffffffff"
+        ],
+        "stats_delta": {
+          "+0x14": 1,
+          "+0x18": 1,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 1,
+          "+0x8c": 1,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 1,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 1,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 1,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 0,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "empty",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 0,
+        "held_pc": null,
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 0,
+        "scheduler_attempts": 0,
+        "scheduler_links": [],
+        "scheduler_native_rets": [],
+        "scheduler_returns": 0,
+        "scheduler_words": [],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 0,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 0,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 0,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 1,
+            "fifo_cursor": 0,
+            "free_count": 1,
+            "gdma_copies": 0,
+            "host_producer": 0
+          },
+          {
+            "attempts": 2,
+            "drained": 2,
+            "fifo_cursor": 1,
+            "free_count": 2,
+            "gdma_copies": 1,
+            "host_producer": 1
+          }
+        ],
+        "case": "retry",
+        "defer_trace": [],
+        "drained": 2,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          1
+        ],
+        "free_count": 2,
+        "gdma_copies": 1,
+        "gdma_launches": 1,
+        "held_pc": null,
+        "host_producer": [
+          0,
+          1
+        ],
+        "host_producer_writes": [
+          511,
+          0,
+          1
+        ],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 2,
+        "scheduler_links": [
+          "0x840552ea",
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          "0x8405416e",
+          "0x8405416e"
+        ],
+        "scheduler_returns": 2,
+        "scheduler_words": [
+          "0xffffffff",
+          "0x0"
+        ],
+        "stats_delta": {
+          "+0x14": 2,
+          "+0x18": 2,
+          "+0x24": 2,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 1,
+          "+0x34": 1,
+          "+0x38": 1,
+          "+0x6c": 1,
+          "+0x8c": 2,
+          "+0xec": 1
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 2,
+            "+0x18": 0,
+            "+0x24": 2,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 1,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 1,
+            "+0x8c": 2,
+            "+0xec": 1
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 2,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 1,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      },
+      {
+        "boundaries": [
+          {
+            "attempts": 1,
+            "drained": 0,
+            "fifo_cursor": 511,
+            "free_count": 0,
+            "gdma_copies": 0,
+            "host_producer": 511
+          }
+        ],
+        "case": "held",
+        "defer_trace": [],
+        "drained": 0,
+        "fifo_base": "0x3e8a7858",
+        "fifo_cursor": [
+          511,
+          511
+        ],
+        "free_count": 0,
+        "gdma_copies": 0,
+        "gdma_launches": 1,
+        "held_pc": "0x840444da",
+        "host_producer": [
+          511,
+          511
+        ],
+        "host_producer_writes": [],
+        "isolated_lane0": false,
+        "lane": 1,
+        "offered": 2,
+        "scheduler_attempts": 1,
+        "scheduler_links": [
+          "0x840552ea"
+        ],
+        "scheduler_native_rets": [
+          null
+        ],
+        "scheduler_returns": 0,
+        "scheduler_words": [
+          null
+        ],
+        "stats_delta": {
+          "+0x14": 0,
+          "+0x18": 0,
+          "+0x24": 1,
+          "+0x28": 0,
+          "+0x2c": 0,
+          "+0x30": 0,
+          "+0x34": 1,
+          "+0x38": 0,
+          "+0x6c": 0,
+          "+0x8c": 1,
+          "+0xec": 0
+        },
+        "stats_tables": {
+          "lane0": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          },
+          "lane1": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 1,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 0,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 1,
+            "+0xec": 0
+          },
+          "shared": {
+            "+0x14": 0,
+            "+0x18": 0,
+            "+0x24": 0,
+            "+0x28": 0,
+            "+0x2c": 0,
+            "+0x30": 0,
+            "+0x34": 1,
+            "+0x38": 0,
+            "+0x6c": 0,
+            "+0x8c": 0,
+            "+0xec": 0
+          }
+        },
+        "view": "primary"
+      }
+    ],
+    "scope": "real scheduler/free on selected, reader, stage and primary loader views"
+  },
+  "installable": false,
+  "physical": false,
+  "primary_pair": "217750e3af23df6bb2f9c1a329c1b5d6c7bcecb38bafeb613ff2aac3ef63c082",
+  "stage_pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab"
+}

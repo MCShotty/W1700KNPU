@@ -39,7 +39,10 @@ Preserve the selected lock and pending TX owners.
 The [secondary RX consumer](research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md) is now loader-qualified,
 including gather rollover, two-hart interleaving and Linux prefix retention. Its cold hart 3 parked
 without entering the stage. Keep the selected 339-exchange configuration evidence separate from the
-isolated packet runs. The next source boundary is the primary service at 0x8400a3f6.
+isolated packet runs. The [primary source at 0x8400a3f6](research/checkpoints/2026-12-04-primary-rx-workers/REPORT.md)
+now covers both lanes through the loader. Preserve the selected RX0 defer hook on refusal; a stock-like draft lost
+the source despite passing the loader. Next distinguish device-origin admission/IRQ and generation-matched
+DMA retirement from the tested isolated sources. Do not release pending TX ownership.
 
 ## Predecessor TX6p5
 

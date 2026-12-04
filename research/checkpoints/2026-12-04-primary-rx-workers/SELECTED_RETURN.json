@@ -1,0 +1,1181 @@
+{
+  "cases": {
+    "held": {
+      "primary": [
+        {
+          "actions": [
+            "submit",
+            "writer"
+          ],
+          "counts": {
+            "0x14": 0,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 0
+          },
+          "cursor": 37,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "67df301fba8edfe9a3e233a0313c636375eadc085fae4ac5fc5c877c01cb3d00",
+          "free_count": 7,
+          "links": [
+            2214941418
+          ],
+          "owned": [
+            1
+          ]
+        }
+      ],
+      "selected": [
+        {
+          "actions": [
+            "submit",
+            "writer"
+          ],
+          "counts": {
+            "0x14": 0,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 0
+          },
+          "cursor": 37,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486
+          ],
+          "event_sha256": "67df301fba8edfe9a3e233a0313c636375eadc085fae4ac5fc5c877c01cb3d00",
+          "free_count": 7,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            1
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "actions": [
+            "submit",
+            "writer"
+          ],
+          "counts": {
+            "0x14": 0,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 0
+          },
+          "cursor": 37,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486
+          ],
+          "event_sha256": "67df301fba8edfe9a3e233a0313c636375eadc085fae4ac5fc5c877c01cb3d00",
+          "free_count": 7,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            1
+          ]
+        }
+      ]
+    },
+    "lane1-busy": {
+      "primary": [
+        {
+          "actions": [
+            "submit",
+            "index",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 1,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "92f6a3e6dd3c059bdc972f6556f14e21ad17dd2c75b80479efade83b6b671dd1",
+          "free_count": 8,
+          "links": [
+            2214941418
+          ],
+          "owned": [
+            0
+          ]
+        },
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 1,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 8,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "selected": [
+        {
+          "actions": [
+            "submit",
+            "index",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 1,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "92f6a3e6dd3c059bdc972f6556f14e21ad17dd2c75b80479efade83b6b671dd1",
+          "free_count": 8,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            0
+          ]
+        },
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 1,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 8,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "actions": [
+            "submit",
+            "index",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 1,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "92f6a3e6dd3c059bdc972f6556f14e21ad17dd2c75b80479efade83b6b671dd1",
+          "free_count": 8,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            0
+          ]
+        },
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 1,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 8,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ]
+    },
+    "lane1-success": {
+      "primary": [
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 0
+          },
+          "cursor": 20,
+          "descriptor": "c10030a0820381217303feca000020870000000000000000",
+          "destination": "13b3e999541d607525c2499cbc58f2f1c918dbeb9252c489631e43853fa08522",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "7ebbcb08d0d19bd95c4aed6d0819983cf0680a23564a33d17c9b93853d55094a",
+          "free_count": 8,
+          "links": [
+            2214941418
+          ],
+          "owned": [
+            0,
+            1
+          ]
+        }
+      ],
+      "selected": [
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 0
+          },
+          "cursor": 20,
+          "descriptor": "c10030a0820381217303feca000020870000000000000000",
+          "destination": "13b3e999541d607525c2499cbc58f2f1c918dbeb9252c489631e43853fa08522",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "7ebbcb08d0d19bd95c4aed6d0819983cf0680a23564a33d17c9b93853d55094a",
+          "free_count": 8,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            0,
+            1
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 0
+          },
+          "cursor": 20,
+          "descriptor": "c10030a0820381217303feca000020870000000000000000",
+          "destination": "13b3e999541d607525c2499cbc58f2f1c918dbeb9252c489631e43853fa08522",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "7ebbcb08d0d19bd95c4aed6d0819983cf0680a23564a33d17c9b93853d55094a",
+          "free_count": 8,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "ok-then-retain": {
+      "primary": [
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor",
+            "submit",
+            "index",
+            "index",
+            "result",
+            "busy-site",
+            "defer"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214941184,
+            2214634934,
+            2214930620,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "bc9144ce40e61324dde4f1f0a5dff7efd7d02e8dea2243b7c3ad5491ed98baab",
+          "free_count": 8,
+          "links": [
+            2214941418,
+            2214941418
+          ],
+          "owned": [
+            0,
+            1
+          ]
+        }
+      ],
+      "selected": [
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor",
+            "submit",
+            "index",
+            "index",
+            "result",
+            "busy-site",
+            "defer"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214634934,
+            2214930620,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "bc9144ce40e61324dde4f1f0a5dff7efd7d02e8dea2243b7c3ad5491ed98baab",
+          "free_count": 8,
+          "links": [
+            2214634868,
+            2214634868
+          ],
+          "owned": [
+            0,
+            1
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor",
+            "submit",
+            "index",
+            "index",
+            "result",
+            "busy-site",
+            "defer"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 0,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214634934,
+            2214930620,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "bc9144ce40e61324dde4f1f0a5dff7efd7d02e8dea2243b7c3ad5491ed98baab",
+          "free_count": 8,
+          "links": [
+            2214634868,
+            2214634868
+          ],
+          "owned": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    "retain-reoffer": {
+      "primary": [
+        {
+          "actions": [
+            "submit",
+            "index",
+            "index",
+            "result",
+            "busy-site",
+            "defer"
+          ],
+          "counts": {
+            "0x14": 0,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 37,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214941184,
+            2214634934,
+            2214930620,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "175114eb314bcc75b8407f922839ec6e419a2d6f7de032344ad6182e6dfc1305",
+          "free_count": 7,
+          "links": [
+            2214941418
+          ],
+          "owned": [
+            1
+          ]
+        },
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 38,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "91d0a2779fa9e5452d6fbdcbfac49e7b7486721098ba8ce2fb7ec28601eab1f5",
+          "free_count": 8,
+          "links": [
+            2214941418
+          ],
+          "owned": [
+            0
+          ]
+        },
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 38,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 8,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "selected": [
+        {
+          "actions": [
+            "submit",
+            "index",
+            "index",
+            "result",
+            "busy-site",
+            "defer"
+          ],
+          "counts": {
+            "0x14": 0,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 37,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634934,
+            2214930620,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "175114eb314bcc75b8407f922839ec6e419a2d6f7de032344ad6182e6dfc1305",
+          "free_count": 7,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            1
+          ]
+        },
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 38,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "91d0a2779fa9e5452d6fbdcbfac49e7b7486721098ba8ce2fb7ec28601eab1f5",
+          "free_count": 8,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            0
+          ]
+        },
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 38,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 8,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "actions": [
+            "submit",
+            "index",
+            "index",
+            "result",
+            "busy-site",
+            "defer"
+          ],
+          "counts": {
+            "0x14": 0,
+            "0x24": 1,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 1,
+            "0xec": 1
+          },
+          "cursor": 37,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634934,
+            2214930620,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "175114eb314bcc75b8407f922839ec6e419a2d6f7de032344ad6182e6dfc1305",
+          "free_count": 7,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            1
+          ]
+        },
+        {
+          "actions": [
+            "submit",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "result",
+            "return-source",
+            "source-id",
+            "source-done",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "fifo",
+            "cursor"
+          ],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 38,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "91d0a2779fa9e5452d6fbdcbfac49e7b7486721098ba8ce2fb7ec28601eab1f5",
+          "free_count": 8,
+          "links": [
+            2214634868
+          ],
+          "owned": [
+            0
+          ]
+        },
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 1,
+            "0x24": 2,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 1,
+            "0x6c": 0,
+            "0x8c": 2,
+            "0xec": 1
+          },
+          "cursor": 38,
+          "descriptor": "c10030a04301812142053412000020870000000000000000",
+          "destination": "006d8bef34381dc7600529e6ba4b8597fbdee204d0051b8bb3d4f47e92e13e4c",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 8,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ]
+    },
+    "unowned-0": {
+      "primary": [
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 0,
+            "0x24": 0,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 0,
+            "0xec": 0
+          },
+          "cursor": 123,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 7,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "selected": [
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 0,
+            "0x24": 0,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 0,
+            "0xec": 0
+          },
+          "cursor": 123,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 7,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 0,
+            "0x24": 0,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 0,
+            "0xec": 0
+          },
+          "cursor": 123,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 7,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ]
+    },
+    "unowned-1": {
+      "primary": [
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 0,
+            "0x24": 0,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 0,
+            "0xec": 0
+          },
+          "cursor": 123,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214941184
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 7,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "selected": [
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 0,
+            "0x24": 0,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 0,
+            "0xec": 0
+          },
+          "cursor": 123,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 7,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ],
+      "stage": [
+        {
+          "actions": [],
+          "counts": {
+            "0x14": 0,
+            "0x24": 0,
+            "0x28": 0,
+            "0x2c": 0,
+            "0x30": 0,
+            "0x6c": 0,
+            "0x8c": 0,
+            "0xec": 0
+          },
+          "cursor": 123,
+          "descriptor": "000000000000000000000000000020870000000000000000",
+          "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+          "edges": [
+            2214634486,
+            2214634746,
+            2214634774
+          ],
+          "event_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "free_count": 7,
+          "links": [],
+          "owned": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "isolated": true,
+  "pair": "217750e3af23df6bb2f9c1a329c1b5d6c7bcecb38bafeb613ff2aac3ef63c082",
+  "physical": false
+}

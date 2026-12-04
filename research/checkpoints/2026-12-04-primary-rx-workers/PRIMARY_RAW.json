@@ -1,0 +1,89 @@
+{
+  "evidence": {
+    "body_bytes": 460,
+    "body_sha256": "7e6fc023109e7f998554564515e503c93da4ccaa6894166367c3286d1dd11830",
+    "ceiling": 2214944768,
+    "code": "9abef96dc13eb115d31989f3c363b54bae2d818941f16eb4724f204c7338e47b",
+    "code_bytes": 1099244,
+    "data": "00cd54d81c44575e747e75cb3463fe179fd4ab29655f4346612353e7fb3b4cf0",
+    "data_bytes": 25728,
+    "data_code_digest_offsets": [
+      25664,
+      25696
+    ],
+    "elf": "98e0def5b0d8b19df8f743cccfcc34883372c0a5084938687e82074107a985ab",
+    "entry": 2214941184,
+    "helper_call_sites": {
+      "rxp_free": [
+        2214941476
+      ],
+      "rxp_publish": [
+        2214941410
+      ]
+    },
+    "hook": "6fa0b460",
+    "hook_preimage": "5d7166d2",
+    "parent": {
+      "code": "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+      "data": "b7d5e65fcc854dc58a4e08516478b945002c73980565f68365c26de3cc60a7d1"
+    },
+    "placement": [
+      2214941184,
+      2214941644
+    ],
+    "preserved": {
+      "core3_gates": [
+        2214650944,
+        2214651092
+      ],
+      "free": 2214612238,
+      "primary_callers": [
+        2214651136,
+        2214651152
+      ],
+      "reader_hook": 2214642308,
+      "reader_text": [
+        2214937600,
+        2214939254
+      ],
+      "scheduler": 2214656190,
+      "stage_hook": 2214651166,
+      "stage_resume": 2214651446,
+      "stage_text": [
+        2214939392,
+        2214940288
+      ]
+    },
+    "production_selected": false,
+    "public_bytes": 426,
+    "scope": "raw only",
+    "section": ".rx_primary",
+    "selected_defer": {
+      "adapter": 2214941610,
+      "adapter_bytes": 34,
+      "entry_sites": [
+        2214941602
+      ],
+      "exit_jal": 2214941640,
+      "lane0_epilogue": 2214634746,
+      "lane1_bypass": 2214634980,
+      "native_site": 2214634934,
+      "other_fallback": 2214634938,
+      "tail": 2214930620,
+      "tail_bytes": "63940c006f70bbc383270d006f703bcf"
+    },
+    "site": 2214634486,
+    "symbols": {
+      "rxp_consume": 2214941184,
+      "rxp_defer_site": 2214634934,
+      "rxp_free": 2214612238,
+      "rxp_publish": 2214656190,
+      "rxp_selected_defer0": 2214941610
+    },
+    "verdict": "exact experimental raw delta"
+  },
+  "installable": false,
+  "physical": false,
+  "primary_pair": "217750e3af23df6bb2f9c1a329c1b5d6c7bcecb38bafeb613ff2aac3ef63c082",
+  "stage_pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab"
+}

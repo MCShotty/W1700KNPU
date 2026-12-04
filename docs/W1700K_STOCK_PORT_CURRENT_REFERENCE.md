@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - Primary RX And Selected Lane-Zero Deferral
+
+The [460-byte experimental primary service](../research/checkpoints/2026-12-04-primary-rx-workers/REPORT.md) passed the checked loader,
+both lane quotas, actual busy/available retry, eight-hart parked reset and an r7 Linux packet handoff.
+An earlier loader-valid draft dropped a refused RX0 head and was rejected. The corrected code traverses
+the selected defer path, preserving source ownership; lane one still disposes on returned refusal.
+This does not select a new production pair or prove physical admission, IRQ, DMA/TXFREE or real traffic.
+
 ## 2026-12-04 - Secondary RX Consumer And Hart-3 Gate
 
 TX7 selection is unchanged. The [experimental secondary consumer](../research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md)

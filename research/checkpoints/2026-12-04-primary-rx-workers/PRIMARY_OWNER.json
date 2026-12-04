@@ -1,0 +1,530 @@
+{
+  "evidence": {
+    "boundary": {
+      "at_339": "Final selected setup boundary, not READY or admission",
+      "constructor_replies": [
+        1,
+        301
+      ],
+      "setup_continuation": [
+        302,
+        339
+      ],
+      "through_301": "All six primary/stats/secondary pointer cells still zero"
+    },
+    "coverage": {
+      "fifo_reads": [
+        [
+          "0x3e8a9670",
+          "0x3e8a9c70"
+        ]
+      ],
+      "primary_runtime": [
+        {
+          "index": [
+            "0x3e902cec",
+            "0x3e902cee"
+          ],
+          "intersects_stage_read_set": false,
+          "lane": 0,
+          "ring": [
+            "0x3e8a6040",
+            "0x3e8a7840"
+          ],
+          "stats_by_offset": {
+            "0x14": [
+              "0x3e8610f4",
+              "0x3e8610f8"
+            ],
+            "0x24": [
+              "0x3e861104",
+              "0x3e861108"
+            ],
+            "0x28": [
+              "0x3e861108",
+              "0x3e86110c"
+            ],
+            "0x2c": [
+              "0x3e86110c",
+              "0x3e861110"
+            ],
+            "0x30": [
+              "0x3e861110",
+              "0x3e861114"
+            ],
+            "0x6c": [
+              "0x3e86114c",
+              "0x3e861150"
+            ]
+          }
+        },
+        {
+          "index": [
+            "0x3e902aac",
+            "0x3e902aae"
+          ],
+          "intersects_stage_read_set": false,
+          "lane": 1,
+          "ring": [
+            "0x3e8a7858",
+            "0x3e8a9058"
+          ],
+          "stats_by_offset": {
+            "0x14": [
+              "0x3e8614f4",
+              "0x3e8614f8"
+            ],
+            "0x24": [
+              "0x3e861504",
+              "0x3e861508"
+            ],
+            "0x28": [
+              "0x3e861508",
+              "0x3e86150c"
+            ],
+            "0x2c": [
+              "0x3e86150c",
+              "0x3e861510"
+            ],
+            "0x30": [
+              "0x3e861510",
+              "0x3e861514"
+            ],
+            "0x6c": [
+              "0x3e86154c",
+              "0x3e861550"
+            ]
+          }
+        }
+      ],
+      "range_convention": "[start,end), byte addresses; primary geometry from s2, not measured",
+      "shared_setup_cells": [
+        "staging1",
+        "stats1"
+      ],
+      "stats_reads": [
+        [
+          "0x3e861568",
+          "0x3e86156c"
+        ],
+        [
+          "0x3e861578",
+          "0x3e86157c"
+        ],
+        [
+          "0x3e86157c",
+          "0x3e861580"
+        ],
+        [
+          "0x3e861580",
+          "0x3e861584"
+        ],
+        [
+          "0x3e861584",
+          "0x3e861588"
+        ],
+        [
+          "0x3e861588",
+          "0x3e86158c"
+        ],
+        [
+          "0x3e86158c",
+          "0x3e861590"
+        ],
+        [
+          "0x3e861590",
+          "0x3e861594"
+        ],
+        [
+          "0x3e861594",
+          "0x3e861598"
+        ],
+        [
+          "0x3e861598",
+          "0x3e86159c"
+        ],
+        [
+          "0x3e86159c",
+          "0x3e8615a0"
+        ],
+        [
+          "0x3e8615a0",
+          "0x3e8615a4"
+        ]
+      ]
+    },
+    "indication_handoff": {
+      "name": "rro-ind",
+      "native_bus": "0x1e836040",
+      "radio_offset": "0xa040",
+      "radio_readback": "0x1e836040",
+      "retained_host_dma": "0x83a60000"
+    },
+    "inputs": {
+      "s3": {
+        "path": "/home/captain/W1700KNPU/research/checkpoints/2026-12-04-npu-stage-consumer/OWNER_STAGE.json",
+        "sha256": "5381f190960fb1a7def322c89804e8c14253c232c962465091d0095c02117853"
+      },
+      "s4": {
+        "path": "/home/captain/W1700KNPU/research/checkpoints/2026-12-04-rx-staging-ingress/OWNER.json",
+        "sha256": "e9f052440a62fdb030be2520a83463abaa47b2a73ec529bcdd6cfb5c16ef9889"
+      }
+    },
+    "owner": {
+      "admission": 0,
+      "drain": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "matched_replies": 339,
+      "parked": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "provenance": "Receipts attest matched real callback returns in the selected replay; no raw transcript or execution is verified by this report (s5:36\u201359; s6:31\u201370).",
+      "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+      "wire_sha256": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+    },
+    "primary_not_measured": [
+      "Dispatch at 0x8400e500 (lane 0) / 0x8400e510 (lane 1) into 0x8400a3f6, or a proposed RV32 ILP32 replacement/ABI: s5 has no PC/call trace (s1:3\u20137; s7:288\u2013309).",
+      "Normal unowned-slot return, or primary slot mutation/clear: 12-byte primary slots use byte +0xa bit 0, not the secondary byte +8 bit 0 (s2:162\u2013215; s7:300\u2013309).",
+      "16-bit primary index progression, wrap at 512, and lane 0 up-to-256 vs lane 1 up-to-one slot per call: neither index nor ring is sampled (s2:142\u2013160,181\u2013215,298\u2013301).",
+      "Primary 32-bit counters, including owned slot, signed negative ID, zero length, zero/nonzero scheduler result and retired slot: even shared stats1 is read only at disjoint secondary offsets (s2:168\u2013201,257\u2013297; s5:21\u201332).",
+      "Nine-word scheduler ABI/values to 0x8400f8be, including the stack word and instruction-selected widths; returned zero, returned nonzero, or unreturned call; later 0x84004d0e free and cleanup/order: no such trace in s5 (s1:5; s2:169\u2013192,236\u2013288)."
+    ],
+    "scope": "Selected Linux/NPU setup semantics only; no hardware, packet delivery or worker qualification",
+    "setup_effects": [
+      {
+        "firmware_cells": {
+          "primary0": {
+            "after": "0x3e8a6040",
+            "before": 0,
+            "cell": "0x3e902aa8",
+            "role": "primary lane 0 ring-base pointer",
+            "width_bytes": 4
+          },
+          "staging0": {
+            "after": "0x3e8a9070",
+            "before": 0,
+            "cell": "0x3e9045a0",
+            "role": "secondary staging pointer; not sampled by s3",
+            "width_bytes": 4
+          },
+          "stats0": {
+            "after": "0x3e8610e0",
+            "before": 0,
+            "cell": "0x3e901f04",
+            "role": "lane 0 stats-base pointer",
+            "width_bytes": 4
+          }
+        },
+        "flags": 7,
+        "phase": "wire",
+        "reply": 304,
+        "request": {
+          "length_bytes": 80,
+          "tag_at_0x08": "NCS2",
+          "u32le_by_offset": {
+            "0x0": "0x3f",
+            "0x10": "0x50",
+            "0x14": "0x1",
+            "0x18": "0x12a",
+            "0x2c": "0x10",
+            "0x30": "0x1",
+            "0x34": "0x600",
+            "0x4": "0x1",
+            "0xc": "0x2"
+          }
+        }
+      },
+      {
+        "firmware_cells": {
+          "primary1": {
+            "after": "0x3e8a7858",
+            "before": 0,
+            "cell": "0x3e901f48",
+            "role": "primary lane 1 ring-base pointer",
+            "width_bytes": 4
+          },
+          "staging1": {
+            "after": "0x3e8a9670",
+            "before": 0,
+            "cell": "0x3e904594",
+            "role": "secondary FIFO pointer sampled by s3",
+            "width_bytes": 4
+          },
+          "stats1": {
+            "after": "0x3e8614e0",
+            "before": 0,
+            "cell": "0x3e901f18",
+            "role": "lane 1 stats-base pointer, shared with secondary",
+            "width_bytes": 4
+          }
+        },
+        "flags": 7,
+        "phase": "wire",
+        "reply": 305,
+        "request": {
+          "length_bytes": 80,
+          "tag_at_0x08": "NCS2",
+          "u32le_by_offset": {
+            "0x0": "0x3f",
+            "0x10": "0x50",
+            "0x14": "0x1",
+            "0x18": "0x12b",
+            "0x2c": "0x12",
+            "0x30": "0x1",
+            "0x34": "0x400",
+            "0x4": "0x1",
+            "0xc": "0x2"
+          }
+        }
+      },
+      {
+        "firmware_cells": {
+          "indication_regs": {
+            "after": "0x2000a040",
+            "before": 0,
+            "cell": "0x3e902a9c",
+            "role": "indication register-base pointer",
+            "width_bytes": 4
+          }
+        },
+        "flags": 7,
+        "phase": "wire",
+        "reply": 312,
+        "request": {
+          "length_bytes": 80,
+          "tag_at_0x08": "NCS2",
+          "u32le_by_offset": {
+            "0x0": "0x3f",
+            "0x10": "0x50",
+            "0x14": "0x1",
+            "0x18": "0x132",
+            "0x2c": "0x18",
+            "0x30": "0x0",
+            "0x34": "0x2000a040",
+            "0x4": "0x1",
+            "0xc": "0x2"
+          }
+        }
+      },
+      {
+        "firmware_cells": {
+          "indication_ring": {
+            "after": "0x3e836040",
+            "before": 0,
+            "cell": "0x3e902aa0",
+            "role": "indication ring-base pointer",
+            "width_bytes": 4
+          }
+        },
+        "flags": 7,
+        "phase": "wire",
+        "reply": 313,
+        "request": {
+          "length_bytes": 80,
+          "tag_at_0x08": "NCS2",
+          "u32le_by_offset": {
+            "0x0": "0x3f",
+            "0x10": "0x50",
+            "0x14": "0x1",
+            "0x18": "0x133",
+            "0x2c": "0x18",
+            "0x30": "0x1",
+            "0x34": "0x600",
+            "0x4": "0x1",
+            "0xc": "0x2"
+          }
+        }
+      },
+      {
+        "firmware_cells": {
+          "indication_ack": {
+            "after": "0x2000a050",
+            "before": 0,
+            "cell": "0x3e904610",
+            "role": "indication ACK register pointer",
+            "width_bytes": 4
+          }
+        },
+        "flags": 7,
+        "phase": "wire",
+        "reply": 314,
+        "request": {
+          "length_bytes": 80,
+          "tag_at_0x08": "NCS2",
+          "u32le_by_offset": {
+            "0x0": "0x3f",
+            "0x10": "0x50",
+            "0x14": "0x1",
+            "0x18": "0x134",
+            "0x2c": "0x13",
+            "0x30": "0x13",
+            "0x34": "0x2000a050",
+            "0x4": "0x1",
+            "0xc": "0x2"
+          }
+        }
+      }
+    ],
+    "stage": {
+      "changes": [
+        {
+          "before_serial": 10,
+          "cell_changes": {
+            "budget": [
+              0,
+              3
+            ]
+          }
+        },
+        {
+          "cell_changes": {
+            "fifo": [
+              0,
+              1049269872
+            ],
+            "stats": [
+              0,
+              1048974560
+            ]
+          },
+          "serial": 305
+        },
+        {
+          "cell_changes": {
+            "mode": [
+              0,
+              3
+            ],
+            "service": [
+              0,
+              1
+            ]
+          },
+          "serial": 338
+        }
+      ],
+      "fifo": {
+        "first": "ffffffff0000000000000000",
+        "last": "ffffffff0000000000000000",
+        "owned": 0,
+        "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+      },
+      "fifo_format": {
+        "ownership_bit": 0,
+        "ownership_byte": 8,
+        "slots": 128,
+        "stride_bytes": 12
+      },
+      "gates": "s7 entry needs start != 0, mode == 3, service != 0; the two primary calls and secondary scan also need feature == 1. At #338 only mode/service change; start/feature remain zero in the observations, not an instruction trace.",
+      "layout": {
+        "admission": {
+          "cell": "0x3e906104",
+          "width_bytes": 4
+        },
+        "budget": {
+          "cell": "0x3e9021f0",
+          "width_bytes": 2
+        },
+        "consumer": {
+          "cell": "0x3e902a7a",
+          "width_bytes": 2
+        },
+        "feature": {
+          "cell": "0x3e90472c",
+          "width_bytes": 1
+        },
+        "fifo": {
+          "cell": "0x3e904594",
+          "width_bytes": 4
+        },
+        "mode": {
+          "cell": "0x3e9046f8",
+          "width_bytes": 1
+        },
+        "producer": {
+          "cell": "0x3e902ac4",
+          "width_bytes": 2
+        },
+        "service": {
+          "cell": "0x3e9046f0",
+          "width_bytes": 4
+        },
+        "start": {
+          "cell": "0x3e904708",
+          "width_bytes": 4
+        },
+        "stats": {
+          "cell": "0x3e901f18",
+          "width_bytes": 4
+        }
+      },
+      "point_replies": [
+        1,
+        301,
+        312,
+        314,
+        337,
+        338,
+        339
+      ],
+      "sampled_secondary_stats": {
+        "0x88": 0,
+        "0x98": 0,
+        "0x9c": 0,
+        "0xa0": 0,
+        "0xa4": 0,
+        "0xa8": 0,
+        "0xac": 0,
+        "0xb0": 0,
+        "0xb4": 0,
+        "0xb8": 0,
+        "0xbc": 0,
+        "0xc0": 0
+      },
+      "terminal_cells": {
+        "admission": 0,
+        "budget": 3,
+        "consumer": 0,
+        "feature": 0,
+        "fifo": 1049269872,
+        "mode": 3,
+        "producer": 0,
+        "service": 1,
+        "start": 0,
+        "stats": 1048974560
+      },
+      "unchanged_point_replies": [
+        1,
+        301,
+        312,
+        314,
+        337,
+        339
+      ]
+    }
+  },
+  "installable": false,
+  "physical": false,
+  "primary_pair": "217750e3af23df6bb2f9c1a329c1b5d6c7bcecb38bafeb613ff2aac3ef63c082",
+  "stage_pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab"
+}

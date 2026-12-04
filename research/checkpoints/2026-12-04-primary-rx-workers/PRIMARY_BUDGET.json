@@ -1,0 +1,146 @@
+{
+  "evidence": {
+    "trials": [
+      {
+        "drained": 256,
+        "fifo_cursor": [
+          511,
+          255
+        ],
+        "free_count": 256,
+        "gdma_copies": 256,
+        "host_producer": [
+          511,
+          255
+        ],
+        "lane": 0,
+        "observation_sha256": "64d9b0523f1f13900925c9c75992dc1029b66e248d9f2ec168d0fc58bf848ef1",
+        "offered": 257,
+        "view": "selected"
+      },
+      {
+        "drained": 1,
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "host_producer": [
+          511,
+          0
+        ],
+        "lane": 1,
+        "observation_sha256": "f8ad38eade002bf1222a7d7e0d08bc456d14799f22868cd08b77f49da16e11e7",
+        "offered": 257,
+        "view": "selected"
+      },
+      {
+        "drained": 256,
+        "fifo_cursor": [
+          511,
+          255
+        ],
+        "free_count": 256,
+        "gdma_copies": 256,
+        "host_producer": [
+          511,
+          255
+        ],
+        "lane": 0,
+        "observation_sha256": "fe2322cb060aef3d903c0b2d2a86fdf87a3a19c97612dbbd18bd1d4455c445d9",
+        "offered": 257,
+        "view": "reader"
+      },
+      {
+        "drained": 1,
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "host_producer": [
+          511,
+          0
+        ],
+        "lane": 1,
+        "observation_sha256": "3a9254fa7401b08d2ceb0e7b0607effcb01f556219dc33c50462f366969a4c0b",
+        "offered": 257,
+        "view": "reader"
+      },
+      {
+        "drained": 256,
+        "fifo_cursor": [
+          511,
+          255
+        ],
+        "free_count": 256,
+        "gdma_copies": 256,
+        "host_producer": [
+          511,
+          255
+        ],
+        "lane": 0,
+        "observation_sha256": "a383d573bfef0bdce745fb6eb233555b0ee14d851d579e146331f6168d43cf5f",
+        "offered": 257,
+        "view": "consumer"
+      },
+      {
+        "drained": 1,
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "host_producer": [
+          511,
+          0
+        ],
+        "lane": 1,
+        "observation_sha256": "32f29eff3b5edee3d20e08c8efc00871fc88e2279a78746c812bd4aa1ea902e2",
+        "offered": 257,
+        "view": "consumer"
+      },
+      {
+        "drained": 256,
+        "fifo_cursor": [
+          511,
+          255
+        ],
+        "free_count": 256,
+        "gdma_copies": 256,
+        "host_producer": [
+          511,
+          255
+        ],
+        "lane": 0,
+        "observation_sha256": "0eec14ed062b031cbb01a081f46316a4a67fb9c9883d3397fba5135039f7f0ff",
+        "offered": 257,
+        "view": "primary"
+      },
+      {
+        "drained": 1,
+        "fifo_cursor": [
+          511,
+          0
+        ],
+        "free_count": 1,
+        "gdma_copies": 1,
+        "host_producer": [
+          511,
+          0
+        ],
+        "lane": 1,
+        "observation_sha256": "c537650ee4bf27761be7a120537b148f40c63d5c60102cc2fccd102ca446ebc0",
+        "offered": 257,
+        "view": "primary"
+      }
+    ]
+  },
+  "installable": false,
+  "physical": false,
+  "primary_pair": "217750e3af23df6bb2f9c1a329c1b5d6c7bcecb38bafeb613ff2aac3ef63c082",
+  "stage_pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab"
+}

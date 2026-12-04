@@ -1,5 +1,19 @@
 # Remaining W1700K Work
 
+## After The Primary RX Consumer
+
+The [primary source and selected-defer differential](../research/checkpoints/2026-12-04-primary-rx-workers/REPORT.md) close
+the two-lane primary FIFO task below for the experimental loader pair. The first loader-valid
+candidate incorrectly released lane zero on refusal; do not use it. The corrected pair retains
+the head by executing the selected detour and returns it exactly once after space becomes available.
+
+1. Identify a naturally reached start/feature transition on the same reset-born owner as the device
+   indication. Correlate the primary record and host publication with that owner's actual IRQ latch and handler.
+   A configured pointer, host polling on isolated bytes or a parked cold reset is not a positive event.
+2. Establish per-generation DMA and TXFREE retirement across stop/restart before rearming queues or mapping reuse.
+3. Qualify the full current FIT, radio READY, physical boot and real bidirectional client traffic.
+   The board stays disconnected during offline work. Production selection remains TX7.
+
 ## After The Secondary RX Consumer
 
 The [secondary RX source, loader and qualification](../research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md) close

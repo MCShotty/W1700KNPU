@@ -1,0 +1,30 @@
+{
+  "04-primary-real-service": {
+    "test_primary_rx_guest.py": {
+      "submitted": "687a1825d743343caa5e21d867ea4679990a26942f261369917e96290309da9d",
+      "integrated": "34b2380d90f211bd38e64f1c407082b1b156aabdf743a616dc77aaf15f542d21"
+    },
+    "primary_rx_guest.py": {
+      "submitted": "9efbf0c50c103fb0735c485483d6a169f41f2c61c5d3d3d1676587ac06251c3d",
+      "integrated": "067cb81770501395d5ea4732c9c16c5a01d3400edd54dadf0abc8d115f511dcc"
+    }
+  },
+  "06-primary-linux": {
+    "primary_linux_host.py": {
+      "submitted": "7b0f3a6983d76bf43bfd092c46bbce9b65544c146a6ba66427e186bed8ea88ee",
+      "integrated": "c05750ea497e5e1bad95696a211463724b24857e67a98175ede867780a7a37f7"
+    },
+    "primary_linux_rv.py": {
+      "submitted": "f723ba529d18061fcc5db2eeadf45421880b09a5c1e5a78ee19cf0b55ffc6446",
+      "integrated": "5ca26c25ab3df3fcd7b6289657d1f6f6b938e3b5df44d1d0a25464c8eb6244ae"
+    },
+    "primary_linux_match_core.py": {
+      "submitted": "0d99ff06c5df4a076ce0c297764b01b9e6a09b3fc2f5d4e9ccaf34fb2f09df22",
+      "integrated": "0a24544ea7446638eae959ab23d8cdbb40654b6729c29891b8c5330e11c3f58e"
+    },
+    "test_primary_linux_match.py": {
+      "submitted": "64da11ddbfdaa0f3644c1fe36764171384a7f957bdb6a48e69bad7bbb6ecd688",
+      "integrated": "fa1417db5fc92eb0554d8077b09acede57a2d39e7f7d2e16c687ef1fe15a1134"
+    }
+  }
+}

@@ -1,0 +1,704 @@
+{
+  "evidence": {
+    "code_base": "0x84000000",
+    "limits": [
+      "No whole-image fence census, dynamic path feasibility, or physical ordering proof.",
+      "Producer register identity in the handoff is from s7; static stores report encoded operands, not effective bus addresses.",
+      "s7 observed Linux consuming with owner set and producer unchanged in modeled phase snapshots.",
+      "No new ordering policy, cold-boot test, hardware test, or primary replacement pair."
+    ],
+    "no_extra_misc_mem_scope": {
+      "native_abi": [
+        [
+          "0x8400a3f6",
+          "0x8400a5fa"
+        ],
+        [
+          "0x8400e4de",
+          "0x8400e51e"
+        ]
+      ],
+      "producer": "inspected prefixes to first store or return",
+      "replay": [
+        "0x8405402c",
+        "0x8405403c"
+      ]
+    },
+    "scope": "static instruction and continuation preservation in identified loader windows",
+    "views": [
+      {
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "fences": [
+          {
+            "args": [
+              0,
+              15,
+              15,
+              0,
+              0
+            ],
+            "fm": 0,
+            "op": "fence",
+            "pc": "0x8405402e",
+            "pred": 15,
+            "predecessor": "iorw",
+            "rd": 0,
+            "rs1": 0,
+            "size": 4,
+            "succ": 15,
+            "successor": "iorw",
+            "word": "0x0ff0000f"
+          },
+          {
+            "args": [
+              0,
+              15,
+              15,
+              0,
+              0
+            ],
+            "fm": 0,
+            "op": "fence",
+            "pc": "0x84054034",
+            "pred": 15,
+            "predecessor": "iorw",
+            "rd": 0,
+            "rs1": 0,
+            "size": 4,
+            "succ": 15,
+            "successor": "iorw",
+            "word": "0x0ff0000f"
+          }
+        ],
+        "free_call": {
+          "args": [
+            1,
+            2214612238
+          ],
+          "link": "0x8400a590",
+          "op": "jal",
+          "pc": "0x8400a58c",
+          "rd": 1,
+          "size": 4,
+          "target": "0x84004d0e",
+          "word": "0xf82fa0ef"
+        },
+        "hook": {
+          "args": [
+            0,
+            2214936620
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400f5fe",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8405402c",
+          "word": "0x22f4406f"
+        },
+        "name": "selected",
+        "ninth_argument": {
+          "args": [
+            28,
+            2,
+            0
+          ],
+          "base_register": 2,
+          "offset": 0,
+          "op": "c.swsp",
+          "pc": "0x8400a562",
+          "register": 28,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0xc072"
+        },
+        "owner": {
+          "args": [
+            15,
+            8,
+            0
+          ],
+          "base_register": 8,
+          "offset": 0,
+          "op": "c.sw",
+          "pc": "0x84054032",
+          "register": 15,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0xc01c"
+        },
+        "producer_routes": [
+          {
+            "store": {
+              "args": [
+                14,
+                15,
+                56
+              ],
+              "base_register": 15,
+              "offset": 56,
+              "op": "c.sw",
+              "pc": "0x8400f60c",
+              "register": 14,
+              "size": 2,
+              "width_bytes": 4,
+              "word": "0xdf98"
+            },
+            "writer_call": null
+          }
+        ],
+        "public_lane_calls": [
+          {
+            "args": [
+              1,
+              2214634486
+            ],
+            "lane": 0,
+            "link": "0x8400e504",
+            "op": "jal",
+            "pc": "0x8400e500",
+            "rd": 1,
+            "size": 4,
+            "target": "0x8400a3f6",
+            "word": "0xef7fb0ef"
+          },
+          {
+            "args": [
+              1,
+              2214634486
+            ],
+            "lane": 1,
+            "link": "0x8400e514",
+            "op": "jal",
+            "pc": "0x8400e510",
+            "rd": 1,
+            "size": 4,
+            "target": "0x8400a3f6",
+            "word": "0xee7fb0ef"
+          }
+        ],
+        "publish_call": {
+          "args": [
+            1,
+            2214656190
+          ],
+          "link": "0x8400a574",
+          "op": "jal",
+          "pc": "0x8400a570",
+          "rd": 1,
+          "size": 4,
+          "target": "0x8400f8be",
+          "word": "0x34e050ef"
+        },
+        "published_data_sha256": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6",
+        "reader_hook": null,
+        "reload": {
+          "args": [
+            15,
+            2,
+            8
+          ],
+          "base_register": 2,
+          "offset": 8,
+          "op": "c.lwsp",
+          "pc": "0x8405402c",
+          "register": 15,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0x47a2"
+        },
+        "resume": {
+          "args": [
+            0,
+            2214655490
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x84054038",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8400f602",
+          "word": "0xdcabb06f"
+        },
+        "retained_selected_producer_sites": [
+          "0x8400f60c"
+        ],
+        "scheduler_entry": {
+          "args": [
+            2,
+            -32
+          ],
+          "op": "c.addi",
+          "pc": "0x8400f8be",
+          "size": 2,
+          "word": "0x1101"
+        },
+        "stage_hook": null
+      },
+      {
+        "code_sha256": "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+        "fences": [
+          {
+            "args": [
+              0,
+              15,
+              15,
+              0,
+              0
+            ],
+            "fm": 0,
+            "op": "fence",
+            "pc": "0x8405402e",
+            "pred": 15,
+            "predecessor": "iorw",
+            "rd": 0,
+            "rs1": 0,
+            "size": 4,
+            "succ": 15,
+            "successor": "iorw",
+            "word": "0x0ff0000f"
+          },
+          {
+            "args": [
+              0,
+              15,
+              15,
+              0,
+              0
+            ],
+            "fm": 0,
+            "op": "fence",
+            "pc": "0x84054034",
+            "pred": 15,
+            "predecessor": "iorw",
+            "rd": 0,
+            "rs1": 0,
+            "size": 4,
+            "succ": 15,
+            "successor": "iorw",
+            "word": "0x0ff0000f"
+          }
+        ],
+        "free_call": {
+          "args": [
+            1,
+            2214612238
+          ],
+          "link": "0x8400a590",
+          "op": "jal",
+          "pc": "0x8400a58c",
+          "rd": 1,
+          "size": 4,
+          "target": "0x84004d0e",
+          "word": "0xf82fa0ef"
+        },
+        "hook": {
+          "args": [
+            0,
+            2214936620
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400f5fe",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8405402c",
+          "word": "0x22f4406f"
+        },
+        "name": "reader",
+        "ninth_argument": {
+          "args": [
+            28,
+            2,
+            0
+          ],
+          "base_register": 2,
+          "offset": 0,
+          "op": "c.swsp",
+          "pc": "0x8400a562",
+          "register": 28,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0xc072"
+        },
+        "owner": {
+          "args": [
+            15,
+            8,
+            0
+          ],
+          "base_register": 8,
+          "offset": 0,
+          "op": "c.sw",
+          "pc": "0x84054032",
+          "register": 15,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0xc01c"
+        },
+        "producer_routes": [
+          {
+            "store": {
+              "args": [
+                14,
+                15,
+                56
+              ],
+              "base_register": 15,
+              "offset": 56,
+              "op": "c.sw",
+              "pc": "0x8400f60c",
+              "register": 14,
+              "size": 2,
+              "width_bytes": 4,
+              "word": "0xdf98"
+            },
+            "writer_call": null
+          }
+        ],
+        "public_lane_calls": [
+          {
+            "args": [
+              1,
+              2214634486
+            ],
+            "lane": 0,
+            "link": "0x8400e504",
+            "op": "jal",
+            "pc": "0x8400e500",
+            "rd": 1,
+            "size": 4,
+            "target": "0x8400a3f6",
+            "word": "0xef7fb0ef"
+          },
+          {
+            "args": [
+              1,
+              2214634486
+            ],
+            "lane": 1,
+            "link": "0x8400e514",
+            "op": "jal",
+            "pc": "0x8400e510",
+            "rd": 1,
+            "size": 4,
+            "target": "0x8400a3f6",
+            "word": "0xee7fb0ef"
+          }
+        ],
+        "publish_call": {
+          "args": [
+            1,
+            2214656190
+          ],
+          "link": "0x8400a574",
+          "op": "jal",
+          "pc": "0x8400a570",
+          "rd": 1,
+          "size": 4,
+          "target": "0x8400f8be",
+          "word": "0x34e050ef"
+        },
+        "published_data_sha256": "5cae8ff9094845aba869bcd9ca505e8e8195c3e0f07abb57f4f0b708047a0a43",
+        "reader_hook": {
+          "args": [
+            0,
+            2214937600
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400c284",
+          "rd": 0,
+          "size": 4,
+          "target": "0x84054400",
+          "word": "0x17c4806f"
+        },
+        "reload": {
+          "args": [
+            15,
+            2,
+            8
+          ],
+          "base_register": 2,
+          "offset": 8,
+          "op": "c.lwsp",
+          "pc": "0x8405402c",
+          "register": 15,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0x47a2"
+        },
+        "resume": {
+          "args": [
+            0,
+            2214655490
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x84054038",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8400f602",
+          "word": "0xdcabb06f"
+        },
+        "retained_selected_producer_sites": [
+          "0x8400f60c"
+        ],
+        "scheduler_entry": {
+          "args": [
+            0,
+            2214936636
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400f8be",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8405403c",
+          "word": "0x77e4406f"
+        },
+        "stage_hook": null
+      },
+      {
+        "code_sha256": "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+        "fences": [
+          {
+            "args": [
+              0,
+              15,
+              15,
+              0,
+              0
+            ],
+            "fm": 0,
+            "op": "fence",
+            "pc": "0x8405402e",
+            "pred": 15,
+            "predecessor": "iorw",
+            "rd": 0,
+            "rs1": 0,
+            "size": 4,
+            "succ": 15,
+            "successor": "iorw",
+            "word": "0x0ff0000f"
+          },
+          {
+            "args": [
+              0,
+              15,
+              15,
+              0,
+              0
+            ],
+            "fm": 0,
+            "op": "fence",
+            "pc": "0x84054034",
+            "pred": 15,
+            "predecessor": "iorw",
+            "rd": 0,
+            "rs1": 0,
+            "size": 4,
+            "succ": 15,
+            "successor": "iorw",
+            "word": "0x0ff0000f"
+          }
+        ],
+        "free_call": {
+          "args": [
+            1,
+            2214612238
+          ],
+          "link": "0x8400a590",
+          "op": "jal",
+          "pc": "0x8400a58c",
+          "rd": 1,
+          "size": 4,
+          "target": "0x84004d0e",
+          "word": "0xf82fa0ef"
+        },
+        "hook": {
+          "args": [
+            0,
+            2214936620
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400f5fe",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8405402c",
+          "word": "0x22f4406f"
+        },
+        "name": "consumer",
+        "ninth_argument": {
+          "args": [
+            28,
+            2,
+            0
+          ],
+          "base_register": 2,
+          "offset": 0,
+          "op": "c.swsp",
+          "pc": "0x8400a562",
+          "register": 28,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0xc072"
+        },
+        "owner": {
+          "args": [
+            15,
+            8,
+            0
+          ],
+          "base_register": 8,
+          "offset": 0,
+          "op": "c.sw",
+          "pc": "0x84054032",
+          "register": 15,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0xc01c"
+        },
+        "producer_routes": [
+          {
+            "store": {
+              "args": [
+                14,
+                15,
+                56
+              ],
+              "base_register": 15,
+              "offset": 56,
+              "op": "c.sw",
+              "pc": "0x8400f60c",
+              "register": 14,
+              "size": 2,
+              "width_bytes": 4,
+              "word": "0xdf98"
+            },
+            "writer_call": null
+          }
+        ],
+        "public_lane_calls": [
+          {
+            "args": [
+              1,
+              2214634486
+            ],
+            "lane": 0,
+            "link": "0x8400e504",
+            "op": "jal",
+            "pc": "0x8400e500",
+            "rd": 1,
+            "size": 4,
+            "target": "0x8400a3f6",
+            "word": "0xef7fb0ef"
+          },
+          {
+            "args": [
+              1,
+              2214634486
+            ],
+            "lane": 1,
+            "link": "0x8400e514",
+            "op": "jal",
+            "pc": "0x8400e510",
+            "rd": 1,
+            "size": 4,
+            "target": "0x8400a3f6",
+            "word": "0xee7fb0ef"
+          }
+        ],
+        "publish_call": {
+          "args": [
+            1,
+            2214656190
+          ],
+          "link": "0x8400a574",
+          "op": "jal",
+          "pc": "0x8400a570",
+          "rd": 1,
+          "size": 4,
+          "target": "0x8400f8be",
+          "word": "0x34e050ef"
+        },
+        "published_data_sha256": "700feb335103c7e7029cc544986cc22b540d7f805141a7531ecf0140a0253c8a",
+        "reader_hook": {
+          "args": [
+            0,
+            2214937600
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400c284",
+          "rd": 0,
+          "size": 4,
+          "target": "0x84054400",
+          "word": "0x17c4806f"
+        },
+        "reload": {
+          "args": [
+            15,
+            2,
+            8
+          ],
+          "base_register": 2,
+          "offset": 8,
+          "op": "c.lwsp",
+          "pc": "0x8405402c",
+          "register": 15,
+          "size": 2,
+          "width_bytes": 4,
+          "word": "0x47a2"
+        },
+        "resume": {
+          "args": [
+            0,
+            2214655490
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x84054038",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8400f602",
+          "word": "0xdcabb06f"
+        },
+        "retained_selected_producer_sites": [
+          "0x8400f60c"
+        ],
+        "scheduler_entry": {
+          "args": [
+            0,
+            2214936636
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400f8be",
+          "rd": 0,
+          "size": 4,
+          "target": "0x8405403c",
+          "word": "0x77e4406f"
+        },
+        "stage_hook": {
+          "args": [
+            0,
+            2214939392
+          ],
+          "link": null,
+          "op": "jal",
+          "pc": "0x8400e51e",
+          "rd": 0,
+          "size": 4,
+          "target": "0x84054b00",
+          "word": "0x5e24606f"
+        }
+      }
+    ]
+  },
+  "installable": false,
+  "physical": false,
+  "primary_pair": "217750e3af23df6bb2f9c1a329c1b5d6c7bcecb38bafeb613ff2aac3ef63c082",
+  "stage_pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab"
+}

@@ -1,0 +1,163 @@
+{
+  "build": {
+    "body_bytes": 384,
+    "body_sha256": "0cd9dbf15259e2ecea60c73fca9655cbd02cedb34e2967ae7f2c8c1709a3cc7c",
+    "code": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+    "data": "c09799b36ec1d3099dc7c8885fdfbd930b2ab866ba4e463a5fa198881c0b7492",
+    "elf": "8cd03e423e22d72eb7f3ee993971a9304ec15b1ff671d4f1b66c5cf6d5bca203",
+    "entry": 2214941184,
+    "helpers": {
+      "rxp_free": 2214612238,
+      "rxp_publish": 2214656190
+    },
+    "hook": "6fa0b460",
+    "original_bytes": 516,
+    "original_sha256": "7bf324e1f768330910bd31936686b70d5f9f3ea9f2f47d7372e174577cafbec6",
+    "parent_code": "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+    "parent_data": "b7d5e65fcc854dc58a4e08516478b945002c73980565f68365c26de3cc60a7d1",
+    "production_lock_sha256": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+    "production_selected": false,
+    "site": 2214634486,
+    "source": {
+      "primary.c": "7366b45abab69650d62a717a0e6a1264fcaae640388393b81f88982000c680ce",
+      "primary.h": "12e54b7568008ba59cb9175433c09a0604356ab1a668a938ff5170dad2f096c8",
+      "primary.ld": "d00c64169dfa963c1993f6733d00be2a187778fedbeb6c6f7d01f36aea1b9ec9"
+    },
+    "stage_pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab"
+  },
+  "hardware": false,
+  "installable": false,
+  "loader": {
+    "binary": "eb9044d145371fdc39b5e1d04ae9044a5052d50441028453b2453f66ec832878",
+    "kernel_source": "44a71bbe0bbcc6cd5fbb2c412ef746f53a5475a95b8ab789060045ec425b6f66",
+    "production_selected": false,
+    "rows": {
+      "candidate": {
+        "checked_pair": true,
+        "code": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+        "copied": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+        "copies": 2,
+        "data": "c09799b36ec1d3099dc7c8885fdfbd930b2ab866ba4e463a5fa198881c0b7492",
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0,
+        "runtime_data": "ddf97b914d72d76c341406292eaa1e4d920711f0c277f716be94c979abb73a1f"
+      },
+      "corrupt-data-payload": {
+        "checked_pair": false,
+        "code": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+        "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+        "copies": 0,
+        "data": "6927b3ac2cc11e16e638f77ba66027cac8b0381aeb356592fe08c00bd0309a69",
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22,
+        "runtime_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033"
+      },
+      "mixed-code": {
+        "checked_pair": false,
+        "code": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+        "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+        "copies": 0,
+        "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22,
+        "runtime_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033"
+      },
+      "mixed-data": {
+        "checked_pair": false,
+        "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+        "copies": 0,
+        "data": "c09799b36ec1d3099dc7c8885fdfbd930b2ab866ba4e463a5fa198881c0b7492",
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22,
+        "runtime_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033"
+      },
+      "parent": {
+        "checked_pair": true,
+        "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "copied": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "copies": 2,
+        "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0,
+        "runtime_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6"
+      },
+      "repeated": {
+        "checked_pair": true,
+        "code": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+        "copied": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+        "copies": 2,
+        "data": "c09799b36ec1d3099dc7c8885fdfbd930b2ab866ba4e463a5fa198881c0b7492",
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0,
+        "runtime_data": "ddf97b914d72d76c341406292eaa1e4d920711f0c277f716be94c979abb73a1f"
+      }
+    }
+  },
+  "stage_cross": {
+    "primary-code-stage-data": {
+      "checked_pair": false,
+      "code": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+      "copies": 0,
+      "data": "b7d5e65fcc854dc58a4e08516478b945002c73980565f68365c26de3cc60a7d1",
+      "exposed": false,
+      "io_reads": 0,
+      "io_writes": 0,
+      "module_pins": 0,
+      "published": false,
+      "random_calls": 0,
+      "requests": 2,
+      "result": -22
+    },
+    "stage-code-primary-data": {
+      "checked_pair": false,
+      "code": "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+      "copies": 0,
+      "data": "c09799b36ec1d3099dc7c8885fdfbd930b2ab866ba4e463a5fa198881c0b7492",
+      "exposed": false,
+      "io_reads": 0,
+      "io_writes": 0,
+      "module_pins": 0,
+      "published": false,
+      "random_calls": 0,
+      "requests": 2,
+      "result": -22
+    }
+  }
+}

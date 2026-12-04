@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Primary RX Source Preserves The Selected Refusal Path
+
+The [corrected primary CODE/DATA pair](../research/checkpoints/2026-12-04-primary-rx-workers/REPORT.md) adds 460 RV32 bytes, including
+the 34-byte adapter to the real selected lane-zero defer route. The first 384-byte draft passed the loader
+but released the busy head; this was reproduced and that draft was rejected. On the corrected image the
+cursor/free count stayed 37/7 on refusal, advanced to 38/8 after success, and stayed there on an empty poll.
+Two lane quotas (256/1) and 40 full-service cases passed across four loader views. Eight Linux singleton
+runs distinguished ownership, posted credit and readback; all eight harts parked at cold reset. Selected
+production, source lock, physical IRQ, generation-matched drain/TXFREE and client status are unchanged.
+
 ## 2026-12-04 - Checked Secondary RX Gather, Retry And Retirement
 
 The [source consumer and qualification](../research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md) extend the experimental reader pair

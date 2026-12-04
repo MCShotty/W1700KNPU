@@ -1,0 +1,88 @@
+{
+  "reason": "lane-zero refusal released the source",
+  "rejected": [
+    {
+      "actions": [
+        "submit",
+        "index",
+        "index",
+        "result",
+        "return-source",
+        "source-id",
+        "source-done",
+        "fifo",
+        "fifo",
+        "fifo",
+        "fifo",
+        "fifo",
+        "cursor"
+      ],
+      "counts": {
+        "0x14": 1,
+        "0x24": 1,
+        "0x28": 0,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x6c": 1,
+        "0x8c": 1,
+        "0xec": 1
+      },
+      "cursor": 38,
+      "descriptor": "000000000000000000000000000020870000000000000000",
+      "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+      "edges": [
+        2214634486,
+        2214941184
+      ],
+      "event_sha256": "1a1f2458052ddbcdb9a5578341dd9beca60899acdbc6d8d822f7073631665e75",
+      "free_count": 8,
+      "links": [
+        2214941418
+      ],
+      "owned": [
+        0
+      ]
+    }
+  ],
+  "rejected_code": "8831d0cda99c26b7007d0aa62db1348a9af521b90e9e6c2932dea5b0d88e4223",
+  "selected": [
+    {
+      "actions": [
+        "submit",
+        "index",
+        "index",
+        "result",
+        "busy-site",
+        "defer"
+      ],
+      "counts": {
+        "0x14": 0,
+        "0x24": 1,
+        "0x28": 0,
+        "0x2c": 0,
+        "0x30": 0,
+        "0x6c": 0,
+        "0x8c": 1,
+        "0xec": 1
+      },
+      "cursor": 37,
+      "descriptor": "000000000000000000000000000020870000000000000000",
+      "destination": "2ed3c3dd51931178fe1c751b6d6d158ce537da2e472ab3ce1f06391d8552e629",
+      "edges": [
+        2214634486,
+        2214634934,
+        2214930620,
+        2214634746,
+        2214634774
+      ],
+      "event_sha256": "175114eb314bcc75b8407f922839ec6e419a2d6f7de032344ad6182e6dfc1305",
+      "free_count": 7,
+      "links": [
+        2214634868
+      ],
+      "owned": [
+        1
+      ]
+    }
+  ]
+}

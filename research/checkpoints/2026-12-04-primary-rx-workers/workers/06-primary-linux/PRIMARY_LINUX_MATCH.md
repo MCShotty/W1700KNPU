@@ -1,0 +1,24 @@
+# Selected vs source-primary Linux singleton
+
+This is a separate command. It leaves `primary_linux.py`, its stage-view baseline, and its tests unchanged.
+
+```sh
+# In the proposal directory; these tests need only Python 3.10+:
+python3 -m unittest -v test_primary_linux test_primary_linux_match
+
+# In the prepared checkpoint environment:
+python3 primary_linux_match.py --primary-cache /path/to/primary-cache > primary-match.json
+PRIMARY_LINUX_PRIMARY_CACHE=/path/to/primary-cache python3 -m unittest -v test_primary_linux_match
+```
+
+Import: `primary_linux_match.verify(primary_cache=None)` raises on a failed assertion and returns a JSON-compatible report otherwise. `--cache` is an alias for `--primary-cache`. The optional integration test runs the same qualification and is skipped without the environment variable. Use the baseline's checkpoint `PYTHONPATH` and add `research/checkpoints/2026-12-04-primary-rx-workers`. Runtime dependencies are Unicorn with RV32 and ARM64, pyelftools, the supplied `many_fifo`/`slow_rx`/`many_linux` and their transitive helpers, and the same prepared r7 mt7996 `.init.o.cmd`, AArch64 toolchain and matching symbolized `vmlinux` used by `many_linux.Host`. Without a cache, `primary_views.inputs()` first reproduces the publication via the supplied build and checked-loader fixture; this also needs its prepared Clang/LLD, parent artifacts and `/dev/shm` setup.
+
+Use the `primary_views` cache, not the old `stage_views` cache. Its layout is `selected/{CODE,DATA}` and `primary/{CODE,DATA}`. These are **copied CODE and published live DATA**, not raw build files. The cached path verifies the pinned outputs; it does not rerun the loader. The command checks both whole pairs, the published-row identities, the selected original body, the candidate's 384-byte linked body and the non-linking public detour to it before making any trial. The ELF is not regenerated to find call PCs: the mixed-width decoder uses the receipt-bound CODE. Each trial constructs the guest directly with its own admitted pair and uses the GP bootstrapped by that guest.
+
+## RV32 and Linux witnesses
+
+* The public entry is called on lane 0 with the primary position at 73, before and after giving the synthetic singleton's FIFO record ownership. Actual `lbu`/`lhu` etc. are checked against the hooked addresses, widths and values. The candidate must execute the public detour and linked entry on **both** calls. At each helper entry, the preceding decoded JAL/JALR (including compressed forms) must have really linked to the observed target with the recorded continuation. The scheduler runs with the nine ABI words actually supplied, including `[sp]`. Its early ACTIVE/DONE observation is explicitly a **pending** call, not a return or a packet failure. At each actual helper return the indirect jump and restored SP must lead back to that call's continuation. The fresh halfword ID read, native free-ID store and FIFO teardown are separately observed, not inferred from helper invocation.
+* The only host-ring seed is an unowned posted DMA pointer. The real scheduler, copy service and ordered writer produce the native cuts. The verifier compares full ring/page/index snapshots and address/width/value/order effects at matched heads/markers, not worker instruction PCs. Nothing generates or normalizes a host completion for Linux. Each ARM64 replay uses its own view's whole captured ring and backing page.
+* Rerun the baseline host frontier on heads 37 and 511, with each of two 96-byte markers. Unowned, early ACTIVE/DONE and metadata-ready/pre-owner cuts must retain the posting. A published cut with no queue credit or no entry buffer is also retained, using the same captured descriptor. Rejections stop at **refill entry** without credit or backing mutation. The positive case must execute real r7 admission, descriptor reads/barrier, the radio callback and Linux `skb_pull`. It stops at the call into `ieee80211_rx_list`; the expected offset is 32 bytes and native `skb_copy_bits`/memcpy must return all 64 Ethernet bytes with the output guard unchanged. The producer and consumer wrap independently of the primary cursor. Both markers must survive byte-for-byte across both images and both heads and remain distinct.
+
+Evidence is limited to these routine-local lane-0 trials using the identified firmware and compiled r7 receive slices. Hart/semaphore/GDMA effects and host DMA sync/allocation/credit have fixture boundaries. This is neither cold firmware execution nor live client traffic, IRQ/NAPI scheduling, refill/drain execution, mac80211 acceptance, physical DMA, or an install/selection test. No firmware READY write, interrupt injection, hardware access or firmware installation is involved. The proposal and tests were not executed here; the commands above are for coordinator verification.

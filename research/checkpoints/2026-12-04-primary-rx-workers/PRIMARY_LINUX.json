@@ -1,0 +1,3288 @@
+{
+  "evidence": {
+    "arm64": {
+      "build": {
+        "copy_functions": {
+          "__memcpy": {
+            "bytes": 28,
+            "entry": 18446743800987894348,
+            "sha256": "9048d645e1480a42fc6965d11a67dc219205e21e5b3291b3e3a98bf15d68af5d"
+          },
+          "__pi_memcpy_generic": {
+            "bytes": 556,
+            "entry": 18446743800987893792,
+            "sha256": "e5ec13d5001aa603ec82920412c7ff0af66bb9ec6fbb01ff166417ff02e3665d"
+          },
+          "skb_copy_bits": {
+            "bytes": 604,
+            "entry": 18446743800985681440,
+            "sha256": "12f9d15550f07d10263c63741be3f64c176191deb775d475383df42e9bd5ee1b"
+          }
+        },
+        "fixture": "57e26b85362ede930d73d3b4aba2d2b3ba8b90c63928b7a4603c9097789f46f3",
+        "kernel": "ee174f4ed26826147661bf19eeaf3c7d239358e35f8d8bd4c335179ee546b482",
+        "kernel_functions": {
+          "skb_add_rx_frag_netmem": {
+            "bytes": 132,
+            "entry": 18446743800985673160,
+            "sha256": "573ac43dddc6c93af5f713eca46c685ce18a1a4a31f51f9a92f6cec52e892611"
+          },
+          "skb_pull": {
+            "bytes": 64,
+            "entry": 18446743800985665772,
+            "sha256": "a8fa79e3e90137d4550467bc34fd44f3a7a8255ba280b40ff5e8fca0ac92b8ef"
+          }
+        },
+        "layout": [
+          18446743523953737728,
+          18446744068340842496,
+          12,
+          64,
+          18446743525044256768,
+          18446743525044293760,
+          116,
+          208,
+          48,
+          224,
+          2696,
+          16,
+          112,
+          184,
+          188,
+          192,
+          200,
+          320
+        ],
+        "many_fixture": "b0e1b84828d1b874566178d5f97f365b7e70aa4d508864e1ff3049849d74b599",
+        "modules": {
+          "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+          "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+          "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+        },
+        "primary_allocator_layout": {
+          "bytes": 320,
+          "dataref": 32,
+          "nr_frags": 2,
+          "source_sha256": "8fb656c009995a2b6f30a6b8f6abc8ca553a0fb33f1e13b6c4cd4b2b55e8f682"
+        },
+        "sg_fixture": "b701c210363ccdf6d9f617bd77c75460ffdf0d368b5c398b502a1fd77f96ff6d",
+        "skb_pull": "a8fa79e3e90137d4550467bc34fd44f3a7a8255ba280b40ff5e8fca0ac92b8ef"
+      },
+      "mapped_code": {
+        "__memcpy": {
+          "entry": 18446743800987894348,
+          "sha256": "9048d645e1480a42fc6965d11a67dc219205e21e5b3291b3e3a98bf15d68af5d",
+          "size": 28
+        },
+        "__pi_memcpy_generic": {
+          "entry": 18446743800987893792,
+          "sha256": "e5ec13d5001aa603ec82920412c7ff0af66bb9ec6fbb01ff166417ff02e3665d",
+          "size": 556
+        },
+        "mt76_npu_fill_rx_queue": {
+          "entry": 285277312,
+          "sha256": "b529aa1ab77adb25b1f8844c85c4635fe19d0cfdb149a608af6313667ea3f7ea",
+          "size": 376
+        },
+        "mt76_npu_io_admit": {
+          "entry": 285273792,
+          "sha256": "b77f287174b85bcf603e6224e87b8912e3f5a0148f61be9f53ead52cd75987b7",
+          "size": 156
+        },
+        "mt76_npu_rx_poll": {
+          "entry": 285278408,
+          "sha256": "a9e1322a1c9f16ffc8da98cbc926740ff68e2fc443d44bda33430c01a28b3e36",
+          "size": 1368
+        },
+        "mt76_rx": {
+          "entry": 285230976,
+          "sha256": "0cb8a0608be479c4e55430aa18e4c78f7668dcd3caeb41f0ab2e4484c9b79912",
+          "size": 332
+        },
+        "mt76_rx_complete": {
+          "entry": 285244336,
+          "sha256": "37a8bef435a29558cd0b3c2acf46b24030ae0d935c3ce4ad849d660b4a07d6e7",
+          "size": 644
+        },
+        "mt76_rx_convert": {
+          "entry": 285231308,
+          "sha256": "30abe20b56943820cff028bea07c7b6f32db2c035a6aeb42a4d3c6e1503042fb",
+          "size": 472
+        },
+        "mt76_rx_poll_complete": {
+          "entry": 285244992,
+          "sha256": "3c3b06324d400bad5e5d91969e9fd0b8b224d407c7166ee55de28b935d7f2975",
+          "size": 1136
+        },
+        "mt7996_mac_fill_rx": {
+          "entry": 352414464,
+          "sha256": "9a664b5d926949d84f18d590d3412291bbe68300d92002267861678ef2de1281",
+          "size": 3932
+        },
+        "mt7996_queue_rx_skb": {
+          "entry": 352424168,
+          "sha256": "60d8c3e80a20fa6f544dc51ab585a103174d64c6cee49610daaefa200bbfbfe1",
+          "size": 544
+        },
+        "skb_copy_bits": {
+          "entry": 18446743800985681440,
+          "sha256": "12f9d15550f07d10263c63741be3f64c176191deb775d475383df42e9bd5ee1b",
+          "size": 604
+        },
+        "skb_pull": {
+          "entry": 18446743800985665772,
+          "sha256": "a8fa79e3e90137d4550467bc34fd44f3a7a8255ba280b40ff5e8fca0ac92b8ef",
+          "size": 64
+        }
+      }
+    },
+    "input_origin": "synthetic singleton seeded into the primary FIFO",
+    "irq_injected": false,
+    "loader_views": {
+      "consumer": {
+        "code": "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+        "loader_live_data": "700feb335103c7e7029cc544986cc22b540d7f805141a7531ecf0140a0253c8a"
+      },
+      "selected": {
+        "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "loader_live_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6"
+      }
+    },
+    "mac80211_acceptance": false,
+    "marker_ethernet_sha256": {
+      "0": "4c536c248cc52a05a998ad64699bf668551e7a59cfa13297b11c43165ac14507",
+      "1": "cb18950639ddd4988aed7a630611c1bb5d70c332a98d1c605b4717c32f23eba3"
+    },
+    "physical": false,
+    "primary_body_sha256": "7bf324e1f768330910bd31936686b70d5f9f3ea9f2f47d7372e174577cafbec6",
+    "real_client": false,
+    "scope": "offline RV32 primary entry to r7 ARM64 consumer call frontier",
+    "trials": [
+      {
+        "host_head": 37,
+        "host_wrap": false,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              38,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [
+              38
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b5000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031",
+              "ethernet_sha256": "4c536c248cc52a05a998ad64699bf668551e7a59cfa13297b11c43165ac14507",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 0,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 37,
+              "ring_sha256": "100d34f028a1771d070732a5875a51b2e5183243e3f37e1ea0137ed6331780bf"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 38,
+              "ring_sha256": "213401147286c1797fcfbd19809491caaab6f4979e36d325f3c864735ae5c923"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "selected"
+      },
+      {
+        "host_head": 37,
+        "host_wrap": false,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              38,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [
+              38
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b55a5b58595e5f5c5d52535051565754554a4b48494e4f4c4d42434041464744457a7b78797e7f7c7d72737071767774756a6b",
+              "ethernet_sha256": "cb18950639ddd4988aed7a630611c1bb5d70c332a98d1c605b4717c32f23eba3",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 1,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 37,
+              "ring_sha256": "100d34f028a1771d070732a5875a51b2e5183243e3f37e1ea0137ed6331780bf"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 38,
+              "ring_sha256": "213401147286c1797fcfbd19809491caaab6f4979e36d325f3c864735ae5c923"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "selected"
+      },
+      {
+        "host_head": 511,
+        "host_wrap": true,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              0,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [
+              0
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b5000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031",
+              "ethernet_sha256": "4c536c248cc52a05a998ad64699bf668551e7a59cfa13297b11c43165ac14507",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 0,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 511,
+              "ring_sha256": "de6200c29ddc21bd2e0b30e047d6b75e3a5b57186edca964ebbb47f74212e776"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 0,
+              "ring_sha256": "0f49c5164eebd82134f0a8f6982614434330250c29846f412fd8c57cc3b382db"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "selected"
+      },
+      {
+        "host_head": 511,
+        "host_wrap": true,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              0,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [
+              0
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b55a5b58595e5f5c5d52535051565754554a4b48494e4f4c4d42434041464744457a7b78797e7f7c7d72737071767774756a6b",
+              "ethernet_sha256": "cb18950639ddd4988aed7a630611c1bb5d70c332a98d1c605b4717c32f23eba3",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 1,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 511,
+              "ring_sha256": "de6200c29ddc21bd2e0b30e047d6b75e3a5b57186edca964ebbb47f74212e776"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 0,
+              "ring_sha256": "0f49c5164eebd82134f0a8f6982614434330250c29846f412fd8c57cc3b382db"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "selected"
+      },
+      {
+        "host_head": 37,
+        "host_wrap": false,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              38,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [
+              38
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b5000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031",
+              "ethernet_sha256": "4c536c248cc52a05a998ad64699bf668551e7a59cfa13297b11c43165ac14507",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 0,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 37,
+              "ring_sha256": "100d34f028a1771d070732a5875a51b2e5183243e3f37e1ea0137ed6331780bf"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 38,
+              "ring_sha256": "213401147286c1797fcfbd19809491caaab6f4979e36d325f3c864735ae5c923"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "consumer"
+      },
+      {
+        "host_head": 37,
+        "host_wrap": false,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              38,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [
+              38
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b55a5b58595e5f5c5d52535051565754554a4b48494e4f4c4d42434041464744457a7b78797e7f7c7d72737071767774756a6b",
+              "ethernet_sha256": "cb18950639ddd4988aed7a630611c1bb5d70c332a98d1c605b4717c32f23eba3",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              37,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              37,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              37,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              37,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 1,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 37,
+              "ring_sha256": "100d34f028a1771d070732a5875a51b2e5183243e3f37e1ea0137ed6331780bf"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 38,
+              "ring_sha256": "213401147286c1797fcfbd19809491caaab6f4979e36d325f3c864735ae5c923"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 37,
+              "ring_sha256": "40dc904a2ee62f67e0b85c26f5573ad7234b36fa82029ce686cd1da0b01e1057"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "consumer"
+      },
+      {
+        "host_head": 511,
+        "host_wrap": true,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              0,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [
+              0
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b5000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f3031",
+              "ethernet_sha256": "4c536c248cc52a05a998ad64699bf668551e7a59cfa13297b11c43165ac14507",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 0,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 511,
+              "ring_sha256": "de6200c29ddc21bd2e0b30e047d6b75e3a5b57186edca964ebbb47f74212e776"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "3f1830b03e3b1fa722ca5f2eaf6d276ea03e50f09a71b3f8f0049e9c83a34d6c",
+              "producer": 0,
+              "ring_sha256": "0f49c5164eebd82134f0a8f6982614434330250c29846f412fd8c57cc3b382db"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "consumer"
+      },
+      {
+        "host_head": 511,
+        "host_wrap": true,
+        "linux": [
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "unowned",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "active_done",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "pre_owner",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl"
+            ]
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              0,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [
+              0
+            ],
+            "cut": "published",
+            "frontier": "ieee80211_rx_list",
+            "frontier_pc": 318769808,
+            "mode": "posted",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt7996_queue_rx_skb",
+                352424168
+              ],
+              [
+                "mt7996_mac_fill_rx",
+                352414464
+              ],
+              [
+                "mt76_rx",
+                285230976
+              ],
+              [
+                "mt76_rx_poll_complete",
+                285244992
+              ],
+              [
+                "mt76_rx_complete",
+                285244336
+              ],
+              [
+                "mt76_rx_convert",
+                285231308
+              ]
+            ],
+            "result": "skb",
+            "services": [
+              "__dma_sync_single_for_cpu",
+              "napi_build_skb",
+              "regmap_write",
+              "skb_pull",
+              "ieee80211_rx_list"
+            ],
+            "skb": {
+              "bytes": 64,
+              "ethernet_hex": "02000000000202000000000188b55a5b58595e5f5c5d52535051565754554a4b48494e4f4c4d42434041464744457a7b78797e7f7c7d72737071767774756a6b",
+              "ethernet_sha256": "cb18950639ddd4988aed7a630611c1bb5d70c332a98d1c605b4717c32f23eba3",
+              "head": 18446743525044256768,
+              "memcpy": [
+                [
+                  1103101952,
+                  18446743525044256800,
+                  64
+                ]
+              ],
+              "typed": [
+                64,
+                64,
+                0,
+                18446743525044256800,
+                0,
+                2696,
+                1,
+                2412,
+                0
+              ]
+            },
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          },
+          {
+            "after_buf": 18446743525044256768,
+            "after_tail_queued": [
+              511,
+              0
+            ],
+            "before_buf": 18446743525044256768,
+            "before_tail_queued": [
+              511,
+              0
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-credit",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": []
+          },
+          {
+            "after_buf": 0,
+            "after_tail_queued": [
+              511,
+              1
+            ],
+            "before_buf": 0,
+            "before_tail_queued": [
+              511,
+              1
+            ],
+            "credit": [],
+            "cut": "published",
+            "frontier": "mt76_npu_fill_rx_queue",
+            "frontier_pc": 285277312,
+            "mode": "no-buffer",
+            "native_path": [
+              [
+                "mt76_npu_rx_poll",
+                285278408
+              ],
+              [
+                "mt76_npu_io_admit",
+                285273792
+              ],
+              [
+                "mt76_npu_fill_rx_queue",
+                285277312
+              ]
+            ],
+            "result": "retained",
+            "services": [],
+            "trace": [
+              "ctrl",
+              "dmb",
+              "info"
+            ]
+          }
+        ],
+        "marker": 1,
+        "rv32": {
+          "copy": [
+            [
+              2264938624,
+              2267021312,
+              96
+            ]
+          ],
+          "cuts": {
+            "active_done": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            },
+            "pre_owner": {
+              "descriptor": "000000001100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 511,
+              "ring_sha256": "de6200c29ddc21bd2e0b30e047d6b75e3a5b57186edca964ebbb47f74212e776"
+            },
+            "published": {
+              "descriptor": "c10030a01100a12142053412000020870000000000000000",
+              "page_sha256": "6645c816036b7c4963671ba255bdfc07a6c3ecd1ff63d1cae17aec9730f8ad12",
+              "producer": 0,
+              "ring_sha256": "0f49c5164eebd82134f0a8f6982614434330250c29846f412fd8c57cc3b382db"
+            },
+            "unowned": {
+              "descriptor": "000000000000000000000000000020870000000000000000",
+              "page_sha256": "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+              "producer": 511,
+              "ring_sha256": "8b75ca6c35f3c332ea56500ebfd2cebab2dc4fc334daa33a3dabf705ab65f840"
+            }
+          },
+          "early_pc": 2214872282,
+          "entry": 2214634486,
+          "fifo_index": 73,
+          "fifo_next": 74,
+          "free_id": 7,
+          "input_record": "070000001100600060002301",
+          "lane": 0,
+          "order": [
+            "publish-call",
+            "writer",
+            "extra",
+            "info",
+            "fence",
+            "owner",
+            "fence",
+            "index",
+            "scheduler-return",
+            "free",
+            "id",
+            "free-return",
+            "fifo-owner-clear"
+          ],
+          "primary_stores": [
+            [
+              2214634642,
+              0,
+              4,
+              4294967295
+            ],
+            [
+              2214634644,
+              4,
+              4,
+              0
+            ],
+            [
+              2214634648,
+              8,
+              2,
+              0
+            ],
+            [
+              2214634652,
+              11,
+              1,
+              0
+            ],
+            [
+              2214634674,
+              10,
+              1,
+              0
+            ]
+          ],
+          "scheduler": [
+            [
+              2214634864,
+              [
+                2264938624,
+                96,
+                0,
+                17,
+                1,
+                8,
+                96,
+                1,
+                305399106
+              ]
+            ]
+          ],
+          "scheduler_returns": [
+            [
+              2214634868,
+              0
+            ]
+          ],
+          "unmoved_on_unowned_call": true
+        },
+        "view": "consumer"
+      }
+    ]
+  },
+  "installable": false,
+  "physical": false,
+  "primary_pair": "217750e3af23df6bb2f9c1a329c1b5d6c7bcecb38bafeb613ff2aac3ef63c082",
+  "stage_pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab"
+}
