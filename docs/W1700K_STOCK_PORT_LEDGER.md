@@ -1,5 +1,28 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Complete Independent V3 RRO Constructor
+
+[Selected ARM64 constructor and RV32 mailbox](../research/checkpoints/2026-12-04-rro-constructor/REPORT.md).
+On a fresh paired reset, the independent caller opens V3 and enrolls 139
+backings (9,052,160 bytes). All 128 elements and the session are published.
+The 301-message transcript includes a separate accepted HARDWARE command.
+Observations cover 6,293,891 native publication accesses, 2,655 occupied
+coherent pages before register setup and 139 host register operations.
+All 30,356 journal bytes match between ARM64, RV32 and an independent
+reconstruction from the wire. The first final queue oracle wrongly omitted
+the band-1 MSDU queue. The corrected fresh run reproduces all 301 messages
+and returns zero with four queues: indication and all three MSDU bands.
+They bring coherent occupancy to 2,666 of 4,096 pages.
+
+On that same reset, a synthetic BA session drives the native worker through
+2,050 reset accesses and MCU_BEGIN. While stopped at the actual MCU call
+entry, the radio and provider close paths retain the in-flight owner.
+CLOSE ticket 131 is acknowledged; duplicate CLOSE emits nothing. The
+journals agree on CLOSING and the pending MCU record. No radio ACK, CPU
+join, DMA drain, TXFREE qualification or backing reuse. The original PCI
+caller did not pass radio startup. All 463 host regressions passed. Source
+lock `644bab4d`; no firmware replacement, full FIT or board contact.
+
 ## 2026-12-04 - Paired PCI Radio Parity And First Independent NPU RRO Publication
 
 [Native driver comparison, paired probe and independent NPU staging](../research/checkpoints/2026-12-04-radio-start-compare/REPORT.md).

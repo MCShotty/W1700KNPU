@@ -1,0 +1,146 @@
+{
+  "actual_worker": true,
+  "constructor_wire": "113006dda7d747966e4903dbb1032245c9c9650e7ef62c7220f162da9ca07545",
+  "cpu_join": false,
+  "duplicate_close_messages": 0,
+  "mcu_entry_not_executed": true,
+  "mode": "fresh-constructor-continuation",
+  "physical_drains": 0,
+  "physical_router": false,
+  "post_close": {
+    "header": [
+      827282002,
+      0,
+      3,
+      139,
+      129,
+      131,
+      1,
+      131,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "record": [
+      1,
+      1,
+      130,
+      4,
+      0,
+      0
+    ],
+    "sha256": "5da2cc4c226cd2a2a54b53fa63be73f2e4f1d4fb7c23708cf9385f2cff7da996"
+  },
+  "pre_close": {
+    "header": [
+      827282002,
+      0,
+      2,
+      139,
+      129,
+      130,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "record": [
+      1,
+      1,
+      130,
+      4,
+      0,
+      0
+    ],
+    "sha256": "8b9f727ee32ddc0dcf44ebee4147fa3c1eed3a699b553e7947daeca5b6c45d14"
+  },
+  "provider_error": -108,
+  "radio_layout": {
+    "mt7996_npu_rro_ba_binding": {
+      "bytes": 24,
+      "offsets": {
+        "primary_wlan_id": 18,
+        "reset_serial": 8,
+        "serial": 0,
+        "tid": 20,
+        "wlan_id": 16
+      }
+    },
+    "mt7996_npu_rro_reset_owner": {
+      "bytes": 57536,
+      "offsets": {
+        "bindings": 16,
+        "closing": 108,
+        "endpoint": 0,
+        "held": 56,
+        "inflight": 109,
+        "joined": 110,
+        "lock": 72,
+        "pending": 40,
+        "records": 136,
+        "retained": 24,
+        "retained_once": 111
+      }
+    },
+    "mt7996_npu_rro_reset_record": {
+      "bytes": 56,
+      "offsets": {
+        "generation": 24,
+        "id": 44,
+        "phase": 49,
+        "ticket": 28
+      }
+    }
+  },
+  "radio_reply": false,
+  "reset_effects": 2050,
+  "result_sha256": "7eb923427dcc7500e6fc85ed313f21ea85b5c6a1203427220447cae16a48f522",
+  "run": "full-d",
+  "runtime_sha256": "89e0fa18862c61315e9f0caa9fb8f072b069c97486b5c7bc378809d6cac51506",
+  "synthetic_ba": {
+    "id": 9,
+    "serial": 17,
+    "tid": 5,
+    "wlan": 42
+  },
+  "wire": [
+    [
+      302,
+      5,
+      296,
+      9,
+      1,
+      130,
+      3,
+      9,
+      0,
+      0,
+      0
+    ],
+    [
+      303,
+      6,
+      297,
+      9,
+      1,
+      130
+    ],
+    [
+      304,
+      8,
+      298,
+      1,
+      131
+    ]
+  ],
+  "wire_sha256": "64110fe38771de725a98edc05f6e9063d4c8f62d14ff9740b8e72e2e1cec168e"
+}

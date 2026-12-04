@@ -1,0 +1,208 @@
+{
+  "checkpoints": {
+    "0": {
+      "allocated": 0,
+      "confirmed": 0,
+      "journal": "c91ac7d8df7b1033c7e6ea624e2f1ffa6e5ef7835b829914c439db8b20b3eea4",
+      "wire": 32
+    },
+    "130": {
+      "allocated": 130,
+      "confirmed": 128,
+      "journal": "cfe44ce7ceb43ae219f97c2ec67166635ac95e4cc3cae18d4c25a45bf423ac82",
+      "wire": 290
+    },
+    "138": {
+      "allocated": 138,
+      "confirmed": 128,
+      "journal": "4a3cef2dd69900ee2a6378133619e4f61990f9b137a4990b82aa79f1dbf95421",
+      "wire": 298
+    },
+    "18": {
+      "allocated": 18,
+      "confirmed": 16,
+      "journal": "f22439cc9969d8cb32e3dd7ff8c11c6f6127be3200d66f5d53f414f7b7fa2b9f",
+      "wire": 66
+    },
+    "3": {
+      "allocated": 3,
+      "confirmed": 1,
+      "journal": "2e358ce42805eee6d1742045567ac97a768be75a005001a964e9a3e6ecb40e49",
+      "wire": 36
+    },
+    "34": {
+      "allocated": 34,
+      "confirmed": 32,
+      "journal": "25806d35b9f6443475aa3ab78178c7bf94d683ae6ec02ab8a4792bb8aefa44cc",
+      "wire": 98
+    },
+    "4": {
+      "allocated": 4,
+      "confirmed": 2,
+      "journal": "abeab1a1a7e18cd871b64808021442aa65fa153c6faaf3961e5de9fee85c94e8",
+      "wire": 38
+    },
+    "66": {
+      "allocated": 66,
+      "confirmed": 64,
+      "journal": "16507ca2829f90f9ee5e11c291ee1fb5199ca37085def12aa0d5f699ee1c2a43",
+      "wire": 162
+    },
+    "98": {
+      "allocated": 98,
+      "confirmed": 96,
+      "journal": "797b5968626a4af576ccb0611ae15e84d1eca6bb8a87ddc9980e115b86cfba26",
+      "wire": 226
+    }
+  },
+  "constructor_build": {
+    "imports": [
+      "dmam_alloc_attrs",
+      "memset",
+      "mt76_npu_rro_alloc",
+      "mt76_npu_rro_open",
+      "mt76_npu_rro_publish",
+      "mt76_npu_send_txrx_addr",
+      "mt7996_dma_rro_init",
+      "mt7996_npu_rro_reset_init",
+      "mt7996_rro_hw_init"
+    ],
+    "layout": {
+      "ba": 41424,
+      "dma_offset": 8,
+      "elem": 41456,
+      "mode": 16128,
+      "msdu": 43520,
+      "owner": 45850,
+      "q": 13416,
+      "qs": 128,
+      "reset_owner": 43736,
+      "session": 43504,
+      "stride": 16,
+      "tx": 45800
+    },
+    "object": "1bd907d17041993dada530a50403388155b564b6f9ac54296aa83ad43ada5f61",
+    "original_text": "6c0fcbf45c840287124f8755b397d30121ca3c78b7fac5a0598361382447a6bf",
+    "pins": {
+      ".init.o.cmd": "b865bcdbfa6231a62bf34cacfdf599d83b407516db29ae7f4bf728c86fda3b14",
+      "init.c": "996e02c46e162e3c0c17c5db586b4ddfb65edbb12e76bb4e39d31ecf49b74512",
+      "init.o": "b76eaa87aa35770b674a8fa2c194655ed4274156ebe9faaf534e5d281ccb01c3",
+      "mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57"
+    },
+    "reproduced_relocations": 263,
+    "reproduced_sections": 5,
+    "source_slice": "0a58c27f6c411c861590af46627af8066aacbbd235180fa11c30f442e8d97e91"
+  },
+  "effects": {
+    "0": 141,
+    "2051": 1,
+    "49155": 128
+  },
+  "first_complete_wire": {
+    "run": "full-c",
+    "sha256": "113006dda7d747966e4903dbb1032245c9c9650e7ef62c7220f162da9ca07545",
+    "three_queue_expectation_rejected": true
+  },
+  "frozen_manifest": "047deeb72b919ebb491d79b3d95a14cd5f71da532094a730c9574d628464219d",
+  "full_fit": false,
+  "hardware_journal_header": [
+    827282002,
+    0,
+    2,
+    139,
+    129,
+    129,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "independent_journal": "4de3747c2dfafdea6efd095ff27c90e520993f7d5846baf9d1929ee3076aaf63",
+  "journal": "4de3747c2dfafdea6efd095ff27c90e520993f7d5846baf9d1929ee3076aaf63",
+  "lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "native_publication_effects": 6293891,
+  "observer_sha256": "e9afe793564bd892b65c2b252dd168e5c75c901dace7d3e110a55507f515ff39",
+  "page_high_water": 2668,
+  "pages_after_queues": 2666,
+  "pages_before_registers": 2655,
+  "pair_manifest": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+  "physical_drain": false,
+  "physical_router": false,
+  "qualified_predecessor": "f5419815299273653424687c2fd4173a41b174ae41bfc7bf94868d693b70c08c",
+  "queues": [
+    {
+      "bar": 41024,
+      "buf": 0,
+      "idx": 17,
+      "n": 1536,
+      "name": "rro-ind",
+      "rc": 0,
+      "stride": 8
+    },
+    {
+      "bar": 869792,
+      "buf": 448,
+      "idx": 11,
+      "n": 256,
+      "name": "msdu0",
+      "rc": 0,
+      "stride": 16
+    },
+    {
+      "bar": 869808,
+      "buf": 448,
+      "idx": 12,
+      "n": 512,
+      "name": "msdu1",
+      "rc": 0,
+      "stride": 16
+    },
+    {
+      "bar": 869824,
+      "buf": 448,
+      "idx": 13,
+      "n": 1024,
+      "name": "msdu2",
+      "rc": 0,
+      "stride": 16
+    }
+  ],
+  "radio_entry_unadvanced": true,
+  "register_operations": 139,
+  "reset_alloc_bytes": [
+    57536,
+    24600
+  ],
+  "result_sha256": "eb9b181578dcb91e9bf5f701135079a48fb8876c0985ea1e658708c3015d5437",
+  "run": "full-d",
+  "runtime": {
+    "build.py": "785424a21318706ee15e5a6d5208a4fa1d817037d5bb4277c3ead0fd59bd17a8",
+    "constructor.py": "b002e745c5883b11de1a2f75d39c79ef89a48303765bad6969ff2595e72bbe66",
+    "launch_constructor.py": "1d46b7709c978ce5c7eb5ed0d87c89a7bf767f9c867fabe8204d383e10d5dd5f",
+    "observe.c": "410e55244878ad4a619e688c248d0b469ec1b848501638783205ee57308d0d75",
+    "observe.py": "9d84d32ad8c960cb9f02b34791d1334e1af877c714c2f1420e772ac120a3ac7d"
+  },
+  "tx_bytes": [
+    131072,
+    131072,
+    262144,
+    262144,
+    262144,
+    262144
+  ],
+  "wire": {
+    "bytes": 9052160,
+    "extents": 139,
+    "hardware_ack": true,
+    "mailbox_count": 301,
+    "order_sha256": "fb3785fe8de71732e3c71ca13c7ebd5515d6f5c4b0239b6ff0417d6d14c28e9a",
+    "publications": 129,
+    "rro_messages": 270
+  },
+  "wire_sha256": "113006dda7d747966e4903dbb1032245c9c9650e7ef62c7220f162da9ca07545"
+}

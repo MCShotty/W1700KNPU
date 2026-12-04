@@ -13,10 +13,13 @@ matches all 867 packets and the actual ready-read path. Use the paired
 5.0 GT/s x1 topology when testing the current CPU/NPU path. The missing
 positive evidence is a device-origin ready transition, not a different
 firmware filename or start option in the tested cases.
-The independent NPU caller on a separate fresh reset prepares six TX
-buffers and publishes V3 RRO element 0. Resume that work at element 1,
-slot 3. Its original PCI frame never entered radio startup; do not cite
-the staged buffers or first publication as post-MCU registration.
+The [independent V3 constructor](research/checkpoints/2026-12-04-rro-constructor/REPORT.md)
+prepares six TX buffers, enrolls 139 RRO extents, publishes 129 table
+entries and returns with four queues. A synthetic BA reset then reaches
+the radio MCU call; CLOSE retains that in-flight worker without a radio
+reply or drain. Resume the data path at NPU hardware init, RRO DMA start
+and pending TX/TXFREE. The original PCI frame never entered radio startup;
+do not cite this separate caller as post-MCU registration.
 Do not install an old ready bit in the current PCI owner or reuse a
 buffer on a modeled control reply, claim a physical drain, or connect the
 board. The verified exports used a temporary overlay, not a persistent

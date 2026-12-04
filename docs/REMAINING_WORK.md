@@ -1,6 +1,26 @@
 # Remaining W1700K Work
 
-## After The Paired PCI Comparison
+## After The Independent V3 Constructor
+
+Start at the [full RRO constructor](../research/checkpoints/2026-12-04-rro-constructor/REPORT.md),
+not at element 1. The independent caller's OPEN, 139 enrollments, 129
+publications and HARDWARE command now have a complete wire witness; the
+constructor returned zero with indication and MSDU band 0/1/2 queues.
+This is still an independently scheduled NPU owner with the original
+radio PCI stack stopped at MCU entry. Do not preload this journal, manufacture
+a radio-ready bit or convert a software CLOSE or join into permission to
+recycle DMA. The in-flight RRO reset/CLOSE case now reaches CLOSING with
+the radio MCU call pending. It does not establish a radio completion,
+workqueue join, BA-ID reuse fence or pending-TX retirement.
+
+For the data path, trace `mt7996_npu_hw_init` and the later
+`mt7996_dma_rro_start` on a fresh owner before attributing packet traffic
+to the RRO constructor. Qualify band-1 TX1, a TXFREE token return on that owner,
+and shutdown with pending TX. Preserve the separate need for positive
+current-radio readiness, a complete current FIT, physical DMA retirement
+and real-client traffic. Keep the board disconnected.
+
+## Preceding Paired PCI Comparison
 
 The [cross-version module comparison and paired probe](../research/checkpoints/2026-12-04-radio-start-compare/REPORT.md)
 match 867 serialized packets and the complete direct ready-read path.
@@ -12,14 +32,9 @@ Keep the original post-MCU registration path gated on independent
 readiness evidence. No board access, physical DMA retirement or client
 traffic is authorized or established by these offline comparisons.
 
-For the independent NPU path, start at V3 element 1 (allocation slot 3).
-The fresh paired endpoint has six enrolled TX buffers, two BA extents and
-one published element, with byte-identical host/RV journals. Advance the
-remaining 127 element arrays, eight MSDU extents and the session extent;
-check all remaining 128 publications before hardware activation. Prefer
-the actual radio constructor or a source-identical isolated wrapper. Do
-not preload an old journal, promote projected pool capacity to allocation
-evidence, or confuse this separate caller with successful PCI registration.
+The predecessor proved six TX buffers, two BA extents and one published
+element with byte-identical host/RV journals. Its pool estimate was a
+projection; use the newer constructor for observed ownership.
 
 ## Preceding TX6p2 Failed Probe
 

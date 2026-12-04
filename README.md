@@ -16,8 +16,11 @@ are not qualified. The [paired PCI comparison](research/checkpoints/2026-12-04-r
 matches all 867 old/current driver packets on the checked inputs. Pairing
 the companion routes band 0 to PCIe1 and moves four queue register windows;
 the ready read still uses the primary BAR. A separate NPU caller on a fresh
-reset prepares six TX buffers and publishes the first V3 RRO element.
-Linux and firmware journals match; the original radio frame was not advanced.
+reset now [completes the V3 RRO constructor](research/checkpoints/2026-12-04-rro-constructor/REPORT.md):
+139 extents, 129 publications and four retained queues. Linux, firmware
+and an independent wire decoder agree on the complete ownership journal.
+A synthetic BA reset reaches the radio MCU call before CLOSE retains it;
+no radio reply or DMA drain is assumed. The original PCI frame was not advanced.
 
 ## Predecessor: tx6p1
 

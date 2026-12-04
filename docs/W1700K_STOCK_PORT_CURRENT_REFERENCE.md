@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p2 Independent V3 Constructor
+
+The [source-identical radio constructor](../research/checkpoints/2026-12-04-rro-constructor/REPORT.md)
+drives the selected ARM64 modules and RV32 firmware on a separate stack
+after a fresh paired reset. Six TX buffers and all 139 RRO allocations
+are real emulated allocations. All 129 publications complete and the
+separate HARDWARE reply makes the journal LIVE. The complete journal
+also matches an independent wire-only reconstruction. The host constructor
+returns zero with four retained RRO queues. The same owner admits a
+synthetic BA reset and closes with the real MCU call still pending;
+duplicate CLOSE sends nothing. CPU join and physical drains remain zero.
+The original PCI caller still stops at the radio MCU entry. No positive current-radio
+boot, physical retirement, real-client test or new FIT; lock `644bab4d`.
+
 ## 2026-12-04 - TX6p2 Paired PCI And Radio Startup Comparison
 
 The [two measured driver cohorts](../research/checkpoints/2026-12-04-radio-start-compare/REPORT.md)
