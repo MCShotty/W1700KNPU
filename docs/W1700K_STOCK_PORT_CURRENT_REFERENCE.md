@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - RX Ingress And Seven Fragments
+
+Selected TX7 and mt76 r7 are unchanged. A [two-source experimental pair](../research/checkpoints/2026-12-04-rx-staging-ingress/REPORT.md)
+rebuilds, passes the actual checked C loader, and reaches parked reset.
+The [worker checkpoint](../research/checkpoints/2026-12-04-npu-api-workers/REPORT.md)
+compares both loader outputs through the real Linux nonlinear skb path.
+Selected setup now binds the radio indication ACK and consumer index:
+their retired stores are not host IRQ status. The full selected common
+owner matched 339 exchanges; no physical IRQ, drain, TXFREE or client
+was observed. Keep the C worker proposals distinct from production.
+
 ## 2026-12-04 - Full RX Caller Through mac80211 Handoff
 
 TX7/mt76 r7 remains selected. The [scheduler and RX delivery report](../research/checkpoints/2026-12-04-rx-delivery/REPORT.md)

@@ -1,0 +1,352 @@
+{
+  "admission": 0,
+  "after_301": {
+    "descriptor_pool": 2428559360,
+    "host_rx0_cache": 0,
+    "host_rx1_cache": 0,
+    "indication_ack": 0,
+    "indication_regs": 0,
+    "indication_ring": 0,
+    "primary0": 0,
+    "primary1": 0,
+    "recycle_list": 1049271408,
+    "source_pool": 2315255808,
+    "special_address_table": 1124294656,
+    "staging0": 0,
+    "staging1": 0,
+    "stats0": 0,
+    "stats1": 0,
+    "stats_other": 1048973408
+  },
+  "after_339": {
+    "descriptor_pool": 2428559360,
+    "host_rx0_cache": 0,
+    "host_rx1_cache": 0,
+    "indication_ack": 536911952,
+    "indication_regs": 536911936,
+    "indication_ring": 1048797248,
+    "primary0": 1049256000,
+    "primary1": 1049262168,
+    "recycle_list": 1049271408,
+    "source_pool": 2315255808,
+    "special_address_table": 1124294656,
+    "staging0": 1049268336,
+    "staging1": 1049269872,
+    "stats0": 1048973536,
+    "stats1": 1048974560,
+    "stats_other": 1048973408
+  },
+  "after_reset": {
+    "descriptor_pool": 0,
+    "host_rx0_cache": 0,
+    "host_rx1_cache": 0,
+    "indication_ack": 0,
+    "indication_regs": 0,
+    "indication_ring": 0,
+    "primary0": 0,
+    "primary1": 0,
+    "recycle_list": 0,
+    "source_pool": 0,
+    "special_address_table": 0,
+    "staging0": 0,
+    "staging1": 0,
+    "stats0": 0,
+    "stats1": 0,
+    "stats_other": 0
+  },
+  "budget": "e3dceb4400b18494cf10a4cf6a13ec487ee90db750386f312cff96c28bc3c8a6",
+  "changes": [
+    {
+      "changed": {
+        "source_pool": [
+          0,
+          2315255808
+        ]
+      },
+      "flags": 7,
+      "request": "10000000080000000000008a",
+      "serial": 4,
+      "where": "wire"
+    },
+    {
+      "changed": {
+        "descriptor_pool": [
+          0,
+          2428559360
+        ]
+      },
+      "flags": 7,
+      "request": "100000000700000000e0c090",
+      "serial": 6,
+      "where": "wire"
+    },
+    {
+      "before_serial": 10,
+      "changed": {
+        "recycle_list": [
+          0,
+          1049271408
+        ],
+        "stats_other": [
+          0,
+          1048973408
+        ]
+      },
+      "where": "between"
+    },
+    {
+      "changed": {
+        "special_address_table": [
+          0,
+          1124294656
+        ]
+      },
+      "flags": 7,
+      "request": "3f000000020000004e52513101000000000100002601000003000000000000000000104200000000000000420000000078563412f0debc9affddbb9977553311010000000000000080000000810000000100000000000000006003830000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "serial": 300,
+      "where": "wire"
+    },
+    {
+      "changed": {
+        "primary0": [
+          0,
+          1049256000
+        ],
+        "staging0": [
+          0,
+          1049268336
+        ],
+        "stats0": [
+          0,
+          1048973536
+        ]
+      },
+      "flags": 7,
+      "request": "3f000000010000004e4353320200000050000000010000002a010000ffddbb997755331178563412f0debc9a100000000100000000060000000000000000000000000000000000000000000000000000",
+      "serial": 304,
+      "where": "wire"
+    },
+    {
+      "changed": {
+        "primary1": [
+          0,
+          1049262168
+        ],
+        "staging1": [
+          0,
+          1049269872
+        ],
+        "stats1": [
+          0,
+          1048974560
+        ]
+      },
+      "flags": 7,
+      "request": "3f000000010000004e4353320200000050000000010000002b010000ffddbb997755331178563412f0debc9a120000000100000000040000000000000000000000000000000000000000000000000000",
+      "serial": 305,
+      "where": "wire"
+    },
+    {
+      "changed": {
+        "indication_regs": [
+          0,
+          536911936
+        ]
+      },
+      "flags": 7,
+      "request": "3f000000010000004e43533202000000500000000100000032010000ffddbb997755331178563412f0debc9a180000000000000040a00020000000000000000000000000000000000000000000000000",
+      "serial": 312,
+      "where": "wire"
+    },
+    {
+      "changed": {
+        "indication_ring": [
+          0,
+          1048797248
+        ]
+      },
+      "flags": 7,
+      "request": "3f000000010000004e43533202000000500000000100000033010000ffddbb997755331178563412f0debc9a180000000100000000060000000000000000000000000000000000000000000000000000",
+      "serial": 313,
+      "where": "wire"
+    },
+    {
+      "changed": {
+        "indication_ack": [
+          0,
+          536911952
+        ]
+      },
+      "flags": 7,
+      "request": "3f000000010000004e43533202000000500000000100000034010000ffddbb997755331178563412f0debc9a130000001300000050a00020000000000000000000000000000000000000000000000000",
+      "serial": 314,
+      "where": "wire"
+    }
+  ],
+  "constructor": "5f7703a3fd9280ede210f3676b11560e05ff4c8dc7f69b52d9c31c65f5421f6b",
+  "drain": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "handoff": {
+    "msdu0": {
+      "native_bus": 511897664,
+      "radio_offset": 869792,
+      "radio_readback": 511897664,
+      "registers": [
+        511897664,
+        8448,
+        255,
+        0
+      ],
+      "retained_host_dma": 2197860352,
+      "size": 256
+    },
+    "msdu1": {
+      "native_bus": 511901760,
+      "radio_offset": 869808,
+      "radio_readback": 511901760,
+      "registers": [
+        511901760,
+        8704,
+        511,
+        0
+      ],
+      "retained_host_dma": 2208710656,
+      "size": 512
+    },
+    "msdu2": {
+      "native_bus": 511909952,
+      "radio_offset": 869824,
+      "radio_readback": 511909952,
+      "registers": [
+        511909952,
+        9216,
+        1023,
+        0
+      ],
+      "retained_host_dma": 2208727040,
+      "size": 1024
+    },
+    "rro-ind": {
+      "native_bus": 511926336,
+      "radio_offset": 41024,
+      "radio_readback": 511926336,
+      "registers": [
+        511926336,
+        1536,
+        1535,
+        0
+      ],
+      "retained_host_dma": 2208694272,
+      "size": 1536
+    },
+    "rro0": {
+      "native_bus": 511799328,
+      "radio_offset": 869760,
+      "radio_readback": 511799328,
+      "registers": [
+        511799328,
+        9728,
+        1535,
+        0
+      ],
+      "retained_host_dma": 2197979136,
+      "size": 1536
+    },
+    "rro2": {
+      "native_bus": 511938624,
+      "radio_offset": 886112,
+      "radio_readback": 511938624,
+      "registers": [
+        511938624,
+        9216,
+        1023,
+        0
+      ],
+      "retained_host_dma": 2198011904,
+      "size": 1024
+    },
+    "tx0": {
+      "native_bus": 511955040,
+      "radio_offset": 885840,
+      "radio_readback": 511955040,
+      "registers": [
+        511955040,
+        1024,
+        0,
+        0
+      ],
+      "retained_host_dma": 2198077440,
+      "size": 1024
+    },
+    "tx1": {
+      "native_bus": 511823936,
+      "radio_offset": 869408,
+      "radio_readback": 511823936,
+      "registers": [
+        511823936,
+        512,
+        0,
+        0
+      ],
+      "retained_host_dma": 2208825344,
+      "size": 512
+    }
+  },
+  "hardware": false,
+  "matched_replies": 339,
+  "observer": "28e2f3d962b822340330a977654db72048fcc7806322b1b6d1b42b614b3e4790",
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "pin": {
+    "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+    "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+    "loader": "bf700bcb07f9d4646439cef5aa1cf38c9a8fc01bb3eaca98a2f06ce83dde2231",
+    "lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+    "pair": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+    "predecessor": "f2225f0dfcd6369f5b4e732742897db7d0cad497e55c7ee66d1d8a7d6bc2e446",
+    "published_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6",
+    "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+  },
+  "prior_joint": "36ba984d0120d04f992dce1842f95eac10c8b3fb743e36b64aa8245b42dc7ad7",
+  "wire339": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5",
+  "wire_table_offsets": {
+    "descriptor_pool": 11492,
+    "host_rx0_cache": 18192,
+    "host_rx1_cache": 18188,
+    "indication_ack": 17936,
+    "indication_regs": 10908,
+    "indication_ring": 10912,
+    "primary0": 10920,
+    "primary1": 8008,
+    "recycle_list": 17972,
+    "source_pool": 14700,
+    "special_address_table": 17804,
+    "staging0": 17824,
+    "staging1": 17812,
+    "stats0": 7940,
+    "stats1": 7960,
+    "stats_other": 7944
+  }
+}

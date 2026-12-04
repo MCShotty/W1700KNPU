@@ -1,0 +1,3949 @@
+{
+  "flows": [
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        984,
+        816
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          984
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          816
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 37,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "first",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "complete",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": "0314fee5115b60ffea1c4c962976ee1de89b55bb7162e70b065155d29bbd7238",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            816,
+            952,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "queued-short",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "down",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": "ba19f30212d738cd110addf0cbd64fc31228af889670274cd193720754eff22e",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            816,
+            984,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "missing-posted",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        38,
+        39
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          31
+        ]
+      ],
+      "marker": 0,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        984,
+        816
+      ],
+      "staging_indices": [
+        17,
+        19
+      ]
+    },
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        1200,
+        600
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          1200
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          600
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 37,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "first",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "complete",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": "0314fee5115b60ffea1c4c962976ee1de89b55bb7162e70b065155d29bbd7238",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            600,
+            1168,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "queued-short",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "down",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": "ba19f30212d738cd110addf0cbd64fc31228af889670274cd193720754eff22e",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            600,
+            1200,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "missing-posted",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        38,
+        39
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          31
+        ]
+      ],
+      "marker": 0,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        1200,
+        600
+      ],
+      "staging_indices": [
+        17,
+        19
+      ]
+    },
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        984,
+        816
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          984
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          816
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 37,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "first",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "complete",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": "97690264d5bf269419f9035f8400d134da4b1179f60dc06bcdb2f25f69d8b5c1",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            816,
+            952,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "queued-short",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "down",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": "50bcb16743b519dae4b64492e8937faa807b95e1549d349b7b712142d9c53160",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            816,
+            984,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "missing-posted",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        38,
+        39
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          31
+        ]
+      ],
+      "marker": 1,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        984,
+        816
+      ],
+      "staging_indices": [
+        17,
+        19
+      ]
+    },
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        1200,
+        600
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          1200
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          600
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 37,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "first",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "complete",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": "97690264d5bf269419f9035f8400d134da4b1179f60dc06bcdb2f25f69d8b5c1",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            600,
+            1168,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "queued-short",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "down",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": "50bcb16743b519dae4b64492e8937faa807b95e1549d349b7b712142d9c53160",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            600,
+            1200,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 37,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "missing-posted",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        38,
+        39
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          31
+        ]
+      ],
+      "marker": 1,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        1200,
+        600
+      ],
+      "staging_indices": [
+        17,
+        19
+      ]
+    },
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        984,
+        816
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          984
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          816
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 511,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "first",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "complete",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": "0314fee5115b60ffea1c4c962976ee1de89b55bb7162e70b065155d29bbd7238",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            816,
+            952,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "queued-short",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "down",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": "ba19f30212d738cd110addf0cbd64fc31228af889670274cd193720754eff22e",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            816,
+            984,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "missing-posted",
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        0,
+        1
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          1535
+        ]
+      ],
+      "marker": 0,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "pages": [
+            "18eed58935907a1e4eb85a8115daff156b764869e2c76ab81b0cb7f750d3f7ff",
+            "0639d3ffde44f56544a7b3c20f0c7b033853607a549c357cb651d176ec5ddb39"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        984,
+        816
+      ],
+      "staging_indices": [
+        127,
+        1
+      ]
+    },
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        1200,
+        600
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          1200
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          600
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 511,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "first",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "complete",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": "0314fee5115b60ffea1c4c962976ee1de89b55bb7162e70b065155d29bbd7238",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            600,
+            1168,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "queued-short",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "down",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": "ba19f30212d738cd110addf0cbd64fc31228af889670274cd193720754eff22e",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            600,
+            1200,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 0,
+          "mode": "missing-posted",
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        0,
+        1
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          1535
+        ]
+      ],
+      "marker": 0,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "pages": [
+            "6e06825753702ffefebb54a04d23102b603d9a8a692f2f4242e3084a276331cd",
+            "637e2bfd443367f5b2ec5151d889cc3c21005e1d94501540b223d639ed521d1e"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        1200,
+        600
+      ],
+      "staging_indices": [
+        127,
+        1
+      ]
+    },
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        984,
+        816
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          984
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          816
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 511,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "first",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "complete",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": "97690264d5bf269419f9035f8400d134da4b1179f60dc06bcdb2f25f69d8b5c1",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            816,
+            952,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "queued-short",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "down",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": "50bcb16743b519dae4b64492e8937faa807b95e1549d349b7b712142d9c53160",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            816,
+            984,
+            984,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            816,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "missing-posted",
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            984,
+            816
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        0,
+        1
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          1535
+        ]
+      ],
+      "marker": 1,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "7291131fc6fea2b60c2fad17d26eb8bf4c0843fb47c0c80b02b7950be192b04b",
+            "fe2cf12062e9647d8bc23388203c18d58f9fd2306f96fc0ac8e5e9ae8b0a12da"
+          ],
+          "pages": [
+            "c4c9fe49ff0e646947670d57f4928f11d8ce8897fbd98b1d9edc1154890f4bf1",
+            "eb07d1c391caf37f7479700b5ae8917029dfee936d8533178759a86d7c03764e"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        984,
+        816
+      ],
+      "staging_indices": [
+        127,
+        1
+      ]
+    },
+    {
+      "cache_service": [
+        2269118848
+      ],
+      "copies": [
+        1200,
+        600
+      ],
+      "early_wait": true,
+      "enqueue_args": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          1200
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          600
+        ]
+      ],
+      "first_second_unowned": true,
+      "forced_ready": false,
+      "head": 511,
+      "host": [
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "first",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "pull",
+            "pull-return",
+            "mt76_rx",
+            "mt76_rx_poll_complete",
+            "mt76_rx_complete",
+            "mt76_rx_convert",
+            "ieee80211_rx_list"
+          ],
+          "frontier": "ieee80211_rx_list",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "complete",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": "97690264d5bf269419f9035f8400d134da4b1179f60dc06bcdb2f25f69d8b5c1",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "skb_pull",
+            "ieee80211_rx_list"
+          ],
+          "skb": [
+            1768,
+            600,
+            1168,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256800,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            1,
+            2412,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "queued-short",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": true,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "sync0",
+            "build",
+            "sync1",
+            "frag",
+            "kernel-frag",
+            "frag-return",
+            "consumer",
+            "mt7996_queue_rx_skb",
+            "mt7996_mac_fill_rx",
+            "sk_skb_reason_drop"
+          ],
+          "frontier": "sk_skb_reason_drop",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "down",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": "50bcb16743b519dae4b64492e8937faa807b95e1549d349b7b712142d9c53160",
+          "physical": false,
+          "services": [
+            "__dma_sync_single_for_cpu",
+            "napi_build_skb",
+            "__dma_sync_single_for_cpu",
+            "skb_add_rx_frag_netmem",
+            "regmap_write",
+            "sk_skb_reason_drop"
+          ],
+          "skb": [
+            1800,
+            600,
+            1200,
+            1200,
+            1800,
+            18446743525044256768,
+            18446743525044256768,
+            1,
+            18446744068357882432,
+            128,
+            600,
+            0,
+            0,
+            0,
+            4816,
+            18446743525044293760,
+            18446744068357881856,
+            18446744068357882432
+          ],
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "completed": false,
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "events": [
+            "mt76_npu_rx_poll",
+            "mt76_npu_io_admit",
+            "owner0",
+            "dmb",
+            "info0",
+            "owner1",
+            "dmb",
+            "info1",
+            "mt76_npu_fill_rx_queue"
+          ],
+          "frontier": "mt76_npu_fill_rx_queue",
+          "head": 511,
+          "irq_injected": false,
+          "mac80211_acceptance": false,
+          "marker": 1,
+          "mode": "missing-posted",
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ],
+          "payload": null,
+          "physical": false,
+          "services": [],
+          "skb": null,
+          "split": [
+            1200,
+            600
+          ],
+          "trace": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ],
+      "host_indices": [
+        0,
+        1
+      ],
+      "indication_posts": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          1535
+        ]
+      ],
+      "marker": 1,
+      "native_initializer": {
+        "selectors": [
+          258,
+          260,
+          259,
+          261
+        ],
+        "stopped_before_checked_stats": true,
+        "stores": 2944
+      },
+      "physical": false,
+      "record_clear": [
+        "ffffffff0000000000a5a5a5",
+        "ffffffff0000000000a5a5a5"
+      ],
+      "record_writers": [
+        2214643968,
+        2214643968
+      ],
+      "sem": [
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ],
+        [
+          "request",
+          3,
+          24
+        ],
+        [
+          "grant",
+          3,
+          24
+        ],
+        [
+          "release",
+          3,
+          24
+        ]
+      ],
+      "snapshots": [
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "5efd637e2542c8c4720feca72fbe9e31fcb4eec5d0457a744a8b7fe904cfe593"
+          ],
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "9c9b3365a5704fb1bbd5dbac227ecc2e878dedce86338eca2ec1278e21ac1a9e"
+          ]
+        },
+        {
+          "descriptors": [
+            "707eb0af0420925dbc3c841dd3a91be262105033739e7c93341357e0f6b53584",
+            "9d7624bc48409738e56e3e4ec10acca950423b9d21d75ab45618ec5996396a45"
+          ],
+          "pages": [
+            "c4aa20ec54f9a66b5d80926d11d9ac5d223671894c47ef058e3ff658677b291d",
+            "372f2d5e2d1911d75b4f81b93ab6873a4600f754f3d0a92beb3e60bcede39ce8"
+          ]
+        }
+      ],
+      "source_returns": [
+        7,
+        13
+      ],
+      "split": [
+        1200,
+        600
+      ],
+      "staging_indices": [
+        127,
+        1
+      ]
+    }
+  ],
+  "linux": {
+    "fixture": "57e26b85362ede930d73d3b4aba2d2b3ba8b90c63928b7a4603c9097789f46f3",
+    "kernel": "ee174f4ed26826147661bf19eeaf3c7d239358e35f8d8bd4c335179ee546b482",
+    "kernel_functions": {
+      "skb_add_rx_frag_netmem": {
+        "bytes": 132,
+        "entry": 18446743800985673160,
+        "sha256": "573ac43dddc6c93af5f713eca46c685ce18a1a4a31f51f9a92f6cec52e892611"
+      },
+      "skb_pull": {
+        "bytes": 64,
+        "entry": 18446743800985665772,
+        "sha256": "a8fa79e3e90137d4550467bc34fd44f3a7a8255ba280b40ff5e8fca0ac92b8ef"
+      }
+    },
+    "layout": [
+      18446743523953737728,
+      18446744068340842496,
+      12,
+      64,
+      18446743525044256768,
+      18446743525044293760,
+      116,
+      208,
+      48,
+      224,
+      2696,
+      16,
+      112,
+      184,
+      188,
+      192,
+      200,
+      320
+    ],
+    "modules": {
+      "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+      "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+    },
+    "sg_fixture": "b701c210363ccdf6d9f617bd77c75460ffdf0d368b5c398b502a1fd77f96ff6d",
+    "skb_pull": "a8fa79e3e90137d4550467bc34fd44f3a7a8255ba280b40ff5e8fca0ac92b8ef"
+  },
+  "physical": false,
+  "source": {
+    "boot.py": "be50cc8b305cf8f26c4936a57e78e5ead49daeb53b93971f389af4efc66b6a1a",
+    "enqueue_compare.py": "c56b0ae959b59d2a657d9669a3daf59d43e086459c5b024b980cf5dcfecb7037",
+    "ingress_contract.py": "3e0a8143c16543588cd57597673ebc6fe57da7b7f9d8c1eec061a3c3b48d9647",
+    "ingress_inputs.py": "37607e8d0d287e3fe0a93bb9f4467b748036d5528d36361ecbe35960da32b066",
+    "pair.py": "a690a43644a0ac858fc619a0aa2c67de20b6d1041a8dff9f181d6274ba474fda",
+    "rx_native.py": "5d4f03943273e206183afcf0cb0bde90af6593f2f415719b0f520068a9e3b05f",
+    "sg_linux.py": "7eb386f233c4f764e1460ec4973fdf4f8a1d04d0e68eae7d5d85772cc9dcf8fd"
+  },
+  "stale": [
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 37,
+      "indication_cursor": 31,
+      "marker": 0,
+      "mode": "stale",
+      "physical": false,
+      "ports": [],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 17
+    },
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 37,
+      "indication_cursor": 32,
+      "marker": 0,
+      "mode": "address-stale",
+      "physical": false,
+      "ports": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          31
+        ]
+      ],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 17
+    },
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 37,
+      "indication_cursor": 31,
+      "marker": 1,
+      "mode": "stale",
+      "physical": false,
+      "ports": [],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 17
+    },
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 37,
+      "indication_cursor": 32,
+      "marker": 1,
+      "mode": "address-stale",
+      "physical": false,
+      "ports": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          31
+        ]
+      ],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 17
+    },
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 511,
+      "indication_cursor": 1535,
+      "marker": 0,
+      "mode": "stale",
+      "physical": false,
+      "ports": [],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 127
+    },
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 511,
+      "indication_cursor": 0,
+      "marker": 0,
+      "mode": "address-stale",
+      "physical": false,
+      "ports": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          1535
+        ]
+      ],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 127
+    },
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 511,
+      "indication_cursor": 1535,
+      "marker": 1,
+      "mode": "stale",
+      "physical": false,
+      "ports": [],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 127
+    },
+    {
+      "copies": 0,
+      "enqueues": 0,
+      "head": 511,
+      "indication_cursor": 0,
+      "marker": 1,
+      "mode": "address-stale",
+      "physical": false,
+      "ports": [
+        [
+          2214642848,
+          0,
+          68486144
+        ],
+        [
+          2214642912,
+          264,
+          1535
+        ]
+      ],
+      "record_writes": 0,
+      "source_returns": [],
+      "staging_cursor": 127
+    }
+  ],
+  "variants": [
+    "selected-tx7",
+    "source-ring",
+    "source-ring-and-enqueue"
+  ]
+}

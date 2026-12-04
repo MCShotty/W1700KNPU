@@ -1,0 +1,70 @@
+{
+  "cold-init-projection": {
+    "setup": {
+      "delivered_calls": [
+        {"api": 22, "selector": 0, "value": "0x97000000", "stored": "0x57000000", "exact_write_bytes": 4},
+        {"api": 1, "selector": 10, "value": 512, "callback_result": 1,
+         "descriptor_write_bytes": 8192, "descriptor_allocated_bytes": 8192}
+      ],
+      "firmware_ring_pointer": "0x57000000", "backing_bytes": 8192,
+      "ready": 1, "active_retained": 1, "stopped": null, "host_result": -110
+    },
+    "cold_slot": {
+      "index": 37, "id_address": "0x3e8adcba", "id_le": "2a00",
+      "packet_base": "0x01000000", "packet_stride": 256,
+      "slot_le": "802a0081000100070000000000000000"
+    }
+  },
+  "firmware-rx-delivery-projection": {
+    "rx_return": {
+      "lane": "RX0", "outcome": "delivered",
+      "stages": ["copy-complete", "extra-info", "fence", "owner", "fence", "producer", "source-id-return"]
+    }
+  },
+  "rx-id-misattributed-as-txfree": {
+    "rx_return": {"lane": "RX1", "outcome": "primary-busy-drop", "stages": ["source-id-return"]},
+    "completion": {"kind": "firmware-rx-source-return"}
+  },
+  "selected-tx1-pending-projection": {
+    "pending": {
+      "owner": {"run": "joint7-b/posted-projection", "idr": "0x100800", "token": 8192,
+                "lane": "TX1", "queue": "0x101000", "txwi": "0x102000",
+                "desc_dma": "0x57001000", "addr_word": "0x57002000"},
+      "idr_find": "0x102000", "token_count": 1, "txwi_addr_word": "0x57002000",
+      "arm_descriptor_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "rv_descriptor_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "head": 1, "tail": 0, "queued": 1, "producer": 1, "consumer": 0
+    },
+    "status_generation": 1,
+    "completion": null
+  },
+  "aba-old-allocation-projection": {
+    "pending": {
+      "owner": {"run": "aba-replay", "idr": "0x100800", "token": 8192,
+                "lane": "TX1", "queue": "0x101000", "txwi": "0x102000",
+                "desc_dma": "0x57001000", "addr_word": "0x57002000", "payload_dma": "0x257002000"},
+      "idr_find": "0x102000", "token_count": 1, "txwi_addr_word": "0x57002000",
+      "arm_descriptor_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "rv_descriptor_sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "head": 1, "tail": 0, "queued": 1, "producer": 1, "consumer": 0, "seq": 30
+    },
+    "history": {
+      "through": 30,
+      "rows": [
+        {"alloc_seq": 10, "post_seq": 12, "end_seq": 20,
+         "owner": {"run": "aba-replay", "idr": "0x100800", "token": 8192,
+                   "lane": "TX1", "queue": "0x101000", "txwi": "0x102000",
+                   "desc_dma": "0x57001000", "addr_word": "0x57002000", "payload_dma": "0x257002000"}},
+        {"alloc_seq": 22, "post_seq": 24, "end_seq": null,
+         "owner": {"run": "aba-replay", "idr": "0x100800", "token": 8192,
+                   "lane": "TX1", "queue": "0x101000", "txwi": "0x102000",
+                   "desc_dma": "0x57001000", "addr_word": "0x57002000", "payload_dma": "0x257002000"}}
+      ]
+    },
+    "origin": {"alloc_seq": 10,
+               "owner": {"run": "aba-replay", "idr": "0x100800", "token": 8192,
+                         "lane": "TX1", "queue": "0x101000", "txwi": "0x102000",
+                         "desc_dma": "0x57001000", "addr_word": "0x57002000", "payload_dma": "0x257002000"}},
+    "completion": null
+  }
+}

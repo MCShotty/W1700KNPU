@@ -1,0 +1,360 @@
+{
+  "endpoint": "https://api.openai.com/v1/responses",
+  "installable": false,
+  "model": "gpt-6.2-sol",
+  "physical": false,
+  "reasoning_effort": "max",
+  "roles": [
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 3,
+          "incomplete_at_cap": 1,
+          "output_cap": 26000,
+          "receipt_sha256": "f8591ff97bc3665cb5a8fd856a37137e0ecd2ecea18b8b6249083e168d78db56",
+          "rounds": 3,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "fc1eea5cffb6059cf3bafd0ae930e018d16b152d2bfedd8969319c95c3d262b9",
+          "rounds": 5,
+          "status": "submitted",
+          "wave": "b"
+        }
+      ],
+      "files": {
+        "owner_artifacts.py": "3b93b10ba93a26cf97b273cf5fa315cef0ca736f781341accba66395e0246240",
+        "test_owner_artifacts.py": "cf1a3d98968a204e030993a3314ce54dcfbd6f33e6d9953c367dcac2aa073db8"
+      },
+      "role": "01-live-owner",
+      "selected_wave": "b"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 1,
+          "output_cap": 26000,
+          "receipt_sha256": "4c43217347fb242444ab7ed8cd537e1f7ff0c524a19390b205431e738c2b24df",
+          "rounds": 5,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 6,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "7ae2f26183725ab8227c0fc4958e76769025d5e538c3fabcd353c2d2905dbc4e",
+          "rounds": 6,
+          "status": "submitted",
+          "wave": "b"
+        }
+      ],
+      "files": {
+        "register_binding.py": "12b0042d2f1d9e00b8d5beb6d1f976a09c6bc4164b390da260b5ef10dcd14ff3",
+        "test_register_binding.py": "eedf3ab026964fae87fbeaecba80552fe63a337ad41a38f9d28d1ec67a7dd945"
+      },
+      "role": "02-register-binding",
+      "selected_wave": "b"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 4,
+          "incomplete_at_cap": 0,
+          "output_cap": 26000,
+          "receipt_sha256": "6d5f7c7876240740bce08b282ab39abb88eec9424d4a204a5b4cf7bf27b111e4",
+          "rounds": 4,
+          "status": "submitted",
+          "wave": "a"
+        }
+      ],
+      "files": {
+        "README.md": "22594edbdef300817cd467114b404c37aaa80f2420cc5ce8483cdcae2d245824",
+        "rv32_indication.c": "fb2ad5e9333ed7ca1aad8c190a1b43db05af32549cae45b6db94ee3270dd9f25",
+        "rv32_indication.h": "7f33589fe3b5914798e4a618755e1b1b3b459179ff9d243ed292e22d67ba8183",
+        "test_rv32_indication.py": "1edb06e14d3d68bc4d058b57b36d33aecd48d5c1f9b84037b4af3c8899237302"
+      },
+      "role": "03-indication-ingress",
+      "selected_wave": "a"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 4,
+          "incomplete_at_cap": 0,
+          "output_cap": 26000,
+          "receipt_sha256": "c82e571f17230d921a7bd0e4885da06d4e155e41eafecbf95aa3bd377bdd92dc",
+          "rounds": 4,
+          "status": "submitted",
+          "wave": "a"
+        }
+      ],
+      "files": {
+        "README.md": "297f5fb2b651422df3a94dd16f0db461af020ac42d810d73330449c6454a9f87",
+        "rx_aggregate.c": "612142a363098a79059dd812ccccff2326ebcba3f58dba3c71e0a9b79d0010db",
+        "rx_aggregate.h": "836b087397f63b02cfc13959878cee77136c43d7c5c66071f5af0b7b24892f19",
+        "test_rx_aggregate.c": "11083add5a3d037cd904901d67dab47cc04e7929597b4816ac762115aa038eb3"
+      },
+      "role": "04-radio-assembly",
+      "selected_wave": "a"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 1,
+          "output_cap": 26000,
+          "receipt_sha256": "f00fd7d325866eccefb0cb72bf1ac0633ca90c120ba63d91451bdd9779b42337",
+          "rounds": 5,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "a11b062a4aed7d0ef76c3b34c4908bce9a5f1e44ae8c2caedcbe5ef8e8f79262",
+          "rounds": 5,
+          "status": "submitted",
+          "wave": "b"
+        }
+      ],
+      "files": {
+        "staging_worker.c": "b9bcc5d73b3da2837575e0666c8414dd6a52c2642eb1ed2e90cb644781a563ef",
+        "staging_worker_test.c": "72ceb26ca7e5ab6b7aa912a5d6d12df32ab449bcace4dd63fa4a7d5c18a83952"
+      },
+      "role": "05-staging-worker",
+      "selected_wave": "b"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 3,
+          "incomplete_at_cap": 1,
+          "output_cap": 26000,
+          "receipt_sha256": "6b6fea6d556b08603a4f2544f329903a5758b20ba8b9384f3d7e66cb0d1e5885",
+          "rounds": 3,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "8891296fed44f266fcd9c4a93399ffbfd4bada43850bdaf2fba7d7d297e7b3f7",
+          "rounds": 5,
+          "status": "submitted",
+          "wave": "b"
+        }
+      ],
+      "files": {
+        "primary_rx.c": "e19af899ccb34d2f1c09a0c15c28cfd306f54eaa286b11a8562eca19d2f585e4",
+        "test_primary_rx.py": "4032390da04c4f5d5de5e6951e65f1f82859549d0b281a66634b1b3c712d32ae"
+      },
+      "role": "06-primary-worker",
+      "selected_wave": "b"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 4,
+          "incomplete_at_cap": 1,
+          "output_cap": 26000,
+          "receipt_sha256": "b1dd12fdccb5b25a6c63982676080c14748ff0cdd7e2f0dbee003a41d0ae07ac",
+          "rounds": 4,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "b6f3dd086b4795a540a06f013897d8b376eddbf1d8cf91028841afba3994bf55",
+          "rounds": 5,
+          "status": "failed",
+          "wave": "b"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 7,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "d2c20abf20fc0e293be4a70a170481a3a204b33b7caeac753ef1b8c2cfd272de",
+          "rounds": 7,
+          "status": "submitted",
+          "wave": "c"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 20,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "d9c82237de31982da9a524a652b9265651303c64569abd10d0e653fb1c0ba7c5",
+          "rounds": 20,
+          "status": "submitted",
+          "wave": "d"
+        }
+      ],
+      "files": {
+        "TX7_RX_WRITER.md": "287834676f0b25ea58782d54b2a059a10ecb1a9211a43df162a278e14a992232",
+        "check_tx7_rx_writer.py": "35b7ef76492e4787bcc80126d5a58eb913ffdd66aabe2ff794e3dacdf6e2470f",
+        "test_tx7_rx_writer.py": "5667e2ecffbe6580581775a526cf40c016ff0b5532eeb6eab183189f92779f2e",
+        "tx7_rx_writer.c": "57a86e2ad157016173da8c928453963fc26635754968731c621298953baf90f2"
+      },
+      "role": "07-descriptor-writer",
+      "selected_wave": "d"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 4,
+          "incomplete_at_cap": 0,
+          "output_cap": 26000,
+          "receipt_sha256": "388a9ce0c415b18be03adeb01198505645cc7179fb958b55a619511a04b3acfd",
+          "rounds": 4,
+          "status": "submitted",
+          "wave": "a"
+        }
+      ],
+      "files": {
+        "README.md": "9605b01857617aec18c1aff1968456677ff3c41acc090a45a17d9ceca65a0006",
+        "gdma_retirement.py": "24cb4a5359dd574045230e63e842afec18f70c55a01cdb58ffbc874c767e1a1f",
+        "test_gdma_retirement.py": "41db0e5ce2e97f6c885003bf8e64e7af273892aeefed7ad5b68bcd816bf57375"
+      },
+      "role": "08-gdma-retirement",
+      "selected_wave": "a"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 0,
+          "output_cap": 26000,
+          "receipt_sha256": "05a1017461a2957c0c8752ef0df706781f9aebd10f93ae8ad899074f2219c185",
+          "rounds": 5,
+          "status": "submitted",
+          "wave": "a"
+        }
+      ],
+      "files": {
+        "README.md": "4713abf3d17c882b273768bc6087a5431920f07b5aa2160c85bb5e4520fc584b",
+        "rx_provision.c": "26cae80def4f72ee20a3337fb4461cd7c1e6c907000216e3c0ebda9e3bf18c85",
+        "rx_provision.h": "0b39b3bd3ed4486e783f781f1c67b694bbe8c302d253b89ac7fd2840813c364c",
+        "test_rx_provision.c": "5605c533a6b30cba34807c955d161637f0501c3b618ca262a7a75307e54fd1f8"
+      },
+      "role": "09-fifo-provisioning",
+      "selected_wave": "a"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": true,
+          "confirmed_responses": 4,
+          "incomplete_at_cap": 0,
+          "output_cap": 26000,
+          "receipt_sha256": "fe59509453525e68ef5d50d82758709c006961d4771b9c0e5b712355324d4b9e",
+          "rounds": 5,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 7,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "9484447d5235e1f934f55b1027a9fec953a4765b3f798c12e751730f5409f140",
+          "rounds": 7,
+          "status": "submitted",
+          "wave": "c"
+        }
+      ],
+      "files": {
+        "TXFREE_PROVENANCE.md": "72db080643562f9669c8569d5066cbb4b87e72a74d2379541cf18381cdc0036d",
+        "test_txfree_provenance.py": "fce63135888bb3b0cb97239e71d19f3ec340fa5c33157b5148c2e85dd180f914",
+        "txfree_fixtures.json": "f6f43a66d7ccd82810319bc70a4228e033b11730fcd0c9807b7f7ad9ddde2f2c",
+        "txfree_provenance.py": "01b285297f9451fa358c3f5cfbf1e0e6330ae716d4ded2e592579aa7bfad43a0"
+      },
+      "role": "10-txfree-generation",
+      "selected_wave": "c"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 1,
+          "output_cap": 26000,
+          "receipt_sha256": "9c62d4e152114ab703630adb41a48e63594d4709cd1c03c394e5ef9563465209",
+          "rounds": 5,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "8e71f521607097626983dc4abf1733de3bba4071a0f6e72f3cf1e2693fd5dbfa",
+          "rounds": 5,
+          "status": "submitted",
+          "wave": "b"
+        }
+      ],
+      "files": {
+        "qualify_many.py": "399e31b6a7eb82d267b08a4a33bbeb70f8e3a8a75b04984d4282132d1415c469",
+        "test_many_qualify.py": "c09d65c42251799a1598bad2d43bf742df9e84c68284d04e1a73ee6d5644ddf5"
+      },
+      "role": "11-seven-fragment-linux",
+      "selected_wave": "b"
+    },
+    {
+      "attempts": [
+        {
+          "client_timeout": false,
+          "confirmed_responses": 3,
+          "incomplete_at_cap": 1,
+          "output_cap": 26000,
+          "receipt_sha256": "e22d09627025e1bcd904663039e3059160abbc31370db70690bc5e0835552887",
+          "rounds": 3,
+          "status": "failed",
+          "wave": "a"
+        },
+        {
+          "client_timeout": false,
+          "confirmed_responses": 5,
+          "incomplete_at_cap": 0,
+          "output_cap": 52000,
+          "receipt_sha256": "e1a57ee271c1d7e6b53db0a5664ebc5ce8a901d5d9160576a1a899f1ffcf555c",
+          "rounds": 5,
+          "status": "submitted",
+          "wave": "b"
+        }
+      ],
+      "files": {
+        "export_rx_raw.py": "590b5457d5cd8294a2920824b93c616376eedcbd16b9950f8d583489891e041c",
+        "test_export_rx_raw.py": "026c4bd19a1456555b3094f61f27a8e946171b49451b42f19bb28a1366a69494"
+      },
+      "role": "12-loader-bundle",
+      "selected_wave": "b"
+    }
+  ]
+}

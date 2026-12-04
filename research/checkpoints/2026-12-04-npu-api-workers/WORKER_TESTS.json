@@ -1,0 +1,67 @@
+{
+  "hardware": false,
+  "roles": {
+    "01-live-owner": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": 7
+    },
+    "02-register-binding": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": 11
+    },
+    "03-indication-ingress": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": 5
+    },
+    "04-radio-assembly": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": null
+    },
+    "05-staging-worker": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": null
+    },
+    "06-primary-worker": {
+      "passed": true,
+      "scope": "selected native primary differential",
+      "unittests": null
+    },
+    "07-descriptor-writer": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": 7
+    },
+    "08-gdma-retirement": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": 18
+    },
+    "09-fifo-provisioning": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": null
+    },
+    "10-txfree-generation": {
+      "passed": true,
+      "scope": "isolated source suite",
+      "unittests": 16
+    },
+    "11-seven-fragment-linux": {
+      "passed": true,
+      "scope": "selected native 20-vector matrix",
+      "unittests": 5
+    },
+    "12-loader-bundle": {
+      "passed": true,
+      "scope": "actual loader export, verify and negative controls",
+      "unittests": 6
+    }
+  },
+  "roster": "05eb24648b79b80026e102d9f039113cdfc38dcd38197c1c085a9a9cf9e65d07",
+  "runner": "1c9abf0b3fe6eb00c1aee94d7a362656fce623248fdb0e2253df4bf1940f2cea"
+}

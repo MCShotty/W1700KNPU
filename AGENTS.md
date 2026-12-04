@@ -26,6 +26,12 @@ qualifies the independent C scheduler as experimental. Do not label that
 pair production-selected or equate a staging-FIFO source return, an index
 pulse, or a driver handoff with a physical IRQ, real client or TXFREE.
 
+The [ingress and worker qualification](research/checkpoints/2026-12-04-npu-api-workers/REPORT.md)
+binds the radio ACK/index separately from the still-unproven host IRQ.
+Two-to-seven-fragment Linux tests cover both loader outputs. The C reader
+and aggregator currently overlap in block-credit ownership; do not link
+them together unchanged. Preserve the selected lock and pending TX owners.
+
 ## Predecessor TX6p5
 
 Use `r38728-merged-3e2654d3e6-tx6p5`, source lock `87bbd340`, Linux

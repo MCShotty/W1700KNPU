@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Native RX Ingress, Loader And Seven-Fragment Handoff
+
+The [358-byte C enqueue and experimental pair](../research/checkpoints/2026-12-04-rx-staging-ingress/REPORT.md)
+matched 6,400 FIFO cases and passed the checked C loader and parked
+eight-hart reset. The production lock continues to reject this separate
+pair. A fresh selected common owner matched all 339 startup messages;
+the radio ACK and consumer pointer bindings are separate from host RX IRQ.
+The [12 completed workers](../research/checkpoints/2026-12-04-npu-api-workers/REPORT.md)
+delivered pinned source and tests. Selected and experimental images agreed
+on all 20 complete nonlinear RX trials, 330 retention controls and 20 stale
+generation controls per image. Actual kernel skb_copy_bits reproduced
+1,768 Ethernet bytes. Native source projections covered the five-record
+block boundary; the descriptor writer matched all defined fields but
+not all reserved bits. No selection change, physical IRQ, resource drain,
+TXFREE, client traffic, current full FIT or board access.
+
 ## 2026-12-04 - Reconstructed RX Scheduler And Host Packet Handoff
 
 [Implementation, actual C loader, cold reset, native RX callers and radio](../research/checkpoints/2026-12-04-rx-delivery/REPORT.md).

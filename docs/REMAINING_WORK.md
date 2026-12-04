@@ -1,5 +1,23 @@
 # Remaining W1700K Work
 
+## After Native Multi-Fragment RX
+
+The [ingress pair](../research/checkpoints/2026-12-04-rx-staging-ingress/REPORT.md)
+and [twelve worker results](../research/checkpoints/2026-12-04-npu-api-workers/REPORT.md)
+qualify the staging enqueue and two-to-seven-fragment Linux path offline.
+Selected TX7 remains unchanged. Resume here:
+
+1. Give exactly one component ownership of descriptor-block credits and
+   link traversal before composing the C reader and aggregation worker.
+   Preserve the ordering of ticket invalidation, per-four ACK, terminal
+   partial credit and residual ACK; compare against native multi-ticket runs.
+2. Trace the device-side event that sets host RX IRQ status. Selected setup
+   installs radio ACK/index addresses; writes to those addresses or a host
+   producer index do not demonstrate a host interrupt.
+3. Keep pending TX mappings owned until independent generation-matched DMA
+   and TXFREE evidence exists. Device-origin READY, real-client delivery
+   and a full current FIT remain open. Keep the board disconnected.
+
 ## After The RX Scheduler And Delivery Run
 
 Selected TX7 is unchanged. The [independent scheduler/loader checkpoint](../research/checkpoints/2026-12-04-rx-delivery/REPORT.md)

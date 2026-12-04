@@ -1,0 +1,33 @@
+{
+  "caller": "synthetic index step",
+  "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "defined_pairs": 21,
+  "functions": {
+    "publication": {
+      "bytes": 16,
+      "differing_offsets": [],
+      "fixture": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "selected": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "start": 2214936620
+    },
+    "writer": {
+      "bytes": 272,
+      "differing_offsets": [],
+      "fixture": "b6d435b4e9ff3f65b91be74741b589952d483789f82f2b33dbc77a7be60f5449",
+      "selected": "b6d435b4e9ff3f65b91be74741b589952d483789f82f2b33dbc77a7be60f5449",
+      "start": 2214655272
+    }
+  },
+  "gdma": "synthetic boundary",
+  "held_pairs": 3,
+  "installed": false,
+  "native_selected_writer": true,
+  "physical": false,
+  "published_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6",
+  "raw_equal_pairs": 7,
+  "source": {
+    "check_tx7_rx_writer.py": "35b7ef76492e4787bcc80126d5a58eb913ffdd66aabe2ff794e3dacdf6e2470f",
+    "tx7_rx_writer.c": "57a86e2ad157016173da8c928453963fc26635754968731c621298953baf90f2",
+    "writer_qualify.py": "1904bda2c2866bff9ef83d921ba2eb878d6af61992f521dc576647a5a6b78c53"
+  }
+}

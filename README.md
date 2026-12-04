@@ -20,6 +20,11 @@ adds a loader-qualified, eight-hart-tested **experimental** C scheduler.
 Both it and TX7 pass real RV-produced packet bytes into the r7 radio and
 up to the mac80211 call. The shipping pair and its source lock are unchanged.
 
+The [native RX ingress and worker checkpoint](research/checkpoints/2026-12-04-npu-api-workers/REPORT.md)
+adds the C staging dispatcher, matched loader export and two-to-seven-fragment
+Linux tests. Both images delivered identical Ethernet bytes up to mac80211;
+the 12 workers' source and verification results are pinned separately.
+
 ## Predecessor: tx6p5
 
 **r38728-merged-3e2654d3e6-tx6p5**, Linux **6.18.64**, mt76 **r7**.
