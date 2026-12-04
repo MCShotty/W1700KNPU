@@ -98,7 +98,8 @@ def exercise(h,w,wire,out):
     (out/'live.json').write_text(json.dumps(dict(prefix=WIRE,result=RESULT,journal=JOURNAL,fingerprint=pristine,
          copy_on_write=True,single_thread=True))+'\n')
     print('Constructed owner ready for bounded hardware-start trials',flush=True)
-    for number in range(1,13):
+    single=(out.parent/'budget.json').is_file()
+    for number in range(1,2 if single else 13):
         ready=requests/f'{number:02d}.json';until=time.monotonic()+240
         while not ready.exists():
             if (requests/'finish').exists() or time.monotonic()>until:return

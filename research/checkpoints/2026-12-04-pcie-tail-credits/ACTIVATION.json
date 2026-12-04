@@ -1,0 +1,365 @@
+{
+  "code": "49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4",
+  "data": "e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13",
+  "executable_regions": 25,
+  "hook_targets": {
+    "arm": [],
+    "poll": [],
+    "prepare": [],
+    "reclaimable": [],
+    "record_drain": [],
+    "refreshed": [],
+    "release": [],
+    "workers_parked": []
+  },
+  "irq_window": 2214884574,
+  "literal_pointers": {
+    "arm": {
+      "code": 0,
+      "data": 0
+    },
+    "poll": {
+      "code": 0,
+      "data": 0
+    },
+    "prepare": {
+      "code": 0,
+      "data": 0
+    },
+    "reclaimable": {
+      "code": 0,
+      "data": 0
+    },
+    "record_drain": {
+      "code": 0,
+      "data": 0
+    },
+    "refreshed": {
+      "code": 0,
+      "data": 0
+    },
+    "release": {
+      "code": 0,
+      "data": 0
+    },
+    "workers_parked": {
+      "code": 0,
+      "data": 0
+    }
+  },
+  "manifest": "c624bd8660f06d0f79aea38aebcd7aca5df01421059e732798b743f6bd7bc2c8",
+  "physical_drain_observed": false,
+  "resolved": {
+    "arm": [],
+    "poll": [
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214856186,
+        "symbol": [
+          "npu_admission_idle"
+        ]
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875144,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875380,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875616,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875852,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214876104,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214876372,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214876740,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214877108,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214877416,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214877716,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878016,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878284,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878544,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878804,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879064,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879324,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879592,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879860,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214880128,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214880392,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "cold-rings:.cold_ring",
+        "site": 2214883456,
+        "symbol": [
+          "w1700k_cold_ring_gate"
+        ]
+      }
+    ],
+    "prepare": [],
+    "reclaimable": [
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214855484,
+        "symbol": [
+          "npu_barrier_prepare"
+        ]
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214855528,
+        "symbol": [
+          "npu_barrier_release"
+        ]
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214856304,
+        "symbol": [
+          "npu_admission_retire_irq"
+        ]
+      }
+    ],
+    "record_drain": [],
+    "refreshed": [
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214856244,
+        "symbol": [
+          "npu_admission_idle"
+        ]
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875184,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875428,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875664,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214875900,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214876144,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214876512,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214876880,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214877188,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214877496,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214877796,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878056,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878324,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878584,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214878844,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879104,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879364,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879632,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214879900,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214880168,
+        "symbol": []
+      },
+      {
+        "op": "jalr",
+        "section": "base:.text",
+        "site": 2214880432,
+        "symbol": []
+      }
+    ],
+    "release": [],
+    "workers_parked": []
+  },
+  "stock_prefix_bytes": 122336,
+  "symbols": {
+    "arm": 2214855628,
+    "poll": 2214854834,
+    "prepare": 2214855468,
+    "reclaimable": 2214855244,
+    "record_drain": 2214855074,
+    "refreshed": 2214855566,
+    "release": 2214855512,
+    "workers_parked": 2214854928
+  },
+  "unresolved_indirect_edges_excluded": true
+}

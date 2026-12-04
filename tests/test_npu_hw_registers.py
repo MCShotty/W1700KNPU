@@ -20,6 +20,9 @@ PAGES=(0x1ec03000,0x1ec0c000,0x0c200000,0x1fc08000,0x1fc48000)
 class Sample(C.Structure):
     _fields_=[('count',C.c_uint64),('first',C.c_uint32),('last',C.c_uint32)]
 
+class Site(C.Structure):
+    _fields_=[('hits',C.c_uint64),('pc',C.c_uint32),('hook',C.c_size_t)]
+
 
 class Watch(C.Structure):
     _fields_=[('hooks',C.c_size_t*2),('values',(Sample*2)*4),('digest',C.c_uint64),('bad',C.c_uint32),('width',C.c_uint32)]
@@ -51,6 +54,19 @@ class DeviceRegistersTests(unittest.TestCase):
         cls.dll=C.CDLL(str(so))
         for name,kind in [('map_devices',Dev),('unmap_devices',Dev),('start_register_watch',Watch),('end_register_watch',Watch)]:
             fn=getattr(cls.dll,name);fn.argtypes=[C.c_void_p,C.POINTER(kind)];fn.restype=C.c_int
+        for fn in (cls.dll.watch_entry,cls.dll.unwatch_entry):
+            fn.argtypes=[C.c_void_p,C.POINTER(Site)];fn.restype=C.c_int
+
+    def test_native_entry_counter_cannot_complete_a_guest_computation(self):
+        vm=uc.Uc(uc.UC_ARCH_RISCV,uc.UC_MODE_RISCV32);vm.mem_map(0x1000,4096,5)
+        vm.mem_write(0x1000,struct.pack('<II',0x00150513,0x00250513))
+        s=Site(0,0x1004,0);self.assertEqual(self.dll.watch_entry(vm._uch,C.byref(s)),0)
+        self.assertNotEqual(self.dll.watch_entry(vm._uch,C.byref(s)),0)
+        for i in range(4):
+            vm.emu_start(0x1000,0x1008,count=2)
+            self.assertEqual((s.hits,vm.reg_read(rv.UC_RISCV_REG_A0)),(i+1,3*(i+1)))
+        self.assertEqual(self.dll.unwatch_entry(vm._uch,C.byref(s)),0)
+        vm.emu_start(0x1000,0x1008,count=2);self.assertEqual((s.hits,vm.reg_read(rv.UC_RISCV_REG_A0)),(4,15))
 
     def sample(self,mmio,mode=3,pc=0x1008,address=0x1fc08030):
         vm=uc.Uc(uc.UC_ARCH_RISCV,uc.UC_MODE_RISCV32);vm.mem_map(0x1000,4096,5)

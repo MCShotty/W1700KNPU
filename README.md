@@ -2,6 +2,20 @@
 
 ## Current Source: OpenWrt r38728
 
+**r38728-merged-3e2654d3e6-tx6p3**, Linux **6.18.64**, mt76 package **r5**.
+The [RRO credit fix](research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md)
+keeps Linux from overwriting firmware-owned receive credits with indices
+for different descriptors. In the selected radio module test, r4 changed
+the first credit from 1,535 to 1; r5 kept 1,535 without allocating a
+shadow page. The two host receive pollers remain enabled. The r5 module
+and APK were rebuilt identically, and the complete source export verified.
+The NPU firmware is unchanged. In the [paired predecessor replay](research/checkpoints/2026-12-04-pcie-tail-credits/COMPOSITE.json),
+all 38 hardware-setup commands completed and Linux posted its first
+96-byte TX1 frame. Token 8192 remained pending after STOP; no device
+consumption, TXFREE, new full image or hardware boot is qualified.
+
+## Predecessor: tx6p2
+
 **r38728-merged-3e2654d3e6-tx6p2**, Linux **6.18.64**, mt76 core **r4**.
 The [FWDL retirement check](research/checkpoints/2026-12-04-fwdl-retirement/REPORT.md)
 keeps normal MT7996 download cleanup within the observed consumer prefix.

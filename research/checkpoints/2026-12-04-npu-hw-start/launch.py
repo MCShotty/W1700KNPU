@@ -18,10 +18,14 @@ FROZEN='047deeb72b919ebb491d79b3d95a14cd5f71da532094a730c9574d628464219d'
 EVID='44f550ab86fa7f677ed26b473fb6ed388e6c35b745408996ce775041091a928f'
 
 
-def launch(out):
+def launch(out,extended=False):
     prev.space();need(sha(PRE/'EVIDENCE.json')==EVID and sha(BASE/'inputs.json')==FROZEN,'Wrong predecessor')
     pins=json.loads((BASE/'inputs.json').read_bytes());out.mkdir();proof=out/'proof';proof.mkdir()
     (out/'trials').mkdir();files=out/'inputs';files.mkdir();binds=[]
+    limit=3600 if extended else 1500
+    if extended:
+        (out/'budget.json').write_text(json.dumps(dict(seconds=limit,trials=1,profile='packet-scan',cpu_percent=100,
+            memory=192<<20,swap=0,reason='Measured incremental INODE publication on a single owner'))+'\n')
     for name in ('live.py','launch.py','fast_publish.c'):
         src=HERE/name;pin=sha(src);pins[str(src.relative_to(ROOT))]=pin
         (files/pin).write_bytes(src.read_bytes());(files/pin).chmod(0o444)
@@ -40,7 +44,7 @@ def launch(out):
     orig=s/'dec03-e5a5-audit/selected-world/current-pair-a/originals'
     py=':'.join(str(ROOT/p) for p in ('tools','tests','tests/npu','.local/npu-reset/python-lib'))
     proc=subprocess.run(['systemd-run','--user','--wait','--service-type=exec','--unit=w1700k-tx4-joint-hw-'+out.name,
-        '-p','Nice=19','-p','CPUQuota=100%','-p','MemoryMax=192M','-p','MemorySwapMax=0','-p','RuntimeMaxSec=1500',
+        '-p','Nice=19','-p','CPUQuota=100%','-p','MemoryMax=192M','-p','MemorySwapMax=0','-p','RuntimeMaxSec='+str(limit),
         '-p','UMask=0077','-p','StandardOutput=file:'+str(out/'run.log'),'-p','StandardError=inherit',
         '--working-directory='+str(ROOT),'--setenv=WSL_DISTRO_NAME','--setenv=WSL_INTEROP',
         '--setenv=PATH=/usr/bin:/bin:/mnt/c/Windows/System32/WindowsPowerShell/v1.0',
@@ -54,14 +58,18 @@ def launch(out):
 
 
 def submit(out,number,profile):
+    if (out/'budget.json').exists():need(number==1 and profile=='packet-scan','Single measured-scan trial only')
     need(1<=number<=12,'Trial outside range');d=out/'trials'/f'{number:02d}';d.mkdir()
     for name,src in [('stages.py',HERE/'stages.py'),('radio.o',AREA/'build/radio.o'),('layout.json',AREA/'build/layout.json')]:
         b=src.read_bytes();(d/name).write_bytes(b);(d/name).chmod(0o444)
     extra={}
-    if profile in ('traffic','packet'):
+    if profile in ('traffic','packet','packet-scan'):
         for name in ('cold_scope.py','fast_regs.c','pci_window.py'):
             p=d/name;p.write_bytes((HERE/name).read_bytes());p.chmod(0o444);extra[name]=sha(p)
-    if profile=='packet':
+    if profile=='packet-scan':
+        for name in ('scan.so','scan-build.json'):
+            p=d/name;p.write_bytes((AREA/'build'/name).read_bytes());p.chmod(0o444);extra[name]=sha(p)
+    if profile in ('packet','packet-scan'):
         for name in ('packet_lane.py','kernel.elf','packet.elf','packet-layout.json'):
             src=HERE/name if name.endswith('.py') else AREA/'build'/name
             p=d/name;p.write_bytes(src.read_bytes());p.chmod(0o444);extra[name]=sha(p)
@@ -71,11 +79,15 @@ def submit(out,number,profile):
     print('Published local trial',number,profile,pins['stages.py'])
 
 
-def retry(out,number,case):
+def retry(out,number,case,guard=False):
     need(1<=number<=12 and 2<=case<=8,'Invalid packet retry')
-    d=out/'trials'/f'{number:02d}';need(json.loads((d/'profile.json').read_bytes())['profile']=='packet','Not a packet trial')
+    d=out/'trials'/f'{number:02d}';need(json.loads((d/'profile.json').read_bytes())['profile'] in ('packet','packet-scan'),'Not a packet trial')
     src=d/f'packet-{case:02d}.py'
-    with src.open('xb') as f:f.write((HERE/'packet_lane.py').read_bytes())
+    data=(HERE/'packet_lane.py').read_bytes()
+    if guard:
+        token=b'R5_TRIAL = False\n';need(data.count(token)==1,'Missing r5 inspection switch')
+        data=data.replace(token,b'R5_TRIAL = True\n')
+    with src.open('xb') as f:f.write(data)
     src.chmod(0o444);m=src.with_suffix('.part')
     with m.open('x') as f:f.write(json.dumps(sha(src))+'\n')
     m.rename(src.with_suffix('.json'))
@@ -84,10 +96,14 @@ def retry(out,number,case):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('run','submit','retry','finish'));p.add_argument('label')
     p.add_argument('--case',type=int)
-    p.add_argument('--number',type=int);p.add_argument('--profile',choices=('queues','start','traffic','packet'),default='start');a=p.parse_args()
+    p.add_argument('--single-extended',action='store_true')
+    p.add_argument('--check-r5',action='store_true')
+    p.add_argument('--number',type=int);p.add_argument('--profile',choices=('queues','start','traffic','packet','packet-scan'),default='start');a=p.parse_args()
     need(re.fullmatch('[a-z][a-z0-9-]{0,16}',a.label) and AREA.resolve()==AREA,'Invalid destination')
     os.umask(0o077);out=AREA/a.label
-    if a.action=='run':launch(out)
+    need(not a.single_extended or a.action=='run','The budget is selected only at launch')
+    need(not a.check_r5 or a.action=='retry','The r5 comparison is an independently pinned hardware branch')
+    if a.action=='run':launch(out,a.single_extended)
     elif a.action=='submit':submit(out,a.number,a.profile)
-    elif a.action=='retry':retry(out,a.number,a.case)
+    elif a.action=='retry':retry(out,a.number,a.case,a.check_r5)
     else:(out/'trials/finish').touch(exist_ok=False)

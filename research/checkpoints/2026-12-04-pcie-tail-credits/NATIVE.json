@@ -1,0 +1,249 @@
+{
+  "acknowledgements": 336,
+  "checked_pair_store_component": "630631379abd7f87efccad46f6c6fbdc7674ba71efc451015397c9551ab03a8d",
+  "crosscheck": null,
+  "current_radio_ready": false,
+  "frozen_extra": {
+    "cold_scope.py": "d811e7607882d735b3579697ad1e2f3b9da8e6654dec69604deb6fad648d7e58",
+    "fast_regs.c": "d4665de0d1931d74d6d9d33359e2f5132a81fe9eb0663632718c1135c9870bc6",
+    "kernel.elf": "33c842f2f2cfd43264625e6665e08339aa7ce5f2498e846b67e2887282f38745",
+    "packet-layout.json": "639ed53a0cbbdccbdf5f1a5dcde1fec5f38ce0c0ecb089aa581b8494897c5484",
+    "packet.elf": "54cbae0ff68d66ba08c7fa6b6d4200bbd3b737524983b3499d0cc5446578364d",
+    "packet_lane.py": "82461fbcb7ed9097a3833f3a22058356d0cf7917077d04f6d9292932fd3ca7fb",
+    "pci_window.py": "afec114b8900cbdd65c683a6308e16527d7e742733ce5fb4add0b845bed1b5b8"
+  },
+  "full_fit": false,
+  "hardware": null,
+  "hardware_test": false,
+  "label": "tail-a",
+  "limited_refill": null,
+  "mode": "packet",
+  "packet": null,
+  "physical_drain": false,
+  "prefix334": "812efa26cb5983dba0217b16e2177c79c625ab5dab426206b5daf0219b81826b",
+  "refill": null,
+  "service_stop": {
+    "ActiveState": "failed",
+    "ExecMainCode": "2",
+    "ExecMainStatus": "15",
+    "MemoryPeak": "200630272",
+    "MemorySwapPeak": "0",
+    "Result": "timeout",
+    "RuntimeMaxUSec": "25min"
+  },
+  "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "tail": {
+    "334": {
+      "acknowledged": true,
+      "checkpoints": 7,
+      "credits": [],
+      "elapsed_ms": 66585,
+      "full_check_entries": 14,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reader_entries": 293972,
+      "scan": null
+    },
+    "335": {
+      "acknowledged": true,
+      "checkpoints": 19,
+      "credits": [
+        {
+          "linked_store": 2215552926,
+          "mmio_pc": 2215552858,
+          "old": 0,
+          "readback": true,
+          "register": 869768,
+          "stock_pc": 2214640152,
+          "value": 1535
+        }
+      ],
+      "elapsed_ms": 183553,
+      "full_check_entries": 40,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      "reader_entries": 839934,
+      "scan": null
+    },
+    "336": {
+      "acknowledged": true,
+      "checkpoints": 19,
+      "credits": [
+        {
+          "linked_store": 2215553640,
+          "mmio_pc": 2215553572,
+          "old": 0,
+          "readback": true,
+          "register": 886120,
+          "stock_pc": 2214640176,
+          "value": 1023
+        }
+      ],
+      "elapsed_ms": 183118,
+      "full_check_entries": 41,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          1,
+          3,
+          3,
+          4,
+          4,
+          15
+        ]
+      },
+      "reader_entries": 860933,
+      "scan": null
+    },
+    "337": {
+      "acknowledged": false,
+      "checkpoints": 34,
+      "credits": [
+        {
+          "linked_store": 2215550788,
+          "mmio_pc": 2215550720,
+          "old": 0,
+          "readback": true,
+          "register": 869800,
+          "stock_pc": 2214640046,
+          "value": 255
+        },
+        {
+          "linked_store": 2215551150,
+          "mmio_pc": 2215551082,
+          "old": 0,
+          "readback": true,
+          "register": 869816,
+          "stock_pc": 2214640064,
+          "value": 511
+        },
+        {
+          "linked_store": 2215551508,
+          "mmio_pc": 2215551440,
+          "old": 0,
+          "readback": true,
+          "register": 869832,
+          "stock_pc": 2214640082,
+          "value": 1023
+        },
+        {
+          "linked_store": 2215551862,
+          "mmio_pc": 2215551794,
+          "old": 0,
+          "readback": true,
+          "register": 41032,
+          "stock_pc": 2214640106,
+          "value": 1535
+        },
+        {
+          "linked_store": 2215552216,
+          "mmio_pc": 2215552148,
+          "old": 511,
+          "readback": true,
+          "register": 869784,
+          "stock_pc": 2214640128,
+          "value": 511
+        }
+      ],
+      "elapsed_ms": 340184,
+      "full_check_entries": 76,
+      "guest_return": false,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          2,
+          7,
+          7,
+          9,
+          9,
+          511
+        ]
+      },
+      "reader_entries": 1580909,
+      "scan": null
+    }
+  },
+  "trial": 1,
+  "wire_sha256": "52bc6825cfce97332f656658e0ac9d4710fcb468cbbc60bd9b2c30f9182c3c9d"
+}

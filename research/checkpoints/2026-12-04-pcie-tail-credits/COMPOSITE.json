@@ -1,0 +1,543 @@
+{
+  "acknowledgements": 339,
+  "checked_pair_store_component": "630631379abd7f87efccad46f6c6fbdc7674ba71efc451015397c9551ab03a8d",
+  "corrected_rro": {
+    "bar_writes": 0,
+    "credits": [
+      1535,
+      1023,
+      255,
+      511,
+      1023,
+      1535
+    ],
+    "entry_hash": "1aa4744c5c05b6a38bb433f0eb23f2f4009ba9a49f56f434ca3d653824dadeca",
+    "full_new_radio_boot": false,
+    "generic_refills": 0,
+    "module": "8e50cc97accbfe3d17f866b3f1dc7c2c6c6b96e7189f564924460d8a18a4b67f",
+    "napi_masks_unchanged": true,
+    "native_irq_checks": 1,
+    "queue_ids": [
+      8,
+      10,
+      11,
+      12,
+      13,
+      17
+    ],
+    "rc": 0
+  },
+  "crosscheck": {
+    "native_wire_rows": 336,
+    "same_completed_read_counts": [
+      334,
+      335,
+      336
+    ],
+    "same_native_register_events": 7
+  },
+  "current_radio_ready": false,
+  "frozen_extra": {
+    "cold_scope.py": "0c3fedd4d644da174891a23f7a43a21f7a526b001cff1f62df1af90e53c35c08",
+    "fast_regs.c": "d4665de0d1931d74d6d9d33359e2f5132a81fe9eb0663632718c1135c9870bc6",
+    "kernel.elf": "33c842f2f2cfd43264625e6665e08339aa7ce5f2498e846b67e2887282f38745",
+    "packet-layout.json": "639ed53a0cbbdccbdf5f1a5dcde1fec5f38ce0c0ecb089aa581b8494897c5484",
+    "packet.elf": "54cbae0ff68d66ba08c7fa6b6d4200bbd3b737524983b3499d0cc5446578364d",
+    "packet_lane.py": "d3cfb0bb280adaa4aed777617972f58746f3117dee1df1ff8ddb7dfb66e29669",
+    "pci_window.py": "afec114b8900cbdd65c683a6308e16527d7e742733ce5fb4add0b845bed1b5b8",
+    "scan-build.json": "0efd63d31f7aaf851ca1ee83e757012b9c2ae26f3d004b0c85a910f4768c092c",
+    "scan.so": "de7b306038a035fc2bfa8f5e32a6d25fa4815b3836495780b5111256d68a56e1"
+  },
+  "full_fit": false,
+  "hardware": 0,
+  "hardware_test": false,
+  "label": "tail-c",
+  "limited_refill": {
+    "indices_after": [
+      511799328,
+      9728,
+      1,
+      0
+    ],
+    "indices_before": [
+      511799328,
+      9728,
+      1535,
+      0
+    ],
+    "linux_descriptors_changed": true,
+    "linux_pages": 1,
+    "linux_rx_tokens": 1,
+    "native_base": 511799328,
+    "native_descriptors_unchanged": true,
+    "native_table_sha256": "5e8eb756f5ea5ee6ca87a59fa250d0a5591b150da9940af6fe01d1dd4a68c4bb",
+    "next_qid": 10,
+    "physical": false,
+    "qid": 8,
+    "retained_dma": 2197979136,
+    "second_allocation_empty": true,
+    "tx_token_still_held": true,
+    "visible_index_store": 1
+  },
+  "mode": "packet-scan",
+  "packet": {
+    "actions": [
+      "mt76_dma_tx_queue_skb",
+      "mt76_npu_io_admit",
+      "mt7996_tx_prepare_skb",
+      "mt76_token_consume",
+      "mt76_npu_dma_add_buf",
+      "mt76_dma_kick_queue"
+    ],
+    "bytes": 96,
+    "completed": false,
+    "consumer": 0,
+    "coordinator_still_parked": true,
+    "ctrl": 25165977,
+    "descriptor_sha256": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+    "linux_token_count": 1,
+    "packet_sha256": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+    "physical_drains": 0,
+    "physical_tx": false,
+    "producer": 1,
+    "provider_index_register": 3199152,
+    "radio_commands": 0,
+    "streaming_maps": 2,
+    "synchronization": [
+      [
+        "__dma_sync_single_for_cpu",
+        2263089152,
+        76
+      ],
+      [
+        "__dma_sync_single_for_device",
+        2263089152,
+        76
+      ]
+    ],
+    "token": 8192,
+    "tree_nodes": 3,
+    "txfree": false,
+    "txwi_bytes": 76
+  },
+  "packet_child": {
+    "case": 3,
+    "programmed_parent": "33a7b51b199305af000511bbbe53a1a1d1400bba2bcae27335e2b058405865e5",
+    "source": "aa6b102f087e4a61dd327c820fd4dd5673d1fce2b92a577d77fae8583a69b4aa"
+  },
+  "physical_drain": false,
+  "prefix334": "812efa26cb5983dba0217b16e2177c79c625ab5dab426206b5daf0219b81826b",
+  "refill": {
+    "first_page_not_delivered": true,
+    "indices": [
+      511799328,
+      9728,
+      1535,
+      0
+    ],
+    "linux_dma": 2197979136,
+    "name": "rro0",
+    "q": 8,
+    "queued": 0,
+    "radio_desc": 511799328,
+    "requested": 2120
+  },
+  "service_stop": null,
+  "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "startup": {
+    "claimed": 1,
+    "duplicate_rc": -16,
+    "duplicate_wire": 0,
+    "irq_running": 1,
+    "irqs": [
+      70,
+      71
+    ],
+    "messages": 38,
+    "original_pci_unadvanced": true,
+    "prepared": 1,
+    "radio_commands": 0,
+    "rc": 0,
+    "requested": 3,
+    "worker_parked": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "stop_pending": {
+    "api": 24,
+    "barrier": {
+      "npu_barrier_arm": 0,
+      "npu_barrier_prepare": 0,
+      "npu_barrier_reclaimable": 0,
+      "npu_barrier_release": 0,
+      "npu_barrier_workers_parked": 1
+    },
+    "new_wire": 0,
+    "physical_drains": 0,
+    "rc": -22,
+    "retained": true,
+    "reused": false,
+    "selector": 4,
+    "token": 8192,
+    "txfree": false
+  },
+  "tail": {
+    "334": {
+      "acknowledged": true,
+      "checkpoints": 2,
+      "credits": [],
+      "elapsed_ms": 10504,
+      "full_check_entries": 14,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "reader_entries": 20998,
+      "scan": {
+        "attempted": 14,
+        "bad": 0,
+        "fallback": 0,
+        "misses": 0,
+        "native": 1,
+        "pending": 0,
+        "translated": 13,
+        "words": 272974
+      }
+    },
+    "335": {
+      "acknowledged": true,
+      "checkpoints": 2,
+      "credits": [
+        {
+          "linked_store": 2215552926,
+          "mmio_pc": 2215552858,
+          "old": 0,
+          "readback": true,
+          "register": 869768,
+          "stock_pc": 2214640152,
+          "value": 1535
+        }
+      ],
+      "elapsed_ms": 10214,
+      "full_check_entries": 40,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      "reader_entries": 21012,
+      "scan": {
+        "attempted": 40,
+        "bad": 0,
+        "fallback": 0,
+        "misses": 0,
+        "native": 1,
+        "pending": 0,
+        "translated": 39,
+        "words": 818922
+      }
+    },
+    "336": {
+      "acknowledged": true,
+      "checkpoints": 1,
+      "credits": [
+        {
+          "linked_store": 2215553640,
+          "mmio_pc": 2215553572,
+          "old": 0,
+          "readback": true,
+          "register": 886120,
+          "stock_pc": 2214640176,
+          "value": 1023
+        }
+      ],
+      "elapsed_ms": 9755,
+      "full_check_entries": 41,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          1,
+          3,
+          3,
+          4,
+          4,
+          15
+        ]
+      },
+      "reader_entries": 21013,
+      "scan": {
+        "attempted": 41,
+        "bad": 0,
+        "fallback": 0,
+        "misses": 0,
+        "native": 1,
+        "pending": 0,
+        "translated": 40,
+        "words": 839920
+      }
+    },
+    "337": {
+      "acknowledged": true,
+      "checkpoints": 2,
+      "credits": [
+        {
+          "linked_store": 2215550788,
+          "mmio_pc": 2215550720,
+          "old": 0,
+          "readback": true,
+          "register": 869800,
+          "stock_pc": 2214640046,
+          "value": 255
+        },
+        {
+          "linked_store": 2215551150,
+          "mmio_pc": 2215551082,
+          "old": 0,
+          "readback": true,
+          "register": 869816,
+          "stock_pc": 2214640064,
+          "value": 511
+        },
+        {
+          "linked_store": 2215551508,
+          "mmio_pc": 2215551440,
+          "old": 0,
+          "readback": true,
+          "register": 869832,
+          "stock_pc": 2214640082,
+          "value": 1023
+        },
+        {
+          "linked_store": 2215551862,
+          "mmio_pc": 2215551794,
+          "old": 0,
+          "readback": true,
+          "register": 41032,
+          "stock_pc": 2214640106,
+          "value": 1535
+        },
+        {
+          "linked_store": 2215552216,
+          "mmio_pc": 2215552148,
+          "old": 511,
+          "readback": true,
+          "register": 869784,
+          "stock_pc": 2214640128,
+          "value": 511
+        }
+      ],
+      "elapsed_ms": 11490,
+      "full_check_entries": 77,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          2,
+          7,
+          7,
+          9,
+          9,
+          511
+        ]
+      },
+      "reader_entries": 21025,
+      "scan": {
+        "attempted": 77,
+        "bad": 0,
+        "fallback": 0,
+        "misses": 0,
+        "native": 1,
+        "pending": 0,
+        "translated": 76,
+        "words": 1595848
+      }
+    },
+    "338": {
+      "acknowledged": true,
+      "checkpoints": 143,
+      "credits": [],
+      "elapsed_ms": 1429549,
+      "full_check_entries": 24752,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          826560073,
+          1,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1030,
+          1030,
+          1030
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          2,
+          7,
+          7,
+          9,
+          9,
+          511
+        ]
+      },
+      "reader_entries": 37500,
+      "scan": {
+        "attempted": 24752,
+        "bad": 0,
+        "fallback": 0,
+        "geometry": {
+          "native": 1,
+          "pending": 0,
+          "refused": 0,
+          "translated": 4154332
+        },
+        "misses": 0,
+        "native": 1,
+        "pending": 0,
+        "translated": 24751,
+        "words": 519721498
+      }
+    },
+    "339": {
+      "acknowledged": true,
+      "checkpoints": 3,
+      "credits": [],
+      "elapsed_ms": 22020,
+      "full_check_entries": 179,
+      "guest_return": true,
+      "owners": {
+        "npu_emulation_inode_state": [
+          826560073,
+          1,
+          0,
+          0,
+          1,
+          3,
+          3,
+          1036,
+          1036,
+          1036
+        ],
+        "npu_emulation_pcie_tail_state": [
+          827609155,
+          1,
+          0,
+          0,
+          2,
+          7,
+          7,
+          9,
+          9,
+          511
+        ]
+      },
+      "reader_entries": 21119,
+      "scan": {
+        "attempted": 179,
+        "bad": 0,
+        "fallback": 0,
+        "geometry": {
+          "native": 1,
+          "pending": 0,
+          "refused": 0,
+          "translated": 30350
+        },
+        "misses": 0,
+        "native": 1,
+        "pending": 0,
+        "translated": 178,
+        "words": 3737644
+      }
+    }
+  },
+  "trial": 1,
+  "wire_sha256": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+}

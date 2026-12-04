@@ -22,6 +22,19 @@ PAGE=4096
 class Sample(C.Structure):
     _fields_=[('count',C.c_uint64),('first',C.c_uint32),('last',C.c_uint32)]
 
+class Site(C.Structure):
+    _fields_=[('hits',C.c_uint64),('pc',C.c_uint32),('hook',C.c_size_t)]
+
+class Bounds(C.Structure):
+    _fields_=[(n,C.c_uint32) for n in ('event','check','packet','temp','skb','stack_lo','stack_hi')]
+
+class ScanStats(C.Structure):
+    _fields_=[(n,C.c_uint64) for n in ('attempted','native','translated','fallback','words','misses')]+[
+              ('bad',C.c_uint32),('pending',C.c_uint32)]
+
+class Geometry(C.Structure):
+    _fields_=[(n,C.c_uint64) for n in ('native','translated','refused')]+[(n,C.c_uint32) for n in ('pending','expected','sp','ra')]
+
 
 class Registers(C.Structure):
     _fields_=[('hooks',C.c_size_t*2),('values',(Sample*2)*4),('digest',C.c_uint64),('bad',C.c_uint32),('width',C.c_uint32)]
@@ -46,6 +59,8 @@ def registers(src,folder):
         fn.argtypes=[C.c_void_p,C.POINTER(Registers)];fn.restype=C.c_int
     for fn in (dll.map_devices,dll.unmap_devices):
         fn.argtypes=[C.c_void_p,C.POINTER(Device)];fn.restype=C.c_int
+    for fn in (dll.watch_entry,dll.unwatch_entry):
+        fn.argtypes=[C.c_void_p,C.POINTER(Site)];fn.restype=C.c_int
     return dll
 
 
@@ -79,7 +94,39 @@ class ColdScope:
         with p.open('rb') as fd:
             sym,=c.l.ELFFile(fd).get_section_by_name('.symtab').get_symbol_by_name('npu_emulation_desc10_state')
             self.done=sym['st_value']
+        groups={'cold-txdone':('npu_cold_txdone_memory_live','npu_emulation_desc10_read'),
+                'cold-pcie-tail':('npu_emulation_pcie_tail_state','npu_emulation_pcie_tail_callback',
+                                    'npu_emulation_pcie_tail_reserve','npu_emulation_pcie_tail_publish'),
+                'cold-inode':('npu_emulation_inode_state','npu_emulation_inode_callback',
+                              'npu_emulation_inode_reserve','npu_emulation_inode_publish')}
+        self.sites={};self.states={}
+        for component,names in groups.items():
+            entry=self.manifest['components'][component];path=Path(entry['path']);c.g.j.checked(path,entry['sha256'])
+            with path.open('rb') as fd:
+                tab=c.l.ELFFile(fd).get_section_by_name('.symtab')
+                for name in names:
+                    sym,=tab.get_symbol_by_name(name);a=sym['st_value']
+                    c.need(a and isinstance(sym['st_shndx'],int),'Unbound observation '+name)
+                    (self.states if name.endswith('_state') else self.sites)[name]=a
         self.tmp=tempfile.TemporaryDirectory();self.lib=registers(src,Path(self.tmp.name))
+        self.scan=None;self.math=False;self.extended=(s.out.parents[1]/'budget.json').is_file()
+        if s.profile=='packet-scan':
+            d=json.loads((src.parent/'scan-build.json').read_bytes());so=src.parent/'scan.so'
+            c.need(d['selected_desc10']==desc['sha256'] and sha256(so.read_bytes()).hexdigest()==d['library'] and
+                   d['body']=='8650df75aaae1dd54d4442f3ef2280b1d5e4b391e6da5944ab0c4135aa5c25e3' and
+                   self.done==0x840d8674 and self.sites['npu_emulation_desc10_read']==0x840d5124,
+                   'Translated loop does not match selected RV32 binary')
+            self.scan=C.CDLL(str(so))
+            self.scan.start_scan.argtypes=[C.c_void_p,C.POINTER(Bounds)];self.scan.start_scan.restype=C.c_void_p
+            self.scan.scan_stats.argtypes=[C.c_void_p,C.POINTER(ScanStats)];self.scan.scan_stats.restype=None
+            self.scan.end_scan.argtypes=[C.c_void_p,C.c_void_p];self.scan.end_scan.restype=C.c_int
+            if 'geometry' in d:
+                c.need(self.manifest['components']['base']['sha256']==d['base'] and
+                       d['source']['cold-tx-buffer.c']=='2657742489291bcc24f3434f7dfe3745b43fb7327b3679c9796767087914ba18',
+                       'Geometry predicate does not match selected base')
+                self.math=True
+                self.scan.watch_geometry.argtypes=[C.c_void_p,C.c_void_p];self.scan.watch_geometry.restype=C.c_int
+                self.scan.geometry_stats.argtypes=[C.c_void_p,C.POINTER(Geometry)];self.scan.geometry_stats.restype=None
         c.need(not self.mem.done_tracking and self.mem.hart==0 and
                self.u.reg_read(rr.UC_RISCV_REG_MHARTID)==0 and
                bytes(self.u.mem_read(0x84004212,6))==bytes.fromhex('732540f18280'),'Wrong native hart-ID instruction')
@@ -149,6 +196,20 @@ class ColdScope:
             # RAM placeholder after mapping the endpoint to the same page.
             spans.extend((p,p+4096,7) for p in pci.pages)
         changes=protections(list(u.mem_regions()),spans)
+        serial=self.s.wire.pos+1
+        def journal(which,row):
+            with (self.s.out/f'{which}-{serial}.jsonl').open('a') as fd:
+                fd.write(json.dumps(row,separators=(',',':'))+'\n')
+        traced={};acc=None;scanrow=None
+        def scans():
+            if not acc:return None
+            st=ScanStats();self.scan.scan_stats(acc,C.byref(st))
+            row={name:getattr(st,name) for name,_ in st._fields_}
+            if self.math and serial>=338:
+                g=Geometry();self.scan.geometry_stats(acc,C.byref(g));row['geometry']={n:getattr(g,n) for n in
+                        ('native','translated','refused','pending')}
+            c.need(not row['bad'] and row['words']==20998*row['translated'],'Translated loop disagrees: '+str(row))
+            return row
         direct=[];applied=[];mm=Counter();platform=Counter();fault=[];entries=[];gates=[];receivers=[];start=time.monotonic()
         def receiver(cpu,site,n,_):
             c.need(cpu.reg_read(rr.UC_RISCV_REG_A0)==ptr and cpu.reg_read(rr.UC_RISCV_REG_A1)==80 and
@@ -172,7 +233,10 @@ class ColdScope:
         txn.count=len(self.ports)
         original_handles=list(self.hooks.handles);self.hooks.suspend()
         try:
-            if pci:pci.attach(cmd)
+            if pci:
+                pci.attach(cmd)
+                pci.observe=lambda kind,addr,val,old:journal('pci',dict(kind=kind,addr=addr,value=val,before=old,
+                    pc=u.reg_read(rr.UC_RISCV_REG_PC),lease=m.get32(0x3e906104)))
             for a,n,old,new in changes:
                 u.mem_protect(a,n,new);applied.append((a,n,old))
             direct.append(u.hook_add(UC_HOOK_MEM_INVALID,bad))
@@ -195,6 +259,19 @@ class ColdScope:
                     direct.append(u.hook_add(UC_HOOK_CODE,model(name+'-'+hex(left),cb),begin=left,end=right))
             for site in (0x84004130,0x8400452a):
                 direct.append(u.hook_add(UC_HOOK_CODE,model('platform-'+hex(site),m.skip),begin=site,end=site))
+            if serial>=334:
+                for name,a in self.sites.items():
+                    site=Site(0,a,0)
+                    c.need(self.lib.watch_entry(u._uch,C.byref(site))==0,'Could not bind native counter '+name)
+                    traced[name]=site
+                if self.scan:
+                    ev=next(r for r in self.s.w.rows if r['name']=='txfree0')
+                    b=Bounds(c.g.alias(ev['dma']),c.g.alias(plan[2]),plan[4],m.get32(0x3e901bc0),m.get32(0x3e901b84),*stack[:2])
+                    c.need(ev['n']*ev['stride']>=8192 and ev['dma']==m.get32(self.done+64+116) and
+                           plan[2]==m.get32(self.done+64+76) and plan[4]==m.get32(self.done+64+84),
+                           'Not the retained TXDONE ring and boot plan')
+                    acc=self.scan.start_scan(u._uch,C.byref(b));c.need(acc,'Cannot attach checked RAM comparator')
+                    if self.math and serial>=338:c.need(self.scan.watch_geometry(u._uch,acc)==0,'Cannot bind geometry validator')
             u.ctl_flush_tb()
             if cmd==(0x1a,1,512):
                 prior=None;stalled=0;history=[];at=pc
@@ -210,6 +287,28 @@ class ColdScope:
                     c.need(prior is None or all(b>=a for a,b in zip(prior,progress)),'TXDONE state regressed')
                     stalled=stalled+1 if progress==prior else 0;prior=progress
                     c.need(stalled<3,'No native TXDONE progress: '+str(hist))
+            elif traced:
+                at=pc;last=None;stalls=0;owner_progress=None;owner_since=time.monotonic()
+                for _ in range(330 if self.extended and serial==338 else 80):
+                    u.emu_start(at,ra,timeout=10000000,count=0);at=u.reg_read(rr.UC_RISCV_REG_PC)
+                    hits={name:s.hits for name,s in traced.items()}
+                    owners={name:c.g.j.words(u,a,10) for name,a in self.states.items()}
+                    scanrow=scans()
+                    progress=(*hits.values(),*(v[8] for v in owners.values()),pci.reads if pci else 0,
+                              scanrow['translated'] if scanrow else 0)
+                    journal('tail',dict(pc=at,ms=round((time.monotonic()-start)*1000),hits=hits,owners=owners,
+                        pci_reads=pci.reads if pci else 0,stores=pci.writes if pci else [],at_irq_return=at==ra,
+                        callback=entries,gate=gates,receiver=receivers,scan=scanrow))
+                    c.need(not txn.bad and not fault,'Device error in native readback')
+                    if at==ra:break
+                    if self.extended and serial==338:
+                        # Reader activity alone must not authorize an extended
+                        # run that repeatedly scans without publishing an effect.
+                        cursor=tuple(owners['npu_emulation_inode_state'][7:9])
+                        if cursor!=owner_progress:owner_progress=cursor;owner_since=time.monotonic()
+                        c.need(time.monotonic()-owner_since<180,'No INODE effect progress for three minutes')
+                    stalls=stalls+1 if progress==last else 0;last=progress
+                    c.need(stalls<5,'No native reader, owner or endpoint progress')
             else:u.emu_start(pc,ra,timeout=120000000,count=0)
             final=u.reg_read(rr.UC_RISCV_REG_PC)
             c.need(final==ra and not txn.bad and u.reg_read(rr.UC_RISCV_REG_SP)==sp and u.reg_read(rr.UC_RISCV_REG_MSTATUS)==ms,
@@ -218,7 +317,10 @@ class ColdScope:
             print('Cold scoped stop',cmd,'PC',hex(u.reg_read(rr.UC_RISCV_REG_PC)),'fault',fault,flush=True)
             raise
         finally:
-            if pci:pci.detach()
+            if acc:c.need(self.scan.end_scan(u._uch,acc)==0,'Cannot detach checked RAM comparator')
+            for site in traced.values():
+                c.need(self.lib.unwatch_entry(u._uch,C.byref(site))==0,'Could not remove native counter')
+            if pci:pci.observe=None;pci.detach()
             if watching:
                 c.need(self.lib.unmap_devices(u._uch,C.byref(txn))==0,'Cannot restore modeled device pages')
                 for r in txn.ports[:txn.count]:
@@ -229,10 +331,12 @@ class ColdScope:
             u.ctl_flush_tb()
         self.verify_rom()
         response=c.g.words(bytes(u.mem_read(ptr,80)))
+        if scanrow:c.need(not scanrow['pending'] and scanrow['native']==1 and not scanrow['fallback'],
+                          'Unqualified translated sweep: '+str(scanrow))
         c.need(receivers==[self.receiver] and gates==[0x84100004] and (response[14] or entries==[target]),
                'Missing receiver, LIVE gate or callback: '+str((receivers,gates,entries)))
         self.stats.append(dict(command=list(cmd),entry=target,callback_entries=entries,gates=gates,
-             returned=int(u.reg_read(rr.UC_RISCV_REG_A0)),pci=pci.result(response[14]==0) if pci else None,
+             returned=int(u.reg_read(rr.UC_RISCV_REG_A0)),pci=pci.result(response[14]==0) if pci else None,scan=scanrow,
              ms=round((time.monotonic()-start)*1000),platform=dict(platform),
              csr=[[r.addr,j,v.count,v.first,v.last] for r in txn.ports[:txn.count] for j,v in enumerate(r.rw)
                   if r.addr>=0x1fc00000 and v.count],csr_digest=hex(txn.digest),

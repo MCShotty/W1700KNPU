@@ -1,0 +1,132 @@
+{
+  "changed_export_files": [
+    "package/kernel/mt76/Makefile",
+    "package/kernel/mt76/patches/905-w1700k-preserve-checked-rro-credits.patch",
+    "version"
+  ],
+  "export": {
+    "component_installs": 31,
+    "defconfig": "efa2d1f157f8c6eb1f79e8691d1339742747c8bb40979b11b44cfe3019b0b17a",
+    "feeds": 5,
+    "luci": {
+      "base": "a04e0786ce180ac13465015ab6e5a58b416bf4d3",
+      "checked_paths": 5,
+      "patched_tree": "91b6b066bfcd4cd80d12c0fbe5ee577f9764cec9"
+    },
+    "openwrt": {
+      "base": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+      "checked_paths": 119,
+      "patched_tree": "2d70c8c493c1f8d1d3ce007c1bc1316e3404ca7b"
+    }
+  },
+  "firmware_pair_unchanged": true,
+  "full_fit": false,
+  "module": {
+    "candidate_source": "f7f06bdafdf2629087981d4b918ae9cfed56147665a3485aa0721ae7dd140b9b",
+    "changed_objects": [
+      "mt7996/dma.o"
+    ],
+    "fields": {
+      "added": 26968,
+      "claimed": 45849,
+      "enabled": 26976,
+      "hold": 27244,
+      "irq": 26832,
+      "mode": 16128,
+      "npu": 26824,
+      "owned": 45850,
+      "prepared": 45848,
+      "v3": 1,
+      "v31": 2
+    },
+    "module": "8e50cc97accbfe3d17f866b3f1dc7c2c6c6b96e7189f564924460d8a18a4b67f",
+    "parent": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57",
+    "patch": "c3548686db68464bf8311677de17dd419adf66b37a6180ec2006ecc72abfbc09",
+    "repeat_identical": true,
+    "selected_source": "9bd05a4c0d6a1eadf0fa8250d24fd34752b036eec043aa317a64c6ac0d4fd7ad",
+    "unchanged_objects": 13
+  },
+  "packages": {
+    "candidate": {
+      "adjacent": {
+        "kmod-mt76-connac": {
+          "depends": [
+            "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+            "kmod-mac80211",
+            "kmod-mt76-core"
+          ],
+          "installed": "7556e38577ee63660f266674c3b3d6ecf090614bdf08ff22ce7f0251958460a0",
+          "module": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+          "sha256": "a3ad55b5846be0779fb73e8a02f0ab8bb6241f04cd3946114ab9940b18839cf1"
+        },
+        "kmod-mt76-core": {
+          "depends": [
+            "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+            "kmod-airoha-eth",
+            "kmod-mac80211"
+          ],
+          "installed": "963faf6ac3813bec41d6b331b04f1808f83f884f8c05c7fcdef66d753ace8ed6",
+          "module": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+          "sha256": "cc574f4076224e3330c73b33bef001794301eebc9ebb5d53e6bd7b053907dddf"
+        }
+      },
+      "depends": [
+        "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+        "kmod-hwmon-core",
+        "kmod-mac80211",
+        "kmod-mt76-connac",
+        "kmod-nf-flow"
+      ],
+      "installed": "8bab2902dc6d26af84c05e65a27e6e37c5aee2b917636988bcab4273cbe902d6",
+      "module": "8e50cc97accbfe3d17f866b3f1dc7c2c6c6b96e7189f564924460d8a18a4b67f",
+      "name": "kmod-mt7996e-6.18.64.2026.10.28~0936617d-r5.apk",
+      "sha256": "3a3c18863ee27515d9f8f3d5b19f3e339c0ab66e748e06103063c811170aaf10",
+      "version": "6.18.64.2026.10.28~0936617d-r5"
+    },
+    "full_fit": false,
+    "installed_on_device": false,
+    "parent": {
+      "adjacent": {
+        "kmod-mt76-connac": {
+          "depends": [
+            "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+            "kmod-mac80211",
+            "kmod-mt76-core"
+          ],
+          "installed": "7556e38577ee63660f266674c3b3d6ecf090614bdf08ff22ce7f0251958460a0",
+          "module": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+          "sha256": "60f51fde0657bfe74324403f23e6da358e8e6a8359ebd537fc71ca645225e386"
+        },
+        "kmod-mt76-core": {
+          "depends": [
+            "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+            "kmod-airoha-eth",
+            "kmod-mac80211"
+          ],
+          "installed": "963faf6ac3813bec41d6b331b04f1808f83f884f8c05c7fcdef66d753ace8ed6",
+          "module": "bf4234e280df22b7a7db0bd1e649dc4e19a0106aa76b431728051c464a963d89",
+          "sha256": "a7e437c5fe12a93eb6ff5fef8c18a8b432870de104e4a0dcda8accc93c278701"
+        }
+      },
+      "depends": [
+        "kernel=6.18.64~5885329a92085617fefd000dd7650e1e-r1",
+        "kmod-hwmon-core",
+        "kmod-mac80211",
+        "kmod-mt76-connac",
+        "kmod-nf-flow"
+      ],
+      "installed": "d9491b7eca8272b4ea9d171b96658e44d2f0f94e1a2263c2dd55f22b7c07bdd4",
+      "module": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57",
+      "name": "kmod-mt7996e-6.18.64.2026.10.28~0936617d-r4.apk",
+      "sha256": "1a4d8d201ae6df70db2e02061ca5556173ac3fe003dc412a364315c9549e046e",
+      "version": "6.18.64.2026.10.28~0936617d-r4"
+    },
+    "rebuild_equal": true,
+    "recipe_git_blob": "f579067003bde340027c119ca830072fc9c36d7f",
+    "recipe_sha256": "4da6bf80ac991dfd611023771dc1d7149718133b56325d29e53320871ee8096e",
+    "upgrade_order": "<"
+  },
+  "parent_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "physical": false,
+  "source_lock": "761a11a9ce8e4ed27de132169847d44bd588004c2b63c740d786ec7dae9fddba"
+}

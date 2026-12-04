@@ -1,0 +1,27 @@
+--- a/mt7996/dma.c
++++ b/mt7996/dma.c
+@@ -627,6 +627,24 @@ int mt7996_dma_rro_start(struct mt7996_dev *dev)
+ 	u32 irq_mask;
+ 	int ret;
+ 
++	if (is_mt7996(&dev->mt76) &&
++	    dev->mt76.hwrro_mode == MT76_HWRRO_V3 &&
++	    READ_ONCE(dev->mt76.npu_dma.hold)) {
++		/* The checked NPU supplies the six radio RRO descriptor bases
++		 * and initial CPU indices. Its two host RX NAPIs already exist;
++		 * a host refill here would credit unrelated shadow descriptors.
++		 */
++		if (mtk_wed_device_active(&dev->mt76.mmio.wed))
++			return -EBUSY;
++		if (!mt76_npu_device_active(&dev->mt76))
++			return -ENODEV;
++		ret = mt76_npu_io_admit(&dev->mt76);
++		if (ret)
++			return ret;
++		return dev->npu_rro_owned && dev->npu_txd_prepared &&
++		       dev->npu_txd_claimed ? 0 : -EAGAIN;
++	}
++
+ 	if (mtk_wed_device_active(&dev->mt76.mmio.wed)) {
+ 		irq_mask = dev->mt76.mmio.irqmask |
+ 			   MT_INT_TX_DONE_BAND2;

@@ -1,0 +1,33 @@
+{
+  "hardware_init_run": false,
+  "indices_after": [
+    511799328,
+    9728,
+    1,
+    0
+  ],
+  "indices_before": [
+    511799328,
+    9728,
+    1535,
+    0
+  ],
+  "isolated_linux_callee": true,
+  "linux_descriptors_changed": true,
+  "linux_pages": 1,
+  "linux_rx_tokens": 1,
+  "native_base": 511799328,
+  "native_descriptors_unchanged": true,
+  "native_table_is_unit_sentinel": true,
+  "native_table_sha256": "c06e3fe60aade4e8eab76268a87041890d587392c1f9d7d92f91394453db6983",
+  "next_qid": 10,
+  "physical": false,
+  "projected_credit": true,
+  "qid": 8,
+  "request_reply_prefix": 23,
+  "retained_dma": 2197979136,
+  "second_allocation_empty": true,
+  "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "tx_token_still_held": null,
+  "visible_index_store": 1
+}

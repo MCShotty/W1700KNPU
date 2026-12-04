@@ -1,0 +1,84 @@
+{
+  "bar_stores": [],
+  "cases": [
+    {
+      "case": "qualified",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 1,
+      "rc": 0
+    },
+    {
+      "case": "no-provider",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 0,
+      "rc": -19
+    },
+    {
+      "case": "no-rro",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 1,
+      "rc": -11
+    },
+    {
+      "case": "no-tx-preparation",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 1,
+      "rc": -11
+    },
+    {
+      "case": "no-tx-lease",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 1,
+      "rc": -11
+    },
+    {
+      "case": "irq-fault",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 1,
+      "rc": -5
+    },
+    {
+      "case": "closing",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 1,
+      "rc": -108
+    },
+    {
+      "case": "irq-not-running",
+      "credit": 1535,
+      "first_generic_qid": null,
+      "npu_irq_checks": 1,
+      "rc": -108
+    },
+    {
+      "case": "unmarked",
+      "credit": 1535,
+      "first_generic_qid": 8,
+      "npu_irq_checks": 0,
+      "rc": null
+    },
+    {
+      "case": "other-rro-mode",
+      "credit": 1535,
+      "first_generic_qid": 8,
+      "npu_irq_checks": 0,
+      "rc": null
+    }
+  ],
+  "hardware_init_run": false,
+  "host_npu_pollers_retained": 2,
+  "isolated_linux_callee": true,
+  "linux_shadow_pages": 0,
+  "original_pci_prefix": 23,
+  "physical": false,
+  "projected_lifecycle": true,
+  "radio": "8e50cc97accbfe3d17f866b3f1dc7c2c6c6b96e7189f564924460d8a18a4b67f",
+  "selection_tested": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee"
+}

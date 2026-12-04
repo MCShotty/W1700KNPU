@@ -16,11 +16,12 @@ class Endpoint:
         self.pages=sorted({a&~4095 for a in self.readable})
         self.writes=[];self.reads=0;self.mapped=[]
         self.declared=tuple(declared);self.shadow={}
+        self.observe=None;self.seen_after=set()
 
     def attach(self,cmd):
         ix={(0x10,0,0x200d4580):(0,), (0x12,0,0x200d8560):(1,),
             (0x1f,0,0):(2,3,4,5,6),(0x12,24,0):(),(0x17,24,0):()}[cmd]
-        self.expected=[(self.cells[i],COUNTS[i]-1) for i in ix];self.writes=[];self.reads=0
+        self.expected=[(self.cells[i],COUNTS[i]-1) for i in ix];self.writes=[];self.reads=0;self.seen_after.clear()
         regs=list(self.guest.mem_regions())
         occupied={p:mode for p in self.pages for a,z,mode in regs if a<=p<=z}
         if occupied:
@@ -38,7 +39,10 @@ class Endpoint:
         a=page+off
         if a not in self.readable or n!=4:raise ValueError('Unexpected PCI register read '+hex(a))
         self.reads+=1
-        return int.from_bytes(self.host.mem_read(a,4),'little')
+        v=int.from_bytes(self.host.mem_read(a,4),'little')
+        if self.observe and a not in self.seen_after and any(address==a for address,_,_ in self.writes):
+            self.observe('readback',a,v,None);self.seen_after.add(a)
+        return v
 
     def write(self,vm,off,n,value,page):
         a=page+off;i=len(self.writes)
@@ -46,6 +50,7 @@ class Endpoint:
             raise ValueError('Unexpected PCI credit store '+str((hex(a),n,value)))
         self.writes.append((a,value,int.from_bytes(self.host.mem_read(a,4),'little')))
         self.host.mem_write(a,struct.pack('<I',value))
+        if self.observe:self.observe('store',a,value,self.writes[-1][2])
 
     def detach(self):
         for p in reversed(self.mapped):

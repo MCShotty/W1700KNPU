@@ -1,6 +1,31 @@
 # Remaining W1700K Work
 
-## After Native TXDONE Setup
+## After The TX6p3 RRO Credit Fix
+
+Start at the [runtime credit and package receipts](../research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md).
+The seven original firmware credit stores and their readbacks are now
+accounted for. Do not use generic Linux refill on the checked V3 radio
+RRO rings: r4 writes an index for different descriptors. The r5 package
+fixes that path; the unmarked and non-V3 paths still enter ordinary refill.
+Track the independent NPU caller separately from the stopped radio PCI frame.
+The [joined receipt](../research/checkpoints/2026-12-04-pcie-tail-credits/COMPOSITE.json)
+now covers all 38 setup calls, both IRQs, duplicate init and real Linux
+publication of a synthetic TX1 frame. Resume from producer 1 / consumer 0,
+token 8192 still in the IDR. Trace the production caller for activation
+and generation-matched drain witnesses before enabling any worker.
+The [selected-image transfer inventory](../research/checkpoints/2026-12-04-pcie-tail-credits/ACTIVATION.json)
+finds the worker poll/refresh callers but no statically resolved producer
+for record-drain, prepare, release or arm. Check indirect/platform
+producers and the five independent device observations before wiring activation.
+STOP selector 4 / API 24 returned `-EINVAL` without transport; do not
+remap it to a different selector as a substitute for a safe stop.
+The r5 callee preserved all six indices on that owner, but a fresh
+complete r5 cohort is separate from the completed tx6p2 setup.
+Do not treat credit publication, IRQ registration or software STOP as
+packet consumption, TXFREE or physical DMA retirement. Positive current-radio
+readiness, a full tx6p3 FIT and real-client validation remain open.
+
+## Preceding Native TXDONE Setup
 
 Resume the [paired NPU hardware-start run](../research/checkpoints/2026-12-04-npu-hw-start/REPORT.md)
 at its recorded PCIe-tail boundary. Band 1 has a real TX1 owner and

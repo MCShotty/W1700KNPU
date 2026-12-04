@@ -4,6 +4,26 @@
 #include <unicorn/unicorn.h>
 
 struct sample { uint64_t count; uint32_t first, last; };
+
+/* Entry counters only. No guest state, register or instruction is changed. */
+struct site { uint64_t hits; uint32_t pc; uc_hook hook; };
+static void entry_hit(uc_engine *u,uint64_t pc,uint32_t n,void *opaque)
+{
+    struct site *s=opaque;
+    (void)u;(void)pc;(void)n;++s->hits;
+}
+int watch_entry(uc_engine *u,struct site *s)
+{
+    if(!s->pc || (s->pc&1) || s->hits || s->hook)return -1;
+    return uc_hook_add(u,&s->hook,UC_HOOK_CODE,entry_hit,s,s->pc,s->pc);
+}
+int unwatch_entry(uc_engine *u,struct site *s)
+{
+    if(!s->hook)return -1;
+    int r=uc_hook_del(u,s->hook);
+    if(!r)s->hook=0;
+    return r;
+}
 struct txn {
     uc_hook hooks[2];
     struct sample values[4][2];

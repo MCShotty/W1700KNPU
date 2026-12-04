@@ -1,6 +1,22 @@
 # W1700KNPU Workspace
 
-## Selected OpenWrt And TX6p2
+## Selected OpenWrt And TX6p3
+
+Use `r38728-merged-3e2654d3e6-tx6p3`, source lock `761a11a9`, Linux
+6.18.64 and mt76 package release r5. The [radio RRO credit checkpoint](research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md)
+distinguishes firmware-owned radio descriptors from Linux shadow queues.
+The checked V3 path no longer refills those six shadows or overwrites the
+NPU's initial credits. Its two host NPU receive pollers remain active.
+Use the r5 APK / export receipts for the new driver. The tx6p2 joined
+run completed all 38 setup commands with checked RAM comparisons,
+enabled both IRQs, and posted TX1 token 8192. Resume at the parked
+workers and generation-matched activation, not at hardware init.
+STOP rejected the request before transport and retained the packet.
+The r5 comparison on this owner covers its RRO-start callee only. Neither is a new
+full FIT, a device-origin radio-ready event, or permission to reuse DMA.
+Keep the board disconnected. Delegation instructions below still apply.
+
+## Predecessor TX6p2
 
 Use `r38728-merged-3e2654d3e6-tx6p2`, source lock `644bab4d`,
 Linux 6.18.64, core kmod r4. The [full RAM transfer](research/checkpoints/2026-12-04-wm-stream/REPORT.md)

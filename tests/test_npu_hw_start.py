@@ -96,6 +96,18 @@ class EndpointTests(unittest.TestCase):
             self.assertEqual(self.p.result(False)['stores'],[])
         finally:self.p.detach()
 
+    def test_witness_requires_actual_store_then_guest_readback(self):
+        addr=self.p.cells[0];self.p.attach((0x10,0,self.bar+0xd4580));events=[]
+        self.p.observe=lambda *event:events.append(event)
+        try:
+            self.rv.reg_write(rv.UC_RISCV_REG_A0,addr);self.rv.reg_write(rv.UC_RISCV_REG_A1,1535)
+            self.rv.emu_start(0x1000,0x1004,count=1);self.assertEqual(events,[])
+            self.rv.emu_start(0x1004,0x1008,count=1);self.assertEqual(events,[('store',addr,1535,0)])
+            self.host.mem_read(addr,4);self.assertEqual(len(events),1)
+            for _ in range(3):self.rv.emu_start(0x1000,0x1004,count=1)
+            self.assertEqual(events,[('store',addr,1535,0),('readback',addr,1535,None)])
+        finally:self.p.detach()
+
     def test_existing_mapping_is_not_replaced(self):
         page=self.p.pages[-1];self.rv.mem_map(page,4096,1);self.rv.mem_write(page,b'keep')
         with self.assertRaisesRegex(ValueError,'already mapped'):self.p.attach((0x17,24,0))

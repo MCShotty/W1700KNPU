@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p3 Preserves Firmware RRO Credits
+
+The [paired credit trace and Linux module comparison](../research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md)
+separate seven firmware credit writes from Linux shadow descriptors.
+Original RV32 execution read back every credit; the event index stayed
+at the 511 already posted by Linux. One normal Linux refill in the old
+radio module changed the first RRO index from 1,535 to 1. The r5 guard
+preserves the firmware credit without disabling either host RX poller.
+With checked RAM comparisons the joined tx6p2 run completed all 38
+setup requests, armed both IRQs and submitted a synthetic 96-byte TX1
+frame. Token 8192 remained in Linux after STOP rejected selector 4
+locally. On that same owner the exact r5 callee preserved all six
+indices; no physical consumption, drain or TXFREE was observed.
+The r5 module and unsigned APK rebuilt identically. Source lock
+`761a11a9`; unchanged NPU pair and kernel ABI. No full FIT or board boot.
+
 ## 2026-12-04 - TX6p2 NPU Hardware Start
 
 The [paired hardware-start caller](../research/checkpoints/2026-12-04-npu-hw-start/REPORT.md)

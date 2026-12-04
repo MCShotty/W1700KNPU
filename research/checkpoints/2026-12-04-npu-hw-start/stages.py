@@ -53,8 +53,9 @@ class Start:
         self.phys=[];self.irqs=[];self.calls=[];self.rpcs=[];self.desc_writes=[];self.fns=[];self.napi=[]
         self.stage=None;self.orig_external=w.external;self.original_wire=wire.wire
         self.fast=None
-        if self.profile in ('traffic','packet'):
-            extra={'packet_lane.py','kernel.elf','packet.elf','packet-layout.json'} if self.profile=='packet' else set()
+        if self.profile in ('traffic','packet','packet-scan'):
+            extra={'packet_lane.py','kernel.elf','packet.elf','packet-layout.json'} if self.profile.startswith('packet') else set()
+            if self.profile=='packet-scan':extra.update(('scan.so','scan-build.json'))
             need(set(settings['extra'])=={'cold_scope.py','fast_regs.c','pci_window.py'}|extra,'Missing frozen observation inputs')
             for name,pin in settings['extra'].items():
                 b=(trial/name).read_bytes();need(sha256(b).hexdigest()==pin,'Changed cold observer input')
@@ -158,6 +159,15 @@ class Start:
         write(self.out/'pending.json',row)
         if self.fast:self.fast.command=tuple(a[11:14]) if a[1]==1 else None
         flags,reply=self.original_wire(serial,packet);b=g.words(reply)
+        if serial>=335:
+            names=('rro0','rro2','msdu0','msdu1','msdu2','rro-ind','txfree0','tx1','tx0')
+            byname={r['name']:r for r in self.w.rows}
+            rings={}
+            for n in names:
+                q=byname[n];rings[n]=dict(base=q['bar'],registers=[rd(self.u,BAR+q['bar']+i*4) for i in range(4)],
+                    retained_dma=q['dma'],size=q['n'],queued=rd(self.u,q['q']+52))
+            with (self.out/'host-rings.jsonl').open('a') as fd:
+                fd.write(json.dumps(dict(serial=serial,flags=flags,rc=b[14],rings=rings))+'\n')
         if self.fast:
             self.fast.command=None;write(self.out/'callback-scopes.json',self.fast.stats)
         row.update(flags=flags,reply=list(b),rc=b[14] if a[1]==1 else None)
@@ -234,7 +244,7 @@ class Start:
               for n,a in zip(rnames,gets)}
         write(self.out/'handoff.json',dict(bases=maps,tx=w.tx,bar=rd(u,MT+f['bar'],8),
               parked=g.j.words(self.rv,g.j.STATE+20,8),drain=g.j.words(self.rv,g.j.STATE+52,13)))
-        if self.profile=='packet':return self.branches()
+        if self.profile.startswith('packet'):return self.branches()
         return self.refill()
 
     def refill(self):

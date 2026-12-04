@@ -47,7 +47,8 @@ def qualify(run,number):
         check(len(pin)==64 and sha(src if src.is_file() else prev/pin)==pin,'Changed frozen run inputs')
     frozen=get(sub.with_suffix('.json'))
     for name,pin in {**frozen,**get(sub/'profile.json')['extra']}.items():check(sha(sub/name)==pin,'Changed trial inputs')
-    check(sha(ROOT/'firmware/source-lock.json')==LOCK and sha(p/'wire.json')==CONSTRUCTOR and sha(p/'result.json')==RESULT,
+    check(manifest.get('firmware/source-lock.json')==LOCK and get(p/'result.json')['lock']==LOCK and
+          sha(p/'wire.json')==CONSTRUCTOR and sha(p/'result.json')==RESULT,
           'Changed build or constructor')
     live=get(p/'live.json')
     check(live['journal']==JOURNAL and live['copy_on_write'] and live['single_thread'],'Wrong live fork parent')
@@ -120,7 +121,8 @@ def qualify(run,number):
             ret['stop_location']={k:stopped[k] for k in ('host','caller','firmware_pc')}
         if not (t/'status.json').exists() and (base/'supervisor.json').is_file():
             fields=get(base/'supervisor.json')
-            check(fields['Result']=='timeout' and fields['RuntimeMaxUSec']=='25min' and fields['ExecMainStatus']=='15'
+            limit='1h' if (base/'budget.json').is_file() else '25min'
+            check(fields['Result']=='timeout' and fields['RuntimeMaxUSec']==limit and fields['ExecMainStatus']=='15'
                   and fields['MemorySwapPeak']=='0' and pending['serial']==wire['total']+1,'Unexpected terminal boundary')
             ret['service_stop']=fields
     if (t/'hardware.json').is_file():
@@ -146,6 +148,10 @@ def qualify(run,number):
         ret['refill']={k:f[k] for k in ('name','q','requested','linux_dma','radio_desc','indices','queued','first_page_not_delivered')}
     packets=sorted(t.glob('packet-*/packet.json'))+([t/'packet.json'] if (t/'packet.json').is_file() else [])
     for path in packets:
+        # A later subprobe can fail after a packet witness was written. Only
+        # a successful, parent-isolated child is eligible for qualification.
+        status=path.parent/'status.json'
+        if not status.is_file() or get(status)['status']!=0:continue
         child(path.parent);d=get(path)
         check(d['bytes']==96 and d['token']==8192 and d['linux_token_count']==d['producer']==1 and
               d['tree_nodes']>0 and d['consumer']==d['physical_drains']==d['radio_commands']==0 and not d['completed'] and

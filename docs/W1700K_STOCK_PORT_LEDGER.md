@@ -1,5 +1,40 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX6p3 Radio RRO Credit Ownership
+
+[Native firmware credit trace, ARM64 module comparison and package qualification](../research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md).
+In the full original RV32 lane, 335 and 336 returned and all seven
+initial PCIe credits were written and read back under the real lease.
+The final five writes finished before the deadline, but the IRQ for
+337 had not yet returned in that lane. Event credit stayed at 511; the
+six RRO radio rings reference different descriptors than the Linux queues.
+
+The [joined tx6p2 receipt](../research/checkpoints/2026-12-04-pcie-tail-credits/COMPOSITE.json)
+matches all 336 original wire rows and all seven register effects.
+With verified RAM/geometry comparisons it finished commands 337-339;
+all 1,036 INODE effects were committed and published. Hardware init
+returned zero, IRQs 70/71 were enabled, and duplicate init returned
+`-EBUSY` without new wire traffic. A synthetic 96-byte TX1 frame
+published with token 8192, producer 1 and consumer 0. STOP returned
+`-EINVAL` without transport. All eight workers remained parked; the
+barrier refused preparation, release and arm, and no token was freed.
+The completed branch reproduced the r4 index overwrite with one real
+RX token allocation and verified the exact relocated r5 callee preserved
+all six credits. Neither call started a new r5 radio boot.
+
+The r4 ARM64 callee supplied with the observed first base/index overwrote
+1,535 with 1 after one successful Linux page allocation. The r5 callee
+preserves all credit, allocates no shadow page, and leaves the two host
+NPU pollers enabled. Eight checked admission cases and two ordinary
+fallbacks were exercised. Only mt7996/dma.o changed in the linked radio
+module; unchanged neighbor modules and dependencies were verified. Twice-built
+r5 APK, full source export and defconfig checked. Lock `761a11a9`;
+unchanged checked pair. No full FIT, physical completion or router contact.
+All 489 host regressions passed. The final native, composite and static
+receipts reproduced byte-for-byte. The selected image has poll/refresh
+callers but no statically resolved transfer or direct hook to the four
+activation/drain entries; indirect targets remain outside that check.
+
 ## 2026-12-04 - Secondary TX And Native Hardware Setup
 
 [Paired ARM64/RV32 hardware-start replay](../research/checkpoints/2026-12-04-npu-hw-start/REPORT.md).

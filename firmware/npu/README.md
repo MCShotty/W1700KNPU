@@ -18,6 +18,12 @@ also keeps the NPU pair unchanged. Normal MT7996 FWDL retirement requires
 a coherent consumer observation. Host unmaps and skb frees in the
 disconnected replay are not proof of physical radio completion.
 
+The [tx6p3 radio RRO credit fix](../../research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md)
+preserves the checked pair and its barrier contract. The NPU, not the
+Linux shadow rings, supplied the six radio RRO descriptor bases and their
+credits. The TXFREE event ring is different: it shares Linux's posted
+ring, and its observed index stayed at 511. That is not a TX completion.
+
 ## Canonical PCIe Tail And INODE Owners
 
 The normal Makefile now builds22 RV32 objects, including `cold-pcie-tail.c/.h`
