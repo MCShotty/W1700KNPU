@@ -21,6 +21,10 @@ reset now [completes the V3 RRO constructor](research/checkpoints/2026-12-04-rro
 and an independent wire decoder agree on the complete ownership journal.
 A synthetic BA reset reaches the radio MCU call before CLOSE retains it;
 no radio reply or DMA drain is assumed. The original PCI frame was not advanced.
+The [cold hardware-start replay](research/checkpoints/2026-12-04-npu-hw-start/REPORT.md)
+adds the actual TX1 queue, eight firmware descriptor bases and TXDONE
+initialization of 512 IDs. These are firmware pool IDs, not completions
+of Linux data packets.
 
 ## Predecessor: tx6p1
 

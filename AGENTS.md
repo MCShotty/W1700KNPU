@@ -18,8 +18,12 @@ prepares six TX buffers, enrolls 139 RRO extents, publishes 129 table
 entries and returns with four queues. A synthetic BA reset then reaches
 the radio MCU call; CLOSE retains that in-flight worker without a radio
 reply or drain. Resume the data path at NPU hardware init, RRO DMA start
-and pending TX/TXFREE. The original PCI frame never entered radio startup;
-do not cite this separate caller as post-MCU registration.
+and pending TX/TXFREE. The [paired hardware-start replay](research/checkpoints/2026-12-04-npu-hw-start/REPORT.md)
+now constructs band-1 TX1, establishes band-2 sharing, and follows the
+eight native descriptor-base returns and complete TXDONE ID setup. Use
+its recorded PCIe-tail boundary and provider-managed snapshot; do not
+recreate the provider with a null lease capture. The original PCI frame
+did not pass radio startup; do not cite the separate caller as registration.
 Do not install an old ready bit in the current PCI owner or reuse a
 buffer on a modeled control reply, claim a physical drain, or connect the
 board. The verified exports used a temporary overlay, not a persistent

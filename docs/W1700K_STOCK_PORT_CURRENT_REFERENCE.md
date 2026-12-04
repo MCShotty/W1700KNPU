@@ -1,5 +1,17 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p2 NPU Hardware Start
+
+The [paired hardware-start caller](../research/checkpoints/2026-12-04-npu-hw-start/REPORT.md)
+adds the 512-entry secondary TX1 ring, proves the band-2 alias, and
+obtains eight native descriptor bases. Six TX backings and the event
+ring are bound. Native TXDONE setup publishes 25,606 stores and 512 ID
+claims; this is initialization, not Linux skb completion. The provider's
+managed lease-snapshot allocation is now modeled from the selected
+platform probe. Wire 334 is acknowledged; 335 was outstanding at the
+service deadline. The original PCI radio stack remains stopped. No
+physical test, firmware replacement or full FIT. Lock `644bab4d`.
+
 ## 2026-12-04 - TX6p2 Independent V3 Constructor
 
 The [source-identical radio constructor](../research/checkpoints/2026-12-04-rro-constructor/REPORT.md)

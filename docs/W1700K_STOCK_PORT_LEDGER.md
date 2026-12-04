@@ -1,5 +1,26 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Secondary TX And Native Hardware Setup
+
+[Paired ARM64/RV32 hardware-start replay](../research/checkpoints/2026-12-04-npu-hw-start/REPORT.md).
+The fresh 301-message constructor, result and LIVE journal match the
+predecessor. The selected PHY/queue code constructs TX1 independently of
+radio EEPROM replies; band 2 shares it and TX0 remains distinct. There
+are 21 retained queues, 2,698 coherent pages and eight firmware descriptor
+base values returned to the driver's register-write path. All six TX
+backings and the event ring are bound. TXDONE commits and publishes
+25,606 stores with 512 ID claims and completes. The succeeding event
+PCI-address command is also acknowledged (wire 334).
+
+The original provider fixture omitted the platform probe's 2,320-byte
+managed lease snapshot. The real transfer stopped on the ARM store,
+not a firmware rejection. The allocation block now runs before PCI
+setup; both allocation failure exits were checked against the selected
+platform module. The corrected joined run issues PCIe-tail request 335;
+the service ends at 25 minutes with no reply, hardware-init return or
+qualified credit store. The 475 host regressions pass. No Linux data token retired, physical drain,
+radio-ready transition, current FIT or board access. Lock `644bab4d`.
+
 ## 2026-12-04 - Complete Independent V3 RRO Constructor
 
 [Selected ARM64 constructor and RV32 mailbox](../research/checkpoints/2026-12-04-rro-constructor/REPORT.md).

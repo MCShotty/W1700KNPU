@@ -1,5 +1,21 @@
 # Remaining W1700K Work
 
+## After Native TXDONE Setup
+
+Resume the [paired NPU hardware-start run](../research/checkpoints/2026-12-04-npu-hw-start/REPORT.md)
+at its recorded PCIe-tail boundary. Band 1 has a real TX1 owner and
+band 2 shares it. Do not repeat the RRO constructor, descriptor getters
+or TXDONE setup as evidence of a data-token return. Preserve the
+provider's original managed lease scratch and the identity of the
+three offline PCI register pages. The last acknowledged command is 334.
+Use a fresh, single-trial budget to measure the original PCIe-tail
+callback at 335, separating its TXDONE readback scan from actual index
+stores. A wall-clock stop does not establish a rejected request.
+Trace initial credit ownership before
+changing Linux RRO refill; then verify packet submission, TXFREE and
+shutdown with pending TX. Current radio readiness, physical retirement,
+client traffic and a current full FIT remain separate gates.
+
 ## After The Independent V3 Constructor
 
 Start at the [full RRO constructor](../research/checkpoints/2026-12-04-rro-constructor/REPORT.md),

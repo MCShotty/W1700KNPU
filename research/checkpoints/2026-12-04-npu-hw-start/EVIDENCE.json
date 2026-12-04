@@ -1,0 +1,199 @@
+{
+  "band2_uses_tx1": true,
+  "coherent_pages": 2698,
+  "constructor": {
+    "fork_fingerprint": "e8c65294efeb01e67b4f2173bcc577c73ea66d8f99986605e548c0cb033fffe6",
+    "journal": "4de3747c2dfafdea6efd095ff27c90e520993f7d5846baf9d1929ee3076aaf63",
+    "result": "eb9b181578dcb91e9bf5f701135079a48fb8876c0985ea1e658708c3015d5437",
+    "shared_publication_effects": {
+      "0": 141,
+      "2051": 1,
+      "49155": 128
+    },
+    "wire": "113006dda7d747966e4903dbb1032245c9c9650e7ef62c7220f162da9ca07545"
+  },
+  "current_radio_ready": false,
+  "drain": false,
+  "full_fit": false,
+  "hardware_wire": {
+    "arena": 1048670240,
+    "bar": 536870912,
+    "complete": false,
+    "descriptor_bases": {
+      "msdu0": 511897664,
+      "msdu1": 511901760,
+      "msdu2": 511909952,
+      "rro-ind": 511926336,
+      "rro0": 511799328,
+      "rro2": 511938624,
+      "tx0": 511955040,
+      "tx1": 511823936
+    },
+    "event": 2197905408,
+    "messages": 33,
+    "sha256": "4496550b859dc99882e7ce6cac2946fd034ec1ae42d52660da9ca74d95f3b4c6",
+    "total": 334,
+    "tx": [
+      2198339584,
+      2198470656,
+      2198601728,
+      2198863872,
+      2199126016,
+      2199388160
+    ]
+  },
+  "last_attempt": {
+    "command": [
+      16,
+      0,
+      537740672
+    ],
+    "reply_in_wire": false,
+    "serial": 335
+  },
+  "manifest": "22aa2e9f4c83e7c6d9159f35724bdda848b3c411a0daf35eaf3a24f357961b4f",
+  "native_endpoint_credits": [],
+  "native_hardware_return": null,
+  "native_scope_count": 33,
+  "original_pci_unadvanced": true,
+  "original_phy_stops_before_eeprom": true,
+  "packet": null,
+  "physical": false,
+  "provider_probe_controls": {
+    "cases": [
+      {
+        "failed_allocation": 0,
+        "lease_stored": true,
+        "requests": [
+          [
+            1472,
+            3520
+          ],
+          [
+            2320,
+            3264
+          ]
+        ],
+        "return_value": null,
+        "stopped_before_mutex": true
+      },
+      {
+        "failed_allocation": 1,
+        "lease_stored": false,
+        "requests": [
+          [
+            1472,
+            3520
+          ]
+        ],
+        "return_value": -12,
+        "stopped_before_mutex": false
+      },
+      {
+        "failed_allocation": 2,
+        "lease_stored": false,
+        "requests": [
+          [
+            1472,
+            3520
+          ],
+          [
+            2320,
+            3264
+          ]
+        ],
+        "return_value": -12,
+        "stopped_before_mutex": false
+      }
+    ],
+    "device": false,
+    "provider": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29"
+  },
+  "provider_probe_input": {
+    "before_pci": true,
+    "bytes": 2320,
+    "field": 1296,
+    "flags": 3264,
+    "initial_bytes_sha256": "ffeb2cb0ccf0fa4daddacee8f5f164b45fec43ebcafa6f8fd4b59baedbc28b7f",
+    "managed": true,
+    "partial_platform_probe": true
+  },
+  "queues": 21,
+  "radio_queue_object": "27c59a7956aeb2665e27ed93948a46c64f7acb2c35f41cd60e4cc038156364a9",
+  "rebuild": {
+    "kernel.elf": "33c842f2f2cfd43264625e6665e08339aa7ce5f2498e846b67e2887282f38745",
+    "layout.json": "a0e92c1d2cf49516680ec3ebf63f0c7aa344d7a72224ea6620630d939ae9de8c",
+    "packet-layout.json": "639ed53a0cbbdccbdf5f1a5dcde1fec5f38ce0c0ecb089aa581b8494897c5484",
+    "packet.elf": "54cbae0ff68d66ba08c7fa6b6d4200bbd3b737524983b3499d0cc5446578364d",
+    "packet.o": "d8e9cfc37cc4ab3c5a9503e5619c0a3b35b175d85f791e4337656744a5ba5d09",
+    "radio.o": "27c59a7956aeb2665e27ed93948a46c64f7acb2c35f41cd60e4cc038156364a9"
+  },
+  "refill": null,
+  "run": "start-d",
+  "selected_radio": {
+    ".init.o.cmd": "b865bcdbfa6231a62bf34cacfdf599d83b407516db29ae7f4bf728c86fda3b14",
+    "init.c": "996e02c46e162e3c0c17c5db586b4ddfb65edbb12e76bb4e39d31ecf49b74512",
+    "init.o": "b76eaa87aa35770b674a8fa2c194655ed4274156ebe9faaf534e5d281ccb01c3",
+    "mt7996e.ko": "1499984eba34da20010c9e46c40b01dc92cf04a7bd7be2972a8ee279883add57"
+  },
+  "service_stop": {
+    "ActiveState": "failed",
+    "ExecMainCode": "2",
+    "ExecMainStatus": "15",
+    "MemoryPeak": "201326592",
+    "MemorySwapPeak": "0",
+    "Result": "timeout",
+    "RuntimeMaxUSec": "25min"
+  },
+  "source_lock": "644bab4d1a756a99484ce1842a1834a3f3379b8bf78e6814400061e758c3c1ee",
+  "trial": 2,
+  "trial_extra": {
+    "cold_scope.py": "37969fcd0cd7d121445c2bc03b726803495807335ef47a3508e8e3fa1ad0b7f2",
+    "fast_regs.c": "cdff8111dbcce664e758d8d8473324429179829c8ac6e1c4352664c2537eeaf9",
+    "kernel.elf": "33c842f2f2cfd43264625e6665e08339aa7ce5f2498e846b67e2887282f38745",
+    "packet-layout.json": "639ed53a0cbbdccbdf5f1a5dcde1fec5f38ce0c0ecb089aa581b8494897c5484",
+    "packet.elf": "54cbae0ff68d66ba08c7fa6b6d4200bbd3b737524983b3499d0cc5446578364d",
+    "packet_lane.py": "82461fbcb7ed9097a3833f3a22058356d0cf7917077d04f6d9292932fd3ca7fb",
+    "pci_window.py": "322cb207c8f29f2aa709b4feae04f1818ab2f83253d75810d858e9762d5b16ba"
+  },
+  "trial_inputs": {
+    "layout.json": "a0e92c1d2cf49516680ec3ebf63f0c7aa344d7a72224ea6620630d939ae9de8c",
+    "profile.json": "fcd80543bfd1158ec014616d0722ff837bf8c79a3f2fa95857a904033344343f",
+    "radio.o": "27c59a7956aeb2665e27ed93948a46c64f7acb2c35f41cd60e4cc038156364a9",
+    "stages.py": "d5e44ced341b6e1b3fe0b029d21711de6f27c0347a12b62a79319515c2e3aa3c"
+  },
+  "tx_rings": [
+    {
+      "bar": 885840,
+      "n": 1024,
+      "name": "tx0",
+      "stride": 208
+    },
+    {
+      "bar": 869408,
+      "n": 512,
+      "name": "tx1",
+      "stride": 208
+    }
+  ],
+  "txdone_last": [
+    826561603,
+    1,
+    0,
+    0,
+    25606,
+    25606,
+    25606,
+    512,
+    512,
+    512,
+    1,
+    8192
+  ],
+  "unprovisioned_owner": {
+    "host": "airoha_npu_wlan_cold_command+0x288",
+    "wire": 334,
+    "wire_sha256": "812efa26cb5983dba0217b16e2177c79c625ab5dab426206b5daf0219b81826b"
+  },
+  "wire_sha256": "812efa26cb5983dba0217b16e2177c79c625ab5dab426206b5daf0219b81826b"
+}
