@@ -1,5 +1,22 @@
 # Remaining W1700K Work
 
+## After The Composed Indication Reader
+
+The [reader, actual loader, hart-6 trace and multi-ticket qualification](../research/checkpoints/2026-12-04-rx-reader/REPORT.md)
+close the block-credit ownership item below for the experimental pair. TX7
+remains selected; a cold parked worker and an isolated packet are not one run.
+
+1. Integrate the staging consumer as source on the verified ingress boundary.
+   Compare original and reconstructed gather, busy retry, retained vs returned
+   sources, cursor wraps, and downstream publication for multi-ticket traffic.
+   Preserve the selected descriptor fences and all existing production checks.
+2. Trace the device-origin transitions needed for the selected hart-6 gate and
+   the host RX status latch. The three gate detours and the actual cold park
+   are known; the positive admission and a physical IRQ are not.
+3. Keep generation-matched DMA and TXFREE retirement, full current FIT, radio
+   READY and client delivery open. No hardware test or pending-map reuse is
+   justified by the offline path. Keep the board disconnected.
+
 ## After Native Multi-Fragment RX
 
 The [ingress pair](../research/checkpoints/2026-12-04-rx-staging-ingress/REPORT.md)

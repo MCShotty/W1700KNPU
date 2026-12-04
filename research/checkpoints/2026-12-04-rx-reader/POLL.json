@@ -1,0 +1,97 @@
+{
+  "call": 2214645134,
+  "cold_admission": false,
+  "pair": "3a17cbcfeeff487eeb95bd2a3c672a7e1ab430b259f60848efce724937d7c24a",
+  "physical": false,
+  "start": "isolated real callsite with native poller live-ins; stops before either checked gate",
+  "trials": [
+    {
+      "countdown_stores": 10000,
+      "enqueue": [],
+      "first": 9999,
+      "gate_cells_unchanged": [
+        0,
+        0,
+        0
+      ],
+      "generation": 7,
+      "indication_index": 1535,
+      "last": 0,
+      "mode": "phase-miss",
+      "next_gate": 2214645150,
+      "result": 1,
+      "return_pc": 2214645138
+    },
+    {
+      "countdown_stores": 0,
+      "enqueue": [],
+      "first": null,
+      "gate_cells_unchanged": [
+        0,
+        0,
+        0
+      ],
+      "generation": 0,
+      "indication_index": 0,
+      "last": null,
+      "mode": "zero-count",
+      "next_gate": 2214645130,
+      "result": 0,
+      "return_pc": 2214645138
+    },
+    {
+      "countdown_stores": 0,
+      "enqueue": [],
+      "first": null,
+      "gate_cells_unchanged": [
+        0,
+        0,
+        0
+      ],
+      "generation": 0,
+      "indication_index": 0,
+      "last": null,
+      "mode": "address-miss",
+      "next_gate": 2214645130,
+      "result": 0,
+      "return_pc": 2214645138
+    },
+    {
+      "countdown_stores": 0,
+      "enqueue": [
+        [
+          7,
+          1800,
+          0,
+          0,
+          1,
+          68,
+          984
+        ],
+        [
+          13,
+          1800,
+          0,
+          0,
+          1,
+          74,
+          816
+        ]
+      ],
+      "first": null,
+      "gate_cells_unchanged": [
+        0,
+        0,
+        0
+      ],
+      "generation": 0,
+      "indication_index": 0,
+      "last": null,
+      "mode": "packet",
+      "next_gate": 2214645130,
+      "result": 0,
+      "return_pc": 2214645138
+    }
+  ],
+  "worker_entry": 2214645018
+}

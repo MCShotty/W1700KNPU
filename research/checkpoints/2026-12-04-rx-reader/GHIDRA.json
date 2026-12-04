@@ -1,0 +1,15 @@
+{
+  "elf": "fb2ee674ed594fa0006d2128d0c259bbfb1d149a20f4aa57d81da7355918a3ea",
+  "physical": false,
+  "procedures": {
+    "rxr_singleton": {
+      "evidence_id": "ev_5f88bd358e71c73d7674eac0efd311126496737e8ae51756b2d57edb55a36d5c",
+      "pseudocode_sha256": "0af784b885334efb6a1c57142d36bab184fa8d70da041682ca26af5925a627ef"
+    },
+    "w1700k_rx_read": {
+      "evidence_id": "ev_1b743d264d8bd62ad060592cf0574a29279121603bbcb767450587d64648e516",
+      "pseudocode_sha256": "7319ff30fd8f2874a3763dcd4d9f46373f645951f9b9c37c001bd6c5805ee9a1"
+    }
+  },
+  "provider": "ghidra"
+}

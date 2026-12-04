@@ -1,0 +1,135 @@
+{
+  "access": [
+    [
+      "read",
+      2214854834,
+      1049649152,
+      4,
+      1
+    ],
+    [
+      "write",
+      2214854918,
+      1049649196,
+      4,
+      1
+    ]
+  ],
+  "admission": 0,
+  "after": [
+    0,
+    0,
+    0,
+    1,
+    1
+  ],
+  "before": [
+    0,
+    0,
+    0,
+    1,
+    0
+  ],
+  "boot_sha256": "a58b87520cb7b95969e407fdc69526a59840648f705b3f19bbf12b6a24f0d975",
+  "cells": [
+    1049642736,
+    1049642732,
+    1049649412,
+    1049649152,
+    1049649196
+  ],
+  "hart": 6,
+  "pcs": [
+    [
+      "poller-entry",
+      2214645018,
+      2,
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    [
+      "gate_core6_startup",
+      2214645054,
+      4,
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    [
+      "gate_core6_startup-body",
+      2214879212,
+      4,
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ],
+    [
+      "barrier-poll",
+      2214854834,
+      2,
+      [
+        0,
+        0,
+        0,
+        1,
+        0
+      ]
+    ]
+  ],
+  "physical": false,
+  "reader_calls": 0,
+  "ready_forced": false,
+  "scope": "fresh reader candidate cold reset; checked startup gate, not subsequent live hardware setup",
+  "sites": {
+    "gate_core6_outer": {
+      "hook": "6f90e336",
+      "site": 2214645130,
+      "target": 2214879480,
+      "target_prefix": "130101f82320110023225100"
+    },
+    "gate_core6_retry": {
+      "hook": "6f906346",
+      "site": 2214645150,
+      "target": 2214879748,
+      "target_prefix": "130101f82320110023225100"
+    },
+    "gate_core6_startup": {
+      "hook": "6f90e32a",
+      "site": 2214645054,
+      "target": 2214879212,
+      "target_prefix": "130101f82320110023225100"
+    }
+  },
+  "stopped_pc": 2214854834,
+  "worker": {
+    "entry_from_early_wait": false,
+    "hart": 6,
+    "native_entry_sites_observed": [
+      "0x84000000",
+      "0x84000104",
+      "0x84000aca",
+      "0x8400326a",
+      "0x840032e2",
+      "0x84004348",
+      "0x8400cd1a",
+      "0x8400e800"
+    ],
+    "parked": 1,
+    "pc": "0x840400b2",
+    "sp": "0x84039d10",
+    "startup_site": "0x8400cd3e"
+  }
+}

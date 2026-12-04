@@ -29,8 +29,12 @@ pulse, or a driver handoff with a physical IRQ, real client or TXFREE.
 The [ingress and worker qualification](research/checkpoints/2026-12-04-npu-api-workers/REPORT.md)
 binds the radio ACK/index separately from the still-unproven host IRQ.
 Two-to-seven-fragment Linux tests cover both loader outputs. The C reader
-and aggregator currently overlap in block-credit ownership; do not link
-them together unchanged. Preserve the selected lock and pending TX owners.
+and aggregator originally overlapped in block-credit ownership; do not link
+those older proposals unchanged. The [composed source reader](research/checkpoints/2026-12-04-rx-reader/REPORT.md)
+now has one owner, preserves the selected alternate-slot fences, and passes
+the checked loader, native multi-ticket comparisons and cold reset. It is
+not the production selection. Hart 6 parked before calling the reader.
+Preserve the selected lock and pending TX owners.
 
 ## Predecessor TX6p5
 
@@ -3779,12 +3783,14 @@ leaves the ledger unchanged.
 - Use bounded standalone prompts for authorized subagents; do not fork this
   accumulated task history by default. Keep large evidence in files and return
   concise summaries/hashes so duplicate histories do not exhaust the drives.
-- Send delegated exploration to SubQAI's API and independently verify its
-  findings. For delegated implementation, tests or other work, use the
-  OpenAI API with the explicitly authorized API key, `gpt-6.2-sol`, and
-  `max` reasoning. Do not use subscription-backed Codex agents, substitute
-  user-owned chats, or fall back to another model or billing route. Keep
-  provider receipts locally; never log credentials or send protected input.
+- For W1700K exploration the user also permits **GPT-6 Luna** at **xhigh**
+  via **V2**, for explorer roles only. Keep separately authorized SubQAI
+  exploration on its own API and independently verify exploratory findings.
+  Implementation, test and other workers must use the **direct
+  OpenAI API**, the authorized existing key, `gpt-6.2-sol`, and `max`
+  reasoning. Do not substitute V2 workers, user-owned chats, a different
+  model, or a different billing route. Keep provider receipts locally;
+  never log credentials or send protected input.
 - Use the authorized GitHub connector if native Git authentication is absent;
   do not extract connector credentials. Existing Windows Git authentication
   pushed successfully when WSL lacked push credentials. Reuse configured

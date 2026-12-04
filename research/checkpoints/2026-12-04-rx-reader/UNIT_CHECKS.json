@@ -1,0 +1,52 @@
+{
+  "03-record-assembly": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": null
+  },
+  "04-singleton-route": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": null
+  },
+  "05-ticket-oracle": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": 8
+  },
+  "06-station-reread": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": 7
+  },
+  "07-linux-delivery": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": 4
+  },
+  "08-pair-audit": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": 9
+  },
+  "09-reader-reset": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": null
+  },
+  "10-peripheral-edge": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": 4
+  },
+  "11-singleton-schedules": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": 6
+  },
+  "12-reader-caller": {
+    "optional_skips": 0,
+    "passed": true,
+    "unit_tests": 6
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "irq": false,
+  "pair": "3a17cbcfeeff487eeb95bd2a3c672a7e1ab430b259f60848efce724937d7c24a",
+  "physical": false,
+  "trials": [
+    {
+      "busy_updates": [],
+      "cursor": 0,
+      "events": [
+        [
+          "fence"
+        ],
+        [
+          "slot",
+          4,
+          4,
+          7
+        ],
+        [
+          "slot",
+          8,
+          4,
+          644
+        ],
+        [
+          "fence"
+        ],
+        [
+          "slot",
+          0,
+          4,
+          4
+        ]
+      ],
+      "fence_pcs": [
+        [
+          2214936576,
+          2214936588
+        ],
+        [
+          2214936576,
+          2214936588
+        ],
+        [
+          2214939190,
+          2214939202
+        ]
+      ],
+      "mode": "available",
+      "owner_reads": [
+        254
+      ],
+      "rc": 0,
+      "slot": "04000000070000008402000000000000",
+      "stimulus": []
+    },
+    {
+      "busy_updates": [
+        1,
+        2,
+        3
+      ],
+      "cursor": 0,
+      "events": [
+        [
+          "fence"
+        ],
+        [
+          "slot",
+          4,
+          4,
+          7
+        ],
+        [
+          "slot",
+          8,
+          4,
+          644
+        ],
+        [
+          "fence"
+        ],
+        [
+          "slot",
+          0,
+          4,
+          4
+        ]
+      ],
+      "fence_pcs": [
+        [
+          2214936576,
+          2214936588
+        ],
+        [
+          2214936576,
+          2214936588
+        ],
+        [
+          2214939190,
+          2214939202
+        ]
+      ],
+      "mode": "delayed",
+      "owner_reads": [
+        3,
+        3,
+        3,
+        254
+      ],
+      "rc": 0,
+      "slot": "04000000070000008402000000000000",
+      "stimulus": [
+        "fixture-offers-slot"
+      ]
+    },
+    {
+      "busy_updates": [
+        1,
+        2,
+        3
+      ],
+      "cursor": 2047,
+      "events": [],
+      "fence_pcs": [
+        [],
+        [],
+        []
+      ],
+      "mode": "held",
+      "owner_reads": [
+        3,
+        3,
+        3
+      ],
+      "rc": null,
+      "slot": "03000000000000000000000000000000",
+      "stimulus": [
+        "stop"
+      ]
+    }
+  ]
+}

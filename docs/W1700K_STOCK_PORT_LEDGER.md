@@ -1,5 +1,19 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Single-Owner RX Reader And Checked Poller
+
+The [composed indication reader](../research/checkpoints/2026-12-04-rx-reader/REPORT.md)
+adds 1,654 bytes of independently linked RV32 code to the experimental
+ingress pair. Full and partial blocks have one credit owner. Both selected
+alternate type-4 publication fences survived. Fifteen native ticket scenarios
+matched three loader outputs; the Linux differential passed 16 complete and
+240 retention cases per selected/new image. A fresh cold trace observed
+hart 6 park at its checked startup detour with admission zero. The isolated
+caller verified the actual 10,000-count phase-miss backoff. Production still
+rejects the experimental pair, and a separate production rebuild reproduced
+23 ELFs and passed 25 linked-image groups. No physical IRQ, drain, shared
+bus ordering, TXFREE, client traffic or device access is established.
+
 ## 2026-12-04 - Native RX Ingress, Loader And Seven-Fragment Handoff
 
 The [358-byte C enqueue and experimental pair](../research/checkpoints/2026-12-04-rx-staging-ingress/REPORT.md)

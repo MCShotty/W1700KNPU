@@ -1,0 +1,564 @@
+{
+  "block_footprints": [
+    "empty",
+    "short-final",
+    "three-fourth",
+    "exact-five",
+    "full-and-tail"
+  ],
+  "credit_oracle": [
+    {
+      "events": 7,
+      "name": "five-link-on-exact-end",
+      "sha256": "16dce083f3c9502d0f84fe3f6cc1893405ed29855ffc0e37b4fbacdf04163121"
+    },
+    {
+      "events": 10,
+      "name": "full-then-tail",
+      "sha256": "000fa4f6182374e42b5c25f69eda9c46cf6fa71d8125d5bd074f46be2da3fe32"
+    },
+    {
+      "events": 21,
+      "name": "seventh-part-over-six-tickets",
+      "sha256": "3bc27f5b079682412a87320ee680960c4cb64bcd4ad6e41549e29d95d805439b"
+    },
+    {
+      "events": 23,
+      "name": "fourth-partial-before-residual",
+      "sha256": "fda94955ab8529313663449950ba32acef2dee7f836ad225b26376eeff160e6f"
+    },
+    {
+      "events": 13,
+      "name": "fourth-exact-no-residual",
+      "sha256": "a84df7d65f2d134d2b992152cf4a3650b028ac72ab08a71bb530c4a8b07c50f4"
+    },
+    {
+      "events": 10,
+      "name": "two-packets-share-one-block",
+      "sha256": "fa5d2dd4e634df3032aa5781eae22d9b193770940825f1ae6c848c4ce5d4bb78"
+    },
+    {
+      "events": 11,
+      "name": "ten-record-exact-end",
+      "sha256": "5ecc87f3631a4ccb2877a5c85528892feda38ea94c431c856d3a4861a52d9ade"
+    },
+    {
+      "events": 13,
+      "name": "delayed-block-once",
+      "sha256": "ed2f1ef30d4c62df222f7483f7e7f009eaf8a007d14774967a70e4118f7d3bb4"
+    },
+    {
+      "events": 14,
+      "name": "collect-then-stage-busy",
+      "sha256": "cc9fe4e009283c5c4683bd3a25becfb032444d298f91035564e25f07652d98ae"
+    },
+    {
+      "events": 16,
+      "name": "oversize-drop-and-next-packet",
+      "sha256": "174b80db2cee30f5932ad722d0aae4a0498582e61d41e26a0568b36325ba9011"
+    },
+    {
+      "events": 10,
+      "name": "null-credit-telemetry",
+      "sha256": "6d7080a05328edb7afdc513937c4c30298711575046a6454001653ca19c252cc"
+    },
+    {
+      "events": 12,
+      "name": "stale-address-between-parts",
+      "sha256": "c5bd8d339a8c347ae97ddce0040922833ff0d0c4ae91cb4b4c98e660b2f36b33"
+    },
+    {
+      "events": 1,
+      "name": "zero-ticket-primary",
+      "sha256": "86a13d26ac36425cc9997d14d67fd6c5e78cfe79598daa6a5e2f2b20c43c45ea"
+    },
+    {
+      "events": 4,
+      "name": "only-rejected-and-empty",
+      "sha256": "7006fc81eb6f758ec7964a2b556134964669e0f9d028d56c728a926461dc9939"
+    }
+  ],
+  "irq": {
+    "host": {
+      "mixed_layout": {
+        "board_run": false,
+        "retail_hwirqs": [
+          145,
+          149
+        ],
+        "selected_indices": [
+          9,
+          10
+        ]
+      },
+      "regmap_base": "0x1ec0d000",
+      "retail_cpu_stores": [
+        {
+          "address": "0x1ec0d034",
+          "bit": 16,
+          "cpu_site": "set_npu_hostadpt_reg+0x18",
+          "kind": "mask_program",
+          "value": 65536,
+          "width": 4
+        },
+        {
+          "address": "0x1ec0d038",
+          "bit": 17,
+          "cpu_site": "set_npu_hostadpt_reg+0x18",
+          "kind": "mask_program",
+          "value": 131072,
+          "width": 4
+        },
+        {
+          "address": "0x1ec0d030",
+          "bit": 16,
+          "cpu_site": "set_npu_hostadpt_reg+0x18",
+          "kind": "ack_clear_intent",
+          "value": 65536,
+          "width": 4
+        },
+        {
+          "address": "0x1ec0d030",
+          "bit": 17,
+          "cpu_site": "set_npu_hostadpt_reg+0x18",
+          "kind": "ack_clear_intent",
+          "value": 131072,
+          "width": 4
+        }
+      ],
+      "routes": [
+        {
+          "alternate_virq": 701,
+          "gic_intid": 150,
+          "regmap_bit": 16,
+          "retail_dt_index": 0,
+          "rx": 0,
+          "selected_dt_index": 9,
+          "spi": 118,
+          "trigger": 4
+        },
+        {
+          "alternate_virq": 449,
+          "gic_intid": 151,
+          "regmap_bit": 17,
+          "retail_dt_index": 1,
+          "rx": 1,
+          "selected_dt_index": 10,
+          "spi": 119,
+          "trigger": 4
+        }
+      ],
+      "scope": "s4 modeled probe, registration and scheduled retail handlers; not wire delivery",
+      "selected_handler": "mt76_npu_irq_handler (registration only in s3/s4)",
+      "table_stores": {
+        "retail_private_relative": [
+          [
+            40,
+            701
+          ],
+          [
+            44,
+            449
+          ],
+          [
+            48,
+            883
+          ],
+          [
+            52,
+            607
+          ],
+          [
+            56,
+            731
+          ],
+          [
+            60,
+            509
+          ]
+        ],
+        "selected_offset": 528,
+        "selected_relative": [
+          [
+            0,
+            701
+          ],
+          [
+            4,
+            449
+          ],
+          [
+            8,
+            883
+          ],
+          [
+            12,
+            607
+          ],
+          [
+            16,
+            731
+          ],
+          [
+            20,
+            509
+          ]
+        ]
+      }
+    },
+    "latch": {
+      "address": "0x1ec0d030",
+      "independently_evidenced_sources": {
+        "16": [],
+        "17": []
+      },
+      "masks": [
+        "0x1ec0d034",
+        "0x1ec0d038"
+      ],
+      "reason": "No producer-attributed pre-clear status transition or electrical delivery in these inputs.",
+      "verdict": "unknown producer for both bits; no independent set observation in scope"
+    },
+    "offline_trace_anchors": {
+      "host_publication": {
+        "effective_address": "0x1ec0d188",
+        "evidence": "s2:11-19,63-71,100-105",
+        "scheduler": "0x8400f8be",
+        "staged_calls": [
+          "0x8400e6fa",
+          "0x8400e7da"
+        ],
+        "writer": "0x8400f528"
+      },
+      "indication_input": {
+        "base_cell": "0x3e902aa0",
+        "base_load": "0x8400c2c8",
+        "evidence": "s8:374-386",
+        "generation_load": "0x8400c2d8"
+      },
+      "software_queue_candidate": {
+        "base_cell": "0x3e901f3c",
+        "base_load": "0x8400c77a",
+        "evidence": "s8:775-788,957-978",
+        "scope": "static; join to the s2 staging FIFO is unproven",
+        "slot_stride": 16,
+        "state": 4,
+        "state_store": "0x8400c976"
+      }
+    },
+    "radio": {
+      "port_sites": [
+        {
+          "assembly": "s8:475-487",
+          "bound_address": "0x2000a050",
+          "cell": "0x3e904610",
+          "kind": "radio_ack_sn",
+          "pc": "0x8400c412",
+          "pointer_load": "0x8400c402",
+          "recorded_cpu_store": false
+        },
+        {
+          "assembly": "s8:525-536",
+          "bound_address": "0x2000a050",
+          "cell": "0x3e904610",
+          "kind": "radio_ack_sn",
+          "pc": "0x8400c4a0",
+          "pointer_load": "0x8400c494",
+          "recorded_cpu_store": true
+        },
+        {
+          "assembly": "s8:537-558",
+          "bound_address": "0x2000a048",
+          "cell": "0x3e902a9c",
+          "kind": "radio_indication_consumer",
+          "pc": "0x8400c4e0",
+          "pointer_load": "0x8400c4de",
+          "recorded_cpu_store": true
+        }
+      ],
+      "scope": "s1 isolated guest CPU on synthetic indication input; not electrical",
+      "trials": [
+        {
+          "fixture_head": 37,
+          "stores": [
+            {
+              "address": "0x2000a050",
+              "kind": "radio_ack_sn",
+              "pc": "0x8400c4a0",
+              "value": 68486144,
+              "width": 4
+            },
+            {
+              "address": "0x3e901fd4",
+              "kind": "decoder_cursor",
+              "pc": "0x8400c4a8",
+              "value": 32,
+              "width": 4
+            },
+            {
+              "address": "0x3e903908",
+              "kind": "decoder_consumer_batch_counter",
+              "pc": "0x8400c4c8",
+              "value": 128,
+              "width": 1
+            },
+            {
+              "address": "0x2000a048",
+              "kind": "radio_indication_consumer",
+              "pc": "0x8400c4e0",
+              "value": 31,
+              "width": 4
+            },
+            {
+              "address": "0x3e903908",
+              "kind": "decoder_consumer_batch_counter",
+              "pc": "0x8400c4e6",
+              "value": 0,
+              "width": 1
+            }
+          ]
+        },
+        {
+          "fixture_head": 511,
+          "stores": [
+            {
+              "address": "0x3e904590",
+              "kind": "decoder_wrap_generation",
+              "pc": "0x8400c934",
+              "value": 0,
+              "width": 1
+            },
+            {
+              "address": "0x2000a050",
+              "kind": "radio_ack_sn",
+              "pc": "0x8400c4a0",
+              "value": 68486144,
+              "width": 4
+            },
+            {
+              "address": "0x3e901fd4",
+              "kind": "decoder_cursor",
+              "pc": "0x8400c4a8",
+              "value": 0,
+              "width": 4
+            },
+            {
+              "address": "0x3e903908",
+              "kind": "decoder_consumer_batch_counter",
+              "pc": "0x8400c4c8",
+              "value": 128,
+              "width": 1
+            },
+            {
+              "address": "0x2000a048",
+              "kind": "radio_indication_consumer",
+              "pc": "0x8400c4e0",
+              "value": 1535,
+              "width": 4
+            },
+            {
+              "address": "0x3e903908",
+              "kind": "decoder_consumer_batch_counter",
+              "pc": "0x8400c4e6",
+              "value": 0,
+              "width": 1
+            }
+          ]
+        }
+      ]
+    },
+    "rx_publication": {
+      "census": "s2:93-105: resolved RV roots write indices, not status or masks",
+      "evidence": "s2:11-19,47-71; s7:7-13",
+      "index_without_packet": "s2:61: exhausted staging retry pulses index twice",
+      "rx_indices": [
+        "0x1ec0d188",
+        "0x1ec0d198"
+      ],
+      "scope": "reported offline path, not a per-store receipt here",
+      "source_order": [
+        "descriptor metadata",
+        "fence",
+        "owner",
+        "fence",
+        "index"
+      ],
+      "tx_indices": [
+        "0x1ec0d0ac",
+        "0x1ec0d0bc"
+      ]
+    }
+  },
+  "physical": false,
+  "raw_audit": {
+    "changed_code_bytes": 1566,
+    "changed_data_bytes": 32,
+    "child": {
+      "code_sha256": "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+      "data_sha256": "d4e77ba1817728f46aaaa298d3210498ff943e16a10e7c53e8b5b86c2cf324bd"
+    },
+    "code_bytes": 1099244,
+    "data_bytes": 25728,
+    "data_code_digest_offsets": [
+      25664,
+      25696
+    ],
+    "hook": {
+      "after": "6f80c417",
+      "before": "31716ac9",
+      "displacement": 295292,
+      "site": 2214642308,
+      "target": 2214937600
+    },
+    "lock_fingerprints": [
+      "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+      "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105"
+    ],
+    "parent": {
+      "code_sha256": "9600bf4891c75af91fadee07ecde6e3163f7cda22b0a8760b9e42a093ed3fc49",
+      "data_sha256": "8ab53f0410b9d96095ffcc26e74193a8f0f875cceb453e1e457f50556f16fcb2"
+    },
+    "reader": {
+      "abi": {
+        "rxr_diagnostic": 2214611188,
+        "rxr_enqueue": 2214636592,
+        "rxr_release": 2214612238
+      },
+      "bytes": 1654,
+      "discard": 2214939248,
+      "elf_sha256": "fb2ee674ed594fa0006d2128d0c259bbfb1d149a20f4aa57d81da7355918a3ea",
+      "end": 2214939254,
+      "entry_function_bytes": 532,
+      "section": ".rx_reader",
+      "sha256": "d7ffceb726978244b55e9cb8ad8f3f5e04f4597ff310fa024b046259f23a38f1",
+      "start": 2214937600
+    },
+    "verdict": "exact experimental raw delta"
+  },
+  "reader_pair": "3a17cbcfeeff487eeb95bd2a3c672a7e1ab430b259f60848efce724937d7c24a",
+  "station": [
+    {
+      "events": 34,
+      "fired": false,
+      "name": "station_wrap",
+      "reaction": null,
+      "returned": true,
+      "trace": "42a21534b331819d258e134429db325724ccff83b4d08a43f3dba428a36a4358"
+    },
+    {
+      "events": 16,
+      "fired": true,
+      "name": "station_ff_match",
+      "reaction": {
+        "trigger": [
+          "load",
+          1159766188,
+          4,
+          4278190080
+        ],
+        "writes": [
+          [
+            1049633248,
+            4,
+            1159790592
+          ]
+        ]
+      },
+      "returned": true,
+      "trace": "25972925564721703b487fb47334ddfe4b7f285a3fa26ee77792fe8e9476803f"
+    },
+    {
+      "events": 16,
+      "fired": true,
+      "name": "station_ff_wrong_gen",
+      "reaction": {
+        "trigger": [
+          "load",
+          1159766188,
+          4,
+          4278190080
+        ],
+        "writes": [
+          [
+            1049633248,
+            4,
+            1159790592
+          ]
+        ]
+      },
+      "returned": true,
+      "trace": "570a0d6d0f91f94876416f277ca15a97a297468ac4919fe4853f002227398c10"
+    },
+    {
+      "events": 16,
+      "fired": true,
+      "name": "station_ff_still_ff",
+      "reaction": {
+        "trigger": [
+          "load",
+          1159766188,
+          4,
+          4278190080
+        ],
+        "writes": [
+          [
+            1049633248,
+            4,
+            1159790592
+          ]
+        ]
+      },
+      "returned": true,
+      "trace": "dfd8cb483ed38921d8c68c365f48673fd06e15206af7b170fcf3201db327cd32"
+    },
+    {
+      "events": 13,
+      "fired": false,
+      "name": "station_non_ff",
+      "reaction": {
+        "trigger": [
+          "load",
+          1159766188,
+          4,
+          4278190080
+        ],
+        "writes": [
+          [
+            1049633248,
+            4,
+            1159790592
+          ]
+        ]
+      },
+      "returned": true,
+      "trace": "083447edf514731284daadb4a46abba183ebe0d438b5254da3f2ce83ae4883f3"
+    },
+    {
+      "events": 19,
+      "fired": true,
+      "name": "special_ff_retains_base",
+      "reaction": {
+        "trigger": [
+          "load",
+          1158676652,
+          4,
+          4278190080
+        ],
+        "writes": [
+          [
+            1049642380,
+            4,
+            1158742016
+          ],
+          [
+            1158676652,
+            4,
+            33554432
+          ]
+        ]
+      },
+      "returned": true,
+      "trace": "22e9af3289fcf146427de94d957fd38de5c56ad7ee693622ecd7e25e86f1745c"
+    }
+  ]
+}

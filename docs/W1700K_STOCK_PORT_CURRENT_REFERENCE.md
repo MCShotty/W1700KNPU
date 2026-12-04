@@ -1,5 +1,14 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - Composed RX Reader And Hart-6 Gate
+
+TX7 remains selected. The [new experimental reader pair](../research/checkpoints/2026-12-04-rx-reader/REPORT.md)
+matches the selected multi-ticket path and its alternate-ring fences through
+the checked loader. All eight harts park; hart 6 enters its polling worker
+and follows the selected startup detour, with no reader call or admission.
+Separate RV32 caller tests and ARM64 Linux byte readback are not physical
+IRQ, READY, client or TXFREE evidence.
+
 ## 2026-12-04 - RX Ingress And Seven Fragments
 
 Selected TX7 and mt76 r7 are unchanged. A [two-source experimental pair](../research/checkpoints/2026-12-04-rx-staging-ingress/REPORT.md)

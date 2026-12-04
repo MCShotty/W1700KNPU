@@ -1,0 +1,460 @@
+{
+  "admission": 0,
+  "code": "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+  "compared": "632537db6d9a9530274626b4f69efdc7593fa16a04cb5cc8c4f72d9598dcba43",
+  "coordinator": {
+    "discovered": true,
+    "hart": 0,
+    "identity_sha256": "63c29b9a12a4f16ab589f71220e622a1395c3830109177f19b025b29dda4ceba",
+    "parked": 1,
+    "plan_sha256": "051e7669bf75a33ea870d5b769296409e032a30b4ee3673ed6a3bf2675e2364f",
+    "queried": true,
+    "reset_pc": "0x8400420a",
+    "version_after_discover": 1111
+  },
+  "data_published": "5cae8ff9094845aba869bcd9ca505e8e8195c3e0f07abb57f4f0b708047a0a43",
+  "data_raw": "d4e77ba1817728f46aaaa298d3210498ff943e16a10e7c53e8b5b86c2cf324bd",
+  "events": {
+    "fixture_denial": {
+      "callbacks": [],
+      "flags": 3,
+      "reads": [],
+      "returned_stack": "0x84020e00",
+      "words": [
+        48,
+        10,
+        0
+      ]
+    },
+    "parked": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "setup": [
+      {
+        "callbacks": [
+          "0x8400ff88"
+        ],
+        "flags": 7,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          17,
+          18,
+          0
+        ]
+      },
+      {
+        "callbacks": [
+          "0x8400fb84"
+        ],
+        "flags": 7,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          16,
+          32,
+          2428502016
+        ]
+      },
+      {
+        "callbacks": [
+          "0x8400febe"
+        ],
+        "flags": 7,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          16,
+          8,
+          2315255808
+        ]
+      },
+      {
+        "callbacks": [
+          "0x8400fb2e"
+        ],
+        "flags": 7,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          16,
+          23,
+          2361393152
+        ]
+      },
+      {
+        "callbacks": [
+          "0x8400feac"
+        ],
+        "flags": 7,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          16,
+          7,
+          2428559360
+        ]
+      },
+      {
+        "callbacks": [
+          "0x8400ff0c"
+        ],
+        "flags": 7,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          16,
+          12,
+          0
+        ]
+      }
+    ],
+    "strict_denials": [
+      {
+        "callbacks": [],
+        "flags": 3,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          16,
+          1,
+          1536
+        ]
+      },
+      {
+        "callbacks": [],
+        "flags": 3,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          18,
+          1,
+          1024
+        ]
+      },
+      {
+        "callbacks": [],
+        "flags": 3,
+        "reads": [
+          {
+            "offset": 0,
+            "size": 4
+          },
+          {
+            "offset": 4,
+            "size": 4
+          },
+          {
+            "offset": 8,
+            "size": 4
+          }
+        ],
+        "returned_stack": "0x84020e00",
+        "words": [
+          26,
+          1,
+          512
+        ]
+      }
+    ],
+    "version_before_discover": {
+      "callbacks": [
+        "0x840101a6"
+      ],
+      "flags": 7,
+      "reads": [
+        {
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "offset": 4,
+          "size": 4
+        },
+        {
+          "offset": 8,
+          "size": 4
+        }
+      ],
+      "returned_stack": "0x84020e00",
+      "words": [
+        48,
+        10,
+        1111
+      ]
+    },
+    "workers": [
+      {
+        "entry_from_early_wait": false,
+        "hart": 1,
+        "native_entry_sites_observed": [
+          "0x84000000",
+          "0x84000104",
+          "0x84000190",
+          "0x8400326a",
+          "0x840032e2",
+          "0x84004348",
+          "0x8400cdc6",
+          "0x8400e3f4"
+        ],
+        "parked": 1,
+        "pc": "0x840400b2",
+        "sp": "0x84025cc0",
+        "startup_site": "0x8400ce1c"
+      },
+      {
+        "entry_from_early_wait": false,
+        "hart": 2,
+        "native_entry_sites_observed": [
+          "0x84000000",
+          "0x84000104",
+          "0x840001a0",
+          "0x84003106",
+          "0x84003200",
+          "0x84003254",
+          "0x8400326a",
+          "0x840032e2",
+          "0x84004348",
+          "0x8400ec48",
+          "0x8400ee0a"
+        ],
+        "parked": 1,
+        "pc": "0x840400b2",
+        "sp": "0x84029cf0",
+        "startup_site": "0x8400ec7e"
+      },
+      {
+        "entry_from_early_wait": false,
+        "hart": 3,
+        "native_entry_sites_observed": [
+          "0x84000000",
+          "0x84000104",
+          "0x840001c0",
+          "0x840009bc",
+          "0x8400326a",
+          "0x840032e2",
+          "0x84004348",
+          "0x8400e3fc",
+          "0x840103aa"
+        ],
+        "parked": 1,
+        "pc": "0x840400b2",
+        "sp": "0x8402dcd0",
+        "startup_site": "0x8400e440"
+      },
+      {
+        "entry_from_early_wait": false,
+        "hart": 4,
+        "native_entry_sites_observed": [
+          "0x84000000",
+          "0x84000104",
+          "0x84000a82",
+          "0x8400326a",
+          "0x840032e2",
+          "0x84004348",
+          "0x8400d0ae",
+          "0x8400e7f0"
+        ],
+        "parked": 1,
+        "pc": "0x840400b2",
+        "sp": "0x84031d10",
+        "startup_site": "0x8400d0ea"
+      },
+      {
+        "entry_from_early_wait": false,
+        "hart": 5,
+        "native_entry_sites_observed": [
+          "0x84000000",
+          "0x84000104",
+          "0x84000aa6",
+          "0x8400326a",
+          "0x840032e2",
+          "0x84004348",
+          "0x8400cb0e",
+          "0x8400e7f8"
+        ],
+        "parked": 1,
+        "pc": "0x840400b2",
+        "sp": "0x84035d20",
+        "startup_site": "0x8400cb3e"
+      },
+      {
+        "entry_from_early_wait": false,
+        "hart": 6,
+        "native_entry_sites_observed": [
+          "0x84000000",
+          "0x84000104",
+          "0x84000aca",
+          "0x8400326a",
+          "0x840032e2",
+          "0x84004348",
+          "0x8400cd1a",
+          "0x8400e800"
+        ],
+        "parked": 1,
+        "pc": "0x840400b2",
+        "sp": "0x84039d10",
+        "startup_site": "0x8400cd3e"
+      },
+      {
+        "entry_from_early_wait": false,
+        "hart": 7,
+        "native_entry_sites_observed": [
+          "0x84000000",
+          "0x84000104",
+          "0x84000aee",
+          "0x84003106",
+          "0x84003200",
+          "0x84003254",
+          "0x8400326a",
+          "0x840032e2",
+          "0x84004348",
+          "0x8400e808"
+        ],
+        "parked": 1,
+        "pc": "0x840400b2",
+        "sp": "0x8403dd40",
+        "startup_site": "0x84000b24"
+      }
+    ]
+  },
+  "forced_ready": false,
+  "ingress_receipt": "e94493934094fb8fd7299f89cab5212c99bac9e625c5d6b8bf748bc45de2f70f",
+  "parent_receipt": "08eb10bc64deba93e983e1f883a4b4315a7c74ffc707de254ef5f83ccba897a5",
+  "physical": false,
+  "post_load_elf": false,
+  "pre_load_symbol_observers_only": true,
+  "reader": {
+    "body_bytes": 1654,
+    "body_sha256": "d7ffceb726978244b55e9cb8ad8f3f5e04f4597ff310fa024b046259f23a38f1",
+    "detour_sha256": "ffabe2f1058311e683a2fd4818f250a7526dbd19baa1e980fee68b55bd1d9c62",
+    "entry": 2214937600,
+    "helpers": {
+      "rxr_diagnostic": {
+        "address": 2214611188,
+        "prefix_sha256": "8d2d4b5d6dc04666191750a71ebccb29f02279e429d8c3f675563467dbe1d4a5"
+      },
+      "rxr_enqueue": {
+        "address": 2214636592,
+        "prefix_sha256": "3bc70828218e8119d120e12a5b54509f328f9512031f33d1b6c9e3ae99cd1029"
+      },
+      "rxr_release": {
+        "address": 2214612238,
+        "prefix_sha256": "5e413085a18abae5e0e5adefdcf4c9c5e87006b75cb1bc37a2ddfc3a4f9e94b4"
+      }
+    },
+    "site": 2214642308
+  },
+  "schema": "rx-reader-raw-reset/v1"
+}

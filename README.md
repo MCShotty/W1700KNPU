@@ -25,6 +25,12 @@ adds the C staging dispatcher, matched loader export and two-to-seven-fragment
 Linux tests. Both images delivered identical Ethernet bytes up to mac80211;
 the 12 workers' source and verification results are pinned separately.
 
+The [composed indication reader](research/checkpoints/2026-12-04-rx-reader/REPORT.md)
+now runs from its public firmware entry in a separate loader-qualified pair.
+It preserves single-owner block returns and both type-4 publication fences.
+The native caller's post-return behavior is verified separately from cold
+hart 6, which stopped at its startup gate.
+
 ## Predecessor: tx6p5
 
 **r38728-merged-3e2654d3e6-tx6p5**, Linux **6.18.64**, mt76 **r7**.
