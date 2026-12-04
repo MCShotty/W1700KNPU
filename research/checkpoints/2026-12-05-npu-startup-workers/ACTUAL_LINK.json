@@ -1,0 +1,55 @@
+{
+  "checked": {
+    "code_base": 2214592512,
+    "gate_entry": 2214883328,
+    "leaf_range": [
+      2214942720,
+      2214943256
+    ],
+    "physical_readiness": "not assessed",
+    "published_data_identity": "verified",
+    "raw_data_code_digest_range": [
+      25664,
+      25696
+    ],
+    "receipt_production_selected": false,
+    "relocations": [
+      {
+        "auipc": 2214942238,
+        "helper": "w17_first",
+        "jalr": 2214942242,
+        "leaf_symbol": "l2",
+        "new_target": 2214942720,
+        "old_target": 2214646176
+      },
+      {
+        "auipc": 2214942254,
+        "helper": "w17_second",
+        "jalr": 2214942258,
+        "leaf_symbol": "tables",
+        "new_target": 2214942776,
+        "old_target": 2214646228
+      },
+      {
+        "auipc": 2214942374,
+        "helper": "w17_aux_init",
+        "jalr": 2214942378,
+        "leaf_symbol": "aux",
+        "new_target": 2214943006,
+        "old_target": 2214631452
+      }
+    ],
+    "rx_entry": 2214633416,
+    "static_raw_integrity": "verified"
+  },
+  "leaf": "e2f3f9a36d2329b7d907d366920a648b57908ee8e7b4dfe66fda4f2106298d9c",
+  "physical": false,
+  "prefix": "4d9762441e594aa7d3c132d756f918c76ff25eddc0db38567c95eb5e92105bda",
+  "wrong_view_refusals": [
+    "prefix_raw_data",
+    "leaf_raw_data",
+    "leaf_code",
+    "prefix_published_data",
+    "leaf_published_data"
+  ]
+}

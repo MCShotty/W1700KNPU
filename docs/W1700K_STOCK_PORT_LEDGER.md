@@ -1,5 +1,15 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Cold Initialization And Host Ring Ownership
+
+The [new setup prefix](../research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md) retained the actual selected gate at `0x8400e37a`. The experimental [three-function pair](../research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) then relinked only the calls for L2 initialization, the sixteen-row queue table and the 2,048-slot auxiliary ring. The matched pair rebuilt and passed the actual loader; all five cross/mutation controls failed before publication. On real RV32 reset execution the coordinator ran the full 256 KiB clear, registered the auxiliary handler, entered the unchanged gate and all eight harts parked. Experimental CODE `27be4217`, not selected for production.
+
+A separate r7 run observed all four host base publications; the native validator accepted the actual r7 counts and rejected the measured retail TX1 count. Both native radio packers matched on WM/DSP/WA START; MT7996 and MT7993 request 7 and 3 at the shared after-WA poll. No radio readiness response, physical IRQ, retirement, current FIT boot or client traffic was inferred. Production lock `fcc181b2` is unchanged.
+
+The [additional twelve direct workers](../research/checkpoints/2026-12-05-npu-startup-workers/REPORT.md) produced seven freestanding C implementations and five independent audit tools. Six paired native RX-setup cases matched both full rings, 34 cases matched lookup and bootstrap callers, and two matched the 8,192-ID ring. Native byte-fill store order exposed 996 mismatches in the first draft; all 1,043 cases matched after correction. These bodies are not yet integrated into the experimental pair. The image verifier separately accepted the actual loader views and refused five incorrect combinations.
+
+The [verified 339-exchange owner](../research/checkpoints/2026-12-04-npu-cold-admission/GATE_OWNER.json) entered the selected gate once. Exchange 338 set mode/service to `3/1`, but all eight harts stayed parked, epoch 1 had no release or ready acknowledgements, and all five drain slots remained zero. The compiled read-only reclaim predicate short-circuited at the ingress slot. All eight control replies matched independent owner snapshots, with no observed gate return or ring sampler call. A validated host geometry is not evidence of a device release.
+
 ## 2026-12-04 - Primary RX Source Preserves The Selected Refusal Path
 
 The [corrected primary CODE/DATA pair](../research/checkpoints/2026-12-04-primary-rx-workers/REPORT.md) adds 460 RV32 bytes, including

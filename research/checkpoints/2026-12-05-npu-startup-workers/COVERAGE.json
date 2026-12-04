@@ -1,0 +1,556 @@
+{
+  "full_claim_refused": true,
+  "hardware": false,
+  "receipts": {
+    "s3": "e2f3f9a36d2329b7d907d366920a648b57908ee8e7b4dfe66fda4f2106298d9c",
+    "s4": "7154bdf9d06efa0b0c252321e79565bde72a3a48daec9d6916acddff4adbc6d8",
+    "s5": "65bf61b4a147e24f11906b48196394df6b7d84f907bcef1c95bb75789fc2315b",
+    "s6": "c45bcd72e040ad6929d1fa2a1fa2d895ade78acf3e1fc4c49d5227ae4c07a325",
+    "s7": "ab5271188d1f4d2a1930c944ea7313d42772aaa00a54f257a57954531e48c524",
+    "s8": "d5f427e92c7cf16aa15687f545b5e963e13dec41ff29d09fc0495f412f6b3b95"
+  },
+  "report": {
+    "excluded": {
+      "disallowed_retail_gate_target": "0x8400f832",
+      "inherited_reservations": [
+        [
+          "0x8405403c",
+          "0x84054170"
+        ],
+        [
+          "0x84054200",
+          "0x84054366"
+        ],
+        [
+          "0x84054400",
+          "0x84054a76"
+        ],
+        [
+          "0x84054b00",
+          "0x84054e80"
+        ],
+        [
+          "0x84055200",
+          "0x840553cc"
+        ]
+      ],
+      "registration_callback": "address passed, not evidence of delivery or callback execution",
+      "scope": "no credit for padding, native body size guesses, data writes, repeated executions, or transitive startup"
+    },
+    "exclusive_bytes": {
+      "isolated_leaf_text_not_added": 540,
+      "linked_leaves": 536,
+      "linked_owned_union": 734,
+      "linked_wrapper_overlay_including_patch": 198,
+      "original_leaf_windows_not_added": 550,
+      "public_bypassed_native": 64,
+      "public_checked_envelope": 196,
+      "public_retained_native": 128
+    },
+    "full_claim_blockers": [
+      "public.prologue",
+      "public.gate_call",
+      "public.continuation",
+      "native registration @ 0x84003254",
+      "w17_diag @ 0x840048f4",
+      "leaf lookup @ 0x84005200",
+      "w17_rx_init @ 0x84009fc8",
+      "tables helper 2 @ 0x8400a364",
+      "w17_primary_init @ 0x8400a3bc",
+      "tables helper 1 @ 0x8400b928",
+      "tables helper 3 @ 0x8400baae",
+      "w17_lookup @ 0x8400fab2",
+      "aligned native clear @ 0x840103aa",
+      "selected gate @ 0x84047000"
+    ],
+    "fully_reconstructed": false,
+    "image_lineage": {
+      "combined_pair_report_id": "e2f3f9a36d2329b7d907d366920a648b57908ee8e7b4dfe66fda4f2106298d9c",
+      "combined_raw": "27be42175bf845f0580f2897176a6b0712eed65ff91200ee1f42e5ec44ee701c",
+      "combined_runtime_data": "ed315171418a8772860cd7d8008d70d8ed8dad32a707b2e8c710da14e0aa67cd",
+      "prefix_only_raw": "5dcbef257985527494e65fee8f727839fdb00af6018dbaa597d71259e82cedf2"
+    },
+    "loader_reset": {
+      "s3": "combined checked/copy/publish/expose observed, including repeat; negative tuples rejected",
+      "s4": "raw reset on the matching copied image; stopped without gate continuation/release",
+      "s7": "previous prefix-only raw reset observer; no post-load ELF"
+    },
+    "regions": {
+      "island.bridge": {
+        "bytes": 16,
+        "implementation": "linked bridge glue",
+        "interval": [
+          "0x84055600",
+          "0x84055610"
+        ],
+        "owned_bytes": 16,
+        "refs": [
+          "s4",
+          "s6",
+          "s7"
+        ],
+        "reset": "bridge entry observed"
+      },
+      "island.c_prefix": {
+        "bytes": 178,
+        "implementation": "linked C prefix (w17_setup_prefix)",
+        "interval": [
+          "0x84055610",
+          "0x840556c2"
+        ],
+        "owned_bytes": 178,
+        "refs": [
+          "s3",
+          "s4",
+          "s6",
+          "s7",
+          "s8"
+        ],
+        "reset": "s7 older prefix entry/return; s4 combined path through redirected calls and rejoin"
+      },
+      "leaf.aux": {
+        "bytes": 250,
+        "implementation": "linked leaf replacement",
+        "interval": [
+          "0x8405591e",
+          "0x84055a18"
+        ],
+        "isolated_equivalence": {
+          "address_space": "test-only",
+          "evidence": "s5 controlled oracle; event/clear projection matches s3 selected_native",
+          "interval": [
+            "0x85000122",
+            "0x8500021c"
+          ],
+          "native_clear_seeds": [],
+          "seeds": [
+            1,
+            2,
+            7
+          ]
+        },
+        "original_sha256": "9d94856f370d548b0bc9f194f914969817c5ab672f6649a3c5d0a41b09dfead7",
+        "original_window": [
+          "0x8400981c",
+          "0x8400990e"
+        ],
+        "owned_bytes": 250,
+        "redirect": {
+          "jalr": "0x840556aa",
+          "new": "0x8405591e",
+          "old": "0x8400981c",
+          "symbol": "w17_aux_init"
+        },
+        "refs": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reset": "s4 combined raw reset: entry and return observed",
+        "source_sha256": "adb87e4eff76e3c03ff2668fe6deb763101334df4a2cb9abee7deb8f56557fb6"
+      },
+      "leaf.l2": {
+        "bytes": 56,
+        "implementation": "linked leaf replacement",
+        "interval": [
+          "0x84055800",
+          "0x84055838"
+        ],
+        "isolated_equivalence": {
+          "address_space": "test-only",
+          "evidence": "s5 controlled oracle; event/clear projection matches s3 selected_native",
+          "interval": [
+            "0x85000000",
+            "0x85000038"
+          ],
+          "native_clear_seeds": [
+            7
+          ],
+          "seeds": [
+            1,
+            2,
+            7
+          ]
+        },
+        "original_sha256": "89cb3a1b929dd6b369c9fafdb331b435b3b839395dc814f085147b9d9ec0b89b",
+        "original_window": [
+          "0x8400d1a0",
+          "0x8400d1d4"
+        ],
+        "owned_bytes": 56,
+        "redirect": {
+          "jalr": "0x84055622",
+          "new": "0x84055800",
+          "old": "0x8400d1a0",
+          "symbol": "w17_first"
+        },
+        "refs": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reset": "s4 combined raw reset: entry and return observed",
+        "source_sha256": "5d5d843c02fccaf45b0aed5a6d18d9e1bb629835d203e95de25569f6b8ecf733"
+      },
+      "leaf.tables": {
+        "bytes": 230,
+        "implementation": "linked leaf replacement",
+        "interval": [
+          "0x84055838",
+          "0x8405591e"
+        ],
+        "isolated_equivalence": {
+          "address_space": "test-only",
+          "evidence": "s5 controlled oracle; event/clear projection matches s3 selected_native",
+          "interval": [
+            "0x85000038",
+            "0x85000122"
+          ],
+          "native_clear_seeds": [],
+          "seeds": [
+            1,
+            2,
+            7
+          ]
+        },
+        "original_sha256": "2985c1d4b2942d0df642e0ed98d8610ca8129a1c51ee7816e786331a24bc9682",
+        "original_window": [
+          "0x8400d1d4",
+          "0x8400d2d4"
+        ],
+        "owned_bytes": 230,
+        "redirect": {
+          "jalr": "0x84055632",
+          "new": "0x84055838",
+          "old": "0x8400d1d4",
+          "symbol": "w17_second"
+        },
+        "refs": [
+          "s3",
+          "s4",
+          "s5"
+        ],
+        "reset": "s4 combined raw reset: entry and return observed",
+        "source_sha256": "b9eba3d0d4d7ec0da28a668d559772aa0b14783623e2719ca78e3d0f408ea4dc"
+      },
+      "public.bypassed": {
+        "bytes": 64,
+        "implementation": "bypassed original prefix remainder",
+        "interval": [
+          "0x8400e33a",
+          "0x8400e37a"
+        ],
+        "owned_bytes": 0,
+        "refs": [
+          "s6",
+          "s7"
+        ],
+        "reset": "not on pinned detour path"
+      },
+      "public.continuation": {
+        "bytes": 118,
+        "implementation": "retained native",
+        "interval": [
+          "0x8400e37e",
+          "0x8400e3f4"
+        ],
+        "owned_bytes": 0,
+        "refs": [
+          "s4",
+          "s6",
+          "s7"
+        ],
+        "reset": "not observed after gate",
+        "start_store_pc": "0x8400e38a"
+      },
+      "public.detour": {
+        "bytes": 4,
+        "implementation": "patched JAL",
+        "interval": [
+          "0x8400e336",
+          "0x8400e33a"
+        ],
+        "owned_bytes": 4,
+        "refs": [
+          "s4",
+          "s6",
+          "s7"
+        ],
+        "reset": "public to bridge observed"
+      },
+      "public.gate_call": {
+        "bytes": 4,
+        "implementation": "retained selected JAL (w17_rejoin)",
+        "interval": [
+          "0x8400e37a",
+          "0x8400e37e"
+        ],
+        "owned_bytes": 0,
+        "refs": [
+          "s4",
+          "s6",
+          "s7"
+        ],
+        "reset": "gate call and selected entry observed"
+      },
+      "public.prologue": {
+        "bytes": 6,
+        "implementation": "retained native",
+        "interval": [
+          "0x8400e330",
+          "0x8400e336"
+        ],
+        "owned_bytes": 0,
+        "refs": [
+          "s4",
+          "s6",
+          "s7"
+        ],
+        "reset": "public/bridge ingress observed; prologue preserved"
+      }
+    },
+    "schema": "cold-startup-source-inventory/v1",
+    "scope": "pinned offline experimental wrapper envelope and three leaves; not production, hardware parity, or dynamic byte coverage",
+    "unresolved_native_selected": [
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "leaf.aux",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)",
+              "s4 combined reset: observed native delegation"
+            ],
+            "isolated_args": [
+              95,
+              2214629230,
+              1
+            ]
+          }
+        ],
+        "name": "native registration",
+        "owned_bytes": 0,
+        "pc": "0x84003254"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "island.c_prefix",
+            "conditional": true,
+            "evidence": [
+              "s6 static binding",
+              "s8 source call"
+            ],
+            "sites": [
+              "0x84055666",
+              "0x8405569a"
+            ]
+          },
+          {
+            "caller": "public.continuation",
+            "evidence": [
+              "s7 static JAL; after gate not seen in s4"
+            ],
+            "sites": [
+              "0x8400e3b6",
+              "0x8400e3e0",
+              "0x8400e3ee"
+            ]
+          },
+          {
+            "caller": "leaf.l2",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)"
+            ],
+            "isolated_args": [
+              2214709060,
+              2214707004
+            ]
+          }
+        ],
+        "name": "w17_diag",
+        "owned_bytes": 0,
+        "pc": "0x840048f4"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "leaf.tables",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)"
+            ],
+            "isolated_args": [
+              265
+            ]
+          },
+          {
+            "caller": "leaf.aux",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)"
+            ],
+            "isolated_args": [
+              385
+            ]
+          }
+        ],
+        "name": "leaf lookup",
+        "owned_bytes": 0,
+        "pc": "0x84005200"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "island.c_prefix",
+            "conditional": false,
+            "evidence": [
+              "s6 static binding",
+              "s8 source call"
+            ],
+            "sites": [
+              "0x840556b2"
+            ]
+          }
+        ],
+        "name": "w17_rx_init",
+        "owned_bytes": 0,
+        "pc": "0x84009fc8"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "leaf.tables",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)"
+            ],
+            "isolated_args": [
+              2
+            ]
+          }
+        ],
+        "name": "tables helper 2",
+        "owned_bytes": 0,
+        "pc": "0x8400a364"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "island.c_prefix",
+            "conditional": false,
+            "evidence": [
+              "s6 static binding",
+              "s8 source call"
+            ],
+            "sites": [
+              "0x840556a2"
+            ]
+          }
+        ],
+        "name": "w17_primary_init",
+        "owned_bytes": 0,
+        "pc": "0x8400a3bc"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "leaf.tables",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)"
+            ],
+            "isolated_args": []
+          }
+        ],
+        "name": "tables helper 1",
+        "owned_bytes": 0,
+        "pc": "0x8400b928"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "leaf.tables",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)"
+            ],
+            "isolated_args": []
+          }
+        ],
+        "name": "tables helper 3",
+        "owned_bytes": 0,
+        "pc": "0x8400baae"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "island.c_prefix",
+            "conditional": false,
+            "evidence": [
+              "s6 static binding",
+              "s8 source call"
+            ],
+            "sites": [
+              "0x84055642",
+              "0x84055676"
+            ]
+          },
+          {
+            "caller": "public.continuation",
+            "evidence": [
+              "s7 static JAL; after gate not seen in s4"
+            ],
+            "sites": [
+              "0x8400e3c0"
+            ]
+          }
+        ],
+        "name": "w17_lookup",
+        "owned_bytes": 0,
+        "pc": "0x8400fab2"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "leaf.l2",
+            "evidence": [
+              "s5 isolated helper call (controlled except actual L2 seed-7 clear)",
+              "s4 combined reset: observed native delegation"
+            ],
+            "isolated_args": [
+              1049100288,
+              0,
+              262144
+            ]
+          }
+        ],
+        "name": "aligned native clear",
+        "owned_bytes": 0,
+        "pc": "0x840103aa"
+      },
+      {
+        "body": "not reconstructed; extent not credited",
+        "edges": [
+          {
+            "caller": "public.gate_call",
+            "evidence": [
+              "s6/s7 selected binding",
+              "s4 combined reset: observed selected entry; no continuation"
+            ],
+            "sites": [
+              "0x8400e37a"
+            ]
+          }
+        ],
+        "name": "selected gate",
+        "owned_bytes": 0,
+        "pc": "0x84047000"
+      }
+    ]
+  }
+}

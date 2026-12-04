@@ -1,0 +1,763 @@
+{
+  "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "constructor": "5f7703a3fd9280ede210f3676b11560e05ff4c8dc7f69b52d9c31c65f5421f6b",
+  "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+  "events": [
+    {
+      "after_wire": 12,
+      "arm_return": 285216296,
+      "caller": "mt76_dma_queue_reset+0x114",
+      "offset": 168,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 12,
+      "arm_return": 285215904,
+      "caller": "mt76_dma_sync_idx+0xac",
+      "offset": 164,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 1024,
+      "width": 4
+    },
+    {
+      "after_wire": 12,
+      "arm_return": 285215860,
+      "caller": "mt76_dma_sync_idx+0x80",
+      "offset": 160,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 2198077440,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285216296,
+      "caller": "mt76_dma_queue_reset+0x114",
+      "offset": 392,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285216260,
+      "caller": "mt76_dma_queue_reset+0xf0",
+      "offset": 396,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285215904,
+      "caller": "mt76_dma_sync_idx+0xac",
+      "offset": 388,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 512,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285215860,
+      "caller": "mt76_dma_sync_idx+0x80",
+      "offset": 384,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 2198044672,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285214936,
+      "caller": "mt76_dma_read_dma_idx+0x70",
+      "offset": 396,
+      "op": "read",
+      "stage": null,
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285216296,
+      "caller": "mt76_dma_queue_reset+0x114",
+      "offset": 408,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285216260,
+      "caller": "mt76_dma_queue_reset+0xf0",
+      "offset": 412,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285215904,
+      "caller": "mt76_dma_sync_idx+0xac",
+      "offset": 404,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 512,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285215860,
+      "caller": "mt76_dma_sync_idx+0x80",
+      "offset": 400,
+      "op": "write",
+      "stage": null,
+      "to_device": true,
+      "value": 2198061056,
+      "width": 4
+    },
+    {
+      "after_wire": 23,
+      "arm_return": 285214936,
+      "caller": "mt76_dma_read_dma_idx+0x70",
+      "offset": 412,
+      "op": "read",
+      "stage": null,
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 301,
+      "arm_return": 285216296,
+      "caller": "mt76_dma_queue_reset+0x114",
+      "offset": 184,
+      "op": "write",
+      "stage": "hardware-start-test",
+      "to_device": true,
+      "value": 0,
+      "width": 4
+    },
+    {
+      "after_wire": 301,
+      "arm_return": 285215904,
+      "caller": "mt76_dma_sync_idx+0xac",
+      "offset": 180,
+      "op": "write",
+      "stage": "hardware-start-test",
+      "to_device": true,
+      "value": 512,
+      "width": 4
+    },
+    {
+      "after_wire": 301,
+      "arm_return": 285215860,
+      "caller": "mt76_dma_sync_idx+0x80",
+      "offset": 176,
+      "op": "write",
+      "stage": "hardware-start-test",
+      "to_device": true,
+      "value": 2208825344,
+      "width": 4
+    }
+  ],
+  "hardware_started": false,
+  "host_rows": [
+    {
+      "bar": 885840,
+      "desc": 1224998912,
+      "dma": 2198077440,
+      "n": 1024,
+      "name": "tx0",
+      "q": 1610637312,
+      "rc": 0,
+      "stride": 208
+    },
+    {
+      "bar": 0,
+      "desc": 1224966144,
+      "dma": 2198044672,
+      "n": 512,
+      "name": "npu-rx0",
+      "q": 1073757672,
+      "rc": 0,
+      "stride": 24
+    },
+    {
+      "bar": 0,
+      "desc": 1224982528,
+      "dma": 2198061056,
+      "n": 512,
+      "name": "npu-rx1",
+      "q": 1073757800,
+      "rc": 0,
+      "stride": 24
+    },
+    {
+      "bar": 869408,
+      "desc": 1235746816,
+      "dma": 2208825344,
+      "n": 512,
+      "name": "tx1",
+      "q": 1611841536,
+      "rc": 0,
+      "stride": 208
+    }
+  ],
+  "observer_mmio_reads": false,
+  "observer_mmio_writes": false,
+  "physical": false,
+  "queues": "f4b8fc9961aeed13f7cb36547a1290e5cddd820a58423b2b6cd5984d9ef3688a",
+  "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+  "schema": "selected-host-adapter-programming/v1",
+  "snapshots": {
+    "band1.after": {
+      "events": 16,
+      "gate": {
+        "admission": {
+          "active": 0,
+          "closed": 1,
+          "deferred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0
+        },
+        "barrier": {
+          "armed": 0,
+          "drained": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "prepared": 0,
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "released": 0,
+          "request": 1
+        },
+        "bootstrap": {
+          "failed": 0,
+          "inflight": 0,
+          "magic": 827347778,
+          "retained_mask": 30,
+          "step": 6
+        },
+        "cache": {
+          "count0": 0,
+          "count1": 0,
+          "rx0": 0,
+          "rx1": 0,
+          "tx0": 0,
+          "tx1": 0
+        },
+        "session": {
+          "admission_nonce_match": true,
+          "boot_nonzero": true,
+          "nonce_nonzero": true,
+          "setup_boot_match": true,
+          "setup_nonce_match": true
+        },
+        "setup": {
+          "completed": 24,
+          "endpoint_base": 536870912,
+          "endpoint_bytes": 1048576,
+          "failed": 0,
+          "inflight": 0
+        },
+        "worker": {
+          "feature": 0,
+          "mode": 0,
+          "service": 0,
+          "start": 0
+        }
+      },
+      "host_stage": null,
+      "normal_queue_count": 21,
+      "offsets": {
+        "0x180": 2198044672,
+        "0x184": 512,
+        "0x188": 0,
+        "0x18c": 0,
+        "0x190": 2198061056,
+        "0x194": 512,
+        "0x198": 0,
+        "0x19c": 0,
+        "0xa0": 2198077440,
+        "0xa4": 1024,
+        "0xa8": 0,
+        "0xb0": 2208825344,
+        "0xb4": 512,
+        "0xb8": 0
+      },
+      "wire": 301
+    },
+    "band1.before": {
+      "events": 13,
+      "gate": {
+        "admission": {
+          "active": 0,
+          "closed": 1,
+          "deferred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0
+        },
+        "barrier": {
+          "armed": 0,
+          "drained": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "prepared": 0,
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "released": 0,
+          "request": 1
+        },
+        "bootstrap": {
+          "failed": 0,
+          "inflight": 0,
+          "magic": 827347778,
+          "retained_mask": 30,
+          "step": 6
+        },
+        "cache": {
+          "count0": 0,
+          "count1": 0,
+          "rx0": 0,
+          "rx1": 0,
+          "tx0": 0,
+          "tx1": 0
+        },
+        "session": {
+          "admission_nonce_match": true,
+          "boot_nonzero": true,
+          "nonce_nonzero": true,
+          "setup_boot_match": true,
+          "setup_nonce_match": true
+        },
+        "setup": {
+          "completed": 24,
+          "endpoint_base": 536870912,
+          "endpoint_bytes": 1048576,
+          "failed": 0,
+          "inflight": 0
+        },
+        "worker": {
+          "feature": 0,
+          "mode": 0,
+          "service": 0,
+          "start": 0
+        }
+      },
+      "host_stage": null,
+      "normal_queue_count": 20,
+      "offsets": {
+        "0x180": 2198044672,
+        "0x184": 512,
+        "0x188": 0,
+        "0x18c": 0,
+        "0x190": 2198061056,
+        "0x194": 512,
+        "0x198": 0,
+        "0x19c": 0,
+        "0xa0": 2198077440,
+        "0xa4": 1024,
+        "0xa8": 0
+      },
+      "wire": 301
+    },
+    "band2.after": {
+      "events": 16,
+      "gate": {
+        "admission": {
+          "active": 0,
+          "closed": 1,
+          "deferred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0
+        },
+        "barrier": {
+          "armed": 0,
+          "drained": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "prepared": 0,
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "released": 0,
+          "request": 1
+        },
+        "bootstrap": {
+          "failed": 0,
+          "inflight": 0,
+          "magic": 827347778,
+          "retained_mask": 30,
+          "step": 6
+        },
+        "cache": {
+          "count0": 0,
+          "count1": 0,
+          "rx0": 0,
+          "rx1": 0,
+          "tx0": 0,
+          "tx1": 0
+        },
+        "session": {
+          "admission_nonce_match": true,
+          "boot_nonzero": true,
+          "nonce_nonzero": true,
+          "setup_boot_match": true,
+          "setup_nonce_match": true
+        },
+        "setup": {
+          "completed": 24,
+          "endpoint_base": 536870912,
+          "endpoint_bytes": 1048576,
+          "failed": 0,
+          "inflight": 0
+        },
+        "worker": {
+          "feature": 0,
+          "mode": 0,
+          "service": 0,
+          "start": 0
+        }
+      },
+      "host_stage": null,
+      "normal_queue_count": 21,
+      "offsets": {
+        "0x180": 2198044672,
+        "0x184": 512,
+        "0x188": 0,
+        "0x18c": 0,
+        "0x190": 2198061056,
+        "0x194": 512,
+        "0x198": 0,
+        "0x19c": 0,
+        "0xa0": 2198077440,
+        "0xa4": 1024,
+        "0xa8": 0,
+        "0xb0": 2208825344,
+        "0xb4": 512,
+        "0xb8": 0
+      },
+      "wire": 301
+    },
+    "band2.before": {
+      "events": 16,
+      "gate": {
+        "admission": {
+          "active": 0,
+          "closed": 1,
+          "deferred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0
+        },
+        "barrier": {
+          "armed": 0,
+          "drained": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "prepared": 0,
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "released": 0,
+          "request": 1
+        },
+        "bootstrap": {
+          "failed": 0,
+          "inflight": 0,
+          "magic": 827347778,
+          "retained_mask": 30,
+          "step": 6
+        },
+        "cache": {
+          "count0": 0,
+          "count1": 0,
+          "rx0": 0,
+          "rx1": 0,
+          "tx0": 0,
+          "tx1": 0
+        },
+        "session": {
+          "admission_nonce_match": true,
+          "boot_nonzero": true,
+          "nonce_nonzero": true,
+          "setup_boot_match": true,
+          "setup_nonce_match": true
+        },
+        "setup": {
+          "completed": 24,
+          "endpoint_base": 536870912,
+          "endpoint_bytes": 1048576,
+          "failed": 0,
+          "inflight": 0
+        },
+        "worker": {
+          "feature": 0,
+          "mode": 0,
+          "service": 0,
+          "start": 0
+        }
+      },
+      "host_stage": null,
+      "normal_queue_count": 21,
+      "offsets": {
+        "0x180": 2198044672,
+        "0x184": 512,
+        "0x188": 0,
+        "0x18c": 0,
+        "0x190": 2198061056,
+        "0x194": 512,
+        "0x198": 0,
+        "0x19c": 0,
+        "0xa0": 2198077440,
+        "0xa4": 1024,
+        "0xa8": 0,
+        "0xb0": 2208825344,
+        "0xb4": 512,
+        "0xb8": 0
+      },
+      "wire": 301
+    },
+    "hardware.before": {
+      "events": 16,
+      "gate": {
+        "admission": {
+          "active": 0,
+          "closed": 1,
+          "deferred": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0
+        },
+        "barrier": {
+          "armed": 0,
+          "drained": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "fault": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "prepared": 0,
+          "ready": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "released": 0,
+          "request": 1
+        },
+        "bootstrap": {
+          "failed": 0,
+          "inflight": 0,
+          "magic": 827347778,
+          "retained_mask": 30,
+          "step": 6
+        },
+        "cache": {
+          "count0": 0,
+          "count1": 0,
+          "rx0": 0,
+          "rx1": 0,
+          "tx0": 0,
+          "tx1": 0
+        },
+        "session": {
+          "admission_nonce_match": true,
+          "boot_nonzero": true,
+          "nonce_nonzero": true,
+          "setup_boot_match": true,
+          "setup_nonce_match": true
+        },
+        "setup": {
+          "completed": 24,
+          "endpoint_base": 536870912,
+          "endpoint_bytes": 1048576,
+          "failed": 0,
+          "inflight": 0
+        },
+        "worker": {
+          "feature": 0,
+          "mode": 0,
+          "service": 0,
+          "start": 0
+        }
+      },
+      "host_stage": null,
+      "normal_queue_count": 21,
+      "offsets": {
+        "0x180": 2198044672,
+        "0x184": 512,
+        "0x188": 0,
+        "0x18c": 0,
+        "0x190": 2198061056,
+        "0x194": 512,
+        "0x198": 0,
+        "0x19c": 0,
+        "0xa0": 2198077440,
+        "0xa4": 1024,
+        "0xa8": 0,
+        "0xb0": 2208825344,
+        "0xb4": 512,
+        "0xb8": 0
+      },
+      "wire": 301
+    }
+  },
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "wire301": "113006dda7d747966e4903dbb1032245c9c9650e7ef62c7220f162da9ca07545"
+}

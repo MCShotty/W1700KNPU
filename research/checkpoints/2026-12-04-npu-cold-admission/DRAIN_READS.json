@@ -1,0 +1,526 @@
+{
+  "cases": {
+    "first-discovery": {
+      "epoch_argument": 1,
+      "observed": {
+        "npu_barrier_reclaimable": {
+          "addr": 2214855244,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214855246,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855254,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214855264,
+              "value": 0
+            },
+            {
+              "field": "parked.0",
+              "pc": 2214855274,
+              "value": 0
+            }
+          ],
+          "result": 0
+        },
+        "npu_barrier_workers_parked": {
+          "addr": 2214854928,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214854930,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214854938,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214854948,
+              "value": 0
+            },
+            {
+              "field": "parked.0",
+              "pc": 2214854958,
+              "value": 0
+            }
+          ],
+          "result": 0
+        }
+      }
+    },
+    "first-status": {
+      "epoch_argument": 1,
+      "observed": {
+        "npu_barrier_reclaimable": {
+          "addr": 2214855244,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214855246,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855254,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214855264,
+              "value": 0
+            },
+            {
+              "field": "parked.0",
+              "pc": 2214855274,
+              "value": 1
+            },
+            {
+              "field": "parked.1",
+              "pc": 2214855284,
+              "value": 1
+            },
+            {
+              "field": "parked.2",
+              "pc": 2214855294,
+              "value": 1
+            },
+            {
+              "field": "parked.3",
+              "pc": 2214855304,
+              "value": 1
+            },
+            {
+              "field": "parked.4",
+              "pc": 2214855314,
+              "value": 1
+            },
+            {
+              "field": "parked.5",
+              "pc": 2214855324,
+              "value": 1
+            },
+            {
+              "field": "parked.6",
+              "pc": 2214855334,
+              "value": 1
+            },
+            {
+              "field": "parked.7",
+              "pc": 2214855344,
+              "value": 1
+            },
+            {
+              "field": "fault",
+              "pc": 2214855354,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855362,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214855372,
+              "value": 0
+            },
+            {
+              "field": "drained.INGRESS",
+              "pc": 2214855382,
+              "value": 0
+            }
+          ],
+          "result": 0
+        },
+        "npu_barrier_workers_parked": {
+          "addr": 2214854928,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214854930,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214854938,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214854948,
+              "value": 0
+            },
+            {
+              "field": "parked.0",
+              "pc": 2214854958,
+              "value": 1
+            },
+            {
+              "field": "parked.1",
+              "pc": 2214854968,
+              "value": 1
+            },
+            {
+              "field": "parked.2",
+              "pc": 2214854978,
+              "value": 1
+            },
+            {
+              "field": "parked.3",
+              "pc": 2214854988,
+              "value": 1
+            },
+            {
+              "field": "parked.4",
+              "pc": 2214854998,
+              "value": 1
+            },
+            {
+              "field": "parked.5",
+              "pc": 2214855008,
+              "value": 1
+            },
+            {
+              "field": "parked.6",
+              "pc": 2214855018,
+              "value": 1
+            },
+            {
+              "field": "parked.7",
+              "pc": 2214855028,
+              "value": 1
+            },
+            {
+              "field": "fault",
+              "pc": 2214855038,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855046,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214855056,
+              "value": 0
+            }
+          ],
+          "result": 1
+        }
+      }
+    },
+    "terminal": {
+      "epoch_argument": 1,
+      "observed": {
+        "npu_barrier_reclaimable": {
+          "addr": 2214855244,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214855246,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855254,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214855264,
+              "value": 0
+            },
+            {
+              "field": "parked.0",
+              "pc": 2214855274,
+              "value": 1
+            },
+            {
+              "field": "parked.1",
+              "pc": 2214855284,
+              "value": 1
+            },
+            {
+              "field": "parked.2",
+              "pc": 2214855294,
+              "value": 1
+            },
+            {
+              "field": "parked.3",
+              "pc": 2214855304,
+              "value": 1
+            },
+            {
+              "field": "parked.4",
+              "pc": 2214855314,
+              "value": 1
+            },
+            {
+              "field": "parked.5",
+              "pc": 2214855324,
+              "value": 1
+            },
+            {
+              "field": "parked.6",
+              "pc": 2214855334,
+              "value": 1
+            },
+            {
+              "field": "parked.7",
+              "pc": 2214855344,
+              "value": 1
+            },
+            {
+              "field": "fault",
+              "pc": 2214855354,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855362,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214855372,
+              "value": 0
+            },
+            {
+              "field": "drained.INGRESS",
+              "pc": 2214855382,
+              "value": 0
+            }
+          ],
+          "result": 0
+        },
+        "npu_barrier_workers_parked": {
+          "addr": 2214854928,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214854930,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214854938,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214854948,
+              "value": 0
+            },
+            {
+              "field": "parked.0",
+              "pc": 2214854958,
+              "value": 1
+            },
+            {
+              "field": "parked.1",
+              "pc": 2214854968,
+              "value": 1
+            },
+            {
+              "field": "parked.2",
+              "pc": 2214854978,
+              "value": 1
+            },
+            {
+              "field": "parked.3",
+              "pc": 2214854988,
+              "value": 1
+            },
+            {
+              "field": "parked.4",
+              "pc": 2214854998,
+              "value": 1
+            },
+            {
+              "field": "parked.5",
+              "pc": 2214855008,
+              "value": 1
+            },
+            {
+              "field": "parked.6",
+              "pc": 2214855018,
+              "value": 1
+            },
+            {
+              "field": "parked.7",
+              "pc": 2214855028,
+              "value": 1
+            },
+            {
+              "field": "fault",
+              "pc": 2214855038,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855046,
+              "value": 1
+            },
+            {
+              "field": "released",
+              "pc": 2214855056,
+              "value": 0
+            }
+          ],
+          "result": 1
+        }
+      }
+    },
+    "terminal-stale-argument": {
+      "epoch_argument": 2,
+      "observed": {
+        "npu_barrier_reclaimable": {
+          "addr": 2214855244,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214855246,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214855254,
+              "value": 1
+            }
+          ],
+          "result": 0
+        },
+        "npu_barrier_workers_parked": {
+          "addr": 2214854928,
+          "reads": [
+            {
+              "field": "fault",
+              "pc": 2214854930,
+              "value": 0
+            },
+            {
+              "field": "request",
+              "pc": 2214854938,
+              "value": 1
+            }
+          ],
+          "result": 0
+        }
+      }
+    }
+  },
+  "control_snapshots": [
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "DISCOVER",
+      "parked": 0,
+      "ready": 0,
+      "released": 0,
+      "serial": 1
+    },
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "BIND",
+      "parked": 0,
+      "ready": 0,
+      "released": 0,
+      "serial": 8
+    },
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "STOP",
+      "parked": 0,
+      "ready": 0,
+      "released": 0,
+      "serial": 9
+    },
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "STATUS",
+      "parked": 255,
+      "ready": 0,
+      "released": 0,
+      "serial": 10
+    },
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "STATUS",
+      "parked": 255,
+      "ready": 0,
+      "released": 0,
+      "serial": 13
+    },
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "STATUS",
+      "parked": 255,
+      "ready": 0,
+      "released": 0,
+      "serial": 23
+    },
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "STATUS",
+      "parked": 255,
+      "ready": 0,
+      "released": 0,
+      "serial": 24
+    },
+    {
+      "armed": 0,
+      "capabilities": 39,
+      "drain": 0,
+      "epoch": 1,
+      "operation": "STATUS",
+      "parked": 255,
+      "ready": 0,
+      "released": 0,
+      "serial": 31
+    }
+  ],
+  "domains": [
+    "INGRESS",
+    "COPY",
+    "PPE_TUNNEL",
+    "WIFI_DMA",
+    "IRQ_PUBLICATION"
+  ],
+  "hardware": false,
+  "linked_base": "e1803e859c0975076aca6a790b013dae0c6ed9a7ff959aa14c408a262bb890ac",
+  "mutator_called": false,
+  "owner": "ce7fe3dc3996ffb359b8cd4628f77d58efb755238f225b347f05c879d8fb3740",
+  "scope": "Isolated compiled predicates read copies of actual owner words. A zero first ingress word is not evidence about physical occupancy in any domain.",
+  "shared_barrier_writable": false,
+  "wire_report": "58f45cca4c54a6f2ee7fa60d2292015fd02fa1ccfc635efad2513222be69cca6"
+}

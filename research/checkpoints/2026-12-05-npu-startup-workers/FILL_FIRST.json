@@ -1,0 +1,46 @@
+{
+  "elf": "db50b00d8c64d36e3ca7f462f01c28603693096609a66ffc3875746bbdbfe599",
+  "source": "3fc8431cfb74805c7ebeb2ef5a11f3d506e42cad2749e6d82ad5e2a373c6a39d",
+  "fill": {
+    "cases": 1043,
+    "first_difference": {
+      "align": 0,
+      "count": 2,
+      "selected": [
+        [
+          1174413297,
+          1,
+          35
+        ],
+        [
+          1174413296,
+          1,
+          35
+        ]
+      ],
+      "source": [
+        [
+          1174413296,
+          1,
+          35
+        ],
+        [
+          1174413297,
+          1,
+          35
+        ]
+      ],
+      "value": 4294967075
+    },
+    "stats": {
+      "different_events": 996,
+      "exact_order_and_width": 47,
+      "functional": 1043
+    },
+    "stream_sha256": [
+      "2b99456dba8f5e954653eb1de2172029465de47c7bcb4e346615d86c5dc11ef2",
+      "efe0933fc6b9b03e49119a191ecede0356b7edec9cf933f98838e5896b3f132a"
+    ]
+  },
+  "scope": "First submitted proposal; unaligned access-order comparison failed."
+}

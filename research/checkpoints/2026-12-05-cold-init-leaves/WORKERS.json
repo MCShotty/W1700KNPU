@@ -1,0 +1,116 @@
+{
+  "confirmed_responses": 15,
+  "effort": "max",
+  "model": "gpt-6.2-sol",
+  "route": "https://api.openai.com/v1/responses",
+  "workers": {
+    "01-l2-init": {
+      "files": {
+        "PROVENANCE.md": "92f2427ad916578c9c7bc36d1bbf5a9b2ded904c1a4cc664881bce8af97ea18c",
+        "l2_init.c": "5d5d843c02fccaf45b0aed5a6d18d9e1bb629835d203e95de25569f6b8ecf733",
+        "test_l2.c": "e90a42d3d0efeb23c527d455f57f7819dfe9c397d82c4e8ed2f65b8e7300ad23"
+      },
+      "integrated": {
+        "PROVENANCE.md": "92f2427ad916578c9c7bc36d1bbf5a9b2ded904c1a4cc664881bce8af97ea18c",
+        "l2_init.c": "5d5d843c02fccaf45b0aed5a6d18d9e1bb629835d203e95de25569f6b8ecf733",
+        "test_l2.c": "e90a42d3d0efeb23c527d455f57f7819dfe9c397d82c4e8ed2f65b8e7300ad23"
+      },
+      "runs": [
+        {
+          "completed": 2,
+          "digest": "9eb0e7388d31981586244321d42d5488fc64f631224bd93fad4b5f1ab31417ca",
+          "files": {
+            "PROVENANCE.md": "92f2427ad916578c9c7bc36d1bbf5a9b2ded904c1a4cc664881bce8af97ea18c",
+            "l2_init.c": "5d5d843c02fccaf45b0aed5a6d18d9e1bb629835d203e95de25569f6b8ecf733",
+            "test_l2.c": "e90a42d3d0efeb23c527d455f57f7819dfe9c397d82c4e8ed2f65b8e7300ad23"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "02-table-init": {
+      "files": {
+        "tables_init.c": "b9eba3d0d4d7ec0da28a668d559772aa0b14783623e2719ca78e3d0f408ea4dc",
+        "test_tables.c": "f66f08d38a6f3f8ac0c377a61bc41406074177a301b6ea6016d27eca1f1426e8"
+      },
+      "integrated": {
+        "tables_init.c": "b9eba3d0d4d7ec0da28a668d559772aa0b14783623e2719ca78e3d0f408ea4dc",
+        "test_tables.c": "f66f08d38a6f3f8ac0c377a61bc41406074177a301b6ea6016d27eca1f1426e8"
+      },
+      "runs": [
+        {
+          "completed": 2,
+          "digest": "feee071f79177b1a60dbfb011293a8283dfb511c7eb48510d518ef8a0efd565f",
+          "files": {
+            "tables_init.c": "8d4466e00db48c5ec0217a98cfff04bb2100cf1db8381eb30622c8863258273f",
+            "test_tables.c": "41733123b94d85c5932015daca57318cf58bb9c339cacb90e7414a40d559d53b"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 3,
+          "digest": "44aa43cd522c381e7bbc1b6dadb3a07bda30130da8c7e5a6a43ec564a575af63",
+          "files": {
+            "tables_init.c": "b9eba3d0d4d7ec0da28a668d559772aa0b14783623e2719ca78e3d0f408ea4dc",
+            "test_tables.c": "f66f08d38a6f3f8ac0c377a61bc41406074177a301b6ea6016d27eca1f1426e8"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "03-aux-ring-init": {
+      "files": {
+        "aux_init.c": "adb87e4eff76e3c03ff2668fe6deb763101334df4a2cb9abee7deb8f56557fb6",
+        "test_aux.c": "778b4dd54197c69d929492c1b2bf21ed01df7e382e937f0d12d9da463d81773f"
+      },
+      "integrated": {
+        "aux_init.c": "adb87e4eff76e3c03ff2668fe6deb763101334df4a2cb9abee7deb8f56557fb6",
+        "test_aux.c": "778b4dd54197c69d929492c1b2bf21ed01df7e382e937f0d12d9da463d81773f"
+      },
+      "runs": [
+        {
+          "completed": 2,
+          "digest": "a7c3702c8bc2988075631d9d327ba53cd2cfeb09708d988c15e43c350741e2a5",
+          "files": {
+            "aux_init.c": "adb87e4eff76e3c03ff2668fe6deb763101334df4a2cb9abee7deb8f56557fb6",
+            "test_aux.c": "778b4dd54197c69d929492c1b2bf21ed01df7e382e937f0d12d9da463d81773f"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "04-leaf-oracle": {
+      "files": {
+        "leaf_oracle.py": "fb6f7a9c2a1707cfbf429d8a2142f3f1f41061f176831fdbb6b7e862627bddfc",
+        "test_leaf_oracle.py": "a9f137f3eb2d10df76aeff72c792e313a6f980cc2e02f5865cd6ebbdc3dd27cb"
+      },
+      "integrated": {
+        "leaf_oracle.py": "fb6f7a9c2a1707cfbf429d8a2142f3f1f41061f176831fdbb6b7e862627bddfc",
+        "test_leaf_oracle.py": "a9f137f3eb2d10df76aeff72c792e313a6f980cc2e02f5865cd6ebbdc3dd27cb"
+      },
+      "runs": [
+        {
+          "completed": 1,
+          "digest": "5e7018b7fdf2bc2c63efb3446cff2b5f062cfba55053e613ea70e893128b2ff9",
+          "files": {},
+          "incomplete": 0,
+          "status": "interrupted"
+        },
+        {
+          "completed": 5,
+          "digest": "2f84148dfe516bde069ecba6911e74be69f132e1fd95958e6ef1b989f41c13a5",
+          "files": {
+            "leaf_oracle.py": "fb6f7a9c2a1707cfbf429d8a2142f3f1f41061f176831fdbb6b7e862627bddfc",
+            "test_leaf_oracle.py": "a9f137f3eb2d10df76aeff72c792e313a6f980cc2e02f5865cd6ebbdc3dd27cb"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    }
+  }
+}

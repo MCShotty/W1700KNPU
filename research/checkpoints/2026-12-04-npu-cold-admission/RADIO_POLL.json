@@ -1,0 +1,78 @@
+{
+  "cases": {
+    "0x7993": {
+      "helper": "____mt76_poll_msec",
+      "mask": 7,
+      "pcs": [
+        77092,
+        77096,
+        77100,
+        77104,
+        77612,
+        77616,
+        77620,
+        77624,
+        77628,
+        77632,
+        77636
+      ],
+      "reads": [
+        [
+          637560668,
+          4
+        ]
+      ],
+      "register": 917744,
+      "stop": 77640,
+      "target": 3,
+      "tick_ms": 10,
+      "timeout_ms": 1000
+    },
+    "0x7996": {
+      "helper": "____mt76_poll_msec",
+      "mask": 7,
+      "pcs": [
+        77092,
+        77096,
+        77100,
+        77104,
+        77108,
+        77112,
+        77616,
+        77620,
+        77624,
+        77628,
+        77632,
+        77636
+      ],
+      "reads": [
+        [
+          637560668,
+          4
+        ]
+      ],
+      "register": 917744,
+      "stop": 77640,
+      "target": 7,
+      "tick_ms": 10,
+      "timeout_ms": 1000
+    }
+  },
+  "module": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+  "scope": "isolated chip check before shared poll; no prior load return, MCU reply or radio state simulated",
+  "site": {
+    "pc": ".text+0x12f48",
+    "symbol": "mt7996_mcu_init_firmware",
+    "symbol_offset": "0x384"
+  },
+  "static_input": {
+    "callee": 57728,
+    "generic_wa_literal": "mediatek/mt7996/mt7996_wa.bin",
+    "loader_call": 77080,
+    "on_zero_fallthrough": 77092,
+    "post_poll_failure_test": 77644,
+    "select": 78284,
+    "to_loader": 78288,
+    "wa_type": 1
+  }
+}

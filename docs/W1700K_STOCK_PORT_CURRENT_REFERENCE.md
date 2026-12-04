@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Executed Cold Initialization
+
+The latest [experimental firmware pair](../research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) contains 536 new RV32 bytes reached by the real coordinator after checked-loader publication. The [host-adapter and cold-gate checkpoint](../research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md) confirms that r7 programs all four bases and its measured ring geometry passes. Track generation-specific retirement and device-originated events separately; neither a valid ring nor an all-parked observation is permission to rearm. TX7 remains selected.
+
+The [next startup implementations](../research/checkpoints/2026-12-05-npu-startup-workers/REPORT.md) have separate native-caller evidence for the ID ring, ROM lookup, bootstrap anchors, general fill and RX initialization under allocation refusals. They have not been linked into the above boot-tested image.
+
+The [same-owner terminal capture](../research/checkpoints/2026-12-04-npu-cold-admission/STATUS.json) matched all 339 exchanges. The eight harts parked for epoch 1; no drain or release appeared, even after mode/service became `3/1` at exchange 338. The gate never reached the ring sampler in the observed window. Do not confuse this with the separate host geometry acceptance.
+
 ## 2026-12-04 - Primary RX And Selected Lane-Zero Deferral
 
 The [460-byte experimental primary service](../research/checkpoints/2026-12-04-primary-rx-workers/REPORT.md) passed the checked loader,

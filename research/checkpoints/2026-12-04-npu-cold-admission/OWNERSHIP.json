@@ -1,0 +1,46 @@
+{
+  "comparison": "Register writes belong to the 301-wire host run; geometry was executed separately on the recorded words.",
+  "geometry": "92ab8103bf02cb07788a5c52a38edf078cf371b5cef085cfa5d358af21f8c993",
+  "hardware": false,
+  "host_window": "7febe75d89030fe5f0aeb9755830058e478a58609becec07c12a156fb500a15e",
+  "r7": {
+    "RX0": {
+      "after_wire": 23,
+      "arm_return": 285215860,
+      "bytes": 12288,
+      "cpu_queue": 1073757672,
+      "host_dma": 2198044672,
+      "regmap_offset": 3199360,
+      "rv_register": 515953024
+    },
+    "RX1": {
+      "after_wire": 23,
+      "arm_return": 285215860,
+      "bytes": 12288,
+      "cpu_queue": 1073757800,
+      "host_dma": 2198061056,
+      "regmap_offset": 3199376,
+      "rv_register": 515953040
+    },
+    "TX0": {
+      "after_wire": 12,
+      "arm_return": 285215860,
+      "bytes": 212992,
+      "cpu_queue": 1610637312,
+      "host_dma": 2198077440,
+      "regmap_offset": 3199136,
+      "rv_register": 515952800
+    },
+    "TX1": {
+      "after_wire": 301,
+      "arm_return": 285215860,
+      "bytes": 106496,
+      "cpu_queue": 1611841536,
+      "host_dma": 2208825344,
+      "regmap_offset": 3199152,
+      "rv_register": 515952816
+    }
+  },
+  "r7_valid_geometry": true,
+  "retail_tx1_count": 1024
+}

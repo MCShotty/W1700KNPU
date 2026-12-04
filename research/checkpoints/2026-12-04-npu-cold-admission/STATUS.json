@@ -1,0 +1,678 @@
+{
+  "boundaries": {
+    "1": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "10": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "300": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "301": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "304": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "305": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "312": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "314": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "337": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "338": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": true,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    },
+    "339": {
+      "after": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": true,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      },
+      "before": {
+        "gate": "PARK_UNRELEASED",
+        "native": {
+          "outer_mode": true,
+          "staging_feature": false,
+          "startup": false
+        },
+        "open_checks": false,
+        "poll": {
+          "action": "PARK",
+          "epoch": 1,
+          "gap": null,
+          "park_ack_path": true,
+          "reason": "UNRELEASED"
+        },
+        "reclaimable": false
+      }
+    }
+  },
+  "gate_owner": "ce7fe3dc3996ffb359b8cd4628f77d58efb755238f225b347f05c879d8fb3740",
+  "hardware": false,
+  "isolated_terminal_polls": [
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 0,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          20,
+          1
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 1,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          24,
+          1
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 2,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 3,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          32,
+          1
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 4,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          36,
+          1
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 5,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          40,
+          1
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 6,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          44,
+          1
+        ]
+      ]
+    },
+    {
+      "action": 0,
+      "epoch": 1,
+      "hart": 7,
+      "retired_stores": [
+        [
+          256,
+          1
+        ],
+        [
+          48,
+          1
+        ]
+      ]
+    }
+  ],
+  "limit": "Native polls use a scratch copy of the original 339-exchange terminal barrier words. They do not schedule the stored owner or request a release.",
+  "same_full_wire": 339,
+  "separate_host": "7febe75d89030fe5f0aeb9755830058e478a58609becec07c12a156fb500a15e",
+  "terminal": {
+    "admission": {
+      "closed": true,
+      "legacy_begin": "DENIED",
+      "open_checks": false,
+      "pending": false,
+      "running_words": false
+    },
+    "barrier": {
+      "arm_checks": false,
+      "cold_init_shape": false,
+      "control_epochs": {
+        "armed": {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        "prepared": {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        "released": {
+          "status": "UNRECORDED",
+          "word": 0
+        }
+      },
+      "domains": {
+        "COPY": {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        "INGRESS": {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        "IRQ_PUBLICATION": {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        "PPE_TUNNEL": {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        "WIFI_DMA": {
+          "status": "UNRECORDED",
+          "word": 0
+        }
+      },
+      "epoch": 1,
+      "generation": "INITIAL_UNRELEASED",
+      "parked": [
+        {
+          "status": "MATCH",
+          "word": 1
+        },
+        {
+          "status": "MATCH",
+          "word": 1
+        },
+        {
+          "status": "MATCH",
+          "word": 1
+        },
+        {
+          "status": "MATCH",
+          "word": 1
+        },
+        {
+          "status": "MATCH",
+          "word": 1
+        },
+        {
+          "status": "MATCH",
+          "word": 1
+        },
+        {
+          "status": "MATCH",
+          "word": 1
+        },
+        {
+          "status": "MATCH",
+          "word": 1
+        }
+      ],
+      "ready": [
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        },
+        {
+          "status": "UNRECORDED",
+          "word": 0
+        }
+      ],
+      "reclaimable_words": false,
+      "release_checks": false,
+      "stopped": true,
+      "workers_parked": true
+    },
+    "gate": {
+      "cache_publication": false,
+      "detail": null,
+      "disposition": "IRQ_WINDOW",
+      "gap": null,
+      "phase": "PARK_UNRELEASED",
+      "poll": {
+        "action": "PARK",
+        "epoch": 1,
+        "gap": null,
+        "park_ack_path": true,
+        "reason": "UNRELEASED"
+      },
+      "ready_path": false,
+      "sample_path": []
+    },
+    "native": {
+      "outer_mode": true,
+      "staging_feature": false,
+      "startup": false
+    },
+    "poll": {
+      "action": "PARK",
+      "epoch": 1,
+      "gap": null,
+      "park_ack_path": true,
+      "reason": "UNRELEASED"
+    }
+  }
+}

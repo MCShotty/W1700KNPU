@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After Cold Initialization
+
+The [new setup prefix](../research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md) and [three linked C initialization routines](../research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) have passed the actual loader. The real coordinator executed them from reset. Host ring bases and r7 geometry are known; the reset-born selected gate has not established a generation release.
+
+1. Trace the actual generation owner for ingress, copy, PPE/tunnel, Wi-Fi DMA and IRQ publication. Obtain stop-matched quiescence evidence before any preparation, release, rearm or TX token reuse. A parked mask is not a drain.
+2. Integrate the [independently compared startup sources](../research/checkpoints/2026-12-05-npu-startup-workers/REPORT.md) for the primary ID ring, ring lookup, bootstrap anchors and RX initialization into the next checked pair. The new memory fill matches 1,043 exact access traces. Registration and auxiliary service remain hosted proposals. Preserve selected allocator/stats detours and rerun the full raw reset after linking.
+3. Join device-originated radio START completion and READY, actual RX indication/host IRQ, TXFREE retirement, complete current FIT and physical bidirectional traffic. Keep production TX7 and the disconnected-board boundary unchanged.
+
 ## After The Primary RX Consumer
 
 The [primary source and selected-defer differential](../research/checkpoints/2026-12-04-primary-rx-workers/REPORT.md) close

@@ -1,0 +1,1560 @@
+{
+  "audit": {
+    "device_edge_established": false,
+    "physical_delivery": "not-established",
+    "receipt_checks": {
+      "s4": {
+        "delivery": "not-established",
+        "evidence": {
+          "provider": {
+            "indices": [
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ],
+            "pci_replay": 23,
+            "provider_module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+            "registrations": [
+              [
+                701,
+                285276432,
+                1073757672
+              ],
+              [
+                449,
+                285276432,
+                1073757800
+              ]
+            ],
+            "slot_offset": 528,
+            "stores": [
+              [
+                0,
+                701
+              ],
+              [
+                4,
+                449
+              ],
+              [
+                8,
+                883
+              ],
+              [
+                12,
+                607
+              ],
+              [
+                16,
+                731
+              ],
+              [
+                20,
+                509
+              ]
+            ],
+            "virqs": [
+              701,
+              449,
+              883,
+              607,
+              731,
+              509
+            ]
+          },
+          "retail_driver": {
+            "callbacks_installed": false,
+            "hostadpt": "eef9e68ff3c7ef603ac36506dfdd0db832ad55cd3e17b709f46087ab9deba261",
+            "irq_slots": [
+              [
+                40,
+                701
+              ],
+              [
+                44,
+                449
+              ],
+              [
+                48,
+                883
+              ],
+              [
+                52,
+                607
+              ],
+              [
+                56,
+                731
+              ],
+              [
+                60,
+                509
+              ]
+            ],
+            "kernel": "a51e6d0a6deee620a5f715c9469f193906cdf3fcea28b97ce01cf88383aa704e",
+            "lookups": [
+              701,
+              449,
+              883,
+              607,
+              731,
+              509
+            ],
+            "physical_delivery": false,
+            "physical_resource": 512753664,
+            "platform": [
+              [
+                "resource",
+                0
+              ],
+              [
+                "map",
+                0
+              ],
+              [
+                "resource",
+                1
+              ],
+              [
+                "map",
+                1
+              ],
+              [
+                "irq",
+                0
+              ],
+              [
+                "irq",
+                1
+              ],
+              [
+                "irq",
+                2
+              ],
+              [
+                "irq",
+                3
+              ],
+              [
+                "irq",
+                4
+              ],
+              [
+                "irq",
+                5
+              ]
+            ],
+            "register_writes": [
+              [
+                52,
+                65536
+              ],
+              [
+                56,
+                131072
+              ],
+              [
+                48,
+                65536
+              ],
+              [
+                48,
+                131072
+              ]
+            ],
+            "registered": [
+              [
+                701,
+                112,
+                "rxdone0"
+              ],
+              [
+                449,
+                32,
+                "rxdone1"
+              ]
+            ],
+            "scope": "stock probe through six IRQs; linked hostadpt registration slice and two scheduled callback-free handlers"
+          },
+          "rx": [
+            {
+              "alternate_virq": 701,
+              "gic_intid": 150,
+              "regmap_bit": 16,
+              "retail_dt_index": 0,
+              "rx": 0,
+              "selected_dt_index": 9,
+              "spi": 118,
+              "trigger": 4
+            },
+            {
+              "alternate_virq": 449,
+              "gic_intid": 151,
+              "regmap_bit": 17,
+              "retail_dt_index": 1,
+              "rx": 1,
+              "selected_dt_index": 10,
+              "spi": 119,
+              "trigger": 4
+            }
+          ],
+          "translations": {
+            "RX0": {
+              "retail": {
+                "cells": [
+                  0,
+                  118,
+                  4
+                ],
+                "hwirq": 150,
+                "outputs_unchanged": false,
+                "rc": 0,
+                "trigger": 4
+              },
+              "selected": {
+                "cells": [
+                  0,
+                  118,
+                  4
+                ],
+                "hwirq": 150,
+                "outputs_unchanged": false,
+                "rc": 0,
+                "trigger": 4
+              }
+            },
+            "RX1": {
+              "retail": {
+                "cells": [
+                  0,
+                  119,
+                  4
+                ],
+                "hwirq": 151,
+                "outputs_unchanged": false,
+                "rc": 0,
+                "trigger": 4
+              },
+              "selected": {
+                "cells": [
+                  0,
+                  119,
+                  4
+                ],
+                "hwirq": 151,
+                "outputs_unchanged": false,
+                "rc": 0,
+                "trigger": 4
+              }
+            }
+          }
+        },
+        "latch_observation": "unavailable: writes only, no status transition logged",
+        "path": "stock-native-scheduled-no-callback",
+        "scope": "scheduled-native-route"
+      },
+      "s5": {
+        "cross_child_check": {
+          "blockers": [
+            "non-qualifying origin(s): modeled"
+          ],
+          "conflicts": [
+            "capture differs: {'writer': 's5:/first_doorbell/active', 'latch': 's5:/modes/irq'}"
+          ],
+          "cpu_enabled": null,
+          "device_unmasked": null,
+          "evidence": {
+            "latch": {
+              "after": 65536,
+              "before": 0,
+              "capture": "s5:/modes/irq",
+              "offset": 3199024,
+              "origin": "modeled",
+              "source": "RX0"
+            },
+            "writer": {
+              "address": 3199160,
+              "address_space": "selected provider regmap byte offset",
+              "capture": "s5:/first_doorbell/active",
+              "committed": true,
+              "origin": "modeled",
+              "value": 1
+            }
+          },
+          "joined_through": null,
+          "match_scope": null,
+          "missing": [
+            "writer.owner",
+            "writer.generation",
+            "writer.source",
+            "writer.seq",
+            "latch.owner",
+            "latch.generation",
+            "latch.seq",
+            "edge"
+          ],
+          "physical_delivery": "not-established",
+          "result": "mismatch",
+          "retention": {
+            "changed": [],
+            "missing": [],
+            "result": "not-sampled"
+          },
+          "schema": "writer-latch-v1"
+        },
+        "first_doorbell": {
+          "candidates": {
+            "active": {
+              "blockers": [
+                "non-qualifying origin(s): modeled"
+              ],
+              "conflicts": [],
+              "cpu_enabled": null,
+              "device_unmasked": null,
+              "evidence": {
+                "writer": {
+                  "address": 3199160,
+                  "address_space": "selected provider regmap byte offset",
+                  "capture": "s5:/first_doorbell/active",
+                  "committed": true,
+                  "origin": "modeled",
+                  "value": 1
+                }
+              },
+              "joined_through": null,
+              "match_scope": null,
+              "missing": [
+                "writer.owner",
+                "writer.generation",
+                "writer.source",
+                "writer.seq",
+                "latch",
+                "edge"
+              ],
+              "physical_delivery": "not-established",
+              "result": "incomplete",
+              "retention": {
+                "changed": [],
+                "missing": [],
+                "result": "not-sampled"
+              },
+              "schema": "writer-latch-v1"
+            },
+            "stopped": {
+              "blockers": [
+                "non-qualifying origin(s): modeled",
+                "no committed writer event in the sample"
+              ],
+              "conflicts": [],
+              "cpu_enabled": null,
+              "device_unmasked": null,
+              "evidence": {
+                "writer": {
+                  "capture": "s5:/first_doorbell/stopped",
+                  "committed": false,
+                  "origin": "modeled"
+                }
+              },
+              "joined_through": null,
+              "match_scope": null,
+              "missing": [
+                "writer.owner",
+                "writer.generation",
+                "writer.source",
+                "writer.seq",
+                "writer.address_space",
+                "writer.address",
+                "writer.value",
+                "latch",
+                "edge"
+              ],
+              "physical_delivery": "not-established",
+              "result": "incomplete",
+              "retention": {
+                "changed": [],
+                "missing": [],
+                "result": "not-sampled"
+              },
+              "schema": "writer-latch-v1"
+            }
+          },
+          "evidence": {
+            "active": {
+              "admission": null,
+              "bar_writes": [],
+              "before_producer": 0,
+              "body": "c345c6a69f1dde01fe9c4e20ebae7d432e41e231c0f206369689e3328c563376",
+              "calls": [
+                "mt76_dma_tx_queue_skb",
+                "mt76_dma_kick_queue",
+                "mt76_npu_tx_kick"
+              ],
+              "consumer": 0,
+              "cut": 532,
+              "dequeues": 2,
+              "frames": 1,
+              "joins": [],
+              "owner": {
+                "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+                "dma": 2262827008,
+                "head": 1,
+                "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+                "queued": 1,
+                "skb": 1611902976,
+                "tail": 0,
+                "token": 8192,
+                "txwi": 1390673996
+              },
+              "physical": false,
+              "producer": 1,
+              "provider_writes": [
+                [
+                  3199160,
+                  1
+                ]
+              ],
+              "queue_returns": [
+                0
+              ],
+              "rate_requests": 1,
+              "retired": false,
+              "stack": "ca64b09d78d9537d8a9077c3d23a14166f2758922afa8ced1ceee9cef3da82f2",
+              "stop": null,
+              "stopped": false,
+              "tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+              "wire": 339
+            },
+            "stopped": {
+              "admission": -108,
+              "bar_writes": [
+                [
+                  "stop",
+                  537739784,
+                  4,
+                  337641472
+                ],
+                [
+                  "stop",
+                  537756168,
+                  4,
+                  337641472
+                ]
+              ],
+              "before_producer": 0,
+              "body": "c345c6a69f1dde01fe9c4e20ebae7d432e41e231c0f206369689e3328c563376",
+              "calls": [
+                "mt76_dma_tx_queue_skb",
+                "mt76_dma_kick_queue",
+                "mt76_npu_tx_kick"
+              ],
+              "consumer": 0,
+              "cut": 532,
+              "dequeues": 2,
+              "frames": 1,
+              "joins": [
+                [
+                  "call",
+                  70,
+                  318774336
+                ],
+                [
+                  "return",
+                  70
+                ],
+                [
+                  "call",
+                  71,
+                  318774336
+                ],
+                [
+                  "return",
+                  71
+                ],
+                [
+                  "call",
+                  null,
+                  318774368
+                ],
+                [
+                  "return",
+                  null
+                ]
+              ],
+              "owner": {
+                "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+                "dma": 2262827008,
+                "head": 1,
+                "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+                "queued": 1,
+                "skb": 1611902976,
+                "tail": 0,
+                "token": 8192,
+                "txwi": 1390673996
+              },
+              "physical": false,
+              "producer": 0,
+              "provider_writes": [],
+              "queue_returns": [
+                0
+              ],
+              "rate_requests": 1,
+              "retired": false,
+              "stack": "ca64b09d78d9537d8a9077c3d23a14166f2758922afa8ced1ceee9cef3da82f2",
+              "stop": -95,
+              "stopped": true,
+              "tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1",
+              "wire": 339
+            }
+          },
+          "path": "sibling TX producer comparison, not RX source attribution"
+        },
+        "modes": {
+          "held0": {
+            "ack_actor": "stop-path",
+            "candidates": {
+              "pending-RX0": {
+                "blockers": [
+                  "non-qualifying origin(s): modeled"
+                ],
+                "conflicts": [],
+                "cpu_enabled": null,
+                "device_unmasked": null,
+                "evidence": {
+                  "latch": {
+                    "after": 65536,
+                    "capture": "s5:/modes/held0",
+                    "offset": 3199024,
+                    "origin": "modeled",
+                    "source": "RX0"
+                  }
+                },
+                "joined_through": null,
+                "match_scope": null,
+                "missing": [
+                  "writer",
+                  "latch.owner",
+                  "latch.generation",
+                  "latch.seq",
+                  "latch.before",
+                  "edge"
+                ],
+                "physical_delivery": "not-established",
+                "result": "incomplete",
+                "retention": {
+                  "changed": [],
+                  "missing": [],
+                  "result": "not-sampled"
+                },
+                "schema": "writer-latch-v1"
+              }
+            },
+            "delivery": "not-established",
+            "evidence": {
+              "first_status": 340,
+              "hold": {
+                "actions": [
+                  "mt7996_dma_hold_npu",
+                  "mt76_npu_disable_irqs",
+                  "__mt76_poll",
+                  "mt76_npu_io_admit"
+                ],
+                "admission": -108,
+                "after": [
+                  337641472,
+                  337641472
+                ],
+                "armed": 0,
+                "before": [
+                  337641477,
+                  337641477
+                ],
+                "busy_reads": 1,
+                "consumer": 0,
+                "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+                "drained": 0,
+                "host_services": [],
+                "irq_after": [
+                  0,
+                  0
+                ],
+                "irq_before": [
+                  65536,
+                  131072
+                ],
+                "irq_events": [
+                  [
+                    "cpu-mask",
+                    70
+                  ],
+                  [
+                    "cpu-mask",
+                    71
+                  ],
+                  [
+                    "mask",
+                    3199028,
+                    65536,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199028,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199024,
+                    65536
+                  ],
+                  [
+                    "mask",
+                    3199032,
+                    131072,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199032,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199024,
+                    0
+                  ]
+                ],
+                "journal_unchanged": true,
+                "late_status": 0,
+                "local_rro_joined": false,
+                "mode": "forced",
+                "parked": 255,
+                "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+                "physical": false,
+                "producer": 1,
+                "rc": -95,
+                "ready": 0,
+                "released": 0,
+                "retained": true,
+                "second_status": 341,
+                "second_status_sequence": 335,
+                "token": 8192,
+                "txfree": false,
+                "waits": 0,
+                "writes": [
+                  [
+                    868872,
+                    337641472
+                  ],
+                  [
+                    885256,
+                    337641472
+                  ]
+                ]
+              },
+              "joint": {
+                "frames": {
+                  "cut": 80,
+                  "disjoint": true,
+                  "irq": "38b3ef9cfdb0b102b5663723e3340dcde15f423ff982630af5e5389f09acb0bf",
+                  "process": "416d1f414639689062cf13344e923b126218a7600a115440c03552a5c4c0d20f"
+                },
+                "joins": [
+                  [
+                    "call",
+                    70,
+                    318774336
+                  ],
+                  [
+                    "return",
+                    70
+                  ],
+                  [
+                    "call",
+                    71,
+                    318774336
+                  ],
+                  [
+                    "return",
+                    71
+                  ],
+                  [
+                    "call",
+                    null,
+                    318774368
+                  ],
+                  [
+                    "return",
+                    null
+                  ]
+                ],
+                "late": {
+                  "bar": [],
+                  "first_doorbell": false,
+                  "native": [
+                    "mt76_dma_kick_queue",
+                    "mt76_npu_tx_kick"
+                  ],
+                  "poll": [],
+                  "provider": [],
+                  "queue_unlocked": true,
+                  "tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1"
+                },
+                "mode": "held0",
+                "physical": false,
+                "registered": [
+                  [
+                    70,
+                    285276432,
+                    1073757672
+                  ],
+                  [
+                    71,
+                    285276432,
+                    1073757800
+                  ]
+                ],
+                "retained": true,
+                "status": 341,
+                "window": [
+                  [
+                    "irq-cut",
+                    70,
+                    80
+                  ],
+                  [
+                    "stop-ack",
+                    65536
+                  ],
+                  [
+                    "wait",
+                    70
+                  ],
+                  [
+                    "irq-return",
+                    70
+                  ],
+                  [
+                    "joined",
+                    70
+                  ],
+                  [
+                    "joined",
+                    71
+                  ],
+                  [
+                    "grace"
+                  ]
+                ]
+              },
+              "second_status": {
+                "armed": 0,
+                "capabilities": 39,
+                "drained": 0,
+                "generation": 1,
+                "parked": 255,
+                "ready": 0,
+                "released": 0,
+                "sequence": 335,
+                "wire": 341
+              }
+            },
+            "handler_dispatch": "scheduled",
+            "handler_executed": true,
+            "path": "native-RX0-entered-prelock-stop-acked-no-NAPI",
+            "post_stop_io_admit": -108,
+            "protection": "receipt records retained token, unchanged journal, no TXFREE or drain"
+          },
+          "held1": {
+            "ack_actor": "scheduled-handler",
+            "candidates": {
+              "pending-RX1": {
+                "blockers": [
+                  "non-qualifying origin(s): modeled"
+                ],
+                "conflicts": [],
+                "cpu_enabled": null,
+                "device_unmasked": null,
+                "evidence": {
+                  "latch": {
+                    "after": 131072,
+                    "capture": "s5:/modes/held1",
+                    "offset": 3199024,
+                    "origin": "modeled",
+                    "source": "RX1"
+                  }
+                },
+                "joined_through": null,
+                "match_scope": null,
+                "missing": [
+                  "writer",
+                  "latch.owner",
+                  "latch.generation",
+                  "latch.seq",
+                  "latch.before",
+                  "edge"
+                ],
+                "physical_delivery": "not-established",
+                "result": "incomplete",
+                "retention": {
+                  "changed": [],
+                  "missing": [],
+                  "result": "not-sampled"
+                },
+                "schema": "writer-latch-v1"
+              }
+            },
+            "delivery": "not-established",
+            "evidence": {
+              "first_status": 340,
+              "hold": {
+                "actions": [
+                  "mt7996_dma_hold_npu",
+                  "mt76_npu_disable_irqs",
+                  "__mt76_poll",
+                  "mt76_npu_io_admit"
+                ],
+                "admission": -108,
+                "after": [
+                  337641472,
+                  337641472
+                ],
+                "armed": 0,
+                "before": [
+                  337641477,
+                  337641477
+                ],
+                "busy_reads": 1,
+                "consumer": 0,
+                "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+                "drained": 0,
+                "host_services": [],
+                "irq_after": [
+                  0,
+                  0
+                ],
+                "irq_before": [
+                  65536,
+                  131072
+                ],
+                "irq_events": [
+                  [
+                    "cpu-mask",
+                    70
+                  ],
+                  [
+                    "cpu-mask",
+                    71
+                  ],
+                  [
+                    "mask",
+                    3199028,
+                    65536,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199028,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199024,
+                    0
+                  ],
+                  [
+                    "mask",
+                    3199032,
+                    0,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199032,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199024,
+                    0
+                  ]
+                ],
+                "journal_unchanged": true,
+                "late_status": 0,
+                "local_rro_joined": false,
+                "mode": "forced",
+                "parked": 255,
+                "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+                "physical": false,
+                "producer": 1,
+                "rc": -95,
+                "ready": 0,
+                "released": 0,
+                "retained": true,
+                "second_status": 341,
+                "second_status_sequence": 335,
+                "token": 8192,
+                "txfree": false,
+                "waits": 0,
+                "writes": [
+                  [
+                    868872,
+                    337641472
+                  ],
+                  [
+                    885256,
+                    337641472
+                  ]
+                ]
+              },
+              "joint": {
+                "frames": {
+                  "cut": 412,
+                  "disjoint": true,
+                  "irq": "c235ec5bd49c9d8efa1c6b1d7a1377a6321d6df70a375cfdfd40ec8ce2a83628",
+                  "process": "416d1f414639689062cf13344e923b126218a7600a115440c03552a5c4c0d20f"
+                },
+                "joins": [
+                  [
+                    "call",
+                    70,
+                    318774336
+                  ],
+                  [
+                    "return",
+                    70
+                  ],
+                  [
+                    "call",
+                    71,
+                    318774336
+                  ],
+                  [
+                    "return",
+                    71
+                  ],
+                  [
+                    "call",
+                    null,
+                    318774368
+                  ],
+                  [
+                    "return",
+                    null
+                  ]
+                ],
+                "late": {
+                  "bar": [],
+                  "first_doorbell": false,
+                  "native": [
+                    "mt76_dma_kick_queue",
+                    "mt76_npu_tx_kick"
+                  ],
+                  "poll": [
+                    "mt76_npu_io_admit",
+                    "modeled-completion",
+                    "mt7996_rx_poll_complete",
+                    "mt76_npu_rearm_irq"
+                  ],
+                  "provider": [],
+                  "queue_unlocked": true,
+                  "tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1"
+                },
+                "mode": "held1",
+                "physical": false,
+                "registered": [
+                  [
+                    70,
+                    285276432,
+                    1073757672
+                  ],
+                  [
+                    71,
+                    285276432,
+                    1073757800
+                  ]
+                ],
+                "retained": true,
+                "status": 341,
+                "window": [
+                  [
+                    "irq-read",
+                    3199024,
+                    131072
+                  ],
+                  [
+                    "irq-mask",
+                    131072
+                  ],
+                  [
+                    "irq-read",
+                    3199032,
+                    0
+                  ],
+                  [
+                    "irq-ack",
+                    131072
+                  ],
+                  [
+                    "native-napi-prep",
+                    1073754144
+                  ],
+                  [
+                    "enqueue-napi",
+                    1073754144
+                  ],
+                  [
+                    "irq-cut",
+                    71,
+                    412
+                  ],
+                  [
+                    "joined",
+                    70
+                  ],
+                  [
+                    "wait",
+                    71
+                  ],
+                  [
+                    "irq-return",
+                    71
+                  ],
+                  [
+                    "joined",
+                    71
+                  ],
+                  [
+                    "grace"
+                  ]
+                ]
+              },
+              "second_status": {
+                "armed": 0,
+                "capabilities": 39,
+                "drained": 0,
+                "generation": 1,
+                "parked": 255,
+                "ready": 0,
+                "released": 0,
+                "sequence": 335,
+                "wire": 341
+              }
+            },
+            "handler_dispatch": "scheduled",
+            "handler_executed": true,
+            "path": "native-RX1-acked-and-enqueued-NAPI-before-stop",
+            "post_stop_io_admit": -108,
+            "protection": "receipt records retained token, unchanged journal, no TXFREE or drain"
+          },
+          "irq": {
+            "ack_actor": "stop-path",
+            "candidates": {
+              "modeled-reassertion-RX0": {
+                "blockers": [
+                  "non-qualifying origin(s): modeled"
+                ],
+                "conflicts": [],
+                "cpu_enabled": null,
+                "device_unmasked": null,
+                "evidence": {
+                  "latch": {
+                    "after": 65536,
+                    "before": 0,
+                    "capture": "s5:/modes/irq",
+                    "offset": 3199024,
+                    "origin": "modeled",
+                    "source": "RX0"
+                  }
+                },
+                "joined_through": null,
+                "match_scope": null,
+                "missing": [
+                  "writer",
+                  "latch.owner",
+                  "latch.generation",
+                  "latch.seq",
+                  "edge"
+                ],
+                "physical_delivery": "not-established",
+                "result": "incomplete",
+                "retention": {
+                  "changed": [],
+                  "missing": [],
+                  "result": "not-sampled"
+                },
+                "schema": "writer-latch-v1"
+              },
+              "pending-RX0": {
+                "blockers": [
+                  "non-qualifying origin(s): modeled"
+                ],
+                "conflicts": [],
+                "cpu_enabled": null,
+                "device_unmasked": null,
+                "evidence": {
+                  "latch": {
+                    "after": 196608,
+                    "capture": "s5:/modes/irq",
+                    "offset": 3199024,
+                    "origin": "modeled",
+                    "source": "RX0"
+                  }
+                },
+                "joined_through": null,
+                "match_scope": null,
+                "missing": [
+                  "writer",
+                  "latch.owner",
+                  "latch.generation",
+                  "latch.seq",
+                  "latch.before",
+                  "edge"
+                ],
+                "physical_delivery": "not-established",
+                "result": "incomplete",
+                "retention": {
+                  "changed": [],
+                  "missing": [],
+                  "result": "not-sampled"
+                },
+                "schema": "writer-latch-v1"
+              },
+              "pending-RX1": {
+                "blockers": [
+                  "non-qualifying origin(s): modeled"
+                ],
+                "conflicts": [],
+                "cpu_enabled": null,
+                "device_unmasked": null,
+                "evidence": {
+                  "latch": {
+                    "after": 131072,
+                    "capture": "s5:/modes/irq",
+                    "offset": 3199024,
+                    "origin": "modeled",
+                    "source": "RX1"
+                  }
+                },
+                "joined_through": null,
+                "match_scope": null,
+                "missing": [
+                  "writer",
+                  "latch.owner",
+                  "latch.generation",
+                  "latch.seq",
+                  "latch.before",
+                  "edge"
+                ],
+                "physical_delivery": "not-established",
+                "result": "incomplete",
+                "retention": {
+                  "changed": [],
+                  "missing": [],
+                  "result": "not-sampled"
+                },
+                "schema": "writer-latch-v1"
+              }
+            },
+            "delivery": "not-established",
+            "evidence": {
+              "first_status": 340,
+              "hold": {
+                "actions": [
+                  "mt7996_dma_hold_npu",
+                  "mt76_npu_disable_irqs",
+                  "__mt76_poll",
+                  "mt76_npu_io_admit"
+                ],
+                "admission": -108,
+                "after": [
+                  337641472,
+                  337641472
+                ],
+                "armed": 0,
+                "before": [
+                  337641477,
+                  337641477
+                ],
+                "busy_reads": 1,
+                "consumer": 0,
+                "descriptor": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+                "drained": 0,
+                "host_services": [],
+                "irq_after": [
+                  0,
+                  0
+                ],
+                "irq_before": [
+                  65536,
+                  131072
+                ],
+                "irq_events": [
+                  [
+                    "cpu-mask",
+                    70
+                  ],
+                  [
+                    "cpu-mask",
+                    71
+                  ],
+                  [
+                    "mask",
+                    3199028,
+                    65536,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199028,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199024,
+                    196608
+                  ],
+                  [
+                    "w1c",
+                    3199024,
+                    65536,
+                    196608,
+                    131072
+                  ],
+                  [
+                    "mask",
+                    3199032,
+                    131072,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199032,
+                    0
+                  ],
+                  [
+                    "read",
+                    3199024,
+                    131072
+                  ],
+                  [
+                    "w1c",
+                    3199024,
+                    131072,
+                    131072,
+                    0
+                  ],
+                  [
+                    "injected-reassertion",
+                    3199024,
+                    65536
+                  ]
+                ],
+                "journal_unchanged": true,
+                "late_status": 65536,
+                "local_rro_joined": false,
+                "mode": "irq",
+                "parked": 255,
+                "payload": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+                "physical": false,
+                "producer": 1,
+                "rc": -95,
+                "ready": 0,
+                "released": 0,
+                "retained": true,
+                "second_status": 341,
+                "second_status_sequence": 335,
+                "token": 8192,
+                "txfree": false,
+                "waits": 0,
+                "writes": [
+                  [
+                    868872,
+                    337641472
+                  ],
+                  [
+                    885256,
+                    337641472
+                  ]
+                ]
+              },
+              "joint": {
+                "frames": null,
+                "joins": [
+                  [
+                    "call",
+                    70,
+                    318774336
+                  ],
+                  [
+                    "return",
+                    70
+                  ],
+                  [
+                    "call",
+                    71,
+                    318774336
+                  ],
+                  [
+                    "return",
+                    71
+                  ],
+                  [
+                    "call",
+                    null,
+                    318774368
+                  ],
+                  [
+                    "return",
+                    null
+                  ]
+                ],
+                "late": {
+                  "bar": [],
+                  "first_doorbell": false,
+                  "native": [
+                    "mt76_dma_kick_queue",
+                    "mt76_npu_tx_kick"
+                  ],
+                  "poll": [],
+                  "provider": [],
+                  "queue_unlocked": true,
+                  "tail": "17d07b23c17c040f234019b12f473775952b83333976baa1cf3cf08f78bae7d1"
+                },
+                "mode": "irq",
+                "physical": false,
+                "registered": [
+                  [
+                    70,
+                    285276432,
+                    1073757672
+                  ],
+                  [
+                    71,
+                    285276432,
+                    1073757800
+                  ]
+                ],
+                "retained": true,
+                "status": 341,
+                "window": null
+              },
+              "second_status": {
+                "armed": 0,
+                "capabilities": 39,
+                "drained": 0,
+                "generation": 1,
+                "parked": 255,
+                "ready": 0,
+                "released": 0,
+                "sequence": 335,
+                "wire": 341
+              }
+            },
+            "handler_dispatch": null,
+            "handler_executed": false,
+            "path": "disabled-stop-acked-pending-no-handler-window",
+            "post_stop_io_admit": -108,
+            "protection": "receipt records retained token, unchanged journal, no TXFREE or drain"
+          }
+        },
+        "scope": "scheduled-guest-and-modeled-registers"
+      },
+      "s6": {
+        "candidate": {
+          "blockers": [
+            "non-qualifying origin(s): static"
+          ],
+          "conflicts": [],
+          "cpu_enabled": null,
+          "device_unmasked": null,
+          "evidence": {
+            "writer": {
+              "origin": "static"
+            }
+          },
+          "joined_through": null,
+          "match_scope": null,
+          "missing": [
+            "writer.capture",
+            "writer.owner",
+            "writer.generation",
+            "writer.source",
+            "writer.seq",
+            "writer.committed",
+            "writer.address_space",
+            "writer.address",
+            "writer.value",
+            "latch",
+            "edge"
+          ],
+          "physical_delivery": "not-established",
+          "result": "incomplete",
+          "retention": {
+            "changed": [],
+            "missing": [],
+            "result": "not-sampled"
+          },
+          "schema": "writer-latch-v1"
+        },
+        "evidence": {
+          "limits": [
+            "No whole-image fence census, dynamic path feasibility, or physical ordering proof.",
+            "Producer register identity in the handoff is from s7; static stores report encoded operands, not effective bus addresses.",
+            "s7 observed Linux consuming with owner set and producer unchanged in modeled phase snapshots.",
+            "No new ordering policy, cold-boot test, hardware test, or primary replacement pair."
+          ],
+          "scope": "static instruction and continuation preservation in identified loader windows",
+          "views": [
+            {
+              "path": "/evidence/views/0",
+              "record": {
+                "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+                "name": "selected",
+                "owner": {
+                  "args": [
+                    15,
+                    8,
+                    0
+                  ],
+                  "base_register": 8,
+                  "offset": 0,
+                  "op": "c.sw",
+                  "pc": "0x84054032",
+                  "register": 15,
+                  "size": 2,
+                  "width_bytes": 4,
+                  "word": "0xc01c"
+                },
+                "producer_routes": [
+                  {
+                    "store": {
+                      "args": [
+                        14,
+                        15,
+                        56
+                      ],
+                      "base_register": 15,
+                      "offset": 56,
+                      "op": "c.sw",
+                      "pc": "0x8400f60c",
+                      "register": 14,
+                      "size": 2,
+                      "width_bytes": 4,
+                      "word": "0xdf98"
+                    },
+                    "writer_call": null
+                  }
+                ],
+                "retained_selected_producer_sites": [
+                  "0x8400f60c"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/views/1",
+              "record": {
+                "code_sha256": "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+                "name": "reader",
+                "owner": {
+                  "args": [
+                    15,
+                    8,
+                    0
+                  ],
+                  "base_register": 8,
+                  "offset": 0,
+                  "op": "c.sw",
+                  "pc": "0x84054032",
+                  "register": 15,
+                  "size": 2,
+                  "width_bytes": 4,
+                  "word": "0xc01c"
+                },
+                "producer_routes": [
+                  {
+                    "store": {
+                      "args": [
+                        14,
+                        15,
+                        56
+                      ],
+                      "base_register": 15,
+                      "offset": 56,
+                      "op": "c.sw",
+                      "pc": "0x8400f60c",
+                      "register": 14,
+                      "size": 2,
+                      "width_bytes": 4,
+                      "word": "0xdf98"
+                    },
+                    "writer_call": null
+                  }
+                ],
+                "retained_selected_producer_sites": [
+                  "0x8400f60c"
+                ]
+              }
+            },
+            {
+              "path": "/evidence/views/2",
+              "record": {
+                "code_sha256": "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+                "name": "consumer",
+                "owner": {
+                  "args": [
+                    15,
+                    8,
+                    0
+                  ],
+                  "base_register": 8,
+                  "offset": 0,
+                  "op": "c.sw",
+                  "pc": "0x84054032",
+                  "register": 15,
+                  "size": 2,
+                  "width_bytes": 4,
+                  "word": "0xc01c"
+                },
+                "producer_routes": [
+                  {
+                    "store": {
+                      "args": [
+                        14,
+                        15,
+                        56
+                      ],
+                      "base_register": 15,
+                      "offset": 56,
+                      "op": "c.sw",
+                      "pc": "0x8400f60c",
+                      "register": 14,
+                      "size": 2,
+                      "width_bytes": 4,
+                      "word": "0xdf98"
+                    },
+                    "writer_call": null
+                  }
+                ],
+                "retained_selected_producer_sites": [
+                  "0x8400f60c"
+                ]
+              }
+            }
+          ]
+        },
+        "path": "static producer routes; encoded operands, no effective device write",
+        "producer_sites_checked": 3,
+        "scope": "static-inspection"
+      }
+    },
+    "unsupplied_receipts": []
+  },
+  "receipts": {
+    "joint": "36ba984d0120d04f992dce1842f95eac10c8b3fb743e36b64aa8245b42dc7ad7",
+    "primary": "3c714a286d980b4cd37eb0563e0750ecb5be5fde6e3ecb42287c7c6c49f208e9",
+    "route": "634f2f2ea4ca9ee002f882934885cc23b310a102d72971a7600329615b1bd2ac"
+  }
+}

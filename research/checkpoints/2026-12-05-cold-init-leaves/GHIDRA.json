@@ -1,0 +1,23 @@
+{
+  "assembly": "454bda8955bb3b6e04401ddecbcc56a7974feb316bc93d5474a8f414cb84dc6b",
+  "bytes": 250,
+  "elf": "afd260e8960bd2658d98737f66ceb1fde1d8c67996dc305bd17c46576c6b729b",
+  "evidence": "ev_fac3b87b4a324fec227e126469ab857723241d3bc9370c1280e723bc02d898ea",
+  "io_instructions": [
+    "0x840559a2: lw a0, -0x5fc, s2",
+    "0x840559aa: sw a0, -0x5fc, s2",
+    "0x840559ae: lw a0, -0x5fc, s2",
+    "0x840559b6: sw a0, -0x5fc, s2",
+    "0x840559ba: lw a0, -0x5fc, s2",
+    "0x840559c2: sw a0, -0x5fc, s2"
+  ],
+  "pc": "0x8405591e",
+  "procedure": "w18_aux_init",
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.2"
+  },
+  "pseudocode": "d110270b1b2b62df4bbdb4671b801d099a0fa5c9cd93e3d40100f84e3e74efc7",
+  "scope": "Static selected experimental ELF. Three distinct reads and writes were separately observed in reset emulation, not on hardware."
+}

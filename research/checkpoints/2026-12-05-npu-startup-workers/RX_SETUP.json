@@ -1,0 +1,138 @@
+{
+  "cases": {
+    "all-issued": {
+      "allocation_calls": 2048,
+      "counts": {
+        "call": 2049,
+        "r": 8195,
+        "w": 6156
+      },
+      "event_digest": "9ef8ad989201fb17835744818b03780edc9127b334d63ddddbff26f32c4c6252",
+      "events": 16400,
+      "failed_counter": 0,
+      "filled_counter": 2048,
+      "issued": 2048,
+      "memory": [
+        "453852a26b02d782bae71852dab465dda35f1ebcb8b99f2d0056965f9a101c85",
+        "30f2d55ea68ee09871cda636e6273fbac1e5e0268bb27b030f2c80a03a5daed5",
+        "718f54ffd44e3861fdfc44efe9aa840ab0ee2743e95ca52621a4e94c487d1428"
+      ],
+      "refused": []
+    },
+    "end-of-first": {
+      "allocation_calls": 2048,
+      "counts": {
+        "call": 2050,
+        "r": 8193,
+        "w": 6154
+      },
+      "event_digest": "0516faa9b1f1a3ea4f732d8877f6226fa908af89ab3821602ea5d5ace3739932",
+      "events": 16397,
+      "failed_counter": 1,
+      "filled_counter": 2047,
+      "issued": 2047,
+      "memory": [
+        "65589a1fdbb2b48bc13f65fc5549c17a0701b0a66fbd3cfbee9ab429805f79a4",
+        "5aeb877b1c8f1840b16a9a4ea4cff2248a445d92486abfa4214b9b2159eaab88",
+        "718f54ffd44e3861fdfc44efe9aa840ab0ee2743e95ca52621a4e94c487d1428"
+      ],
+      "refused": [
+        1023
+      ]
+    },
+    "first": {
+      "allocation_calls": 2048,
+      "counts": {
+        "call": 2050,
+        "r": 8193,
+        "w": 6154
+      },
+      "event_digest": "1c48b727bf11f5d4ae29c1e29eb51172d4782d2ea52f6ee817a9d77a0146c57f",
+      "events": 16397,
+      "failed_counter": 1,
+      "filled_counter": 2047,
+      "issued": 2047,
+      "memory": [
+        "65589a1fdbb2b48bc13f65fc5549c17a0701b0a66fbd3cfbee9ab429805f79a4",
+        "78b52dd93e5c504c676ac74829ca918ab50ebcf5c8ce406d6ffa674aef48240c",
+        "718f54ffd44e3861fdfc44efe9aa840ab0ee2743e95ca52621a4e94c487d1428"
+      ],
+      "refused": [
+        0
+      ]
+    },
+    "last": {
+      "allocation_calls": 2048,
+      "counts": {
+        "call": 2050,
+        "r": 8193,
+        "w": 6154
+      },
+      "event_digest": "ab339bbea3ec0f6dbcc13d02b34f53582e593ddcd3fff89b511cf9e233896c1c",
+      "events": 16397,
+      "failed_counter": 1,
+      "filled_counter": 2047,
+      "issued": 2047,
+      "memory": [
+        "65589a1fdbb2b48bc13f65fc5549c17a0701b0a66fbd3cfbee9ab429805f79a4",
+        "c474d1f2a3427dca2c0d15efc3fa1288533ab7108f6d46f200322f7fb3089ba2",
+        "718f54ffd44e3861fdfc44efe9aa840ab0ee2743e95ca52621a4e94c487d1428"
+      ],
+      "refused": [
+        2047
+      ]
+    },
+    "start-of-second": {
+      "allocation_calls": 2048,
+      "counts": {
+        "call": 2050,
+        "r": 8193,
+        "w": 6154
+      },
+      "event_digest": "97e0797e435602869bba34b91f7a01610a3821f02f4ba23885e43f2180885e7a",
+      "events": 16397,
+      "failed_counter": 1,
+      "filled_counter": 2047,
+      "issued": 2047,
+      "memory": [
+        "65589a1fdbb2b48bc13f65fc5549c17a0701b0a66fbd3cfbee9ab429805f79a4",
+        "bc66be5b1ee566575a2787f1094516ffd4ce9e12b89db883e8eb309a1792b199",
+        "718f54ffd44e3861fdfc44efe9aa840ab0ee2743e95ca52621a4e94c487d1428"
+      ],
+      "refused": [
+        1024
+      ]
+    },
+    "three-refusals-and-wrap": {
+      "allocation_calls": 2048,
+      "counts": {
+        "call": 2052,
+        "r": 8189,
+        "w": 6150
+      },
+      "event_digest": "d508e68cc7ad100efcb1ecfd306f0df402af4a4467ac5d1f6e7a8c0fab54a99e",
+      "events": 16391,
+      "failed_counter": 1,
+      "filled_counter": 2043,
+      "issued": 2045,
+      "memory": [
+        "977da9394af6f440ba2a05c165b7ce35c869997fc04f14ef5755d118ba68a562",
+        "b1574644e22c928be8a890aad824533d039a536143321b24d5962c283723a7f7",
+        "718f54ffd44e3861fdfc44efe9aa840ab0ee2743e95ca52621a4e94c487d1428"
+      ],
+      "refused": [
+        0,
+        1028,
+        2047
+      ]
+    }
+  },
+  "device_irq": false,
+  "elf": "d4d9505447598d41aeddb9f280fc228a4b88d84b601f53d7cd56be5b9765c54b",
+  "linked_into_firmware": false,
+  "physical": false,
+  "routine_body": "13c4f8a4299ac735dfb366d7a03eac651f307ce6110c5a62864a24f05f09d8ca",
+  "scope": "Isolated two-ring caller, pre-existing pool. Normal controlled ID and descriptor allocator replies. Actual selected allocator, physical DMA consumption/retirement, reset and traffic not exercised.",
+  "selected": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "source": "5ade513f7946e5729ab20cf87ede2c34c4fe582ddd110d52553626cf8f1112f8"
+}

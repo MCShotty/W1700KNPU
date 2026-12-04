@@ -1,0 +1,30 @@
+# Cold startup, host ring programming and the unreleased epoch
+
+**Experimental firmware.** The [194-byte RV32 prefix](../../../firmware/npu/cold-prefix) replaces only the setup immediately before the selected ring gate. A single no-link detour at `0x8400e336` retains the native frame. The bridge executes the original link instruction at `0x8400e37a` to `0x84047000`; neither the return path nor the native start/feature words were patched. The [checked loader](COLD_PAIR.json) accepted the matched pair twice and rejected five mixed or corrupted combinations without copying or exposing bytes. Raw DATA is not the provisioned runtime DATA. Production TX7 is unchanged.
+
+Four [helper-reply differentials](PREFIX.json) exercise both descriptor lookups on the selected, primary and new bytes. The [fresh reset](COLD_BOOT.json) separately followed all seven successful helper calls on the coordinator, including the native predecessors of the three functions reconstructed in the [follow-on firmware](../2026-12-05-cold-init-leaves/REPORT.md). The candidate entered the unchanged gate, did not return to the start-store instruction and all eight harts parked. Neither reset issued a native RX0 or RX1 base read in that window.
+
+**Linux ring programming.** On a separate 301-exchange r7 owner, [sixteen actual regmap services](HOST_WINDOW.json) were observed before the hardware initializer. All four base writes from `mt76_dma_sync_idx+0x80` reached the corresponding RV32 register model. These are distinct from the observer's own actions; it made no extra MMIO reads or writes.
+
+| Queue | Actual DMA base | After exchange | Ownership |
+| --- | ---: | ---: | --- |
+| TX0 | `0x83040000` | 12 | Initial TX queue |
+| RX0 | `0x83038000` | 23 | First 512-entry host RX queue |
+| RX1 | `0x8303c000` | 23 | Second 512-entry host RX queue |
+| TX1 | `0x83a80000` | 301 | Band 1's 512-entry TX queue; band 2 shares it |
+
+The genuine selected and prefix [validation leaves](GEOMETRY.json) accepted the measured six-word r7 geometry. [Stock hostadpt](RETAIL_RINGS.json) and its actual kernel setter produced a different TX1 count: 1024, not 512. That vector was rejected. Changing only that count in a labeled counterfactual isolated the mismatch. This does not mean the full gate executed ring sampling in the cold run.
+
+**Mailbox and radio.** [Every raw setup exchange](WIRE.json) was classified and its envelope checked: six native bootstrap, eight control V2, 55 cold setup and 270 RRO. The eight control operations are DISCOVER, BIND, STOP and five STATUS queries; incoming flags 1 select function 0, while captured replies used flags 7. An accepted setup reply is not a drain or interrupt. The [native radio comparison](RADIO_START.json) matched the typed WM/DSP/WA START payloads in r7 and the September reference. Both chip arms reach the normal post-WA poll: MT7996 requests 7, MT7993 requests 3. On r7 this is `.text+0x12f48`, not the separate restart poll at `.text+0x13288`. Neither a device send nor a successful firmware-state poll was supplied.
+
+**Why r7 had not started.** The [same reset-born owner](GATE_OWNER.json) matched all 339 request/reply pairs and the entire earlier stage receipt. The gate was entered once; the observable window recorded nine barrier polls and no call to the ring sampler, validator or publisher, no gate return, and no watched host-adapter access. Python instruction/MMIO hooks do not cover pre-wire startup or the bounded accelerated RRO slices. At exchange 338 mode/service changed from `0/0` to `3/1` without changing start/feature. At terminal all eight harts had parked for epoch 1; ready, prepared, released, armed, all five drain words and all six cached ring values remained zero. Admission was closed.
+
+The [native read-only checks](DRAIN_READS.json) also tied all eight actual control replies to the corresponding sampled owner. The parked mask was zero through STOP at message 9 and `0xff` from STATUS at 10; no ready or drain bits appeared. Both firmware versions read all eight parked entries on a scratch copy of the terminal state and returned false at `drained.INGRESS`. They did not even read the four subsequent drain slots on that predicate path. [All eight isolated native polls](STATUS.json) returned PARK. None of these checks called a mutator or granted a physical drain. Valid r7 host geometry is not the intermediate step blocking this run: admission stops earlier.
+
+**What the selection can call.** [Static inventory](CONTROL_EDGES.json) covers 77,107 RV32 instruction starts, 25 executable sections and 173 patched intervals. It found no statically resolved direct calls to record a drain, prepare, release, arm, or retire the IRQ; admission open has one guarded direct caller. Computed indirect calls and independent hardware actors are not excluded.
+
+**Workers and controls.** [All twelve assigned workers](WORKERS.json) finished via the direct OpenAI Responses API, with `gpt-6.2-sol` and reasoning `max`. 136 confirmed API responses and the complete submitted/integrated file hashes are recorded. The [qualification](UNITS.json) passed 107 Python test cases plus two hosted C suites, with no skips; it includes the actual wire transcript and both radio module cohorts. The unmodified production matrix independently rebuilt 23 ELFs and passed all 25 linked-image cases.
+
+**Scope.** The router was not accessed. These are selected/experimental software observations, not a positive device IRQ, physical DMA or TXFREE retirement, current FIT boot, radio READY or real-client traffic result.
+
+**Recheck.** Use the canonical WSL checkout and its hash-verified native build cache. Run `cold_build.py`, `cold_views.py <fresh-tmpfs-cache>`, `wire_gate.py`, `control_edges.py --cache <cache>`, `radio_start.py` and `units.py` with the repo's NPU Python dependencies. `capture_gate.py` starts the bounded read-only owner replay; `status_evidence.py status --cache <cache>` and `reclaim_reads.py --cache <cache>` consume its completed receipt. The cache is reproducible; a saved wire prefix or an unmounted scratch volume is not a substitute for a terminal replay.

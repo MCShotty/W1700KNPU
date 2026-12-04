@@ -1,0 +1,144 @@
+{
+  "evidence": {
+    "absolute_symbols": {
+      "w17_aux_init": 2214631452,
+      "w17_diag": 2214611188,
+      "w17_first": 2214646176,
+      "w17_lookup": 2214656690,
+      "w17_primary_init": 2214634428,
+      "w17_rejoin": 2214650746,
+      "w17_rx_init": 2214633416,
+      "w17_second": 2214646228
+    },
+    "bridge": [
+      2214942208,
+      2214942224
+    ],
+    "ceiling": 2214944768,
+    "code": "5dcbef257985527494e65fee8f727839fdb00af6018dbaa597d71259e82cedf2",
+    "code_bytes": 1099244,
+    "code_ranges": [
+      [
+        2214650678,
+        2214650682
+      ],
+      [
+        2214942208,
+        2214942402
+      ]
+    ],
+    "data": "bf3c48860d8f68c1f035a231bade0c02e5106b8f110be5267ea339b0ccf23d0d",
+    "data_bytes": 25728,
+    "data_code_digest_offsets": [
+      25664,
+      25696
+    ],
+    "detour": "6f70a42c",
+    "displaced": "efe0bfe6",
+    "elf_pinned": true,
+    "elf_sha256": "fdc5a136b003dd357af42625b8fd462424e670d09eda43548aa14bcfb99b79bc",
+    "inherited_overlays": [
+      [
+        2214936636,
+        2214936944
+      ],
+      [
+        2214937088,
+        2214937446
+      ],
+      [
+        2214937600,
+        2214939254
+      ],
+      [
+        2214939392,
+        2214940288
+      ],
+      [
+        2214941184,
+        2214941644
+      ]
+    ],
+    "parent": {
+      "code": "9abef96dc13eb115d31989f3c363b54bae2d818941f16eb4724f204c7338e47b",
+      "data": "00cd54d81c44575e747e75cb3463fe179fd4ab29655f4346612353e7fb3b4cf0"
+    },
+    "prefix": [
+      2214942224,
+      2214942402
+    ],
+    "preserved": {
+      "post_gate_branch": 2214650750,
+      "prologue": [
+        2214650672,
+        2214650678
+      ],
+      "selected_gate_jal": 2214650746,
+      "selected_gate_target": 2214883328,
+      "start_word": 1049642760,
+      "start_write_pc": 2214650762,
+      "stock_target_not_allowlisted": 2214656050
+    },
+    "reservations_checked": 125,
+    "scope": "raw images and section bytes only; helpers opaque; no runtime or semantic equivalence claim",
+    "section": ".cold_prefix",
+    "section_bytes": 194,
+    "section_sha256": "9c1a7a421570cbc0aad22843a6ad07daea343e1a4d3927ac368181188148a2d0",
+    "selected_manifest_sha256": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+    "text": {
+      "abstract_states": 62,
+      "global_stores": [
+        {
+          "address": 1049633260,
+          "bytes": 4,
+          "pc": 2214942282
+        },
+        {
+          "address": 1049642396,
+          "bytes": 4,
+          "pc": 2214942334
+        }
+      ],
+      "helper_call_sites": {
+        "w17_aux_init": [
+          2214942378
+        ],
+        "w17_diag": [
+          2214942310,
+          2214942362
+        ],
+        "w17_first": [
+          2214942242
+        ],
+        "w17_lookup": [
+          2214942274,
+          2214942326
+        ],
+        "w17_primary_init": [
+          2214942370
+        ],
+        "w17_rx_init": [
+          2214942386
+        ],
+        "w17_second": [
+          2214942258
+        ]
+      },
+      "helper_tail_sites": [],
+      "reachable_pcs": 58,
+      "setup_call_sites": [
+        2214942208
+      ],
+      "stack_store_sites": [
+        2214942226,
+        2214942228,
+        2214942230
+      ],
+      "terminal_jal": 2214942220
+    },
+    "verdict": "exact primary-to-cold raw delta; restricted static text checks"
+  },
+  "installed": false,
+  "pair": "4d9762441e594aa7d3c132d756f918c76ff25eddc0db38567c95eb5e92105bda",
+  "physical": false
+}

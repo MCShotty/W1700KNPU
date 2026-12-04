@@ -1,0 +1,21 @@
+{
+  "provider": "ghidra",
+  "procedures": {
+    "init_module": {
+      "elf": "eef9e68ff3c7ef603ac36506dfdd0db832ad55cd3e17b709f46087ab9deba261",
+      "evidence": "ev_506662221e0ec5e14e5a185f21c75b407a142067d58290e2185e076bed8093ce",
+      "pseudocode_sha256": "e5efec2b6c9d7f038214bea48ed21add10d8fda02ada5bbf74ff22ada7d97160"
+    },
+    "w17_enter": {
+      "elf": "fdc5a136b003dd357af42625b8fd462424e670d09eda43548aa14bcfb99b79bc",
+      "evidence": "ev_214a3bf3b0361ddc67398bceef114352ab66d20379c8d7b9bdbcc3b2e6fc47c1",
+      "pseudocode_sha256": "6bcd3da345788a20e6465d21ae91c27d581ca1b34a7c1a0b59e8ab4bb79c06d0"
+    },
+    "w17_setup_prefix": {
+      "elf": "fdc5a136b003dd357af42625b8fd462424e670d09eda43548aa14bcfb99b79bc",
+      "evidence": "ev_889a2f2e87e14e1f49bfa76180e34d01e4ad1d109ebae0c4708d4dbcf8bbb99c",
+      "pseudocode_sha256": "169750c7d6e76052b7c44b058a35e9250525ed7f8aa8d2c40b0ebde15fa24d0f"
+    }
+  },
+  "scope": "derived static review, independently qualified against runtime; no device"
+}

@@ -1,0 +1,26 @@
+{
+  "07-radio-ready": {
+    "compare_start.py": {
+      "submitted": "7fed2dbec2b51e2e76fa9e3ad10a41b3a33836637a7fa2dac5ca1be48440274c",
+      "integrated": "cfd17d6fe1f494ea023fa7da84adab59f8c26efb2460fdee26830723c56b88d9"
+    },
+    "start_cfg.py": {
+      "submitted": "94e37316b9b8ad404aad670fc94eef4b0134b48433d9c7f9d7a1e7126dc6727f",
+      "integrated": "28626c639b5c30c03ada87012b8434cf749510f99bc79ebf4c0b05769eef1c28"
+    },
+    "start_native.py": {
+      "submitted": "034637d5d74afe5c23f0436a025ffe15a1f359742a25dfdf8fac3f53a75347a0",
+      "integrated": "e900f741aa24340bd449fac330c110c74263c3920b5e2cfaaf7fe45274aded46"
+    },
+    "start_source.py": {
+      "submitted": "6259cfa807eb2d3af62ef0e3783b2f41ca71333d4d8db05f6ecf07944a935ca5",
+      "integrated": "de7a999288b9fdcb7ead28b28a5ec1a54ee3154f4def3e9c981a4852d9081641"
+    }
+  },
+  "02-prefix-differential": {
+    "prefix_images.py": {
+      "submitted": "c1a202c0e235758b2045030899dbb14be26b124dac87675e0f8ad07c1ccf39a3",
+      "integrated": "5487b42c06474710398b7d6489d8e30e23421b9a749fc7da94e14a787523badb"
+    }
+  }
+}

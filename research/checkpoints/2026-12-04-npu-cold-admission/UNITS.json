@@ -1,0 +1,62 @@
+{
+  "01-wrapper-source": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": null
+  },
+  "02-prefix-differential": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 12
+  },
+  "03-gate-predicates": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 13
+  },
+  "04-ring-window": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 2
+  },
+  "05-hostadpt-producer": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 5
+  },
+  "06-irq-causality": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 20
+  },
+  "07-radio-ready": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 18
+  },
+  "08-barrier-wire": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 15
+  },
+  "09-cold-observer": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 9
+  },
+  "10-source-order": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": null
+  },
+  "11-selected-gate-map": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 5
+  },
+  "12-overlay-check": {
+    "passed": true,
+    "skipped": 0,
+    "unittest_cases": 8
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "elf": "14930d93eb92effc4e2a56cee2baf37e4f392108a10796d9728935cb9f7b1d00",
+  "external_helpers": "controlled except actual aligned RV32 clear in L2 seed 7",
+  "hardware": false,
+  "header": "6119dc9e942a343b8accb7e30e6a847d3fecd8b12cc7b376228066c1e39b2baa",
+  "hosted_tests": 3,
+  "interrupt_delivered": false,
+  "leaves": {
+    "aux": {
+      "cases": [
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214613504,
+              [
+                385
+              ]
+            ],
+            [
+              2214605396,
+              [
+                95,
+                2214629230,
+                1
+              ]
+            ]
+          ],
+          "clear_return": 2035233297,
+          "clear_words": 0,
+          "counts": {
+            "call": 2,
+            "r": 2052,
+            "w": 4110
+          },
+          "device_reads": {
+            "0x1fb50a04": 3,
+            "0x1fb50fe8": 1
+          },
+          "event_digest": "fb9343d0c9b258a86e30e3a15596c9695c36ce0497f6e13e7d87e458d1575c39",
+          "events": 6164,
+          "final_memory": {
+            "0x1ec0f000": "b0e5b2eedeca4029d47654b799a981ae9f65e40eeede0edd24494e2ccdb9ebaf",
+            "0x1fb50000": "28525ab6118d0b0b04d277de473b110c597c9b2960cc00cf7a545d23dc54946a",
+            "0x3e87f000": "5bbc74ed5dec70e2e1eb635beab7af11ea25472504852f6ad8b07768d41ccf31",
+            "0x3e900000": "8a8d0194d5832575e1ad3fc7f2ed6927cea3a1ffdfc718f08e3f24c6512a23f4",
+            "0xa4101000": "5734ba0e6adde728280d9ac46fc0b07ec2e55f14bd6746e94a9b6317c2f743e1"
+          },
+          "lookup": 2752520192,
+          "native_clear": false,
+          "returned": 0,
+          "seed": 1
+        },
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214613504,
+              [
+                385
+              ]
+            ],
+            [
+              2214605396,
+              [
+                95,
+                2214629230,
+                1
+              ]
+            ]
+          ],
+          "clear_return": 2035233298,
+          "clear_words": 0,
+          "counts": {
+            "call": 2,
+            "r": 2052,
+            "w": 4110
+          },
+          "device_reads": {
+            "0x1fb50a04": 3,
+            "0x1fb50fe8": 1
+          },
+          "event_digest": "e38dcf9c56b598de4de34f084b8889de8220a6cd3aabdd6f76f2b0af86a9b161",
+          "events": 6164,
+          "final_memory": {
+            "0x1ec0f000": "f173ee67d866216bc8a32695e1501e21b5a40d695efffb3377307b74467ba32c",
+            "0x1fb50000": "e232d976b3aafc92305a78d76511a35a5a7f37f0c3daa6361334e161ab80d4d8",
+            "0x3e87f000": "8378fd1d0b65375b1a82ca595458e5a77a32a86ad1bbcd862c80b87f5d694486",
+            "0x3e900000": "b20aa4cc007be688bc6d5cc9ddddb23b891313cde2027f1a36cbba882647c0f9",
+            "0x94125000": "795b3607775bf4f76620d82441618294f70bf6bf56728025d4d7f9285fb9fabe"
+          },
+          "lookup": 2484232192,
+          "native_clear": false,
+          "returned": 0,
+          "seed": 2
+        },
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214613504,
+              [
+                385
+              ]
+            ],
+            [
+              2214605396,
+              [
+                95,
+                2214629230,
+                1
+              ]
+            ]
+          ],
+          "clear_return": 2035233303,
+          "clear_words": 0,
+          "counts": {
+            "call": 2,
+            "r": 2052,
+            "w": 4110
+          },
+          "device_reads": {
+            "0x1fb50a04": 3,
+            "0x1fb50fe8": 1
+          },
+          "event_digest": "a954733d569b157332080cb768a1a7b6a49843a72dd6d6ab1cc0761c3176becf",
+          "events": 6164,
+          "final_memory": {
+            "0x1ec0f000": "d8ed8c1ee40f5a8927258ee459da01171a668177103f9142425ded157aa00068",
+            "0x1fb50000": "a1cf17cf107811f5e52533f7f9245373d0b16dd9041d386a5e68c089ad3e0e0c",
+            "0x3e87f000": "6e4edc46bb9dd2b9e2bb4229cf746f0a231a1f2ca89dcec686bf62c6cb0d6e68",
+            "0x3e900000": "a372e3366dac6315f1c9b24ede5b237d9de4b4633a188f91d53e8927c487bf86",
+            "0xa4101000": "feb7db4899b4954786324a8d31ca5f00ada39caca769943c5c3242fcf7cef608"
+          },
+          "lookup": 2752520192,
+          "native_clear": false,
+          "returned": 0,
+          "seed": 7
+        }
+      ],
+      "isolated": {
+        "bytes": 250,
+        "pc": 2231370018
+      },
+      "original": [
+        2214631452,
+        2214631694
+      ],
+      "stock_sha256": "9d94856f370d548b0bc9f194f914969817c5ab672f6649a3c5d0a41b09dfead7"
+    },
+    "l2": {
+      "cases": [
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214611188,
+              [
+                2214709060,
+                2214707004
+              ]
+            ],
+            [
+              2214658986,
+              [
+                1049100288,
+                0,
+                262144
+              ]
+            ]
+          ],
+          "clear_return": 2035233297,
+          "clear_words": 0,
+          "counts": {
+            "call": 2,
+            "w": 1
+          },
+          "device_reads": {},
+          "event_digest": "b2549b60d92be0d5e3e061f9b5f43b006410734cd377480657a23214a275a2dc",
+          "events": 3,
+          "final_memory": {
+            "0x1ec0f000": "fb52929131cc0d9b588af7a2d75a52bf35f8320af38cc99989a240eee7c572d7",
+            "0x1fb50000": "69a7cfaf7f6c2385f58e2feb441845467e07c9624f8a9875bb149f783e251e52",
+            "0x3e87f000": "5bbc74ed5dec70e2e1eb635beab7af11ea25472504852f6ad8b07768d41ccf31",
+            "0x3e900000": "7624ff11443d218c57d9c3d7f897a516f0dc739be0f4ac81553cf6f542758a70",
+            "0xa4101000": "7aa2de8c2b429ef458fd5a2fee55c83a04fdf4ccf17d2d93930e6a6fe28a3bbb"
+          },
+          "lookup": 1602330916,
+          "native_clear": false,
+          "returned": 2035233297,
+          "seed": 1
+        },
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214611188,
+              [
+                2214709060,
+                2214707004
+              ]
+            ],
+            [
+              2214658986,
+              [
+                1049100288,
+                0,
+                262144
+              ]
+            ]
+          ],
+          "clear_return": 2035233298,
+          "clear_words": 0,
+          "counts": {
+            "call": 2,
+            "w": 1
+          },
+          "device_reads": {},
+          "event_digest": "b2549b60d92be0d5e3e061f9b5f43b006410734cd377480657a23214a275a2dc",
+          "events": 3,
+          "final_memory": {
+            "0x1ec0f000": "081b03f229d3eadd26678d0678fe65d874c453d930ce14228045c4ab7dff1de3",
+            "0x1fb50000": "b64b2e8a8e05f7b2c12afd2260c051afdb007e46a38cbdfb6b96793a2f2bed99",
+            "0x3e87f000": "8378fd1d0b65375b1a82ca595458e5a77a32a86ad1bbcd862c80b87f5d694486",
+            "0x3e900000": "7b448870251b29d3c2fb85ccc943867631f1eb4616234b60933dcc812c37c522",
+            "0x94125000": "8f0822c351109133c85935b628f5c1c0b7f73b8a8ec5ddb13b18dba03197812f"
+          },
+          "lookup": 1602330920,
+          "native_clear": false,
+          "returned": 2035233298,
+          "seed": 2
+        },
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214611188,
+              [
+                2214709060,
+                2214707004
+              ]
+            ],
+            [
+              2214658986,
+              [
+                1049100288,
+                0,
+                262144
+              ]
+            ]
+          ],
+          "clear_return": 1049100288,
+          "clear_words": 65536,
+          "counts": {
+            "call": 2,
+            "w": 1
+          },
+          "device_reads": {},
+          "event_digest": "b2549b60d92be0d5e3e061f9b5f43b006410734cd377480657a23214a275a2dc",
+          "events": 3,
+          "final_memory": {
+            "0x1ec0f000": "fac009c6d565c64fba827600d78722eb9945010340092dbeb7548db5332763a1",
+            "0x1fb50000": "90ad7e07999b71ba3f02ff6ae15720f8adb16b41ff8ddd8021461f9b85e0fd48",
+            "0x3e87f000": "c3664fd093af6d09a9b9356833350577c15cf44459b70d53ad97c6c9e13e7a09",
+            "0x3e900000": "97a35f0dab97bfc28c16017aaaafae5237d39149748d3f62cd211b0f93f2ca2c",
+            "0xa4101000": "b6cc0da565c7664eea84326eeb88660318941b6e4365c9a14b2b2fb6e687ce9a"
+          },
+          "lookup": 1602330940,
+          "native_clear": true,
+          "returned": 1049100288,
+          "seed": 7
+        }
+      ],
+      "isolated": {
+        "bytes": 56,
+        "pc": 2231369728
+      },
+      "original": [
+        2214646176,
+        2214646228
+      ],
+      "stock_sha256": "89cb3a1b929dd6b369c9fafdb331b435b3b839395dc814f085147b9d9ec0b89b"
+    },
+    "tables": {
+      "cases": [
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214639912,
+              []
+            ],
+            [
+              2214634340,
+              [
+                2
+              ]
+            ],
+            [
+              2214640302,
+              []
+            ],
+            [
+              2214613504,
+              [
+                265
+              ]
+            ]
+          ],
+          "clear_return": 2035233297,
+          "clear_words": 0,
+          "counts": {
+            "call": 4,
+            "w": 170
+          },
+          "device_reads": {},
+          "event_digest": "7c53059893d288c6e04831d3db3babfda4ab8fa75fe080b5730fa8c15f8b823e",
+          "events": 174,
+          "final_memory": {
+            "0x1ec0f000": "b0e5b2eedeca4029d47654b799a981ae9f65e40eeede0edd24494e2ccdb9ebaf",
+            "0x1fb50000": "69a7cfaf7f6c2385f58e2feb441845467e07c9624f8a9875bb149f783e251e52",
+            "0x3e87f000": "5bbc74ed5dec70e2e1eb635beab7af11ea25472504852f6ad8b07768d41ccf31",
+            "0x3e900000": "24c946e21aed3379490e2061c95940a170746bd003d758d49a367a8785b65b16",
+            "0xa4101000": "7aa2de8c2b429ef458fd5a2fee55c83a04fdf4ccf17d2d93930e6a6fe28a3bbb"
+          },
+          "lookup": 1602330916,
+          "native_clear": false,
+          "returned": 1602330916,
+          "seed": 1
+        },
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214639912,
+              []
+            ],
+            [
+              2214634340,
+              [
+                2
+              ]
+            ],
+            [
+              2214640302,
+              []
+            ],
+            [
+              2214613504,
+              [
+                265
+              ]
+            ]
+          ],
+          "clear_return": 2035233298,
+          "clear_words": 0,
+          "counts": {
+            "call": 4,
+            "w": 170
+          },
+          "device_reads": {},
+          "event_digest": "69a11c904126d3abee8c300ee7e926fb8dd57d0a650f39de5f459d2cd3a87ee9",
+          "events": 174,
+          "final_memory": {
+            "0x1ec0f000": "f173ee67d866216bc8a32695e1501e21b5a40d695efffb3377307b74467ba32c",
+            "0x1fb50000": "b64b2e8a8e05f7b2c12afd2260c051afdb007e46a38cbdfb6b96793a2f2bed99",
+            "0x3e87f000": "8378fd1d0b65375b1a82ca595458e5a77a32a86ad1bbcd862c80b87f5d694486",
+            "0x3e900000": "d566db510d542e340a65fd148c5644680956abad359480f588e6d917651644e3",
+            "0x94125000": "8f0822c351109133c85935b628f5c1c0b7f73b8a8ec5ddb13b18dba03197812f"
+          },
+          "lookup": 1602330920,
+          "native_clear": false,
+          "returned": 1602330920,
+          "seed": 2
+        },
+        {
+          "abi_preserved": true,
+          "calls": [
+            [
+              2214639912,
+              []
+            ],
+            [
+              2214634340,
+              [
+                2
+              ]
+            ],
+            [
+              2214640302,
+              []
+            ],
+            [
+              2214613504,
+              [
+                265
+              ]
+            ]
+          ],
+          "clear_return": 2035233303,
+          "clear_words": 0,
+          "counts": {
+            "call": 4,
+            "w": 170
+          },
+          "device_reads": {},
+          "event_digest": "c7e946bf8bbb7514b973e9ec718109b03831743ce8472ed3bf07b768f9d78d8d",
+          "events": 174,
+          "final_memory": {
+            "0x1ec0f000": "d8ed8c1ee40f5a8927258ee459da01171a668177103f9142425ded157aa00068",
+            "0x1fb50000": "90ad7e07999b71ba3f02ff6ae15720f8adb16b41ff8ddd8021461f9b85e0fd48",
+            "0x3e87f000": "6e4edc46bb9dd2b9e2bb4229cf746f0a231a1f2ca89dcec686bf62c6cb0d6e68",
+            "0x3e900000": "6647b41d04551885739e15238c311032228d1c66a3a7fab0740588f23278a907",
+            "0xa4101000": "b6cc0da565c7664eea84326eeb88660318941b6e4365c9a14b2b2fb6e687ce9a"
+          },
+          "lookup": 1602330940,
+          "native_clear": false,
+          "returned": 1602330940,
+          "seed": 7
+        }
+      ],
+      "isolated": {
+        "bytes": 234,
+        "pc": 2231369784
+      },
+      "original": [
+        2214646228,
+        2214646484
+      ],
+      "stock_sha256": "2985c1d4b2942d0df642e0ed98d8610ca8129a1c51ee7816e786331a24bc9682"
+    }
+  },
+  "linked_into_firmware": false,
+  "linker": "24b7debc39d9cbc557a5a9ffeb426be5950d7332be0342e2605c271cd4e49e35",
+  "loader_report": "4d9762441e594aa7d3c132d756f918c76ff25eddc0db38567c95eb5e92105bda",
+  "oracle_checked_both": true,
+  "scope": "Test-only executable at 0x85000000. Same non-stack effects, caller ABI, full mapped memory and functional arguments; not a new pair or evidence that the board ran.",
+  "section": "e75e3d654eb984d01a1b3e57c751b7ebc5c7295983eaf7846e22f9eedeea3b58",
+  "section_bytes": 540,
+  "stock_code": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643"
+}

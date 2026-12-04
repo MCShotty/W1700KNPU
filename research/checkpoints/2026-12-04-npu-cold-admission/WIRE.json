@@ -1,0 +1,131 @@
+{
+  "bootstrap_headers": {
+    "0x10": 5,
+    "0x11": 1
+  },
+  "classes": {
+    "api1-NCS2": 55,
+    "api2-NRQ1": 270,
+    "control-v2": 8,
+    "legacy-12": 6
+  },
+  "control_operations": {
+    "BIND": 1,
+    "DISCOVER": 1,
+    "STATUS": 5,
+    "STOP": 1
+  },
+  "control_pairs": [
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 0,
+      "operation": "DISCOVER",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 0,
+      "sequence": 1,
+      "serial": 1
+    },
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 1,
+      "operation": "BIND",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 1,
+      "sequence": 2,
+      "serial": 8
+    },
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 2,
+      "operation": "STOP",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 1,
+      "sequence": 3,
+      "serial": 9
+    },
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 3,
+      "operation": "STATUS",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 1,
+      "sequence": 4,
+      "serial": 10
+    },
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 3,
+      "operation": "STATUS",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 1,
+      "sequence": 7,
+      "serial": 13
+    },
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 3,
+      "operation": "STATUS",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 1,
+      "sequence": 17,
+      "serial": 23
+    },
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 3,
+      "operation": "STATUS",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 1,
+      "sequence": 18,
+      "serial": 24
+    },
+    {
+      "bytes": 80,
+      "class": "control-v2",
+      "opcode": 3,
+      "operation": "STATUS",
+      "phase": "constructor",
+      "reply_epoch": 1,
+      "request_epoch": 1,
+      "sequence": 25,
+      "serial": 31
+    }
+  ],
+  "coverage": {
+    "cold-setup": 55,
+    "control-v2": 8,
+    "native-bootstrap": 6,
+    "rro": 270
+  },
+  "limit": "All envelope types recognized. Uninterpreted non-control payloads are not proofs of their individual semantics.",
+  "linked_bind": true,
+  "outgoing_flags": {
+    "7": 339
+  },
+  "owner_digest": "e9f052440a62fdb030be2520a83463abaa47b2a73ec529bcdd6cfb5c16ef9889",
+  "physical": false,
+  "safe_reclaim_or_restart_advertised": false,
+  "transport": {
+    "function_source": "request flags supplied to the measured peer, not returned flags",
+    "input_flags": 1,
+    "peer": "ce1b5069c8061fdf10da8ac13b74051cc10d7c7670b443d28bd29f24860e23f0",
+    "receiver": "19f80ffceb07ca4bfd389a7b8a423a1c89f93b6eb93fbf441ecacf85ddeac561",
+    "selector": "bb6210b2a4ce60c4ff78b238305513384c38a1712bb821242ba4d61112942e35"
+  },
+  "unmodeled_non_control_rows": 54,
+  "wire_sha256": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+}

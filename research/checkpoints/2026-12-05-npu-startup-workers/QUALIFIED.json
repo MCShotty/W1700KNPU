@@ -1,0 +1,74 @@
+{
+  "01-id-ring": {
+    "functions": {
+      "w19_id_ring_init": 70
+    },
+    "hosted_test": true,
+    "rv32": "75912789a14f6b47e0e24ccdb9c823ac47752239456872d4942286d39b2c8b69"
+  },
+  "02-rx-setup": {
+    "functions": {
+      "w19_rx_setup_9fc8": 426
+    },
+    "hosted_test": true,
+    "rv32": "7b904e38f34c6047a2688e53bbda6c17f27cbcc7e910b8c131afd125872d8a13"
+  },
+  "03-ring-lookup": {
+    "functions": {
+      "w19_ring_lookup": 108
+    },
+    "hosted_test": true,
+    "rv32": "40cce0193c8eff0170c028f5c488391c6338206cb74a5361871c56016d99a072"
+  },
+  "04-allocator-dispatch": {
+    "skips": 0,
+    "unittest_cases": 13
+  },
+  "05-stats-routes": {
+    "skips": 0,
+    "unittest_cases": 11
+  },
+  "06-bootstrap-anchors": {
+    "functions": {
+      "w19_b928": 58,
+      "w19_baae": 54
+    },
+    "hosted_test": true,
+    "rv32": "a9c0719b76d275087885674292320beef4f03acd116173606b591ba4ac84deed"
+  },
+  "07-irq-registration": {
+    "functions": {
+      "w19_irq_3106": 112,
+      "w19_irq_3200": 92,
+      "w19_irq_3254": 70
+    },
+    "hosted_test": true,
+    "rv32": "0b4b435a9df5ad6128290f31352119eaa84eff6a04403c99166edc1f1ae9e3c3"
+  },
+  "08-memory-fill": {
+    "functions": {
+      "w19_memfill": 102
+    },
+    "hosted_test": true,
+    "rv32": "0d2fd1741ee4e2fbff4ab23366f0583c269673f0827c6a45e819e984dfbb79e6"
+  },
+  "09-rx-credit-witness": {
+    "skips": 0,
+    "unittest_cases": 13
+  },
+  "10-linked-call-proof": {
+    "skips": 0,
+    "unittest_cases": 16
+  },
+  "11-aux-event-handler": {
+    "functions": {
+      "w19_aux_service_8f6e": 200
+    },
+    "hosted_test": true,
+    "rv32": "ad7315cdf8f739986ac5b8cb24b105687215a938c54ca2096d7949b7f65551eb"
+  },
+  "12-source-coverage-map": {
+    "skips": 0,
+    "unittest_cases": 12
+  }
+}

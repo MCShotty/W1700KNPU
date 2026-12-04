@@ -1,0 +1,685 @@
+{
+  "cohorts": {
+    "r7": {
+      "images": {
+        "DSP": {
+          "bytes_between_regions_and_table": 124,
+          "host_requested_override_pc_candidate": null,
+          "option": 8,
+          "override_region": null,
+          "region_bytes": 192288,
+          "regions": 6,
+          "start_addr": 0
+        },
+        "WA": {
+          "bytes_between_regions_and_table": 36,
+          "host_requested_override_pc_candidate": null,
+          "option": 4,
+          "override_region": null,
+          "region_bytes": 509872,
+          "regions": 3,
+          "start_addr": 0
+        },
+        "WM": {
+          "bytes_between_regions_and_table": 156,
+          "host_requested_override_pc_candidate": 9528320,
+          "option": 1,
+          "override_region": 0,
+          "region_bytes": 2665616,
+          "regions": 9,
+          "start_addr": 9528320
+        }
+      },
+      "module_sha256": {
+        "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+        "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+        "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+      },
+      "non_symmetric_control": {
+        "addr": 305419896,
+        "cid": 2,
+        "entry": 496,
+        "option": 16909060,
+        "payload_bytes": 8,
+        "payload_le": "0403020178563412",
+        "reply_pointer": 0,
+        "send": "mt76_mcu_send_and_get_msg",
+        "send_executed": false,
+        "stack_stores": [
+          [
+            496,
+            4064,
+            8
+          ],
+          [
+            496,
+            4072,
+            8
+          ],
+          [
+            532,
+            4088,
+            4
+          ],
+          [
+            532,
+            4092,
+            4
+          ]
+        ],
+        "stop": 536,
+        "symbol": "mt76_connac_mcu_start_firmware",
+        "wait": 1
+      },
+      "options": {
+        "FW_START_OVERRIDE": 1,
+        "FW_START_WORKING_PDA_CR4": 4,
+        "FW_START_WORKING_PDA_DSP": 8
+      },
+      "poll": {
+        "cases": {
+          "0x7993": {
+            "helper": "____mt76_poll_msec",
+            "mask": 7,
+            "pcs": [
+              77092,
+              77096,
+              77100,
+              77104,
+              77612,
+              77616,
+              77620,
+              77624,
+              77628,
+              77632,
+              77636
+            ],
+            "reads": [
+              [
+                637560668,
+                4
+              ]
+            ],
+            "register": 917744,
+            "stop": 77640,
+            "target": 3,
+            "tick_ms": 10,
+            "timeout_ms": 1000
+          },
+          "0x7996": {
+            "helper": "____mt76_poll_msec",
+            "mask": 7,
+            "pcs": [
+              77092,
+              77096,
+              77100,
+              77104,
+              77108,
+              77112,
+              77616,
+              77620,
+              77624,
+              77628,
+              77632,
+              77636
+            ],
+            "reads": [
+              [
+                637560668,
+                4
+              ]
+            ],
+            "register": 917744,
+            "stop": 77640,
+            "target": 7,
+            "tick_ms": 10,
+            "timeout_ms": 1000
+          }
+        },
+        "module": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+        "scope": "isolated chip check before shared poll; no prior load return, MCU reply or radio state simulated",
+        "site": {
+          "pc": ".text+0x12f48",
+          "symbol": "mt7996_mcu_init_firmware",
+          "symbol_offset": "0x384"
+        },
+        "static_input": {
+          "callee": 57728,
+          "generic_wa_literal": "mediatek/mt7996/mt7996_wa.bin",
+          "loader_call": 77080,
+          "on_zero_fallthrough": 77092,
+          "post_poll_failure_test": 77644,
+          "select": 78284,
+          "to_loader": 78288,
+          "wa_type": 1
+        }
+      },
+      "source_files": {
+        "mcu.c": "e0c3fc3323c0482afbd3a943676e5091e5832da4a1e2f711303183f886f4c79a",
+        "mt76.h": "e55c79a0a26b6382cc08bfffa4656bd39059256faeaedcd3f6d1ac79b6c86985",
+        "mt76_connac.h": "fc15c5f36a5a62d354bb2420044c3d7a02b87aaeb1a0a15696a5be062e027c4e",
+        "mt76_connac_mcu.c": "70afcdd0fc1be8d0bf5f1490c7c9e980cfef60f60c246b4e583ee055f58b3a30",
+        "mt76_connac_mcu.h": "a96530bc9feffeeb945716347d56b043e082b43e48d0bfe5f08e6f3cb982cabf",
+        "mt7996/mcu.c": "7ce321020d0a41a1c58503cd448d69abfe520a4bbe00fd35cd938ab3504219f5",
+        "mt7996/mcu.h": "378d5ee6f44dd3c0d9b5fd71cc2952e0475e3d63bd102fc1b76054cc44d83988",
+        "mt7996/mmio.c": "058faef2d2f085d955320cf7fc4886440b893a0efe8a9265e345f4a58e0f6803",
+        "mt7996/mt7996.h": "507f511833eeafcb0e45235d504b02cb56cb81069fe77b101b805039f8fe94cc",
+        "mt7996/regs.h": "6751b8c85b97b5328bec28444e763e2d58e8cee4b5c7b8f25a8745e019168429"
+      },
+      "start_source": {
+        "file": "mt7996/mcu.c",
+        "line": 4229,
+        "symbol": "mt7996_mcu_send_ram_firmware"
+      },
+      "transport_source": {
+        "header": {
+          "file": "mt7996/mcu.c",
+          "line": 535,
+          "lines": {
+            "*wait_seq": [
+              536,
+              624
+            ],
+            "FW_SCATTER": [
+              553
+            ],
+            "mcu_txd->seq": [
+              603
+            ],
+            "msg_seq": [
+              549,
+              551
+            ]
+          },
+          "source_sha256": "7ce321020d0a41a1c58503cd448d69abfe520a4bbe00fd35cd938ab3504219f5",
+          "symbol": "mt7996_mcu_send_message"
+        },
+        "parse": {
+          "file": "mt7996/mcu.c",
+          "line": 456,
+          "lines": {
+            "-EAGAIN": [
+              486,
+              501
+            ],
+            "-ETIMEDOUT": [
+              476
+            ],
+            "seq != rxd->seq": [
+              485
+            ]
+          },
+          "source_sha256": "7ce321020d0a41a1c58503cd448d69abfe520a4bbe00fd35cd938ab3504219f5",
+          "symbol": "mt7996_mcu_parse_response"
+        },
+        "queue": {
+          "file": "mcu.c",
+          "line": 49,
+          "lines": {
+            "skb_queue_tail(": [
+              51
+            ],
+            "wake_up(": [
+              52
+            ]
+          },
+          "source_sha256": "e0c3fc3323c0482afbd3a943676e5091e5832da4a1e2f711303183f886f4c79a",
+          "symbol": "mt76_mcu_rx_event"
+        },
+        "radio_rx": {
+          "file": "mt7996/mcu.c",
+          "line": 1352,
+          "lines": {
+            "mt76_mcu_rx_event(": [
+              1371
+            ]
+          },
+          "source_sha256": "7ce321020d0a41a1c58503cd448d69abfe520a4bbe00fd35cd938ab3504219f5",
+          "symbol": "mt7996_mcu_rx_event"
+        }
+      },
+      "typed": {
+        "DSP": {
+          "addr": 0,
+          "cid": 2,
+          "entry": 496,
+          "option": 8,
+          "payload_bytes": 8,
+          "payload_le": "0800000000000000",
+          "reply_pointer": 0,
+          "send": "mt76_mcu_send_and_get_msg",
+          "send_executed": false,
+          "stack_stores": [
+            [
+              496,
+              4064,
+              8
+            ],
+            [
+              496,
+              4072,
+              8
+            ],
+            [
+              532,
+              4088,
+              4
+            ],
+            [
+              532,
+              4092,
+              4
+            ]
+          ],
+          "stop": 536,
+          "symbol": "mt76_connac_mcu_start_firmware",
+          "wait": 1
+        },
+        "WA": {
+          "addr": 0,
+          "cid": 2,
+          "entry": 496,
+          "option": 4,
+          "payload_bytes": 8,
+          "payload_le": "0400000000000000",
+          "reply_pointer": 0,
+          "send": "mt76_mcu_send_and_get_msg",
+          "send_executed": false,
+          "stack_stores": [
+            [
+              496,
+              4064,
+              8
+            ],
+            [
+              496,
+              4072,
+              8
+            ],
+            [
+              532,
+              4088,
+              4
+            ],
+            [
+              532,
+              4092,
+              4
+            ]
+          ],
+          "stop": 536,
+          "symbol": "mt76_connac_mcu_start_firmware",
+          "wait": 1
+        },
+        "WM": {
+          "addr": 9528320,
+          "cid": 2,
+          "entry": 496,
+          "option": 1,
+          "payload_bytes": 8,
+          "payload_le": "0100000000649100",
+          "reply_pointer": 0,
+          "send": "mt76_mcu_send_and_get_msg",
+          "send_executed": false,
+          "stack_stores": [
+            [
+              496,
+              4064,
+              8
+            ],
+            [
+              496,
+              4072,
+              8
+            ],
+            [
+              532,
+              4088,
+              4
+            ],
+            [
+              532,
+              4092,
+              4
+            ]
+          ],
+          "stop": 536,
+          "symbol": "mt76_connac_mcu_start_firmware",
+          "wait": 1
+        }
+      }
+    },
+    "september": {
+      "images": {
+        "DSP": {
+          "bytes_between_regions_and_table": 124,
+          "host_requested_override_pc_candidate": null,
+          "option": 8,
+          "override_region": null,
+          "region_bytes": 192288,
+          "regions": 6,
+          "start_addr": 0
+        },
+        "WA": {
+          "bytes_between_regions_and_table": 36,
+          "host_requested_override_pc_candidate": null,
+          "option": 4,
+          "override_region": null,
+          "region_bytes": 509872,
+          "regions": 3,
+          "start_addr": 0
+        },
+        "WM": {
+          "bytes_between_regions_and_table": 156,
+          "host_requested_override_pc_candidate": 9528320,
+          "option": 1,
+          "override_region": 0,
+          "region_bytes": 2665616,
+          "regions": 9,
+          "start_addr": 9528320
+        }
+      },
+      "module_sha256": {
+        "mt76-connac-lib.ko": "7fa29e6ff93e216ebedc038244e67e49f4b28a347d2829e1850effd262e26b20",
+        "mt76.ko": "9ef3d7c14b93a762a000154e7559c4f430bf8f90fbfa5fade8caedb95efd22f8",
+        "mt7996e.ko": "678a4f350a7349ee28ef3585812381d106f0c31104634d2739b21cad75279ecd"
+      },
+      "non_symmetric_control": {
+        "addr": 305419896,
+        "cid": 2,
+        "entry": 320,
+        "option": 16909060,
+        "payload_bytes": 8,
+        "payload_le": "0403020178563412",
+        "reply_pointer": 0,
+        "send": "mt76_mcu_send_and_get_msg",
+        "send_executed": false,
+        "stack_stores": [
+          [
+            320,
+            4064,
+            8
+          ],
+          [
+            320,
+            4072,
+            8
+          ],
+          [
+            356,
+            4088,
+            4
+          ],
+          [
+            356,
+            4092,
+            4
+          ]
+        ],
+        "stop": 360,
+        "symbol": "mt76_connac_mcu_start_firmware",
+        "wait": 1
+      },
+      "options": {
+        "FW_START_OVERRIDE": 1,
+        "FW_START_WORKING_PDA_CR4": 4,
+        "FW_START_WORKING_PDA_DSP": 8
+      },
+      "poll": {
+        "cases": {
+          "0x7993": {
+            "mask": 7,
+            "register": 917744,
+            "stop": 65452,
+            "target": 3,
+            "tick_ms": 10,
+            "timeout_ms": 1000
+          },
+          "0x7996": {
+            "mask": 7,
+            "register": 917744,
+            "stop": 65452,
+            "target": 7,
+            "tick_ms": 10,
+            "timeout_ms": 1000
+          }
+        },
+        "helper": "____mt76_poll_msec",
+        "module": "678a4f350a7349ee28ef3585812381d106f0c31104634d2739b21cad75279ecd",
+        "poll_executed": false
+      },
+      "source_files": {
+        "mcu.c": "e0c3fc3323c0482afbd3a943676e5091e5832da4a1e2f711303183f886f4c79a",
+        "mt76.h": "07ac4d6ecf3332fadd3bb19b5750950d7178c69ba150bc937acc6145da4c01f9",
+        "mt76_connac.h": "fc15c5f36a5a62d354bb2420044c3d7a02b87aaeb1a0a15696a5be062e027c4e",
+        "mt76_connac_mcu.c": "52472fd20bc0a1d744f3eee7a28b7205609e160c479a9da1ec5afa4528e389ec",
+        "mt76_connac_mcu.h": "c6f2888728d50e575bc658ba8da9c291d37ecb63f60d3a88d1032fce4dc656ca",
+        "mt7996/mcu.c": "17d19d2366e8933b47035fd234243a10679a83489a3f7720cda76c7772deb6c8",
+        "mt7996/mcu.h": "ce7d763e401e893c86d5718c8330bc377077203b62ac3248ce901c602d402468",
+        "mt7996/mmio.c": "321f0dc14c6bf0d17b14af864634ef153ac1d48d575c3823130e2def6a0e655f",
+        "mt7996/mt7996.h": "49e3ddc1f3f8e3cdf650cb1e6c9b2178149128bb3281787073f29eaa31e2e7dd",
+        "mt7996/regs.h": "55f08a5dc6ea586e9a50c07f8932f2316e0e888ef9aa3e4125e1f25cccba20a7"
+      },
+      "start_source": {
+        "file": "mt7996/mcu.c",
+        "line": 3638,
+        "symbol": "mt7996_mcu_send_ram_firmware"
+      },
+      "transport_source": {
+        "header": {
+          "file": "mt7996/mcu.c",
+          "line": 290,
+          "lines": {
+            "*wait_seq": [
+              291,
+              379
+            ],
+            "FW_SCATTER": [
+              308
+            ],
+            "mcu_txd->seq": [
+              358
+            ],
+            "msg_seq": [
+              304,
+              306
+            ]
+          },
+          "source_sha256": "17d19d2366e8933b47035fd234243a10679a83489a3f7720cda76c7772deb6c8",
+          "symbol": "mt7996_mcu_send_message"
+        },
+        "parse": {
+          "file": "mt7996/mcu.c",
+          "line": 219,
+          "lines": {
+            "-EAGAIN": [
+              244,
+              256
+            ],
+            "-ETIMEDOUT": [
+              239
+            ],
+            "seq != rxd->seq": [
+              243
+            ]
+          },
+          "source_sha256": "17d19d2366e8933b47035fd234243a10679a83489a3f7720cda76c7772deb6c8",
+          "symbol": "mt7996_mcu_parse_response"
+        },
+        "queue": {
+          "file": "mcu.c",
+          "line": 49,
+          "lines": {
+            "skb_queue_tail(": [
+              51
+            ],
+            "wake_up(": [
+              52
+            ]
+          },
+          "source_sha256": "e0c3fc3323c0482afbd3a943676e5091e5832da4a1e2f711303183f886f4c79a",
+          "symbol": "mt76_mcu_rx_event"
+        },
+        "radio_rx": {
+          "file": "mt7996/mcu.c",
+          "line": 942,
+          "lines": {
+            "mt76_mcu_rx_event(": [
+              956
+            ]
+          },
+          "source_sha256": "17d19d2366e8933b47035fd234243a10679a83489a3f7720cda76c7772deb6c8",
+          "symbol": "mt7996_mcu_rx_event"
+        }
+      },
+      "typed": {
+        "DSP": {
+          "addr": 0,
+          "cid": 2,
+          "entry": 320,
+          "option": 8,
+          "payload_bytes": 8,
+          "payload_le": "0800000000000000",
+          "reply_pointer": 0,
+          "send": "mt76_mcu_send_and_get_msg",
+          "send_executed": false,
+          "stack_stores": [
+            [
+              320,
+              4064,
+              8
+            ],
+            [
+              320,
+              4072,
+              8
+            ],
+            [
+              356,
+              4088,
+              4
+            ],
+            [
+              356,
+              4092,
+              4
+            ]
+          ],
+          "stop": 360,
+          "symbol": "mt76_connac_mcu_start_firmware",
+          "wait": 1
+        },
+        "WA": {
+          "addr": 0,
+          "cid": 2,
+          "entry": 320,
+          "option": 4,
+          "payload_bytes": 8,
+          "payload_le": "0400000000000000",
+          "reply_pointer": 0,
+          "send": "mt76_mcu_send_and_get_msg",
+          "send_executed": false,
+          "stack_stores": [
+            [
+              320,
+              4064,
+              8
+            ],
+            [
+              320,
+              4072,
+              8
+            ],
+            [
+              356,
+              4088,
+              4
+            ],
+            [
+              356,
+              4092,
+              4
+            ]
+          ],
+          "stop": 360,
+          "symbol": "mt76_connac_mcu_start_firmware",
+          "wait": 1
+        },
+        "WM": {
+          "addr": 9528320,
+          "cid": 2,
+          "entry": 320,
+          "option": 1,
+          "payload_bytes": 8,
+          "payload_le": "0100000000649100",
+          "reply_pointer": 0,
+          "send": "mt76_mcu_send_and_get_msg",
+          "send_executed": false,
+          "stack_stores": [
+            [
+              320,
+              4064,
+              8
+            ],
+            [
+              320,
+              4072,
+              8
+            ],
+            [
+              356,
+              4088,
+              4
+            ],
+            [
+              356,
+              4092,
+              4
+            ]
+          ],
+          "stop": 360,
+          "symbol": "mt76_connac_mcu_start_firmware",
+          "wait": 1
+        }
+      }
+    }
+  },
+  "historical_receipt_sha256": "75361d045132a7016674d1a20a4870f9c6852e9e6715796497a056fbae5ab846",
+  "identical_generic_files": {
+    "mt7996_dsp.bin": {
+      "build_time": "20260721002848",
+      "bytes": 192688,
+      "sha256": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+      "version": "____000000"
+    },
+    "mt7996_rom_patch.bin": {
+      "bytes": 37216,
+      "sha256": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400"
+    },
+    "mt7996_wa.bin": {
+      "build_time": "20260721002917",
+      "bytes": 510064,
+      "sha256": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448",
+      "version": "____000000"
+    },
+    "mt7996_wm.bin": {
+      "build_time": "20260721003035",
+      "bytes": 2666168,
+      "sha256": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+      "version": "____000000"
+    }
+  },
+  "old_rootfs": "6249800d8d59b1a36a02a7e974581e4e3cf6defb52b1b8368234f7f0d5af301e",
+  "old_source_archive": "983ba810fd6947c9c05bc3ce79ff8e383255115cd0273837d9f4a93f3cbd04da",
+  "physical": false,
+  "poll_executed": false,
+  "radio_response_injected": false,
+  "radio_send_executed": false,
+  "scope": "Source-derived typed operands and generic image identity; actual module packer prefixes and branch-to-poll arguments. Not a source rebuild or executed device launch.",
+  "selected_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "typed_payloads_match": {
+    "DSP": true,
+    "WA": true,
+    "WM": true
+  }
+}

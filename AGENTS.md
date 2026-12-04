@@ -2,6 +2,8 @@
 
 ## Selected OpenWrt And TX7
 
+Start cold-start follow-up at the [checked source initializers](research/checkpoints/2026-12-05-cold-init-leaves/REPORT.md) and the [host-adapter/gate evidence](research/checkpoints/2026-12-04-npu-cold-admission/REPORT.md). All four r7 host ring bases were actually published in the offline host window and their geometry passed native validation. Do not substitute retail TX1's 1024-entry layout for r7's 512-entry layout, or treat all-eight-parked as a drain or permission to start.
+
 Use `r38728-merged-3e2654d3e6-tx7`, lock `fcc181b2`, Linux 6.18.64,
 mt76 r7 and the checked NPU firmware package `20261124_p4-r3`.
 The [RX pair and loader checkpoint](research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)

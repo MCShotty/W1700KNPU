@@ -1,0 +1,557 @@
+{
+  "cases": {
+    "0": {
+      "args": [
+        268435456,
+        0,
+        3
+      ],
+      "calls": [],
+      "events": 0,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "1": {
+      "args": [
+        268435456,
+        2,
+        4
+      ],
+      "calls": [],
+      "events": 0,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "10": {
+      "args": [
+        268435456,
+        1,
+        10
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268468256,
+      "routine": "ring",
+      "trace_sha256": "b51d09555bf0533b00b0531d707cd91e53621895b98eb8c7a1398922de4bbd8c"
+    },
+    "11": {
+      "args": [
+        268435456,
+        1,
+        11
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268607552,
+      "routine": "ring",
+      "trace_sha256": "bb2d2f17cf823aab82507a6eceb843315b125e645640565429cdc9d62d9400df"
+    },
+    "12": {
+      "args": [
+        268435456,
+        1,
+        0
+      ],
+      "calls": [
+        [
+          "call",
+          2214611188,
+          [
+            2214711392,
+            1,
+            0
+          ]
+        ]
+      ],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "0021e31127446cc5a43f12480ef8947157bc820f14a62c079b499acf8b9ee848"
+    },
+    "13": {
+      "args": [
+        268435456,
+        1,
+        65534
+      ],
+      "calls": [
+        [
+          "call",
+          2214611188,
+          [
+            2214711392,
+            1,
+            65534
+          ]
+        ]
+      ],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "c565a9ddfa84c8d08c7d5cf6695f807f6308ba51ae0ea00522d968fc15a123f8"
+    },
+    "14": {
+      "args": [
+        268435456,
+        1,
+        65535
+      ],
+      "calls": [
+        [
+          "call",
+          2214611188,
+          [
+            2214711392,
+            1,
+            65535
+          ]
+        ]
+      ],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "7026e4230a5825be3b19573e6d1c84cf9c066e7b181fd75976ee29ffbaca9c07"
+    },
+    "15": {
+      "args": [
+        2181050368,
+        0,
+        3
+      ],
+      "calls": [],
+      "events": 0,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "16": {
+      "args": [
+        2181050368,
+        2,
+        4
+      ],
+      "calls": [],
+      "events": 0,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "17": {
+      "args": [
+        2181050368,
+        1,
+        1
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181050368,
+      "routine": "ring",
+      "trace_sha256": "e451c2b94cb201a5615ce528ab232bc29bfaaa1606437a0321e88dc8fe7e15c0"
+    },
+    "18": {
+      "args": [
+        2181050368,
+        1,
+        2
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181189664,
+      "routine": "ring",
+      "trace_sha256": "bf8452013533bad3f10dfba143641522b42d80438e0a620357583097f440e736"
+    },
+    "19": {
+      "args": [
+        2181050368,
+        1,
+        3
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181074976,
+      "routine": "ring",
+      "trace_sha256": "15d4387debc8d42def1871a0360b1c1ccf88bf43dba6b54564b94a0fa26a0706"
+    },
+    "2": {
+      "args": [
+        268435456,
+        1,
+        1
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268435456,
+      "routine": "ring",
+      "trace_sha256": "e451c2b94cb201a5615ce528ab232bc29bfaaa1606437a0321e88dc8fe7e15c0"
+    },
+    "20": {
+      "args": [
+        2181050368,
+        1,
+        4
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181206080,
+      "routine": "ring",
+      "trace_sha256": "c66b72a58c270569ff3cd08312fbf3c2fe0649413311823c1dfc6300fb314fbb"
+    },
+    "21": {
+      "args": [
+        2181050368,
+        1,
+        6
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181177376,
+      "routine": "ring",
+      "trace_sha256": "b2228aa4a40cf670af647e9ef930e78a8228b8171e193408813aef5bb175d22a"
+    },
+    "22": {
+      "args": [
+        2181050368,
+        1,
+        7
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181148704,
+      "routine": "ring",
+      "trace_sha256": "5e02c8a26a85ecb467d0ac9a5cc7e971a647ac41a11e00aad2d0a5c5ddbd3bfd"
+    },
+    "23": {
+      "args": [
+        2181050368,
+        1,
+        8
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181152800,
+      "routine": "ring",
+      "trace_sha256": "a919b3b167b69c9d93aaf644291abfa963560d7e636a9616f0979e6aa6c9431d"
+    },
+    "24": {
+      "args": [
+        2181050368,
+        1,
+        9
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181160992,
+      "routine": "ring",
+      "trace_sha256": "0135cc8da19bc6ce1e39417ee0db3950d3f6c4aab8a62214bb81420ad02ca12e"
+    },
+    "25": {
+      "args": [
+        2181050368,
+        1,
+        10
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181083168,
+      "routine": "ring",
+      "trace_sha256": "b51d09555bf0533b00b0531d707cd91e53621895b98eb8c7a1398922de4bbd8c"
+    },
+    "26": {
+      "args": [
+        2181050368,
+        1,
+        11
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 2181222464,
+      "routine": "ring",
+      "trace_sha256": "bb2d2f17cf823aab82507a6eceb843315b125e645640565429cdc9d62d9400df"
+    },
+    "27": {
+      "args": [
+        2181050368,
+        1,
+        0
+      ],
+      "calls": [
+        [
+          "call",
+          2214611188,
+          [
+            2214711392,
+            1,
+            0
+          ]
+        ]
+      ],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "0021e31127446cc5a43f12480ef8947157bc820f14a62c079b499acf8b9ee848"
+    },
+    "28": {
+      "args": [
+        2181050368,
+        1,
+        65534
+      ],
+      "calls": [
+        [
+          "call",
+          2214611188,
+          [
+            2214711392,
+            1,
+            65534
+          ]
+        ]
+      ],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "c565a9ddfa84c8d08c7d5cf6695f807f6308ba51ae0ea00522d968fc15a123f8"
+    },
+    "29": {
+      "args": [
+        2181050368,
+        1,
+        65535
+      ],
+      "calls": [
+        [
+          "call",
+          2214611188,
+          [
+            2214711392,
+            1,
+            65535
+          ]
+        ]
+      ],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 0,
+      "routine": "ring",
+      "trace_sha256": "7026e4230a5825be3b19573e6d1c84cf9c066e7b181fd75976ee29ffbaca9c07"
+    },
+    "3": {
+      "args": [
+        268435456,
+        1,
+        2
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268574752,
+      "routine": "ring",
+      "trace_sha256": "bf8452013533bad3f10dfba143641522b42d80438e0a620357583097f440e736"
+    },
+    "30": {
+      "args": [],
+      "calls": [
+        [
+          "call",
+          2214613504,
+          [
+            1
+          ]
+        ],
+        [
+          "call",
+          2214611188,
+          [
+            2214708872,
+            1174413312
+          ]
+        ]
+      ],
+      "events": 3,
+      "provider_base": 1174413312,
+      "returned": 2302834206,
+      "routine": "anchor",
+      "trace_sha256": "f70c2f820629c082bea6fa067ecaf2dd9595e55282fe10736c81c3385e0c34e4"
+    },
+    "31": {
+      "args": [],
+      "calls": [
+        [
+          "call",
+          2214613504,
+          [
+            1
+          ]
+        ],
+        [
+          "call",
+          2214611188,
+          [
+            2214708872,
+            1174429728
+          ]
+        ]
+      ],
+      "events": 3,
+      "provider_base": 1174429728,
+      "returned": 2302834207,
+      "routine": "anchor",
+      "trace_sha256": "92bb135be0676248ea0a7e385c82187b14ca42a513f2358e2a25d1a7d549246b"
+    },
+    "32": {
+      "args": [],
+      "calls": [
+        [
+          "call",
+          2214613504,
+          [
+            25
+          ]
+        ]
+      ],
+      "events": 2050,
+      "provider_base": 1174413312,
+      "returned": 1174446080,
+      "routine": "slots",
+      "trace_sha256": "86d1a429d78bb9865240d95507f53ea90f36115dff8027e39d4e813c7ef59ece"
+    },
+    "33": {
+      "args": [],
+      "calls": [
+        [
+          "call",
+          2214613504,
+          [
+            25
+          ]
+        ]
+      ],
+      "events": 2050,
+      "provider_base": 1174429728,
+      "returned": 1174462496,
+      "routine": "slots",
+      "trace_sha256": "ca43f7b4c110016cef1825a3e21d7d29069166ed5c11500a3126940aeadf0345"
+    },
+    "4": {
+      "args": [
+        268435456,
+        1,
+        3
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268460064,
+      "routine": "ring",
+      "trace_sha256": "15d4387debc8d42def1871a0360b1c1ccf88bf43dba6b54564b94a0fa26a0706"
+    },
+    "5": {
+      "args": [
+        268435456,
+        1,
+        4
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268591168,
+      "routine": "ring",
+      "trace_sha256": "c66b72a58c270569ff3cd08312fbf3c2fe0649413311823c1dfc6300fb314fbb"
+    },
+    "6": {
+      "args": [
+        268435456,
+        1,
+        6
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268562464,
+      "routine": "ring",
+      "trace_sha256": "b2228aa4a40cf670af647e9ef930e78a8228b8171e193408813aef5bb175d22a"
+    },
+    "7": {
+      "args": [
+        268435456,
+        1,
+        7
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268533792,
+      "routine": "ring",
+      "trace_sha256": "5e02c8a26a85ecb467d0ac9a5cc7e971a647ac41a11e00aad2d0a5c5ddbd3bfd"
+    },
+    "8": {
+      "args": [
+        268435456,
+        1,
+        8
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268537888,
+      "routine": "ring",
+      "trace_sha256": "a919b3b167b69c9d93aaf644291abfa963560d7e636a9616f0979e6aa6c9431d"
+    },
+    "9": {
+      "args": [
+        268435456,
+        1,
+        9
+      ],
+      "calls": [],
+      "events": 10,
+      "provider_base": 1174413312,
+      "returned": 268546080,
+      "routine": "ring",
+      "trace_sha256": "0135cc8da19bc6ce1e39417ee0db3950d3f6c4aab8a62214bb81420ad02ca12e"
+    }
+  },
+  "elf": "f51277b057dfa5c9c06130c99b8083cd44329dc37128060b3d2bb049500e901e",
+  "linked_into_firmware": false,
+  "physical": false,
+  "scope": "Real selected native caller/table or standalone C; allocator and diagnostic calls stopped at their actual entries and returned controlled test values.",
+  "selected": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "selected_allocator_executed": false,
+  "table_bytes": "c29b63bb9801e5ab8228e94467b93b426b259eed2ab446e59007003c8608e2d2",
+  "table_ids": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ]
+}

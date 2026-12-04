@@ -1,0 +1,38 @@
+{
+  "elf": "150a5493fe577c1593a9cff2e9a20c1e5e75c0578b0829b56e68e0659be1ac8a",
+  "fill": {
+    "cases": 1043,
+    "first_difference": null,
+    "stats": {
+      "exact_order_and_width": 1043,
+      "functional": 1043
+    },
+    "stream_sha256": [
+      "2b99456dba8f5e954653eb1de2172029465de47c7bcb4e346615d86c5dc11ef2",
+      "2b99456dba8f5e954653eb1de2172029465de47c7bcb4e346615d86c5dc11ef2"
+    ]
+  },
+  "id_ring": [
+    {
+      "events": 8196,
+      "lookup": 1174409728,
+      "ordered": "5fef4426707bb8cfb80f655f7b87abc7f65d22535d2adf2166a1e212ee94fb88",
+      "returned_end": 1174426112
+    },
+    {
+      "events": 8196,
+      "lookup": 1174438178,
+      "ordered": "e839343cec68a3fa8b9e748e69d169783d4483526402655278a80c7eccc55e90",
+      "returned_end": 1174454562
+    }
+  ],
+  "linked_into_firmware": false,
+  "lookup": "isolated selected entry observed; controlled normal return, not allocator execution",
+  "physical": false,
+  "section_bytes": 172,
+  "selected_code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "symbols": {
+    "w19_id_ring_init": 2248146944,
+    "w19_memfill": 2248147014
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "accessor": {
+    "bytes": 36,
+    "entry": 269290848,
+    "sha256": "5d6109844f9163f27a77ecd400a686fbcf7e6b3da047fe0d4fa254faaf096c3d"
+  },
+  "full_module_init": false,
+  "kernel": "a51e6d0a6deee620a5f715c9469f193906cdf3fcea28b97ce01cf88383aa704e",
+  "linked_module": "88b69e745b6bfba53f24a77ea2f10984df48112aabbb23289f80fa6febd11c5b",
+  "module": "eef9e68ff3c7ef603ac36506dfdd0db832ad55cd3e17b709f46087ab9deba261",
+  "physical": false,
+  "scope": "two native normal post-allocation blocks; synthetic DMA and mapped MMIO",
+  "slices": {
+    "rx": {
+      "allocator_stack_offset": 72,
+      "bytes": 100,
+      "code_sha256": "1f9b20a9c1d16db7a7324dfbf2d64efcff35bcf2df78af731e4091c5a2492cd3",
+      "count": 512,
+      "entry": 301998204,
+      "stop": 301998304,
+      "stride": 24,
+      "supplied_dma": 2198077440,
+      "trace": [
+        {
+          "caller": 301998212,
+          "kernel_pc": 269290872,
+          "offset": 388,
+          "value": 512,
+          "width": 4
+        },
+        {
+          "caller": 301998224,
+          "kernel_pc": 269290872,
+          "offset": 404,
+          "value": 512,
+          "width": 4
+        },
+        {
+          "caller": 301998236,
+          "kernel_pc": 269290872,
+          "offset": 396,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301998248,
+          "kernel_pc": 269290872,
+          "offset": 412,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301998260,
+          "kernel_pc": 269290872,
+          "offset": 392,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301998272,
+          "kernel_pc": 269290872,
+          "offset": 408,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301998284,
+          "kernel_pc": 269290872,
+          "offset": 384,
+          "value": 2198077440,
+          "width": 4
+        },
+        {
+          "caller": 301998300,
+          "kernel_pc": 269290872,
+          "offset": 400,
+          "value": 2198089728,
+          "width": 4
+        }
+      ]
+    },
+    "tx": {
+      "allocator_stack_offset": 88,
+      "bytes": 100,
+      "code_sha256": "7fd5a35d6c6edf0ee692ea692e9084ef4a20326289f325915e73e2bc5ccb63ea",
+      "count": 1024,
+      "entry": 301999036,
+      "stop": 301999136,
+      "stride": 208,
+      "supplied_dma": 2198339584,
+      "trace": [
+        {
+          "caller": 301999044,
+          "kernel_pc": 269290872,
+          "offset": 164,
+          "value": 1024,
+          "width": 4
+        },
+        {
+          "caller": 301999056,
+          "kernel_pc": 269290872,
+          "offset": 180,
+          "value": 1024,
+          "width": 4
+        },
+        {
+          "caller": 301999068,
+          "kernel_pc": 269290872,
+          "offset": 172,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301999080,
+          "kernel_pc": 269290872,
+          "offset": 188,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301999092,
+          "kernel_pc": 269290872,
+          "offset": 168,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301999104,
+          "kernel_pc": 269290872,
+          "offset": 184,
+          "value": 0,
+          "width": 4
+        },
+        {
+          "caller": 301999116,
+          "kernel_pc": 269290872,
+          "offset": 160,
+          "value": 2198339584,
+          "width": 4
+        },
+        {
+          "caller": 301999132,
+          "kernel_pc": 269290872,
+          "offset": 176,
+          "value": 2198552576,
+          "width": 4
+        }
+      ]
+    }
+  }
+}

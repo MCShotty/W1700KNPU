@@ -1,0 +1,221 @@
+{
+  "counted_transfers": {
+    "adjacent-auipc/jalr": 1087,
+    "c.j": 1795,
+    "c.jal": 172,
+    "jal": 1609
+  },
+  "decoded_starts": 77107,
+  "limits": "Listed native instruction starts plus selected executable sections and native patch intervals. Direct PC-relative jumps and adjacent AUIPC/LUI+JALR only. No proof excluding computed indirect calls, arbitrary memory writes, or a hardware actor.",
+  "listed_native_source": "08b3cf7e1da9a7e2ce39a184bedb74e271397be4425707070764de5f86059a5e",
+  "manifest_hooks": 173,
+  "overlay_exec_sections": 25,
+  "results": {
+    "npu_admission_control": {
+      "address": 2214856454,
+      "direct_sites": [
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214870934,
+          "source": "base:npu_control_v2_dispatch_gate"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214870976,
+          "source": "base:npu_control_v2_dispatch_gate"
+        }
+      ]
+    },
+    "npu_admission_idle": {
+      "address": 2214856148,
+      "direct_sites": [
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214873460,
+          "source": "base:npu_emulation_idle"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214883616,
+          "source": "cold-rings:w1700k_cold_ring_gate"
+        }
+      ]
+    },
+    "npu_admission_open": {
+      "address": 2214856354,
+      "direct_sites": [
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214873236,
+          "source": "base:npu_emulation_open"
+        }
+      ]
+    },
+    "npu_admission_retire_irq": {
+      "address": 2214856260,
+      "direct_sites": []
+    },
+    "npu_barrier_arm": {
+      "address": 2214855628,
+      "direct_sites": []
+    },
+    "npu_barrier_poll": {
+      "address": 2214854834,
+      "direct_sites": [
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214856186,
+          "source": "base:npu_admission_idle"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214875144,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214875380,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214875616,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214875852,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214876104,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214876372,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214876740,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214877108,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214877416,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214877716,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214878016,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214878284,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214878544,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214878804,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214879064,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214879324,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214879592,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214879860,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214880128,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214880392,
+          "source": "base:.text"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214883456,
+          "source": "cold-rings:w1700k_cold_ring_gate"
+        }
+      ]
+    },
+    "npu_barrier_prepare": {
+      "address": 2214855468,
+      "direct_sites": []
+    },
+    "npu_barrier_record_drain": {
+      "address": 2214855074,
+      "direct_sites": []
+    },
+    "npu_barrier_release": {
+      "address": 2214855512,
+      "direct_sites": []
+    },
+    "npu_barrier_stop": {
+      "address": 2214854766,
+      "direct_sites": [
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214855836,
+          "source": "base:npu_admission_close"
+        },
+        {
+          "kind": "adjacent-auipc/jalr",
+          "site": 2214857110,
+          "source": "base:npu_admission_control"
+        }
+      ]
+    },
+    "npu_control_v2_dispatch": {
+      "address": 2214871248,
+      "direct_sites": []
+    },
+    "w1700k_cold_ring_gate": {
+      "address": 2214883328,
+      "direct_sites": [
+        {
+          "kind": "jal",
+          "site": 2214650746,
+          "source": "hook:w1700k_cold_ring_gate"
+        }
+      ]
+    }
+  },
+  "selected_code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "selected_manifest": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54"
+}
