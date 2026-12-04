@@ -1,5 +1,19 @@
 # Remaining W1700K Work
 
+## After The Secondary RX Consumer
+
+The [secondary RX source, loader and qualification](../research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md) close
+the staged gather/retry/retire task below on the experimental pair. TX7 remains selected.
+
+1. Reconstruct the primary FIFO function at 0x8400a3f6 for both actual caller lanes.
+   Its 512-entry primary queues are not the 128-entry secondary staging FIFO.
+   Qualify its public entry, cursor/disposition, scheduler arguments and both caller sites before promoting any source.
+2. Follow the naturally reached start and secondary feature transitions in the same owner as a real RX indication.
+   Selected setup reached mode 3 and service 1, but not start, feature or admission after 339 exchanges.
+   The two-hart packet fixture and the cold parked harts are separate evidence.
+3. Preserve the existing production gate and ordered pair. Host IRQ, generation-matched drain/TXFREE, current FIT,
+   board and client validation stay open; no pending TX owner was released by this work.
+
 ## After The Composed Indication Reader
 
 The [reader, actual loader, hart-6 trace and multi-ticket qualification](../research/checkpoints/2026-12-04-rx-reader/REPORT.md)

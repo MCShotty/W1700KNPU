@@ -1,0 +1,354 @@
+{
+  "evidence": {
+    "cold_admission_tested": false,
+    "gate_scope": "detour arrival only, before body executes",
+    "live_code_data": [
+      [
+        "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6"
+      ],
+      [
+        "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+        "5cae8ff9094845aba869bcd9ca505e8e8195c3e0f07abb57f4f0b708047a0a43"
+      ],
+      [
+        "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+        "700feb335103c7e7029cc544986cc22b540d7f805141a7531ecf0140a0253c8a"
+      ]
+    ],
+    "observations": {
+      "consumer": {
+        "gates": {
+          "2214650944": [
+            2214650876,
+            2214650878,
+            2214650880,
+            2214650882,
+            2214650884,
+            2214650886,
+            2214650888,
+            2214650890,
+            2214650892,
+            2214650894,
+            2214650896,
+            2214650898,
+            2214650900,
+            2214650902,
+            2214650904,
+            2214650906,
+            2214650910,
+            2214650914,
+            2214650918,
+            2214650922,
+            2214650926,
+            2214650928,
+            2214650944,
+            2214877904
+          ],
+          "2214651092": [
+            2214651084,
+            2214651088,
+            2214651092,
+            2214878172
+          ]
+        },
+        "service": [
+          {
+            "continuation": 2214651446,
+            "feature": 0,
+            "frees": [],
+            "idle_ticks": 10,
+            "queued": true,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 0
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 2,
+            "frees": [],
+            "idle_ticks": 0,
+            "queued": true,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 2147483648
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 1,
+            "frees": [],
+            "idle_ticks": 10,
+            "queued": false,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 0
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 1,
+            "frees": [],
+            "idle_ticks": 0,
+            "queued": false,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 2147483648
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 1,
+            "frees": [
+              7,
+              13
+            ],
+            "idle_ticks": 10,
+            "queued": true,
+            "returns": [
+              0,
+              0
+            ],
+            "scheduler_words": [
+              [
+                2264938624,
+                1800,
+                0,
+                0,
+                0,
+                17,
+                984,
+                0,
+                14401
+              ],
+              [
+                2264950912,
+                1800,
+                0,
+                0,
+                0,
+                18,
+                816,
+                1,
+                1310727
+              ]
+            ],
+            "work": 0
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 1,
+            "frees": [
+              7,
+              13
+            ],
+            "idle_ticks": 0,
+            "queued": true,
+            "returns": [
+              0,
+              0
+            ],
+            "scheduler_words": [
+              [
+                2264938624,
+                1800,
+                0,
+                0,
+                0,
+                17,
+                984,
+                0,
+                14401
+              ],
+              [
+                2264950912,
+                1800,
+                0,
+                0,
+                0,
+                18,
+                816,
+                1,
+                1310727
+              ]
+            ],
+            "work": 2147483648
+          }
+        ]
+      },
+      "selected": {
+        "gates": {
+          "2214650944": [
+            2214650876,
+            2214650878,
+            2214650880,
+            2214650882,
+            2214650884,
+            2214650886,
+            2214650888,
+            2214650890,
+            2214650892,
+            2214650894,
+            2214650896,
+            2214650898,
+            2214650900,
+            2214650902,
+            2214650904,
+            2214650906,
+            2214650910,
+            2214650914,
+            2214650918,
+            2214650922,
+            2214650926,
+            2214650928,
+            2214650944,
+            2214877904
+          ],
+          "2214651092": [
+            2214651084,
+            2214651088,
+            2214651092,
+            2214878172
+          ]
+        },
+        "service": [
+          {
+            "continuation": 2214651446,
+            "feature": 0,
+            "frees": [],
+            "idle_ticks": 10,
+            "queued": true,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 0
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 2,
+            "frees": [],
+            "idle_ticks": 0,
+            "queued": true,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 2147483648
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 1,
+            "frees": [],
+            "idle_ticks": 10,
+            "queued": false,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 0
+          },
+          {
+            "continuation": 2214651446,
+            "feature": 1,
+            "frees": [],
+            "idle_ticks": 0,
+            "queued": false,
+            "returns": [],
+            "scheduler_words": [],
+            "work": 2147483648
+          },
+          {
+            "continuation": 2214651386,
+            "feature": 1,
+            "frees": [
+              7,
+              13
+            ],
+            "idle_ticks": 10,
+            "queued": true,
+            "returns": [
+              0,
+              0
+            ],
+            "scheduler_words": [
+              [
+                2264938624,
+                1800,
+                0,
+                0,
+                0,
+                17,
+                984,
+                0,
+                14401
+              ],
+              [
+                2264950912,
+                1800,
+                0,
+                0,
+                0,
+                18,
+                816,
+                1,
+                1310727
+              ]
+            ],
+            "work": 0
+          },
+          {
+            "continuation": 2214651386,
+            "feature": 1,
+            "frees": [
+              7,
+              13
+            ],
+            "idle_ticks": 0,
+            "queued": true,
+            "returns": [
+              0,
+              0
+            ],
+            "scheduler_words": [
+              [
+                2264938624,
+                1800,
+                0,
+                0,
+                0,
+                17,
+                984,
+                0,
+                14401
+              ],
+              [
+                2264950912,
+                1800,
+                0,
+                0,
+                0,
+                18,
+                816,
+                1,
+                1310727
+              ]
+            ],
+            "work": 2147483648
+          }
+        ]
+      }
+    },
+    "physical": false,
+    "raw_code_data": [
+      [
+        "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf"
+      ],
+      [
+        "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+        "d4e77ba1817728f46aaaa298d3210498ff943e16a10e7c53e8b5b86c2cf324bd"
+      ],
+      [
+        "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+        "b7d5e65fcc854dc58a4e08516478b945002c73980565f68365c26de3cc60a7d1"
+      ]
+    ],
+    "receipt_sha256": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab",
+    "service_scope": "isolated hart-3 fixture at e514 to e4cc; feature and work deliberately seeded"
+  },
+  "installed": false,
+  "pair_sha256": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab",
+  "physical": false
+}

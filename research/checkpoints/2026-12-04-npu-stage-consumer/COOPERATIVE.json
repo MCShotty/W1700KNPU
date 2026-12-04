@@ -1,0 +1,1050 @@
+{
+  "forced_ready": false,
+  "pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab",
+  "physical": false,
+  "same_memory": true,
+  "trials": [
+    {
+      "budget": 1,
+      "head": 37,
+      "n": 5,
+      "name": "first-late",
+      "observed": {
+        "accesses": 180,
+        "complete": true,
+        "copies": [
+          [
+            2264938624,
+            2267021312,
+            521
+          ],
+          [
+            2264950912,
+            2267058176,
+            347
+          ],
+          [
+            2264928384,
+            2267095040,
+            311
+          ],
+          [
+            2264967296,
+            2267131904,
+            349
+          ],
+          [
+            2264932480,
+            2267168768,
+            272
+          ]
+        ],
+        "credits": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "delay": [
+          10000
+        ],
+        "free": [
+          {
+            "cons": 17,
+            "copies": 1,
+            "host": 38,
+            "id": 7,
+            "producer": 22,
+            "record": "0700000008070902a5a5a5a5"
+          },
+          {
+            "cons": 17,
+            "copies": 2,
+            "host": 39,
+            "id": 13,
+            "producer": 22,
+            "record": "0d00000008075b01a9a5a5a5"
+          },
+          {
+            "cons": 17,
+            "copies": 3,
+            "host": 40,
+            "id": 2,
+            "producer": 22,
+            "record": "0200000008073701ada5a5a5"
+          },
+          {
+            "cons": 17,
+            "copies": 4,
+            "host": 41,
+            "id": 21,
+            "producer": 22,
+            "record": "1500000008075d01b1a5a5a5"
+          },
+          {
+            "cons": 17,
+            "copies": 5,
+            "host": 42,
+            "id": 4,
+            "producer": 22,
+            "record": "0400000008071001b7a5a5a5"
+          }
+        ],
+        "free_ids": [
+          7,
+          13,
+          2,
+          21,
+          4
+        ],
+        "pages": [
+          "97e29d65a2020f21d2f72a57ffb2a644df3d69f73ffef049ce2f3ac2b9bc4268",
+          "848d3984ef365c7d3441bcebbf4df44f80998651c87471da0b99d1a3de732db5",
+          "a2c0a28c83b897273696969f6586fd4c5f7b56a8f6a247472692805118d7b980",
+          "754928de88ec88c9f5dd9819d9020a83e400ba0f32d2edfe3f1d857a64300205",
+          "a0b704d524bd0edaa8e12dcce7b283b788961ad8f71827ab094b9ce3cd177c1f"
+        ],
+        "producer": 22,
+        "pulses": [
+          38,
+          39,
+          40,
+          41,
+          42
+        ],
+        "scheduler": [
+          {
+            "args": [
+              2264938624,
+              1800,
+              0,
+              0,
+              0,
+              41,
+              521,
+              0,
+              14401
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264950912,
+              1800,
+              0,
+              0,
+              0,
+              42,
+              347,
+              0,
+              1310727
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264928384,
+              1800,
+              0,
+              0,
+              0,
+              43,
+              311,
+              0,
+              1310728
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264967296,
+              1800,
+              0,
+              0,
+              0,
+              44,
+              349,
+              0,
+              1310729
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264932480,
+              1800,
+              0,
+              0,
+              0,
+              45,
+              272,
+              1,
+              1310730
+            ],
+            "phase": "first",
+            "return": 0
+          }
+        ],
+        "sem": [
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ]
+        ],
+        "slots": [
+          "130484830000a0a541380000000020870000000000000000",
+          "b70284830000a0a907001400009020870000000000000000",
+          "6f0284830000a0ad08001400002021870000000000000000",
+          "bb0284830000a0b10900140000b021870000000000000000",
+          "210284a30000a0b50a001400004022870000000000000000"
+        ],
+        "stage": 22,
+        "stage_records": [
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5"
+        ],
+        "stats": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 6,
+          "0xa0": 5,
+          "0xa4": 1,
+          "0xa8": 1,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 5,
+          "0xc0": 5
+        },
+        "timeline": [
+          {
+            "cumulative_delays": 1,
+            "prefix": 2,
+            "read_cursor": 17,
+            "remaining_ticks": 5000,
+            "stage": [
+              "0700000008070902a5a5a5a5",
+              "0d00000008075b01a9a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5"
+            ],
+            "write_cursor": 19
+          }
+        ],
+        "trace_sha256": "c832388f9f2e1862754c2e2dde75d31c15244062b849222af87eeecf2a0b9090"
+      }
+    },
+    {
+      "budget": 2,
+      "head": 511,
+      "n": 7,
+      "name": "two-late",
+      "observed": {
+        "accesses": 252,
+        "complete": true,
+        "copies": [
+          [
+            2264938624,
+            2267021312,
+            400
+          ],
+          [
+            2264950912,
+            2267058176,
+            340
+          ],
+          [
+            2264928384,
+            2267095040,
+            280
+          ],
+          [
+            2264967296,
+            2267131904,
+            245
+          ],
+          [
+            2264932480,
+            2267168768,
+            210
+          ],
+          [
+            2264977536,
+            2267205632,
+            185
+          ],
+          [
+            2264963200,
+            2267242496,
+            140
+          ]
+        ],
+        "credits": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "delay": [
+          10000,
+          10000
+        ],
+        "free": [
+          {
+            "cons": 127,
+            "copies": 1,
+            "host": 0,
+            "id": 7,
+            "producer": 6,
+            "record": "0700000008079001e5a5a5a5"
+          },
+          {
+            "cons": 127,
+            "copies": 2,
+            "host": 1,
+            "id": 13,
+            "producer": 6,
+            "record": "0d00000008075401e9a5a5a5"
+          },
+          {
+            "cons": 127,
+            "copies": 3,
+            "host": 2,
+            "id": 2,
+            "producer": 6,
+            "record": "0200000008071801eda5a5a5"
+          },
+          {
+            "cons": 127,
+            "copies": 4,
+            "host": 3,
+            "id": 21,
+            "producer": 6,
+            "record": "150000000807f500f1a5a5a5"
+          },
+          {
+            "cons": 127,
+            "copies": 5,
+            "host": 4,
+            "id": 4,
+            "producer": 6,
+            "record": "040000000807d200f5a5a5a5"
+          },
+          {
+            "cons": 127,
+            "copies": 6,
+            "host": 5,
+            "id": 26,
+            "producer": 6,
+            "record": "1a0000000807b900f9a5a5a5"
+          },
+          {
+            "cons": 127,
+            "copies": 7,
+            "host": 6,
+            "id": 19,
+            "producer": 6,
+            "record": "1300000008078c00ffa5a5a5"
+          }
+        ],
+        "free_ids": [
+          7,
+          13,
+          2,
+          21,
+          4,
+          26,
+          19
+        ],
+        "pages": [
+          "43aa60916ba197e5a66f064feda0d9895d78ac6ecb46f2a0e80001e27ea55fba",
+          "df33f4782e840912889cb578097a3f504e827183600494013736f0b8013c329d",
+          "914ace2318409f32492af16be36392bf6f331be335a3d4d9c5da44f6fd2316f8",
+          "9d715b527f0dc11f3805bf6a3715a9c48c715aa9c56cd90dadb264dffd04385e",
+          "0eb64bfaa69e00444d0c7795933f128d75bfd87cd8eadd7cbbb43dddcb519276",
+          "0d54d92496a21c4f31c092b3eeb8d03bbe8677ce3139c5116334bcdb528ba867",
+          "606e6e7f487e2fce243b18d03bdb2926507a4349116befd0bc95d9405286e820"
+        ],
+        "producer": 6,
+        "pulses": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "scheduler": [
+          {
+            "args": [
+              2264938624,
+              1800,
+              0,
+              0,
+              0,
+              57,
+              400,
+              0,
+              14401
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264950912,
+              1800,
+              0,
+              0,
+              0,
+              58,
+              340,
+              0,
+              1310727
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264928384,
+              1800,
+              0,
+              0,
+              0,
+              59,
+              280,
+              0,
+              1310728
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264967296,
+              1800,
+              0,
+              0,
+              0,
+              60,
+              245,
+              0,
+              1310729
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264932480,
+              1800,
+              0,
+              0,
+              0,
+              61,
+              210,
+              0,
+              1310730
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264977536,
+              1800,
+              0,
+              0,
+              0,
+              62,
+              185,
+              0,
+              1310731
+            ],
+            "phase": "first",
+            "return": 0
+          },
+          {
+            "args": [
+              2264963200,
+              1800,
+              0,
+              0,
+              0,
+              63,
+              140,
+              1,
+              1310732
+            ],
+            "phase": "first",
+            "return": 0
+          }
+        ],
+        "sem": [
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ]
+        ],
+        "slots": [
+          "210384830000a0e541380000000020870000000000000000",
+          "a90284830000a0e907001400009020870000000000000000",
+          "310284830000a0ed08001400002021870000000000000000",
+          "eb0184830000a0f10900140000b021870000000000000000",
+          "a50184830000a0f50a001400004022870000000000000000",
+          "730184830000a0f90b00140000d022870000000000000000",
+          "190184a30000a0fd0c001400006023870000000000000000"
+        ],
+        "stage": 6,
+        "stage_records": [
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5"
+        ],
+        "stats": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 9,
+          "0xa0": 7,
+          "0xa4": 1,
+          "0xa8": 1,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 7,
+          "0xc0": 7
+        },
+        "timeline": [
+          {
+            "cumulative_delays": 1,
+            "prefix": 1,
+            "read_cursor": 127,
+            "remaining_ticks": 5000,
+            "stage": [
+              "0700000008079001e5a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5"
+            ],
+            "write_cursor": 0
+          },
+          {
+            "cumulative_delays": 2,
+            "prefix": 4,
+            "read_cursor": 127,
+            "remaining_ticks": 5000,
+            "stage": [
+              "0700000008079001e5a5a5a5",
+              "0d00000008075401e9a5a5a5",
+              "0200000008071801eda5a5a5",
+              "150000000807f500f1a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5"
+            ],
+            "write_cursor": 3
+          }
+        ],
+        "trace_sha256": "f82b6ef01d8e0e9a782cdbc047cc9d3894529b718ceeba184d359ec265cd581f"
+      }
+    },
+    {
+      "budget": 0,
+      "head": 511,
+      "n": 7,
+      "name": "completed-producer-timeout",
+      "observed": {
+        "accesses": 55,
+        "complete": false,
+        "copies": [],
+        "credits": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "delay": [
+          10000
+        ],
+        "free": [
+          {
+            "cons": 127,
+            "copies": 0,
+            "host": 511,
+            "id": 7,
+            "producer": 6,
+            "record": "0700000008079001e5a5a5a5"
+          },
+          {
+            "cons": 127,
+            "copies": 0,
+            "host": 511,
+            "id": 13,
+            "producer": 6,
+            "record": "0d00000008075401e9a5a5a5"
+          }
+        ],
+        "free_ids": [
+          7,
+          13
+        ],
+        "pages": [
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8"
+        ],
+        "producer": 6,
+        "pulses": [],
+        "scheduler": [],
+        "sem": [
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ]
+        ],
+        "slots": [
+          "000000000000000000000000000020870000000000000000",
+          "000000000000000000000000009020870000000000000000",
+          "000000000000000000000000002021870000000000000000",
+          "00000000000000000000000000b021870000000000000000",
+          "000000000000000000000000004022870000000000000000",
+          "00000000000000000000000000d022870000000000000000",
+          "000000000000000000000000006023870000000000000000"
+        ],
+        "stage": 1,
+        "stage_records": [
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "0200000008071801eda5a5a5",
+          "150000000807f500f1a5a5a5",
+          "040000000807d200f5a5a5a5",
+          "1a0000000807b900f9a5a5a5",
+          "1300000008078c00ffa5a5a5"
+        ],
+        "stats": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 3,
+          "0xa0": 2,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 1,
+          "0xbc": 0,
+          "0xc0": 2
+        },
+        "timeline": [
+          {
+            "cumulative_delays": 1,
+            "prefix": 2,
+            "read_cursor": 127,
+            "remaining_ticks": 5000,
+            "stage": [
+              "0700000008079001e5a5a5a5",
+              "0d00000008075401e9a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5"
+            ],
+            "write_cursor": 1
+          }
+        ],
+        "trace_sha256": "9aa6c5bb337ca60fdbe5abc9ba3e620cb582a5ea9ff6d6930330e688fc840694"
+      }
+    },
+    {
+      "budget": 1,
+      "head": 37,
+      "n": 5,
+      "name": "cumulative-timeout",
+      "observed": {
+        "accesses": 82,
+        "complete": false,
+        "copies": [],
+        "credits": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "delay": [
+          10000,
+          10000
+        ],
+        "free": [
+          {
+            "cons": 17,
+            "copies": 0,
+            "host": 37,
+            "id": 7,
+            "producer": 22,
+            "record": "0700000008070902a5a5a5a5"
+          },
+          {
+            "cons": 17,
+            "copies": 0,
+            "host": 37,
+            "id": 13,
+            "producer": 22,
+            "record": "0d00000008075b01a9a5a5a5"
+          },
+          {
+            "cons": 17,
+            "copies": 0,
+            "host": 37,
+            "id": 2,
+            "producer": 22,
+            "record": "0200000008073701ada5a5a5"
+          }
+        ],
+        "free_ids": [
+          7,
+          13,
+          2
+        ],
+        "pages": [
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8",
+          "f600eca824e84a43f0691b267bd620e462c50da165c5b80e17aecb7a924f1fa8"
+        ],
+        "producer": 22,
+        "pulses": [],
+        "scheduler": [],
+        "sem": [
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ],
+          [
+            "request",
+            3,
+            24
+          ],
+          [
+            "grant",
+            3,
+            24
+          ],
+          [
+            "release",
+            3,
+            24
+          ]
+        ],
+        "slots": [
+          "000000000000000000000000000020870000000000000000",
+          "000000000000000000000000009020870000000000000000",
+          "000000000000000000000000002021870000000000000000",
+          "00000000000000000000000000b021870000000000000000",
+          "000000000000000000000000004022870000000000000000"
+        ],
+        "stage": 20,
+        "stage_records": [
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "ffffffff0000000000a5a5a5",
+          "1500000008075d01b1a5a5a5",
+          "0400000008071001b7a5a5a5"
+        ],
+        "stats": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 5,
+          "0xa0": 3,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 1,
+          "0xbc": 0,
+          "0xc0": 3
+        },
+        "timeline": [
+          {
+            "cumulative_delays": 1,
+            "prefix": 1,
+            "read_cursor": 17,
+            "remaining_ticks": 5000,
+            "stage": [
+              "0700000008070902a5a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5"
+            ],
+            "write_cursor": 18
+          },
+          {
+            "cumulative_delays": 2,
+            "prefix": 3,
+            "read_cursor": 17,
+            "remaining_ticks": 5000,
+            "stage": [
+              "0700000008070902a5a5a5a5",
+              "0d00000008075b01a9a5a5a5",
+              "0200000008073701ada5a5a5",
+              "ffffffff0000000000a5a5a5",
+              "ffffffff0000000000a5a5a5"
+            ],
+            "write_cursor": 20
+          }
+        ],
+        "trace_sha256": "056e980c932f33d2899b38016c116771745993dbf8238e8a8dd3a265408bc205"
+      }
+    }
+  ]
+}

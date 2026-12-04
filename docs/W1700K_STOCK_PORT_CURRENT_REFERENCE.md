@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - Secondary RX Consumer And Hart-3 Gate
+
+TX7 selection is unchanged. The [experimental secondary consumer](../research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md)
+adds 896 linked RV32 bytes, passed the checked C loader and preserved both publication fences.
+Two interleaved harts matched the selected gather/timeout disposition, and both real loops crossed the 16-bit miss boundary.
+The candidate parked all eight harts. The separate selected owner matched 339 exchanges and configured an empty FIFO;
+neither observation establishes device admission, host IRQ or real traffic.
+
 ## 2026-12-04 - Composed RX Reader And Hart-6 Gate
 
 TX7 remains selected. The [new experimental reader pair](../research/checkpoints/2026-12-04-rx-reader/REPORT.md)

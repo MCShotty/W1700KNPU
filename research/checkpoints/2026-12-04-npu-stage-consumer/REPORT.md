@@ -1,0 +1,30 @@
+# Secondary RX consumer: checked loader and native disposition
+
+The production TX7 pair already orders metadata, ownership and producer index. It remains selected with Linux 6.18.64 and mt76 r7. This checkpoint adds the slow secondary FIFO consumer to the *experimental* pair that already contains the source reader, enqueue and scheduler. No image was installed or flashed.
+
+## Linked pair
+
+- The public worker at `0x8400e51e` takes a 4-byte non-linking jump to 896 bytes of freestanding RV32 code at `0x84054b00`. The wrapper restores the original stack and return address before jumping to the native work/idle decision at `0x8400e636`. The two TX service and two primary RX calls, both hart-3 gates, the reader, scheduler and selected publication fences are unchanged.
+- [Build and actual C loader](STAGE_PAIR.json): CODE `bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad`, raw DATA `b7d5e65fcc854dc58a4e08516478b945002c73980565f68365c26de3cc60a7d1`, published DATA `700feb335103c7e7029cc544986cc22b540d7f805141a7531ecf0140a0253c8a`. The ELF rebuilt byte-for-byte. DATA differs from its reader parent only in the descriptor's CODE hash. Both adjacent mixed pairs, selected mixed pairs and a damaged payload failed before any copy, exposure or I/O. The production source lock explicitly rejects the experimental pair.
+- The [independent raw delta checker](STAGE_RAW.json) rejected 54 mutations, including changed bridge restoration, wrong continuation, collisions and correctly rehashed but out-of-scope edits. [Ghidra](LINKED_REVIEW.json) inspected the actual linked gather, attempt and retirement functions. Static analysis does not replace the native runs.
+
+## Behavior
+
+| Check | Observed result |
+| --- | --- |
+| [Gather and disposition](SHAPES.json) | 22 cases on each of three loader views. An unowned initial head does not commit; a first rejected nonlast commits the unchanged cursor. A defective last is included in the returned prefix and never submitted. The selected and source images agree on counter read/write widths, stats-pointer sample order, credits and FIFO bytes. |
+| [Two-hart schedules](COOPERATIVE.json) | Four interleavings share one guest memory with distinct producer/consumer contexts. Late siblings completed 5/5 and 7/7. After the producer finished during the final delay, timeout returned 2/7 or 3/5; the remaining five or two slots still had their ownership bit set. No subsequent dequeue was observed. |
+| [Counter rollover](ROLLOVER.json) | At budget 65,534 both actual loops exited on miss 65,535. At budget 65,535 both took the backedge after miss 65,536 wrapped to zero; posting the final record then completed the batch. No counter seed or countdown fast-forward. |
+| [Pressure and held DMA](STAGE_PRESSURE.json) | Six busy schedules include immediate retry, delayed release, exhaustion and a changed budget between siblings. A held copy and an early DONE sample did not yield a scheduler return or source release. A returned refusal and an unfinished call have different outcomes. |
+| [Outer worker](STAGE_BRIDGE.json) | Both images preserved the startup/outer detours, feature-equals-one branch, caller frame, 0x30 work word and real idle tick stores. These are isolated entry probes, not positive admission. |
+| [r7 Linux handoff](STAGE_LINUX.json) | 60 complete and 280 retained-prefix checks **per image**, covering 2/5/7 fragments, five geometries, two payloads, and busy/success. Descriptor/page snapshots and all 1,768 skb bytes match through the call to `ieee80211_rx_list`. Not physical IRQ or client acceptance. |
+| [Candidate cold reset](STAGE_BOOT.json) | The checked loader output booted; all eight harts parked, admission zero, no staged body entry. No READY/IRQ override or post-load ELF substitution. |
+| [Selected common owner](OWNER_AUDIT.json) | A separate [fresh native capture](OWNER_STAGE.json) matched all 339 selected exchanges. A read-only verifier bound the original wire and reconstructed 678 before/after boundaries. Budget 3 appeared before 10, FIFO/stats pointers after 305, mode 3/service 1 after 338. Start, secondary feature, producer, consumer, owned records and tracked counters remained zero at the end; eight harts parked and 13 drain words were zero. Setup replies are not packets. |
+
+## Workers and reproduction
+
+[Worker provenance](WORKERS.json) binds 12 different direct OpenAI Responses API assignments to their original, integrated and tested files: `gpt-6.2-sol` at `max`, 74 initial completed rounds and 14 follow-up rounds on the owner verifier. The host corrected an apparent raw DATA equality assumption and distinguished TX service from primary RX calls. The owner worker repaired its long-request reference to check decoded bytes against independent lengths and hashes. [Hosted checks](UNIT_CHECKS.json) run with no network, credentials or writable source. Two [read-only V2 explorers](EXPLORERS.json) used Luna xhigh; they reviewed supplied excerpts after local read-only provisioning failed. The original instruction at e732 loads the counter at +ac from the pointer loaded at e756 on the equal-count/ordinal-mismatch branch, not a second stats pointer. The FIFO snapshots answer the separate question of suffix retention.
+
+From the canonical checkout, use Python with the project's Unicorn/pyelftools and current loader/kernel build inputs. `stage_build.py` rebuilds both images and the loader proof; `cooperative.py`, `shape_checks.py`, `rollover.py`, and `worker_native.py {raw,pressure,bridge,linux}` compare to frozen results by default. `capture_stage.py` reruns the selected owner; `owner_audit.py --wire <original-wire.json>` checks it without replaying the emulator. `worker_units.py --wire <original-wire.json>` runs the hosted regressions. The selected no-swap rebuild separately passed 23 ELF comparisons and 25 linked-image groups.
+
+**Still open:** primary FIFO source integration, naturally reached admission with the same device-origin RX event, host IRQ, generation-matched DMA/TXFREE, full current FIT, radio READY and a real client. No pending TX buffer may be reused on this evidence.

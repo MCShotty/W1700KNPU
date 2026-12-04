@@ -31,6 +31,11 @@ It preserves single-owner block returns and both type-4 publication fences.
 The native caller's post-return behavior is verified separately from cold
 hart 6, which stopped at its startup gate.
 
+The [secondary RX consumer](research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md) adds source for gather, retry
+and retirement to that experimental pair. The checked loader, actual 16-bit timeout rollover,
+late-fragment schedules and Linux packet bytes agree with TX7. The selected 339-reply run configured
+the FIFO but did not admit a packet; its zero cursors are not evidence of hardware drain.
+
 ## Predecessor: tx6p5
 
 **r38728-merged-3e2654d3e6-tx6p5**, Linux **6.18.64**, mt76 **r7**.

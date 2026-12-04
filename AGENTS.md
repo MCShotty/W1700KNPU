@@ -36,6 +36,11 @@ the checked loader, native multi-ticket comparisons and cold reset. It is
 not the production selection. Hart 6 parked before calling the reader.
 Preserve the selected lock and pending TX owners.
 
+The [secondary RX consumer](research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md) is now loader-qualified,
+including gather rollover, two-hart interleaving and Linux prefix retention. Its cold hart 3 parked
+without entering the stage. Keep the selected 339-exchange configuration evidence separate from the
+isolated packet runs. The next source boundary is the primary service at 0x8400a3f6.
+
 ## Predecessor TX6p5
 
 Use `r38728-merged-3e2654d3e6-tx6p5`, source lock `87bbd340`, Linux

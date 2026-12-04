@@ -1,5 +1,18 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Checked Secondary RX Gather, Retry And Retirement
+
+The [source consumer and qualification](../research/checkpoints/2026-12-04-npu-stage-consumer/REPORT.md) extend the experimental reader pair
+at 0x8400e51e; both original core-3 gates and the outer work/idle decision are intact.
+The checked C loader accepted the matched pair twice and rejected mixed components without copying.
+The independent raw check rejected 54 changes. Three loader views agreed on 22 FIFO cases and four
+cooperative schedules; 5/7 and 2/5 suffix entries remained owned in the two timeout runs.
+The genuine miss counter wrapped after 65,536 delays. Six busy schedules and held GDMA controls
+separate returned refusal from an unfinished publish. Linux matched 60 complete and 280 retained-prefix
+checks per image. The candidate cold-parked all eight harts. The separate selected 339-exchange replay
+configured the FIFO/stats at 305 and mode/service at 338, but measured no start, feature, admission,
+owned entry, drain or client. Production lock and TX ownership unchanged.
+
 ## 2026-12-04 - Single-Owner RX Reader And Checked Poller
 
 The [composed indication reader](../research/checkpoints/2026-12-04-rx-reader/REPORT.md)

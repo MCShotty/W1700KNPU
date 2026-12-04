@@ -1,0 +1,625 @@
+{
+  "admission": 0,
+  "changes": [
+    {
+      "before_serial": 10,
+      "observed": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 0,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 0
+        },
+        "counters": null,
+        "fifo": null
+      }
+    },
+    {
+      "observed": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      },
+      "serial": 305
+    },
+    {
+      "observed": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 3,
+          "producer": 0,
+          "service": 1,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      },
+      "serial": 338
+    }
+  ],
+  "drain": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "experimental": false,
+  "hardware": false,
+  "layout": {
+    "admission": [
+      1049649412,
+      4
+    ],
+    "budget": [
+      1049633264,
+      2
+    ],
+    "consumer": [
+      1049635450,
+      2
+    ],
+    "feature": [
+      1049642796,
+      1
+    ],
+    "fifo": [
+      1049642388,
+      4
+    ],
+    "mode": [
+      1049642744,
+      1
+    ],
+    "producer": [
+      1049635524,
+      2
+    ],
+    "service": [
+      1049642736,
+      4
+    ],
+    "start": [
+      1049642760,
+      4
+    ],
+    "stats": [
+      1049632536,
+      4
+    ]
+  },
+  "matched_replies": 339,
+  "owner_sha256": "e9f052440a62fdb030be2520a83463abaa47b2a73ec529bcdd6cfb5c16ef9889",
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "points": {
+    "1": {
+      "after": {
+        "cells": {
+          "admission": 0,
+          "budget": 0,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 0,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 0
+        },
+        "counters": null,
+        "fifo": null
+      },
+      "before": {
+        "cells": {
+          "admission": 0,
+          "budget": 0,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 0,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 0
+        },
+        "counters": null,
+        "fifo": null
+      }
+    },
+    "301": {
+      "after": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 0,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 0
+        },
+        "counters": null,
+        "fifo": null
+      },
+      "before": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 0,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 0
+        },
+        "counters": null,
+        "fifo": null
+      }
+    },
+    "312": {
+      "after": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      },
+      "before": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      }
+    },
+    "314": {
+      "after": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      },
+      "before": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      }
+    },
+    "337": {
+      "after": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      },
+      "before": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      }
+    },
+    "338": {
+      "after": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 3,
+          "producer": 0,
+          "service": 1,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      },
+      "before": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 0,
+          "producer": 0,
+          "service": 0,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      }
+    },
+    "339": {
+      "after": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 3,
+          "producer": 0,
+          "service": 1,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      },
+      "before": {
+        "cells": {
+          "admission": 0,
+          "budget": 3,
+          "consumer": 0,
+          "feature": 0,
+          "fifo": 1049269872,
+          "mode": 3,
+          "producer": 0,
+          "service": 1,
+          "start": 0,
+          "stats": 1048974560
+        },
+        "counters": {
+          "0x88": 0,
+          "0x98": 0,
+          "0x9c": 0,
+          "0xa0": 0,
+          "0xa4": 0,
+          "0xa8": 0,
+          "0xac": 0,
+          "0xb0": 0,
+          "0xb4": 0,
+          "0xb8": 0,
+          "0xbc": 0,
+          "0xc0": 0
+        },
+        "fifo": {
+          "first": "ffffffff0000000000000000",
+          "last": "ffffffff0000000000000000",
+          "owned": 0,
+          "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+        }
+      }
+    }
+  },
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "terminal": {
+    "cells": {
+      "admission": 0,
+      "budget": 3,
+      "consumer": 0,
+      "feature": 0,
+      "fifo": 1049269872,
+      "mode": 3,
+      "producer": 0,
+      "service": 1,
+      "start": 0,
+      "stats": 1048974560
+    },
+    "counters": {
+      "0x88": 0,
+      "0x98": 0,
+      "0x9c": 0,
+      "0xa0": 0,
+      "0xa4": 0,
+      "0xa8": 0,
+      "0xac": 0,
+      "0xb0": 0,
+      "0xb4": 0,
+      "0xb8": 0,
+      "0xbc": 0,
+      "0xc0": 0
+    },
+    "fifo": {
+      "first": "ffffffff0000000000000000",
+      "last": "ffffffff0000000000000000",
+      "owned": 0,
+      "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+    }
+  },
+  "wire_sha256": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+}

@@ -1,0 +1,20 @@
+{
+  "elf": "e3feb9457888bef728c32bd9f3449479b2f29a942e5f00a521ec77cde276e730",
+  "provider": "ghidra",
+  "operation": "procedure_pseudo_code",
+  "procedures": {
+    "rxs_attempt": {
+      "evidence": "ev_14760fac598c391fa0f5256a9014d708d29555a46d98421ad58e3b45ae8d3cfb",
+      "pseudocode_sha256": "d48b4bc7791e30af2a7b041bc0fbc178f438e6e4cb23132d709118eb28fc6f0e"
+    },
+    "rxs_retire": {
+      "evidence": "ev_a83e08bdec43065eed86fb07827e4e1b7e4fc98b11d79c65a969a01a1f57605b",
+      "pseudocode_sha256": "4cbbcc817bab662c013c197dd2ffa1441939b676157a5228eb80343d246bfd1b"
+    },
+    "rxs_gather": {
+      "evidence": "ev_f101106c88f2836f9d694b914949a6c4011fe3d681e5292c46d61c5cbe2dd48d",
+      "pseudocode_sha256": "be444e2b93841953b4da5598bafdab6a34d7d23fba222b7b9349bda1a33d82a8"
+    }
+  },
+  "scope": "independent static cross-check, not a runtime trace or source equivalence proof"
+}

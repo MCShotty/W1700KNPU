@@ -1,0 +1,25 @@
+{
+  "route": "multi_agent_v2",
+  "role": "read-only explorer",
+  "parent_id_sha256": "1c7574acdf331c69c56cc2ac6068076286b592c6c64f5187f509536931252896",
+  "model": "gpt-6-luna",
+  "effort": "xhigh",
+  "workers_via_v2": false,
+  "children": {
+    "/root/explorer_a": {
+      "id_sha256": "ba2903cab903ee9468ee49db486d2a82a506f02956414033706a1df6b3232bb8",
+      "role": "npu_explorer",
+      "final_answer_sha256": "23b212754354243be1fc7712c3c067a7c4c7d53130c3ae1d72fcfd9c3e4472bc",
+      "verified_contexts": 3,
+      "route_evidence": "child metadata and model/effort in every turn context"
+    },
+    "/root/explorer_b": {
+      "id_sha256": "328aede35aa9d3bc52224a17176ab9bc7f5550c2978b0da9a605746c929d282b",
+      "role": "npu_explorer",
+      "final_answer_sha256": "0790d6dcede3e92cb89612431454accfc7e4106c0418cc94697eea905b187a7c",
+      "verified_contexts": 3,
+      "route_evidence": "child metadata and model/effort in every turn context"
+    }
+  },
+  "scope": "Both reported on supplied source/receipt excerpts after read-only shell provisioning failed; neither edited the checkout."
+}

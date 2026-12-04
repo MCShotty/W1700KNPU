@@ -1,0 +1,334 @@
+{
+  "assessment": {
+    "drain": {
+      "status": "no drain recorded",
+      "terminal_words": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "irq": "not measured; posted addresses and reply flags do not prove delivery",
+    "owner_parked": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ready": "not observed: admission is zero in all samples",
+    "serving": "not demonstrated"
+  },
+  "cold_reader": {
+    "admission": 0,
+    "boot_sha256": "a58b87520cb7b95969e407fdc69526a59840648f705b3f19bbf12b6a24f0d975",
+    "code": "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+    "data_published": "5cae8ff9094845aba869bcd9ca505e8e8195c3e0f07abb57f4f0b708047a0a43",
+    "data_raw": "d4e77ba1817728f46aaaa298d3210498ff943e16a10e7c53e8b5b86c2cf324bd",
+    "hart3_startup": "0x8400e440",
+    "hart3_stopped": "0x840400b2",
+    "hart6_access": [
+      [
+        "read",
+        2214854834,
+        1049649152,
+        4,
+        1
+      ],
+      [
+        "write",
+        2214854918,
+        1049649196,
+        4,
+        1
+      ]
+    ],
+    "hart6_parked": [
+      0,
+      1
+    ],
+    "hart6_reader_calls": 0,
+    "hart6_sha256": "a096d2ce5c7644eddf6f1a214621b3e9db8d23972fdad94e397aa37bd77945c3",
+    "scope": "reader candidate cold reset, not the selected owner session",
+    "service": 0
+  },
+  "limits": [
+    "Frozen transcript bytes and row structure checked; native replies were not rerun.",
+    "Other identity digests are pinned receipt fields, not hashes recomputed from firmware or parent artifacts.",
+    "Changes are sampled differences, not writes or proof of command causality; omitted events carry the preceding sampled value.",
+    "Native value tests: startup start!=0/mode==3/service!=0 (e440..e456); outer mode==3 (e4d4); feature==1 (e514). Passing is not entering a worker.",
+    "FIFO: 128 x 12 bytes; ownership is byte +8 bit 0, not inferred from cursor equality. No raw ring, only its claimed hash, endpoints and count.",
+    "Budget is the configured halfword for gather/retry, not remaining work. Counter/cursor differences do not identify their writer or prove disposal/publication.",
+    "The cold reader and parked selected owner are distinct scopes. This report does not validate a consumer image or an admission, packet, drain, or IRQ path."
+  ],
+  "pins": {
+    "checked_transcript_rows": 339,
+    "claimed_matched_replies": 339,
+    "owner_sha256": "e9f052440a62fdb030be2520a83463abaa47b2a73ec529bcdd6cfb5c16ef9889",
+    "receipts": {
+      "budget": "e3dceb4400b18494cf10a4cf6a13ec487ee90db750386f312cff96c28bc3c8a6",
+      "constructor": "5f7703a3fd9280ede210f3676b11560e05ff4c8dc7f69b52d9c31c65f5421f6b",
+      "observer": "28e2f3d962b822340330a977654db72048fcc7806322b1b6d1b42b614b3e4790",
+      "prior_joint": "36ba984d0120d04f992dce1842f95eac10c8b3fb743e36b64aa8245b42dc7ad7",
+      "wire339": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+    },
+    "selection": {
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "loader": "bf700bcb07f9d4646439cef5aa1cf38c9a8fc01bb3eaca98a2f06ce83dde2231",
+      "lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+      "pair": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+      "predecessor": "f2225f0dfcd6369f5b4e732742897db7d0cad497e55c7ee66d1d8a7d6bc2e446",
+      "published_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6",
+      "radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+    }
+  },
+  "selected_configuration": {
+    "other_programmed": {
+      "descriptor_pool": {
+        "at": "6.after",
+        "cell": "0x3e902ce4",
+        "value": "0x90c0e000"
+      },
+      "source_pool": {
+        "at": "4.after",
+        "cell": "0x3e90396c",
+        "value": "0x8a000000"
+      },
+      "special_address_table": {
+        "at": "300.after",
+        "cell": "0x3e90458c",
+        "value": "0x43036000"
+      }
+    },
+    "posted_mmio_addresses": {
+      "indication_ack": {
+        "at": "314.after",
+        "cell": "0x3e904610",
+        "value": "0x2000a050"
+      },
+      "indication_regs": {
+        "at": "312.after",
+        "cell": "0x3e902a9c",
+        "value": "0x2000a040"
+      }
+    },
+    "ram": {
+      "indication_ring": {
+        "at": "313.after",
+        "cell": "0x3e902aa0",
+        "value": "0x3e836040"
+      },
+      "primary0": {
+        "at": "304.after",
+        "cell": "0x3e902aa8",
+        "value": "0x3e8a6040"
+      },
+      "primary1": {
+        "at": "305.after",
+        "cell": "0x3e901f48",
+        "value": "0x3e8a7858"
+      },
+      "recycle_list": {
+        "at": "10.before",
+        "cell": "0x3e904634",
+        "value": "0x3e8a9c70"
+      },
+      "staging0": {
+        "at": "304.after",
+        "cell": "0x3e9045a0",
+        "value": "0x3e8a9070"
+      },
+      "staging1": {
+        "at": "305.after",
+        "cell": "0x3e904594",
+        "value": "0x3e8a9670"
+      },
+      "stats0": {
+        "at": "304.after",
+        "cell": "0x3e901f04",
+        "value": "0x3e8610e0"
+      },
+      "stats1": {
+        "at": "305.after",
+        "cell": "0x3e901f18",
+        "value": "0x3e8614e0"
+      },
+      "stats_other": {
+        "at": "10.before",
+        "cell": "0x3e901f08",
+        "value": "0x3e861060"
+      }
+    },
+    "unconfigured": [
+      "host_rx0_cache",
+      "host_rx1_cache"
+    ]
+  },
+  "stage": {
+    "after_339_to_terminal": {},
+    "anchor_serials": [
+      1,
+      301,
+      312,
+      314,
+      337,
+      338,
+      339
+    ],
+    "changes": [
+      {
+        "at": "10.before",
+        "cells": {
+          "budget": [
+            0,
+            3
+          ]
+        },
+        "gates": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        }
+      },
+      {
+        "at": "305.after",
+        "cells": {
+          "fifo": [
+            0,
+            1049269872
+          ],
+          "stats": [
+            0,
+            1048974560
+          ]
+        },
+        "counters": [
+          null,
+          {
+            "0x88": 0,
+            "0x98": 0,
+            "0x9c": 0,
+            "0xa0": 0,
+            "0xa4": 0,
+            "0xa8": 0,
+            "0xac": 0,
+            "0xb0": 0,
+            "0xb4": 0,
+            "0xb8": 0,
+            "0xbc": 0,
+            "0xc0": 0
+          }
+        ],
+        "fifo": [
+          null,
+          {
+            "first": "ffffffff0000000000000000",
+            "last": "ffffffff0000000000000000",
+            "owned": 0,
+            "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+          }
+        ],
+        "gates": {
+          "outer_mode": false,
+          "staging_feature": false,
+          "startup": false
+        }
+      },
+      {
+        "at": "338.after",
+        "cells": {
+          "mode": [
+            0,
+            3
+          ],
+          "service": [
+            0,
+            1
+          ]
+        },
+        "gates": {
+          "outer_mode": true,
+          "staging_feature": false,
+          "startup": false
+        }
+      }
+    ],
+    "gate_first_sample_passing": {
+      "outer_mode": "338.after",
+      "staging_feature": null,
+      "startup": null
+    },
+    "initial": {
+      "cells": {
+        "admission": 0,
+        "budget": 0,
+        "consumer": 0,
+        "feature": 0,
+        "fifo": 0,
+        "mode": 0,
+        "producer": 0,
+        "service": 0,
+        "start": 0,
+        "stats": 0
+      },
+      "counters": null,
+      "fifo": null
+    },
+    "reconstructed_wire_boundaries": 678,
+    "terminal": {
+      "cells": {
+        "admission": 0,
+        "budget": 3,
+        "consumer": 0,
+        "feature": 0,
+        "fifo": 1049269872,
+        "mode": 3,
+        "producer": 0,
+        "service": 1,
+        "start": 0,
+        "stats": 1048974560
+      },
+      "counters": {
+        "0x88": 0,
+        "0x98": 0,
+        "0x9c": 0,
+        "0xa0": 0,
+        "0xa4": 0,
+        "0xa8": 0,
+        "0xac": 0,
+        "0xb0": 0,
+        "0xb4": 0,
+        "0xb8": 0,
+        "0xbc": 0,
+        "0xc0": 0
+      },
+      "fifo": {
+        "first": "ffffffff0000000000000000",
+        "last": "ffffffff0000000000000000",
+        "owned": 0,
+        "sha256": "983bbe372796762c6c9e0b4223cbbe74bad65edf1b894cf63a8efdeb74f42228"
+      }
+    },
+    "terminal_gates": {
+      "outer_mode": true,
+      "staging_feature": false,
+      "startup": false
+    }
+  },
+  "status": "consistent"
+}

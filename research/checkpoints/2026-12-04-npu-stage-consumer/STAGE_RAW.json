@@ -1,0 +1,131 @@
+{
+  "evidence": {
+    "audit": {
+      "body_bytes": 896,
+      "body_sha256": "940dc73ff42b21b8f0430c22aa2033113d3633dc8833fcdf32ff1aa7230c0a6e",
+      "bridge": {
+        "call_bytes": 8,
+        "call_pc": 2214939396,
+        "frame_bytes": 16,
+        "tail_pc": 2214939408
+      },
+      "code": "bbc22f7d427f8503bbfbe7013500ed22992658b7cdc8b442d4878b6aa4e093ad",
+      "code_bytes": 1099244,
+      "data": "b7d5e65fcc854dc58a4e08516478b945002c73980565f68365c26de3cc60a7d1",
+      "data_bytes": 25728,
+      "data_code_digest_offsets": [
+        25664,
+        25696
+      ],
+      "elf": "e3feb9457888bef728c32bd9f3449479b2f29a942e5f00a521ec77cde276e730",
+      "entry": 2214939392,
+      "hook": "6f60245e",
+      "hook_preimage": "174b8fba",
+      "parent": {
+        "code": "c01c1eb471632fbdee86dab5ebaa1798ea7e715cdd651a4d3c19444c73e1d0a8",
+        "data": "d4e77ba1817728f46aaaa298d3210498ff943e16a10e7c53e8b5b86c2cf324bd"
+      },
+      "preserved": {
+        "core3": [
+          2214650944,
+          2214651092
+        ],
+        "enqueue": 2214636592,
+        "primary_rx": [
+          2214651136,
+          2214651152
+        ],
+        "publish": [
+          2214655486,
+          2214936620,
+          2214644076,
+          2214936576
+        ],
+        "reader_hook": 2214642308,
+        "reader_text": [
+          2214937600,
+          2214939254
+        ],
+        "scheduler": 2214656190,
+        "tx_service": [
+          2214651104,
+          2214651114
+        ]
+      },
+      "resume": 2214651446,
+      "section": ".rx_consumer",
+      "site": 2214651166,
+      "symbols": {
+        "rxs_attempt": 2214939882,
+        "rxs_consume": 2214939424,
+        "rxs_delay": 2214939412,
+        "rxs_free": 2214612238,
+        "rxs_gather": 2214939464,
+        "rxs_publish": 2214656190,
+        "rxs_retire": 2214940100,
+        "rxs_worker_tail": 2214651446,
+        "w1700k_stage_enter": 2214939392
+      },
+      "verdict": "exact experimental raw delta"
+    },
+    "refusals": {
+      "RV32E ABI flag": "ELF: wrong RV32 ILP32 executable or entry",
+      "bridge changes consume call with matching ROM": "ELF: bridge call does not link to rxs_consume",
+      "bridge clobbers caller work word": "ELF: bridge RA save",
+      "bridge leaves SP unrestored with matching ROM": "ELF: bridge stack restore",
+      "bridge links on tail with matching ROM": "ELF: bridge tail is not a terminal JAL x0 to e636",
+      "bridge misses e636 with matching ROM": "ELF: bridge tail is not a terminal JAL x0 to e636",
+      "consumer CODE with reader DATA": "consumer: raw descriptor mismatch",
+      "descriptor flags, valid hashes": "consumer: raw descriptor mismatch",
+      "empty consume extent": "ELF: invalid function extent rxs_consume",
+      "extra DATA byte": "consumer: DATA length",
+      "extra allocated section": "ELF: expected exactly one nonempty allocated section",
+      "missing reservation map": "placement: missing selected reservation map",
+      "non-absolute helper symbol": "ELF: wrong absolute rxs_publish",
+      "occupied zero-fill reservation": "placement: overlaps [0x84054b00, 0x84054b02)",
+      "provisioned DATA slot at 0x632f, valid hashes": "consumer: provisioned loader slot 0x3e906300",
+      "provisioned DATA slot at 0x6393, valid hashes": "consumer: provisioned loader slot 0x3e906380",
+      "provisioned DATA slot at 0x63a7, valid hashes": "consumer: provisioned loader slot 0x3e9063a0",
+      "reader CODE with consumer DATA": "consumer: raw descriptor mismatch",
+      "rebound CODE edit: enqueue": "consumer: off-scope CODE delta",
+      "rebound CODE edit: extra byte after section": "consumer: off-scope CODE delta",
+      "rebound CODE edit: first primary call": "consumer: off-scope CODE delta",
+      "rebound CODE edit: first work call": "consumer: off-scope CODE delta",
+      "rebound CODE edit: native continuation": "consumer: off-scope CODE delta",
+      "rebound CODE edit: native work guard": "consumer: off-scope CODE delta",
+      "rebound CODE edit: non-displaced byte": "consumer: off-scope CODE delta",
+      "rebound CODE edit: outer detour": "consumer: off-scope CODE delta",
+      "rebound CODE edit: owner publish body": "consumer: off-scope CODE delta",
+      "rebound CODE edit: owner publish hook": "consumer: off-scope CODE delta",
+      "rebound CODE edit: placement gap": "consumer: off-scope CODE delta",
+      "rebound CODE edit: reader body": "consumer: off-scope CODE delta",
+      "rebound CODE edit: reader hook": "consumer: off-scope CODE delta",
+      "rebound CODE edit: scheduler": "consumer: off-scope CODE delta",
+      "rebound CODE edit: second primary call": "consumer: off-scope CODE delta",
+      "rebound CODE edit: second work call": "consumer: off-scope CODE delta",
+      "rebound CODE edit: singleton publish body": "consumer: off-scope CODE delta",
+      "rebound CODE edit: singleton publish hook": "consumer: off-scope CODE delta",
+      "rebound CODE edit: startup detour": "consumer: off-scope CODE delta",
+      "rebound appended CODE": "consumer: CODE extent differs from reader",
+      "rebound body corruption": "consumer: CODE body differs from reference ELF",
+      "rebound but unknown reader": "reader: wrong pinned raw identity",
+      "rebound changed DATA payload": "consumer: off-scope DATA delta",
+      "rebound hook with link": "hook: expected JAL x0 from e51e to 84054b00",
+      "rebound hook with wrong destination": "hook: expected JAL x0 from e51e to 84054b00",
+      "rebound reader CODE as consumer": "hook: expected JAL x0 from e51e to 84054b00",
+      "rebound truncated CODE": "consumer: CODE extent differs from reader",
+      "section crosses next component": "ELF: consumer section extent",
+      "selected section overlaps the consumer": "placement: overlaps [0x84054b00, 0x84054b02)",
+      "truncated ELF": "ELF: unreadable reference: expected 4, found 0",
+      "undefined helper symbol": "ELF: undefined symbol rxs_free",
+      "wrong ELF digest pin": "ELF: reference pin mismatch",
+      "wrong ELF entry": "ELF: wrong RV32 ILP32 executable or entry",
+      "wrong value for rxs_free": "ELF: wrong absolute rxs_free",
+      "wrong value for rxs_publish": "ELF: wrong absolute rxs_publish",
+      "wrong value for rxs_worker_tail": "ELF: wrong absolute rxs_worker_tail"
+    }
+  },
+  "installed": false,
+  "pair_sha256": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab",
+  "physical": false
+}

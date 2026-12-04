@@ -1,0 +1,436 @@
+{
+  "cases": {
+    "edge": {
+      "consumer": {
+        "budget": 65534,
+        "case": "edge",
+        "completed_delays": 65535,
+        "held": null,
+        "marks": {
+          "1": {
+            "backedge": true,
+            "budget": 65534,
+            "miss": 1
+          },
+          "65534": {
+            "backedge": true,
+            "budget": 65534,
+            "miss": 65534
+          },
+          "65535": {
+            "backedge": false,
+            "budget": 65534,
+            "miss": 65535
+          }
+        },
+        "posted": false,
+        "retire_batch": [
+          127,
+          1,
+          0,
+          1
+        ],
+        "stop": 2214940100
+      },
+      "native": {
+        "after_post": null,
+        "budget": 65534,
+        "case": "edge",
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "compare_pc": "0x8400e5dc",
+        "completed_delays": 65535,
+        "first_stop": {
+          "accepted": 1,
+          "cursor": 127,
+          "owner_last": 0,
+          "pc": "0x8400e652",
+          "stats": {
+            "0x9c": 65536,
+            "0xa0": 1,
+            "0xa4": 0,
+            "0xa8": 0,
+            "0xb8": 1
+          }
+        },
+        "kind": "native-gather-timeout",
+        "mapped_page_sha256": "451ac9813beee62f9037ed5f6f7fbe6f6df144df45a7e506bcaa52f2a0fa4bda",
+        "probe_pc": "0x8400e5a0",
+        "ram": "synthetic",
+        "samples": {
+          "1": {
+            "a0": 1,
+            "backedge": true,
+            "budget": 65534,
+            "countdown_left": 0,
+            "probe_stat": 2
+          },
+          "65534": {
+            "a0": 65534,
+            "backedge": true,
+            "budget": 65534,
+            "countdown_left": 0,
+            "probe_stat": 65535
+          },
+          "65535": {
+            "a0": 65535,
+            "backedge": false,
+            "budget": 65534,
+            "countdown_left": 0,
+            "probe_stat": 65536
+          }
+        }
+      }
+    },
+    "full": {
+      "consumer": {
+        "budget": 65535,
+        "case": "full",
+        "completed_delays": 65536,
+        "held": {
+          "counter": 0,
+          "cursor": 127,
+          "next_load": 2214939598,
+          "owner": 0
+        },
+        "marks": {
+          "1": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 1
+          },
+          "65535": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 65535
+          },
+          "65536": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 0
+          }
+        },
+        "posted": true,
+        "retire_batch": [
+          127,
+          2,
+          1,
+          1
+        ],
+        "stop": 2214940100
+      },
+      "native": {
+        "after_post": {
+          "accepted": 2,
+          "cursor": 127,
+          "owner_last": 1,
+          "pc": "0x8400e652",
+          "stats": {
+            "0x9c": 65538,
+            "0xa0": 2,
+            "0xa4": 1,
+            "0xa8": 1,
+            "0xb8": 0
+          }
+        },
+        "budget": 65535,
+        "case": "full",
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "compare_pc": "0x8400e5dc",
+        "completed_delays": 65536,
+        "first_stop": {
+          "accepted": 1,
+          "cursor": 127,
+          "owner_last": 0,
+          "pc": "0x8400e5a0",
+          "stats": {
+            "0x9c": 65537,
+            "0xa0": 1,
+            "0xa4": 0,
+            "0xa8": 0,
+            "0xb8": 0
+          }
+        },
+        "kind": "native-full-wrap",
+        "mapped_page_sha256": "451ac9813beee62f9037ed5f6f7fbe6f6df144df45a7e506bcaa52f2a0fa4bda",
+        "probe_pc": "0x8400e5a0",
+        "ram": "synthetic",
+        "samples": {
+          "1": {
+            "a0": 1,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 2
+          },
+          "65535": {
+            "a0": 65535,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 65536
+          },
+          "65536": {
+            "a0": 0,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 65537
+          }
+        }
+      }
+    },
+    "held": {
+      "consumer": {
+        "budget": 65535,
+        "case": "held",
+        "completed_delays": 4,
+        "held": {
+          "counter": 4,
+          "cursor": 127,
+          "next_load": 2214939598,
+          "owner": 0
+        },
+        "marks": {
+          "1": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 1
+          },
+          "3": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 3
+          },
+          "4": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 4
+          }
+        },
+        "posted": false,
+        "retire_batch": null,
+        "stop": 2214939598
+      },
+      "native": {
+        "after_post": null,
+        "budget": 65535,
+        "case": "held",
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "compare_pc": "0x8400e5dc",
+        "completed_delays": 4,
+        "first_stop": {
+          "accepted": 1,
+          "cursor": 127,
+          "owner_last": 0,
+          "pc": "0x8400e5a0",
+          "stats": {
+            "0x9c": 5,
+            "0xa0": 1,
+            "0xa4": 0,
+            "0xa8": 0,
+            "0xb8": 0
+          }
+        },
+        "kind": "native-bounded-held",
+        "mapped_page_sha256": "451ac9813beee62f9037ed5f6f7fbe6f6df144df45a7e506bcaa52f2a0fa4bda",
+        "probe_pc": "0x8400e5a0",
+        "ram": "synthetic",
+        "samples": {
+          "1": {
+            "a0": 1,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 2
+          },
+          "3": {
+            "a0": 3,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 4
+          },
+          "4": {
+            "a0": 4,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 5
+          }
+        }
+      }
+    },
+    "late": {
+      "consumer": {
+        "budget": 65535,
+        "case": "late",
+        "completed_delays": 4,
+        "held": {
+          "counter": 4,
+          "cursor": 127,
+          "next_load": 2214939598,
+          "owner": 0
+        },
+        "marks": {
+          "1": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 1
+          },
+          "3": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 3
+          },
+          "4": {
+            "backedge": true,
+            "budget": 65535,
+            "miss": 4
+          }
+        },
+        "posted": true,
+        "retire_batch": [
+          127,
+          2,
+          1,
+          1
+        ],
+        "stop": 2214940100
+      },
+      "native": {
+        "after_post": {
+          "accepted": 2,
+          "cursor": 127,
+          "owner_last": 1,
+          "pc": "0x8400e652",
+          "stats": {
+            "0x9c": 6,
+            "0xa0": 2,
+            "0xa4": 1,
+            "0xa8": 1,
+            "0xb8": 0
+          }
+        },
+        "budget": 65535,
+        "case": "late",
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "compare_pc": "0x8400e5dc",
+        "completed_delays": 4,
+        "first_stop": {
+          "accepted": 1,
+          "cursor": 127,
+          "owner_last": 0,
+          "pc": "0x8400e5a0",
+          "stats": {
+            "0x9c": 5,
+            "0xa0": 1,
+            "0xa4": 0,
+            "0xa8": 0,
+            "0xb8": 0
+          }
+        },
+        "kind": "native-bounded-late-last",
+        "mapped_page_sha256": "451ac9813beee62f9037ed5f6f7fbe6f6df144df45a7e506bcaa52f2a0fa4bda",
+        "probe_pc": "0x8400e5a0",
+        "ram": "synthetic",
+        "samples": {
+          "1": {
+            "a0": 1,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 2
+          },
+          "3": {
+            "a0": 3,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 4
+          },
+          "4": {
+            "a0": 4,
+            "backedge": true,
+            "budget": 65535,
+            "countdown_left": 0,
+            "probe_stat": 5
+          }
+        }
+      }
+    },
+    "timeout": {
+      "consumer": {
+        "budget": 1,
+        "case": "timeout",
+        "completed_delays": 2,
+        "held": null,
+        "marks": {
+          "1": {
+            "backedge": true,
+            "budget": 1,
+            "miss": 1
+          },
+          "2": {
+            "backedge": false,
+            "budget": 1,
+            "miss": 2
+          }
+        },
+        "posted": false,
+        "retire_batch": [
+          127,
+          1,
+          0,
+          1
+        ],
+        "stop": 2214940100
+      },
+      "native": {
+        "after_post": null,
+        "budget": 1,
+        "case": "timeout",
+        "code_sha256": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+        "compare_pc": "0x8400e5dc",
+        "completed_delays": 2,
+        "first_stop": {
+          "accepted": 1,
+          "cursor": 127,
+          "owner_last": 0,
+          "pc": "0x8400e652",
+          "stats": {
+            "0x9c": 3,
+            "0xa0": 1,
+            "0xa4": 0,
+            "0xa8": 0,
+            "0xb8": 1
+          }
+        },
+        "kind": "native-gather-timeout",
+        "mapped_page_sha256": "451ac9813beee62f9037ed5f6f7fbe6f6df144df45a7e506bcaa52f2a0fa4bda",
+        "probe_pc": "0x8400e5a0",
+        "ram": "synthetic",
+        "samples": {
+          "1": {
+            "a0": 1,
+            "backedge": true,
+            "budget": 1,
+            "countdown_left": 0,
+            "probe_stat": 2
+          },
+          "2": {
+            "a0": 2,
+            "backedge": false,
+            "budget": 1,
+            "countdown_left": 0,
+            "probe_stat": 3
+          }
+        }
+      }
+    }
+  },
+  "counter_seeded": false,
+  "delay_iterations": 10000,
+  "delay_skipped": false,
+  "pair": "0b7a7a3af054888b5a8dbf84d7ca032578f35fbddf788d2b8a2163b41e15a6ab",
+  "physical": false
+}
