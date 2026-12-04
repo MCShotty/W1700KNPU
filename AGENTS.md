@@ -13,6 +13,13 @@ ARM64 driver; they are not evidence of a physical IRQ or shared-bus
 retirement. Keep the board disconnected; do not credit a drain, force
 READY, or reuse a pending token on any of these results.
 
+The [joined r7/TX7 checkpoint](research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)
+now covers all 339 NPU setup transactions, two real registered handlers
+held across stop, and a native TX burst interrupted before its first
+doorbell. The common pending skb and token survived every shutdown.
+Continue at the device-side producer-to-interrupt signal and per-generation
+drain witnesses, not by repeating Linux IRQ registration or forcing READY.
+
 ## Predecessor TX6p5
 
 Use `r38728-merged-3e2654d3e6-tx6p5`, source lock `87bbd340`, Linux

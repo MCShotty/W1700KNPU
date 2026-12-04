@@ -62,11 +62,12 @@ def return_identity(elf,pc):
 
 
 def compare_result(h,w,wire,out,*,reference=None,reference_hash=live.RESULT,old_lock=PARENT,
-                   new_lock=LOCK,radio=R5,select_modules=modules):
+                   new_lock=LOCK,radio=R5,select_modules=modules,core=CORE,manifests=None,extra=None):
     ref=reference or AREA/'tail-c/proof/result.json';need(sha(ref)==reference_hash,'Changed predecessor constructor')
     old=get(ref);now=get(out/'result.json');a=deepcopy(old);b=deepcopy(now)
     need(a.pop('lock')==old_lock and b.pop('lock')==new_lock and len(a['queues'])==len(b['queues'])==4,
          'Invalid constructor receipt')
+    if manifests:need((a.pop('manifest'),b.pop('manifest'))==manifests,'Unexpected cold pair manifests')
     relocated=[]
     with tempfile.TemporaryDirectory() as tmp:
         f=Path(tmp);oldp=f/'old';newp=f/'new';oldp.mkdir();newp.mkdir()
@@ -85,9 +86,10 @@ def compare_result(h,w,wire,out,*,reference=None,reference_hash=live.RESULT,old_
                  'Guest does not contain the selected complete-module entry')
     bad=[k for k in sorted(set(a)|set(b)) if a.get(k)!=b.get(k)]
     need(not bad,'Unexpected constructor differences: '+str(bad))
-    proof=dict(lock=new_lock,radio=radio,core=CORE,entry=entry,entry_bytes=len(body),entry_sha256=sha256(body).hexdigest(),
+    proof=dict(lock=new_lock,radio=radio,core=core,entry=entry,entry_bytes=len(body),entry_sha256=sha256(body).hexdigest(),
                pci_frame_stopped=True,returns=relocated,constructor=sha(out/'result.json'),
                parent=reference_hash,wire=sha(out/'wire.json'))
+    if extra:proof['selected_inputs']=extra(h,w,wire)
     (out/'selected-cohort.json').write_text(json.dumps(proof,sort_keys=True,indent=2)+'\n')
     live.exercise(h,w,wire,out,proof['constructor'])
 

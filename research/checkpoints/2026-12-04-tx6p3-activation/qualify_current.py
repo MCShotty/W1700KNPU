@@ -10,14 +10,17 @@ from audit_hw import audit
 from status_wire import verify_status
 
 
-def startup(label,*,series='r5',lock=LOCK,radio=R5,parent=PARENT,radio_file='rro-fix-a/mt7996e.ko'):
-    need(re.fullmatch(('current' if series=='r5' else 'hold')+r'-[a-z]+',label),'Unexpected run');base=AREA/label;p=base/'proof'
+def startup(label,*,series='r5',lock=LOCK,radio=R5,parent=PARENT,radio_file='rro-fix-a/mt7996e.ko',
+            label_pattern=None,expected_selection=None):
+    pattern=label_pattern if label_pattern is not None else ('current' if series=='r5' else 'hold')+r'-[a-z]+'
+    need(re.fullmatch(pattern,label),'Unexpected run');base=AREA/label;p=base/'proof'
     t=p/'trial-01';inputs=base/'trials/01';pins=get(base/'inputs.json');src=base/'inputs'
     old=AREA.parent/'rro-constructor/full-d/inputs'
     for pin in set(pins.values()):
         f=src/pin;need(sha(f if f.is_file() else old/pin)==pin,'Frozen source drift')
     selection=get(base/'cohort.json')
-    need(selection==dict(lock=lock,radio=radio,predecessor=parent) and pins['firmware/source-lock.json']==lock and
+    expected=expected_selection if expected_selection is not None else dict(lock=lock,radio=radio,predecessor=parent)
+    need(selection==expected and pins['firmware/source-lock.json']==lock and
          pins[str((AREA/radio_file).relative_to(ROOT))]==radio,'Not the selected full-module reset')
     trial=get(inputs.with_suffix('.json'));extra=get(inputs/'profile.json')['extra']
     for n,pin in {**trial,**extra}.items():need(sha(inputs/n)==pin,'Changed trial input')

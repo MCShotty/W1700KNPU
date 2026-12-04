@@ -1,5 +1,25 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX7 Joint Loader And Interrupt Verification
+
+The [joint TX7 checkpoint](../research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)
+reproduced the selected pair and actual Linux C loader in bounded RAM.
+All 23 component ELFs matched; 60 loader cases, eight mutants and both
+rejected cross-pairs reproduced the previous publication. Complete r7
+modules reached the 301-command constructor and 38 subsequent NPU
+hardware-start exchanges. The incomplete first packet trial is explicitly
+rejected. Independent ARM64 tests resolved RX0/RX1 SPI 118/119 to
+GIC INTIDs 150/151, separately from modeled Linux IRQ numbers. Nothing
+here establishes electrical delivery or physical DMA retirement.
+The second cold start qualified all seven schedules without a retry.
+The first-doorbell control wrote once versus no attempt after stop, on
+the same saved native burst and TX1 token 8192. STATUS 340/341 remained
+parked with zero ready/drained/released/armed bits. The retail kernel
+and hostadpt registration plus the selected provider were exercised on
+different virtual IRQs to establish the correct table and mask mapping.
+The [compact result](../research/checkpoints/2026-12-04-tx7-joint-irq/JOINT.json)
+is evidence of host behavior, not device-origin READY or permission to flash.
+
 ## 2026-12-04 - TX7 Selects The Ordered RX Firmware Pair
 
 [Complete source, ELF, raw pair, loader, RX consumption and normal APK upgrade](../research/checkpoints/2026-12-04-rx-order-pair/REPORT.md).

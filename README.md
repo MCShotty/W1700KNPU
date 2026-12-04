@@ -9,6 +9,11 @@ producer index. The complete firmware pair rebuilt reproducibly,
 passed the Linux loader, and started eight emulated harts from that
 loader's memory. The offline package manager upgraded all three
 bundle files together. No new full FIT, physical boot or client result.
+The [full r7/TX7 joint run](research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)
+then passed all seven pending-packet schedules after 339 startup exchanges.
+Stopping the real burst before its first doorbell suppressed the write
+and retained token 8192. Stock and selected RX IRQ mappings agree; a
+physical producer-to-IRQ event or DMA drain is not established.
 
 ## Predecessor: tx6p5
 

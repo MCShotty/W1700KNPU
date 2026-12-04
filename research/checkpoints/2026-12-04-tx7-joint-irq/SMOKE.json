@@ -1,0 +1,196 @@
+{
+  "cases": [
+    {
+      "events": [
+        [
+          "irq-cut",
+          70,
+          80
+        ],
+        [
+          "stop-ack",
+          65536
+        ],
+        [
+          "wait",
+          70
+        ],
+        [
+          "irq-return",
+          70
+        ],
+        [
+          "joined",
+          70
+        ],
+        [
+          "joined",
+          71
+        ],
+        [
+          "grace"
+        ]
+      ],
+      "frames": {
+        "cut": 80,
+        "disjoint": true,
+        "irq": "38b3ef9cfdb0b102b5663723e3340dcde15f423ff982630af5e5389f09acb0bf",
+        "process": "907ad1bb55b57b1202584a747e6537086dba22eb032165ded2ac03f18a6681d3"
+      },
+      "full_boot": false,
+      "index": 0,
+      "joins": [
+        [
+          "call",
+          70,
+          318774336
+        ],
+        [
+          "return",
+          70
+        ],
+        [
+          "call",
+          71,
+          318774336
+        ],
+        [
+          "return",
+          71
+        ],
+        [
+          "call",
+          null,
+          318774368
+        ],
+        [
+          "return",
+          null
+        ]
+      ],
+      "late_poll": null,
+      "pci_replay": 23,
+      "physical": false,
+      "rc": 0
+    },
+    {
+      "events": [
+        [
+          "irq-read",
+          3199024,
+          131072
+        ],
+        [
+          "irq-mask",
+          131072
+        ],
+        [
+          "irq-read",
+          3199032,
+          0
+        ],
+        [
+          "irq-ack",
+          131072
+        ],
+        [
+          "native-napi-prep",
+          1073754144
+        ],
+        [
+          "enqueue-napi",
+          1073754144
+        ],
+        [
+          "irq-cut",
+          71,
+          412
+        ],
+        [
+          "joined",
+          70
+        ],
+        [
+          "wait",
+          71
+        ],
+        [
+          "irq-return",
+          71
+        ],
+        [
+          "joined",
+          71
+        ],
+        [
+          "grace"
+        ]
+      ],
+      "frames": {
+        "cut": 412,
+        "disjoint": true,
+        "irq": "c235ec5bd49c9d8efa1c6b1d7a1377a6321d6df70a375cfdfd40ec8ce2a83628",
+        "process": "907ad1bb55b57b1202584a747e6537086dba22eb032165ded2ac03f18a6681d3"
+      },
+      "full_boot": false,
+      "index": 1,
+      "joins": [
+        [
+          "call",
+          70,
+          318774336
+        ],
+        [
+          "return",
+          70
+        ],
+        [
+          "call",
+          71,
+          318774336
+        ],
+        [
+          "return",
+          71
+        ],
+        [
+          "call",
+          null,
+          318774368
+        ],
+        [
+          "return",
+          null
+        ]
+      ],
+      "late_poll": {
+        "bar_writes": [],
+        "budget": 1,
+        "completion_modeled": true,
+        "events": [
+          "mt76_npu_io_admit",
+          "modeled-completion",
+          "mt7996_rx_poll_complete",
+          "mt76_npu_rearm_irq"
+        ],
+        "provider_accesses": 0,
+        "rc": 0,
+        "returns": [
+          [
+            "mt76_npu_rx_poll",
+            -108
+          ],
+          [
+            "mt7996_rx_poll_complete",
+            -108
+          ]
+        ]
+      },
+      "pci_replay": 23,
+      "physical": false,
+      "rc": 0
+    }
+  ],
+  "core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+  "source": "49b780059b75c6e4bbb5d6d8b67308f05e4fa9a08c0dc25a4f9d8a3cc344dccd"
+}

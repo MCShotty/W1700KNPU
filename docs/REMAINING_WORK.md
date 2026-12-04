@@ -1,6 +1,25 @@
 # Remaining W1700K Work
 
-## After TX7 RX Publication
+## After The TX7 Joint Run
+
+The [joint receipt and IRQ routing report](../research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)
+close item 1 below. The complete r7 owner used the TX7 loader publication,
+passed 339 setup exchanges and all seven pending-packet schedules. A
+stopped first kick made no provider write; the same live control made
+one. Both real registered handlers were exercised across the host stop.
+
+1. Identify what sets the peripheral RX interrupt status after RV32
+   producer publication. The retail and selected table offsets, register
+   bits, SPI 118/119 and GIC INTIDs 150/151 are now verified offline.
+   The electrical assertion, visibility across masters and its lifetime
+   are not. A consumer may see descriptor ownership before the index.
+2. Establish independent generation-matched evidence for each outstanding
+   DMA writer/reader and for real TXFREE before releasing, rearming, or
+   recycling retained buffers. CPU joins and a zero status are not drains.
+3. Current device-origin radio READY, complete FIT acceptance and actual
+   client ingress/egress remain unverified. Keep the board disconnected.
+
+## Prior TX7 RX Publication Tasks
 
 The [complete RX pair and loader qualification](../research/checkpoints/2026-12-04-rx-order-pair/REPORT.md)
 closes the first TX6p5 task below. The real builder, source lock,

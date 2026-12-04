@@ -27,7 +27,7 @@ def load(u,path,base):
                 if s.name and isinstance(s['st_shndx'],int)}
 
 
-def exercise(s,after_packet=None):
+def exercise(s,after_packet=None,*,before_enqueue=None):
     h,w,u,rv=s.h,s.w,s.u,s.rv;doc=json.loads((s.out/'packet-layout.json').read_bytes());f=doc['fields']
     if R5_TRIAL:corrected_callee(s)
     need(all(sha256((s.out/name).read_bytes()).hexdigest()==doc[pin] for name,pin in
@@ -94,6 +94,7 @@ def exercise(s,after_packet=None):
             stores.append(v&0xffffffff)
     u.hook_add(UC_HOOK_MEM_WRITE,publish,begin=qrow['desc'],end=qrow['desc']+3)
     try:
+        if before_enqueue:before_enqueue(s,kernel,ident,qrow,phy,skb,dma,raw,sz,f)
         before=s.wire.pos;rc=s.call('data-enqueue',fixture['w1700k_submit_frame'],(phy,skb))
         need(rc==0 and len(retained)==len(allocs)==len(stores)==1 and len(maps)==2 and s.wire.pos==before,
              'No complete TX1 handoff')

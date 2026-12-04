@@ -1,0 +1,606 @@
+{
+  "drain": false,
+  "gic_body": "2fcfb91367712faa4e4cbed6bf6e0865e9614533ea9fc0b710bad0049742a9bf",
+  "kernel": "ee174f4ed26826147661bf19eeaf3c7d239358e35f8d8bd4c335179ee546b482",
+  "kernel_object": "7e1e3004f9962a785bb173a6138929b7dd271d46664e8dd242815e5d7b874aa4",
+  "mixed_layout": {
+    "board_run": false,
+    "retail_hwirqs": [
+      145,
+      149
+    ],
+    "selected_indices": [
+      9,
+      10
+    ]
+  },
+  "negative": [
+    {
+      "cells": [
+        0,
+        118
+      ],
+      "hwirq": null,
+      "outputs_unchanged": true,
+      "rc": -22,
+      "trigger": null
+    },
+    {
+      "cells": [
+        0,
+        118,
+        4
+      ],
+      "hwirq": null,
+      "outputs_unchanged": true,
+      "rc": -22,
+      "trigger": null
+    }
+  ],
+  "physical": false,
+  "provider": {
+    "indices": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "pci_replay": 23,
+    "provider_module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+    "registrations": [
+      [
+        701,
+        285276432,
+        1073757672
+      ],
+      [
+        449,
+        285276432,
+        1073757800
+      ]
+    ],
+    "slot_offset": 528,
+    "stores": [
+      [
+        0,
+        701
+      ],
+      [
+        4,
+        449
+      ],
+      [
+        8,
+        883
+      ],
+      [
+        12,
+        607
+      ],
+      [
+        16,
+        731
+      ],
+      [
+        20,
+        509
+      ]
+    ],
+    "virqs": [
+      701,
+      449,
+      883,
+      607,
+      731,
+      509
+    ]
+  },
+  "retail": {
+    "dtb": "e2368920a2d3c0df9fd3c5d977985d347f6bc8add1fd27f6bbba9a80bb9e0b5f",
+    "entries": [
+      {
+        "cells": [
+          0,
+          118,
+          4
+        ],
+        "hwirq": 150,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          119,
+          4
+        ],
+        "hwirq": 151,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          120,
+          4
+        ],
+        "hwirq": 152,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          121,
+          4
+        ],
+        "hwirq": 153,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          122,
+          4
+        ],
+        "hwirq": 154,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          123,
+          4
+        ],
+        "hwirq": 155,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          125,
+          4
+        ],
+        "hwirq": 157,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          103,
+          4
+        ],
+        "hwirq": 135,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          109,
+          4
+        ],
+        "hwirq": 141,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          113,
+          4
+        ],
+        "hwirq": 145,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          117,
+          4
+        ],
+        "hwirq": 149,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          134,
+          4
+        ],
+        "hwirq": 166,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          135,
+          4
+        ],
+        "hwirq": 167,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          136,
+          4
+        ],
+        "hwirq": 168,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          137,
+          4
+        ],
+        "hwirq": 169,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      }
+    ],
+    "gic": "/interrupt-controller@09000000",
+    "node": "/npu@1e800000",
+    "parent": "/",
+    "phandle": 1,
+    "regs": [
+      0,
+      511705088,
+      0,
+      491520,
+      0,
+      512753664,
+      0,
+      3223552
+    ],
+    "status": "absent"
+  },
+  "retail_config": "conf@1",
+  "retail_driver": {
+    "callbacks_installed": false,
+    "hostadpt": "eef9e68ff3c7ef603ac36506dfdd0db832ad55cd3e17b709f46087ab9deba261",
+    "irq_slots": [
+      [
+        40,
+        701
+      ],
+      [
+        44,
+        449
+      ],
+      [
+        48,
+        883
+      ],
+      [
+        52,
+        607
+      ],
+      [
+        56,
+        731
+      ],
+      [
+        60,
+        509
+      ]
+    ],
+    "kernel": "a51e6d0a6deee620a5f715c9469f193906cdf3fcea28b97ce01cf88383aa704e",
+    "lookups": [
+      701,
+      449,
+      883,
+      607,
+      731,
+      509
+    ],
+    "physical_delivery": false,
+    "physical_resource": 512753664,
+    "platform": [
+      [
+        "resource",
+        0
+      ],
+      [
+        "map",
+        0
+      ],
+      [
+        "resource",
+        1
+      ],
+      [
+        "map",
+        1
+      ],
+      [
+        "irq",
+        0
+      ],
+      [
+        "irq",
+        1
+      ],
+      [
+        "irq",
+        2
+      ],
+      [
+        "irq",
+        3
+      ],
+      [
+        "irq",
+        4
+      ],
+      [
+        "irq",
+        5
+      ]
+    ],
+    "register_writes": [
+      [
+        52,
+        65536
+      ],
+      [
+        56,
+        131072
+      ],
+      [
+        48,
+        65536
+      ],
+      [
+        48,
+        131072
+      ]
+    ],
+    "registered": [
+      [
+        701,
+        112,
+        "rxdone0"
+      ],
+      [
+        449,
+        32,
+        "rxdone1"
+      ]
+    ],
+    "scope": "stock probe through six IRQs; linked hostadpt registration slice and two scheduled callback-free handlers"
+  },
+  "retail_upgrade": "33b3f9238ba18c2b7f49a1f174692357e078afa57f96b0c09abf63b3ed052051",
+  "rx": [
+    {
+      "alternate_virq": 701,
+      "gic_intid": 150,
+      "regmap_bit": 16,
+      "retail_dt_index": 0,
+      "rx": 0,
+      "selected_dt_index": 9,
+      "spi": 118,
+      "trigger": 4
+    },
+    {
+      "alternate_virq": 449,
+      "gic_intid": 151,
+      "regmap_bit": 17,
+      "retail_dt_index": 1,
+      "rx": 1,
+      "selected_dt_index": 10,
+      "spi": 119,
+      "trigger": 4
+    }
+  ],
+  "selected": {
+    "dtb": "51d618e050f07f43822b6c1be09600ba25a8358da611c4364d6d069b99eacbb4",
+    "entries": [
+      {
+        "cells": [
+          0,
+          125,
+          4
+        ],
+        "hwirq": 157,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          103,
+          4
+        ],
+        "hwirq": 135,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          109,
+          4
+        ],
+        "hwirq": 141,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          113,
+          4
+        ],
+        "hwirq": 145,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          117,
+          4
+        ],
+        "hwirq": 149,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          134,
+          4
+        ],
+        "hwirq": 166,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          135,
+          4
+        ],
+        "hwirq": 167,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          136,
+          4
+        ],
+        "hwirq": 168,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          137,
+          4
+        ],
+        "hwirq": 169,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          118,
+          4
+        ],
+        "hwirq": 150,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          119,
+          4
+        ],
+        "hwirq": 151,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          120,
+          4
+        ],
+        "hwirq": 152,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          121,
+          4
+        ],
+        "hwirq": 153,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          122,
+          4
+        ],
+        "hwirq": 154,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      },
+      {
+        "cells": [
+          0,
+          123,
+          4
+        ],
+        "hwirq": 155,
+        "outputs_unchanged": false,
+        "rc": 0,
+        "trigger": 4
+      }
+    ],
+    "gic": "/soc/interrupt-controller@9000000",
+    "node": "/soc/npu@1e900000",
+    "parent": "/",
+    "phandle": 1,
+    "regs": [
+      0,
+      512753664,
+      0,
+      3223552
+    ],
+    "status": "okay"
+  },
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "wire_delivery_observed": false
+}

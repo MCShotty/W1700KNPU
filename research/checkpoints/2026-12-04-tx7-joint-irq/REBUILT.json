@@ -1,0 +1,23 @@
+{
+  "cases": 60,
+  "cross_pairs": {
+    "new-code-old-data": -22,
+    "old-code-new-data": -22
+  },
+  "elfs": 23,
+  "physical": false,
+  "publication": {
+    "mixed.json": "7c2b8030e3e7136f8e3b45e95a7b5288fd6e92854f009fa748e5626faf3feaac",
+    "nominal/CODE-copied.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "nominal/DATA-published.bin": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6",
+    "result.json": "bf700bcb07f9d4646439cef5aa1cf38c9a8fc01bb3eaca98a2f06ce83dde2231"
+  },
+  "raw": {
+    "CODE.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "DATA.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+    "manifest.json": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54"
+  },
+  "rejected_mutants": 8,
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "tmpfs_only": true
+}

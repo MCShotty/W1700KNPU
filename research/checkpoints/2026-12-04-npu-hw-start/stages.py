@@ -288,7 +288,7 @@ class Start:
         limit=16 if len(modes)>1 else 8
         for i in range(1,limit+1):
             if i>1 and rc:
-                marker=self.trial/f'packet-{i:02d}.json';until=time.monotonic()+210
+                marker=self.trial/f'packet-{i:02d}.json';until=time.monotonic()+getattr(self,'retry_seconds',210)
                 while not marker.exists():
                     if (self.trial.parent/'finish').exists() or time.monotonic()>until:
                         raise ValueError('No passing packet probe; programmed owner retained')

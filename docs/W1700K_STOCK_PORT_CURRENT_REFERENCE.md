@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - Full r7 Owner On The TX7 Pair
+
+Same selection and source lock. The [joint cold run](../research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)
+passed 339 startup exchanges and all seven packet schedules. On the same
+queued skb and token 8192 both schedulers entered the native kick;
+only the active one made a provider write. The two IRQ handler windows
+joined before the host grace service; neither implied physical drain.
+Retail and selected code connect the RX registrations to SPI 118/119
+and mask bits 16/17. What asserts the GIC line in hardware remains open.
+No board, full FIT or client qualification.
+
 ## 2026-12-04 - TX7 RX Ordering Reaches The Loader
 
 Selected source `fcc181b2`, mt76 r7 unchanged and NPU APK
