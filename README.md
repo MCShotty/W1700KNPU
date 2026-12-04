@@ -2,6 +2,15 @@
 
 ## Current Source: OpenWrt r38728
 
+**r38728-merged-3e2654d3e6-tx6p4**, Linux **6.18.64**, mt76 release **r6**.
+The [checked reset change](research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)
+stops TX/RX fetch on both radio DMA windows after host quiescence.
+Even a quiet radio does not release shared NPU queues. A lost provider
+cannot send the retained owner into generic reset. The checked NPU
+firmware is unchanged; no current full FIT or board boot is qualified.
+
+## Predecessor: tx6p3
+
 **r38728-merged-3e2654d3e6-tx6p3**, Linux **6.18.64**, mt76 package **r5**.
 The [RRO credit fix](research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md)
 keeps Linux from overwriting firmware-owned receive credits with indices

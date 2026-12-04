@@ -1,6 +1,17 @@
 # W1700KNPU Workspace
 
-## Selected OpenWrt And TX6p3
+## Selected OpenWrt And TX6p4
+
+Use `r38728-merged-3e2654d3e6-tx6p4`, lock `f2225f0d`, Linux 6.18.64,
+and mt76 release r6. The [checked radio hold and stock copy-controller
+probe](research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)
+distinguish radio WFDMA fetch shutdown from shared NPU retirement.
+Never reclaim an skb, reset indices or release workers on HIF idle,
+a masked IRQ or a copy-channel idle alone. Keep the board disconnected.
+The following r5 cohort uses the unchanged NPU firmware; do not relabel
+its observations as a complete r6 hardware boot.
+
+## Predecessor TX6p3
 
 Use `r38728-merged-3e2654d3e6-tx6p3`, source lock `761a11a9`, Linux
 6.18.64 and mt76 package release r5. The [radio RRO credit checkpoint](research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md)

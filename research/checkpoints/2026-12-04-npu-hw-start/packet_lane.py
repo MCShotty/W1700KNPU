@@ -27,7 +27,7 @@ def load(u,path,base):
                 if s.name and isinstance(s['st_shndx'],int)}
 
 
-def exercise(s):
+def exercise(s,after_packet=None):
     h,w,u,rv=s.h,s.w,s.u,s.rv;doc=json.loads((s.out/'packet-layout.json').read_bytes());f=doc['fields']
     if R5_TRIAL:corrected_callee(s)
     need(all(sha256((s.out/name).read_bytes()).hexdigest()==doc[pin] for name,pin in
@@ -129,8 +129,11 @@ def exercise(s):
                 linux_queued=rd(u,q+52),linux_tokens=rd(u,MT+f['count'],2)))+'\n')
         raise
     finally:w.external=old
-    if R5_TRIAL:pending_stop(s,kernel,ident,t,qrow)
-    limited_refill(s,kernel,bh,ident,t)
+    if after_packet:
+        after_packet(s,kernel,ident,t,qrow)
+    else:
+        if R5_TRIAL:pending_stop(s,kernel,ident,t,qrow)
+        limited_refill(s,kernel,bh,ident,t)
 
 
 def corrected_callee(s):

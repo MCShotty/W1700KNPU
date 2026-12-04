@@ -18,7 +18,7 @@ FROZEN='047deeb72b919ebb491d79b3d95a14cd5f71da532094a730c9574d628464219d'
 EVID='44f550ab86fa7f677ed26b473fb6ed388e6c35b745408996ce775041091a928f'
 
 
-def launch(out,extended=False):
+def launch(out,extended=False,current=False):
     prev.space();need(sha(PRE/'EVIDENCE.json')==EVID and sha(BASE/'inputs.json')==FROZEN,'Wrong predecessor')
     pins=json.loads((BASE/'inputs.json').read_bytes());out.mkdir();proof=out/'proof';proof.mkdir()
     (out/'trials').mkdir();files=out/'inputs';files.mkdir();binds=[]
@@ -29,6 +29,27 @@ def launch(out,extended=False):
     for name in ('live.py','launch.py','fast_publish.c'):
         src=HERE/name;pin=sha(src);pins[str(src.relative_to(ROOT))]=pin
         (files/pin).write_bytes(src.read_bytes());(files/pin).chmod(0o444)
+    entry=HERE/'live.py'
+    if current:
+        cur=HERE.parent/'2026-12-04-tx6p3-activation'
+        entry=cur/'cohort.py'
+        receipt=HERE.parent/'2026-12-04-pcie-tail-credits/TX6P3.json'
+        check=json.loads(receipt.read_bytes())
+        new_lock=ROOT/'firmware/source-lock.json'
+        lock_bytes=new_lock.read_bytes()
+        if hashlib.sha256(lock_bytes).hexdigest()!=check['source_lock']:
+            lock_bytes=subprocess.check_output(['git','show','db82588c9ea9a3efa61a84ea0a0221aab3ab2645:firmware/source-lock.json'],cwd=ROOT)
+        need(extended and hashlib.sha256(lock_bytes).hexdigest()==check['source_lock'] and
+             pins['firmware/source-lock.json']==check['parent_lock'],'Wrong initial cohort selection')
+        pin=check['source_lock'];pins['firmware/source-lock.json']=pin
+        (files/pin).write_bytes(lock_bytes);(files/pin).chmod(0o444)
+        for src in (entry,cur/'stages_r5.py',HERE/'stages.py',HERE/'packet_lane.py',receipt,
+                    AREA/'rro-fix-a/mt7996e.ko',AREA/'rro-fix-a/module.json',
+                    AREA/'tail-c/proof/result.json'):
+            pin=sha(src);pins[str(src.relative_to(ROOT))]=pin
+            if not (files/pin).exists():(files/pin).write_bytes(src.read_bytes());(files/pin).chmod(0o444)
+        (out/'cohort.json').write_text(json.dumps(dict(lock=check['source_lock'],radio=check['module']['module'],
+                                                   predecessor=check['parent_lock']))+'\n')
     lib=ROOT/'.local/npu-reset/python-lib/unicorn'
     cc=['cc','-std=c11','-O2','-Wall','-Wextra','-Werror','-shared','-fPIC','-I'+str(PRE),'-I'+str(lib/'include'),
         HERE/'fast_publish.c','-L'+str(lib/'lib'),'-l:libunicorn.so.2','-o']
@@ -53,14 +74,16 @@ def launch(out,extended=False):
         '--ro-bind',pair,logical,'--ro-bind',orig,logical/'official/extracted/lib/firmware/airoha',
         '--ro-bind',orig,ROOT/'.local/npu-quiescence/firmware',*binds,'--bind',proof,proof,'--chdir',ROOT,
         '/usr/bin/env','-i','HOME=/tmp','PATH=/usr/bin:/bin','LC_ALL=C','PYTHONPATH='+py,
-        'NPU_EMULATION_TIMEOUT_US=120000000','/usr/bin/python3','-B',HERE/'live.py',proof])
+        'NPU_EMULATION_TIMEOUT_US=120000000','/usr/bin/python3','-B',entry,proof])
     need(proc.returncode==0,'Guest stopped: '+str(out/'run.log'))
 
 
 def submit(out,number,profile):
     if (out/'budget.json').exists():need(number==1 and profile=='packet-scan','Single measured-scan trial only')
     need(1<=number<=12,'Trial outside range');d=out/'trials'/f'{number:02d}';d.mkdir()
-    for name,src in [('stages.py',HERE/'stages.py'),('radio.o',AREA/'build/radio.o'),('layout.json',AREA/'build/layout.json')]:
+    selected=HERE.parent/'2026-12-04-tx6p3-activation' if (out/'cohort.json').is_file() else None
+    for name,src in [('stages.py',selected/'stages_r5.py' if selected else HERE/'stages.py'),
+                     ('radio.o',AREA/'build/radio.o'),('layout.json',AREA/'build/layout.json')]:
         b=src.read_bytes();(d/name).write_bytes(b);(d/name).chmod(0o444)
     extra={}
     if profile in ('traffic','packet','packet-scan'):
@@ -71,7 +94,7 @@ def submit(out,number,profile):
             p=d/name;p.write_bytes((AREA/'build'/name).read_bytes());p.chmod(0o444);extra[name]=sha(p)
     if profile in ('packet','packet-scan'):
         for name in ('packet_lane.py','kernel.elf','packet.elf','packet-layout.json'):
-            src=HERE/name if name.endswith('.py') else AREA/'build'/name
+            src=(selected/'probe.py' if selected else HERE/name) if name.endswith('.py') else AREA/'build'/name
             p=d/name;p.write_bytes(src.read_bytes());p.chmod(0o444);extra[name]=sha(p)
     (d/'profile.json').write_text(json.dumps(dict(profile=profile,extra=extra),sort_keys=True)+'\n')
     pins={name:sha(d/name) for name in ('stages.py','radio.o','layout.json','profile.json')}
@@ -83,7 +106,9 @@ def retry(out,number,case,guard=False):
     need(1<=number<=12 and 2<=case<=8,'Invalid packet retry')
     d=out/'trials'/f'{number:02d}';need(json.loads((d/'profile.json').read_bytes())['profile'] in ('packet','packet-scan'),'Not a packet trial')
     src=d/f'packet-{case:02d}.py'
-    data=(HERE/'packet_lane.py').read_bytes()
+    current=(out/'cohort.json').is_file()
+    need(not current or not guard,'Use the whole r5 module in the current run')
+    data=((HERE.parent/'2026-12-04-tx6p3-activation/probe.py') if current else HERE/'packet_lane.py').read_bytes()
     if guard:
         token=b'R5_TRIAL = False\n';need(data.count(token)==1,'Missing r5 inspection switch')
         data=data.replace(token,b'R5_TRIAL = True\n')
@@ -97,13 +122,15 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('action',choices=('run','submit','retry','finish'));p.add_argument('label')
     p.add_argument('--case',type=int)
     p.add_argument('--single-extended',action='store_true')
+    p.add_argument('--tx6p3',action='store_true',help='Select the full r5 radio and current source lock')
     p.add_argument('--check-r5',action='store_true')
     p.add_argument('--number',type=int);p.add_argument('--profile',choices=('queues','start','traffic','packet','packet-scan'),default='start');a=p.parse_args()
     need(re.fullmatch('[a-z][a-z0-9-]{0,16}',a.label) and AREA.resolve()==AREA,'Invalid destination')
     os.umask(0o077);out=AREA/a.label
     need(not a.single_extended or a.action=='run','The budget is selected only at launch')
     need(not a.check_r5 or a.action=='retry','The r5 comparison is an independently pinned hardware branch')
-    if a.action=='run':launch(out,a.single_extended)
+    need(not a.tx6p3 or a.action=='run' and a.single_extended,'Current cohort needs one extended launch')
+    if a.action=='run':launch(out,a.single_extended,a.tx6p3)
     elif a.action=='submit':submit(out,a.number,a.profile)
     elif a.action=='retry':retry(out,a.number,a.case,a.check_r5)
     else:(out/'trials/finish').touch(exist_ok=False)

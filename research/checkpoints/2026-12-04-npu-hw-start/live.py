@@ -64,9 +64,9 @@ def provision_capture(h,out):
         partial_platform_probe=True,before_pci=True,initial_bytes_sha256=hashlib.sha256(b'\xa5'*2320).hexdigest()))+'\n')
 
 
-def exercise(h,w,wire,out):
+def exercise(h,w,wire,out,expected_result=RESULT):
     u,rv=h.u,h.obs.cpu; mem=wire.peer.h
-    c.need(digest(out/'wire.json')==WIRE and digest(out/'result.json')==RESULT and
+    c.need(digest(out/'wire.json')==WIRE and digest(out/'result.json')==expected_result and
            c.journal(h)[0]==JOURNAL and wire.pos==301,'Wrong live prefix')
     mem.run=type(mem).run.__get__(mem,type(mem))
     gc.collect();c.need(len(list(Path('/proc/self/task').iterdir()))==1,'Unsafe multithreaded fork')
@@ -95,7 +95,7 @@ def exercise(h,w,wire,out):
         c.need(bytes(rv.mem_read(a,4))==mark,'Private process lost live two-CPU alias')
         rv.mem_write(a,mark[::-1]);c.need(bytes(u.mem_read(cpu,4))==mark[::-1],'RV-to-ARM mapping not shared')
     c.need(child(check_cow)==0,'Copy-on-write preflight failed')
-    (out/'live.json').write_text(json.dumps(dict(prefix=WIRE,result=RESULT,journal=JOURNAL,fingerprint=pristine,
+    (out/'live.json').write_text(json.dumps(dict(prefix=WIRE,result=expected_result,journal=JOURNAL,fingerprint=pristine,
          copy_on_write=True,single_thread=True))+'\n')
     print('Constructed owner ready for bounded hardware-start trials',flush=True)
     single=(out.parent/'budget.json').is_file()
@@ -118,15 +118,15 @@ def exercise(h,w,wire,out):
         print('Hardware-start trial',number,'finished:',status,flush=True)
 
 
-if __name__=='__main__':
-    follow=ModuleType('after_live');follow.exercise=exercise
+def run(out,after=exercise):
+    follow=ModuleType('after_live');follow.exercise=after
     share=bus.Memory.share;lib=c.library;backing={}
     def record(mem,va,dma,size,**kw):
         share(mem,va,dma,size,**kw)
         backing[c.g.alias(dma)]=(C.addressof(C.c_char.from_buffer(mem.maps[-1])),size)
     def combined(path):
         from observe import Scope
-        full=lib(path);direct=C.CDLL(str(Path(sys.argv[1]).parent/'publication.so'))
+        full=lib(path);direct=C.CDLL(str(out.parent/'publication.so'))
         direct.watch_publication.argtypes=[C.c_void_p,C.POINTER(Scope),C.c_uint32,C.c_uint32,C.c_void_p,C.c_size_t]
         direct.watch_publication.restype=C.c_int
         def run(cpu,state,pc,ra):
@@ -137,7 +137,10 @@ if __name__=='__main__':
         return SimpleNamespace(watch_run=run)
     execute=c.Host.execute
     def pre_pci(self):
-        provision_capture(self,Path(sys.argv[1]));return execute(self)
+        provision_capture(self,out);return execute(self)
     with patch.dict(sys.modules,{'after_live':follow}),patch.object(bus,'mmap',SimpleNamespace(mmap=private_mapping)),\
             patch.object(bus.Memory,'share',record),patch.object(c,'library',combined),patch.object(c.Host,'execute',pre_pci):
-        c.run(Path(sys.argv[1]).resolve())
+        c.run(out)
+
+
+if __name__=='__main__':run(Path(sys.argv[1]).resolve())

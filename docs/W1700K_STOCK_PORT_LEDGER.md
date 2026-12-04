@@ -1,5 +1,35 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - TX6p4 Radio Quiescence And Stock Copy Owner
+
+[Radio reset, current cohort and stock CPU copy-controller work](../research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md).
+Selected r5 masked its two NPU IRQs but left TX/RX fetch enabled in
+both radio windows. On the checked r6 path both windows stop fetching;
+idle still holds shared owners, BUSY times out, and missing or unreadable
+hardware does not authorize ordinary reset. A link-loss control rejected
+an early candidate that wrote a value derived from a disappearing HIF.
+The selected code validates the same sample used for the write.
+
+The default retail FIT selects the DT node mapping the CPU copy engine
+at `0x1fb30000` for `0x2b0` bytes. Native ARM64 probe, mapping failures,
+setup and WAIT were exercised; the CPU observes CT0 ENABLE, not DONE.
+All 134 stock kernel modules were checked for 14 direct accessor imports;
+none had one. Indirect users, other masters and posted-write visibility
+are not excluded. No physical bus drain or reclamation capability added.
+Tx6p4 lock `f2225f0d`; NPU CODE/DATA and kernel ABI unchanged. No
+board contact, full image build or real-client validation.
+
+The [full selected r5 cohort](../research/checkpoints/2026-12-04-tx6p3-activation/CURRENT.json)
+matched all 339 setup messages and the actual register ownership of the
+preceding accelerated run. Real r5 RRO start and its repeat retained the
+six credits. TX1 posted 96 bytes with token 8192 held. Native V2 STATUS
+at wire 340 matched the same session, sequence 334, generation 1:
+parked `0xff`, ready/drained/released/armed zero. No token release.
+The corrected r6 module and unsigned APK reproduced, including the
+unchanged kernel ABI; 120 OpenWrt paths and exact defconfig verified.
+All 494 host regressions passed. The stock copy-controller and full r5
+receipts reproduced byte-for-byte.
+
 ## 2026-12-04 - TX6p3 Radio RRO Credit Ownership
 
 [Native firmware credit trace, ARM64 module comparison and package qualification](../research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md).

@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - TX6p4 Stops Radio Fetch Without Reclaim
+
+The [checked radio hold](../research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)
+masks NPU IRQ admission, stops TX/RX fetch on each present radio HIF,
+checks readback and observes the radio HIF BUSY bit. L1 and forced
+reset still cannot free the shared queues on apparent idle. An absent
+retained provider no longer falls through to ordinary reset. The
+retail CPU copy-controller DT resource and native stock mapping were
+verified separately; no physical drain follows from its idle bit.
+Source `f2225f0d`, mt76 r6, unchanged NPU firmware and kernel ABI.
+No current full FIT, device-generated TXFREE or board boot.
+
+A separate fresh r5 owner completed all 339 startup exchanges and posted
+token 8192. Its V2 STATUS (wire 340, sequence 334) reported eight parked
+workers and no drain. This was the full r5 module, not a full r6 radio boot.
+
 ## 2026-12-04 - TX6p3 Preserves Firmware RRO Credits
 
 The [paired credit trace and Linux module comparison](../research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md)

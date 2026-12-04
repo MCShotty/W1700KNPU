@@ -1,0 +1,180 @@
+{
+  "compared_tx6p2": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5",
+  "constructor": "f50f8367a5b076a807f072da085b652248c4921c26c01fee0fe007dfe75ee237",
+  "drain": false,
+  "frozen_manifest": "3e3a030ec0e67942e4932c55e6e95e049bb3031fb83a7bd4d986039e56263d11",
+  "full_fit": false,
+  "full_module": true,
+  "guest_hardware_timing": false,
+  "hardware_messages": 38,
+  "hardware_return": 0,
+  "irq_requested": 3,
+  "irqs": [
+    70,
+    71
+  ],
+  "label": "current-a",
+  "original_radio_pci_at_mcu": true,
+  "packet": {
+    "actions": [
+      "mt76_dma_tx_queue_skb",
+      "mt76_npu_io_admit",
+      "mt7996_tx_prepare_skb",
+      "mt76_token_consume",
+      "mt76_npu_dma_add_buf",
+      "mt76_dma_kick_queue"
+    ],
+    "bytes": 96,
+    "completed": false,
+    "consumer": 0,
+    "coordinator_still_parked": true,
+    "ctrl": 25165977,
+    "descriptor_sha256": "d62198fd37b0c71caf3f208873480345b67f384795b2839c7f0629991c9a746e",
+    "linux_token_count": 1,
+    "packet_sha256": "65bb3de466e667b8c6a26d2410e3e22ac3a94e84aba4b35f833c2b9fc93454a0",
+    "physical_drains": 0,
+    "physical_tx": false,
+    "producer": 1,
+    "provider_index_register": 3199152,
+    "radio_commands": 0,
+    "streaming_maps": 2,
+    "synchronization": [
+      [
+        "__dma_sync_single_for_cpu",
+        2263089152,
+        76
+      ],
+      [
+        "__dma_sync_single_for_device",
+        2263089152,
+        76
+      ]
+    ],
+    "token": 8192,
+    "tree_nodes": 3,
+    "txfree": false,
+    "txwi_bytes": 76
+  },
+  "packet_branch": 1,
+  "packet_source": "dfe0bffc60ced501570607107c8a189b0b0d5be30b7812d2a2a78970abf18f61",
+  "pending_stop": {
+    "api": 24,
+    "barrier": {
+      "npu_barrier_arm": 0,
+      "npu_barrier_prepare": 0,
+      "npu_barrier_reclaimable": 0,
+      "npu_barrier_release": 0,
+      "npu_barrier_workers_parked": 1
+    },
+    "new_wire": 0,
+    "physical_drains": 0,
+    "rc": -22,
+    "retained": true,
+    "reused": false,
+    "selector": 4,
+    "token": 8192,
+    "txfree": false
+  },
+  "physical": false,
+  "radio": "8e50cc97accbfe3d17f866b3f1dc7c2c6c6b96e7189f564924460d8a18a4b67f",
+  "radio_entry": 352342624,
+  "radio_entry_hash": "de31a3d61851e800545d5ae1345ebf42de6705f3179cfdab91deda9ad9a08cc4",
+  "requests": 339,
+  "rro": {
+    "bar_writes": [],
+    "body": "de31a3d61851e800545d5ae1345ebf42de6705f3179cfdab91deda9ad9a08cc4",
+    "credits": [
+      1535,
+      1023,
+      255,
+      511,
+      1023,
+      1535
+    ],
+    "entry": 352342624,
+    "generic_refills": 0,
+    "host_pollers": [
+      19,
+      20
+    ],
+    "module": "8e50cc97accbfe3d17f866b3f1dc7c2c6c6b96e7189f564924460d8a18a4b67f",
+    "napi_masks": [
+      3752167,
+      3752167
+    ],
+    "native_admissions": 1,
+    "queued": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "rc": 0,
+    "wire": 339
+  },
+  "rro_repeat": true,
+  "source_lock": "761a11a9ce8e4ed27de132169847d44bd588004c2b63c740d786ec7dae9fddba",
+  "status": {
+    "armed": 0,
+    "capabilities": 39,
+    "drained": 0,
+    "generation": 1,
+    "operation": 3,
+    "parked": 255,
+    "ready": 0,
+    "received_v2_status": true,
+    "reclaim": false,
+    "released": 0,
+    "retained": true,
+    "sequence": 334,
+    "token": 8192,
+    "wire": 340
+  },
+  "tail": {
+    "334": {
+      "comparisons": 14,
+      "credits": 0,
+      "inode_published": 0,
+      "reader": 20998,
+      "scan_words": 272974
+    },
+    "335": {
+      "comparisons": 40,
+      "credits": 1,
+      "inode_published": 0,
+      "reader": 21012,
+      "scan_words": 818922
+    },
+    "336": {
+      "comparisons": 41,
+      "credits": 1,
+      "inode_published": 0,
+      "reader": 21013,
+      "scan_words": 839920
+    },
+    "337": {
+      "comparisons": 77,
+      "credits": 5,
+      "inode_published": 0,
+      "reader": 21025,
+      "scan_words": 1595848
+    },
+    "338": {
+      "comparisons": 24752,
+      "credits": 0,
+      "inode_published": 1030,
+      "reader": 37500,
+      "scan_words": 519721498
+    },
+    "339": {
+      "comparisons": 179,
+      "credits": 0,
+      "inode_published": 1036,
+      "reader": 21119,
+      "scan_words": 3737644
+    }
+  },
+  "wire": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+}

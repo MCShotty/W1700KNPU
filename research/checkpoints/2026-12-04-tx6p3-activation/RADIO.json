@@ -1,0 +1,1254 @@
+{
+  "build": {
+    "module": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+    "objects": [
+      "mt7996/dma.o",
+      "mt7996/mac.o",
+      "mt7996/npu.o"
+    ],
+    "parent": "8e50cc97accbfe3d17f866b3f1dc7c2c6c6b96e7189f564924460d8a18a4b67f",
+    "patch": "398aae46378606437729cb023d202fbfbe2f917d18b82d0e06052b2f8a340231",
+    "physical": false,
+    "repeat": true,
+    "retained": 11
+  },
+  "candidate": {
+    "active": {
+      "case": "active",
+      "config_after": [
+        337641472,
+        337641472
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": false,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -95,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 1,
+        "0xd8208": 3
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "busy": {
+      "case": "busy",
+      "config_after": [
+        337641472,
+        337641472
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 101,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -110,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 101,
+        "0xd8208": 3
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "clears-busy": {
+      "case": "clears-busy",
+      "config_after": [
+        337641472,
+        337641472
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 6,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -95,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 7,
+        "0xd8208": 3
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "detached": {
+      "case": "detached",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": -19,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "detached-stop": {
+      "case": "detached-stop",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": -19,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "l1": {
+      "case": "l1",
+      "config_after": [
+        337641472,
+        337641472
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 0,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -95,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 1,
+        "0xd8208": 3
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "late-link": {
+      "case": "late-link",
+      "config_after": [
+        337641472,
+        4294967295
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -19,
+      "read_counts": {
+        "0xd4208": 2,
+        "0xd7044": 0,
+        "0xd8208": 2
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ]
+      ]
+    },
+    "lost-hif": {
+      "case": "lost-hif",
+      "config_after": [
+        337641477,
+        4294967295
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -19,
+      "read_counts": {
+        "0xd4208": 1,
+        "0xd7044": 0,
+        "0xd8208": 1
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "lost-readback": {
+      "case": "lost-readback",
+      "config_after": [
+        337641472,
+        4294967295
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -19,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 0,
+        "0xd8208": 3
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "mask-fail": {
+      "case": "mask-fail",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "block",
+          70
+        ],
+        [
+          "block",
+          71
+        ],
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "mask",
+          3199032
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -5,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "ordinary": {
+      "case": "ordinary",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": "mt7996_rmw",
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": null,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "ordinary-stop": {
+      "case": "ordinary-stop",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": 0,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "other-rro": {
+      "case": "other-rro",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -95,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "single": {
+      "case": "single",
+      "config_after": [
+        337641472,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -95,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 1,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ]
+      ]
+    },
+    "stuck-enable": {
+      "case": "stuck-enable",
+      "config_after": [
+        337641473,
+        337641472
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -5,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 0,
+        "0xd8208": 2
+      },
+      "token_tree_unchanged": true,
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "unmarked-active": {
+      "case": "unmarked-active",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -95,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "work-active": {
+      "case": "work-active",
+      "config_after": [
+        337641472,
+        337641472
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -22,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 1,
+        "0xd8208": 3
+      },
+      "repeat_held": true,
+      "token_tree_unchanged": true,
+      "work_calls": [
+        "_dev_info",
+        "ieee80211_stop_queues",
+        "__wake_up",
+        "__local_bh_enable_ip",
+        "disable_delayed_work_sync",
+        "enable_delayed_work",
+        "__local_bh_enable_ip",
+        "cancel_work_sync",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "synchronize_rcu",
+        "_dev_err"
+      ],
+      "work_path": [
+        "mt7996_npu_hw_stop",
+        "mt7996_npu_rro_reset_close",
+        "mt7996_npu_rro_reset_join",
+        "mt7996_dma_hold_npu",
+        "mt76_npu_disable_irqs",
+        "__mt76_poll"
+      ],
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "work-busy": {
+      "case": "work-busy",
+      "config_after": [
+        337641472,
+        337641472
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 101,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -110,
+      "read_counts": {
+        "0xd4208": 3,
+        "0xd7044": 101,
+        "0xd8208": 3
+      },
+      "repeat_held": true,
+      "token_tree_unchanged": true,
+      "work_calls": [
+        "_dev_info",
+        "ieee80211_stop_queues",
+        "__wake_up",
+        "__local_bh_enable_ip",
+        "disable_delayed_work_sync",
+        "enable_delayed_work",
+        "__local_bh_enable_ip",
+        "cancel_work_sync",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "synchronize_rcu",
+        "_dev_err"
+      ],
+      "work_path": [
+        "mt7996_npu_hw_stop",
+        "mt7996_npu_rro_reset_close",
+        "mt7996_npu_rro_reset_join",
+        "mt7996_dma_hold_npu",
+        "mt76_npu_disable_irqs",
+        "__mt76_poll"
+      ],
+      "writes": [
+        [
+          868872,
+          337641472
+        ],
+        [
+          885256,
+          337641472
+        ]
+      ]
+    },
+    "work-detached": {
+      "case": "work-detached",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": -19,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "repeat_held": true,
+      "token_tree_unchanged": true,
+      "work_calls": [
+        "_dev_info",
+        "ieee80211_stop_queues",
+        "__wake_up",
+        "__local_bh_enable_ip",
+        "disable_delayed_work_sync",
+        "enable_delayed_work",
+        "__local_bh_enable_ip",
+        "cancel_work_sync",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "synchronize_rcu",
+        "_dev_err"
+      ],
+      "work_path": [
+        "mt7996_npu_hw_stop",
+        "mt7996_npu_rro_reset_close",
+        "mt7996_npu_rro_reset_join",
+        "mt7996_dma_hold_npu",
+        "mt76_npu_disable_irqs"
+      ],
+      "writes": []
+    }
+  },
+  "drain": false,
+  "parent": {
+    "active": {
+      "case": "active",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": false,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -95,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "detached": {
+      "case": "detached",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": "mt7996_rmw",
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": null,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "detached-stop": {
+      "case": "detached-stop",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": 0,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "ordinary": {
+      "case": "ordinary",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": "mt7996_rmw",
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": null,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "ordinary-stop": {
+      "case": "ordinary-stop",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [],
+      "physical_drain": false,
+      "rc": 0,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "token_tree_unchanged": true,
+      "writes": []
+    },
+    "work-active": {
+      "case": "work-active",
+      "config_after": [
+        337641477,
+        337641477
+      ],
+      "config_before": [
+        337641477,
+        337641477
+      ],
+      "delay_calls": 0,
+      "force": 1,
+      "frontier": null,
+      "modeled_lifecycle": true,
+      "npu_steps": [
+        [
+          "mask",
+          3199028
+        ],
+        [
+          "read",
+          3199028
+        ],
+        [
+          "read",
+          3199024
+        ],
+        [
+          "mask",
+          3199032
+        ],
+        [
+          "read",
+          3199032
+        ],
+        [
+          "read",
+          3199024
+        ]
+      ],
+      "physical_drain": false,
+      "rc": -22,
+      "read_counts": {
+        "0xd4208": 0,
+        "0xd7044": 0,
+        "0xd8208": 0
+      },
+      "repeat_held": true,
+      "token_tree_unchanged": true,
+      "work_calls": [
+        "_dev_info",
+        "ieee80211_stop_queues",
+        "__wake_up",
+        "__local_bh_enable_ip",
+        "disable_delayed_work_sync",
+        "enable_delayed_work",
+        "__local_bh_enable_ip",
+        "cancel_work_sync",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "napi_disable",
+        "synchronize_rcu",
+        "_dev_err"
+      ],
+      "work_path": [
+        "mt7996_npu_hw_stop",
+        "mt7996_npu_rro_reset_close",
+        "mt7996_npu_rro_reset_join",
+        "mt76_npu_disable_irqs"
+      ],
+      "writes": []
+    }
+  },
+  "physical": false,
+  "source": "verified 23-exchange PCI prefix; projected faults"
+}

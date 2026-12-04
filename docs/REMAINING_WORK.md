@@ -1,6 +1,26 @@
 # Remaining W1700K Work
 
-## After The TX6p3 RRO Credit Fix
+## After The TX6p4 Radio Fetch Stop
+
+The [radio stop implementation and stock copy-controller probe](../research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)
+close a radio-local part of reset: IRQ admission, TX/RX fetch gates on
+both WFDMA windows, enable readback, and bounded HIF BUSY observation.
+Do not repeat those checks as evidence of NPU bus retirement. Trace
+posted writes, other copy/ingress/PPE producers and IRQ publication for
+the correct stop generation. The stock CPU maps the RV copy-controller
+resource too; no stock module directly imports the tested accessor names,
+but external access and memory visibility are not excluded. Keep pending
+TX tokens and backing until the full ownership contract is satisfied.
+No current radio-ready, physical TXFREE, full FIT or real-client qualification.
+
+The [fresh full-r5 caller](../research/checkpoints/2026-12-04-tx6p3-activation/CURRENT.json)
+confirmed all 339 startup exchanges and posted TX1 token 8192. Wire 340
+is the real V2 STATUS with eight parked workers and zero drains. Next
+exercise the complete selected r6 module on a pending reset-born TX owner
+through the radio-local stop, retaining the token unless independently
+qualified. Do not substitute the r5 cold run for that current-module test.
+
+## Preceding TX6p3 RRO Credit Fix
 
 Start at the [runtime credit and package receipts](../research/checkpoints/2026-12-04-pcie-tail-credits/REPORT.md).
 The seven original firmware credit stores and their readbacks are now

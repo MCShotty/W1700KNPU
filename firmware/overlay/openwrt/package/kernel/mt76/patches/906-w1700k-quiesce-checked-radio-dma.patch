@@ -1,0 +1,127 @@
+--- a/mt7996/dma.c
++++ b/mt7996/dma.c
+@@ -977,6 +977,62 @@
+ 	return 0;
+ }
+ 
++/* A radio-local idle observation is not a drain of the shared NPU queues.
++ * Return zero only for the ordinary, unowned reset path.
++ */
++int mt7996_dma_hold_npu(struct mt7996_dev *dev)
++{
++	const u32 enable = MT_WFDMA0_GLO_CFG_TX_DMA_EN |
++			   MT_WFDMA0_GLO_CFG_RX_DMA_EN;
++	const u32 reg[] = { MT_WFDMA0_GLO_CFG,
++		MT_WFDMA0_GLO_CFG + MT_WFDMA0_PCIE1(0) - MT_WFDMA0(0) };
++	int i, n = dev->hif2 ? 2 : 1;
++	u32 val;
++	int err;
++
++	lockdep_assert_held(&dev->mt76.mutex);
++	err = mt76_npu_disable_irqs(&dev->mt76);
++	if (err)
++		return err;
++	if (!READ_ONCE(dev->mt76.npu_dma.hold))
++		return mt76_npu_device_active(&dev->mt76) ? -EOPNOTSUPP : 0;
++	if (!mt76_npu_device_active(&dev->mt76))
++		return -ENODEV;
++	if (!is_mt7996(&dev->mt76) || dev->mt76.hwrro_mode != MT76_HWRRO_V3 ||
++	    mtk_wed_device_active(&dev->mt76.mmio.wed) ||
++	    mtk_wed_device_active(&dev->mt76.mmio.wed_hif2))
++		return -EOPNOTSUPP;
++
++	/* The caller stopped host producers. Only disable radio fetch, not
++	 * the DMA scheduler, queue indices, descriptors or MCU state.
++	 */
++	for (i = 0; i < n; i++)
++		if (mt76_rr(dev, reg[i]) == ~0U)
++			return -ENODEV;
++	for (i = 0; i < n; i++) {
++		/* Validate the very value used for the write: the link can
++		 * disappear after the preflight of the other interface.
++		 */
++		val = mt76_rr(dev, reg[i]);
++		if (val == ~0U)
++			return -ENODEV;
++		if (val & enable)
++			mt76_wr(dev, reg[i], val & ~enable);
++	}
++	for (i = 0; i < n; i++) {
++		val = mt76_rr(dev, reg[i]);
++		if (val == ~0U)
++			return -ENODEV;
++		if (val & enable)
++			return -EIO;
++	}
++	if (!mt76_poll(dev, MT_WFDMA_EXT_CSR_HIF_MISC,
++		       MT_WFDMA_EXT_CSR_HIF_MISC_BUSY, 0, 1000))
++		return -ETIMEDOUT;
++
++	return -EOPNOTSUPP;
++}
++
+ int mt7996_dma_reset(struct mt7996_dev *dev, bool force)
+ {
+ 	struct mt76_phy *phy2 = dev->mt76.phys[MT_BAND1];
+@@ -984,14 +1040,10 @@
+ 	u32 hif1_ofs = MT_WFDMA0_PCIE1(0) - MT_WFDMA0(0);
+ 	int i, err;
+ 
+-	err = mt76_npu_disable_irqs(&dev->mt76);
++	err = mt7996_dma_hold_npu(dev);
+ 	if (err)
+ 		return err;
+ 
+-	/* Masking NPU IRQs does not retire its descriptor or payload references. */
+-	if (mt76_npu_device_active(&dev->mt76))
+-		return -EOPNOTSUPP;
+-
+ 	mt76_clear(dev, MT_WFDMA0_GLO_CFG,
+ 		   MT_WFDMA0_GLO_CFG_TX_DMA_EN |
+ 		   MT_WFDMA0_GLO_CFG_RX_DMA_EN);
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -2752,10 +2752,16 @@
+ 	return;
+ 
+ npu_recovery_failed:
+-	if (!ret)
++	if (READ_ONCE(dev->mt76.npu_dma.hold)) {
++		int err = mt7996_dma_hold_npu(dev);
++
++		if (!ret || (err && err != -EOPNOTSUPP))
++			ret = err;
++	} else if (!ret) {
+ 		ret = mt76_npu_disable_irqs(&dev->mt76);
+-	else
++	} else {
+ 		mt76_npu_disable_irqs(&dev->mt76);
++	}
+ 	WRITE_ONCE(dev->recovery.npu_error, ret);
+ 	mutex_unlock(&dev->mt76.mutex);
+ 	dev_err(dev->mt76.dev, "L1 recovery failed: %d; resources retained\n",
+--- a/mt7996/npu.c
++++ b/mt7996/npu.c
+@@ -708,8 +708,11 @@
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+ 	npu = rcu_dereference_protected(dev->mt76.mmio.npu, &dev->mt76.mutex);
+-	if (!npu)
++	if (!npu) {
++		if (READ_ONCE(dev->mt76.npu_dma.hold))
++			err = -ENODEV;
+ 		goto unlock;
++	}
+ 
+ 	err = mt76_npu_send_msg(npu, 4, WLAN_FUNC_SET_WAIT_INODE_TXRX_REG_ADDR,
+ 				0, GFP_KERNEL);
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -822,6 +822,7 @@
+ s8 mt7996_eeprom_get_power_delta(struct mt7996_dev *dev, int band);
+ bool mt7996_eeprom_has_background_radar(struct mt7996_dev *dev);
+ int mt7996_dma_init(struct mt7996_dev *dev);
++int mt7996_dma_hold_npu(struct mt7996_dev *dev);
+ int mt7996_dma_reset(struct mt7996_dev *dev, bool force);
+ void mt7996_dma_prefetch(struct mt7996_dev *dev);
+ void mt7996_dma_cleanup(struct mt7996_dev *dev);

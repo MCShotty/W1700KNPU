@@ -1,0 +1,102 @@
+{
+  "all_writers_excluded": false,
+  "board_contact": false,
+  "drain_recorded": false,
+  "modules": {
+    "identity": "45724b76b519b1474a2ddae2a6fed529fa90cee7a4cea21ea3ab7afd5a2ec5bd",
+    "matched_undefined": [],
+    "module_count": 134,
+    "names_checked": [
+      "CLEAR_GDMA_DONE",
+      "GET_GDMA_CT0",
+      "GET_GDMA_CT1",
+      "GET_GDMA_DA",
+      "GET_GDMA_SA",
+      "IS_GDMA_DONE",
+      "SET_GDMA_CONFIG",
+      "SET_GDMA_CT0",
+      "WAIT_GDMA_DONE",
+      "get_gdma_base",
+      "get_gdma_data",
+      "get_gdma_dev",
+      "set_GDMA_enable_bit",
+      "set_gdma_data"
+    ],
+    "undefined_entries": 5680
+  },
+  "probe": [
+    {
+      "case": "normal",
+      "channels": [
+        {
+          "busy_reads": 222,
+          "channel": 0,
+          "idle_reads": 1,
+          "physical_control": 531824648
+        },
+        {
+          "busy_reads": 222,
+          "channel": 1,
+          "idle_reads": 1,
+          "physical_control": 531824664
+        },
+        {
+          "busy_reads": 222,
+          "channel": 3,
+          "idle_reads": 1,
+          "physical_control": 531824696
+        },
+        {
+          "busy_reads": 222,
+          "channel": 7,
+          "idle_reads": 1,
+          "physical_control": 531824760
+        }
+      ],
+      "rc": 0,
+      "services": [
+        "alloc",
+        "resource",
+        "map"
+      ]
+    },
+    {
+      "case": "null-node",
+      "channels": [],
+      "rc": -22,
+      "services": [
+        "diagnostic"
+      ]
+    },
+    {
+      "case": "alloc-fail",
+      "channels": [],
+      "rc": -12,
+      "services": [
+        "alloc"
+      ]
+    },
+    {
+      "case": "map-fail",
+      "channels": [],
+      "rc": -16,
+      "services": [
+        "alloc",
+        "resource",
+        "map"
+      ]
+    }
+  ],
+  "register_completion_modeled": true,
+  "stock_board": {
+    "bytes": 688,
+    "compatible": "econet,ecnt-gdma",
+    "dtb": "e2368920a2d3c0df9fd3c5d977985d347f6bc8add1fd27f6bbba9a80bb9e0b5f",
+    "dtb_image": "fdt@1",
+    "fit": "conf@1",
+    "node": "/gdma@1fb30000",
+    "physical": 531824640,
+    "upgrade": "33b3f9238ba18c2b7f49a1f174692357e078afa57f96b0c09abf63b3ed052051"
+  },
+  "stock_kernel": "a51e6d0a6deee620a5f715c9469f193906cdf3fcea28b97ce01cf88383aa704e"
+}

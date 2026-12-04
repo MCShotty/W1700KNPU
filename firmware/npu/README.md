@@ -24,6 +24,13 @@ Linux shadow rings, supplied the six radio RRO descriptor bases and their
 credits. The TXFREE event ring is different: it shares Linux's posted
 ring, and its observed index stayed at 511. That is not a TX completion.
 
+The [tx6p4 radio fetch stop](../../research/checkpoints/2026-12-04-tx6p3-activation/REPORT.md)
+also leaves the pair unchanged. A checked radio reset disables fetch
+on its present HIF windows and tests HIF BUSY; it still denies shared
+DMA reuse. The stock CPU copy-controller resource is independently
+mapped at the same physical base as the NPU GDMA helper, so a parked
+firmware worker alone does not establish exclusive domain ownership.
+
 ## Canonical PCIe Tail And INODE Owners
 
 The normal Makefile now builds22 RV32 objects, including `cold-pcie-tail.c/.h`
