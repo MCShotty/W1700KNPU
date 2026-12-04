@@ -1,5 +1,21 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-04 - Reconstructed RX Scheduler And Host Packet Handoff
+
+[Implementation, actual C loader, cold reset, native RX callers and radio](../research/checkpoints/2026-12-04-rx-delivery/REPORT.md).
+The production lock still selects TX7 and rejects the new experimental
+pair. The sanitizer loader admits that matched pair but rejects both mixed
+revisions and corrupt DATA before copy or exposure. A fresh candidate boot
+parks eight harts with admission zero. The original and source scheduler
+match in 4,100 ring cases plus eight distinct nine-word ABI controls.
+Thirty-six paired primary FIFO cases, four marked inputs, and 14 paired
+secondary staging iterations distinguish real descriptor publication from
+a congestion-only index pulse. The r7 radio passes intact 64-byte Ethernet
+to the mac80211 call boundary; it does not pass a down-PHY, bare-frame or
+unowned-slot control as data. No IRQ was injected. Neither this handoff
+nor a firmware RX source return proves physical DMA or a host TX drain.
+No package promotion, full FIT, board access, or READY override.
+
 ## 2026-12-04 - TX7 Joint Loader And Interrupt Verification
 
 The [joint TX7 checkpoint](../research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)

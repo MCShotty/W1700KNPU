@@ -20,6 +20,12 @@ doorbell. The common pending skb and token survived every shutdown.
 Continue at the device-side producer-to-interrupt signal and per-generation
 drain witnesses, not by repeating Linux IRQ registration or forcing READY.
 
+The [RX delivery checkpoint](research/checkpoints/2026-12-04-rx-delivery/REPORT.md)
+now follows valid RV-produced RXD/Ethernet into the mac80211 call and
+qualifies the independent C scheduler as experimental. Do not label that
+pair production-selected or equate a staging-FIFO source return, an index
+pulse, or a driver handoff with a physical IRQ, real client or TXFREE.
+
 ## Predecessor TX6p5
 
 Use `r38728-merged-3e2654d3e6-tx6p5`, source lock `87bbd340`, Linux

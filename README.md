@@ -15,6 +15,11 @@ Stopping the real burst before its first doorbell suppressed the write
 and retained token 8192. Stock and selected RX IRQ mappings agree; a
 physical producer-to-IRQ event or DMA drain is not established.
 
+The [RX scheduler and delivery checkpoint](research/checkpoints/2026-12-04-rx-delivery/REPORT.md)
+adds a loader-qualified, eight-hart-tested **experimental** C scheduler.
+Both it and TX7 pass real RV-produced packet bytes into the r7 radio and
+up to the mac80211 call. The shipping pair and its source lock are unchanged.
+
 ## Predecessor: tx6p5
 
 **r38728-merged-3e2654d3e6-tx6p5**, Linux **6.18.64**, mt76 **r7**.

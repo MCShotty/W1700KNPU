@@ -1,0 +1,167 @@
+{
+  "admission": 0,
+  "code": "c5ecd5244a7825b8058baa2c0054604440ec96f41ab94e06329871742f1596e0",
+  "compared_fields": {
+    "fixture_denial": "f73568286f7636acad16bd712f7cb74b39217ce96541c4d65b6a420477667e2f",
+    "parked": "3c1425b38d52d1967a20a1ce4abe58b11af7d5260e368e378cbbc12574a967e8",
+    "setup": "fa410537d88c5f4eda9d924d70bc9fc5834a36c507ac96d8bcf647ba22206ad5",
+    "strict_denials": "4a4447c9f1164afb2fb9b87789e001416eefbe7f22ecb7c765cf093114da9109",
+    "version_before_discover": "9c06e38a4fb750f4acd032fb59d7cb6d637fd8ef141a6cfcef7cdda68d495091",
+    "workers": "e527823fc432d809343c0da50b7031f0353840982fddcf74f1d6aa6937bd8d08"
+  },
+  "experimental": true,
+  "parent_reset_receipt": "08eb10bc64deba93e983e1f883a4b4315a7c74ffc707de254ef5f83ccba897a5",
+  "parked": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "physical": false,
+  "post_load_elf_injection": false,
+  "pre_discovery_version": 1111,
+  "published_data": "0c15212398d2e4605364956a9e6472de9867c1067a9f350ec8117e79b4ac9658",
+  "raw_data": "a12d3169a3387dee709cbdcffcd4cbc4db7829b4684d9f7857ec7feb9c58d56a",
+  "setup_exchanges": 6,
+  "source_lock_for_parent_only": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "strict_denials": 3,
+  "synthetic_plan_or_identity": false,
+  "workers": [
+    {
+      "entry_from_early_wait": false,
+      "hart": 1,
+      "native_entry_sites_observed": [
+        "0x84000000",
+        "0x84000104",
+        "0x84000190",
+        "0x8400326a",
+        "0x840032e2",
+        "0x84004348",
+        "0x8400cdc6",
+        "0x8400e3f4"
+      ],
+      "parked": 1,
+      "pc": "0x840400b2",
+      "sp": "0x84025cc0",
+      "startup_site": "0x8400ce1c"
+    },
+    {
+      "entry_from_early_wait": false,
+      "hart": 2,
+      "native_entry_sites_observed": [
+        "0x84000000",
+        "0x84000104",
+        "0x840001a0",
+        "0x84003106",
+        "0x84003200",
+        "0x84003254",
+        "0x8400326a",
+        "0x840032e2",
+        "0x84004348",
+        "0x8400ec48",
+        "0x8400ee0a"
+      ],
+      "parked": 1,
+      "pc": "0x840400b2",
+      "sp": "0x84029cf0",
+      "startup_site": "0x8400ec7e"
+    },
+    {
+      "entry_from_early_wait": false,
+      "hart": 3,
+      "native_entry_sites_observed": [
+        "0x84000000",
+        "0x84000104",
+        "0x840001c0",
+        "0x840009bc",
+        "0x8400326a",
+        "0x840032e2",
+        "0x84004348",
+        "0x8400e3fc",
+        "0x840103aa"
+      ],
+      "parked": 1,
+      "pc": "0x840400b2",
+      "sp": "0x8402dcd0",
+      "startup_site": "0x8400e440"
+    },
+    {
+      "entry_from_early_wait": false,
+      "hart": 4,
+      "native_entry_sites_observed": [
+        "0x84000000",
+        "0x84000104",
+        "0x84000a82",
+        "0x8400326a",
+        "0x840032e2",
+        "0x84004348",
+        "0x8400d0ae",
+        "0x8400e7f0"
+      ],
+      "parked": 1,
+      "pc": "0x840400b2",
+      "sp": "0x84031d10",
+      "startup_site": "0x8400d0ea"
+    },
+    {
+      "entry_from_early_wait": false,
+      "hart": 5,
+      "native_entry_sites_observed": [
+        "0x84000000",
+        "0x84000104",
+        "0x84000aa6",
+        "0x8400326a",
+        "0x840032e2",
+        "0x84004348",
+        "0x8400cb0e",
+        "0x8400e7f8"
+      ],
+      "parked": 1,
+      "pc": "0x840400b2",
+      "sp": "0x84035d20",
+      "startup_site": "0x8400cb3e"
+    },
+    {
+      "entry_from_early_wait": false,
+      "hart": 6,
+      "native_entry_sites_observed": [
+        "0x84000000",
+        "0x84000104",
+        "0x84000aca",
+        "0x8400326a",
+        "0x840032e2",
+        "0x84004348",
+        "0x8400cd1a",
+        "0x8400e800"
+      ],
+      "parked": 1,
+      "pc": "0x840400b2",
+      "sp": "0x84039d10",
+      "startup_site": "0x8400cd3e"
+    },
+    {
+      "entry_from_early_wait": false,
+      "hart": 7,
+      "native_entry_sites_observed": [
+        "0x84000000",
+        "0x84000104",
+        "0x84000aee",
+        "0x84003106",
+        "0x84003200",
+        "0x84003254",
+        "0x8400326a",
+        "0x840032e2",
+        "0x84004348",
+        "0x8400e808"
+      ],
+      "parked": 1,
+      "pc": "0x840400b2",
+      "sp": "0x8403dd40",
+      "startup_site": "0x84000b24"
+    }
+  ]
+}

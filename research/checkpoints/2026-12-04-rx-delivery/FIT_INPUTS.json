@@ -1,0 +1,21 @@
+{
+  "candidate_packaged": false,
+  "checked_default_build_directory": ".build/openwrt-ubi2-20261204-3e26-tx7",
+  "core_archive": "67715c24dde7d379bf8f3b2e4ac52bac50b832c0be1661339c61c6aef2c5ee6f",
+  "extracted": {
+    "en7581_MT7996_npu_data.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+    "en7581_MT7996_npu_rv32.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "w1700k-npu-pair.json": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54"
+  },
+  "full_fit_verified": false,
+  "installed_core": "3328ae5db0d5bef32f2ffb71caf0f3bc0e7f91067b99c393c65e982bbfded93a",
+  "linked_core": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+  "linked_radio": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+  "package": "34c3288f0b14b634f4b288221eec197b302ab4adba6212f348fc43afc5a26c49",
+  "physical": false,
+  "prior_world_failure": "620f095beecc0b7e0a60d34f859a64a327169db19d78f345579e24ed2f684e15",
+  "radio_archive_from_prior_reproducible_receipt": "672a3da66278216c795013104944824ec3805aa4e8b224c9db635ecd3b060b5a",
+  "radio_reopened_as_archive": false,
+  "repeated_firmware_archive": "34c3288f0b14b634f4b288221eec197b302ab4adba6212f348fc43afc5a26c49",
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105"
+}

@@ -1,5 +1,16 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-04 - Full RX Caller Through mac80211 Handoff
+
+TX7/mt76 r7 remains selected. The [scheduler and RX delivery report](../research/checkpoints/2026-12-04-rx-delivery/REPORT.md)
+qualifies a separate 308-byte source implementation through the checked
+Linux loader and eight-hart parked reset. Both RV images agree across 4,100
+ring cases, eight distinct-ABI cases and both secondary staging call sites.
+Actual translated RX data reached the selected driver's mac80211 call
+boundary; a bare Ethernet buffer was TXS, not normal data. The primary
+and staging FIFOs differ on congestion. No physical IRQ, TXFREE/drain,
+device READY, complete FIT, or real client is established.
+
 ## 2026-12-04 - Full r7 Owner On The TX7 Pair
 
 Same selection and source lock. The [joint cold run](../research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)

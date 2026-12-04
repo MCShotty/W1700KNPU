@@ -1,5 +1,23 @@
 # Remaining W1700K Work
 
+## After The RX Scheduler And Delivery Run
+
+Selected TX7 is unchanged. The [independent scheduler/loader checkpoint](../research/checkpoints/2026-12-04-rx-delivery/REPORT.md)
+now covers the three resolved RV32 caller sites, the matched experimental pair
+at eight-hart reset, and r7 handing intact translated Ethernet to mac80211.
+It distinguishes a retained primary RX0 source from an exhausted staging
+retry that returns its source without posting a packet.
+
+1. Trace unresolved register paths and ingress into the 128-entry staging
+   FIFO. Direct index writes, even repeated ones, do not prove IRQ assertion
+   or packet delivery. The actual status-latch source is still unresolved.
+2. Qualify multi-descriptor Linux RX and independent per-generation DMA and
+   real TXFREE drains. Calling mac80211 with an skb is not client reception;
+   returning a firmware RX source ID releases no Linux TX token.
+3. Keep the board disconnected. Do not select the experimental scheduler,
+   force READY, recycle pending mappings, or count a package as a current
+   FIT. Restore build headroom before starting a full target build.
+
 ## After The TX7 Joint Run
 
 The [joint receipt and IRQ routing report](../research/checkpoints/2026-12-04-tx7-joint-irq/REPORT.md)
