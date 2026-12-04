@@ -1,0 +1,74 @@
+{
+  "01-pop-history": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "02-sem-port-audit": {
+    "skipped": 0,
+    "tests": 6
+  },
+  "03-pop-route": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "04-secondary-pop": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w19_secondary_pop": 150
+        },
+        "object_sha256": "9e6725d2d65413554d340db2ad09fc81bbee5ce5877692624927eca47b6c8ba4"
+      }
+    }
+  },
+  "05-buffer-init-diff": {
+    "skipped": 0,
+    "tests": 8
+  },
+  "06-return-reset-diff": {
+    "skipped": 0,
+    "tests": 5
+  },
+  "07-fallback-execution": {
+    "hosted": true,
+    "hosted_mode": "Python drove the compiled shared C reference",
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "fallback_4ff8_model": 456
+        },
+        "object_sha256": "c441028644501ff8cdd9cb2d4fe7fb486ed6eb4e41a2e611edd67bc68e5ddcc9"
+      }
+    },
+    "skipped": 0,
+    "tests": 7
+  },
+  "08-runtime-caller": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "09-qdma-stop-owner": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "10-lock-config": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w19_sem_configure_65be": 74
+        },
+        "object_sha256": "ebc9988e8ebc2f8aeb48a5d3d0cb155c49f45af761e01d34e5b309dd5aa38cde"
+      }
+    }
+  },
+  "11-copy-generation": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "12-reset-chronology": {
+    "skipped": 0,
+    "tests": 11
+  }
+}

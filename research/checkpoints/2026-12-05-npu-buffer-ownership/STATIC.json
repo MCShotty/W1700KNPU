@@ -1,0 +1,173 @@
+{
+  "boot": "079798a6a972da424c4a871cdc4e637edbd148fec433d42d1f8eaa81cacb78ca",
+  "ghidra": {
+    "w19_rx_id_pop_4c16": {
+      "assembly_sha256": "bc7989e438fc501caa366b31a77fd89ca2d2a9590504593cb5614882e111b888",
+      "bytes": 144,
+      "dossier": "ev_e517cf17791ef51dc3990275ca2fa01cf92b2b71d1eed183ec54eb1ce27f1436",
+      "pc": 2214948864,
+      "verified_instruction": "0x84057030: lw zero, 0x0, a0"
+    },
+    "w22_startup_pop_target": {
+      "assembly_sha256": "9a2c52cf9353cc80fecec7329834bf3238772047ce2d89bfacb3de2ffd2ab577",
+      "bytes": 4,
+      "dossier": "ev_8812af3edec7fc2b72522edd27975584d85c95934ab81954e058c69afadc3735",
+      "pc": 2214943730,
+      "verified_instruction": "0x84055bf2: lui s9, 0x84057"
+    }
+  },
+  "layout": {
+    "all_other_bytes_equal": true,
+    "allowed_code_spans": [
+      [
+        2214943730,
+        2214943734
+      ],
+      [
+        2214948864,
+        2214949008
+      ]
+    ],
+    "allowed_raw_data_span": [
+      25664,
+      25696
+    ],
+    "body_sha256": "c204ef9345e3593a2e0f1599274c2ca2213b23f71c4c6e3dce8e3decbce4fbf2",
+    "candidate_code_sha256": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54",
+    "candidate_data_sha256": "136cc1902a30ada20774778e4c531d61b9e9e6c33ab117f4ef15545da9232325",
+    "candidate_elf_sha256": "0fb3a4144f98008a981c4b6b31e4d3751a63494c0badb812c6e251983bfca85d",
+    "parent": {
+      "code_sha256": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e",
+      "data_sha256": "8544957cbfb079b4e904a2dcfe7344cdf7f99b9fee62f0e817751752bf21adce",
+      "elf_sha256": "6a511447a4e549637dd60d74647c7d9067020f0e723692ca7b5902b8aa2a7e4a",
+      "empty_page": [
+        2214948864,
+        2214952960
+      ],
+      "gate_call": 2214650746,
+      "gate_entry": 2214883328,
+      "raw_elf_sections": [
+        ".checked_base",
+        ".checked_slots",
+        ".cold_prefix",
+        ".cold_leaf",
+        ".rx_startup"
+      ],
+      "runtime_call": {
+        "continuation": 2214633080,
+        "pc": 2214633076,
+        "target": 2214611990
+      },
+      "runtime_caller": 2214632868,
+      "selected_manifest_sha256": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+      "startup": {
+        "call_form": "c.jalr s9",
+        "call_pc": 2214943794,
+        "call_width": 2,
+        "continuation": 2214943796,
+        "link_register": 1,
+        "s2": 2214612992,
+        "s2_definitions": [
+          2214943614
+        ],
+        "s2_uses": {
+          "general_getter": {
+            "addi_pc": 2214943618,
+            "call_pc": 2214943632,
+            "continuation": 2214943634,
+            "immediate": 512,
+            "target": 2214613504
+          },
+          "logging": {
+            "addi_pc": 2214943740,
+            "call_pc": 2214943880,
+            "continuation": 2214943882,
+            "immediate": -1804,
+            "target": 2214611188
+          }
+        },
+        "s9_immediate": -1002,
+        "s9_init_form": "addi",
+        "s9_init_pc": 2214943730,
+        "s9_restores": [
+          2214943964
+        ],
+        "target": 2214611990
+      }
+    },
+    "route_sha256": "7ff83a7821ff403e74c2b9caa8f06de1f9a5cc454b37e0425f37608cb478af86",
+    "startup": {
+      "call_form": "c.jalr s9",
+      "call_pc": 2214943794,
+      "call_width": 2,
+      "continuation": 2214943796,
+      "link_register": 1,
+      "s2": 2214612992,
+      "s2_definitions": [
+        2214943614
+      ],
+      "s2_uses": {
+        "general_getter": {
+          "addi_pc": 2214943618,
+          "call_pc": 2214943632,
+          "continuation": 2214943634,
+          "immediate": 512,
+          "target": 2214613504
+        },
+        "logging": {
+          "addi_pc": 2214943740,
+          "call_pc": 2214943880,
+          "continuation": 2214943882,
+          "immediate": -1804,
+          "target": 2214611188
+        }
+      },
+      "s9_immediate": 2214948864,
+      "s9_init_form": "lui",
+      "s9_init_pc": 2214943730,
+      "s9_restores": [
+        2214943964
+      ],
+      "target": 2214948864
+    }
+  },
+  "pair": "21c919a4d1e60e1b8762c670875f88db784d1f3ed41cad29a9942625385253ae",
+  "physical": false,
+  "reset": {
+    "closed_cpu_samples": 5,
+    "descriptor_effects": 8192,
+    "hardware_grant_observed": false,
+    "joint_instruction_trace": false,
+    "normalized_pop_sha256": "70ecf9bb93b688f5cc3aee1d3391b340b90f8d0a9bd4d170c26facb85d94a632",
+    "physical": false,
+    "pop_counts": {
+      "child": {
+        "call": 2048,
+        "entry": 2048,
+        "return": 2048
+      },
+      "parent": {
+        "call": 2048,
+        "entry": 2048,
+        "return": 2048
+      }
+    },
+    "production_selected": false,
+    "result": "published-w22-receipts-match",
+    "ring_publications": 2,
+    "status": {
+      "child": {
+        "architectural_values": [],
+        "discarded_reads": 2048
+      },
+      "parent": {
+        "architectural_values": [
+          65536
+        ],
+        "discarded_reads": 0
+      }
+    },
+    "synthetic": false,
+    "w20_view": "startup"
+  }
+}

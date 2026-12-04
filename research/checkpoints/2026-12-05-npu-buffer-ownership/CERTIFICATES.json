@@ -1,0 +1,872 @@
+{
+  "cases": {
+    "0-7:grant-0-7:empty:before-first-release": {
+      "certificate": "239c56391a6938b00ff9075aa43147ae0ac11c72c6a719b808cfcc67b295429f",
+      "complete": false,
+      "summary": "d3e95d8bfe7ac987f494e295c6b4e4b4d5c11ac7b9e41dd6417d822b4f97fe94",
+      "typed_events": 4
+    },
+    "0-7:grant-0-7:empty:both-pending": {
+      "certificate": "78c97f26fd8defd634f183cee87772935d2acf1450219b20c73a987ce95ae590",
+      "complete": false,
+      "summary": "1d2f843dac194dd706155dfcfa33b4b5ef849bd5afe9da852e391f05256665bb",
+      "typed_events": 2
+    },
+    "0-7:grant-0-7:empty:complete": {
+      "certificate": "a41b10b91fab0d1457af4cd6d4fd902b99e980cbb616cbaabe39f5e741f6811d",
+      "complete": true,
+      "summary": "c3c3169ea1d6ef4b5aeb87217ae2bc540a2de73250d3ee7c4d601daa2bb4e511",
+      "typed_events": 10
+    },
+    "0-7:grant-0-7:empty:first-read": {
+      "certificate": "af1b54d19ba4a38862ec05b7a851812e4e8eff751b5265289537398dc7f5a2d4",
+      "complete": false,
+      "summary": "d4be4244a40c709468c29f3c70cd1e67b0ad7af140efedab46363d075e8efc61",
+      "typed_events": 3
+    },
+    "0-7:grant-0-7:empty:first-returned": {
+      "certificate": "eebd4d73abbfdf557576e4e2e3b55173ab02e1bdb2d98a6c41441ac42eabd922",
+      "complete": false,
+      "summary": "939337310d63f086b8688b1215b4c897eb76039eefda37d3cb5982bf0a3223c2",
+      "typed_events": 6
+    },
+    "0-7:grant-0-7:empty:second-returns-first": {
+      "certificate": "7394174d09f0f5fe4e7123ffc423c33bc111792f86aef3794de2856dd59050d1",
+      "complete": true,
+      "summary": "156358876d9b0478313c163bb7d4715e76b79de2703b27eaed10d64311cc4604",
+      "typed_events": 10
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:before-first-release": {
+      "certificate": "050249761a258b83f36b10b96a3a2e101250911bf7ce5c5ce7c0d4d4abbd506e",
+      "complete": false,
+      "summary": "8e7c97649dfd31a3f1ce6b5cdb4ceab613469623c7fc4a8567db53eaea1cf10a",
+      "typed_events": 7
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:both-pending": {
+      "certificate": "73363ad1596f0fa73d42511ff1cf5063408dd66508a6ccfa118f1567b12046b2",
+      "complete": false,
+      "summary": "3143059ade82d216129538358efab4d6a3f3decff341f72694e381b7b3ef4ef4",
+      "typed_events": 2
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:complete": {
+      "certificate": "cd502432d179b26ef38cf6384d4fa8ab8fd21ac5178fb9c5e0028488a58848a3",
+      "complete": true,
+      "summary": "c29682c8af04915267b989b4f24edc7de83e4cc3c616a2ac9f6bb4daaddca674",
+      "typed_events": 13
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:first-read": {
+      "certificate": "38d5ff344dcbda082d9f35de4202cc0e0d1b4c7be4509ac276b09ae544a01781",
+      "complete": false,
+      "summary": "481264e6f5ab877434a866ee0e7144602e92a52a6c605c6a6d1ef59a4e108dad",
+      "typed_events": 3
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:first-returned": {
+      "certificate": "2bd1ce0f3f8dae96532ece1349b8a148fdcd409b1d04ee9877fda98878430754",
+      "complete": false,
+      "summary": "b46dcbae522c1aea2288dd9ee84521134e99e7604bb930d010026c361e2a94fd",
+      "typed_events": 9
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:second-returns-first": {
+      "certificate": "c43e0f7245cdee967b141c0558231789c39539ebf229e1dac50173f9071f081d",
+      "complete": true,
+      "summary": "65808ed4f69942bfa5089387e6007a92c6b875a79be0d3dcb03cb7a832e58fe0",
+      "typed_events": 13
+    },
+    "0-7:grant-0-7:one-then-empty:before-first-release": {
+      "certificate": "a31e1d759a936b07d88e39baf3cc569d37783fbb9aa3d9a6f2ef5f2cf5e28d67",
+      "complete": false,
+      "summary": "18c3561bc6dcd095c1d44b13cd08459a53313781b0137c3d38f72654f7513499",
+      "typed_events": 6
+    },
+    "0-7:grant-0-7:one-then-empty:both-pending": {
+      "certificate": "f90fc5b66acbfa04dc67b43e18a7ab11071e2332020590ac89c555ac5433fe66",
+      "complete": false,
+      "summary": "54da5ce10261535115e135257cba96fea06f5ab5afbead9ffa5c0a94135dadde",
+      "typed_events": 2
+    },
+    "0-7:grant-0-7:one-then-empty:complete": {
+      "certificate": "a90c2ebd4c1266f58ca5a7d87c33a59b72a714b43d3426a576ce7c1aef2da57f",
+      "complete": true,
+      "summary": "081f57939787a3a0c5f8948e2cc8815b1cf6958b0ab265707334be665131dabe",
+      "typed_events": 11
+    },
+    "0-7:grant-0-7:one-then-empty:first-read": {
+      "certificate": "766f92fbb4b7cf60a9f113c374a5d7910ce7b35b7f9c378d60a0fb3ec8108ab8",
+      "complete": false,
+      "summary": "383c69bc09eab8d9e060b12c86032f9363690303cf3a0476eb8c92f687e39bf6",
+      "typed_events": 3
+    },
+    "0-7:grant-0-7:one-then-empty:first-returned": {
+      "certificate": "7b4cee8691a60692f963f7ba5eaf3b864f26a14f21b5b14b20d51c95b7b2cc98",
+      "complete": false,
+      "summary": "b0af8774018fc62afa083a458637edb6c749c43e8d45b8703794d059212672cb",
+      "typed_events": 8
+    },
+    "0-7:grant-0-7:one-then-empty:second-returns-first": {
+      "certificate": "8f978ee3e41bd031e36824d7e8ad025b2c545d67ec160ae3cb6903af36a4ad63",
+      "complete": true,
+      "summary": "c3a8e48beab6e5b35af65382d4675a91b3513a791981c7ad775e5ea6f2d1ddba",
+      "typed_events": 11
+    },
+    "0-7:grant-0-7:signed-no-stats:before-first-release": {
+      "certificate": "c652668df6a27fee2cce471148f40672d41c8db31df8209708674f6561cf9932",
+      "complete": false,
+      "summary": "13794f33242b99e626498060131ebee6c2ae2a4183cd593e52ed94d3c3cf0cdc",
+      "typed_events": 6
+    },
+    "0-7:grant-0-7:signed-no-stats:both-pending": {
+      "certificate": "a49aec74c301d54f06759c8fa87855ac296b310bd3d2bb8b533905967623e35a",
+      "complete": false,
+      "summary": "d701b017516daf9e0d4681bb5df05506fce5c07f10f8c01aeffb76b76c2a437f",
+      "typed_events": 2
+    },
+    "0-7:grant-0-7:signed-no-stats:complete": {
+      "certificate": "095600ca67df57db3a3d984999288bb7a8d52effecae7a2c1781fc3f1983f0ae",
+      "complete": true,
+      "summary": "d0ea7df042020584ea2e31d4ba2562916ceec357d1bcbbbaf94c73891203a248",
+      "typed_events": 14
+    },
+    "0-7:grant-0-7:signed-no-stats:first-read": {
+      "certificate": "d80bd2e4210614c0df16bbf0cbfb63b97ab0304ecaaee3f3a5400169b44e8c84",
+      "complete": false,
+      "summary": "c6515b5d880d1933da429ada9d908ba20fe7f35495b46aabfba9b3996d4444f0",
+      "typed_events": 3
+    },
+    "0-7:grant-0-7:signed-no-stats:first-returned": {
+      "certificate": "11c4ee96923b2cb7425e6fc3b73dc2e2b6bdf5c36130f7b65d57b68c8bfa56b5",
+      "complete": false,
+      "summary": "a32fecb0cbcfc4b43c4e0b3d61f194c4505677538ed8b804945a80243b67bbce",
+      "typed_events": 8
+    },
+    "0-7:grant-0-7:signed-no-stats:second-returns-first": {
+      "certificate": "6cc6076c5b8457987b77fd32cbd6eaac667861009dd1889b05ca40349860cf22",
+      "complete": true,
+      "summary": "5576492d1bd177da9d6aadd89cc77f1289ad85b395c361f9074414a452fcfe62",
+      "typed_events": 14
+    },
+    "0-7:grant-0-7:two-ordinary:before-first-release": {
+      "certificate": "429b25bce02187e50414ac55a0c73d2f75427913a5007421ee589433f540e018",
+      "complete": false,
+      "summary": "8edf6ecaf55cec2d45bd25e2448aa0307b9dec6ab0c0425f6eb26df479346eff",
+      "typed_events": 7
+    },
+    "0-7:grant-0-7:two-ordinary:both-pending": {
+      "certificate": "217d8850d33f3aa9dd21f2f02bf411eab062853bca3e6324a2e3d62fa59c848f",
+      "complete": false,
+      "summary": "d3a36165147d4bd77acf19c23797581cdd3a0b4f32f12a1731f69b3a1b7b37b5",
+      "typed_events": 2
+    },
+    "0-7:grant-0-7:two-ordinary:complete": {
+      "certificate": "170fbaf6b32a6bea20213540f1ef324cd15f6b1b54e2979b7e63d9ed9e789f4d",
+      "complete": true,
+      "summary": "b5dcf99518a8b67973bd4a41b1f32b793a5c28eba2ff9eea9a95b07b64bcc7d4",
+      "typed_events": 16
+    },
+    "0-7:grant-0-7:two-ordinary:first-read": {
+      "certificate": "1ccc427c388e5320e13ce11a3ddf0ef80e7550f0f30047a7189581a7d351c317",
+      "complete": false,
+      "summary": "ec38ceffd9709575137b2c5c59f42929c1f57a3feb73b55057ed68970e08b0b9",
+      "typed_events": 3
+    },
+    "0-7:grant-0-7:two-ordinary:first-returned": {
+      "certificate": "50c6c18dedcd95ab9ea80dbf759831b76a8eef5aa398fa453c25cba4341786da",
+      "complete": false,
+      "summary": "7b2dbdf40a95e2ea8ee0b819ff29c8a50c64cf578b227941265a501049507854",
+      "typed_events": 9
+    },
+    "0-7:grant-0-7:two-ordinary:second-returns-first": {
+      "certificate": "d34fa1c2a67c32befe20ed5448090e8e6f1b93ec800723492b27496b8fbab374",
+      "complete": true,
+      "summary": "6b9aaa781d791b26d44e4c166cf7a69aacdf3582651742129544b971c792477b",
+      "typed_events": 16
+    },
+    "0-7:grant-0-7:wrap-around:before-first-release": {
+      "certificate": "08b257d760c9ff80fa80bbda278c3fa2ce959da6d5c0518c79a10a963df7257e",
+      "complete": false,
+      "summary": "8e7c97649dfd31a3f1ce6b5cdb4ceab613469623c7fc4a8567db53eaea1cf10a",
+      "typed_events": 7
+    },
+    "0-7:grant-0-7:wrap-around:both-pending": {
+      "certificate": "463b8cd54f41437168a87ff065f23a0fef9c2ca6433d5b5e6a59f95ea769c422",
+      "complete": false,
+      "summary": "3143059ade82d216129538358efab4d6a3f3decff341f72694e381b7b3ef4ef4",
+      "typed_events": 2
+    },
+    "0-7:grant-0-7:wrap-around:complete": {
+      "certificate": "69d01048b1887bdeefa1d679604844f90aa1f38e356de334ebd064da47cbf835",
+      "complete": true,
+      "summary": "df5a2d05ef3e01c6b343e26eb504a10b3c42d30aed1e3ea2a643908c2b3989f4",
+      "typed_events": 16
+    },
+    "0-7:grant-0-7:wrap-around:first-read": {
+      "certificate": "cdd007153caac2eadffa05650bdfe8d96761e9d1b86261d2dcae93bb9284eb0d",
+      "complete": false,
+      "summary": "481264e6f5ab877434a866ee0e7144602e92a52a6c605c6a6d1ef59a4e108dad",
+      "typed_events": 3
+    },
+    "0-7:grant-0-7:wrap-around:first-returned": {
+      "certificate": "0f901dc14f2f24b13510ca0508a437ee73b0993f296a766306b8028aa50a0b0a",
+      "complete": false,
+      "summary": "07033e43400281a5d87a54c160f939f802c1287bcea7a3739d96521e14e19a3d",
+      "typed_events": 9
+    },
+    "0-7:grant-0-7:wrap-around:second-returns-first": {
+      "certificate": "9c9e4e8b1647348a9dc66ed60a80a0c7ba796099c62af8ad72c80372da0e5bf2",
+      "complete": true,
+      "summary": "d195b102efd3baea658475f9c4b2d66054ae66c1f07b4fd7f4bf0cae4b5f4a27",
+      "typed_events": 16
+    },
+    "0-7:grant-7-0:empty:before-first-release": {
+      "certificate": "edf2a34919b4e5662ae9e884263d54e2ec28f48bee14dde0a7b763aade692fff",
+      "complete": false,
+      "summary": "29d3e90744dd9a7f4e194e52e3755b3ad1b20dbfde7a149f9ed6f2af05a08940",
+      "typed_events": 4
+    },
+    "0-7:grant-7-0:empty:both-pending": {
+      "certificate": "78c97f26fd8defd634f183cee87772935d2acf1450219b20c73a987ce95ae590",
+      "complete": false,
+      "summary": "1d2f843dac194dd706155dfcfa33b4b5ef849bd5afe9da852e391f05256665bb",
+      "typed_events": 2
+    },
+    "0-7:grant-7-0:empty:complete": {
+      "certificate": "f7994fc66f16357430c266e0fa21a56be7d35dc8c74e06027dc49f93cbea12f8",
+      "complete": true,
+      "summary": "8b29992d2449c3b314ba45794eb9cec7a45227eccc65a7261f5014c2ad5b7378",
+      "typed_events": 10
+    },
+    "0-7:grant-7-0:empty:first-read": {
+      "certificate": "fb7961388ce2d429ba188ee42686bb07b7d79c7f0e2e13c03991abe74dbd6911",
+      "complete": false,
+      "summary": "257f500d1893b45903d63569faf84c8498efbf838764ea7b4c5bbcdbd3b0ee96",
+      "typed_events": 3
+    },
+    "0-7:grant-7-0:empty:first-returned": {
+      "certificate": "4fc0237ae7d2123e80d30649d5f2467c0cf53e673501149845927a829152bc06",
+      "complete": false,
+      "summary": "4b86c511af737e22a7e7690fcbcdff3a1f76c2da30801d6502ef5b8c78316dc5",
+      "typed_events": 6
+    },
+    "0-7:grant-7-0:empty:second-returns-first": {
+      "certificate": "f0cb0a11cc027cf812d32272169de61f9995d16f8744a4eb8f8cf303db843b14",
+      "complete": true,
+      "summary": "f315dcf4e08df2f7169c7ba63ec4e62db0c0acc1028e85827b8c94d5ae3d8dd6",
+      "typed_events": 10
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:before-first-release": {
+      "certificate": "20e87332b60c793e7b2d7fd8de9b6294e873a70b3823cd0e6a0e3e9034616758",
+      "complete": false,
+      "summary": "37656791df1060b6244d5089cdfaa4b2cbfa49bfc8377996cd8753d83884963a",
+      "typed_events": 7
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:both-pending": {
+      "certificate": "73363ad1596f0fa73d42511ff1cf5063408dd66508a6ccfa118f1567b12046b2",
+      "complete": false,
+      "summary": "3143059ade82d216129538358efab4d6a3f3decff341f72694e381b7b3ef4ef4",
+      "typed_events": 2
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:complete": {
+      "certificate": "7bb577c2af1e74351c9caadae9c32e234c3c20a9102ee8b5e114a080137c65d2",
+      "complete": true,
+      "summary": "c04eea38c61b2231ae3cc81690358905558e85eadfa65f01a20a8930e863237b",
+      "typed_events": 13
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:first-read": {
+      "certificate": "2a07a0d8fc21627dfad64ce5815f84b975325eb97c1a3b766559214a917394b7",
+      "complete": false,
+      "summary": "94cbf2eb4b3f77a6942c46d34bd0911a92343c41e33b48b8312eb7e5b80ea66f",
+      "typed_events": 3
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:first-returned": {
+      "certificate": "5ccd157dde08435290d9cc84a68a62fc3226250780620fad3f93bfd56efaaadc",
+      "complete": false,
+      "summary": "f079bf0be275db9f458b53fa800a53e87df6b5e7a131681fc7ae82b8203af562",
+      "typed_events": 9
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:second-returns-first": {
+      "certificate": "896fe4c3589180334337eb9aad42b06a53eb529e86f37d4194e18ecc93472728",
+      "complete": true,
+      "summary": "91556a154c7caa6078d6506d625e7bacceb6ab82a0af81ef42ff17d2d332a79a",
+      "typed_events": 13
+    },
+    "0-7:grant-7-0:one-then-empty:before-first-release": {
+      "certificate": "e635c8cef7a0f2b998503a456668dc8a0c377a517fa0c9df2e5a904f366101cf",
+      "complete": false,
+      "summary": "76d9549287aec595b544d09d135d1e0d43bfc91d2e8f4e787b527e74d3b257d8",
+      "typed_events": 6
+    },
+    "0-7:grant-7-0:one-then-empty:both-pending": {
+      "certificate": "f90fc5b66acbfa04dc67b43e18a7ab11071e2332020590ac89c555ac5433fe66",
+      "complete": false,
+      "summary": "54da5ce10261535115e135257cba96fea06f5ab5afbead9ffa5c0a94135dadde",
+      "typed_events": 2
+    },
+    "0-7:grant-7-0:one-then-empty:complete": {
+      "certificate": "d87c643cde9f0a7ce120903da59d950eec6769a1f1890c26e977e4391ffe2cac",
+      "complete": true,
+      "summary": "d81d0bfa65d9a3ce1d19916b50d3fb326103c6afc51d15ac00fbb5886490a6f9",
+      "typed_events": 11
+    },
+    "0-7:grant-7-0:one-then-empty:first-read": {
+      "certificate": "0b79fba7a8bef4a77bde1b6e570663e39c03f0ff7d464cc38685830920c88964",
+      "complete": false,
+      "summary": "87501f8fc696d88069b96c85f69df61e1c353081805513777faecae4587fc555",
+      "typed_events": 3
+    },
+    "0-7:grant-7-0:one-then-empty:first-returned": {
+      "certificate": "6de8ef2d0a27b688602985ebbcad199aef516f29760e9f27af2d5b2ff2ed66e8",
+      "complete": false,
+      "summary": "385d9ad477aa871b9c705b8f9058332c6151f859435acca1c005d484c0fcde70",
+      "typed_events": 8
+    },
+    "0-7:grant-7-0:one-then-empty:second-returns-first": {
+      "certificate": "efadbb2f6ba2a4fb36772ab6ef9bb0729731f9239697d1d23322cc9cee71fc9a",
+      "complete": true,
+      "summary": "6a857031bc70f9bf44bc3b95dd76d81385b0f892782e627d318f85967d9027c1",
+      "typed_events": 11
+    },
+    "0-7:grant-7-0:signed-no-stats:before-first-release": {
+      "certificate": "636a35b0230d8f300a2b2f5df7e72517993ac7cf3f618e9952b7831594346ebb",
+      "complete": false,
+      "summary": "d7907aa5bb941702248044f8a31e0689ba5d272914fa31aeeb5ee23b79975faa",
+      "typed_events": 6
+    },
+    "0-7:grant-7-0:signed-no-stats:both-pending": {
+      "certificate": "a49aec74c301d54f06759c8fa87855ac296b310bd3d2bb8b533905967623e35a",
+      "complete": false,
+      "summary": "d701b017516daf9e0d4681bb5df05506fce5c07f10f8c01aeffb76b76c2a437f",
+      "typed_events": 2
+    },
+    "0-7:grant-7-0:signed-no-stats:complete": {
+      "certificate": "9cfce8b1e3bd43916c542046b0747ae6c8244b17c03ef73c28246b30e8d3729c",
+      "complete": true,
+      "summary": "f75df7aec0ccca52915b0f7ca32aa94f50017e48d837d92d710f1c57ae62c516",
+      "typed_events": 14
+    },
+    "0-7:grant-7-0:signed-no-stats:first-read": {
+      "certificate": "a7b3bd123277c68c5f15e987e030a7f2c4347e0563af445239f4194930ed283c",
+      "complete": false,
+      "summary": "98b908fc4641e51d6e7f0da3972c8b860b6000b7f32f3f4ee4fc7def7d947350",
+      "typed_events": 3
+    },
+    "0-7:grant-7-0:signed-no-stats:first-returned": {
+      "certificate": "c07e402c0d641cf46d7c7f0b52c279d71adbb00ad2f3aee7b5c34d035d569eb9",
+      "complete": false,
+      "summary": "094ca24bd5f177387719b7a14e90950be095b360c40a719bb39a3f1cd25e7dc9",
+      "typed_events": 8
+    },
+    "0-7:grant-7-0:signed-no-stats:second-returns-first": {
+      "certificate": "020344531a8d7bf436bc1d34596621a1a433eb68660889b773cd5c467e75a098",
+      "complete": true,
+      "summary": "22609946df979205781acb91ca264dc7b32e65837bed5422498dfcdd33d3ed58",
+      "typed_events": 14
+    },
+    "0-7:grant-7-0:two-ordinary:before-first-release": {
+      "certificate": "d1e7673d8ed03c8ab09ec7815c3a81fe4ec7f991b02aa3a4f1cef8e34f2581cf",
+      "complete": false,
+      "summary": "c8cf7d6b06eb23fc31f9446b3f43fb6c37bb7a065ca56d998861bc0b28e3276f",
+      "typed_events": 7
+    },
+    "0-7:grant-7-0:two-ordinary:both-pending": {
+      "certificate": "217d8850d33f3aa9dd21f2f02bf411eab062853bca3e6324a2e3d62fa59c848f",
+      "complete": false,
+      "summary": "d3a36165147d4bd77acf19c23797581cdd3a0b4f32f12a1731f69b3a1b7b37b5",
+      "typed_events": 2
+    },
+    "0-7:grant-7-0:two-ordinary:complete": {
+      "certificate": "0557f24c2023f5ca10dc7a36d01edb47826f21565837817109c0e7870d82aa25",
+      "complete": true,
+      "summary": "771c2fab9ba68739c976d82c17c8818e4acee649e433de21512540e6e20b88d4",
+      "typed_events": 16
+    },
+    "0-7:grant-7-0:two-ordinary:first-read": {
+      "certificate": "6e90f6cf4d356cd7c104d26d76b3a6620fd6e5fde7d7eb3f686df0172e334401",
+      "complete": false,
+      "summary": "4d5fdb9231fa86a2af463cee3d6366bb4a08a0a85a28259c55003402534c06d5",
+      "typed_events": 3
+    },
+    "0-7:grant-7-0:two-ordinary:first-returned": {
+      "certificate": "2776c7b1f4cbc71240ae0e03231d58177410aff9751bb595dd697395f75e0bc1",
+      "complete": false,
+      "summary": "8df337c78033ab8c212a1b2cb4b65cc09b3769a3f6af2b4e176292f225e4f7db",
+      "typed_events": 9
+    },
+    "0-7:grant-7-0:two-ordinary:second-returns-first": {
+      "certificate": "3243be42504f45eaf8a6667df43d88c6084708f6f38c30fcf57dc6cae9962026",
+      "complete": true,
+      "summary": "504610a0c75c75bf08b94a97437eec938e0a8b9f1af6723b9fccc52e1e49665b",
+      "typed_events": 16
+    },
+    "0-7:grant-7-0:wrap-around:before-first-release": {
+      "certificate": "452fb3706165b0d370ec6ea4412e94b80d43b317a0704aed31b1a362b72236a5",
+      "complete": false,
+      "summary": "37656791df1060b6244d5089cdfaa4b2cbfa49bfc8377996cd8753d83884963a",
+      "typed_events": 7
+    },
+    "0-7:grant-7-0:wrap-around:both-pending": {
+      "certificate": "463b8cd54f41437168a87ff065f23a0fef9c2ca6433d5b5e6a59f95ea769c422",
+      "complete": false,
+      "summary": "3143059ade82d216129538358efab4d6a3f3decff341f72694e381b7b3ef4ef4",
+      "typed_events": 2
+    },
+    "0-7:grant-7-0:wrap-around:complete": {
+      "certificate": "c67682c10e1bf96cadbbe9283d4e58306c62f2076aa65781da82526bb2efaf12",
+      "complete": true,
+      "summary": "c4cec35ac7872bd02b8ceff0be9a304f10ffe02daa78cea86683958d21ec4757",
+      "typed_events": 16
+    },
+    "0-7:grant-7-0:wrap-around:first-read": {
+      "certificate": "50c2b230ec7141a88bd7ba768f03816c4f5be917daf5e1cba8706e6056f3a5f9",
+      "complete": false,
+      "summary": "94cbf2eb4b3f77a6942c46d34bd0911a92343c41e33b48b8312eb7e5b80ea66f",
+      "typed_events": 3
+    },
+    "0-7:grant-7-0:wrap-around:first-returned": {
+      "certificate": "71bdf3c01c8b1b513c5897b38826dae3faaa92a4487d0391f35193448e38c6bf",
+      "complete": false,
+      "summary": "2f62e3cde3285a2b5913a2477019352f08045542546a6cc26ef8f7c327b26427",
+      "typed_events": 9
+    },
+    "0-7:grant-7-0:wrap-around:second-returns-first": {
+      "certificate": "0b8efec05d261f7db801a66ecdab7ec550a95f2fa1fe9647723c647048b06106",
+      "complete": true,
+      "summary": "2a86d91ae250049dde12d712df8d6cfa99fac08f0fc1a1f47dbd5a2b0dc438ea",
+      "typed_events": 16
+    },
+    "3-7:grant-3-7:empty:before-first-release": {
+      "certificate": "2a2ff51a2e0b6b4b415a9b0323bbfacb030097e916cb13edf2db6bed056c3710",
+      "complete": false,
+      "summary": "1f87168691fbb1ec3e3beb5213a1619e9e3bb609cca54be993a22de1295c2b40",
+      "typed_events": 4
+    },
+    "3-7:grant-3-7:empty:both-pending": {
+      "certificate": "84f02dae16521d9bb94d4ce895f5e605d52b5faed08964d0c82f1180735a348d",
+      "complete": false,
+      "summary": "62530226fed227c33bbe7a31261a3603cfb3dd6fbed85ba17a8a8aa435e8112c",
+      "typed_events": 2
+    },
+    "3-7:grant-3-7:empty:complete": {
+      "certificate": "f279b88a00224f769189fafc4568f4f68ada18b9c06ba3217a882b5ef0a151bf",
+      "complete": true,
+      "summary": "e5e415f869edbb881b3ec669c163313d0e555ea7ab9458bffaca542bc1e823c9",
+      "typed_events": 10
+    },
+    "3-7:grant-3-7:empty:first-read": {
+      "certificate": "67662ceffc25cc762f0173b304c6b085f5b6eb0ced983b1dc594a262be83d67c",
+      "complete": false,
+      "summary": "fb464c00def8ac52084ad549ae58f660c0051e13c918561ea71db08fa2303f5b",
+      "typed_events": 3
+    },
+    "3-7:grant-3-7:empty:first-returned": {
+      "certificate": "5cd7a200759139bfef8383396a7e86a301649684287d1fd3c0c8745be26d5f4d",
+      "complete": false,
+      "summary": "4f11b9859f879436787dbfc1effb29d67afb2604356c16d1018f55f574854ed5",
+      "typed_events": 6
+    },
+    "3-7:grant-3-7:empty:second-returns-first": {
+      "certificate": "ade631842850b8787318c49cf516e4b418053f14b50a28b416d9cd856cd8afa1",
+      "complete": true,
+      "summary": "1afd9d7b9d5644db093ef09726aecb13f9486e088e392d2900795ca1609a3ce3",
+      "typed_events": 10
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:before-first-release": {
+      "certificate": "2688628baa607238bfd91c34238e855bb995c301310cc4d792c5bbed8efad659",
+      "complete": false,
+      "summary": "a5d9a1195a361926f8f6f11803dad5622782336b863adf6e62fc9846ea17a48c",
+      "typed_events": 7
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:both-pending": {
+      "certificate": "1fb0b3046a8d8cb5ff0791a32a33001d7410ee3acff68ce81ec3dc279b9c567e",
+      "complete": false,
+      "summary": "9d3c346ec29ea225fc2f5989cb9bbc490d8c435708b6a2ceb7f0eec7bbbd1918",
+      "typed_events": 2
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:complete": {
+      "certificate": "9e692dde73deee0921470bdd9edd6c8999db41319e624a36f655286eeee1318a",
+      "complete": true,
+      "summary": "c98edb25f966d323fe09f99a1cd56a5f0f590034a1360460dc2a0e664b6f990e",
+      "typed_events": 13
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:first-read": {
+      "certificate": "b347258c0de11eb3eabd9776e1502c565b249421a13919ee99b5be0b902428c1",
+      "complete": false,
+      "summary": "89f171a8606a6a1417719f2ad8fcb76f7a7857163b402804e64ba3f975db0c49",
+      "typed_events": 3
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:first-returned": {
+      "certificate": "a4b999756124b50610d011f1a6576f735c7e54543edc2bf58dd3be5cd6247813",
+      "complete": false,
+      "summary": "2d2609d0120953ace571d3711d7e1154522aa02a0e838cee8476ef00a3a44262",
+      "typed_events": 9
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:second-returns-first": {
+      "certificate": "7a2219dee42cfb3b42525e39eb0ff4f961374016ca7121e85f294dfa7eef66e2",
+      "complete": true,
+      "summary": "98d20e03f5c0e3b1c9a3f33aaf64a63c20273223da2cb066e117bcd98311da13",
+      "typed_events": 13
+    },
+    "3-7:grant-3-7:one-then-empty:before-first-release": {
+      "certificate": "048d369f804fd133f8ab071f4c3366d687a3038efb777ef6a03b324b4c26581e",
+      "complete": false,
+      "summary": "21a485dcad1dcec9c49be528ad5cc350880c12a2c10ef64ed769ae5d5ebb4806",
+      "typed_events": 6
+    },
+    "3-7:grant-3-7:one-then-empty:both-pending": {
+      "certificate": "d6ae1096d5a96825cd29f9a41332ee732fcb5cedb0b633ddd76fb2930517e8f1",
+      "complete": false,
+      "summary": "335de6361dae99a1ad27d844114b75181829e811f3b15032f67e4e9f67ef0db5",
+      "typed_events": 2
+    },
+    "3-7:grant-3-7:one-then-empty:complete": {
+      "certificate": "31cc44e9606f169b570a67138a994e3eac195475a4ef2e83e0b629b5ce7118fc",
+      "complete": true,
+      "summary": "0899be2591355b15282ff3ae8dc8796703db57c9b057a3b64a6d50c8e6db41dc",
+      "typed_events": 11
+    },
+    "3-7:grant-3-7:one-then-empty:first-read": {
+      "certificate": "90484d95c4903ae5c4952945a75bbe0b5b67a589692732236294d0e6a020656b",
+      "complete": false,
+      "summary": "80c5fd80d2c3214f08013663af21f2be0c0a2069c8411cce4a899c1e2566e0f6",
+      "typed_events": 3
+    },
+    "3-7:grant-3-7:one-then-empty:first-returned": {
+      "certificate": "2663d0e2afe0679a6f1c132f6e0d2b76148005521beb92c73e1c1bd2aadc0909",
+      "complete": false,
+      "summary": "00bf34a5a95caa52b15b15f9c92b1e5a620707e2195f562b336d6e55d551e1cf",
+      "typed_events": 8
+    },
+    "3-7:grant-3-7:one-then-empty:second-returns-first": {
+      "certificate": "1258599b9fc435f7bd160cab3e330f50039a018638084339587211fc5b7a9c8c",
+      "complete": true,
+      "summary": "c6f112e6dae55d55ebf4debfa7d7aa0997137d709c9c7dd715e6b7430ad3ddaf",
+      "typed_events": 11
+    },
+    "3-7:grant-3-7:signed-no-stats:before-first-release": {
+      "certificate": "5e82fdb08a4fcd8a0399a9d0829c5472233c0d67cdd37439e5eaf56800e16666",
+      "complete": false,
+      "summary": "9be7421269cbde36098c8f94aadb94123fb658d184ea7c0e56e711bf22edbe2b",
+      "typed_events": 6
+    },
+    "3-7:grant-3-7:signed-no-stats:both-pending": {
+      "certificate": "f4f3cf4040cc1413773cc49aed15899e5011eb1aa8e8deb4e42ee7beca671e74",
+      "complete": false,
+      "summary": "f94b4ae67389d21dee741746b6af90cc61a613c5d8c135b71f3f4e044680e79b",
+      "typed_events": 2
+    },
+    "3-7:grant-3-7:signed-no-stats:complete": {
+      "certificate": "2caff9118471097c2d847c3357c811d50bc91fdf5b40db144a0f0b38b262e629",
+      "complete": true,
+      "summary": "c606491094379383b3f98af36b346d489d70575c60bbdb716f9a52caf8ac7238",
+      "typed_events": 14
+    },
+    "3-7:grant-3-7:signed-no-stats:first-read": {
+      "certificate": "29f07453101f6fb790003e0e47db98c87a582fd1f0e8586047f7a958405d153a",
+      "complete": false,
+      "summary": "a62216bd40a3b0cafe4cb0b41471f35d41887fe8bd954e810a6eac855bbc0175",
+      "typed_events": 3
+    },
+    "3-7:grant-3-7:signed-no-stats:first-returned": {
+      "certificate": "4d5ff79014b215dc9b1e1d55876d6ed11849697a261409a8a4fdf092dbecc65a",
+      "complete": false,
+      "summary": "06ef9e4f0fac37a52606d6f06162aa71a98b75b11d001e255bffd84a566f0517",
+      "typed_events": 8
+    },
+    "3-7:grant-3-7:signed-no-stats:second-returns-first": {
+      "certificate": "fc558339bbbd6cae83a1a9b44ad18d308ade3ad1cd62c49f33c3b972cab71881",
+      "complete": true,
+      "summary": "e15c58867f9a52b8e4164c34563f57f326521422c7186f8d7b558932f2b02193",
+      "typed_events": 14
+    },
+    "3-7:grant-3-7:two-ordinary:before-first-release": {
+      "certificate": "e1007754d77e97c972b852b35c60f2288218c441dac21d6c732766cabded2df4",
+      "complete": false,
+      "summary": "c15d286262a7ff1008c9abef82261c7af3fd41ae7c10f9fe89464f557e981a2c",
+      "typed_events": 7
+    },
+    "3-7:grant-3-7:two-ordinary:both-pending": {
+      "certificate": "63de5970ff2aae0be48656bc982ab1c5f38db14f2cc6a661b2e85837096a9682",
+      "complete": false,
+      "summary": "132a146929f44e4e4723bff9787c892d751f7b15f52d6bc0925e3b4eb019add9",
+      "typed_events": 2
+    },
+    "3-7:grant-3-7:two-ordinary:complete": {
+      "certificate": "3fea10a8eba9d2f658dfcedddd59dea46d1fe9f76fe21338bcbb4e0bf6a54747",
+      "complete": true,
+      "summary": "7e53076337e1ae4be49d232ae4889b27740726266bc4f7e83f87f5414be4b476",
+      "typed_events": 16
+    },
+    "3-7:grant-3-7:two-ordinary:first-read": {
+      "certificate": "00b14d8f4bdb31c570a6800eafd64b5a8ee2fd119505421874fd59d679d9979c",
+      "complete": false,
+      "summary": "eba306097616be8fbfc8c5fb33964fe12df4e10a325b087f39765ec78cd66383",
+      "typed_events": 3
+    },
+    "3-7:grant-3-7:two-ordinary:first-returned": {
+      "certificate": "294b6b288af41187bdaae7de599f9daf107967ebe2f6593b890386b6fe1c1bd1",
+      "complete": false,
+      "summary": "4b57681e97fc113d90e087ea2b65e187c2526c213bac4bcd0a49a9d678df2c53",
+      "typed_events": 9
+    },
+    "3-7:grant-3-7:two-ordinary:second-returns-first": {
+      "certificate": "89691010b82ac625951e9220ef1425e556ca89c06ed351a3397a54436803d4f8",
+      "complete": true,
+      "summary": "931608addd7fcc79fd29b47dec9d723386374fb54a4977f4cc348df7013553f4",
+      "typed_events": 16
+    },
+    "3-7:grant-3-7:wrap-around:before-first-release": {
+      "certificate": "98a3031c3b4603e5b2749183e6d200145fb84ef0abbe5aef1b603f0796e9d8f4",
+      "complete": false,
+      "summary": "a5d9a1195a361926f8f6f11803dad5622782336b863adf6e62fc9846ea17a48c",
+      "typed_events": 7
+    },
+    "3-7:grant-3-7:wrap-around:both-pending": {
+      "certificate": "f02324fa86a37a2f643ff3e1ed204332cd83f65d13b32f9995aa41e156ba01e0",
+      "complete": false,
+      "summary": "9d3c346ec29ea225fc2f5989cb9bbc490d8c435708b6a2ceb7f0eec7bbbd1918",
+      "typed_events": 2
+    },
+    "3-7:grant-3-7:wrap-around:complete": {
+      "certificate": "a8a992b852986267224d56d06b9c7f81a69a64c4e5d7678805d63e205d4b2d24",
+      "complete": true,
+      "summary": "8a8847ef0e74ea4611b24a3bda6e6e645a50b7383ed5568fb66191a9d7979603",
+      "typed_events": 16
+    },
+    "3-7:grant-3-7:wrap-around:first-read": {
+      "certificate": "687c73f9f32bfd8f1bedbda9c227b921d0f3988b9878249df45b052863afb1d3",
+      "complete": false,
+      "summary": "89f171a8606a6a1417719f2ad8fcb76f7a7857163b402804e64ba3f975db0c49",
+      "typed_events": 3
+    },
+    "3-7:grant-3-7:wrap-around:first-returned": {
+      "certificate": "765153bd3b75beda0c02dad9b677ab4def516a58ef089fc1b6c2121e37e0a9ab",
+      "complete": false,
+      "summary": "f547a6429da7cc8110b57b78fab0c39e11b8bfabe5beb0d52eb3790aed4269b2",
+      "typed_events": 9
+    },
+    "3-7:grant-3-7:wrap-around:second-returns-first": {
+      "certificate": "52a60e11c4610af2f1b9f534fdb6b4fa33af120991f00a455d11d13c10f53d70",
+      "complete": true,
+      "summary": "226526fffc1f8af958eb09be84557996127db35385464c3747118572ec3b34c4",
+      "typed_events": 16
+    },
+    "3-7:grant-7-3:empty:before-first-release": {
+      "certificate": "438280d22af3fbad587f4b4fa99d3e94343d6d2b9d02537068123be974f56794",
+      "complete": false,
+      "summary": "85f974d51842a3d682e1db65ff0c4408c40de5e0249db8a3d50fafcdb9b52a5a",
+      "typed_events": 4
+    },
+    "3-7:grant-7-3:empty:both-pending": {
+      "certificate": "84f02dae16521d9bb94d4ce895f5e605d52b5faed08964d0c82f1180735a348d",
+      "complete": false,
+      "summary": "62530226fed227c33bbe7a31261a3603cfb3dd6fbed85ba17a8a8aa435e8112c",
+      "typed_events": 2
+    },
+    "3-7:grant-7-3:empty:complete": {
+      "certificate": "a1534aa8407f8d5408c137203c8b861ba0d5f6d951734025ca77facb7d89eeb2",
+      "complete": true,
+      "summary": "0d9e8be2f674cd82fb9fa83c6f23c7bceb10c2c557e0732001b1c64679d3fba1",
+      "typed_events": 10
+    },
+    "3-7:grant-7-3:empty:first-read": {
+      "certificate": "625722abf6dc1bd1249767804efaa0c3ec6f30c36d9671f17ec91a210ce47ee7",
+      "complete": false,
+      "summary": "87cbfcc5779388b38a4654cd4575ec2ca73cad074e29006c4c0b0a2d50b4f9f1",
+      "typed_events": 3
+    },
+    "3-7:grant-7-3:empty:first-returned": {
+      "certificate": "1caa91d3109175457c16054babc4c436d83ec1669e11bd7ddf52334a8a36d59c",
+      "complete": false,
+      "summary": "caebb86d129a84a57d98591cf8a866306e824ca6f84a755906c0388147615e9f",
+      "typed_events": 6
+    },
+    "3-7:grant-7-3:empty:second-returns-first": {
+      "certificate": "9e2d1e0bc1d474af54767ce6240e36e8dacfe0ca22919bb20727c1ccebda2a28",
+      "complete": true,
+      "summary": "81bbe977958b389ffc6cdfb25a7a6bdfb4949eca705d6c920ed4ae3a330f5f81",
+      "typed_events": 10
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:before-first-release": {
+      "certificate": "d11cab8731bf208c252c83e55fc89412cdda8545cca0a0638a28a07ad8e85ab0",
+      "complete": false,
+      "summary": "324738ed747d704a6a6fa07a8f08840967fef6ce383bf916e549940e90da2786",
+      "typed_events": 7
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:both-pending": {
+      "certificate": "1fb0b3046a8d8cb5ff0791a32a33001d7410ee3acff68ce81ec3dc279b9c567e",
+      "complete": false,
+      "summary": "9d3c346ec29ea225fc2f5989cb9bbc490d8c435708b6a2ceb7f0eec7bbbd1918",
+      "typed_events": 2
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:complete": {
+      "certificate": "c5c96c07a4fe2f7253b779eff57aa65a0ab0538199c22c505fdee99d92c6844c",
+      "complete": true,
+      "summary": "08edde954ad450dca2c037c8b0210830b3b79ebedb0309d011322b46ddf412da",
+      "typed_events": 13
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:first-read": {
+      "certificate": "d5fae9453d158567143da7024e328f6c86a0982fa7c398cb8afe1bfe9d62ffed",
+      "complete": false,
+      "summary": "a77cb4be8d9deb50a08ef031ddf1bda7a032906157b7b7b5dfac3ee97e2c9871",
+      "typed_events": 3
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:first-returned": {
+      "certificate": "ec0e9ff87f04dcadf1e5afb74788b8ea20183927f43a3be422544b70d6928ff1",
+      "complete": false,
+      "summary": "c49becc10acf19102ae19fe43c458f1c79ddec14b14bcff977864dd2d33daf4e",
+      "typed_events": 9
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:second-returns-first": {
+      "certificate": "c21da191e347daa4f6f1f41c13377ca531a3b1de0a394652d4213e31fa5dd842",
+      "complete": true,
+      "summary": "4f451ca401042dcfb283ab9cd74b29dfb5363b0641ade54148d3f6bf53b8f1c6",
+      "typed_events": 13
+    },
+    "3-7:grant-7-3:one-then-empty:before-first-release": {
+      "certificate": "ae7903df1639e9c50e7fa0e424e9620f51658e1d178709fbb366a17a981a2029",
+      "complete": false,
+      "summary": "57a3d4d252ce4e69f105be3c63190e966b1a11b5f71e21adab63f73135b46ee2",
+      "typed_events": 6
+    },
+    "3-7:grant-7-3:one-then-empty:both-pending": {
+      "certificate": "d6ae1096d5a96825cd29f9a41332ee732fcb5cedb0b633ddd76fb2930517e8f1",
+      "complete": false,
+      "summary": "335de6361dae99a1ad27d844114b75181829e811f3b15032f67e4e9f67ef0db5",
+      "typed_events": 2
+    },
+    "3-7:grant-7-3:one-then-empty:complete": {
+      "certificate": "45da8c7667c143885a2b67b80303dc50918e5ea13496970c988e1ce0ac04d5d5",
+      "complete": true,
+      "summary": "5681580ce14f487f730d1fce8095293669d1b5bb3f6503a562931febb9c43780",
+      "typed_events": 11
+    },
+    "3-7:grant-7-3:one-then-empty:first-read": {
+      "certificate": "02a5d7d9f3ace8d1a24479f6e1e0ca42160ea4e9653b39509a4d63d45ce4a4f4",
+      "complete": false,
+      "summary": "43edceec8a33ca012c8eae828c084de8daa85159bada2dbbd9605290e1836231",
+      "typed_events": 3
+    },
+    "3-7:grant-7-3:one-then-empty:first-returned": {
+      "certificate": "a9a6bc56e0ce1da0deeb24f202e3da6560301470bc56b0707edffb700447bb65",
+      "complete": false,
+      "summary": "b0142ef7e26617467e468e114fc46e6ef53342e3e208dec9317c0558e0e8a40c",
+      "typed_events": 8
+    },
+    "3-7:grant-7-3:one-then-empty:second-returns-first": {
+      "certificate": "f9f628e3065f9b79c629b4c4716c843a083639dc90da29f0b7ff429f7a4e6f29",
+      "complete": true,
+      "summary": "8152cc529a25b91f437a00221a9f01464d3e5451319f281a3d67ddebdd8a74ed",
+      "typed_events": 11
+    },
+    "3-7:grant-7-3:signed-no-stats:before-first-release": {
+      "certificate": "5b096164582833e6ba73260fa420b3a64c63005c60c2283f14877701d243870e",
+      "complete": false,
+      "summary": "c881647294f15f7e7e61b07550b4332fec5683ae70567b9171ce53f5e35a6086",
+      "typed_events": 6
+    },
+    "3-7:grant-7-3:signed-no-stats:both-pending": {
+      "certificate": "f4f3cf4040cc1413773cc49aed15899e5011eb1aa8e8deb4e42ee7beca671e74",
+      "complete": false,
+      "summary": "f94b4ae67389d21dee741746b6af90cc61a613c5d8c135b71f3f4e044680e79b",
+      "typed_events": 2
+    },
+    "3-7:grant-7-3:signed-no-stats:complete": {
+      "certificate": "a3a6721fb6387ac30fda336c76abf83971101c9736003dff4f00b2dc58ee45ef",
+      "complete": true,
+      "summary": "21e2010c7f74dc5ad462afba8c4c1e2896ae07f972af087ad8a5619ca4904bbf",
+      "typed_events": 14
+    },
+    "3-7:grant-7-3:signed-no-stats:first-read": {
+      "certificate": "ba66394fa3ffa0dfef181c73d2a2211b3f42c78ff4f53ca19297235a756b3e60",
+      "complete": false,
+      "summary": "9ae65339d56a3e0aa08d8cec8a557c573c485b4d2a7e9b972bec2ed739892741",
+      "typed_events": 3
+    },
+    "3-7:grant-7-3:signed-no-stats:first-returned": {
+      "certificate": "44b26c7ddc3490620d6e377762ee56273316e62a5b566dfaa473ba9f825b6453",
+      "complete": false,
+      "summary": "1f991d66bb819eb176d4ba2c9d6c223078a0de25bbfcfddeb7aaddec69606075",
+      "typed_events": 8
+    },
+    "3-7:grant-7-3:signed-no-stats:second-returns-first": {
+      "certificate": "4d6b8fd5dff01114b60d57f31caf01170fa5d1dd586a1921665cd73235523f42",
+      "complete": true,
+      "summary": "8865e6af577bcb1ff648477394c5030cfccc8211d90f6b5ff120258f3ec9cea3",
+      "typed_events": 14
+    },
+    "3-7:grant-7-3:two-ordinary:before-first-release": {
+      "certificate": "8343af94823f09158768096e28961d214bfce2de526d53d14c861fbc61482c9c",
+      "complete": false,
+      "summary": "a3dd04c7fcd59e32837c027b78be1ee85525bac736480c79de3f7fad9f15bb6d",
+      "typed_events": 7
+    },
+    "3-7:grant-7-3:two-ordinary:both-pending": {
+      "certificate": "63de5970ff2aae0be48656bc982ab1c5f38db14f2cc6a661b2e85837096a9682",
+      "complete": false,
+      "summary": "132a146929f44e4e4723bff9787c892d751f7b15f52d6bc0925e3b4eb019add9",
+      "typed_events": 2
+    },
+    "3-7:grant-7-3:two-ordinary:complete": {
+      "certificate": "bf71578a6e0536af2a2087ae2d7c5829a9f12752694df251e7e0fb9efcdcbfdd",
+      "complete": true,
+      "summary": "d93d11b4e5a7dc4cf9d28951393814876d3988988162aa116b292416c3d53f05",
+      "typed_events": 16
+    },
+    "3-7:grant-7-3:two-ordinary:first-read": {
+      "certificate": "fb31aaaea41eb030dea98561025124a8a7aa202438a2515a60cfd5cb93894f40",
+      "complete": false,
+      "summary": "e3e684d63016e22874a9bc6e8587713d63c91f40a719c2f98605f13ff8e534a9",
+      "typed_events": 3
+    },
+    "3-7:grant-7-3:two-ordinary:first-returned": {
+      "certificate": "6d5a5669249f332be3b93bdfcf839d1735c6a5f942f672ffe7c57cfd2a43fe3b",
+      "complete": false,
+      "summary": "cb777811e997566624e34f8dc0da38f080726802f1188d1ec9f4219e6b664323",
+      "typed_events": 9
+    },
+    "3-7:grant-7-3:two-ordinary:second-returns-first": {
+      "certificate": "721b0865b1a73b3600c393d245ac6d1fc01a467e387c9ca32fa4f173482e34cb",
+      "complete": true,
+      "summary": "6c15bfbea7df63bcda06c4ee207aa48f1c3cda16be9b4ce87085e3877485f355",
+      "typed_events": 16
+    },
+    "3-7:grant-7-3:wrap-around:before-first-release": {
+      "certificate": "694252cffc48c4831bbfe4add48aedf0841060bce5722fa86702d8b0e72ce785",
+      "complete": false,
+      "summary": "324738ed747d704a6a6fa07a8f08840967fef6ce383bf916e549940e90da2786",
+      "typed_events": 7
+    },
+    "3-7:grant-7-3:wrap-around:both-pending": {
+      "certificate": "f02324fa86a37a2f643ff3e1ed204332cd83f65d13b32f9995aa41e156ba01e0",
+      "complete": false,
+      "summary": "9d3c346ec29ea225fc2f5989cb9bbc490d8c435708b6a2ceb7f0eec7bbbd1918",
+      "typed_events": 2
+    },
+    "3-7:grant-7-3:wrap-around:complete": {
+      "certificate": "03063c06c829d42d698bf87ad28c8ef845f977d64b5145979c5403488f88180a",
+      "complete": true,
+      "summary": "fbd6ba73d9584b2825bd8d7c2a87fc8118019bb85c10648c17e1cf5abd941570",
+      "typed_events": 16
+    },
+    "3-7:grant-7-3:wrap-around:first-read": {
+      "certificate": "e9690a86ddf85c30454f26edb3a1a29b6c1cfbd792560bcd573ba3624f11fefa",
+      "complete": false,
+      "summary": "a77cb4be8d9deb50a08ef031ddf1bda7a032906157b7b7b5dfac3ee97e2c9871",
+      "typed_events": 3
+    },
+    "3-7:grant-7-3:wrap-around:first-returned": {
+      "certificate": "e74def3eb7e9e197973d248b0735479d5c76f675883b822ee7ac8c3e175659bd",
+      "complete": false,
+      "summary": "2cb62e1f1ba8f3d7ac1ae8042696909639af27de7b2dd42395965197c3c99c10",
+      "typed_events": 9
+    },
+    "3-7:grant-7-3:wrap-around:second-returns-first": {
+      "certificate": "dd86d3769018afd4dd372ba05566c70a9feec993409d385a3da40b0f10291a89",
+      "complete": true,
+      "summary": "3c41749f579b02c170e32d7110ea77f263876426b4e177cbc95e499fbf3c074a",
+      "typed_events": 16
+    }
+  },
+  "physical": false,
+  "scope": "Typed read completions are tied to modeled exclusive grants, not physical acknowledgements.",
+  "shared": "ce591c217cdecc30182c2fb12fde2adac73615bf294236113b7962cdc39175ba",
+  "verifier": "3be7786893712544c0f00fc9a88c5d5b1ac3f2ef15589bac2a5438498e35b550"
+}

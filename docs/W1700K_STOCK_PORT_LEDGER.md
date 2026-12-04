@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Startup ID Pop, Two-Hart Ownership And Whole STOP
+
+The [new experimental pair](../research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) adds a 144-byte ordinary C ID pop at `0x84057000` and changes one startup target instruction. The earlier proposed page was occupied by the selected header component. The checked loader accepted the child twice and refused five bad pairs before copy or I/O. Both fresh reset owners matched 2,048 pop calls, 6,144 semaphore-port accesses and all 8,192 descriptor effects. The child retired all status reads into `x0`; no readback value is attributed to it. The separate runtime caller retained its original entry and return on both images.
+
+The [144 two-hart histories](../research/checkpoints/2026-12-05-npu-buffer-ownership/SHARED_POP.json) and independently checked certificates distinguish pending reads, a committed cursor before release, and return order from grant order. The arbiter is modeled. Six full directed caller schedules distinguish underlying ID consumption from descriptor issue. A [fresh full STOP callback](../research/checkpoints/2026-12-05-npu-buffer-ownership/STOP_BUS.json) observed 151 CPU data accesses, including eighteen outside named functions. The interrupt-controller write completed mailbox source 8, not a transfer. No generation-matched engine completion or TX reuse follows. Twelve direct workers qualified with 103 Python tests without skips and three hosted C/RV32 builds. Production lock `fcc181b2`, external DMA/TXFREE, real READY, full FIT, physical boot and client status remain unchanged.
+
+The [independent production rebuild](../research/checkpoints/2026-12-05-npu-buffer-ownership/PRODUCTION.json) matched the 23 component ELFs, CODE, DATA and manifest and passed the 25-group image matrix. The repository suite passed 607 tests.
+
 ## 2026-12-05 - RX Startup Caller Identity And STOP Ownership
 
 The [experimental firmware pair](../research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) integrates four RX startup C routines (696 new bytes) and two checked allocator callers (38 and 40 bytes of byte-identical in-place assembly). A genuine reset exposed why the loader-valid 808-byte draft was wrong: moving ID 1's caller changed the dispatcher decision. The corrected pair preserved the natural return addresses, passed two checked loads, and refused five bad pairs before copy or I/O. Fresh parent/child reset compared the full 256 KiB L2 result, 8,192 initialized IDs, 2,048 popped IDs, both ring publications and the closed eight-hart gate. Both selected RX fences survive; neither the firmware selection nor its source lock changed.

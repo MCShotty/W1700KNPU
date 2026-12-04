@@ -1,0 +1,16 @@
+{
+  "07-fallback-execution": {
+    "README.md": {
+      "integrated": "d55de69611775c9793a43ba51dada38801715fc43d88939f4d6fb915d6722421",
+      "submitted": "a4cdab0c39d27c7f778531c590094094086cb3bc36d94804dfbe15ddc055a766"
+    },
+    "catalog_diff.py": {
+      "integrated": "4b5dd2d9603a1269ab51543bf62ba3992d9e52d63d9b66e721c155e7e47fb86c",
+      "submitted": "7a2923a8d5f6c58744a7fd54d85abe24e63e5d3940530b02466f41400f6ec17e"
+    },
+    "test_catalog_diff.py": {
+      "integrated": "0c052c4dd6a0fff741cb67487efbe4a18341ba8fc661c4cb5d77e72efc4e6e26",
+      "submitted": "7e75b9ff133347ff5a9eef855b7caab475d50dcc164cfc40c0c1fcca0b325bfe"
+    }
+  }
+}

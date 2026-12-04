@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - RX Buffer Ownership
+
+The [experimental buffer pair](../research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) adds 144 RV32 bytes and replaces one startup target instruction; the other native RX service caller is unchanged. Both checked-loader resets matched 2,048 pop calls, all 8,192 descriptor effects and both publications. The child retires a real status load into `x0`: no numeric device value is inferred. Two-hart CPU histories match under explicitly modeled grants, not measured hardware arbitration.
+
+The whole selected STOP callback included 151 data accesses, including eighteen outside the named control functions. The external writes acknowledge the mailbox and complete IRQ source 8; they do not witness engine retirement. Production TX7, its source lock, physical bring-up, FIT and real-client status are unchanged.
+
 ## 2026-12-05 - Integrated RX Startup And Early STOP
 
 The [corrected experimental pair](../research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) adds 696 bytes of C-built RV32 and reconstructs 78 bytes of checked callers in place. On two fresh loader-published resets, parent and child matched 2,048 ordinary ID pops, 8,192 ordered descriptor events, both ring publications and the closed gate. An 808-byte draft passed the loader but fell back on ID 1; do not use it. Production TX7 and lock `fcc181b2` remain selected.

@@ -2,6 +2,8 @@
 
 ## Selected OpenWrt And TX7
 
+The [buffer ownership checkpoint](research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) now integrates the ordinary ID pop in the experimental startup caller only. The runtime service still calls the original. Keep the real caller links, the packet-header reservation at `0x84056000`, and pending TX ownership intact. The two-hart tests model when a blocked read is granted; IRQ completion value 9 is not a DMA retirement witness.
+
 Start at the [integrated RX startup pair](research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md)
 and [measured STOP path](research/checkpoints/2026-12-05-npu-ingress-workers/REPORT.md).
 Preserve the real allocation-caller links at `0x8400b932` and `0x8400bab8`: the relocated draft passed the loader but chose fallback.

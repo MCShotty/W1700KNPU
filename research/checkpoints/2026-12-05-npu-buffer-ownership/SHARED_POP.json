@@ -1,0 +1,3753 @@
+{
+  "cases": {
+    "0-7:grant-0-7:empty:before-first-release": {
+      "active": 0,
+      "cursor": 4,
+      "empty": 1,
+      "events": 14,
+      "memory": "b1a372a7521221d537e00f4c4ce63e12e87ec30ebfea51df14c5bec88fa17f79",
+      "ordered": "d03a96599b4f03c7be799f34e67e7f69351faaa37068b57d0de48945947102e6",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:empty:both-pending": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 6,
+      "memory": "a1cf539bc389e682e372b2eea8795512fe2a2c55752817cda698bc2002a15de6",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "580b5de0097702daf11c11c55b44f5d910ddd88be32288f2b44d41ad403f4384",
+      "ordered": "d2d97074ca024db908555d921a5def1a78db8a6c187912d0c857356ad4d34e16",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          0,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "0-7:grant-0-7:empty:first-read": {
+      "active": 0,
+      "cursor": 4,
+      "empty": 0,
+      "events": 8,
+      "memory": "a1cf539bc389e682e372b2eea8795512fe2a2c55752817cda698bc2002a15de6",
+      "ordered": "34213ac7e1ccb0593b04414c8421a6386263909fddd3f262d7dd79644eb6ba7a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 16,
+      "memory": "b1a372a7521221d537e00f4c4ce63e12e87ec30ebfea51df14c5bec88fa17f79",
+      "ordered": "ba903dc68dff07e73040cae9b4d953791f7f74c4917ce5c4d2ea4d72faf996be",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0
+      ],
+      "return_order": [
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "0-7:grant-0-7:empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "580b5de0097702daf11c11c55b44f5d910ddd88be32288f2b44d41ad403f4384",
+      "ordered": "feee2d8eb19044d99f49bd27296495f32ea9eca0692f8ea011b435cbadfe0873",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:before-first-release": {
+      "active": 0,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "d2fa08863fcdfd0f3c96ee135bdad24926ee39dedee913ccba5bf7e86aa30075",
+      "ordered": "0d2d7876703ccded8d8afa840ebc60b05ad8ad6bb7ed38c3d7a81cc84b4773c5",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "6d1e232bb4a9728e9b3d1cc779ebee1cc40b38e449ff7825798e7b068046ad50",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:complete": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "a897f420b9f5c1ce93db8d102e160cb3cb54e77b7916f174a74aa072a5a6b616",
+      "ordered": "69cb3189d63f43d46d988542d52e31464ebcc76f68b629663ca7c62919c1efba",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          0,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:first-read": {
+      "active": 0,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "6d1e232bb4a9728e9b3d1cc779ebee1cc40b38e449ff7825798e7b068046ad50",
+      "ordered": "34213ac7e1ccb0593b04414c8421a6386263909fddd3f262d7dd79644eb6ba7a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "d2fa08863fcdfd0f3c96ee135bdad24926ee39dedee913ccba5bf7e86aa30075",
+      "ordered": "e060ecd7b66a825f3d6b422666a019e92f5488b8a8b1c97a10a0fd196e25ff53",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0
+      ],
+      "return_order": [
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:occupied-ffff-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "a897f420b9f5c1ce93db8d102e160cb3cb54e77b7916f174a74aa072a5a6b616",
+      "ordered": "30c6133a905cb060fea94eac8c615d3713a06bc4a6852b9f96a23feba9c6c2b7",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:one-then-empty:before-first-release": {
+      "active": 0,
+      "cursor": 4,
+      "empty": 0,
+      "events": 17,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "ad94b7eecc903fa9c4a9db469e503b7cec0d3c42364533ee53d0e45cefe26213",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-0-7:one-then-empty:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "8319e4b95c7448d565531919aa4dcfdbe1c2c0c95ce19de8c6a15f7d6fc9095f",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:one-then-empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "0aebaafa1e760d3f2dde41de6244b18e8816266c8d3c98e4365e82dbdc908013",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          0,
+          113
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:one-then-empty:first-read": {
+      "active": 0,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "8319e4b95c7448d565531919aa4dcfdbe1c2c0c95ce19de8c6a15f7d6fc9095f",
+      "ordered": "34213ac7e1ccb0593b04414c8421a6386263909fddd3f262d7dd79644eb6ba7a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:one-then-empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "57e2ad174bc9f3e55b739d5ddb0c44ada2bbab9b0e1663b2b6c32e27b3e73b32",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0
+      ],
+      "return_order": [
+        0
+      ],
+      "returns": [
+        [
+          0,
+          113
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:one-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "772090cb7a48ae3f046edc700179a22556f603d8b9d3b09f4610757adc411974",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          0,
+          113
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:signed-no-stats:before-first-release": {
+      "active": 0,
+      "cursor": 1,
+      "empty": 0,
+      "events": 17,
+      "memory": "8977b32851b435474d96ecef3610d607cedfc80e1acab51d929f9d542a9249b7",
+      "ordered": "e8d93fa9949b5b274f38700abb6782b21acfa9cb412c558df8d01dc51cc4909e",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-0-7:signed-no-stats:both-pending": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 6,
+      "memory": "e408c776007a02cc146bea347eb8aa0135be8aa65341c35a77d53a913b6a8958",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:signed-no-stats:complete": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "0d04b9379431515b2f60fa850fe9591baa81021739a0eb09b0c5189741a0178b",
+      "ordered": "e0cf515c66dc283a758fd0be85cbd5499d539e036ca5f701b3e74a8054f109b1",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          0,
+          4294934528
+        ],
+        [
+          7,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-0-7:signed-no-stats:first-read": {
+      "active": 0,
+      "cursor": 0,
+      "empty": 0,
+      "events": 8,
+      "memory": "e408c776007a02cc146bea347eb8aa0135be8aa65341c35a77d53a913b6a8958",
+      "ordered": "34213ac7e1ccb0593b04414c8421a6386263909fddd3f262d7dd79644eb6ba7a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:signed-no-stats:first-returned": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 19,
+      "memory": "8977b32851b435474d96ecef3610d607cedfc80e1acab51d929f9d542a9249b7",
+      "ordered": "a59bf6f6044d6838667b58c6cb932cfc355de5951d5f74e7111b7f510353a9e0",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0
+      ],
+      "return_order": [
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294934528
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:signed-no-stats:second-returns-first": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "0d04b9379431515b2f60fa850fe9591baa81021739a0eb09b0c5189741a0178b",
+      "ordered": "e25f47e58b2f0774d341ca1522bfc04da36e2286b86aacae5afd16765382f2cc",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294934528
+        ],
+        [
+          7,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-0-7:two-ordinary:before-first-release": {
+      "active": 0,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "1825e5aef0af24c73709a9de6bde1f7b2f2afbcc2eb5cec89adf4bbd54823757",
+      "ordered": "8b90c1e801a67e7fb3c93cce1104eead1f1fd1efc44e5383f81cfaa6f0b77b8a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-0-7:two-ordinary:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "04c53e2f44113b9990fccf528ef9c295aece8d5eb03e829714715f34749287a6",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:two-ordinary:complete": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "3b859f12ee165259afe138bca7c7ba25b6c9860fad813fa62b32d375ef4647df",
+      "ordered": "6276b609ee9f171302937b1f4d2d5fa8c13ce70db99f40366618a9cdeeaca4df",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          0,
+          291
+        ],
+        [
+          7,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-0-7:two-ordinary:first-read": {
+      "active": 0,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "04c53e2f44113b9990fccf528ef9c295aece8d5eb03e829714715f34749287a6",
+      "ordered": "34213ac7e1ccb0593b04414c8421a6386263909fddd3f262d7dd79644eb6ba7a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:two-ordinary:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 21,
+      "memory": "1825e5aef0af24c73709a9de6bde1f7b2f2afbcc2eb5cec89adf4bbd54823757",
+      "ordered": "06e11fc794927eeb8e331c6f5bdf08b82b27b8e797863d0f50f68893719df621",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0
+      ],
+      "return_order": [
+        0
+      ],
+      "returns": [
+        [
+          0,
+          291
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:two-ordinary:second-returns-first": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "3b859f12ee165259afe138bca7c7ba25b6c9860fad813fa62b32d375ef4647df",
+      "ordered": "e949b1c503996268e37b4f928bac871c7c15256a89f7bcb267d7a56f56066755",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          0,
+          291
+        ],
+        [
+          7,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-0-7:wrap-around:before-first-release": {
+      "active": 0,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "e1207f527ed5cce268fe9931ada37dead56422dc4d6b904be04357f9c0811fdc",
+      "ordered": "53245221301eaee3a18d86bd2bd0cb9ab67a43746be72e5ef1811cd61192b216",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-0-7:wrap-around:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "10bec28a662421b78e1c6533bbb5aef03b46572ce3f53127d9f7ab9cf59c7fab",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:wrap-around:complete": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "5c8d5685ee84e3a46e458c59ae1d1ceae3c6124d3666bb80e285c887542bade2",
+      "ordered": "491bbce9086a14c9a1ec00035ddd9598e696900f14a0b6817681ef5fe0033918",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          0,
+          4294934529
+        ],
+        [
+          7,
+          818
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-0-7:wrap-around:first-read": {
+      "active": 0,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "10bec28a662421b78e1c6533bbb5aef03b46572ce3f53127d9f7ab9cf59c7fab",
+      "ordered": "34213ac7e1ccb0593b04414c8421a6386263909fddd3f262d7dd79644eb6ba7a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-0-7:wrap-around:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "e1207f527ed5cce268fe9931ada37dead56422dc4d6b904be04357f9c0811fdc",
+      "ordered": "a4d542cc1ec69569f9f5117cb58349a020202bab669b98459b27071cf9f700d5",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0
+      ],
+      "return_order": [
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294934529
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-0-7:wrap-around:second-returns-first": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "5c8d5685ee84e3a46e458c59ae1d1ceae3c6124d3666bb80e285c887542bade2",
+      "ordered": "4831224100240107664b4f3db933cf8aafc2723a5a383843503206080bc8eab9",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          0,
+          4294934529
+        ],
+        [
+          7,
+          818
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-7-0:empty:before-first-release": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 1,
+      "events": 14,
+      "memory": "b1a372a7521221d537e00f4c4ce63e12e87ec30ebfea51df14c5bec88fa17f79",
+      "ordered": "575ca9be2542f386beb0856c9b89314a1f9a837b0eb60f53f83271f57af3c78e",
+      "pending": [
+        0
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:empty:both-pending": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 6,
+      "memory": "a1cf539bc389e682e372b2eea8795512fe2a2c55752817cda698bc2002a15de6",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "580b5de0097702daf11c11c55b44f5d910ddd88be32288f2b44d41ad403f4384",
+      "ordered": "4aae957f6f0fa29583a2eb7ddf7049aa6018faea03226d8132254726a9994139",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "0-7:grant-7-0:empty:first-read": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 0,
+      "events": 8,
+      "memory": "a1cf539bc389e682e372b2eea8795512fe2a2c55752817cda698bc2002a15de6",
+      "ordered": "69ce998dbc29e3bcd11e30fc3cd81d18cd1da43754a5a90ec79079365f85a34a",
+      "pending": [
+        0
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 16,
+      "memory": "b1a372a7521221d537e00f4c4ce63e12e87ec30ebfea51df14c5bec88fa17f79",
+      "ordered": "0657e5107065a476fb563b5a5c0e24b5b95765475917ce32ad22e8ab251a78d1",
+      "pending": [
+        0
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "0-7:grant-7-0:empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "580b5de0097702daf11c11c55b44f5d910ddd88be32288f2b44d41ad403f4384",
+      "ordered": "b83115376eaa2b0bce4d6705f55db01dfab42a79e33ac0ad1265f2840b7b91b1",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:before-first-release": {
+      "active": 7,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "d2fa08863fcdfd0f3c96ee135bdad24926ee39dedee913ccba5bf7e86aa30075",
+      "ordered": "e652560d682b630126ca701e057124bcf7dbab033e8f8eeea48a4b2a17da2f30",
+      "pending": [
+        0
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "6d1e232bb4a9728e9b3d1cc779ebee1cc40b38e449ff7825798e7b068046ad50",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:complete": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "a897f420b9f5c1ce93db8d102e160cb3cb54e77b7916f174a74aa072a5a6b616",
+      "ordered": "8205c516b4a8c591df939555f8ac0cb83a948983f56129547b7d11985dffb0db",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:first-read": {
+      "active": 7,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "6d1e232bb4a9728e9b3d1cc779ebee1cc40b38e449ff7825798e7b068046ad50",
+      "ordered": "69ce998dbc29e3bcd11e30fc3cd81d18cd1da43754a5a90ec79079365f85a34a",
+      "pending": [
+        0
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "d2fa08863fcdfd0f3c96ee135bdad24926ee39dedee913ccba5bf7e86aa30075",
+      "ordered": "d709e76bea5688f0a2131d1f7741e28cb5911c98dec1c4e24cb2da7598a80b80",
+      "pending": [
+        0
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:occupied-ffff-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "a897f420b9f5c1ce93db8d102e160cb3cb54e77b7916f174a74aa072a5a6b616",
+      "ordered": "2571fe4fc52b7354be64911fa318c9ae78858a00da86ed677bad1b833de95823",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:one-then-empty:before-first-release": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 0,
+      "events": 17,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "4559f0d62992301789d0d8f0c09cf780bba8700bd1acf9d9ccb43ebbea21c366",
+      "pending": [
+        0
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-7-0:one-then-empty:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "8319e4b95c7448d565531919aa4dcfdbe1c2c0c95ce19de8c6a15f7d6fc9095f",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:one-then-empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "e9e0dc4d749a12c1d7bc850fd019e3f9c157b2522a25034ad5f3ae8f02aeb89a",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          7,
+          113
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:one-then-empty:first-read": {
+      "active": 7,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "8319e4b95c7448d565531919aa4dcfdbe1c2c0c95ce19de8c6a15f7d6fc9095f",
+      "ordered": "69ce998dbc29e3bcd11e30fc3cd81d18cd1da43754a5a90ec79079365f85a34a",
+      "pending": [
+        0
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:one-then-empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "16a2a7af1cea6a2ab44b5809b182d164b65089f4f48f303c3d7635dfd378ac41",
+      "pending": [
+        0
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          113
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:one-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "f6e20b1da0c3bbed7823cce02c319cd04cacc51ffcfeb9aa637566c0ed3d6e69",
+      "ordered": "f20e0b0f2247b5c3b6eb13fb74a6a905c9a7de1781fcdc81477d06602a58f864",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          113
+        ],
+        [
+          0,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:signed-no-stats:before-first-release": {
+      "active": 7,
+      "cursor": 1,
+      "empty": 0,
+      "events": 17,
+      "memory": "8977b32851b435474d96ecef3610d607cedfc80e1acab51d929f9d542a9249b7",
+      "ordered": "61c3ef9856e1913b90154f3cffed77c8e3c62d0db1146ec22339d09b4ac52206",
+      "pending": [
+        0
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-7-0:signed-no-stats:both-pending": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 6,
+      "memory": "e408c776007a02cc146bea347eb8aa0135be8aa65341c35a77d53a913b6a8958",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:signed-no-stats:complete": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "0d04b9379431515b2f60fa850fe9591baa81021739a0eb09b0c5189741a0178b",
+      "ordered": "963a050f38549b8e197e9833a65bac098096f235795aa6ec95c7b49a81530657",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          7,
+          4294934528
+        ],
+        [
+          0,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-7-0:signed-no-stats:first-read": {
+      "active": 7,
+      "cursor": 0,
+      "empty": 0,
+      "events": 8,
+      "memory": "e408c776007a02cc146bea347eb8aa0135be8aa65341c35a77d53a913b6a8958",
+      "ordered": "69ce998dbc29e3bcd11e30fc3cd81d18cd1da43754a5a90ec79079365f85a34a",
+      "pending": [
+        0
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:signed-no-stats:first-returned": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 19,
+      "memory": "8977b32851b435474d96ecef3610d607cedfc80e1acab51d929f9d542a9249b7",
+      "ordered": "c8eb5273b22176c8b2378123c15fdff5cab795f624f799b7ded627a89359c8f9",
+      "pending": [
+        0
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934528
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:signed-no-stats:second-returns-first": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "0d04b9379431515b2f60fa850fe9591baa81021739a0eb09b0c5189741a0178b",
+      "ordered": "be71bb427345ab9d528f8c1634935ff6b67b71be7485fd0886b076b25a25313e",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934528
+        ],
+        [
+          0,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-7-0:two-ordinary:before-first-release": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "1825e5aef0af24c73709a9de6bde1f7b2f2afbcc2eb5cec89adf4bbd54823757",
+      "ordered": "fc2cdc3925dccd9868ffe0e34a42c12e389fe85472bb89737bede80b1338b5be",
+      "pending": [
+        0
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-7-0:two-ordinary:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "04c53e2f44113b9990fccf528ef9c295aece8d5eb03e829714715f34749287a6",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:two-ordinary:complete": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "3b859f12ee165259afe138bca7c7ba25b6c9860fad813fa62b32d375ef4647df",
+      "ordered": "3192d9407310b90f01ec9bffe31b910eec62f92192da8bfbc6ebce5267847d29",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          7,
+          291
+        ],
+        [
+          0,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-7-0:two-ordinary:first-read": {
+      "active": 7,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "04c53e2f44113b9990fccf528ef9c295aece8d5eb03e829714715f34749287a6",
+      "ordered": "69ce998dbc29e3bcd11e30fc3cd81d18cd1da43754a5a90ec79079365f85a34a",
+      "pending": [
+        0
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:two-ordinary:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 21,
+      "memory": "1825e5aef0af24c73709a9de6bde1f7b2f2afbcc2eb5cec89adf4bbd54823757",
+      "ordered": "b9fe95287db752c5ba49a02f79a80eb342f298589c48c2b3d68024b57cecf31e",
+      "pending": [
+        0
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          291
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:two-ordinary:second-returns-first": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "3b859f12ee165259afe138bca7c7ba25b6c9860fad813fa62b32d375ef4647df",
+      "ordered": "5e5239c2f85917111810edc82256299e5cf5b9e47330b158bc93a2a62bc348b4",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          291
+        ],
+        [
+          0,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-7-0:wrap-around:before-first-release": {
+      "active": 7,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "e1207f527ed5cce268fe9931ada37dead56422dc4d6b904be04357f9c0811fdc",
+      "ordered": "729218a3a4331febbc2046a578a93d141689ec54a55c589a4f56ab013bb3e1ec",
+      "pending": [
+        0
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "0-7:grant-7-0:wrap-around:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "10bec28a662421b78e1c6533bbb5aef03b46572ce3f53127d9f7ab9cf59c7fab",
+      "ordered": "7b4f6e795ff91eb5f1b1c5cdc9bfab9c909f58d751b93ce191e53fa460071a1f",
+      "pending": [
+        0,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:wrap-around:complete": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "5c8d5685ee84e3a46e458c59ae1d1ceae3c6124d3666bb80e285c887542bade2",
+      "ordered": "b651280e363a3999e92f5880e95fcb1162b07dcb16d6932f0d20d01beeac354f",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        7,
+        0
+      ],
+      "returns": [
+        [
+          7,
+          4294934529
+        ],
+        [
+          0,
+          818
+        ]
+      ],
+      "successes": 2
+    },
+    "0-7:grant-7-0:wrap-around:first-read": {
+      "active": 7,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "10bec28a662421b78e1c6533bbb5aef03b46572ce3f53127d9f7ab9cf59c7fab",
+      "ordered": "69ce998dbc29e3bcd11e30fc3cd81d18cd1da43754a5a90ec79079365f85a34a",
+      "pending": [
+        0
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "0-7:grant-7-0:wrap-around:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "e1207f527ed5cce268fe9931ada37dead56422dc4d6b904be04357f9c0811fdc",
+      "ordered": "a76932a4d8ca1d0a8574c036b8844af5e250ebcbd0689c2047ee25167393083e",
+      "pending": [
+        0
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934529
+        ]
+      ],
+      "successes": 1
+    },
+    "0-7:grant-7-0:wrap-around:second-returns-first": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "5c8d5685ee84e3a46e458c59ae1d1ceae3c6124d3666bb80e285c887542bade2",
+      "ordered": "599711470d50f21c97053a22a7cd458a8a781c4ccc8f342badf59f37c4e60a89",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        0,
+        7
+      ],
+      "return_order": [
+        0,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934529
+        ],
+        [
+          0,
+          818
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-3-7:empty:before-first-release": {
+      "active": 3,
+      "cursor": 4,
+      "empty": 1,
+      "events": 14,
+      "memory": "44c10e5788186bace5727bddeea727903d67983dc2236a1c86e8d31b020be1ff",
+      "ordered": "4c887b46001aebc3ebfd6eaf0319ae7e87f178954d488dfdbb246b912e7b4b7e",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:empty:both-pending": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 6,
+      "memory": "08b755805c0008e7a443c7711eab34158e2de03b6d6e84ddca96e73b3a156a54",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "61ff74eeb4c137e6b00b303ecc7e65c4cd03e5d223d2f0dcb46f1880b4999650",
+      "ordered": "79da9f28b2f89606b39f0698e33d6543ad1d0adc44fb70314fea8f070daa47fe",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          3,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "3-7:grant-3-7:empty:first-read": {
+      "active": 3,
+      "cursor": 4,
+      "empty": 0,
+      "events": 8,
+      "memory": "08b755805c0008e7a443c7711eab34158e2de03b6d6e84ddca96e73b3a156a54",
+      "ordered": "6be6434add10a204a50481cb0250954b3d445718ae85016cb137a04dcf14c1a2",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 16,
+      "memory": "44c10e5788186bace5727bddeea727903d67983dc2236a1c86e8d31b020be1ff",
+      "ordered": "ac38ac7b98f65f7d6ea6cccd302ef1affec5417a800134b70e481fdfb181df81",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3
+      ],
+      "return_order": [
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "3-7:grant-3-7:empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "61ff74eeb4c137e6b00b303ecc7e65c4cd03e5d223d2f0dcb46f1880b4999650",
+      "ordered": "9a301f87b9c03c84bd9dac7d4cc71330545e6f403f34c25baf6b9201119017ac",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:before-first-release": {
+      "active": 3,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "6b8a9f1533ebbe9c8c03d39b1a39a88adabee793f3d451e34d2fe4daada0d4b6",
+      "ordered": "ebc9dc5faf99165e656664a8c52b057665a3d2a623b62455f0cfef3420cc9df0",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "97ccccbf6a59e421f662542e8111897e82ff139e63865f6268421eca28d781f3",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:complete": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "f1c52964b7ce340270f0094df9b17c7138134decfc9b2fe4bfcbaaa4bc748117",
+      "ordered": "b526ffa09cf40e696fdcf53c18592489afa01d7f9ffe256fa15508760b20adf6",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          3,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:first-read": {
+      "active": 3,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "97ccccbf6a59e421f662542e8111897e82ff139e63865f6268421eca28d781f3",
+      "ordered": "6be6434add10a204a50481cb0250954b3d445718ae85016cb137a04dcf14c1a2",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "6b8a9f1533ebbe9c8c03d39b1a39a88adabee793f3d451e34d2fe4daada0d4b6",
+      "ordered": "941ed4a8a9d4ceec44c150c1e4fd97ba2887a0a8717aad9b0ddbc3d59367b5ff",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3
+      ],
+      "return_order": [
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:occupied-ffff-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "f1c52964b7ce340270f0094df9b17c7138134decfc9b2fe4bfcbaaa4bc748117",
+      "ordered": "6fc32a6bb8ca3cc444ae9063b0dba19521e2dc7f686a44bc2a5bdfb0e54aa85a",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294967295
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:one-then-empty:before-first-release": {
+      "active": 3,
+      "cursor": 4,
+      "empty": 0,
+      "events": 17,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "12f1c49cd70c03bfb1a20aa7cf92af82fcf62d73c1cd63f5ee510ca9eb0c7117",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-3-7:one-then-empty:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "29fa573f3301edbad6e6e9991fe2a959b39478a4b5b26a6eead22257306300f9",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:one-then-empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "8c9c7dd78ca59b4602c7eb8ae76e3990dbaac5f4fd398746e88aa8cf1e686a08",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          3,
+          113
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:one-then-empty:first-read": {
+      "active": 3,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "29fa573f3301edbad6e6e9991fe2a959b39478a4b5b26a6eead22257306300f9",
+      "ordered": "6be6434add10a204a50481cb0250954b3d445718ae85016cb137a04dcf14c1a2",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:one-then-empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "e0dfbd663a500599656d7a5e1ddd785197c079262c6f9658ccb10948445cc117",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3
+      ],
+      "return_order": [
+        3
+      ],
+      "returns": [
+        [
+          3,
+          113
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:one-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "9d1e67616bf0b2b138182a7e06b4112e61cb7792926c237ed6c6def0d9d4695b",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          3,
+          113
+        ],
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:signed-no-stats:before-first-release": {
+      "active": 3,
+      "cursor": 1,
+      "empty": 0,
+      "events": 17,
+      "memory": "a8323e1442f2b91b42ee3d2ee89d25099dcc6e3193bad26e805cf9489f9f289d",
+      "ordered": "9b1ab46e0a707bfc1a2624eb1c6f20038efc91dccad8de961884fc64ea8b355a",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-3-7:signed-no-stats:both-pending": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 6,
+      "memory": "c5f035701c950683239ac4adee33908ee379d40619d0370259d60476aecfd08f",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:signed-no-stats:complete": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "23d3fda3acccd70c292ad60e87649dfbba064a57e99547c17fa6514ecbea2232",
+      "ordered": "0f49adee665baeeb509235cab716048d6ffba025df005b6b956ef7a61f3bd60a",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          3,
+          4294934528
+        ],
+        [
+          7,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-3-7:signed-no-stats:first-read": {
+      "active": 3,
+      "cursor": 0,
+      "empty": 0,
+      "events": 8,
+      "memory": "c5f035701c950683239ac4adee33908ee379d40619d0370259d60476aecfd08f",
+      "ordered": "6be6434add10a204a50481cb0250954b3d445718ae85016cb137a04dcf14c1a2",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:signed-no-stats:first-returned": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 19,
+      "memory": "a8323e1442f2b91b42ee3d2ee89d25099dcc6e3193bad26e805cf9489f9f289d",
+      "ordered": "c267363c3392bf8db0d38f1cfdc6490acad43c1a3eb4fb33cb188ee26ad19575",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3
+      ],
+      "return_order": [
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294934528
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:signed-no-stats:second-returns-first": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "23d3fda3acccd70c292ad60e87649dfbba064a57e99547c17fa6514ecbea2232",
+      "ordered": "1b9e7832d9202c33e8f5255190c66171a78d1ff16c2420fe3e6a5b99301ceddc",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294934528
+        ],
+        [
+          7,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-3-7:two-ordinary:before-first-release": {
+      "active": 3,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "cedf8fc0480d8ca46ce8b18f24b9065a4ad6b601dbe0a3589c9435f0a14749b8",
+      "ordered": "298b27bac783ce399a0b05add18bfd2200ebdb62a08854b5a1ae25105a852e9f",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-3-7:two-ordinary:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "9c09c98fc6fb730870797b06e9d774a840000234a89c3836a00172b882575a0b",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:two-ordinary:complete": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "28a068eed77f020629e528ae653294751d66f8f8d7d75c8eeb2d96d34e1669e6",
+      "ordered": "1a66ce64cc6745e7332e812d0601916627009674f3b6a8daff1f8689853622b4",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          3,
+          291
+        ],
+        [
+          7,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-3-7:two-ordinary:first-read": {
+      "active": 3,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "9c09c98fc6fb730870797b06e9d774a840000234a89c3836a00172b882575a0b",
+      "ordered": "6be6434add10a204a50481cb0250954b3d445718ae85016cb137a04dcf14c1a2",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:two-ordinary:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 21,
+      "memory": "cedf8fc0480d8ca46ce8b18f24b9065a4ad6b601dbe0a3589c9435f0a14749b8",
+      "ordered": "ba2e541b9349be66de03345c6317e178cccbe5f860dca5bc509f6220845d0d0d",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3
+      ],
+      "return_order": [
+        3
+      ],
+      "returns": [
+        [
+          3,
+          291
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:two-ordinary:second-returns-first": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "28a068eed77f020629e528ae653294751d66f8f8d7d75c8eeb2d96d34e1669e6",
+      "ordered": "c42dde6ee24103c40a09eb4e6c48b7a3a0c35819c27ac6749bab9089368ac9ec",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          3,
+          291
+        ],
+        [
+          7,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-3-7:wrap-around:before-first-release": {
+      "active": 3,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "19dc3144d924ae04937f4d62eb5ec55d5fc03b1c3c7953d3c01f230eba693f23",
+      "ordered": "11464172eb863426816d265ec08df923eee40a1a9c24bdd55bb6f4c498fba461",
+      "pending": [
+        7
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-3-7:wrap-around:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "c0237482220deb1d315bc40acc9e91fe671b799cb19102aa4152c85a52411b02",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:wrap-around:complete": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "a6aecb3d75fad3653fa11938bc142fe105dae3ff303d09edeb34cc7ecc11943d",
+      "ordered": "08709164d589c358f1a64fd736d65d90b6a8951c9f778c8722cb94fb9dc6e42c",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          3,
+          4294934529
+        ],
+        [
+          7,
+          818
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-3-7:wrap-around:first-read": {
+      "active": 3,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "c0237482220deb1d315bc40acc9e91fe671b799cb19102aa4152c85a52411b02",
+      "ordered": "6be6434add10a204a50481cb0250954b3d445718ae85016cb137a04dcf14c1a2",
+      "pending": [
+        7
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-3-7:wrap-around:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "19dc3144d924ae04937f4d62eb5ec55d5fc03b1c3c7953d3c01f230eba693f23",
+      "ordered": "bec8b8210ac078e999cf9bca6efa6f828ee479e0e3136b1d7fd45e52d3f12889",
+      "pending": [
+        7
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3
+      ],
+      "return_order": [
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294934529
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-3-7:wrap-around:second-returns-first": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "a6aecb3d75fad3653fa11938bc142fe105dae3ff303d09edeb34cc7ecc11943d",
+      "ordered": "9d4f31548f4c009a38dd72550860ac79d3229a7c61a791dac4affe4967defd41",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          3,
+          4294934529
+        ],
+        [
+          7,
+          818
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-7-3:empty:before-first-release": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 1,
+      "events": 14,
+      "memory": "44c10e5788186bace5727bddeea727903d67983dc2236a1c86e8d31b020be1ff",
+      "ordered": "064cb8ca90fef2603d0cc2090a91aff32f3558f22e540e85d4e65ba54728ea3c",
+      "pending": [
+        3
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:empty:both-pending": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 6,
+      "memory": "08b755805c0008e7a443c7711eab34158e2de03b6d6e84ddca96e73b3a156a54",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "61ff74eeb4c137e6b00b303ecc7e65c4cd03e5d223d2f0dcb46f1880b4999650",
+      "ordered": "55a0b1cafb57a5200277f1d890c5202f6116868d6ad19a7686b8e95bd18220d9",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "3-7:grant-7-3:empty:first-read": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 0,
+      "events": 8,
+      "memory": "08b755805c0008e7a443c7711eab34158e2de03b6d6e84ddca96e73b3a156a54",
+      "ordered": "6a46789beeb82003782bc7ddb4378291f250cbebf01f9d1e2b01ff47b2525000",
+      "pending": [
+        3
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 16,
+      "memory": "44c10e5788186bace5727bddeea727903d67983dc2236a1c86e8d31b020be1ff",
+      "ordered": "e014edaacdadfda3f08b84c4c2cdb8c07352ed1365640f102fd72407afbfe403",
+      "pending": [
+        3
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "3-7:grant-7-3:empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 2,
+      "events": 26,
+      "memory": "61ff74eeb4c137e6b00b303ecc7e65c4cd03e5d223d2f0dcb46f1880b4999650",
+      "ordered": "5cd28d0d53b447ea09fb1e16626bab77a020ba869ac7f0c4af3a77b7d738c21f",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 0
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:before-first-release": {
+      "active": 7,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "6b8a9f1533ebbe9c8c03d39b1a39a88adabee793f3d451e34d2fe4daada0d4b6",
+      "ordered": "569c53adc9846298e52a69ab48fd0110547158b58328bd201ab903108f9d9b92",
+      "pending": [
+        3
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "97ccccbf6a59e421f662542e8111897e82ff139e63865f6268421eca28d781f3",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:complete": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "f1c52964b7ce340270f0094df9b17c7138134decfc9b2fe4bfcbaaa4bc748117",
+      "ordered": "dc820cb7ca09de28efbcb14dbf2819046418b1f0b16d2a5d16f783bd41997b59",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:first-read": {
+      "active": 7,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "97ccccbf6a59e421f662542e8111897e82ff139e63865f6268421eca28d781f3",
+      "ordered": "6a46789beeb82003782bc7ddb4378291f250cbebf01f9d1e2b01ff47b2525000",
+      "pending": [
+        3
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "6b8a9f1533ebbe9c8c03d39b1a39a88adabee793f3d451e34d2fe4daada0d4b6",
+      "ordered": "4ec5c8f78346c14dfba8d6aa217a5fda7f0f867cf0e989d959a5fdaaa15f9460",
+      "pending": [
+        3
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:occupied-ffff-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 0,
+      "empty": 1,
+      "events": 31,
+      "memory": "f1c52964b7ce340270f0094df9b17c7138134decfc9b2fe4bfcbaaa4bc748117",
+      "ordered": "56be38095f660f6bdec369403c837452c300315bfab875c6cf135ec0862a3b25",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294967295
+        ],
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:one-then-empty:before-first-release": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 0,
+      "events": 17,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "e43f287e53530a9edcd84b10d97b9cd094b8eb8df7776a35f704989b6f784439",
+      "pending": [
+        3
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-7-3:one-then-empty:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "29fa573f3301edbad6e6e9991fe2a959b39478a4b5b26a6eead22257306300f9",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:one-then-empty:complete": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "d90726dfc73431f44f82f2e5626543bb7e5a87c616a78b7681760f074361a3a5",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          7,
+          113
+        ],
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:one-then-empty:first-read": {
+      "active": 7,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "29fa573f3301edbad6e6e9991fe2a959b39478a4b5b26a6eead22257306300f9",
+      "ordered": "6a46789beeb82003782bc7ddb4378291f250cbebf01f9d1e2b01ff47b2525000",
+      "pending": [
+        3
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:one-then-empty:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "66d175910217ce893a17d32b576dd6c79ac8ffb39580c8d37cde017711046e83",
+      "pending": [
+        3
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          113
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:one-then-empty:second-returns-first": {
+      "active": null,
+      "cursor": 4,
+      "empty": 1,
+      "events": 27,
+      "memory": "a0f88214e323ee6aa339d6969e93bf7c9dc387e3d6a6fbfd7ee95259e00aa008",
+      "ordered": "15c68e8dd1d2f20ddf66ab59a798e8aec9935b6812878f300131697c7998114e",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          113
+        ],
+        [
+          3,
+          4294967295
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:signed-no-stats:before-first-release": {
+      "active": 7,
+      "cursor": 1,
+      "empty": 0,
+      "events": 17,
+      "memory": "a8323e1442f2b91b42ee3d2ee89d25099dcc6e3193bad26e805cf9489f9f289d",
+      "ordered": "5f4bf3e27fd68af191398efec717ca5d0586efcc49175e6c1e6c5bb5c4ba1921",
+      "pending": [
+        3
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-7-3:signed-no-stats:both-pending": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 6,
+      "memory": "c5f035701c950683239ac4adee33908ee379d40619d0370259d60476aecfd08f",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:signed-no-stats:complete": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "23d3fda3acccd70c292ad60e87649dfbba064a57e99547c17fa6514ecbea2232",
+      "ordered": "2b1d66e1009af9b8c32d65e21b46739ac4522c96952c719e8dbf6016f8172ba0",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          7,
+          4294934528
+        ],
+        [
+          3,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-7-3:signed-no-stats:first-read": {
+      "active": 7,
+      "cursor": 0,
+      "empty": 0,
+      "events": 8,
+      "memory": "c5f035701c950683239ac4adee33908ee379d40619d0370259d60476aecfd08f",
+      "ordered": "6a46789beeb82003782bc7ddb4378291f250cbebf01f9d1e2b01ff47b2525000",
+      "pending": [
+        3
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:signed-no-stats:first-returned": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 19,
+      "memory": "a8323e1442f2b91b42ee3d2ee89d25099dcc6e3193bad26e805cf9489f9f289d",
+      "ordered": "6be0554e3f3933b337807545dc2c202689b534491466bbfec543fbef4273c037",
+      "pending": [
+        3
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934528
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:signed-no-stats:second-returns-first": {
+      "active": null,
+      "cursor": 2,
+      "empty": 0,
+      "events": 32,
+      "memory": "23d3fda3acccd70c292ad60e87649dfbba064a57e99547c17fa6514ecbea2232",
+      "ordered": "b28f10d7cf7c2426da3114cf4a1c46510a2c18175382bc56bb12d13d0cf8823a",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934528
+        ],
+        [
+          3,
+          32767
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-7-3:two-ordinary:before-first-release": {
+      "active": 7,
+      "cursor": 4,
+      "empty": 0,
+      "events": 19,
+      "memory": "cedf8fc0480d8ca46ce8b18f24b9065a4ad6b601dbe0a3589c9435f0a14749b8",
+      "ordered": "a7ef06b2f414b171ada02098abee7c78e328fa384704a7c58786cdc932c5e5b1",
+      "pending": [
+        3
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-7-3:two-ordinary:both-pending": {
+      "active": null,
+      "cursor": 3,
+      "empty": 0,
+      "events": 6,
+      "memory": "9c09c98fc6fb730870797b06e9d774a840000234a89c3836a00172b882575a0b",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:two-ordinary:complete": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "28a068eed77f020629e528ae653294751d66f8f8d7d75c8eeb2d96d34e1669e6",
+      "ordered": "057d5d8e22a5cd36880a4073e902ed5b60e8c2ee06bbdcdf2bdbb9af501b56c7",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          7,
+          291
+        ],
+        [
+          3,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-7-3:two-ordinary:first-read": {
+      "active": 7,
+      "cursor": 3,
+      "empty": 0,
+      "events": 8,
+      "memory": "9c09c98fc6fb730870797b06e9d774a840000234a89c3836a00172b882575a0b",
+      "ordered": "6a46789beeb82003782bc7ddb4378291f250cbebf01f9d1e2b01ff47b2525000",
+      "pending": [
+        3
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:two-ordinary:first-returned": {
+      "active": null,
+      "cursor": 4,
+      "empty": 0,
+      "events": 21,
+      "memory": "cedf8fc0480d8ca46ce8b18f24b9065a4ad6b601dbe0a3589c9435f0a14749b8",
+      "ordered": "4ef08e272cf2d69ba494275305c47f232f5c47b79fc2ba2b64af22374ce6bb34",
+      "pending": [
+        3
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          291
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:two-ordinary:second-returns-first": {
+      "active": null,
+      "cursor": 5,
+      "empty": 0,
+      "events": 36,
+      "memory": "28a068eed77f020629e528ae653294751d66f8f8d7d75c8eeb2d96d34e1669e6",
+      "ordered": "fd708871a103d95525edd3570f718769733d445d201be49ce5aaa5c01f0ccd5f",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          291
+        ],
+        [
+          3,
+          1110
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-7-3:wrap-around:before-first-release": {
+      "active": 7,
+      "cursor": 0,
+      "empty": 0,
+      "events": 19,
+      "memory": "19dc3144d924ae04937f4d62eb5ec55d5fc03b1c3c7953d3c01f230eba693f23",
+      "ordered": "9bef12c1403d9765e14df1df896173e0ca87da40b37de4618118cadb1ace9eca",
+      "pending": [
+        3
+      ],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 1
+    },
+    "3-7:grant-7-3:wrap-around:both-pending": {
+      "active": null,
+      "cursor": 7,
+      "empty": 0,
+      "events": 6,
+      "memory": "c0237482220deb1d315bc40acc9e91fe671b799cb19102aa4152c85a52411b02",
+      "ordered": "c38064f1ab3b44dd6fa34e0ebfffc0fb0c2f2e9c2687cd7227258115aef779f0",
+      "pending": [
+        3,
+        7
+      ],
+      "pending_probes": 2,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:wrap-around:complete": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "a6aecb3d75fad3653fa11938bc142fe105dae3ff303d09edeb34cc7ecc11943d",
+      "ordered": "5203eaf378aebd7e4a1d08734bb2109cffd6255b058c83c06caeef9e1a871c91",
+      "pending": [],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        7,
+        3
+      ],
+      "returns": [
+        [
+          7,
+          4294934529
+        ],
+        [
+          3,
+          818
+        ]
+      ],
+      "successes": 2
+    },
+    "3-7:grant-7-3:wrap-around:first-read": {
+      "active": 7,
+      "cursor": 7,
+      "empty": 0,
+      "events": 8,
+      "memory": "c0237482220deb1d315bc40acc9e91fe671b799cb19102aa4152c85a52411b02",
+      "ordered": "6a46789beeb82003782bc7ddb4378291f250cbebf01f9d1e2b01ff47b2525000",
+      "pending": [
+        3
+      ],
+      "pending_probes": 3,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [],
+      "return_order": [],
+      "returns": [],
+      "successes": 0
+    },
+    "3-7:grant-7-3:wrap-around:first-returned": {
+      "active": null,
+      "cursor": 0,
+      "empty": 0,
+      "events": 21,
+      "memory": "19dc3144d924ae04937f4d62eb5ec55d5fc03b1c3c7953d3c01f230eba693f23",
+      "ordered": "58f251d01bda34639786e97776438c424d7b57264e9ad0c142036c1150079c93",
+      "pending": [
+        3
+      ],
+      "pending_probes": 5,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        7
+      ],
+      "return_order": [
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934529
+        ]
+      ],
+      "successes": 1
+    },
+    "3-7:grant-7-3:wrap-around:second-returns-first": {
+      "active": null,
+      "cursor": 1,
+      "empty": 0,
+      "events": 36,
+      "memory": "a6aecb3d75fad3653fa11938bc142fe105dae3ff303d09edeb34cc7ecc11943d",
+      "ordered": "b7252bf377bfd8c3a1a7615c598f453ce4f5a4592ca223058414df13948f7293",
+      "pending": [],
+      "pending_probes": 4,
+      "read_pcs": [
+        2214612036,
+        2214948912
+      ],
+      "released": [
+        3,
+        7
+      ],
+      "return_order": [
+        3,
+        7
+      ],
+      "returns": [
+        [
+          7,
+          4294934529
+        ],
+        [
+          3,
+          818
+        ]
+      ],
+      "successes": 2
+    }
+  },
+  "hardware_grant_observed": false,
+  "pair": "21c919a4d1e60e1b8762c670875f88db784d1f3ed41cad29a9942625385253ae",
+  "physical": false,
+  "production_selected": false,
+  "scope": "Two RV32 contexts, shared SRAM and actual CPU loads/stores; exclusive completion of the pending read is an explicit external assumption."
+}

@@ -1,0 +1,415 @@
+{
+  "gdma": {
+    "drain": {
+      "all_five_drain_domains_protected_proven": false,
+      "all_s7_retirement_edges": {
+        "adapter_retire": "unproven",
+        "copy_retire": "unproven",
+        "cpu_admission": "unproven",
+        "host_irq_join": "unproven",
+        "irq_publication": "unproven",
+        "mac_ingress": "unproven",
+        "ppe_tunnel_retire": "unproven",
+        "qdma_retire": "unproven",
+        "wfdma_retire": "unproven",
+        "worker_park": "unproven"
+      },
+      "five_domain_abi_mapping_established": false,
+      "five_named_retirement_edges_in_s7": {
+        "adapter_retire": "unproven",
+        "copy_retire": "unproven",
+        "ppe_tunnel_retire": "unproven",
+        "qdma_retire": "unproven",
+        "wfdma_retire": "unproven"
+      },
+      "modeled_drain_fields_named_in_s7": [
+        "INGRESS"
+      ],
+      "pending_tx_owner": "retain",
+      "platform_retirement_proven": false,
+      "reason": "s7 names retirement edges, not a five-bit ABI mapping. Worker park/INGRESS, CPU programming, DONE and even a matched per-copy ticket would not establish mapped-memory visibility, producer closure or joint platform retirement.",
+      "reclaimable_proven": false
+    },
+    "generation": {
+      "copy_to_mailbox_stop_generation_link_established": false,
+      "engine_generation_observed": null,
+      "matching_engine_ticket_established": false,
+      "reason": "No explicit generation/ticket binding in this catalogue. Register words, test metadata sequences, artifact hashes, STOP epoch, and proximity are not engine identities."
+    },
+    "known_routes": {
+      "owner_inventory_closed": false,
+      "reported_code_sha256": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643",
+      "reported_export_sha256": "1536a9972838ca7c02da77629e784b392af919c5d25368478aff4d0c2422e2ca",
+      "routes": [
+        {
+          "channel": 1,
+          "hart": 2,
+          "immediate_caller": "0x8400e87a",
+          "route": [
+            {
+              "call": "0x840001b4",
+              "function": "0x840001a0",
+              "target": "0x8400ee0a"
+            },
+            {
+              "call": "0x8400ee0e",
+              "function": "0x8400ee0a",
+              "target": "0x8400ec48"
+            },
+            {
+              "call": "0x8400ed20",
+              "function": "0x8400ec48",
+              "target": "0x8400e87a"
+            },
+            {
+              "call": "0x8400eb32",
+              "function": "0x8400e87a",
+              "target": "0x840053a6"
+            }
+          ]
+        },
+        {
+          "channel": 0,
+          "hart": 3,
+          "immediate_caller": "0x8400f0c4",
+          "route": [
+            {
+              "call": "0x84000a68",
+              "function": "0x840009bc",
+              "target": "0x8400e3fc"
+            },
+            {
+              "call": "0x8400e4e0",
+              "function": "0x8400e3fc",
+              "target": "0x8400f638"
+            },
+            {
+              "call": "0x8400f6cc",
+              "function": "0x8400f638",
+              "target": "0x8400f0c4"
+            },
+            {
+              "call": "0x8400f198",
+              "function": "0x8400f0c4",
+              "target": "0x840053a6"
+            }
+          ]
+        },
+        {
+          "channel": 3,
+          "hart": 3,
+          "immediate_caller": "0x8400f528",
+          "route": [
+            {
+              "call": "0x84000a68",
+              "function": "0x840009bc",
+              "target": "0x8400e3fc"
+            },
+            {
+              "call": "0x8400e6fa",
+              "function": "0x8400e3fc",
+              "target": "0x8400f8be"
+            },
+            {
+              "call": "0x8400fa56",
+              "function": "0x8400f8be",
+              "target": "0x8400f528"
+            },
+            {
+              "call": "0x8400f58e",
+              "function": "0x8400f528",
+              "target": "0x840053a6"
+            }
+          ]
+        }
+      ],
+      "scope": "Direct calls/tail calls in 427 discovered functions only. Missing functions, computed MMIO, indirect callbacks and other masters are not excluded.",
+      "sources": [
+        "s2",
+        "s4:40-54"
+      ]
+    }
+  },
+  "no_cross_engine_join": true,
+  "pending_tx_owner": "retain",
+  "physical": false,
+  "qdma": {
+    "guard_cases": 11,
+    "patch": "af37a9452873d9e3f03a63c8e8854b4dbc3bab3e4fddd7d3c5d57dd6030755bf",
+    "registers": [
+      "REG_RX_RING_BASE",
+      "REG_TX_RING_BASE",
+      "REG_TX_IRQ_BASE",
+      "REG_FWD_BUF_BASE",
+      "REG_FWD_DSCP_BASE"
+    ],
+    "retirement": false,
+    "transitions": [
+      {
+        "meaning": "W1700K probe reserves the front-end slot, device and module first; direct DMA only, no separate device coherent pool.",
+        "report_or_receipt": [
+          "s2:L18-L20",
+          "s4:L69-L71"
+        ],
+        "transition": "reserve-before-hardware",
+        "visible_patch": {
+          "backing-alloc": "s3:L136-L160",
+          "owner-guard": "s3:L87-L122",
+          "probe-reserve": "s3:L826-L831"
+        }
+      },
+      {
+        "meaning": "REG_RX_RING_BASE publishes host RX descriptors with owning entries; RX pool/pages have their own lifetime.",
+        "report_or_receipt": [
+          "s2:L9-L14",
+          "s4:L72-L73"
+        ],
+        "transition": "probe-publish-host-rx",
+        "visible_patch": {
+          "backing-alloc": "s3:L136-L160",
+          "cleanup-rx": "s3:L357-L372",
+          "mark-before-write": "s3:L163-L169",
+          "rx-alloc": "s3:L180-L189",
+          "rx-base": "s3:L192-L199"
+        }
+      },
+      {
+        "meaning": "REG_TX_RING_BASE publishes host TX descriptors with owning entries; outstanding streaming mappings are separate.",
+        "report_or_receipt": [
+          "s2:L9-L14",
+          "s4:L72"
+        ],
+        "transition": "probe-publish-host-tx",
+        "visible_patch": {
+          "backing-alloc": "s3:L136-L160",
+          "enqueue-owner": "s3:L714-L716",
+          "mark-before-write": "s3:L163-L169",
+          "tx-alloc": "s3:L258-L267",
+          "tx-base": "s3:L274-L276"
+        }
+      },
+      {
+        "meaning": "REG_TX_IRQ_BASE publishes the coherent TX completion ring, not a forwarding base or an IRQ join.",
+        "report_or_receipt": [
+          "s2:L9-L14",
+          "s4:L72"
+        ],
+        "transition": "probe-publish-tx-completion-ring",
+        "visible_patch": {
+          "backing-alloc": "s3:L136-L160",
+          "mark-before-write": "s3:L163-L169",
+          "tx-irq-alloc": "s3:L284-L286",
+          "tx-irq-base": "s3:L289-L295"
+        }
+      },
+      {
+        "meaning": "REG_FWD_BUF_BASE publishes forwarding payload storage: W1700K DTS reserved space (reported) or an owned dynamic table. It is already exposed if the later descriptor allocation fails.",
+        "report_or_receipt": [
+          "s2:L9-L14",
+          "s4:L66",
+          "s4:L70-L72"
+        ],
+        "transition": "probe-publish-forwarding-storage",
+        "visible_patch": {
+          "backing-alloc": "s3:L136-L160",
+          "fwd-desc": "s3:L318-L324",
+          "fwd-payload": "s3:L306-L316",
+          "mark-before-write": "s3:L163-L169"
+        }
+      },
+      {
+        "meaning": "REG_FWD_DSCP_BASE is the distinct forwarding descriptor table; host idle does not retire it.",
+        "report_or_receipt": [
+          "s2:L3-L14",
+          "s2:L21-L25",
+          "s4:L66"
+        ],
+        "transition": "probe-publish-forwarding-descriptors",
+        "visible_patch": {
+          "backing-alloc": "s3:L136-L160",
+          "fwd-desc": "s3:L318-L324",
+          "mark-before-write": "s3:L163-L169"
+        }
+      },
+      {
+        "meaning": "Initial selection/open checks admission; host start sets TX/RX enable and takes a user. Probe publication is not contingent on the first open.",
+        "report_or_receipt": [
+          "s2:L9-L11",
+          "s2:L26-L29",
+          "s4:L69"
+        ],
+        "transition": "open-or-select-target",
+        "visible_patch": {
+          "admit": "s3:L460-L467",
+          "host-masks": "s3:L18-L21",
+          "initial-target": "s3:L672-L674",
+          "open-admit": "s3:L552-L556",
+          "open-tx": "s3:L578-L581",
+          "probe-reserve": "s3:L826-L831",
+          "start": "s3:L498-L505"
+        }
+      },
+      {
+        "meaning": "TX admits under RCU, takes an exclusive skb header on the checked path and records the BQL owner. Ordinary TX completion handles the indicated entry only; it cannot report BQL to a detached owner.",
+        "report_or_receipt": [
+          "s2:L30-L33",
+          "s4:L64-L65"
+        ],
+        "transition": "ordinary-tx",
+        "visible_patch": {
+          "completion-bql": "s3:L228-L240",
+          "completion-mapping": "s3:L213-L221",
+          "enqueue-owner": "s3:L714-L716",
+          "exclusive-header": "s3:L697-L708",
+          "wake-guard": "s3:L204-L206",
+          "xmit-admit": "s3:L686-L690"
+        }
+      },
+      {
+        "meaning": "Mark the netdev quiescing and disable its TX queues, scrub only that netdev's metadata across both engines, then reset BQL. This doesn't unmap outstanding payloads. A non-last user does not stop the shared engine.",
+        "report_or_receipt": [
+          "s2:L26-L33",
+          "s4:L63-L64"
+        ],
+        "transition": "netdev-close",
+        "visible_patch": {
+          "close-bql": "s3:L588-L596",
+          "last-user-poll": "s3:L517-L547",
+          "metadata-only": "s3:L469-L496",
+          "wake-guard": "s3:L204-L206"
+        }
+      },
+      {
+        "meaning": "Check the destination, disable that netdev TX, start target and switch its RCU pointer, join old readers, disarm old BQL before reset, wake TX, then put the old QDMA user. It is not a drain; rollback also uses guarded selection.",
+        "report_or_receipt": [
+          "s2:L28-L33",
+          "s4:L67-L69"
+        ],
+        "transition": "migrate-running-port",
+        "visible_patch": {
+          "last-user-poll": "s3:L517-L547",
+          "metadata-only": "s3:L469-L496",
+          "migration-join": "s3:L636-L655",
+          "migration-target": "s3:L614-L632",
+          "qos-lan": "s3:L743-L756",
+          "qos-rollback": "s3:L811-L815",
+          "qos-wan": "s3:L781-L804"
+        }
+      },
+      {
+        "meaning": "If admitted after the last user drops, clear host TX/RX enable and poll GLOBAL_CFG (1 ms sleep, nominal 50 ms bound). A shared or already blocked/detaching engine does not reach this poll.",
+        "report_or_receipt": [
+          "s2:L3-L6",
+          "s2:L26-L29",
+          "s4:L63",
+          "s4:L68"
+        ],
+        "transition": "last-user-disable-and-poll",
+        "visible_patch": {
+          "admit": "s3:L460-L467",
+          "host-idle": "s3:L507-L515",
+          "host-masks": "s3:L18-L21",
+          "last-user-poll": "s3:L517-L547"
+        }
+      },
+      {
+        "meaning": "No TX/RX enable or busy bits and initialized TX writeback bit set: only the driver's scoped host TX cleanup path. Zero, busy or still-enabled is not a passing observation.",
+        "report_or_receipt": [
+          "s2:L3-L6",
+          "s2:L21-L28",
+          "s4:L63",
+          "s4:L68"
+        ],
+        "transition": "host-idle-observation",
+        "visible_patch": {
+          "host-idle": "s3:L507-L515",
+          "host-masks": "s3:L18-L21",
+          "host-tx-cleanup-entry": "s3:L298-L301",
+          "last-user-poll": "s3:L517-L547"
+        }
+      },
+      {
+        "meaning": "Terminal poll failure parks this engine and returns before forced TX cleanup. The other engine is not parked by this branch. Future open/TX and migration onto the parked engine are rejected.",
+        "report_or_receipt": [
+          "s2:L26-L29",
+          "s4:L40-L48",
+          "s4:L69"
+        ],
+        "transition": "timeout-quarantine",
+        "visible_patch": {
+          "admit": "s3:L460-L467",
+          "last-user-poll": "s3:L517-L547",
+          "migration-target": "s3:L614-L632",
+          "open-admit": "s3:L552-L556",
+          "park-join": "s3:L407-L432",
+          "xmit-admit": "s3:L686-L690"
+        }
+      },
+      {
+        "meaning": "Park blocks software admission, disables started NAPI, clears host enable and reads back if exposed (value not used), masks each registered bank and synchronizes its IRQ. These are shutdown actions, not a device drain.",
+        "report_or_receipt": [
+          "s2:L21-L25"
+        ],
+        "transition": "cpu-and-irq-join",
+        "visible_patch": {
+          "irq-gate": "s3:L332-L337",
+          "irq-requested": "s3:L340-L343",
+          "irq-requested-field": "s3:L892-L893",
+          "napi-disable-rx": "s3:L402-L404",
+          "napi-disable-tx": "s3:L394-L398",
+          "napi-start": "s3:L385-L387",
+          "park-join": "s3:L407-L432"
+        }
+      },
+      {
+        "meaning": "Global detach under RTNL/flow-offload locks and an RCU join, then park both QDMAs before the port teardown path. Earlier partial setup can reach per-engine cleanup; even never-opened engines can already be exposed.",
+        "report_or_receipt": [
+          "s2:L9-L11",
+          "s2:L21-L25",
+          "s4:L70-L74"
+        ],
+        "transition": "remove-or-late-probe-unwind",
+        "visible_patch": {
+          "cleanup-rx": "s3:L357-L372",
+          "full-detach": "s3:L438-L452",
+          "late-probe-error": "s3:L836-L841",
+          "park-join": "s3:L407-L432",
+          "probe-cleanup": "s3:L844-L847",
+          "remove-cleanup": "s3:L862-L865",
+          "remove-stop": "s3:L857-L859"
+        }
+      },
+      {
+        "meaning": "Cleanup removes NAPI and disables exposed RX direct recycling, but does not destroy the pools or force TX cleanup of the exposed engine. Keep its DMA tables, entries and pending mappings; the owner action retains the front-end, device and module if any engine is exposed.",
+        "report_or_receipt": [
+          "s2:L21-L25",
+          "s2:L35-L39",
+          "s4:L41",
+          "s4:L46"
+        ],
+        "transition": "retain-exposed",
+        "visible_patch": {
+          "cleanup-rx": "s3:L357-L372",
+          "cleanup-tx": "s3:L374-L382",
+          "release-owner": "s3:L61-L79"
+        }
+      },
+      {
+        "meaning": "An unexposed sibling can unwind its allocations. Only if neither engine was exposed may the owner action release the board slot, device and module references.",
+        "report_or_receipt": [
+          "s2:L21-L25",
+          "s2:L35-L39",
+          "s4:L70"
+        ],
+        "transition": "unwind-unexposed",
+        "visible_patch": {
+          "cleanup-rx": "s3:L357-L372",
+          "cleanup-tx": "s3:L374-L382",
+          "free-unexposed": "s3:L39-L52",
+          "release-owner": "s3:L61-L79"
+        }
+      }
+    ]
+  },
+  "stop_bus": "2c9560e60833d4ee8a56c1be50945fa11bd6dafcff3446435bc2d29186f572e3"
+}

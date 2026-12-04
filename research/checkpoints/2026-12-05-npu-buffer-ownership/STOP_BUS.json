@@ -1,0 +1,507 @@
+{
+  "callbacks": {
+    "10": {
+      "access_sha256": "6db555206cb201034149e93e494d9f8ef5212cb7dcfff9a1c35cf949b4ef5480",
+      "cpu_harts": {
+        "0": 471
+      },
+      "data_accesses": 151,
+      "distinct_pcs": 469,
+      "engine_register_intersections": {
+        "gdma": [],
+        "host_ring_configuration": [],
+        "ppe_observed": [],
+        "rx_ring_publication": []
+      },
+      "external_or_other": [
+        {
+          "address": 515948544,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948592,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948596,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 203423748,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        },
+        {
+          "address": 515948544,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        }
+      ],
+      "external_writes": [
+        {
+          "address": 515948544,
+          "hart": 0,
+          "instruction": 49288,
+          "pc": 2214872818,
+          "value": 1,
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "hart": 0,
+          "instruction": 56520,
+          "pc": 2214873022,
+          "value": 7,
+          "width": 4
+        },
+        {
+          "address": 203423748,
+          "hart": 0,
+          "instruction": 50112,
+          "pc": 2214605020,
+          "value": 9,
+          "width": 4
+        }
+      ],
+      "first_pc": 2214604978,
+      "last_pc": 2214872778,
+      "named_entries": {
+        "npu_admission_close": 0,
+        "npu_admission_control": 1,
+        "npu_admission_retire_irq": 0,
+        "npu_barrier_arm": 0,
+        "npu_barrier_prepare": 0,
+        "npu_barrier_record_drain": 0,
+        "npu_barrier_release": 0,
+        "npu_barrier_stop": 0,
+        "npu_control_v2_dispatch_gate": 1,
+        "npu_emulation_irq_dispatch": 1,
+        "npu_emulation_mailbox": 1
+      },
+      "observed_instructions": 471,
+      "pc_sha256": "02ae7dcbed05bd39cdf514e20ae02b13a4d7880f8fe7f0da733f0400c2b6d1f4",
+      "per_class": [
+        {
+          "count": 28,
+          "operation": "r",
+          "region": "bound-packet"
+        },
+        {
+          "count": 30,
+          "operation": "w",
+          "region": "bound-packet"
+        },
+        {
+          "count": 19,
+          "operation": "r",
+          "region": "code-or-local-stack"
+        },
+        {
+          "count": 19,
+          "operation": "w",
+          "region": "code-or-local-stack"
+        },
+        {
+          "count": 4,
+          "operation": "r",
+          "region": "external-or-other"
+        },
+        {
+          "count": 3,
+          "operation": "w",
+          "region": "external-or-other"
+        },
+        {
+          "count": 47,
+          "operation": "r",
+          "region": "sram"
+        },
+        {
+          "count": 1,
+          "operation": "w",
+          "region": "sram"
+        }
+      ],
+      "per_named_function": {
+        "npu_admission_control": 60,
+        "npu_control_v2_dispatch_gate": 43,
+        "npu_emulation_irq_dispatch": 12,
+        "npu_emulation_mailbox": 18,
+        "outside-named-functions": 18
+      }
+    },
+    "8": {
+      "access_sha256": "df9885728d8e7b16b3a9b5cf5ebfd764a2c058134da091f61959f5c110dbfb4f",
+      "cpu_harts": {
+        "0": 464
+      },
+      "data_accesses": 144,
+      "distinct_pcs": 462,
+      "engine_register_intersections": {
+        "gdma": [],
+        "host_ring_configuration": [],
+        "ppe_observed": [],
+        "rx_ring_publication": []
+      },
+      "external_or_other": [
+        {
+          "address": 515948544,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948592,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948596,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 203423748,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        },
+        {
+          "address": 515948544,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        }
+      ],
+      "external_writes": [
+        {
+          "address": 515948544,
+          "hart": 0,
+          "instruction": 49288,
+          "pc": 2214872818,
+          "value": 1,
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "hart": 0,
+          "instruction": 56520,
+          "pc": 2214873022,
+          "value": 7,
+          "width": 4
+        },
+        {
+          "address": 203423748,
+          "hart": 0,
+          "instruction": 50112,
+          "pc": 2214605020,
+          "value": 9,
+          "width": 4
+        }
+      ],
+      "first_pc": 2214604978,
+      "last_pc": 2214872778,
+      "named_entries": {
+        "npu_admission_close": 0,
+        "npu_admission_control": 1,
+        "npu_admission_retire_irq": 0,
+        "npu_barrier_arm": 0,
+        "npu_barrier_prepare": 0,
+        "npu_barrier_record_drain": 0,
+        "npu_barrier_release": 0,
+        "npu_barrier_stop": 0,
+        "npu_control_v2_dispatch_gate": 1,
+        "npu_emulation_irq_dispatch": 1,
+        "npu_emulation_mailbox": 1
+      },
+      "observed_instructions": 464,
+      "pc_sha256": "3841fecbd25c80f404bbbaac30465ce49f2eba57d6944af04d760379b2b28edc",
+      "per_class": [
+        {
+          "count": 24,
+          "operation": "r",
+          "region": "bound-packet"
+        },
+        {
+          "count": 22,
+          "operation": "w",
+          "region": "bound-packet"
+        },
+        {
+          "count": 19,
+          "operation": "r",
+          "region": "code-or-local-stack"
+        },
+        {
+          "count": 19,
+          "operation": "w",
+          "region": "code-or-local-stack"
+        },
+        {
+          "count": 4,
+          "operation": "r",
+          "region": "external-or-other"
+        },
+        {
+          "count": 3,
+          "operation": "w",
+          "region": "external-or-other"
+        },
+        {
+          "count": 48,
+          "operation": "r",
+          "region": "sram"
+        },
+        {
+          "count": 5,
+          "operation": "w",
+          "region": "sram"
+        }
+      ],
+      "per_named_function": {
+        "npu_admission_control": 53,
+        "npu_control_v2_dispatch_gate": 43,
+        "npu_emulation_irq_dispatch": 12,
+        "npu_emulation_mailbox": 18,
+        "outside-named-functions": 18
+      }
+    },
+    "9": {
+      "access_sha256": "3495e480fce516a4ca5888e899220c7bce3561abb7ed908de20d650da5b10501",
+      "cpu_harts": {
+        "0": 491
+      },
+      "data_accesses": 151,
+      "distinct_pcs": 489,
+      "engine_register_intersections": {
+        "gdma": [],
+        "host_ring_configuration": [],
+        "ppe_observed": [],
+        "rx_ring_publication": []
+      },
+      "external_or_other": [
+        {
+          "address": 515948544,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948592,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948596,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "count": 1,
+          "operation": "r",
+          "width": 4
+        },
+        {
+          "address": 203423748,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        },
+        {
+          "address": 515948544,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "count": 1,
+          "operation": "w",
+          "width": 4
+        }
+      ],
+      "external_writes": [
+        {
+          "address": 515948544,
+          "hart": 0,
+          "instruction": 49288,
+          "pc": 2214872818,
+          "value": 1,
+          "width": 4
+        },
+        {
+          "address": 515948604,
+          "hart": 0,
+          "instruction": 56520,
+          "pc": 2214873022,
+          "value": 7,
+          "width": 4
+        },
+        {
+          "address": 203423748,
+          "hart": 0,
+          "instruction": 50112,
+          "pc": 2214605020,
+          "value": 9,
+          "width": 4
+        }
+      ],
+      "first_pc": 2214604978,
+      "last_pc": 2214872778,
+      "named_entries": {
+        "npu_admission_close": 0,
+        "npu_admission_control": 1,
+        "npu_admission_retire_irq": 0,
+        "npu_barrier_arm": 0,
+        "npu_barrier_prepare": 0,
+        "npu_barrier_record_drain": 0,
+        "npu_barrier_release": 0,
+        "npu_barrier_stop": 1,
+        "npu_control_v2_dispatch_gate": 1,
+        "npu_emulation_irq_dispatch": 1,
+        "npu_emulation_mailbox": 1
+      },
+      "observed_instructions": 491,
+      "pc_sha256": "5696b08e5601732ec2e8fe0c1fe3b1b5173da156f20ead71c6047a79ff8f0394",
+      "per_class": [
+        {
+          "count": 24,
+          "operation": "r",
+          "region": "bound-packet"
+        },
+        {
+          "count": 22,
+          "operation": "w",
+          "region": "bound-packet"
+        },
+        {
+          "count": 22,
+          "operation": "r",
+          "region": "code-or-local-stack"
+        },
+        {
+          "count": 22,
+          "operation": "w",
+          "region": "code-or-local-stack"
+        },
+        {
+          "count": 4,
+          "operation": "r",
+          "region": "external-or-other"
+        },
+        {
+          "count": 3,
+          "operation": "w",
+          "region": "external-or-other"
+        },
+        {
+          "count": 52,
+          "operation": "r",
+          "region": "sram"
+        },
+        {
+          "count": 2,
+          "operation": "w",
+          "region": "sram"
+        }
+      ],
+      "per_named_function": {
+        "npu_admission_control": 57,
+        "npu_barrier_stop": 3,
+        "npu_control_v2_dispatch_gate": 43,
+        "npu_emulation_irq_dispatch": 12,
+        "npu_emulation_mailbox": 18,
+        "outside-named-functions": 18
+      }
+    }
+  },
+  "full_owner": "ce7fe3dc3996ffb359b8cd4628f77d58efb755238f225b347f05c879d8fb3740",
+  "irq_source_sha256": "bb6210b2a4ce60c4ff78b238305513384c38a1712bb821242ba4d61112942e35",
+  "matched": 10,
+  "monitors": {
+    "gdma": [
+      531824640,
+      531824644,
+      531824648,
+      531824656,
+      531824660,
+      531824664,
+      531824688,
+      531824692,
+      531824696,
+      531825156
+    ],
+    "host_ring_configuration": [
+      515952800,
+      515952804,
+      515952816,
+      515952820,
+      515953024,
+      515953040
+    ],
+    "ppe_observed": [
+      531628132,
+      531956992,
+      531959296,
+      531959300,
+      531959324,
+      531959368,
+      531959604,
+      531960064,
+      531961088,
+      531963392,
+      531963396,
+      531963464,
+      531965184
+    ],
+    "rx_ring_publication": [
+      531958024,
+      531958028,
+      531958040,
+      531958044
+    ]
+  },
+  "observer_guest_writes": false,
+  "physical": false,
+  "scope": "All emulated data accesses in each complete selected wire callback, not independent bus masters or a running device generation.",
+  "selected": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "stop": "56f0e77eb1536354ea2f61d43ed896298e406136fae9ab0ee626a4623a6debfe",
+  "stopped_before": 11
+}

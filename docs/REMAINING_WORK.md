@@ -1,11 +1,11 @@
 # Remaining W1700K Work
 
-## After Integrated RX Startup
+## After RX Buffer Ownership
 
 The [RX startup integration](../research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) now covers the ID ring, ROM lookup, bootstrap anchors, general fill and RX setup from loader-published reset. Five calls moved; two allocation callers were reconstructed in place to preserve their true return addresses. The gate stayed closed. The [early STOP and native selector evidence](../research/checkpoints/2026-12-05-npu-ingress-workers/REPORT.md) is not a positive device stop or release.
 
 1. Trace the actual generation owner for ingress, copy, PPE/tunnel, Wi-Fi DMA and IRQ publication. Obtain stop-matched quiescence evidence before any preparation, release, rearm or TX token reuse. A parked mask is not a drain.
-2. Before linking the ordinary ID pop or buffer/lock helpers, compare real contention, fallback and caller ownership against the selected code. The isolated 40-case ID-pop differential is not a lock or lifetime proof. Preserve both allocation-caller links, the selected statistics routes and the original reset as a control; registration and auxiliary service are not linked.
+2. The [startup-only ordinary ID pop](../research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) is now linked. Its other runtime caller remains native. Before extending runtime ownership, establish the actual interconnect's pending-read/grant contract and join a genuine runtime RX indication to its correct owner; two executing CPU contexts and an explicit arbiter model do not measure the chip. Compare the secondary pop and producer/reset helpers on their distinct rings and lock banks. Preserve both allocation links and the statistics routes; registration and auxiliary service are still experimental.
 3. Join device-originated radio START completion and READY, actual RX indication/host IRQ, TXFREE retirement, complete current FIT and physical bidirectional traffic. Keep production TX7 and the disconnected-board boundary unchanged.
 
 ## After The Primary RX Consumer

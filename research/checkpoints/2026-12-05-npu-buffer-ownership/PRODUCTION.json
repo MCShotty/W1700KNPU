@@ -1,0 +1,36 @@
+{
+  "components": {
+    "allocator": "2219800b8e3c74d57854d976da48e491eca5ec36a3ecd6661e80e7183e2d582d",
+    "base": "e1803e859c0975076aca6a790b013dae0c6ed9a7ff959aa14c408a262bb890ac",
+    "bridge": "996121a30b8a397f57efeedb1fcbc93c6edcdde6299fb826d2df610c252c2f2e",
+    "cold-descriptor": "4dfb6dae90796df22f88c7cbd1acf4452e782836e0e2f3c526c773b00aaa539f",
+    "cold-inode": "d1796c72fc05e1514d3412f3b47c12ba58806a523b34ce5de0f057c371cc1ce0",
+    "cold-packets": "287742afdc123857d530e07d0ca94cba623877b3fb88ab505b385ae897eaa8c1",
+    "cold-pages": "ed4f202af41d6a45e1f8db518e6c4d037b42b1c65857a6e203b72cf42d4cbeef",
+    "cold-pcie-tail": "630631379abd7f87efccad46f6c6fbdc7674ba71efc451015397c9551ab03a8d",
+    "cold-rings": "4f5e632c9cb981f7efd8024c36103f044034e6ae3830282b5370331f34b9d65e",
+    "cold-rx-event": "b33acefe27c68892d8e8a9d2c24842296b34218c2a698312d93eaefad6cff02e",
+    "cold-rx-pcie": "1f002a588ddece9aebda93cfd03c5dd88671ee9a101daf36b27cda1c6840d970",
+    "cold-tx": "66539a5409adf2df2393c77cdc1650b91e179bc51dc944d1459c511a78d6530a",
+    "cold-tx-buffer": "6f260c627a7b44c13a268e495eb1faa675f1c34b9d7b0c6e43942b8bdd949b68",
+    "cold-txdone": "7721b6f8a4cc9f1aab5fee2bedd3f2e188d142046704eeda8eff7466a740bfda",
+    "egress": "bfa45a3d34254508fe1cc6480f6c79dd0664e5b4765e4550fd7cc65f04d05fb4",
+    "headers": "f85af3ce8ecdbb346b50bbefaef56e33583c44087413a38e9bb7a613454dd9b3",
+    "order": "99515c31abf83b30e4b7d171f717a5536d6a5e4011e3c6107364ddc53c3e46b7",
+    "packets": "c7cb5c5a686f77a173de8521b2cc732c4399438c1b04a9e5bad98a080f864367",
+    "reset": "f541a628420199a4b1acd45b6a16843fb43ab468e9c80cd616a5a26535a0421b",
+    "rro-wire": "58104f6d3ec2b92a3e8e345d7f3373467cf9350ea3672790061bd3f011e85c79",
+    "rx-publish": "3390b168f41c70fe008708ba8fb3f8983182848556eae470ea776344de19a945",
+    "rx-stats": "e4126dcb4f541842f756f3b7eb204b4fb80699858d1a0b464ab7d2fcb5d5dc54",
+    "txdone": "95302c611865cfbdf30ef5f8694678e36cb70e9c1cac384f1790615b7cd9302c"
+  },
+  "experimental_selected": false,
+  "linked_image_tests": 25,
+  "lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "physical": false,
+  "raw": {
+    "CODE.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "DATA.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+    "manifest.json": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54"
+  }
+}

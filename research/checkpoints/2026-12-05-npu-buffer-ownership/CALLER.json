@@ -1,0 +1,272 @@
+{
+  "cases": {
+    "all-available": {
+      "caller_issued": 2048,
+      "caller_refused": 0,
+      "counter_values": [
+        2041,
+        4294967287
+      ],
+      "events": 8192,
+      "final_cursor": 2048,
+      "full_descriptors": "12e899a48d7e3ca25ef7635e19c07de0aecc2bbea0656ef25470b82879ecb154",
+      "guards_intact": true,
+      "ordered": "614ac5bc69373bae70ac2e4e0ce9796329e7d4d9bb980b3f04ce87f2c1ebed81",
+      "pop_consumed": 2048,
+      "pops": 2048,
+      "publication": [
+        [
+          1024,
+          531958024,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          0
+        ]
+      ],
+      "refused_first": [],
+      "refused_last": []
+    },
+    "empty": {
+      "caller_issued": 0,
+      "caller_refused": 2048,
+      "counter_values": [
+        4294967289,
+        2039
+      ],
+      "events": 4096,
+      "final_cursor": 0,
+      "full_descriptors": "77007cd74a06dc54e5114d01a41d2721679d5668a0c20022fe102c87ad4d65b8",
+      "guards_intact": true,
+      "ordered": "facf47a291e6d2e31d1d05995f0bb5e936e993a1bed278550905f0afc7b7b8f4",
+      "pop_consumed": 0,
+      "pops": 2048,
+      "publication": [
+        [
+          1024,
+          531958024,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          0
+        ]
+      ],
+      "refused_first": [
+        0,
+        1
+      ],
+      "refused_last": [
+        2046,
+        2047
+      ]
+    },
+    "occupied-ffff": {
+      "caller_issued": 5,
+      "caller_refused": 2043,
+      "counter_values": [
+        4294967294,
+        2034
+      ],
+      "events": 4106,
+      "final_cursor": 3,
+      "full_descriptors": "c5a9f93c7453c01908e37fc1ed99d913af63c06dfdd7bbea19a64eb5ea7a00c4",
+      "guards_intact": true,
+      "ordered": "5925112ed4e0390aa3aa0e4e40101429b0e5849ed910ba74d332b3a237e36002",
+      "pop_consumed": 6,
+      "pops": 2048,
+      "publication": [
+        [
+          1024,
+          531958024,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          0
+        ]
+      ],
+      "refused_first": [
+        3,
+        6
+      ],
+      "refused_last": [
+        2046,
+        2047
+      ]
+    },
+    "one-before-boundary": {
+      "caller_issued": 1,
+      "caller_refused": 2047,
+      "counter_values": [
+        4294967290,
+        2038
+      ],
+      "events": 4098,
+      "final_cursor": 18,
+      "full_descriptors": "4c0985f0f33a5bddce27d754a9ae2368c17aaf6de70e770394b112e4f3523e45",
+      "guards_intact": true,
+      "ordered": "eefff234dcd838b42fea6e125f0a3b7819960a55efe39018ae2dd3480d03f6d3",
+      "pop_consumed": 1,
+      "pops": 2048,
+      "publication": [
+        [
+          1024,
+          531958024,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          0
+        ]
+      ],
+      "refused_first": [
+        1,
+        2
+      ],
+      "refused_last": [
+        2046,
+        2047
+      ]
+    },
+    "ring-one-only": {
+      "caller_issued": 1024,
+      "caller_refused": 1024,
+      "counter_values": [
+        1017,
+        1015
+      ],
+      "events": 6144,
+      "final_cursor": 4124,
+      "full_descriptors": "6bb7c95484cdd593cb117471581ef83462fcedc5486ac259d3d8b2116348dc78",
+      "guards_intact": true,
+      "ordered": "51d2b137493e8438eb2abfa2208507b08928c38e48ef5916400a03ce8354a114",
+      "pop_consumed": 1024,
+      "pops": 2048,
+      "publication": [
+        [
+          1024,
+          531958024,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          0
+        ]
+      ],
+      "refused_first": [
+        1024,
+        1025
+      ],
+      "refused_last": [
+        2046,
+        2047
+      ]
+    },
+    "wrap-mid-ring": {
+      "caller_issued": 1900,
+      "caller_refused": 148,
+      "counter_values": [
+        1893,
+        139
+      ],
+      "events": 7896,
+      "final_cursor": 1858,
+      "full_descriptors": "9a1eb2688c43aae8147642104e2769dfcddad444cb4d79f641a776a52573692b",
+      "guards_intact": true,
+      "ordered": "ba4d68109dc276f73ed1f6a5bec972be3fef272bd94fcce281536a4e6d3d289e",
+      "pop_consumed": 1900,
+      "pops": 2048,
+      "publication": [
+        [
+          1024,
+          531958024,
+          1023
+        ],
+        [
+          1024,
+          531958028,
+          0
+        ],
+        [
+          2048,
+          531958040,
+          1023
+        ],
+        [
+          2048,
+          531958044,
+          0
+        ]
+      ],
+      "refused_first": [
+        1900,
+        1901
+      ],
+      "refused_last": [
+        2046,
+        2047
+      ]
+    }
+  },
+  "pair": "21c919a4d1e60e1b8762c670875f88db784d1f3ed41cad29a9942625385253ae",
+  "physical": false,
+  "pop_stub": false,
+  "scope": "Isolated real source-built caller and nested real pop. Only the ring-base getter and refusal logger are modeled; no IRQ or device traffic."
+}

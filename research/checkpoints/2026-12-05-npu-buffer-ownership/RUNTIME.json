@@ -1,0 +1,194 @@
+{
+  "device_irq": false,
+  "modeled_hart_id": true,
+  "original_pop": 2214611990,
+  "pair": "21c919a4d1e60e1b8762c670875f88db784d1f3ed41cad29a9942625385253ae",
+  "physical": false,
+  "runtime": {
+    "cases": {
+      "0:diagnostic:boundary": {
+        "pc": 2214640342,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "helper-entry",
+        "trace_sha256": "ee1ad8bec665d0294697b5ed7bbcaa64fed6d7d4fb8f568d39ccfc71d44d9fc6"
+      },
+      "0:empty-pop:boundary": {
+        "pc": 1179713536,
+        "pop_a0": 4294967295,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "caller-return",
+        "trace_sha256": "ee24ce031b9add0ca31a83d079984cda3045448b01042ad278792451b88960d3"
+      },
+      "0:empty-pop:call": {
+        "pc": 2214633076,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "before-call",
+        "trace_sha256": "4ff3ec24b33b24d12e1130c399d5eae14ed3b41ab14117c98c6120ece6e749e4"
+      },
+      "0:empty-pop:pop-return": {
+        "pc": 2214633080,
+        "pop_a0": 4294967295,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "at-pop-return",
+        "trace_sha256": "45a6d91181d17f64c137440243897eb8f7d5353f9fab3e17d922efbbe61003b2"
+      },
+      "0:no-descriptor:boundary": {
+        "pc": 1179713536,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "caller-return",
+        "trace_sha256": "846b73c19e31f1fd2b709fab498a4260b23016dfc8ca0a8b0c7b7563f5dc4bd5"
+      },
+      "0:owned:boundary": {
+        "pc": 2214654442,
+        "pop_a0": 2051,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "helper-entry",
+        "trace_sha256": "d994dafa82f7b5f5c674a141f5d932ec0516d0644dc2b564f9809ba458b22656"
+      },
+      "0:owned:call": {
+        "pc": 2214633076,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "before-call",
+        "trace_sha256": "4ff3ec24b33b24d12e1130c399d5eae14ed3b41ab14117c98c6120ece6e749e4"
+      },
+      "0:owned:pop-return": {
+        "pc": 2214633080,
+        "pop_a0": 2051,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "at-pop-return",
+        "trace_sha256": "ba6553d72b3bd97cd25c864daca281a5723664d2e960ecb61f6f54a36cf0cbe2"
+      },
+      "1:diagnostic:boundary": {
+        "pc": 2214640342,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "helper-entry",
+        "trace_sha256": "b05e588b8eb20a87277b2dd5c39fc962d12e5a3a279350167c5efe83b0b2b803"
+      },
+      "1:empty-pop:boundary": {
+        "pc": 1179713536,
+        "pop_a0": 4294967295,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "caller-return",
+        "trace_sha256": "e03af320fc3aa1a0b4f0008f4ea8c14d237da8b47b7b1bfd5b1016b795e17773"
+      },
+      "1:empty-pop:call": {
+        "pc": 2214633076,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "before-call",
+        "trace_sha256": "74ae8d168dcac8a094082589b62ce84f51c8a5bdc353142a2c3a02a8130179b2"
+      },
+      "1:empty-pop:pop-return": {
+        "pc": 2214633080,
+        "pop_a0": 4294967295,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "at-pop-return",
+        "trace_sha256": "e45b303c2287e3b1c63749c2032a9510421c56f51a8867bda5b90b6b317f2c44"
+      },
+      "1:no-descriptor:boundary": {
+        "pc": 1179713536,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "caller-return",
+        "trace_sha256": "9059c539c11fa86005271a987896630e9deff31573e509eec43f0306b20f027f"
+      },
+      "1:owned:boundary": {
+        "pc": 2214654442,
+        "pop_a0": 2175,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "helper-entry",
+        "trace_sha256": "33d87304cf3d3687f230cb4348abd5f1b9f1021d9926edab985a738b72e68391"
+      },
+      "1:owned:call": {
+        "pc": 2214633076,
+        "pop_a0": null,
+        "pop_abi": null,
+        "pop_link": null,
+        "stop": "before-call",
+        "trace_sha256": "74ae8d168dcac8a094082589b62ce84f51c8a5bdc353142a2c3a02a8130179b2"
+      },
+      "1:owned:pop-return": {
+        "pc": 2214633080,
+        "pop_a0": 2175,
+        "pop_abi": true,
+        "pop_link": 2214633080,
+        "stop": "at-pop-return",
+        "trace_sha256": "8d13b693aef415d316b79b2bcc77c3ad364d07d74654de7bde4e6c0ca719c029"
+      }
+    },
+    "layout": {
+      "child": {
+        "pop_end": 2214612172,
+        "runtime": [
+          2214632868,
+          2214633076,
+          2214611990,
+          2214633080
+        ],
+        "source_startup": [
+          2214943730,
+          "lui",
+          2214943794,
+          2214948864,
+          2214943796
+        ]
+      },
+      "child_code": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54",
+      "equal_windows": {
+        "caller": [
+          2214632868,
+          2214633416,
+          "efa6050378dcba45d1eadd91b63a65f3de449177ce9d20c164c691688e5d0670"
+        ],
+        "original_pop": [
+          2214611990,
+          2214612172,
+          "09ee685408d9d21cdadfcfe40d7c7c6555f9e79c2489004a051761ae2953773b"
+        ],
+        "source_start_c_jalr": [
+          2214943794,
+          2214943796,
+          "c48349b1e4a8e7d3efb30b6a45a03956ca5d59cd8ab44c221cb5085ec4a5e567"
+        ]
+      },
+      "parent": {
+        "pop_end": 2214612172,
+        "runtime": [
+          2214632868,
+          2214633076,
+          2214611990,
+          2214633080
+        ],
+        "source_startup": [
+          2214943730,
+          "addi",
+          2214943794,
+          2214611990,
+          2214943796
+        ]
+      },
+      "parent_code": "9c1b02d1576156746153e50198421a76d88f6e6bc7b424d76b41614374d5e22e"
+    }
+  },
+  "runtime_return": 2214633080,
+  "startup_return": 2214943796
+}
