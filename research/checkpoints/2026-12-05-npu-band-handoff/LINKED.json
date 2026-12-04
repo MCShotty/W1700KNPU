@@ -1,0 +1,499 @@
+{
+  "composition": {
+    "baseline": {
+      "original_pop": {
+        "end": 2214612172,
+        "return_pcs": [
+          2214612146,
+          2214612170
+        ],
+        "sha256": "09ee685408d9d21cdadfcfe40d7c7c6555f9e79c2489004a051761ae2953773b",
+        "start": 2214611990
+      },
+      "selected_core2_gate_hooks": [
+        {
+          "end": 2214653058,
+          "sha256": "98a70be79ff70d2cdd8f8e2aaa480483a0cb40d8741812d1f68c5cef71a5fcc7",
+          "start": 2214653054,
+          "target": 2214876996
+        },
+        {
+          "end": 2214653126,
+          "sha256": "c7b2b3e04222c8219e3f34f360e06b138728c5c1df131336b9fbcd1a45e1247a",
+          "start": 2214653122,
+          "target": 2214877304
+        },
+        {
+          "end": 2214653162,
+          "sha256": "54f6c3ed1e93ca32a2d6753f589eaefe8c7a4ff080c1034576c2ac58f516e9c8",
+          "start": 2214653158,
+          "target": 2214877604
+        }
+      ],
+      "selected_startup_gate": {
+        "end": 2214650750,
+        "sha256": "214bd3e7d704c70796560207233ef3609494e6b7b1434580480e43436c4ab661",
+        "start": 2214650746,
+        "target": 2214883328
+      },
+      "tx7_calls": [
+        {
+          "link": 2214633146,
+          "original": 2214654442,
+          "pc": 2214633142,
+          "rd": 1,
+          "size": 4,
+          "target": 2214654442
+        },
+        {
+          "link": 2214633308,
+          "original": 2214654388,
+          "pc": 2214633304,
+          "rd": 1,
+          "size": 4,
+          "target": 2214654388
+        },
+        {
+          "link": 2214633378,
+          "original": 2214654388,
+          "pc": 2214633374,
+          "rd": 1,
+          "size": 4,
+          "target": 2214654388
+        },
+        {
+          "link": 2214633080,
+          "original": 2214611990,
+          "pc": 2214633076,
+          "rd": 1,
+          "size": 4,
+          "target": 2214611990
+        }
+      ],
+      "tx7_code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "tx7_startup": {
+        "link": 2214633700,
+        "pc": 2214633696,
+        "rd": 1,
+        "size": 4,
+        "target": 2214611990
+      },
+      "w22_calls": [
+        {
+          "link": 2214633146,
+          "original": 2214654442,
+          "pc": 2214633142,
+          "rd": 1,
+          "size": 4,
+          "target": 2214654442
+        },
+        {
+          "link": 2214633308,
+          "original": 2214654388,
+          "pc": 2214633304,
+          "rd": 1,
+          "size": 4,
+          "target": 2214654388
+        },
+        {
+          "link": 2214633378,
+          "original": 2214654388,
+          "pc": 2214633374,
+          "rd": 1,
+          "size": 4,
+          "target": 2214654388
+        },
+        {
+          "link": 2214633080,
+          "original": 2214611990,
+          "pc": 2214633076,
+          "rd": 1,
+          "size": 4,
+          "target": 2214611990
+        }
+      ],
+      "w22_code": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54",
+      "w22_startup": {
+        "link": 2214943796,
+        "pc": 2214943794,
+        "setup": 2214943730,
+        "target": 2214948864
+      }
+    },
+    "changed_call_sites": [
+      2214633142,
+      2214633304,
+      2214633374
+    ],
+    "edits": [
+      [
+        2214633142,
+        2214633146
+      ],
+      [
+        2214633304,
+        2214633308
+      ],
+      [
+        2214633374,
+        2214633378
+      ],
+      [
+        2214949376,
+        2214949424
+      ],
+      [
+        2214949888,
+        2214950402
+      ],
+      [
+        2214950404,
+        2214950460
+      ]
+    ],
+    "evidence": "static image composition",
+    "manifest_pin_checked": true,
+    "manifest_sha256": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+    "mode": "full",
+    "new_windows": [
+      [
+        2214949376,
+        2214949888
+      ],
+      [
+        2214949888,
+        2214952960
+      ]
+    ],
+    "physical": false,
+    "production_selected": false,
+    "raw_data_code_sha_offset": 25664,
+    "retained": {
+      "core2-check-1": {
+        "end": 2214653058,
+        "sha256": "98a70be79ff70d2cdd8f8e2aaa480483a0cb40d8741812d1f68c5cef71a5fcc7",
+        "start": 2214653054
+      },
+      "core2-check-2": {
+        "end": 2214653126,
+        "sha256": "c7b2b3e04222c8219e3f34f360e06b138728c5c1df131336b9fbcd1a45e1247a",
+        "start": 2214653122
+      },
+      "core2-check-3": {
+        "end": 2214653162,
+        "sha256": "54f6c3ed1e93ca32a2d6753f589eaefe8c7a4ff080c1034576c2ac58f516e9c8",
+        "start": 2214653158
+      },
+      "old-band-entry-and-record-neighborhood": {
+        "end": 2214655248,
+        "sha256": "f13f9dac7026348d9fb707d5fb1efc305556fa0c4de995a662205c22fbc68deb",
+        "start": 2214654388
+      },
+      "original-id-pop": {
+        "end": 2214612172,
+        "sha256": "09ee685408d9d21cdadfcfe40d7c7c6555f9e79c2489004a051761ae2953773b",
+        "start": 2214611990
+      },
+      "runtime-original-pop-call/link": {
+        "end": 2214633082,
+        "sha256": "9b334f8f384feee666f566c0ebd86cd2d5e8ddd21b827ce9f4193df2583d7a75",
+        "start": 2214633076
+      },
+      "selected-startup-gate": {
+        "end": 2214650750,
+        "sha256": "214bd3e7d704c70796560207233ef3609494e6b7b1434580480e43436c4ab661",
+        "start": 2214650746
+      },
+      "w22-startup-only-pop": {
+        "end": 2214949008,
+        "sha256": "c204ef9345e3593a2e0f1599274c2ca2213b23f71c4c6e3dce8e3decbce4fbf2",
+        "start": 2214948864
+      },
+      "w22-startup-pop-edge": {
+        "end": 2214943796,
+        "sha256": "c48349b1e4a8e7d3efb30b6a45a03956ca5d59cd8ab44c221cb5085ec4a5e567",
+        "start": 2214943794
+      },
+      "w22-startup-pop-setup": {
+        "end": 2214943734,
+        "sha256": "7ff83a7821ff403e74c2b9caa8f06de1f9a5cc454b37e0425f37608cb478af86",
+        "start": 2214943730
+      }
+    },
+    "stages": [
+      {
+        "calls": [
+          {
+            "link": 2214633146,
+            "original": 2214654442,
+            "pc": 2214633142,
+            "rd": 1,
+            "size": 4,
+            "target": 2214654442
+          },
+          {
+            "link": 2214633308,
+            "original": 2214654388,
+            "pc": 2214633304,
+            "rd": 1,
+            "size": 4,
+            "target": 2214949376
+          },
+          {
+            "link": 2214633378,
+            "original": 2214654388,
+            "pc": 2214633374,
+            "rd": 1,
+            "size": 4,
+            "target": 2214949376
+          },
+          {
+            "link": 2214633080,
+            "original": 2214611990,
+            "pc": 2214633076,
+            "rd": 1,
+            "size": 4,
+            "target": 2214611990
+          }
+        ],
+        "candidate": {
+          "code": "58deefd74ad32a6773f271649ba55783431b2a318dd6fe264c464e0419706360",
+          "data": "04f5b19f05e4681ed90f0dc77ab4fe615a24082541d74bbaff1b908f5a8b68e0",
+          "elf": "63d573073f8d3153f5c4d47698dcd7eb2ec5f01a10357e126b3fa811d4d8420a"
+        },
+        "changed_call_sites": [
+          2214633304,
+          2214633374
+        ],
+        "parent_code": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54",
+        "parent_data": "136cc1902a30ada20774778e4c531d61b9e9e6c33ab117f4ef15545da9232325",
+        "sections": [
+          {
+            "end": 2214633308,
+            "name": ".band_batch_call",
+            "role": "call",
+            "sha256": "1fe6bc2246e32fd94e12f62b31064deb6b44f2cac0787f44f5d1639eb3abbdbf",
+            "start": 2214633304
+          },
+          {
+            "end": 2214633378,
+            "name": ".band_partial_call",
+            "role": "call",
+            "sha256": "68e2f2da52c0644d1127afd3e7a1244a12d92a5f4c99dc5aa0a0a2e917b2db9a",
+            "start": 2214633374
+          },
+          {
+            "end": 2214949424,
+            "name": ".band_publish",
+            "role": "text",
+            "sha256": "55fd8ef517d81ace825169f8dc2a8b3bb4189558a692bdc0fd2c0c5b6112058c",
+            "start": 2214949376
+          },
+          {
+            "end": 2214654948,
+            "name": ".band_record",
+            "role": "stationary",
+            "sha256": "2190026e49d84e4a9aacef5bef00691c9ad2237638b4215ff3bf4c40ffa48c6c",
+            "start": 2214654854
+          },
+          {
+            "end": 2214655248,
+            "name": ".band_special",
+            "role": "stationary",
+            "sha256": "dbda1fea90fc93c6413d5a6607b28e2337963425df744cdfcf0f78ce3f4d2c0a",
+            "start": 2214655240
+          }
+        ],
+        "stage": "publication",
+        "unchanged": [
+          {
+            "end": 2214633304,
+            "sha256": "e97eebf6acf12a2c1d784b43275cd2128bb6b8baadba6cab23e6f228a136cd2b",
+            "start": 2214592512
+          },
+          {
+            "end": 2214633374,
+            "sha256": "af88b1b6c6ffdaa4ed9f7d93d7f7d041c277ee65c7ec572b7a02984ee6fb9062",
+            "start": 2214633308
+          },
+          {
+            "end": 2214949376,
+            "sha256": "f3b33c584aeff59e265287bfd0cd7e56bbadfc0b3841a09af262471135f0578e",
+            "start": 2214633378
+          },
+          {
+            "end": 2215691756,
+            "sha256": "f4ee0e6228592153836a72e7e0a29fab28942cb23286ec709f0408350337b614",
+            "start": 2214949424
+          }
+        ]
+      },
+      {
+        "calls": [
+          {
+            "link": 2214633146,
+            "original": 2214654442,
+            "pc": 2214633142,
+            "rd": 1,
+            "size": 4,
+            "target": 2214949888
+          },
+          {
+            "link": 2214633308,
+            "original": 2214654388,
+            "pc": 2214633304,
+            "rd": 1,
+            "size": 4,
+            "target": 2214949376
+          },
+          {
+            "link": 2214633378,
+            "original": 2214654388,
+            "pc": 2214633374,
+            "rd": 1,
+            "size": 4,
+            "target": 2214949376
+          },
+          {
+            "link": 2214633080,
+            "original": 2214611990,
+            "pc": 2214633076,
+            "rd": 1,
+            "size": 4,
+            "target": 2214611990
+          }
+        ],
+        "candidate": {
+          "code": "55b5e9ad759c7b4b0b8af32e8ff560b41c0726207d06614baf92d5c4c13500ac",
+          "data": "b7306eda09ed97eeeeaa40b52bc6790bf682e5595d87e6c7521a85df2a467125",
+          "elf": "f9aceb0bcd40b19afa9bb52a0ad98f3bba58cdec3144f35fc8863dc040eaf62e"
+        },
+        "changed_call_sites": [
+          2214633142
+        ],
+        "parent_code": "58deefd74ad32a6773f271649ba55783431b2a318dd6fe264c464e0419706360",
+        "parent_data": "04f5b19f05e4681ed90f0dc77ab4fe615a24082541d74bbaff1b908f5a8b68e0",
+        "sections": [
+          {
+            "end": 2214633146,
+            "name": ".forward_call",
+            "role": "call",
+            "sha256": "db0f81c817841e6f94e8990896bd9b05ffb60d52ccb2188db67a749121cc1e02",
+            "start": 2214633142
+          },
+          {
+            "end": 2214950402,
+            "name": ".forward_text",
+            "role": "text",
+            "sha256": "731638c0390dbcb90779d3ebf1a59b2260e9e1fb07f4597f3365e32b679fb3ae",
+            "start": 2214949888
+          },
+          {
+            "end": 2214950460,
+            "name": ".forward_constants",
+            "role": "constants",
+            "sha256": "1f2b3613bbfd229818df17b36a58f4509d5e508d81a9e654d02b1e2eb0ec3793",
+            "start": 2214950404
+          }
+        ],
+        "stage": "full",
+        "unchanged": [
+          {
+            "end": 2214633142,
+            "sha256": "102803ab4f515ef146ef1b8253dc8c8af2d5b89015bcebf3cdbe511a16179879",
+            "start": 2214592512
+          },
+          {
+            "end": 2214949888,
+            "sha256": "c217a9b7fdc62a46181ae99cfbbcadbd714398df59233ed3faed6dd5a0879645",
+            "start": 2214633146
+          },
+          {
+            "end": 2214950404,
+            "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+            "start": 2214950402
+          },
+          {
+            "end": 2215691756,
+            "sha256": "ae54acf6ac29d09b8cd7fc7aade08bfb3abd4c847aea07c6f3f28a35550d2602",
+            "start": 2214950460
+          }
+        ]
+      }
+    ],
+    "unchanged_from_w22": [
+      {
+        "end": 2214633142,
+        "sha256": "102803ab4f515ef146ef1b8253dc8c8af2d5b89015bcebf3cdbe511a16179879",
+        "start": 2214592512
+      },
+      {
+        "end": 2214633304,
+        "sha256": "b82db660bf772c07de19a9538aafb9e811d31bf3aaac9746edb1c89a9b61e516",
+        "start": 2214633146
+      },
+      {
+        "end": 2214633374,
+        "sha256": "af88b1b6c6ffdaa4ed9f7d93d7f7d041c277ee65c7ec572b7a02984ee6fb9062",
+        "start": 2214633308
+      },
+      {
+        "end": 2214949376,
+        "sha256": "f3b33c584aeff59e265287bfd0cd7e56bbadfc0b3841a09af262471135f0578e",
+        "start": 2214633378
+      },
+      {
+        "end": 2214949888,
+        "sha256": "7c4c2b940c41426e36a4cf6c83afababacfb8bb1a1dc39162a95bb812e1d109f",
+        "start": 2214949424
+      },
+      {
+        "end": 2214950404,
+        "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "start": 2214950402
+      },
+      {
+        "end": 2215691756,
+        "sha256": "ae54acf6ac29d09b8cd7fc7aade08bfb3abd4c847aea07c6f3f28a35550d2602",
+        "start": 2214950460
+      }
+    ]
+  },
+  "full": "ef01e25143a354b15482e8a027e7eea12a6088ab24e59046d8a221ce86b30fe2",
+  "ghidra": {
+    "w23_band_forward": {
+      "assembly": "792ff03375b3a40e159b0a01a50fe8dadb57f8d170b5a386177bb2dbeed9691c",
+      "bytes": 514,
+      "dossier": "ev_bce69945c9df183e01cdfb090f18e88bc4b63f56cc6278e8469f936b4bf37876",
+      "elf": "f9aceb0bcd40b19afa9bb52a0ad98f3bba58cdec3144f35fc8863dc040eaf62e",
+      "pc": 2214949888,
+      "pseudocode": "f64d0d990e9a362b2269702cd655b2c97090e352a6ff879915c1444d9dc1c87c"
+    },
+    "w23_band_publish": {
+      "assembly": "d295253e8fc67fa8114ab09749f6db8b2510d4a4473aac4d9f70fdd6c3d65300",
+      "bytes": 48,
+      "dossier": "ev_96dae608d43d82b70dd5028748f1ac3cd1d27d71d4c22da580b6d211b00ecf27",
+      "elf": "63d573073f8d3153f5c4d47698dcd7eb2ec5f01a10357e126b3fa811d4d8420a",
+      "pc": 2214949376,
+      "pseudocode": "0ab5f87fea5c01afee05c63a321f8e90c814c852da8d755553725c28cceff580"
+    },
+    "w23_band_record": {
+      "assembly": "01ac92c45a6bf3ac5145b066f761fe65f982018a942bfe1244a9ba0bb633cfa5",
+      "bytes": 94,
+      "dossier": "ev_6ca61b0d5f1534749a339414c373f24a5af7d5bc88a9ef567394f7bffb2a4e52",
+      "elf": "63d573073f8d3153f5c4d47698dcd7eb2ec5f01a10357e126b3fa811d4d8420a",
+      "pc": 2214654854,
+      "pseudocode": "163fb6f2cd556e70a118a05f8b917b0907b74debf25ad5e9e16f4b1b220b0933"
+    },
+    "w23_band_special": {
+      "assembly": "be62816dd91a2f7b583e2eba7ff57ac32d09d6f9b981dfc7c01b1e167d71d5fd",
+      "bytes": 8,
+      "dossier": "ev_19a68f0cb7a759f60dd15adbffd01dc177692837e3d6df3d0f1f7947a3fc43cd",
+      "elf": "63d573073f8d3153f5c4d47698dcd7eb2ec5f01a10357e126b3fa811d4d8420a",
+      "pc": 2214655240,
+      "pseudocode": "9d1cbd479cb532626122d9973db14924ec694f3c55bb56105056537d9b008bc0"
+    }
+  },
+  "physical": false,
+  "publisher": "745ec7e1f8b09ae0e7161049fb97019f5de97134d8b921575947d0cd4ce5b20a"
+}

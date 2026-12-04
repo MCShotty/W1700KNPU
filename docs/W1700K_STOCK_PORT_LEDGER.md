@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Source-Built Band Handoff And Selected Control Timeline
+
+The [publisher-only and full experimental firmware pairs](../research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) passed the checked Linux loader twice apiece and each refused five bad pairs before copying or I/O. Two batch/tail calls select the 48-byte C cursor publisher; the full pair also selects a 514-byte C forwarder. A Ghidra and byte-level comparison distinguished 102 stationary packing bytes and 56 constant bytes from the new executable code. Both selected RX ordering fences and the native runtime ID allocator are unchanged.
+
+Three images matched [12 complete service schedules](../research/checkpoints/2026-12-05-npu-band-handoff/SERVICE.json) and [14 availability/readback schedules](../research/checkpoints/2026-12-05-npu-band-handoff/WAITS.json). A pending readback is not a published cursor or a peer completion. Three checked-loader resets matched the established 2,048-ID and 8,192-descriptor startup evidence. In the separate [339-exchange owner replay](../research/checkpoints/2026-12-05-npu-band-handoff/CONTROL_OWNER.json), enable changed after 333, shared mode and service after 338, and hart-local mode after 339. Start stayed zero; all eight remained parked at the end.
+
+The [522-byte outer service](../research/checkpoints/2026-12-05-npu-band-handoff/OUTER.json) passed 15 standalone comparisons; it is not in either pair. Twelve direct OpenAI API workers delivered their original assignments; 125 worker tests passed without skips, plus three hosted C/RV32 builds. One optional expansion was declined by the provider and not retried or integrated. The independent production rebuild matched all 23 component ELFs, CODE, DATA and manifest and passed 25 linked-image tests. The repository suite passed 617 tests. No physical boot, service admission, engine retirement or real-client traffic is claimed; production TX7 remains selected.
+
 ## 2026-12-05 - Startup ID Pop, Two-Hart Ownership And Whole STOP
 
 The [new experimental pair](../research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) adds a 144-byte ordinary C ID pop at `0x84057000` and changes one startup target instruction. The earlier proposed page was occupied by the selected header component. The checked loader accepted the child twice and refused five bad pairs before copy or I/O. Both fresh reset owners matched 2,048 pop calls, 6,144 semaphore-port accesses and all 8,192 descriptor effects. The child retired all status reads into `x0`; no readback value is attributed to it. The separate runtime caller retained its original entry and return on both images.

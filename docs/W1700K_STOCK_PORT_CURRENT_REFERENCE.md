@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Two-Band Transmit Handoff
+
+The [checked experimental pair](../research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) runs a 514-byte C forwarder and a 48-byte band cursor publisher from the native RX service. Its 56 constant bytes and 102 byte-identical original packing bytes are accounted separately. W22 and both candidates matched 12 whole-service and 14 wait/readback schedules. The C outer service passed 15 standalone comparisons but is not in the linked pair.
+
+All three loader-published resets reached the selected hart-2 startup gate and parked. The [339-exchange selected replay](../research/checkpoints/2026-12-05-npu-band-handoff/CONTROL_OWNER.json) observed enable after 333, shared mode and service after 338, and hart-local mode after 339; the start word stayed zero. This is not natural service entry, a radio IRQ or external retirement. Production TX7, full FIT, board and client status are unchanged.
+
 ## 2026-12-05 - RX Buffer Ownership
 
 The [experimental buffer pair](../research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) adds 144 RV32 bytes and replaces one startup target instruction; the other native RX service caller is unchanged. Both checked-loader resets matched 2,048 pop calls, all 8,192 descriptor effects and both publications. The child retires a real status load into `x0`: no numeric device value is inferred. Two-hart CPU histories match under explicitly modeled grants, not measured hardware arbitration.

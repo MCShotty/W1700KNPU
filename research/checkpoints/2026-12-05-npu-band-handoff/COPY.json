@@ -1,0 +1,107 @@
+{
+  "execution_origin": "standalone normal callable entry",
+  "hardware_completion_observed": false,
+  "images": {
+    "W23_PARENT": {
+      "cases": {
+        "0:empty": {
+          "abi_restored": true,
+          "first_pc": 2214652026,
+          "instructions": 45,
+          "returned": 0,
+          "stop": "empty-return"
+        },
+        "0:normal": {
+          "abi_restored": null,
+          "first_pc": 2214652026,
+          "instructions": 92,
+          "returned": null,
+          "stop": "checked-target-before-access"
+        },
+        "1:empty": {
+          "abi_restored": true,
+          "first_pc": 2214652026,
+          "instructions": 45,
+          "returned": 0,
+          "stop": "empty-return"
+        },
+        "1:normal": {
+          "abi_restored": null,
+          "first_pc": 2214652026,
+          "instructions": 93,
+          "returned": null,
+          "stop": "checked-target-before-access"
+        }
+      },
+      "code": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54"
+    },
+    "W23_RETAIL": {
+      "cases": {
+        "0:empty": {
+          "abi_restored": true,
+          "first_pc": 2214652026,
+          "instructions": 45,
+          "returned": 0,
+          "stop": "empty-return"
+        },
+        "0:normal": {
+          "abi_restored": null,
+          "first_pc": 2214652026,
+          "instructions": 107,
+          "returned": null,
+          "stop": "retail-first-done-load"
+        },
+        "1:empty": {
+          "abi_restored": true,
+          "first_pc": 2214652026,
+          "instructions": 45,
+          "returned": 0,
+          "stop": "empty-return"
+        },
+        "1:normal": {
+          "abi_restored": null,
+          "first_pc": 2214652026,
+          "instructions": 108,
+          "returned": null,
+          "stop": "retail-first-done-load"
+        }
+      },
+      "code": "e743d1b59a9ca6d043e38ff71075e8d28702a104b94abb17a4035514efda4643"
+    },
+    "W23_TX7": {
+      "cases": {
+        "0:empty": {
+          "abi_restored": true,
+          "first_pc": 2214652026,
+          "instructions": 45,
+          "returned": 0,
+          "stop": "empty-return"
+        },
+        "0:normal": {
+          "abi_restored": null,
+          "first_pc": 2214652026,
+          "instructions": 92,
+          "returned": null,
+          "stop": "checked-target-before-access"
+        },
+        "1:empty": {
+          "abi_restored": true,
+          "first_pc": 2214652026,
+          "instructions": 45,
+          "returned": 0,
+          "stop": "empty-return"
+        },
+        "1:normal": {
+          "abi_restored": null,
+          "first_pc": 2214652026,
+          "instructions": 93,
+          "returned": null,
+          "stop": "checked-target-before-access"
+        }
+      },
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b"
+    }
+  },
+  "physical": false,
+  "worker_edges": "static only"
+}

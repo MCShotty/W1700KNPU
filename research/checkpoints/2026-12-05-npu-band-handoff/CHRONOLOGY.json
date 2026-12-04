@@ -1,0 +1,1567 @@
+{
+  "checker": "be910047afa25e31ebe3b0f4f9c54e5901485b16c3e1081624def5d49343fe48",
+  "cpu_image": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54",
+  "physical": false,
+  "provenance": {
+    "capped-budget": {
+      "events": 5238,
+      "external_effects": "42d59f351c43c8683482464a441564fa0598991cde885457546394c73bc7c413",
+      "ignored_statistics": 1024,
+      "trace": "55dc84bdf46d70c9a60fb48ef0381e1cfecb5d154854f94153e94d5d46b8ffcc"
+    },
+    "cross-band-wrap": {
+      "events": 53,
+      "external_effects": "d047b8a5ceaa7569225b9e5b6c910f585c91218f08386f2f768083bb0ccaa2f5",
+      "ignored_statistics": 8,
+      "trace": "298098031dd4a4aed98db28c7aa77ca33836f6724bbd506e3435d3a193a17472"
+    },
+    "exact-eight": {
+      "events": 333,
+      "external_effects": "c396eeb0110334de9a66651495e8a9bcad7e0b61c99ba772dc99295e1b45e1de",
+      "ignored_statistics": 64,
+      "trace": "efabe25eb6935010ed6dec4ba41d474099a9d2e6000161ebcde8e0f63f4ef4ae"
+    },
+    "idle": {
+      "events": 8,
+      "external_effects": "d922cfb0abf68156ac0a83b0055407c8b080ab5d1b5135733a757a6a0f26ab32",
+      "ignored_statistics": 0,
+      "trace": "b2b91d2ad270142666059aed5d343efc51de55f0693e28af762c6ab796c673e1"
+    },
+    "no-free": {
+      "events": 20,
+      "external_effects": "37ce89762bfc40fc10aa302f59e475c031f6d30309174d1abe8863dc40661ddb",
+      "ignored_statistics": 11,
+      "trace": "af7b8b61ce5e2cf2b3a1b1ff9c2300d7f58fab74e74b130936d545d2f395cbe0"
+    },
+    "one-after-batch": {
+      "events": 380,
+      "external_effects": "c1cf21d770074285aa435cefdb48b2345a25f01a0a6383dfa9fe4838b34682ee",
+      "ignored_statistics": 72,
+      "trace": "c2a62e0f99f9ba2de9a20b748cc0ab0600d8af2239c6704730a929f705c8f39c"
+    },
+    "one-native-fields": {
+      "events": 53,
+      "external_effects": "8911dd4a1f9ab098771b490e9937dd158a0ee740053788ce973306f3e7756850",
+      "ignored_statistics": 8,
+      "trace": "ade54ec0fed69f98853b30f6201b019e9ac2c7698a686fcab2767c1b2ef7e5da"
+    },
+    "other-cross-band": {
+      "events": 173,
+      "external_effects": "d2e64383d6c142cc01eae30017cbdd910119f4c540b5c7b36eda58ddd83ca99b",
+      "ignored_statistics": 32,
+      "trace": "b515cf57c6b2b6d81b3e4237c2ed49455e15d2f6d6e867fc06b808448f65dc34"
+    },
+    "partial-seven": {
+      "events": 295,
+      "external_effects": "877400c19babeff21af108348c9cb322252def8f0c1b961cf539b3cbf2eafe40",
+      "ignored_statistics": 56,
+      "trace": "8ad11d9d3e5fe277b7c41800878d2905b866dd715fb2b597e4154edf53517410"
+    },
+    "refusal-after-batch": {
+      "events": 347,
+      "external_effects": "512b2b6d9f3ed0eb3bc3618d7988be674e5d614461e470c51d9b5f1f0d816c13",
+      "ignored_statistics": 75,
+      "trace": "ec46826d9b6a87525f018496263f0d28d0e354da7609d15e19b8a84149888a60"
+    },
+    "refusal-on-eighth": {
+      "events": 306,
+      "external_effects": "3956c2306abee34c6faded84a68b66e5b36968f6c58458741f6821f38867e416",
+      "ignored_statistics": 67,
+      "trace": "ba7e2038223cbce8022306721434e202f0f252123af05d3530e1d10f9985d30f"
+    },
+    "two-batches": {
+      "events": 660,
+      "external_effects": "282cb400c87a6de60d1aadd0f3486b8b02e8400729bd421d2d70c1cea6b3d9d6",
+      "ignored_statistics": 128,
+      "trace": "b553e47ce21f97946a7c059d51bfc54f4a2fb5e6a37efae94bd132bbbf4debd1"
+    }
+  },
+  "results": {
+    "capped-budget": {
+      "band_publications": [
+        {
+          "band": 1,
+          "index": 1008,
+          "seq": 394
+        },
+        {
+          "band": 1,
+          "index": 1016,
+          "seq": 785
+        },
+        {
+          "band": 1,
+          "index": 0,
+          "seq": 1176
+        },
+        {
+          "band": 1,
+          "index": 8,
+          "seq": 1567
+        },
+        {
+          "band": 1,
+          "index": 16,
+          "seq": 1958
+        },
+        {
+          "band": 1,
+          "index": 24,
+          "seq": 2349
+        },
+        {
+          "band": 1,
+          "index": 32,
+          "seq": 2740
+        },
+        {
+          "band": 1,
+          "index": 40,
+          "seq": 3131
+        },
+        {
+          "band": 1,
+          "index": 48,
+          "seq": 3522
+        },
+        {
+          "band": 1,
+          "index": 56,
+          "seq": 3913
+        },
+        {
+          "band": 1,
+          "index": 64,
+          "seq": 4304
+        },
+        {
+          "band": 1,
+          "index": 72,
+          "seq": 4695
+        },
+        {
+          "band": 1,
+          "index": 80,
+          "seq": 5086
+        },
+        {
+          "band": 1,
+          "index": 88,
+          "seq": 5477
+        },
+        {
+          "band": 1,
+          "index": 96,
+          "seq": 5868
+        },
+        {
+          "band": 1,
+          "index": 104,
+          "seq": 6259
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 128,
+      "matching_owner_readbacks": 128,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 128,
+      "outgoing_progress": [
+        {
+          "band": 1,
+          "index": 1001,
+          "seq": 51
+        },
+        {
+          "band": 1,
+          "index": 1002,
+          "seq": 99
+        },
+        {
+          "band": 1,
+          "index": 1003,
+          "seq": 147
+        },
+        {
+          "band": 1,
+          "index": 1004,
+          "seq": 195
+        },
+        {
+          "band": 1,
+          "index": 1005,
+          "seq": 243
+        },
+        {
+          "band": 1,
+          "index": 1006,
+          "seq": 291
+        },
+        {
+          "band": 1,
+          "index": 1007,
+          "seq": 339
+        },
+        {
+          "band": 1,
+          "index": 1008,
+          "seq": 387
+        },
+        {
+          "band": 1,
+          "index": 1009,
+          "seq": 442
+        },
+        {
+          "band": 1,
+          "index": 1010,
+          "seq": 490
+        },
+        {
+          "band": 1,
+          "index": 1011,
+          "seq": 538
+        },
+        {
+          "band": 1,
+          "index": 1012,
+          "seq": 586
+        },
+        {
+          "band": 1,
+          "index": 1013,
+          "seq": 634
+        },
+        {
+          "band": 1,
+          "index": 1014,
+          "seq": 682
+        },
+        {
+          "band": 1,
+          "index": 1015,
+          "seq": 730
+        },
+        {
+          "band": 1,
+          "index": 1016,
+          "seq": 778
+        },
+        {
+          "band": 1,
+          "index": 1017,
+          "seq": 833
+        },
+        {
+          "band": 1,
+          "index": 1018,
+          "seq": 881
+        },
+        {
+          "band": 1,
+          "index": 1019,
+          "seq": 929
+        },
+        {
+          "band": 1,
+          "index": 1020,
+          "seq": 977
+        },
+        {
+          "band": 1,
+          "index": 1021,
+          "seq": 1025
+        },
+        {
+          "band": 1,
+          "index": 1022,
+          "seq": 1073
+        },
+        {
+          "band": 1,
+          "index": 1023,
+          "seq": 1121
+        },
+        {
+          "band": 1,
+          "index": 0,
+          "seq": 1169
+        },
+        {
+          "band": 1,
+          "index": 1,
+          "seq": 1224
+        },
+        {
+          "band": 1,
+          "index": 2,
+          "seq": 1272
+        },
+        {
+          "band": 1,
+          "index": 3,
+          "seq": 1320
+        },
+        {
+          "band": 1,
+          "index": 4,
+          "seq": 1368
+        },
+        {
+          "band": 1,
+          "index": 5,
+          "seq": 1416
+        },
+        {
+          "band": 1,
+          "index": 6,
+          "seq": 1464
+        },
+        {
+          "band": 1,
+          "index": 7,
+          "seq": 1512
+        },
+        {
+          "band": 1,
+          "index": 8,
+          "seq": 1560
+        },
+        {
+          "band": 1,
+          "index": 9,
+          "seq": 1615
+        },
+        {
+          "band": 1,
+          "index": 10,
+          "seq": 1663
+        },
+        {
+          "band": 1,
+          "index": 11,
+          "seq": 1711
+        },
+        {
+          "band": 1,
+          "index": 12,
+          "seq": 1759
+        },
+        {
+          "band": 1,
+          "index": 13,
+          "seq": 1807
+        },
+        {
+          "band": 1,
+          "index": 14,
+          "seq": 1855
+        },
+        {
+          "band": 1,
+          "index": 15,
+          "seq": 1903
+        },
+        {
+          "band": 1,
+          "index": 16,
+          "seq": 1951
+        },
+        {
+          "band": 1,
+          "index": 17,
+          "seq": 2006
+        },
+        {
+          "band": 1,
+          "index": 18,
+          "seq": 2054
+        },
+        {
+          "band": 1,
+          "index": 19,
+          "seq": 2102
+        },
+        {
+          "band": 1,
+          "index": 20,
+          "seq": 2150
+        },
+        {
+          "band": 1,
+          "index": 21,
+          "seq": 2198
+        },
+        {
+          "band": 1,
+          "index": 22,
+          "seq": 2246
+        },
+        {
+          "band": 1,
+          "index": 23,
+          "seq": 2294
+        },
+        {
+          "band": 1,
+          "index": 24,
+          "seq": 2342
+        },
+        {
+          "band": 1,
+          "index": 25,
+          "seq": 2397
+        },
+        {
+          "band": 1,
+          "index": 26,
+          "seq": 2445
+        },
+        {
+          "band": 1,
+          "index": 27,
+          "seq": 2493
+        },
+        {
+          "band": 1,
+          "index": 28,
+          "seq": 2541
+        },
+        {
+          "band": 1,
+          "index": 29,
+          "seq": 2589
+        },
+        {
+          "band": 1,
+          "index": 30,
+          "seq": 2637
+        },
+        {
+          "band": 1,
+          "index": 31,
+          "seq": 2685
+        },
+        {
+          "band": 1,
+          "index": 32,
+          "seq": 2733
+        },
+        {
+          "band": 1,
+          "index": 33,
+          "seq": 2788
+        },
+        {
+          "band": 1,
+          "index": 34,
+          "seq": 2836
+        },
+        {
+          "band": 1,
+          "index": 35,
+          "seq": 2884
+        },
+        {
+          "band": 1,
+          "index": 36,
+          "seq": 2932
+        },
+        {
+          "band": 1,
+          "index": 37,
+          "seq": 2980
+        },
+        {
+          "band": 1,
+          "index": 38,
+          "seq": 3028
+        },
+        {
+          "band": 1,
+          "index": 39,
+          "seq": 3076
+        },
+        {
+          "band": 1,
+          "index": 40,
+          "seq": 3124
+        },
+        {
+          "band": 1,
+          "index": 41,
+          "seq": 3179
+        },
+        {
+          "band": 1,
+          "index": 42,
+          "seq": 3227
+        },
+        {
+          "band": 1,
+          "index": 43,
+          "seq": 3275
+        },
+        {
+          "band": 1,
+          "index": 44,
+          "seq": 3323
+        },
+        {
+          "band": 1,
+          "index": 45,
+          "seq": 3371
+        },
+        {
+          "band": 1,
+          "index": 46,
+          "seq": 3419
+        },
+        {
+          "band": 1,
+          "index": 47,
+          "seq": 3467
+        },
+        {
+          "band": 1,
+          "index": 48,
+          "seq": 3515
+        },
+        {
+          "band": 1,
+          "index": 49,
+          "seq": 3570
+        },
+        {
+          "band": 1,
+          "index": 50,
+          "seq": 3618
+        },
+        {
+          "band": 1,
+          "index": 51,
+          "seq": 3666
+        },
+        {
+          "band": 1,
+          "index": 52,
+          "seq": 3714
+        },
+        {
+          "band": 1,
+          "index": 53,
+          "seq": 3762
+        },
+        {
+          "band": 1,
+          "index": 54,
+          "seq": 3810
+        },
+        {
+          "band": 1,
+          "index": 55,
+          "seq": 3858
+        },
+        {
+          "band": 1,
+          "index": 56,
+          "seq": 3906
+        },
+        {
+          "band": 1,
+          "index": 57,
+          "seq": 3961
+        },
+        {
+          "band": 1,
+          "index": 58,
+          "seq": 4009
+        },
+        {
+          "band": 1,
+          "index": 59,
+          "seq": 4057
+        },
+        {
+          "band": 1,
+          "index": 60,
+          "seq": 4105
+        },
+        {
+          "band": 1,
+          "index": 61,
+          "seq": 4153
+        },
+        {
+          "band": 1,
+          "index": 62,
+          "seq": 4201
+        },
+        {
+          "band": 1,
+          "index": 63,
+          "seq": 4249
+        },
+        {
+          "band": 1,
+          "index": 64,
+          "seq": 4297
+        },
+        {
+          "band": 1,
+          "index": 65,
+          "seq": 4352
+        },
+        {
+          "band": 1,
+          "index": 66,
+          "seq": 4400
+        },
+        {
+          "band": 1,
+          "index": 67,
+          "seq": 4448
+        },
+        {
+          "band": 1,
+          "index": 68,
+          "seq": 4496
+        },
+        {
+          "band": 1,
+          "index": 69,
+          "seq": 4544
+        },
+        {
+          "band": 1,
+          "index": 70,
+          "seq": 4592
+        },
+        {
+          "band": 1,
+          "index": 71,
+          "seq": 4640
+        },
+        {
+          "band": 1,
+          "index": 72,
+          "seq": 4688
+        },
+        {
+          "band": 1,
+          "index": 73,
+          "seq": 4743
+        },
+        {
+          "band": 1,
+          "index": 74,
+          "seq": 4791
+        },
+        {
+          "band": 1,
+          "index": 75,
+          "seq": 4839
+        },
+        {
+          "band": 1,
+          "index": 76,
+          "seq": 4887
+        },
+        {
+          "band": 1,
+          "index": 77,
+          "seq": 4935
+        },
+        {
+          "band": 1,
+          "index": 78,
+          "seq": 4983
+        },
+        {
+          "band": 1,
+          "index": 79,
+          "seq": 5031
+        },
+        {
+          "band": 1,
+          "index": 80,
+          "seq": 5079
+        },
+        {
+          "band": 1,
+          "index": 81,
+          "seq": 5134
+        },
+        {
+          "band": 1,
+          "index": 82,
+          "seq": 5182
+        },
+        {
+          "band": 1,
+          "index": 83,
+          "seq": 5230
+        },
+        {
+          "band": 1,
+          "index": 84,
+          "seq": 5278
+        },
+        {
+          "band": 1,
+          "index": 85,
+          "seq": 5326
+        },
+        {
+          "band": 1,
+          "index": 86,
+          "seq": 5374
+        },
+        {
+          "band": 1,
+          "index": 87,
+          "seq": 5422
+        },
+        {
+          "band": 1,
+          "index": 88,
+          "seq": 5470
+        },
+        {
+          "band": 1,
+          "index": 89,
+          "seq": 5525
+        },
+        {
+          "band": 1,
+          "index": 90,
+          "seq": 5573
+        },
+        {
+          "band": 1,
+          "index": 91,
+          "seq": 5621
+        },
+        {
+          "band": 1,
+          "index": 92,
+          "seq": 5669
+        },
+        {
+          "band": 1,
+          "index": 93,
+          "seq": 5717
+        },
+        {
+          "band": 1,
+          "index": 94,
+          "seq": 5765
+        },
+        {
+          "band": 1,
+          "index": 95,
+          "seq": 5813
+        },
+        {
+          "band": 1,
+          "index": 96,
+          "seq": 5861
+        },
+        {
+          "band": 1,
+          "index": 97,
+          "seq": 5916
+        },
+        {
+          "band": 1,
+          "index": 98,
+          "seq": 5964
+        },
+        {
+          "band": 1,
+          "index": 99,
+          "seq": 6012
+        },
+        {
+          "band": 1,
+          "index": 100,
+          "seq": 6060
+        },
+        {
+          "band": 1,
+          "index": 101,
+          "seq": 6108
+        },
+        {
+          "band": 1,
+          "index": 102,
+          "seq": 6156
+        },
+        {
+          "band": 1,
+          "index": 103,
+          "seq": 6204
+        },
+        {
+          "band": 1,
+          "index": 104,
+          "seq": 6252
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 128,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 1002,
+          "ring": 1,
+          "seq": 390
+        },
+        {
+          "index": 1010,
+          "ring": 1,
+          "seq": 781
+        },
+        {
+          "index": 1018,
+          "ring": 1,
+          "seq": 1172
+        },
+        {
+          "index": 2,
+          "ring": 1,
+          "seq": 1563
+        },
+        {
+          "index": 10,
+          "ring": 1,
+          "seq": 1954
+        },
+        {
+          "index": 18,
+          "ring": 1,
+          "seq": 2345
+        },
+        {
+          "index": 26,
+          "ring": 1,
+          "seq": 2736
+        },
+        {
+          "index": 34,
+          "ring": 1,
+          "seq": 3127
+        },
+        {
+          "index": 42,
+          "ring": 1,
+          "seq": 3518
+        },
+        {
+          "index": 50,
+          "ring": 1,
+          "seq": 3909
+        },
+        {
+          "index": 58,
+          "ring": 1,
+          "seq": 4300
+        },
+        {
+          "index": 66,
+          "ring": 1,
+          "seq": 4691
+        },
+        {
+          "index": 74,
+          "ring": 1,
+          "seq": 5082
+        },
+        {
+          "index": 82,
+          "ring": 1,
+          "seq": 5473
+        },
+        {
+          "index": 90,
+          "ring": 1,
+          "seq": 5864
+        },
+        {
+          "index": 98,
+          "ring": 1,
+          "seq": 6255
+        }
+      ],
+      "rx_rearm_stores": 128,
+      "rx_software_cursor": 99,
+      "served_ring": 1
+    },
+    "cross-band-wrap": {
+      "band_publications": [
+        {
+          "band": 0,
+          "index": 0,
+          "seq": 58
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 1,
+      "matching_owner_readbacks": 1,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 1,
+      "outgoing_progress": [
+        {
+          "band": 0,
+          "index": 0,
+          "seq": 51
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 1,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 1023,
+          "ring": 1,
+          "seq": 53
+        }
+      ],
+      "rx_rearm_stores": 1,
+      "rx_software_cursor": 0,
+      "served_ring": 1
+    },
+    "exact-eight": {
+      "band_publications": [
+        {
+          "band": 0,
+          "index": 4,
+          "seq": 394
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 8,
+      "matching_owner_readbacks": 8,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 8,
+      "outgoing_progress": [
+        {
+          "band": 0,
+          "index": 509,
+          "seq": 51
+        },
+        {
+          "band": 0,
+          "index": 510,
+          "seq": 99
+        },
+        {
+          "band": 0,
+          "index": 511,
+          "seq": 147
+        },
+        {
+          "band": 0,
+          "index": 0,
+          "seq": 195
+        },
+        {
+          "band": 0,
+          "index": 1,
+          "seq": 243
+        },
+        {
+          "band": 0,
+          "index": 2,
+          "seq": 291
+        },
+        {
+          "band": 0,
+          "index": 3,
+          "seq": 339
+        },
+        {
+          "band": 0,
+          "index": 4,
+          "seq": 387
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 8,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 2,
+          "ring": 0,
+          "seq": 390
+        }
+      ],
+      "rx_rearm_stores": 8,
+      "rx_software_cursor": 3,
+      "served_ring": 0
+    },
+    "idle": {
+      "band_publications": [],
+      "cpu": 2,
+      "cpu_return": 0,
+      "frontier": null,
+      "handoff_returns": 0,
+      "matching_owner_readbacks": 0,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 0,
+      "outgoing_progress": [],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 0,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [],
+      "rx_rearm_stores": 0,
+      "rx_software_cursor": 13,
+      "served_ring": 0
+    },
+    "no-free": {
+      "band_publications": [],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 0,
+      "matching_owner_readbacks": 0,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 0,
+      "outgoing_progress": [],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 0,
+      "pop_refusals_rearmed": 1,
+      "rx_publications": [
+        {
+          "index": 1023,
+          "ring": 1,
+          "seq": 29
+        }
+      ],
+      "rx_rearm_stores": 1,
+      "rx_software_cursor": 0,
+      "served_ring": 1
+    },
+    "one-after-batch": {
+      "band_publications": [
+        {
+          "band": 1,
+          "index": 4,
+          "seq": 394
+        },
+        {
+          "band": 1,
+          "index": 5,
+          "seq": 449
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 9,
+      "matching_owner_readbacks": 9,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 9,
+      "outgoing_progress": [
+        {
+          "band": 1,
+          "index": 1021,
+          "seq": 51
+        },
+        {
+          "band": 1,
+          "index": 1022,
+          "seq": 99
+        },
+        {
+          "band": 1,
+          "index": 1023,
+          "seq": 147
+        },
+        {
+          "band": 1,
+          "index": 0,
+          "seq": 195
+        },
+        {
+          "band": 1,
+          "index": 1,
+          "seq": 243
+        },
+        {
+          "band": 1,
+          "index": 2,
+          "seq": 291
+        },
+        {
+          "band": 1,
+          "index": 3,
+          "seq": 339
+        },
+        {
+          "band": 1,
+          "index": 4,
+          "seq": 387
+        },
+        {
+          "band": 1,
+          "index": 5,
+          "seq": 442
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 9,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 2,
+          "ring": 1,
+          "seq": 390
+        },
+        {
+          "index": 3,
+          "ring": 1,
+          "seq": 444
+        }
+      ],
+      "rx_rearm_stores": 9,
+      "rx_software_cursor": 4,
+      "served_ring": 1
+    },
+    "one-native-fields": {
+      "band_publications": [
+        {
+          "band": 0,
+          "index": 38,
+          "seq": 58
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 1,
+      "matching_owner_readbacks": 1,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 1,
+      "outgoing_progress": [
+        {
+          "band": 0,
+          "index": 38,
+          "seq": 51
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 1,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 11,
+          "ring": 0,
+          "seq": 53
+        }
+      ],
+      "rx_rearm_stores": 1,
+      "rx_software_cursor": 12,
+      "served_ring": 0
+    },
+    "other-cross-band": {
+      "band_publications": [
+        {
+          "band": 1,
+          "index": 1,
+          "seq": 202
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 4,
+      "matching_owner_readbacks": 4,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 4,
+      "outgoing_progress": [
+        {
+          "band": 1,
+          "index": 1022,
+          "seq": 51
+        },
+        {
+          "band": 1,
+          "index": 1023,
+          "seq": 99
+        },
+        {
+          "band": 1,
+          "index": 0,
+          "seq": 147
+        },
+        {
+          "band": 1,
+          "index": 1,
+          "seq": 195
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 4,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 1022,
+          "ring": 0,
+          "seq": 197
+        }
+      ],
+      "rx_rearm_stores": 4,
+      "rx_software_cursor": 1023,
+      "served_ring": 0
+    },
+    "partial-seven": {
+      "band_publications": [
+        {
+          "band": 1,
+          "index": 3,
+          "seq": 348
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 7,
+      "matching_owner_readbacks": 7,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 7,
+      "outgoing_progress": [
+        {
+          "band": 1,
+          "index": 1021,
+          "seq": 51
+        },
+        {
+          "band": 1,
+          "index": 1022,
+          "seq": 99
+        },
+        {
+          "band": 1,
+          "index": 1023,
+          "seq": 147
+        },
+        {
+          "band": 1,
+          "index": 0,
+          "seq": 195
+        },
+        {
+          "band": 1,
+          "index": 1,
+          "seq": 243
+        },
+        {
+          "band": 1,
+          "index": 2,
+          "seq": 291
+        },
+        {
+          "band": 1,
+          "index": 3,
+          "seq": 339
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 7,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 1,
+          "ring": 1,
+          "seq": 343
+        }
+      ],
+      "rx_rearm_stores": 7,
+      "rx_software_cursor": 2,
+      "served_ring": 1
+    },
+    "refusal-after-batch": {
+      "band_publications": [
+        {
+          "band": 0,
+          "index": 9,
+          "seq": 394
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 8,
+      "matching_owner_readbacks": 8,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 8,
+      "outgoing_progress": [
+        {
+          "band": 0,
+          "index": 2,
+          "seq": 51
+        },
+        {
+          "band": 0,
+          "index": 3,
+          "seq": 99
+        },
+        {
+          "band": 0,
+          "index": 4,
+          "seq": 147
+        },
+        {
+          "band": 0,
+          "index": 5,
+          "seq": 195
+        },
+        {
+          "band": 0,
+          "index": 6,
+          "seq": 243
+        },
+        {
+          "band": 0,
+          "index": 7,
+          "seq": 291
+        },
+        {
+          "band": 0,
+          "index": 8,
+          "seq": 339
+        },
+        {
+          "band": 0,
+          "index": 9,
+          "seq": 387
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 8,
+      "pop_refusals_rearmed": 1,
+      "rx_publications": [
+        {
+          "index": 7,
+          "ring": 0,
+          "seq": 390
+        },
+        {
+          "index": 8,
+          "ring": 0,
+          "seq": 420
+        }
+      ],
+      "rx_rearm_stores": 9,
+      "rx_software_cursor": 9,
+      "served_ring": 0
+    },
+    "refusal-on-eighth": {
+      "band_publications": [
+        {
+          "band": 0,
+          "index": 4,
+          "seq": 370
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 7,
+      "matching_owner_readbacks": 7,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 7,
+      "outgoing_progress": [
+        {
+          "band": 0,
+          "index": 510,
+          "seq": 51
+        },
+        {
+          "band": 0,
+          "index": 511,
+          "seq": 99
+        },
+        {
+          "band": 0,
+          "index": 0,
+          "seq": 147
+        },
+        {
+          "band": 0,
+          "index": 1,
+          "seq": 195
+        },
+        {
+          "band": 0,
+          "index": 2,
+          "seq": 243
+        },
+        {
+          "band": 0,
+          "index": 3,
+          "seq": 291
+        },
+        {
+          "band": 0,
+          "index": 4,
+          "seq": 339
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 7,
+      "pop_refusals_rearmed": 1,
+      "rx_publications": [
+        {
+          "index": 4,
+          "ring": 1,
+          "seq": 366
+        }
+      ],
+      "rx_rearm_stores": 8,
+      "rx_software_cursor": 5,
+      "served_ring": 1
+    },
+    "two-batches": {
+      "band_publications": [
+        {
+          "band": 1,
+          "index": 1,
+          "seq": 394
+        },
+        {
+          "band": 1,
+          "index": 9,
+          "seq": 785
+        }
+      ],
+      "cpu": 2,
+      "cpu_return": 1,
+      "frontier": null,
+      "handoff_returns": 16,
+      "matching_owner_readbacks": 16,
+      "message_irq_acks": 0,
+      "outcome": "returned",
+      "outgoing_ownership_stores": 16,
+      "outgoing_progress": [
+        {
+          "band": 1,
+          "index": 1018,
+          "seq": 51
+        },
+        {
+          "band": 1,
+          "index": 1019,
+          "seq": 99
+        },
+        {
+          "band": 1,
+          "index": 1020,
+          "seq": 147
+        },
+        {
+          "band": 1,
+          "index": 1021,
+          "seq": 195
+        },
+        {
+          "band": 1,
+          "index": 1022,
+          "seq": 243
+        },
+        {
+          "band": 1,
+          "index": 1023,
+          "seq": 291
+        },
+        {
+          "band": 1,
+          "index": 0,
+          "seq": 339
+        },
+        {
+          "band": 1,
+          "index": 1,
+          "seq": 387
+        },
+        {
+          "band": 1,
+          "index": 2,
+          "seq": 442
+        },
+        {
+          "band": 1,
+          "index": 3,
+          "seq": 490
+        },
+        {
+          "band": 1,
+          "index": 4,
+          "seq": 538
+        },
+        {
+          "band": 1,
+          "index": 5,
+          "seq": 586
+        },
+        {
+          "band": 1,
+          "index": 6,
+          "seq": 634
+        },
+        {
+          "band": 1,
+          "index": 7,
+          "seq": 682
+        },
+        {
+          "band": 1,
+          "index": 8,
+          "seq": 730
+        },
+        {
+          "band": 1,
+          "index": 9,
+          "seq": 778
+        }
+      ],
+      "peer_completion": "not-assessed",
+      "pop_cursor_stores": 16,
+      "pop_refusals_rearmed": 0,
+      "rx_publications": [
+        {
+          "index": 5,
+          "ring": 0,
+          "seq": 390
+        },
+        {
+          "index": 13,
+          "ring": 0,
+          "seq": 781
+        }
+      ],
+      "rx_rearm_stores": 16,
+      "rx_software_cursor": 14,
+      "served_ring": 0
+    }
+  },
+  "scope": "Actual original-PC projection on W22. The separate three-image external-effects comparison covers the relocated C bodies without assigning them fictional PCs.",
+  "service": "ec4626e15e4518b8ec59f5f4ef4e4d1e7409b68a3125881e2688b11954926f2d"
+}

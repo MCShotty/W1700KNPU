@@ -1,0 +1,32 @@
+{
+  "04-image-composition": {
+    "README.md": {
+      "integrated": "d3ae5fad89594a5e0b1fdae86852ab5b999853dd24fb786538ac3433cc174230",
+      "submitted": "d620b03a0a12df505c5f6b2564432dbeaf7e865984328c8b0e7f82bd3fef1d1a"
+    },
+    "test_w23_verify.py": {
+      "integrated": "aabb92460f16023ab0f34689a835dc944f87d031611dba411e740a17f25e45e9",
+      "submitted": "806bb48da2c84e682cf6a8ae4a767dfb1864e28f3a7af6ed886e8f7a72555428"
+    },
+    "w23_verify.py": {
+      "integrated": "ac475f90b88b5592aa72154b89af6e7a466a74f5f83611ce7fadd0665ea08bb2",
+      "submitted": "7482993aa08256c1b04cee82083fbfbfa46f1d4d7481e318ef2e849afe54bf79"
+    }
+  },
+  "08-copy-predecessor": {
+    "e87a_trace.py": {
+      "integrated": "46ae0ab4779c7786522f8ff733d94a6ebbcc37a14349d0034e26eb1f5b587687",
+      "submitted": "5fb38587002838fafb5da837d747deec904f0c3efa45da1ae18d083648b2922b"
+    },
+    "test_e87a_trace.py": {
+      "integrated": "c5d61a50f732db29312193cc7ba3aa1a58695c26dd1bdcaed85ec813d8316fe0",
+      "submitted": "04ab2e53033653ff4618c70a4643cff31f08ef0b409362de56c86b46f2d089f8"
+    }
+  },
+  "12-reconstruction-coverage": {
+    "service_evidence.py": {
+      "integrated": "73c2bf4cdca39d37c8978f1747cdd410d490f4ef02e64510669d3b685b55c78d",
+      "submitted": "eb9fe994fe9e6137d18cf81cf83e089c545e6f78fb65640b3af5e29fe80d6539"
+    }
+  }
+}

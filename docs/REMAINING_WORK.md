@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After The Two-Band Handoff
+
+The [firmware and loader comparison](../research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) closes ordinary RX-to-band-TX forwarding and cursor publication for the experimental pair. It does not close natural service admission, Linux RX, or external transmission.
+
+1. Integrate the [separate outer-service C candidate](../research/checkpoints/2026-12-05-npu-band-handoff/OUTER.json) with the already linked helpers. Preserve the native runtime ID pop, batch/tail order, public ABI, production selection and closed reset behavior. The 15-case standalone result alone does not qualify an integrated image.
+2. Keep the [339-exchange control timeline](../research/checkpoints/2026-12-05-npu-band-handoff/CONTROL_OWNER.json) as the negative baseline. A real, supported startup and device-originated event are still needed before attributing traffic or IRQ delivery to this worker. Parked contexts and CPU ownership readbacks do not establish drain, release or token reuse.
+3. Qualify the remaining device lifecycle, full FIT, physical boot and bidirectional client traffic separately. No reliable whole-effort ETA follows from the offline CPU test counts.
+
 ## After RX Buffer Ownership
 
 The [RX startup integration](../research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) now covers the ID ring, ROM lookup, bootstrap anchors, general fill and RX setup from loader-published reset. Five calls moved; two allocation callers were reconstructed in place to preserve their true return addresses. The gate stayed closed. The [early STOP and native selector evidence](../research/checkpoints/2026-12-05-npu-ingress-workers/REPORT.md) is not a positive device stop or release.

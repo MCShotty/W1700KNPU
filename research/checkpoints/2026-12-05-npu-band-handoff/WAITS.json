@@ -1,0 +1,1352 @@
+{
+  "cases": {
+    "0:both-offered": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950074,
+            2214950150
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654664,
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654664,
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 0,
+        "delay": {
+          "attempts": {
+            "current": 2,
+            "next": 2,
+            "readback": 1
+          },
+          "diagnostic_arguments": [
+            [
+              2214710900,
+              37,
+              77
+            ]
+          ],
+          "full_countdowns": 2,
+          "mode": "both-offered",
+          "offers": [
+            "current",
+            "next"
+          ],
+          "ownership_stores": 1,
+          "pending": false,
+          "retired": {
+            "current": 2,
+            "current-counter": 1,
+            "next": 2,
+            "next-counter": 1,
+            "readback": 1
+          }
+        },
+        "events": 78,
+        "final_band": 38,
+        "final_source": 12,
+        "first_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "forward_calls": 1,
+        "forwarded": 1,
+        "indices": [
+          [
+            531958024,
+            11
+          ],
+          [
+            1201668104,
+            38
+          ]
+        ],
+        "last_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "ordered": "6d2615f95e9d74836a01bceb7cb98cb853ac95e11308c3272a47130fca89109b",
+        "packets_sha256": "75a2d1973d4e731b782a8f1af130d40b3b6ee24320d13e7dcba101a662411199",
+        "partial": false,
+        "pop_calls": 1,
+        "publisher_arguments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "read_slots": 1,
+        "refused": 0,
+        "returned": 1,
+        "rings": "600691142592ecc186dd39d0a0e75ed88730192aa9d58258102351b94451f19c",
+        "rx_ring": 0
+      }
+    },
+    "0:current-offered": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950074
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 0,
+        "delay": {
+          "attempts": {
+            "current": 2,
+            "next": 1,
+            "readback": 1
+          },
+          "diagnostic_arguments": [
+            [
+              2214710900,
+              37,
+              77
+            ]
+          ],
+          "full_countdowns": 1,
+          "mode": "current-offered",
+          "offers": [
+            "current"
+          ],
+          "ownership_stores": 1,
+          "pending": false,
+          "retired": {
+            "current": 2,
+            "current-counter": 1,
+            "next": 1,
+            "readback": 1
+          }
+        },
+        "events": 72,
+        "final_band": 38,
+        "final_source": 12,
+        "first_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "forward_calls": 1,
+        "forwarded": 1,
+        "indices": [
+          [
+            531958024,
+            11
+          ],
+          [
+            1201668104,
+            38
+          ]
+        ],
+        "last_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "ordered": "c6f05def26d8d74fc3545a8a6bd955e9e558250f00dd2f7e21931a9ae09b4dd9",
+        "packets_sha256": "75a2d1973d4e731b782a8f1af130d40b3b6ee24320d13e7dcba101a662411199",
+        "partial": false,
+        "pop_calls": 1,
+        "publisher_arguments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "read_slots": 1,
+        "refused": 0,
+        "returned": 1,
+        "rings": "600691142592ecc186dd39d0a0e75ed88730192aa9d58258102351b94451f19c",
+        "rx_ring": 0
+      }
+    },
+    "0:current-pending": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950074
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020
+          },
+          "pending_pc": 2214950020
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604
+          },
+          "pending_pc": 2214654604
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604
+          },
+          "pending_pc": 2214654604
+        }
+      },
+      "record": {
+        "allocated_cursor": 251,
+        "band_cursor": 37,
+        "calls": [
+          [
+            "pop",
+            2214633076
+          ],
+          [
+            "forward",
+            2214633142,
+            2466273280,
+            68,
+            11,
+            1174405488,
+            1178615227
+          ]
+        ],
+        "delay": {
+          "attempts": {
+            "current": 2
+          },
+          "diagnostic_arguments": [
+            [
+              2214710900,
+              37,
+              77
+            ]
+          ],
+          "full_countdowns": 1,
+          "mode": "current-pending",
+          "offers": [],
+          "ownership_stores": 0,
+          "pending": true,
+          "retired": {
+            "current": 1,
+            "current-counter": 1
+          }
+        },
+        "events": 49,
+        "indices": [],
+        "ordered": "cdfd7e09bebd002bc0534d19ffca8a1acf82773f1cfa1b1b1f42e4c401284c04",
+        "outer_owner_word": 1082130432,
+        "partial": true,
+        "source_cursor_advanced": false,
+        "source_slot_rearmed": true,
+        "tx_unchanged": true
+      }
+    },
+    "0:next-offered": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950150
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 0,
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 2,
+            "readback": 1
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 1,
+          "mode": "next-offered",
+          "offers": [
+            "next"
+          ],
+          "ownership_stores": 1,
+          "pending": false,
+          "retired": {
+            "current": 1,
+            "next": 2,
+            "next-counter": 1,
+            "readback": 1
+          }
+        },
+        "events": 65,
+        "final_band": 38,
+        "final_source": 12,
+        "first_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "forward_calls": 1,
+        "forwarded": 1,
+        "indices": [
+          [
+            531958024,
+            11
+          ],
+          [
+            1201668104,
+            38
+          ]
+        ],
+        "last_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "ordered": "61d2b5dbdd8cbafbcae70763e5c95d90715fd4a236112a3f8958033a87bc10f4",
+        "packets_sha256": "75a2d1973d4e731b782a8f1af130d40b3b6ee24320d13e7dcba101a662411199",
+        "partial": false,
+        "pop_calls": 1,
+        "publisher_arguments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "read_slots": 1,
+        "refused": 0,
+        "returned": 1,
+        "rings": "600691142592ecc186dd39d0a0e75ed88730192aa9d58258102351b94451f19c",
+        "rx_ring": 0
+      }
+    },
+    "0:next-pending": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950150
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106
+          },
+          "pending_pc": 2214950158
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798
+          },
+          "pending_pc": 2214654798
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798
+          },
+          "pending_pc": 2214654798
+        }
+      },
+      "record": {
+        "allocated_cursor": 251,
+        "band_cursor": 37,
+        "calls": [
+          [
+            "pop",
+            2214633076
+          ],
+          [
+            "forward",
+            2214633142,
+            2466273280,
+            68,
+            11,
+            1174405488,
+            1178615227
+          ]
+        ],
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 2
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 1,
+          "mode": "next-pending",
+          "offers": [],
+          "ownership_stores": 0,
+          "pending": true,
+          "retired": {
+            "current": 1,
+            "next": 1,
+            "next-counter": 1
+          }
+        },
+        "events": 44,
+        "indices": [],
+        "ordered": "81668ab5d50947d17521d61cf1a2a7093a790b69c427a22dec68343b5c80f92e",
+        "outer_owner_word": 2147483648,
+        "partial": true,
+        "source_cursor_advanced": false,
+        "source_slot_rearmed": true,
+        "tx_unchanged": true
+      }
+    },
+    "0:posted-on-second": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950304
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654998
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654998
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 0,
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 1,
+            "readback": 2
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 1,
+          "mode": "posted-on-second",
+          "offers": [],
+          "ownership_stores": 2,
+          "pending": false,
+          "retired": {
+            "current": 1,
+            "next": 1,
+            "readback": 2,
+            "readback-counter": 1
+          }
+        },
+        "events": 66,
+        "final_band": 38,
+        "final_source": 12,
+        "first_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "forward_calls": 1,
+        "forwarded": 1,
+        "indices": [
+          [
+            531958024,
+            11
+          ],
+          [
+            1201668104,
+            38
+          ]
+        ],
+        "last_packet": [
+          [
+            11,
+            11,
+            4346,
+            37
+          ]
+        ],
+        "ordered": "7bd55f9423cd3b00a07c08a84b569eb5c9ffa3b9db5aa223d31cc1a88f1d9e11",
+        "packets_sha256": "75a2d1973d4e731b782a8f1af130d40b3b6ee24320d13e7dcba101a662411199",
+        "partial": false,
+        "pop_calls": 1,
+        "publisher_arguments": [
+          [
+            0,
+            1
+          ]
+        ],
+        "read_slots": 1,
+        "refused": 0,
+        "returned": 1,
+        "rings": "600691142592ecc186dd39d0a0e75ed88730192aa9d58258102351b94451f19c",
+        "rx_ring": 0
+      }
+    },
+    "0:readback-pending": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106
+          },
+          "pending_pc": 2214950284
+        },
+        "publisher": {
+          "countdown_stores": [],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798
+          },
+          "pending_pc": 2214654960
+        },
+        "w22": {
+          "countdown_stores": [],
+          "first_retired_status_sites": {
+            "current": 2214654604,
+            "next": 2214654798
+          },
+          "pending_pc": 2214654960
+        }
+      },
+      "record": {
+        "allocated_cursor": 251,
+        "band_cursor": 37,
+        "calls": [
+          [
+            "pop",
+            2214633076
+          ],
+          [
+            "forward",
+            2214633142,
+            2466273280,
+            68,
+            11,
+            1174405488,
+            1178615227
+          ]
+        ],
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 1,
+            "readback": 1
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 0,
+          "mode": "readback-pending",
+          "offers": [],
+          "ownership_stores": 1,
+          "pending": true,
+          "retired": {
+            "current": 1,
+            "next": 1
+          }
+        },
+        "events": 47,
+        "indices": [],
+        "ordered": "4e99dab0c0f466a436fe35613324d6e59f14e3ed55ebcaa19e7911a91270d9c2",
+        "outer_owner_word": 1082130432,
+        "partial": true,
+        "source_cursor_advanced": false,
+        "source_slot_rearmed": true,
+        "tx_unchanged": false
+      }
+    },
+    "1:both-offered": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950074,
+            2214950150
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654664,
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654664,
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 1,
+        "delay": {
+          "attempts": {
+            "current": 2,
+            "next": 2,
+            "readback": 1
+          },
+          "diagnostic_arguments": [
+            [
+              2214710936,
+              1021,
+              78
+            ]
+          ],
+          "full_countdowns": 2,
+          "mode": "both-offered",
+          "offers": [
+            "current",
+            "next"
+          ],
+          "ownership_stores": 1,
+          "pending": false,
+          "retired": {
+            "current": 2,
+            "current-counter": 1,
+            "next": 2,
+            "next-counter": 1,
+            "readback": 1
+          }
+        },
+        "events": 222,
+        "final_band": 1,
+        "final_source": 1023,
+        "first_packet": [
+          [
+            1019,
+            1019,
+            4346,
+            1021
+          ]
+        ],
+        "forward_calls": 4,
+        "forwarded": 4,
+        "indices": [
+          [
+            531958024,
+            1022
+          ],
+          [
+            1201672200,
+            1
+          ]
+        ],
+        "last_packet": [
+          [
+            1022,
+            1022,
+            4349,
+            0
+          ]
+        ],
+        "ordered": "9b86790b06594b0bb79a18adecddaeba443c73e66bafa690550d8d7b6609d64d",
+        "packets_sha256": "42e86b69ebfa17e87f870fc0227982d1abae888a11b529635a59874c0f1a44ec",
+        "partial": false,
+        "pop_calls": 4,
+        "publisher_arguments": [
+          [
+            1,
+            4
+          ]
+        ],
+        "read_slots": 4,
+        "refused": 0,
+        "returned": 1,
+        "rings": "18254d36d25f9674c0df770d0f2b1c218e273cc13168bde78f612b236c54cbeb",
+        "rx_ring": 0
+      }
+    },
+    "1:current-offered": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950074
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 1,
+        "delay": {
+          "attempts": {
+            "current": 2,
+            "next": 1,
+            "readback": 1
+          },
+          "diagnostic_arguments": [
+            [
+              2214710936,
+              1021,
+              78
+            ]
+          ],
+          "full_countdowns": 1,
+          "mode": "current-offered",
+          "offers": [
+            "current"
+          ],
+          "ownership_stores": 1,
+          "pending": false,
+          "retired": {
+            "current": 2,
+            "current-counter": 1,
+            "next": 1,
+            "readback": 1
+          }
+        },
+        "events": 216,
+        "final_band": 1,
+        "final_source": 1023,
+        "first_packet": [
+          [
+            1019,
+            1019,
+            4346,
+            1021
+          ]
+        ],
+        "forward_calls": 4,
+        "forwarded": 4,
+        "indices": [
+          [
+            531958024,
+            1022
+          ],
+          [
+            1201672200,
+            1
+          ]
+        ],
+        "last_packet": [
+          [
+            1022,
+            1022,
+            4349,
+            0
+          ]
+        ],
+        "ordered": "7d88ca4b28626da8c9381c1b7a62d27429250a899e760aa088f63f88b181355b",
+        "packets_sha256": "42e86b69ebfa17e87f870fc0227982d1abae888a11b529635a59874c0f1a44ec",
+        "partial": false,
+        "pop_calls": 4,
+        "publisher_arguments": [
+          [
+            1,
+            4
+          ]
+        ],
+        "read_slots": 4,
+        "refused": 0,
+        "returned": 1,
+        "rings": "18254d36d25f9674c0df770d0f2b1c218e273cc13168bde78f612b236c54cbeb",
+        "rx_ring": 0
+      }
+    },
+    "1:current-pending": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950074
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020
+          },
+          "pending_pc": 2214950020
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724
+          },
+          "pending_pc": 2214654724
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654664
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724
+          },
+          "pending_pc": 2214654724
+        }
+      },
+      "record": {
+        "allocated_cursor": 251,
+        "band_cursor": 1021,
+        "calls": [
+          [
+            "pop",
+            2214633076
+          ],
+          [
+            "forward",
+            2214633142,
+            2468337664,
+            68,
+            1019,
+            1174437744,
+            1178615227
+          ]
+        ],
+        "delay": {
+          "attempts": {
+            "current": 2
+          },
+          "diagnostic_arguments": [
+            [
+              2214710936,
+              1021,
+              78
+            ]
+          ],
+          "full_countdowns": 1,
+          "mode": "current-pending",
+          "offers": [],
+          "ownership_stores": 0,
+          "pending": true,
+          "retired": {
+            "current": 1,
+            "current-counter": 1
+          }
+        },
+        "events": 49,
+        "indices": [],
+        "ordered": "7c88d0b12439f95553b344015a900f5a1d2bb0d8f27eb0db96e14e2008593f01",
+        "outer_owner_word": 1082130432,
+        "partial": true,
+        "source_cursor_advanced": false,
+        "source_slot_rearmed": true,
+        "tx_unchanged": true
+      }
+    },
+    "1:next-offered": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950150
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 1,
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 2,
+            "readback": 1
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 1,
+          "mode": "next-offered",
+          "offers": [
+            "next"
+          ],
+          "ownership_stores": 1,
+          "pending": false,
+          "retired": {
+            "current": 1,
+            "next": 2,
+            "next-counter": 1,
+            "readback": 1
+          }
+        },
+        "events": 209,
+        "final_band": 1,
+        "final_source": 1023,
+        "first_packet": [
+          [
+            1019,
+            1019,
+            4346,
+            1021
+          ]
+        ],
+        "forward_calls": 4,
+        "forwarded": 4,
+        "indices": [
+          [
+            531958024,
+            1022
+          ],
+          [
+            1201672200,
+            1
+          ]
+        ],
+        "last_packet": [
+          [
+            1022,
+            1022,
+            4349,
+            0
+          ]
+        ],
+        "ordered": "c203c69bb327d3771e205b1f72a54569b132d41650556ed75293cbd87aeb0767",
+        "packets_sha256": "42e86b69ebfa17e87f870fc0227982d1abae888a11b529635a59874c0f1a44ec",
+        "partial": false,
+        "pop_calls": 4,
+        "publisher_arguments": [
+          [
+            1,
+            4
+          ]
+        ],
+        "read_slots": 4,
+        "refused": 0,
+        "returned": 1,
+        "rings": "18254d36d25f9674c0df770d0f2b1c218e273cc13168bde78f612b236c54cbeb",
+        "rx_ring": 0
+      }
+    },
+    "1:next-pending": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950150
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106
+          },
+          "pending_pc": 2214950158
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848
+          },
+          "pending_pc": 2214654848
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654838
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848
+          },
+          "pending_pc": 2214654848
+        }
+      },
+      "record": {
+        "allocated_cursor": 251,
+        "band_cursor": 1021,
+        "calls": [
+          [
+            "pop",
+            2214633076
+          ],
+          [
+            "forward",
+            2214633142,
+            2468337664,
+            68,
+            1019,
+            1174437744,
+            1178615227
+          ]
+        ],
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 2
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 1,
+          "mode": "next-pending",
+          "offers": [],
+          "ownership_stores": 0,
+          "pending": true,
+          "retired": {
+            "current": 1,
+            "next": 1,
+            "next-counter": 1
+          }
+        },
+        "events": 44,
+        "indices": [],
+        "ordered": "8371252c59fe84dfacc972ab27e550671302e0f7cb6149a918ba2beec7480bce",
+        "outer_owner_word": 2147483648,
+        "partial": true,
+        "source_cursor_advanced": false,
+        "source_slot_rearmed": true,
+        "tx_unchanged": true
+      }
+    },
+    "1:posted-on-second": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [
+            2214950304
+          ],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106,
+            "readback": 2214950284
+          },
+          "pending_pc": null
+        },
+        "publisher": {
+          "countdown_stores": [
+            2214654998
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        },
+        "w22": {
+          "countdown_stores": [
+            2214654998
+          ],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848,
+            "readback": 2214654960
+          },
+          "pending_pc": null
+        }
+      },
+      "record": {
+        "band": 1,
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 1,
+            "readback": 2
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 1,
+          "mode": "posted-on-second",
+          "offers": [],
+          "ownership_stores": 2,
+          "pending": false,
+          "retired": {
+            "current": 1,
+            "next": 1,
+            "readback": 2,
+            "readback-counter": 1
+          }
+        },
+        "events": 210,
+        "final_band": 1,
+        "final_source": 1023,
+        "first_packet": [
+          [
+            1019,
+            1019,
+            4346,
+            1021
+          ]
+        ],
+        "forward_calls": 4,
+        "forwarded": 4,
+        "indices": [
+          [
+            531958024,
+            1022
+          ],
+          [
+            1201672200,
+            1
+          ]
+        ],
+        "last_packet": [
+          [
+            1022,
+            1022,
+            4349,
+            0
+          ]
+        ],
+        "ordered": "5395ed32ec292213a27253ff3193d932d03346d786bd5f2635395b82399e0a4d",
+        "packets_sha256": "42e86b69ebfa17e87f870fc0227982d1abae888a11b529635a59874c0f1a44ec",
+        "partial": false,
+        "pop_calls": 4,
+        "publisher_arguments": [
+          [
+            1,
+            4
+          ]
+        ],
+        "read_slots": 4,
+        "refused": 0,
+        "returned": 1,
+        "rings": "18254d36d25f9674c0df770d0f2b1c218e273cc13168bde78f612b236c54cbeb",
+        "rx_ring": 0
+      }
+    },
+    "1:readback-pending": {
+      "pcs": {
+        "full": {
+          "countdown_stores": [],
+          "first_retired_status_sites": {
+            "current": 2214950020,
+            "next": 2214950106
+          },
+          "pending_pc": 2214950284
+        },
+        "publisher": {
+          "countdown_stores": [],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848
+          },
+          "pending_pc": 2214654960
+        },
+        "w22": {
+          "countdown_stores": [],
+          "first_retired_status_sites": {
+            "current": 2214654724,
+            "next": 2214654848
+          },
+          "pending_pc": 2214654960
+        }
+      },
+      "record": {
+        "allocated_cursor": 251,
+        "band_cursor": 1021,
+        "calls": [
+          [
+            "pop",
+            2214633076
+          ],
+          [
+            "forward",
+            2214633142,
+            2468337664,
+            68,
+            1019,
+            1174437744,
+            1178615227
+          ]
+        ],
+        "delay": {
+          "attempts": {
+            "current": 1,
+            "next": 1,
+            "readback": 1
+          },
+          "diagnostic_arguments": [],
+          "full_countdowns": 0,
+          "mode": "readback-pending",
+          "offers": [],
+          "ownership_stores": 1,
+          "pending": true,
+          "retired": {
+            "current": 1,
+            "next": 1
+          }
+        },
+        "events": 47,
+        "indices": [],
+        "ordered": "8ba92500cbf9f9c5a1d518c7946a668ab4797edefafc115ad9b6e96f58300395",
+        "outer_owner_word": 1082130432,
+        "partial": true,
+        "source_cursor_advanced": false,
+        "source_slot_rearmed": true,
+        "tx_unchanged": false
+      }
+    }
+  },
+  "full_pair": "ef01e25143a354b15482e8a027e7eea12a6088ab24e59046d8a221ce86b30fe2",
+  "pair": "745ec7e1f8b09ae0e7161049fb97019f5de97134d8b921575947d0cd4ce5b20a",
+  "physical": false,
+  "scope": "Modeled legal slot offers and posted readbacks; instruction entry stops an unresolved read. No device completion, TX token release or live admission."
+}

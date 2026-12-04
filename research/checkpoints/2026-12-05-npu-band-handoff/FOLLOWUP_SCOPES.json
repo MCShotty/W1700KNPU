@@ -1,0 +1,39 @@
+{
+  "04-image-composition": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json"
+  ],
+  "07-core2-admission": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json"
+  ],
+  "08-copy-predecessor": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json"
+  ],
+  "02-receive-service": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/WAITS.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/service_run.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/waiting.py"
+  ],
+  "05-writer-machine": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/WAITS.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/service_run.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/waiting.py"
+  ],
+  "12-reconstruction-coverage": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/WAITS.json"
+  ]
+}

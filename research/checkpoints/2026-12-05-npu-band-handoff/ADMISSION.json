@@ -1,0 +1,444 @@
+{
+  "actual_resets": {
+    "forward": {
+      "before_service": true,
+      "code": "55b5e9ad759c7b4b0b8af32e8ff560b41c0726207d06614baf92d5c4c13500ac",
+      "hart2_poll": 2214854834,
+      "observed": [
+        [
+          2,
+          "hart2_entry",
+          2214653450
+        ],
+        [
+          2,
+          "worker",
+          2214653000
+        ],
+        [
+          2,
+          "gate_core2_startup_site",
+          2214653054
+        ],
+        [
+          2,
+          "gate_core2_startup",
+          2214876996
+        ]
+      ]
+    },
+    "publisher": {
+      "before_service": true,
+      "code": "58deefd74ad32a6773f271649ba55783431b2a318dd6fe264c464e0419706360",
+      "hart2_poll": 2214854834,
+      "observed": [
+        [
+          2,
+          "hart2_entry",
+          2214653450
+        ],
+        [
+          2,
+          "worker",
+          2214653000
+        ],
+        [
+          2,
+          "gate_core2_startup_site",
+          2214653054
+        ],
+        [
+          2,
+          "gate_core2_startup",
+          2214876996
+        ]
+      ]
+    },
+    "w22": {
+      "before_service": true,
+      "code": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54",
+      "hart2_poll": 2214854834,
+      "observed": [
+        [
+          2,
+          "hart2_entry",
+          2214653450
+        ],
+        [
+          2,
+          "worker",
+          2214653000
+        ],
+        [
+          2,
+          "gate_core2_startup_site",
+          2214653054
+        ],
+        [
+          2,
+          "gate_core2_startup",
+          2214876996
+        ]
+      ]
+    }
+  },
+  "boot": "ba440f0dc77ab81641183547d4f3bc70d13e2e8dbad7affd7aa6021fde01819a",
+  "conditions": {
+    "native_branches": [
+      {
+        "fallthrough": 2214653058,
+        "link": null,
+        "op": "c.beqz",
+        "pc": 2214653056,
+        "rd": null,
+        "rs1": 15,
+        "rs2": 0,
+        "target": 2214653054,
+        "width": 2
+      },
+      {
+        "fallthrough": 2214653068,
+        "link": null,
+        "op": "c.beqz",
+        "pc": 2214653066,
+        "rd": null,
+        "rs1": 15,
+        "rs2": 0,
+        "target": 2214653054,
+        "width": 2
+      },
+      {
+        "fallthrough": 2214653076,
+        "link": null,
+        "op": "bne",
+        "pc": 2214653072,
+        "rd": null,
+        "rs1": 13,
+        "rs2": 15,
+        "target": 2214653054,
+        "width": 4
+      },
+      {
+        "fallthrough": 2214653130,
+        "link": null,
+        "op": "beq",
+        "pc": 2214653126,
+        "rd": null,
+        "rs1": 19,
+        "rs2": 15,
+        "target": 2214653166,
+        "width": 4
+      },
+      {
+        "fallthrough": 2214653166,
+        "link": null,
+        "op": "bne",
+        "pc": 2214653162,
+        "rd": null,
+        "rs1": 19,
+        "rs2": 15,
+        "target": 2214653130,
+        "width": 4
+      }
+    ],
+    "native_worker_wait_flag_byte": 1049642743,
+    "native_worker_wait_flag_stores": [
+      {
+        "pc": 2214653136,
+        "value": 1
+      },
+      {
+        "pc": 2214653170,
+        "value": 0
+      }
+    ],
+    "outer_and_idle_mode_byte": 1049642745,
+    "outer_and_idle_mode_load_pcs": [
+      2214653122,
+      2214653158
+    ],
+    "receipt_mode_byte": 1049642744,
+    "startup_loads": [
+      {
+        "address": 1049642760,
+        "bytes": 4,
+        "pass": "nonzero",
+        "pc": 2214653054
+      },
+      {
+        "address": 1049642746,
+        "bytes": 1,
+        "pass": "nonzero",
+        "pc": 2214653058
+      },
+      {
+        "address": 1049642745,
+        "bytes": 1,
+        "pass": "equal to 3",
+        "pc": 2214653068
+      }
+    ]
+  },
+  "earlier_window": {
+    "anchor_1_after_selected_fields": {
+      "admission": {
+        "active": 0,
+        "closed": 1,
+        "deferred": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fault": 0
+      },
+      "barrier": {
+        "armed": 0,
+        "drained": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fault": 0,
+        "parked": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "prepared": 0,
+        "ready": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "released": 0,
+        "request": 1
+      },
+      "worker": {
+        "feature": 0,
+        "mode": 0,
+        "service": 0,
+        "start": 0
+      }
+    },
+    "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+    "execution_interpretation": {
+      "admission_at_terminal": "sampled closed and inactive; barrier neither armed nor released",
+      "device_outcomes": "no inference of permission, hardware grant, IRQ, DMA or engine retirement",
+      "gate_return_start_store_and_open": "no entries counted at the selected PCs in the observed window",
+      "later_worker_calls": "natural execution of the ring-credit or service sites is not established",
+      "mode": "sampled f8 mode is not the worker's f9 load; it does not establish f9 or fa at any worker read",
+      "scope": "zero counts/empty access list do not cover excluded periods or unmonitored PCs",
+      "wrapper_and_gate_poll": "selected PC entries observed in a nonphysical run"
+    },
+    "gate_elf": "4f5e632c9cb981f7efd8024c36103f044034e6ae3830282b5370331f34b9d65e",
+    "matched": 339,
+    "observed_adapter_accesses": [],
+    "observed_pc_entries": {
+      "bound": 0,
+      "gate_call": 1,
+      "gate_return": 0,
+      "npu_admission_idle": 0,
+      "npu_admission_open": 0,
+      "npu_barrier_arm": 0,
+      "npu_barrier_poll": 9,
+      "npu_barrier_prepare": 0,
+      "npu_barrier_release": 0,
+      "publish": 0,
+      "same": 0,
+      "sample": 0,
+      "start_store": 0,
+      "valid": 0,
+      "w1700k_cold_ring_gate": 1,
+      "wrapper": 1
+    },
+    "observer_guest_writes": false,
+    "observer_mmio_reads": false,
+    "park_interpretation": {
+      "hart2_startup_entry": "not established by this receipt",
+      "hart2_word_at_terminal": 1,
+      "hart2_word_index": 2,
+      "hart2_worker_entry_or_park_pc": "not established by this receipt",
+      "semantics": "sampled barrier words, not instruction-retirement records",
+      "writer_or_retirement_provenance_of_parked_words": "not established by this receipt"
+    },
+    "pcs": {
+      "bound": 2214883738,
+      "gate_call": 2214650746,
+      "gate_return": 2214650750,
+      "npu_admission_idle": 2214856148,
+      "npu_admission_open": 2214856354,
+      "npu_barrier_arm": 2214855628,
+      "npu_barrier_poll": 2214854834,
+      "npu_barrier_prepare": 2214855468,
+      "npu_barrier_release": 2214855512,
+      "publish": 2214884494,
+      "same": 2214884016,
+      "sample": 2214883970,
+      "start_store": 2214650762,
+      "valid": 2214884072,
+      "w1700k_cold_ring_gate": 2214883328,
+      "wrapper": 2214650672
+    },
+    "physical": false,
+    "receipt": "s7",
+    "schema": "selected-cold-gate-owner/v1",
+    "selected_pcs_with_entries": [
+      "gate_call",
+      "npu_barrier_poll",
+      "w1700k_cold_ring_gate",
+      "wrapper"
+    ],
+    "selected_pcs_without_entries_in_window": [
+      "bound",
+      "gate_return",
+      "npu_admission_idle",
+      "npu_admission_open",
+      "npu_barrier_arm",
+      "npu_barrier_prepare",
+      "npu_barrier_release",
+      "publish",
+      "same",
+      "sample",
+      "start_store",
+      "valid"
+    ],
+    "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+    "stage_capture": "5381f190960fb1a7def322c89804e8c14253c232c962465091d0095c02117853",
+    "terminal": {
+      "admission": {
+        "active": 0,
+        "closed": 1,
+        "deferred": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fault": 0
+      },
+      "barrier": {
+        "armed": 0,
+        "drained": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fault": 0,
+        "parked": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "prepared": 0,
+        "ready": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "released": 0,
+        "request": 1
+      },
+      "bootstrap": {
+        "failed": 0,
+        "inflight": 0,
+        "magic": 827347778,
+        "retained_mask": 30,
+        "step": 6
+      },
+      "cache": {
+        "count0": 0,
+        "count1": 0,
+        "rx0": 0,
+        "rx1": 0,
+        "tx0": 0,
+        "tx1": 0
+      },
+      "session": {
+        "admission_nonce_match": true,
+        "boot_nonzero": true,
+        "nonce_nonzero": true,
+        "setup_boot_match": true,
+        "setup_nonce_match": true
+      },
+      "setup": {
+        "completed": 131071,
+        "endpoint_base": 536870912,
+        "endpoint_bytes": 1048576,
+        "failed": 0,
+        "inflight": 0
+      },
+      "worker": {
+        "feature": 0,
+        "mode": 3,
+        "service": 1,
+        "start": 0
+      }
+    },
+    "terminal_sequences": {
+      "control": 333,
+      "setup": 333
+    },
+    "window": "before first wire callback through terminal sampling; excludes pre-wire execution and Python instruction/MMIO hooks during isolated accelerated RRO slices",
+    "wire": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5"
+  },
+  "physical": false,
+  "selected_gate_receipt": "ce7fe3dc3996ffb359b8cd4628f77d58efb755238f225b347f05c879d8fb3740",
+  "static_vs_original": {
+    "idle": {
+      "parent_sites": [
+        2214653158
+      ],
+      "same_transfers": true,
+      "tx7_sites": [
+        2214653158
+      ]
+    },
+    "outer": {
+      "parent_sites": [
+        2214653122
+      ],
+      "same_transfers": true,
+      "tx7_sites": [
+        2214653122
+      ]
+    },
+    "startup": {
+      "parent_sites": [
+        2214653054
+      ],
+      "same_transfers": true,
+      "tx7_sites": [
+        2214653054
+      ]
+    }
+  }
+}

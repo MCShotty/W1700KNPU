@@ -1,0 +1,77 @@
+{
+  "01-band-forward": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w23_band_forward": 514
+        },
+        "object_sha256": "e1dcb3057dc1c10cd6b39429c5ada34b57b4232211f77beca1c970b44ff2bcfc"
+      }
+    }
+  },
+  "02-receive-service": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w23_rx_service": 522
+        },
+        "object_sha256": "7833003acd500b896605851ac2d4a4698cbc56ca0a838c4d7aaa62bf4c2a4788"
+      }
+    },
+    "skipped": 0,
+    "tests": 7
+  },
+  "03-publish-identity": {
+    "skipped": 0,
+    "tests": 7
+  },
+  "04-image-composition": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "05-writer-machine": {
+    "skipped": 0,
+    "tests": 16
+  },
+  "06-service-batches": {
+    "skipped": 0,
+    "tests": 8
+  },
+  "07-core2-admission": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "08-copy-predecessor": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "09-band-ring-binding": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "10-txwi-fields": {
+    "hosted": true,
+    "rv32": {
+      "routine.c": {
+        "functions": {
+          "w1700k_f1ea_txwi_band": 6,
+          "w1700k_f1ea_txwi_decode": 144,
+          "w1700k_f1ea_txwi_encode": 84,
+          "w1700k_f1ea_txwi_next_cursor": 16,
+          "w1700k_f1ea_txwi_project": 64
+        },
+        "object_sha256": "448bf4bf110e35d41b249ea8eb60941b799bb08ea962c6304ef92785084f8a1e"
+      }
+    }
+  },
+  "11-band-event-proof": {
+    "skipped": 0,
+    "tests": 19
+  },
+  "12-reconstruction-coverage": {
+    "skipped": 0,
+    "tests": 25
+  }
+}

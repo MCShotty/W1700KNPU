@@ -1,0 +1,772 @@
+{
+  "cases": {
+    "capped-budget": {
+      "band": 1,
+      "delay": null,
+      "events": 6260,
+      "final_band": 104,
+      "final_source": 99,
+      "first_packet": [
+        [
+          995,
+          2019,
+          4346,
+          1000
+        ]
+      ],
+      "forward_calls": 128,
+      "forwarded": 128,
+      "indices": [
+        [
+          531958040,
+          1002
+        ],
+        [
+          1201672200,
+          1008
+        ],
+        [
+          531958040,
+          1010
+        ],
+        [
+          1201672200,
+          1016
+        ],
+        [
+          531958040,
+          1018
+        ],
+        [
+          1201672200,
+          0
+        ],
+        [
+          531958040,
+          2
+        ],
+        [
+          1201672200,
+          8
+        ],
+        [
+          531958040,
+          10
+        ],
+        [
+          1201672200,
+          16
+        ],
+        [
+          531958040,
+          18
+        ],
+        [
+          1201672200,
+          24
+        ],
+        [
+          531958040,
+          26
+        ],
+        [
+          1201672200,
+          32
+        ],
+        [
+          531958040,
+          34
+        ],
+        [
+          1201672200,
+          40
+        ],
+        [
+          531958040,
+          42
+        ],
+        [
+          1201672200,
+          48
+        ],
+        [
+          531958040,
+          50
+        ],
+        [
+          1201672200,
+          56
+        ],
+        [
+          531958040,
+          58
+        ],
+        [
+          1201672200,
+          64
+        ],
+        [
+          531958040,
+          66
+        ],
+        [
+          1201672200,
+          72
+        ],
+        [
+          531958040,
+          74
+        ],
+        [
+          1201672200,
+          80
+        ],
+        [
+          531958040,
+          82
+        ],
+        [
+          1201672200,
+          88
+        ],
+        [
+          531958040,
+          90
+        ],
+        [
+          1201672200,
+          96
+        ],
+        [
+          531958040,
+          98
+        ],
+        [
+          1201672200,
+          104
+        ]
+      ],
+      "last_packet": [
+        [
+          98,
+          1122,
+          4217,
+          103
+        ]
+      ],
+      "ordered": "42d59f351c43c8683482464a441564fa0598991cde885457546394c73bc7c413",
+      "packets_sha256": "4937df0ecfe787e2ba0962214cabb71ef9d100759c4a694fc4e08c78e13d31db",
+      "partial": false,
+      "pop_calls": 128,
+      "publisher_arguments": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "read_slots": 128,
+      "refused": 0,
+      "returned": 1,
+      "rings": "29a5809172d4de6bdc8c3f229f8cd7cb3c88dc6abaac34c5fbf03f66c276419f",
+      "rx_ring": 1
+    },
+    "cross-band-wrap": {
+      "band": 0,
+      "delay": null,
+      "events": 59,
+      "final_band": 0,
+      "final_source": 0,
+      "first_packet": [
+        [
+          1023,
+          2047,
+          4346,
+          511
+        ]
+      ],
+      "forward_calls": 1,
+      "forwarded": 1,
+      "indices": [
+        [
+          531958040,
+          1023
+        ],
+        [
+          1201668104,
+          0
+        ]
+      ],
+      "last_packet": [
+        [
+          1023,
+          2047,
+          4346,
+          511
+        ]
+      ],
+      "ordered": "d047b8a5ceaa7569225b9e5b6c910f585c91218f08386f2f768083bb0ccaa2f5",
+      "packets_sha256": "455e703a9f166764bee35f0c75e89b8be120df91f8f078a13e2d43736b1d5937",
+      "partial": false,
+      "pop_calls": 1,
+      "publisher_arguments": [
+        [
+          0,
+          1
+        ]
+      ],
+      "read_slots": 1,
+      "refused": 0,
+      "returned": 1,
+      "rings": "2eae07bcc2e28f7d743d3c2358efdc3ffff83b8c72ac31c706ea38d27f05ee00",
+      "rx_ring": 1
+    },
+    "exact-eight": {
+      "band": 0,
+      "delay": null,
+      "events": 395,
+      "final_band": 4,
+      "final_source": 3,
+      "first_packet": [
+        [
+          1019,
+          1019,
+          4346,
+          508
+        ]
+      ],
+      "forward_calls": 8,
+      "forwarded": 8,
+      "indices": [
+        [
+          531958024,
+          2
+        ],
+        [
+          1201668104,
+          4
+        ]
+      ],
+      "last_packet": [
+        [
+          2,
+          2,
+          4097,
+          3
+        ]
+      ],
+      "ordered": "c396eeb0110334de9a66651495e8a9bcad7e0b61c99ba772dc99295e1b45e1de",
+      "packets_sha256": "ff0ba670416bf8bbabd7fba5c1ca9f938800ead21478ca1a1269534939633129",
+      "partial": false,
+      "pop_calls": 8,
+      "publisher_arguments": [
+        [
+          0,
+          8
+        ]
+      ],
+      "read_slots": 8,
+      "refused": 0,
+      "returned": 1,
+      "rings": "2126519a84d96ee9a824db36b620a5ee71d51d8fda3b9b461c8c278b0cd7c9c2",
+      "rx_ring": 0
+    },
+    "idle": {
+      "band": 0,
+      "delay": null,
+      "events": 6,
+      "final_band": 17,
+      "final_source": 13,
+      "first_packet": [],
+      "forward_calls": 0,
+      "forwarded": 0,
+      "indices": [],
+      "last_packet": [],
+      "ordered": "d922cfb0abf68156ac0a83b0055407c8b080ab5d1b5135733a757a6a0f26ab32",
+      "packets_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "partial": false,
+      "pop_calls": 0,
+      "publisher_arguments": [],
+      "read_slots": 0,
+      "refused": 0,
+      "returned": 0,
+      "rings": "2813206d615379c8c6458b061e2c9b323d23bda60317be4be5e0ae865ef3d238",
+      "rx_ring": 0
+    },
+    "no-free": {
+      "band": 1,
+      "delay": null,
+      "events": 29,
+      "final_band": 1023,
+      "final_source": 0,
+      "first_packet": [],
+      "forward_calls": 0,
+      "forwarded": 0,
+      "indices": [
+        [
+          531958040,
+          1023
+        ]
+      ],
+      "last_packet": [],
+      "ordered": "37ce89762bfc40fc10aa302f59e475c031f6d30309174d1abe8863dc40661ddb",
+      "packets_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "partial": false,
+      "pop_calls": 1,
+      "publisher_arguments": [],
+      "read_slots": 1,
+      "refused": 1,
+      "returned": 1,
+      "rings": "42cda71061faec3b0a76d4ec7523b6ae060bc204aaf8c51f0665489cebdd41d2",
+      "rx_ring": 1
+    },
+    "one-after-batch": {
+      "band": 1,
+      "delay": null,
+      "events": 450,
+      "final_band": 5,
+      "final_source": 4,
+      "first_packet": [
+        [
+          1019,
+          2043,
+          4346,
+          1020
+        ]
+      ],
+      "forward_calls": 9,
+      "forwarded": 9,
+      "indices": [
+        [
+          531958040,
+          2
+        ],
+        [
+          1201672200,
+          4
+        ],
+        [
+          531958040,
+          3
+        ],
+        [
+          1201672200,
+          5
+        ]
+      ],
+      "last_packet": [
+        [
+          3,
+          1027,
+          4098,
+          4
+        ]
+      ],
+      "ordered": "c1cf21d770074285aa435cefdb48b2345a25f01a0a6383dfa9fe4838b34682ee",
+      "packets_sha256": "5364958d3f259114c5b1dc877381aa8a44770473547997e11d4418a6fe1f8718",
+      "partial": false,
+      "pop_calls": 9,
+      "publisher_arguments": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "read_slots": 9,
+      "refused": 0,
+      "returned": 1,
+      "rings": "a97405701a93250b1e2338358f90caf73766221001d477a77fea3d8c50ee4a16",
+      "rx_ring": 1
+    },
+    "one-native-fields": {
+      "band": 0,
+      "delay": null,
+      "events": 59,
+      "final_band": 38,
+      "final_source": 12,
+      "first_packet": [
+        [
+          11,
+          11,
+          4346,
+          37
+        ]
+      ],
+      "forward_calls": 1,
+      "forwarded": 1,
+      "indices": [
+        [
+          531958024,
+          11
+        ],
+        [
+          1201668104,
+          38
+        ]
+      ],
+      "last_packet": [
+        [
+          11,
+          11,
+          4346,
+          37
+        ]
+      ],
+      "ordered": "8911dd4a1f9ab098771b490e9937dd158a0ee740053788ce973306f3e7756850",
+      "packets_sha256": "75a2d1973d4e731b782a8f1af130d40b3b6ee24320d13e7dcba101a662411199",
+      "partial": false,
+      "pop_calls": 1,
+      "publisher_arguments": [
+        [
+          0,
+          1
+        ]
+      ],
+      "read_slots": 1,
+      "refused": 0,
+      "returned": 1,
+      "rings": "600691142592ecc186dd39d0a0e75ed88730192aa9d58258102351b94451f19c",
+      "rx_ring": 0
+    },
+    "other-cross-band": {
+      "band": 1,
+      "delay": null,
+      "events": 203,
+      "final_band": 1,
+      "final_source": 1023,
+      "first_packet": [
+        [
+          1019,
+          1019,
+          4346,
+          1021
+        ]
+      ],
+      "forward_calls": 4,
+      "forwarded": 4,
+      "indices": [
+        [
+          531958024,
+          1022
+        ],
+        [
+          1201672200,
+          1
+        ]
+      ],
+      "last_packet": [
+        [
+          1022,
+          1022,
+          4349,
+          0
+        ]
+      ],
+      "ordered": "d2e64383d6c142cc01eae30017cbdd910119f4c540b5c7b36eda58ddd83ca99b",
+      "packets_sha256": "42e86b69ebfa17e87f870fc0227982d1abae888a11b529635a59874c0f1a44ec",
+      "partial": false,
+      "pop_calls": 4,
+      "publisher_arguments": [
+        [
+          1,
+          4
+        ]
+      ],
+      "read_slots": 4,
+      "refused": 0,
+      "returned": 1,
+      "rings": "18254d36d25f9674c0df770d0f2b1c218e273cc13168bde78f612b236c54cbeb",
+      "rx_ring": 0
+    },
+    "partial-seven": {
+      "band": 1,
+      "delay": null,
+      "events": 349,
+      "final_band": 3,
+      "final_source": 2,
+      "first_packet": [
+        [
+          1019,
+          2043,
+          4346,
+          1020
+        ]
+      ],
+      "forward_calls": 7,
+      "forwarded": 7,
+      "indices": [
+        [
+          531958040,
+          1
+        ],
+        [
+          1201672200,
+          3
+        ]
+      ],
+      "last_packet": [
+        [
+          1,
+          1025,
+          4096,
+          2
+        ]
+      ],
+      "ordered": "877400c19babeff21af108348c9cb322252def8f0c1b961cf539b3cbf2eafe40",
+      "packets_sha256": "94eaedd289e7f5e58911acd98f03b54dd9be995feffc8d826c6525bfdb3b94ba",
+      "partial": false,
+      "pop_calls": 7,
+      "publisher_arguments": [
+        [
+          1,
+          7
+        ]
+      ],
+      "read_slots": 7,
+      "refused": 0,
+      "returned": 1,
+      "rings": "b4afdb220841f1d79d1c49fc00679b6cafd8056571b2adef5b83399199e43dd3",
+      "rx_ring": 1
+    },
+    "refusal-after-batch": {
+      "band": 0,
+      "delay": null,
+      "events": 420,
+      "final_band": 9,
+      "final_source": 9,
+      "first_packet": [
+        [
+          0,
+          0,
+          4346,
+          1
+        ]
+      ],
+      "forward_calls": 8,
+      "forwarded": 8,
+      "indices": [
+        [
+          531958024,
+          7
+        ],
+        [
+          1201668104,
+          9
+        ],
+        [
+          531958024,
+          8
+        ]
+      ],
+      "last_packet": [
+        [
+          7,
+          7,
+          4097,
+          8
+        ]
+      ],
+      "ordered": "512b2b6d9f3ed0eb3bc3618d7988be674e5d614461e470c51d9b5f1f0d816c13",
+      "packets_sha256": "308afe28ee1d77ea5b16066dac535ee46bdf1fc8d22f09ea2ba1c941488ac1b1",
+      "partial": false,
+      "pop_calls": 9,
+      "publisher_arguments": [
+        [
+          0,
+          8
+        ]
+      ],
+      "read_slots": 9,
+      "refused": 1,
+      "returned": 1,
+      "rings": "67dfde4ad9e5de96b4d404f59c3154341cc0f93d58a1f3a9f6f284611e208229",
+      "rx_ring": 0
+    },
+    "refusal-on-eighth": {
+      "band": 0,
+      "delay": null,
+      "events": 371,
+      "final_band": 4,
+      "final_source": 5,
+      "first_packet": [
+        [
+          1021,
+          2045,
+          4346,
+          509
+        ]
+      ],
+      "forward_calls": 7,
+      "forwarded": 7,
+      "indices": [
+        [
+          531958040,
+          4
+        ],
+        [
+          1201668104,
+          4
+        ]
+      ],
+      "last_packet": [
+        [
+          3,
+          1027,
+          4096,
+          3
+        ]
+      ],
+      "ordered": "3956c2306abee34c6faded84a68b66e5b36968f6c58458741f6821f38867e416",
+      "packets_sha256": "d2dfbfb3f1282f1687cb454e478f7d8fbf1e28a9038cfc42d06289780cabbbfc",
+      "partial": false,
+      "pop_calls": 8,
+      "publisher_arguments": [
+        [
+          0,
+          7
+        ]
+      ],
+      "read_slots": 8,
+      "refused": 1,
+      "returned": 1,
+      "rings": "48bafa385cec2eda19265346181d855a0b46fe56bbbb7529c84b7e9d03d46568",
+      "rx_ring": 1
+    },
+    "two-batches": {
+      "band": 1,
+      "delay": null,
+      "events": 786,
+      "final_band": 9,
+      "final_source": 14,
+      "first_packet": [
+        [
+          1022,
+          1022,
+          4346,
+          1017
+        ]
+      ],
+      "forward_calls": 16,
+      "forwarded": 16,
+      "indices": [
+        [
+          531958024,
+          5
+        ],
+        [
+          1201672200,
+          1
+        ],
+        [
+          531958024,
+          13
+        ],
+        [
+          1201672200,
+          9
+        ]
+      ],
+      "last_packet": [
+        [
+          13,
+          13,
+          4105,
+          8
+        ]
+      ],
+      "ordered": "282cb400c87a6de60d1aadd0f3486b8b02e8400729bd421d2d70c1cea6b3d9d6",
+      "packets_sha256": "544773e00a3ac968265c8cbdc2b13e5a51e53e852fce3c55647038811dd78515",
+      "partial": false,
+      "pop_calls": 16,
+      "publisher_arguments": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "read_slots": 16,
+      "refused": 0,
+      "returned": 1,
+      "rings": "b56f0674e0fcd0fd72bbd37a6232088c920687b5165c9d9c4eb36c5b41ac60fb",
+      "rx_ring": 0
+    }
+  },
+  "cohorts": {
+    "full": "55b5e9ad759c7b4b0b8af32e8ff560b41c0726207d06614baf92d5c4c13500ac",
+    "publisher": "58deefd74ad32a6773f271649ba55783431b2a318dd6fe264c464e0419706360",
+    "w22": "e9ca8ede0b929cd86617392c7fcecf0fddebf25596352abc0682759168069d54"
+  },
+  "engine_retirement_observed": false,
+  "full_pair": "ef01e25143a354b15482e8a027e7eea12a6088ab24e59046d8a221ce86b30fe2",
+  "irq_synthesized": false,
+  "pair": "745ec7e1f8b09ae0e7161049fb97019f5de97134d8b921575947d0cd4ce5b20a",
+  "physical": false,
+  "scope": "Public service invoked on isolated, legitimately available ring fixtures; original pop and nested handoff/publisher execute. Synthetic storage/hart identity, not admission or packet delivery."
+}

@@ -2,6 +2,8 @@
 
 ## Current Source: OpenWrt r38728
 
+The [two-band transmit handoff](research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) now runs a C forwarder and cursor publisher from the native RX service in an experimental loader pair. The full pair matched W22 on 12 ordinary service schedules and 14 wait/readback schedules. Three fresh emulated resets and a 339-exchange selected replay still stopped at startup admission. No production or physical status changed.
+
 The [latest RX buffer pair](research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) runs the reconstructed C allocator for all 2,048 startup pops through the checked loader, while the runtime service keeps its original native call. Parent and child matched 144 two-hart schedules under explicit grant assumptions. A separate full STOP callback acknowledged the mailbox IRQ, not the external DMA engines.
 
 The [integrated startup pair](research/checkpoints/2026-12-05-npu-rx-startup-integration/REPORT.md) now executes four reconstructed C routines and two byte-identical in-place callers after checked-loader publication. The emulated reset issued 2,048 real RX IDs in order. An earlier draft passed the loader but chose the wrong allocator path.

@@ -1,0 +1,402 @@
+{
+  "changes": [
+    {
+      "at": "1.before",
+      "values": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    {
+      "at": "333.after",
+      "values": {
+        "core2_enable": 1
+      }
+    },
+    {
+      "at": "338.after",
+      "values": {
+        "selected_mode": 3,
+        "service": 1
+      }
+    },
+    {
+      "at": "339.after",
+      "values": {
+        "core2_mode": 3
+      }
+    }
+  ],
+  "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+  "gate_owner": "ce7fe3dc3996ffb359b8cd4628f77d58efb755238f225b347f05c879d8fb3740",
+  "matched": 339,
+  "observed_pc_entries": [
+    {
+      "count": 1,
+      "first": "after-9",
+      "hart": 2,
+      "name": "gate_core2_startup"
+    },
+    {
+      "count": 1,
+      "first": "after-9",
+      "hart": 2,
+      "name": "gate_core2_startup_site"
+    },
+    {
+      "count": 1,
+      "first": "after-9",
+      "hart": 2,
+      "name": "hart2_entry"
+    },
+    {
+      "count": 1,
+      "first": "after-9",
+      "hart": 2,
+      "name": "worker"
+    }
+  ],
+  "observer_writes": false,
+  "physical": false,
+  "samples": {
+    "1": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "10": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "300": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "301": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "304": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "305": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "312": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "314": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "337": {
+      "after": {
+        "core2_enable": 1,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 1,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "338": {
+      "after": {
+        "core2_enable": 1,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 3,
+        "service": 1,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 1,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "339": {
+      "after": {
+        "core2_enable": 1,
+        "core2_idle": 0,
+        "core2_mode": 3,
+        "feature": 0,
+        "selected_mode": 3,
+        "service": 1,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 1,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 3,
+        "service": 1,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "8": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    },
+    "9": {
+      "after": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      },
+      "before": {
+        "core2_enable": 0,
+        "core2_idle": 0,
+        "core2_mode": 0,
+        "feature": 0,
+        "selected_mode": 0,
+        "service": 0,
+        "start": 0,
+        "writer_flag": 0
+      }
+    }
+  },
+  "scope": "First wire through terminal SRAM observations; code hooks observe entry, not retirement, and are suspended during accelerated RRO intervals. No external-engine or address-binding claim.",
+  "terminal": {
+    "core2_enable": 1,
+    "core2_idle": 0,
+    "core2_mode": 3,
+    "feature": 0,
+    "selected_mode": 3,
+    "service": 1,
+    "start": 0,
+    "writer_flag": 0
+  },
+  "terminal_barrier": {
+    "armed": 0,
+    "drained": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "fault": 0,
+    "parked": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "prepared": 0,
+    "ready": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "released": 0,
+    "request": 1
+  },
+  "wire": "fef062c77a8b40dfd78c51b2546fe6103c6c7feaadf7caf65c9a5634948558f5",
+  "wire_summary": "5b7ed375ba28cecd2850864544ebea55f8e825ce47540bab0c00c9df7c19d368"
+}

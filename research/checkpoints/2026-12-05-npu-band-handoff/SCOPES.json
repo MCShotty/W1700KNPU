@@ -1,0 +1,115 @@
+{
+  "01-band-forward": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400f1ea",
+    "@native/8400f1b4",
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-startup-workers/w19.h",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/08-runtime-caller/w22_child_runtime.py"
+  ],
+  "02-receive-service": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/84009da4",
+    "@native/8400f1ea",
+    "@native/8400f1b4",
+    "@native/84004b96",
+    "@native/84004c16",
+    "research/checkpoints/2026-12-05-npu-startup-workers/w19.h",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/RUNTIME.json"
+  ],
+  "03-publish-identity": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400f1b4",
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/ring_caller.py",
+    "research/checkpoints/2026-12-05-npu-rx-startup-integration/id_pop_native.py"
+  ],
+  "04-image-composition": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/buffer_pair.py",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/RUNTIME.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/08-runtime-caller/w22_child_runtime.py",
+    "@native/84009da4",
+    "@native/8400ec48",
+    "firmware/npu/rx-publish.S"
+  ],
+  "05-writer-machine": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400f1ea",
+    "@native/8400f1b4",
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/08-runtime-caller/w22_child_runtime.py",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/RUNTIME.json"
+  ],
+  "06-service-batches": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/84009da4",
+    "@native/8400f1b4",
+    "@native/84004c16",
+    "@native/8400f1ea",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/08-runtime-caller/w22_child_runtime.py",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/RUNTIME.json"
+  ],
+  "07-core2-admission": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400ee0a",
+    "@native/8400ec48",
+    "@native/8400e87a",
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/BOOT.json",
+    "research/checkpoints/2026-12-04-npu-cold-admission/GATE_OWNER.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/RUNTIME.json"
+  ],
+  "08-copy-predecessor": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400e87a",
+    "@native/8400ec48",
+    "@native/840053a6",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/OWNERS.json",
+    "firmware/npu/gdma.c",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/08-runtime-caller/w22_child_runtime.py"
+  ],
+  "09-band-ring-binding": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400f1ea",
+    "@native/8400f1b4",
+    "@native/8400ec48",
+    "research/checkpoints/2026-12-04-npu-cold-admission/HOST_WINDOW.json",
+    "research/checkpoints/2026-12-04-npu-cold-admission/RETAIL_RINGS.json",
+    "research/checkpoints/2026-12-04-npu-cold-admission/GEOMETRY.json",
+    "research/checkpoints/2026-12-04-npu-cold-admission/host_window.py",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/STOP_BUS.json"
+  ],
+  "10-txwi-fields": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400f1ea",
+    "@native/84009da4",
+    "firmware/overlay/openwrt/package/kernel/mt76/patches/902-w1700k-host-tx-publication.patch",
+    "research/checkpoints/2026-12-05-npu-startup-workers/w19.h",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md"
+  ],
+  "11-band-event-proof": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/84009da4",
+    "@native/84004c16",
+    "@native/8400f1ea",
+    "@native/8400f1b4",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/CALLER.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/STOP_BUS.json"
+  ],
+  "12-reconstruction-coverage": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md",
+    "@native/8400ee0a",
+    "@native/8400ec48",
+    "@native/8400e87a",
+    "@native/84009da4",
+    "@native/8400f1ea",
+    "@native/8400f1b4",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/RUNTIME.json",
+    "research/checkpoints/2026-12-05-npu-rx-startup-integration/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-startup-workers/COVERAGE.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/BOOT.json"
+  ]
+}
