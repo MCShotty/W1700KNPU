@@ -1,0 +1,70 @@
+{
+  "01-pair-contract": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "@native/84004d0e",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json",
+    "firmware/npu/id-return/return.S"
+  ],
+  "02-source-reference": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "@native/84004d0e",
+    "research/checkpoints/2026-12-05-npu-pool-init/workers/02-reinit-source/reinit_reference.S",
+    "research/checkpoints/2026-12-05-npu-pool-init/reinit_reference.ld"
+  ],
+  "03-ordered-effects": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "@native/84004d0e",
+    "firmware/npu/id-return/return.c"
+  ],
+  "04-caller-provenance": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/SECONDARY_HOOKS.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/workers/04-pool-families/actual_families.py"
+  ],
+  "05-producer-source": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "@native/84004d0e",
+    "firmware/npu/id-return/return.c"
+  ],
+  "06-lock-order": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "@native/84004d0e",
+    "research/checkpoints/2026-12-05-npu-pool-init/RESET.json",
+    "research/checkpoints/2026-12-05-npu-id-return/return_run.py"
+  ],
+  "07-token-ownership": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-id-return/return_run.py"
+  ],
+  "08-prefix-observations": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "@native/84004d0e",
+    "research/checkpoints/2026-12-05-npu-id-return/return_prefix.py",
+    "research/checkpoints/2026-12-05-npu-pool-init/PREFIX.json"
+  ],
+  "09-cold-parity": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/CHECKS.json"
+  ],
+  "10-loader-check": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/LOADER.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/ORDERING.json"
+  ],
+  "11-pool-isolation": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/pool_reset.py",
+    "research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json",
+    "@native/84004d0e"
+  ],
+  "12-composition": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/pool_reset.py",
+    "firmware/npu/id-return/return.c",
+    "@native/84004d0e"
+  ]
+}

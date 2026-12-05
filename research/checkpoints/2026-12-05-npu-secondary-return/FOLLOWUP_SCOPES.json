@@ -1,0 +1,92 @@
+{
+  "03-ordered-effects": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/RETURN.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/review_inputs.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_run.py"
+  ],
+  "04-caller-provenance": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/CALLERS.json"
+  ],
+  "05-producer-source": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/RETURN.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/review_inputs.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_run.py"
+  ],
+  "06-lock-order": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PREFIX.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/RETURN.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/review_inputs.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_run.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PREFIX_FULL.json"
+  ],
+  "07-token-ownership": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/RETURN.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/review_inputs.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_run.py"
+  ],
+  "08-prefix-observations": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PREFIX.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/DUAL.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/RETURN.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/review_inputs.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_run.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PREFIX_FULL.json"
+  ],
+  "09-cold-parity": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/CALLERS.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json"
+  ],
+  "10-loader-check": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/LOADER.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/loader_prepost.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/workers/10-loader-check/actual.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/workers/10-loader-check/test_actual.py"
+  ],
+  "11-pool-isolation": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/RETURN.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/review_inputs.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_run.py"
+  ],
+  "12-composition": [
+    "research/checkpoints/2026-12-05-npu-secondary-return/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/DUAL.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/review_inputs.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_run.py"
+  ]
+}

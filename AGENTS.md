@@ -2,6 +2,8 @@
 
 ## Selected OpenWrt And TX7
 
+For the secondary RX producer, start with the [W27 checked pair](research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md). The secondary optional statistic precedes the native cursor publication, unlike the regular producer. A true call from a public enclosing routine to the selected secondary pop is not an observed allocation. The harts 3/5 enclosing routines entered on cold boot without reaching a secondary return. Use only genuinely CPU-held IDs for standalone public ownership tests.
+
 Start pool work at the [W26 cold builder and pre-use reset](research/checkpoints/2026-12-05-npu-pool-init/REPORT.md). The regular CPU pool has 28,672 entries on the observed cold boots; the separately reset secondary pool has 16,384. The selected secondary pop has two earlier redirects: do not use the historical listing as evidence of its current execution. Keep the L2 startup ring separate and never infer a device drain from a successful CPU reset or return.
 
 For the regular RX pool return use the [W25 pair and ownership evidence](research/checkpoints/2026-12-05-npu-id-return/REPORT.md). Distinguish the last resident slot from an immediately readable ID, and a shared lock-helper visit from a public put invocation. The direct put and serialized chain tests use CPU-owned fixtures only. They do not authorize generation-mismatched reuse, a device drain or a reset on live buffers.

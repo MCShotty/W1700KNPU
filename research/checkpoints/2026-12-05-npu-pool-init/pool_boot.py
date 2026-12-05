@@ -18,16 +18,22 @@ SCOPE="two-loader-resets/normal-cold/pre-use-pool-initialization"
 SLOT=0x3e90469c
 
 
-def inner():
+def inner(*,descendants=None,watch=None):
     prev=old_boot.prev;prior=prev.prior;old=prior.w22.parent_boot
     rt=old.co.project_runtime(ROOT);boot=rt.stage_boot_module(ROOT);boot.check_sandbox(ROOT,HERE)
     import reader_boot as rb
     ip=old.co.scoped(rb,ROOT,boot.INGRESS,"ingress_inputs");stage=old.co.scoped(rb,ROOT,boot.DELIVERY,"boot_candidate")
     inp=ip.parent;peer=stage.raw.composition;_,_,expect=rb.read_reference(ROOT,inp);syms,manifest=old.paths(inp)
     hist=get(W25/"BOOT.json");baseline=hist["cohorts"]["child"];w22=get(prior.W22/"BOOT.json");w20=get(prior.w22.PARENT/"PAIR.json")
-    imgs=p.views();need(imgs["parent"]==p.prev.views()["child"],"Not W25 bytes");features=get(HERE/"PAIR.json")["build"]["symbols"]
+    imgs=p.views() if descendants is None else descendants
+    if descendants is None:need(imgs["parent"]==p.prev.views()["child"],"Not W25 bytes")
+    else:
+        published=p.views();need(imgs["parent"]==published["child"] and imgs["selected"]==published["selected"],"Not a W26 descendant")
+        baseline=get(HERE/"BOOT.json")["cohorts"]["child"]
+    features=get(HERE/"PAIR.json")["build"]["symbols"]
     sites=hist["sites"];rows={};observed={};limits={}
     for side in ("parent","child"):
+        compiled=side=="child" or descendants is not None
         found={};visits=Counter();first=[];make=rb.observers;install=boot.hooks;active={"in":False};edges=[];getters=[];returned={};reads=[];delays=0
         sequence=[];limit_reads=Counter();cell=0x3e9013a8-0x7e8
         samples={"published":int.from_bytes(imgs[side][1][cell-0x3e900000:cell-0x3e900000+4],"little")}
@@ -48,7 +54,8 @@ def inner():
                         add(UC_HOOK_CODE,probe,begin=lo,end=hi)
                     reg=lambda i:cpu.reg_read(X[i])&0xffffffff
                     hart=lambda:found["h"].hart
-                    trace=LoopTrace(cpu,add,features,side=="child",("small","regular","zero"),lambda:active["in"] and hart()==0,
+                    if watch is not None:watch(side,cpu,add,hart)
+                    trace=LoopTrace(cpu,add,features,compiled,("small","regular","zero"),lambda:active["in"] and hart()==0,
                                     lambda key,row:sequence.append(["fill",key,row["halfwords"],row["ordered"]]))
                     found["trace"]=trace
                     def enter(vm,pc,n,_):
@@ -125,7 +132,7 @@ def inner():
         samples["parked"]=int.from_bytes(found["h"].cpu.mem_read(cell,4),"little")
         limits[side]=dict(samples=samples,reads=[dict(hart=h,pc=pc,value=v,count=n) for (h,pc,v),n in sorted(limit_reads.items())])
         need(len(edges)==2 and not active["in"] and [v[0] for v in getters]==[0x8a,0x12,0x1d] and
-             len(tr.sources)==(3 if side=="child" else 0) and any(v==0 for _,v in reads) and reads[-1][1]!=0,"Missing actual cold initializer or wait evidence")
+             len(tr.sources)==(3 if compiled else 0) and any(v==0 for _,v in reads) and reads[-1][1]!=0,"Missing actual cold initializer or wait evidence")
         need(sum(e[0]=="store" for e in sequence)==15,"Incomplete descriptor, pointer or cursor publication")
         observed[side]=dict(public=edges,getters=getters,sources=tr.sources,loops=tr.rows,rejoin_order=tr.joins,sequence=sequence,
                             resident_reads=[[pc,bool(v)] for pc,v in reads],wait_entries=delays,

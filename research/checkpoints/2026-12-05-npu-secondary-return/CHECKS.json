@@ -1,0 +1,258 @@
+{
+  "checks": {
+    "01-pair-contract": {
+      "bytes": 775,
+      "fields": [
+        "child_sha256",
+        "different_code_bytes",
+        "elf_sha256",
+        "parent_sha256",
+        "sections",
+        "unchanged_pop_entry_pc"
+      ],
+      "measured": {
+        "different_code_bytes": 82,
+        "unchanged_pop_entry_pc": 2214612352
+      },
+      "sha256": "9e8f4f6aa7271448b58e5c48108e97ffabcd09f11f4d13ace2c004d047256041"
+    },
+    "02-source-reference": {
+      "bytes": 127,
+      "fields": [
+        "bytes",
+        "native_sha256",
+        "outside_replacement_word"
+      ],
+      "measured": {
+        "bytes": 114,
+        "outside_replacement_word": 110
+      },
+      "sha256": "40404a7aac7311276c59394c84ab0f66e2ffd99dc80acff67428b11dd14454a1"
+    },
+    "03-ordered-effects": {
+      "bytes": 6391,
+      "fields": [
+        "before_input_columns",
+        "cases",
+        "cases_checked",
+        "code_pins_from_pair",
+        "csr_scope",
+        "device_owned_ids",
+        "image_histories_checked",
+        "input_provenance",
+        "ordered_comparison",
+        "photo_comparison",
+        "physical",
+        "receipts_sha256",
+        "regular_before_and_after_columns",
+        "regular_count_scope",
+        "scope",
+        "secondary_after_columns"
+      ],
+      "measured": {
+        "cases_checked": 24,
+        "device_owned_ids": 0,
+        "image_histories_checked": 48,
+        "physical": false
+      },
+      "sha256": "1e1821253533c742f9817c353c806afd6a11a8c8d9835c0e0a855260cfa23404"
+    },
+    "04-caller-provenance": {
+      "bytes": 6883,
+      "fields": [
+        "cold_resets",
+        "existing_pop_hook_spans",
+        "inputs",
+        "limits",
+        "physical",
+        "public_prefix_observations",
+        "selection",
+        "static_edges",
+        "w27_put_delta"
+      ],
+      "measured": {
+        "physical": false
+      },
+      "sha256": "b9fa21d318e3ac88f41c36c2c9afea1eabece3b31f3cb4d1720a06fbf9948b23"
+    },
+    "05-producer-source": {
+      "bytes": 2362,
+      "fields": [
+        "child_c",
+        "counts",
+        "device_owned_ids",
+        "inputs",
+        "limits",
+        "native",
+        "physical",
+        "scope",
+        "snapshots"
+      ],
+      "measured": {
+        "device_owned_ids": 0,
+        "physical": false
+      },
+      "sha256": "b63ac98cc8895f2964dc7c85449cf8a5eb8d7d76d516f2589294c2428c025b67"
+    },
+    "06-lock-order": {
+      "bytes": 3712,
+      "fields": [
+        "code_sha256",
+        "device_owned_ids",
+        "fixture_semaphore",
+        "index_inventory",
+        "input_sha256",
+        "limits",
+        "links",
+        "normal",
+        "passive",
+        "physical",
+        "scope"
+      ],
+      "measured": {
+        "device_owned_ids": 0,
+        "physical": false
+      },
+      "sha256": "31caddbe0965dbc05bba20f4903d1a40ca85f0291b435f7d8077c18418338843"
+    },
+    "07-token-ownership": {
+      "bytes": 3784,
+      "fields": [
+        "case_count",
+        "cases",
+        "device_owned_ids",
+        "index_sha256",
+        "kind",
+        "physical",
+        "residency_basis",
+        "scope",
+        "sides"
+      ],
+      "measured": {
+        "case_count": 24,
+        "device_owned_ids": 0,
+        "physical": false
+      },
+      "sha256": "31ae7760b3234a04fee2db0dbcf6bebcea0ccece35ca65ff9b65e347ff13359c"
+    },
+    "08-prefix-observations": {
+      "bytes": 3821,
+      "fields": [
+        "cases",
+        "checked_cases",
+        "comparison",
+        "controls",
+        "device_owned_ids",
+        "index_inventory",
+        "inputs_sha256",
+        "physical",
+        "resumed",
+        "scope"
+      ],
+      "measured": {
+        "checked_cases": 12,
+        "device_owned_ids": 0,
+        "physical": false,
+        "resumed": false
+      },
+      "sha256": "ee432f2c052e352745d49047c9fc295ec5dd34ca8fa181596ce96af1a76546c4"
+    },
+    "09-cold-parity": {
+      "bytes": 5894,
+      "fields": [
+        "callers",
+        "cold",
+        "limits",
+        "pair",
+        "physical",
+        "production_selected",
+        "raw_code",
+        "receipt_sha256",
+        "w26"
+      ],
+      "measured": {
+        "physical": false,
+        "production_selected": false
+      },
+      "sha256": "424688db7a9831afafa2aaaf23ec028edc1f913dcd817eeb49cd40d9ea3e1f4f"
+    },
+    "10-loader-check": {
+      "bytes": 3547,
+      "fields": [
+        "candidate_repeated_byte_match",
+        "capture_files_checked",
+        "cases",
+        "device_io",
+        "mode",
+        "one_bit_damage",
+        "physical",
+        "production_selected",
+        "public_merged_code_sha256",
+        "receipt_sha256",
+        "row_files_checked",
+        "scope"
+      ],
+      "measured": {
+        "candidate_repeated_byte_match": true,
+        "capture_files_checked": 48,
+        "physical": false,
+        "production_selected": false,
+        "row_files_checked": 8
+      },
+      "sha256": "606fbc84410bac376079a8f9c857a43becb2e99ac768e4c9eacf20c1e61a8f4a"
+    },
+    "11-pool-isolation": {
+      "bytes": 981,
+      "fields": [
+        "cases",
+        "device_owned_ids",
+        "images",
+        "index_sha256",
+        "pair_sha256",
+        "physical",
+        "placements",
+        "scope",
+        "table_bytes"
+      ],
+      "measured": {
+        "cases": 24,
+        "device_owned_ids": 0,
+        "physical": false
+      },
+      "sha256": "438d1987bb40a55819c864bd425ddad9f30a255f1ede01569a3610f3b435950a"
+    },
+    "12-composition": {
+      "bytes": 6198,
+      "fields": [
+        "cases",
+        "commuting_pairs_per_image",
+        "continuity",
+        "device_owned_ids",
+        "image_histories",
+        "index",
+        "inventory_limits",
+        "modeled_input",
+        "pair",
+        "physical",
+        "recorded_code",
+        "return_limits",
+        "returns",
+        "schedules",
+        "scope"
+      ],
+      "measured": {
+        "commuting_pairs_per_image": 6,
+        "device_owned_ids": 0,
+        "image_histories": 24,
+        "physical": false,
+        "returns": 48,
+        "schedules": 12
+      },
+      "sha256": "a5b039d547f6ac9e7611b80ad727c6912e455d6201192c73deb0ed8a975f5f35"
+    }
+  },
+  "history": "8c63c2865d48da9efa279ca5702af7ae23ac1ac35d9895db3c06f84e0c802251",
+  "pair": "383c7f15e0180b6d2f443a006e8fe09e595a773747313f91d84fee52ea7cc9a3",
+  "physical": false,
+  "workers": "9da4b3758fc2e78b86d06cf85cb96cbbc69852f60ec0213db1be070b9eed511d"
+}

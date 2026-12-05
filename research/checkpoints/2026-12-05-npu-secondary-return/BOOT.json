@@ -1,0 +1,214 @@
+{
+  "caller_evidence": "64a904d060984bbd72bb06c79e55647c3a1bace613efebcc5f2e7b5374c044ac",
+  "cohorts": {
+    "child": {
+      "allocated_ids": 2048,
+      "builder": "25e8cb88c65388a7b3275d16be1e4a82bb0aec5aaa75aacffedf9667d46f9d6b",
+      "capacity": "b316d4ebd3e607fd56141c53f1cdb90627e9d9e6b9063ca681aa5155fd22b5e4",
+      "descriptor_effects": 8192,
+      "first": [
+        [
+          3,
+          "caller-8400e3fc",
+          2214650876,
+          2214595180
+        ],
+        [
+          5,
+          "caller-8400cb0e",
+          2214644494,
+          2214651904
+        ]
+      ],
+      "inherited_cohort": "d12d11ad10e11b6bc3b36f58d58eff12b18348d9fe80f3cffe23c10393d1e5d1",
+      "park": {
+        "admission": 0,
+        "parked": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "3686981540f71074b58d96354a16b319b86817b4e57fabd193cc05d9f541ebf6"
+        }
+      },
+      "visits": {
+        "caller-84008f6e": 0,
+        "caller-8400a3f6": 0,
+        "caller-8400aedc": 0,
+        "caller-8400b0a6": 0,
+        "caller-8400b432": 0,
+        "caller-8400b6ba": 0,
+        "caller-8400b7e8": 0,
+        "caller-8400bd96": 0,
+        "caller-8400bea8": 0,
+        "caller-8400c284": 0,
+        "caller-8400cb0e": 1,
+        "caller-8400e3fc": 1,
+        "edge-84008fae": 0,
+        "edge-84009008": 0,
+        "edge-8400a58c": 0,
+        "edge-8400b03e": 0,
+        "edge-8400b100": 0,
+        "edge-8400b408": 0,
+        "edge-8400b4e0": 0,
+        "edge-8400b766": 0,
+        "edge-8400b894": 0,
+        "edge-8400bda2": 0,
+        "edge-8400beb4": 0,
+        "edge-8400c5ee": 0,
+        "edge-8400c6d6": 0,
+        "edge-8400c6ee": 0,
+        "edge-8400c7ec": 0,
+        "edge-8400c90c": 0,
+        "edge-8400ccce": 0,
+        "edge-8400cd08": 0,
+        "edge-8400e680": 0,
+        "secondary_C": 0,
+        "secondary_pop": 0,
+        "secondary_put": 0,
+        "secondary_select": 0
+      }
+    },
+    "parent": {
+      "allocated_ids": 2048,
+      "builder": "25e8cb88c65388a7b3275d16be1e4a82bb0aec5aaa75aacffedf9667d46f9d6b",
+      "capacity": "b316d4ebd3e607fd56141c53f1cdb90627e9d9e6b9063ca681aa5155fd22b5e4",
+      "descriptor_effects": 8192,
+      "first": [
+        [
+          3,
+          "caller-8400e3fc",
+          2214650876,
+          2214595180
+        ],
+        [
+          5,
+          "caller-8400cb0e",
+          2214644494,
+          2214651904
+        ]
+      ],
+      "inherited_cohort": "d12d11ad10e11b6bc3b36f58d58eff12b18348d9fe80f3cffe23c10393d1e5d1",
+      "park": {
+        "admission": 0,
+        "parked": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "633ffee99d979972924b0df35c8d41af48395c3f19cc79b1301bbed55740d91a"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "041661a3c89871200062ccc108a4bd7e05e33215f81e113bb78101d7e6c2378d"
+        }
+      },
+      "visits": {
+        "caller-84008f6e": 0,
+        "caller-8400a3f6": 0,
+        "caller-8400aedc": 0,
+        "caller-8400b0a6": 0,
+        "caller-8400b432": 0,
+        "caller-8400b6ba": 0,
+        "caller-8400b7e8": 0,
+        "caller-8400bd96": 0,
+        "caller-8400bea8": 0,
+        "caller-8400c284": 0,
+        "caller-8400cb0e": 1,
+        "caller-8400e3fc": 1,
+        "edge-84008fae": 0,
+        "edge-84009008": 0,
+        "edge-8400a58c": 0,
+        "edge-8400b03e": 0,
+        "edge-8400b100": 0,
+        "edge-8400b408": 0,
+        "edge-8400b4e0": 0,
+        "edge-8400b766": 0,
+        "edge-8400b894": 0,
+        "edge-8400bda2": 0,
+        "edge-8400beb4": 0,
+        "edge-8400c5ee": 0,
+        "edge-8400c6d6": 0,
+        "edge-8400c6ee": 0,
+        "edge-8400c7ec": 0,
+        "edge-8400c90c": 0,
+        "edge-8400ccce": 0,
+        "edge-8400cd08": 0,
+        "edge-8400e680": 0,
+        "secondary_C": 0,
+        "secondary_pop": 0,
+        "secondary_put": 0,
+        "secondary_select": 0
+      }
+    }
+  },
+  "observer_writes": false,
+  "pair": "383c7f15e0180b6d2f443a006e8fe09e595a773747313f91d84fee52ea7cc9a3",
+  "physical": false,
+  "previous": "d9e94dc93bb03561e49fa47a862a1cb3c2d4bb93a5f716db8fb80febf59b69f6",
+  "schema": "w27-secondary-cold/v1",
+  "scope": "two-fresh-checked-resets/passive-secondary-public-edges",
+  "sites": {
+    "caller-84008f6e": 2214629230,
+    "caller-8400a3f6": 2214634486,
+    "caller-8400aedc": 2214637276,
+    "caller-8400b0a6": 2214637734,
+    "caller-8400b432": 2214638642,
+    "caller-8400b6ba": 2214639290,
+    "caller-8400b7e8": 2214639592,
+    "caller-8400bd96": 2214641046,
+    "caller-8400bea8": 2214641320,
+    "caller-8400c284": 2214642308,
+    "caller-8400cb0e": 2214644494,
+    "caller-8400e3fc": 2214650876,
+    "edge-84008fae": 2214629294,
+    "edge-84009008": 2214629384,
+    "edge-8400a58c": 2214634892,
+    "edge-8400b03e": 2214637630,
+    "edge-8400b100": 2214637824,
+    "edge-8400b408": 2214638600,
+    "edge-8400b4e0": 2214638816,
+    "edge-8400b766": 2214639462,
+    "edge-8400b894": 2214639764,
+    "edge-8400bda2": 2214641058,
+    "edge-8400beb4": 2214641332,
+    "edge-8400c5ee": 2214643182,
+    "edge-8400c6d6": 2214643414,
+    "edge-8400c6ee": 2214643438,
+    "edge-8400c7ec": 2214643692,
+    "edge-8400c90c": 2214643980,
+    "edge-8400ccce": 2214644942,
+    "edge-8400cd08": 2214645000,
+    "edge-8400e680": 2214651520,
+    "secondary_C": 2214959132,
+    "secondary_pop": 2214612352,
+    "secondary_put": 2214612238,
+    "secondary_select": 2214959104
+  }
+}

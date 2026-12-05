@@ -1,0 +1,12 @@
+{
+  "buffer_bytes": 1191936,
+  "cases": {
+    "dual": 12,
+    "prefix": 12,
+    "return": 24
+  },
+  "distinct_buffers": 59,
+  "index": "e5744b0616b5c6605c6bd5b9376a84ef7e33220b8904a2ee8b8bf0d850d4aa3e",
+  "pair": "383c7f15e0180b6d2f443a006e8fe09e595a773747313f91d84fee52ea7cc9a3",
+  "physical": false
+}

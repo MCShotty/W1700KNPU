@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Secondary CPU-Owned RX Return
+
+The [W27 checked pair](../research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md) implements the secondary ID return with 56 bytes of C while preserving the native post-statistic cursor store, acquisition and release. [608 uninterrupted public returns per image](../research/checkpoints/2026-12-05-npu-secondary-return/SERIES.json) finished with complete inventories. The checked Linux loader accepted the candidate twice and W26 once and rejected five invalid pairs without changing either destination buffer.
+
+[Two real enclosing caller prefixes](../research/checkpoints/2026-12-05-npu-secondary-return/CALLERS.json) reached the selected secondary-pop entry, but did not issue an ID. On [fresh private cold resets](../research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json), hart 3 and hart 5 entered two other enclosing functions without reaching any inventoried secondary call or either public secondary operation. All eight harts remained parked. This is a CPU-side result, not a device handoff or a production promotion.
+
 ## 2026-12-05 - Cold Pool Builder And Secondary Reset
 
 The [W26 checked firmware pair](../research/checkpoints/2026-12-05-npu-pool-init/REPORT.md) executes reconstructed C during ordinary emulated cold reset. W25 and W26 matched on 73,743 ordered stores and all registers at each loop rejoin. The [regular limit](../research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json) was 28,672 and was read 2,048 times per image; 16,384 belongs to the separately initialized secondary pool, not the regular boot extent. The L2 startup ring is distinct again.

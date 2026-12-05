@@ -1,0 +1,390 @@
+{
+  "code": {
+    "child": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+    "parent": "633ffee99d979972924b0df35c8d41af48395c3f19cc79b1301bbed55740d91a",
+    "selected": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b"
+  },
+  "edges": [
+    {
+      "owner": 2214629230,
+      "pc": 2214629294,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "efb01fd6"
+    },
+    {
+      "owner": 2214629230,
+      "pc": 2214629384,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "efb07fd0"
+    },
+    {
+      "owner": 2214634486,
+      "pc": 2214634892,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "efa02ff8"
+    },
+    {
+      "owner": 2214637276,
+      "pc": 2214637630,
+      "rd": 0,
+      "target": 2214612238,
+      "word": "6f901fcd"
+    },
+    {
+      "owner": 2214637734,
+      "pc": 2214637824,
+      "rd": 1,
+      "target": 2214612352,
+      "word": "ef901fc8"
+    },
+    {
+      "owner": 2214637734,
+      "pc": 2214638600,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef907f90"
+    },
+    {
+      "owner": 2214638642,
+      "pc": 2214638816,
+      "rd": 1,
+      "target": 2214612352,
+      "word": "ef901f8a"
+    },
+    {
+      "owner": 2214639290,
+      "pc": 2214639462,
+      "rd": 1,
+      "target": 2214612352,
+      "word": "ef90afe1"
+    },
+    {
+      "owner": 2214639592,
+      "pc": 2214639764,
+      "rd": 1,
+      "target": 2214612352,
+      "word": "ef90cfce"
+    },
+    {
+      "owner": 2214641046,
+      "pc": 2214641058,
+      "rd": 1,
+      "target": 2214612352,
+      "word": "ef80fffd"
+    },
+    {
+      "owner": 2214641320,
+      "pc": 2214641332,
+      "rd": 1,
+      "target": 2214612352,
+      "word": "ef80dfec"
+    },
+    {
+      "owner": 2214642308,
+      "pc": 2214643182,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef800ff2"
+    },
+    {
+      "owner": 2214642308,
+      "pc": 2214643414,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef808fe3"
+    },
+    {
+      "owner": 2214642308,
+      "pc": 2214643438,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef800fe2"
+    },
+    {
+      "owner": 2214642308,
+      "pc": 2214643692,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef802fd2"
+    },
+    {
+      "owner": 2214642308,
+      "pc": 2214643980,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef802fc0"
+    },
+    {
+      "owner": 2214644494,
+      "pc": 2214644942,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef800f84"
+    },
+    {
+      "owner": 2214644494,
+      "pc": 2214645000,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef806f80"
+    },
+    {
+      "owner": 2214650876,
+      "pc": 2214651520,
+      "rd": 1,
+      "target": 2214612238,
+      "word": "ef60efe8"
+    }
+  ],
+  "existing_hooks": [
+    {
+      "after": "e532a622548d5f16846ecc2c225526186f7a5e088755b0c4661900649174f362",
+      "pc": 2214612352,
+      "span": 6,
+      "symbol": "npu_emulation_packet_entry"
+    },
+    {
+      "after": "bb34b0a132852f4febae2549caf83dd89ffba744cbd84731220e12b814d55321",
+      "pc": 2214612370,
+      "span": 4,
+      "symbol": "npu_emulation_desc10_packet_guard"
+    }
+  ],
+  "listing": "08b3cf7e1da9a7e2ce39a184bedb74e271397be4425707070764de5f86059a5e",
+  "pair": "383c7f15e0180b6d2f443a006e8fe09e595a773747313f91d84fee52ea7cc9a3",
+  "physical": false,
+  "public_arrivals": {
+    "8400bd96:0": {
+      "arrival": {
+        "link": 2214641062,
+        "public": 2214612352,
+        "sp_delta": -16
+      },
+      "caller_pcs": [
+        2214641046,
+        2214641048,
+        2214641050,
+        2214641052,
+        2214641054,
+        2214641056,
+        2214641058
+      ],
+      "entry": 2214641046,
+      "index": 0,
+      "index_read_width": 4,
+      "issued_ids": 0,
+      "public_instructions_executed": 0,
+      "site": 2214641058,
+      "site_word": "ef80fffd",
+      "source_link": 1179713544,
+      "stack_stores": [
+        [
+          -8,
+          4
+        ],
+        [
+          -12,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ]
+    },
+    "8400bd96:1023": {
+      "arrival": {
+        "link": 2214641062,
+        "public": 2214612352,
+        "sp_delta": -16
+      },
+      "caller_pcs": [
+        2214641046,
+        2214641048,
+        2214641050,
+        2214641052,
+        2214641054,
+        2214641056,
+        2214641058
+      ],
+      "entry": 2214641046,
+      "index": 1023,
+      "index_read_width": 4,
+      "issued_ids": 0,
+      "public_instructions_executed": 0,
+      "site": 2214641058,
+      "site_word": "ef80fffd",
+      "source_link": 1179713544,
+      "stack_stores": [
+        [
+          -8,
+          4
+        ],
+        [
+          -12,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ]
+    },
+    "8400bd96:17": {
+      "arrival": {
+        "link": 2214641062,
+        "public": 2214612352,
+        "sp_delta": -16
+      },
+      "caller_pcs": [
+        2214641046,
+        2214641048,
+        2214641050,
+        2214641052,
+        2214641054,
+        2214641056,
+        2214641058
+      ],
+      "entry": 2214641046,
+      "index": 17,
+      "index_read_width": 4,
+      "issued_ids": 0,
+      "public_instructions_executed": 0,
+      "site": 2214641058,
+      "site_word": "ef80fffd",
+      "source_link": 1179713544,
+      "stack_stores": [
+        [
+          -8,
+          4
+        ],
+        [
+          -12,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ]
+    },
+    "8400bea8:0": {
+      "arrival": {
+        "link": 2214641336,
+        "public": 2214612352,
+        "sp_delta": -16
+      },
+      "caller_pcs": [
+        2214641320,
+        2214641322,
+        2214641324,
+        2214641326,
+        2214641328,
+        2214641330,
+        2214641332
+      ],
+      "entry": 2214641320,
+      "index": 0,
+      "index_read_width": 4,
+      "issued_ids": 0,
+      "public_instructions_executed": 0,
+      "site": 2214641332,
+      "site_word": "ef80dfec",
+      "source_link": 1179713544,
+      "stack_stores": [
+        [
+          -8,
+          4
+        ],
+        [
+          -12,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ]
+    },
+    "8400bea8:1023": {
+      "arrival": {
+        "link": 2214641336,
+        "public": 2214612352,
+        "sp_delta": -16
+      },
+      "caller_pcs": [
+        2214641320,
+        2214641322,
+        2214641324,
+        2214641326,
+        2214641328,
+        2214641330,
+        2214641332
+      ],
+      "entry": 2214641320,
+      "index": 1023,
+      "index_read_width": 4,
+      "issued_ids": 0,
+      "public_instructions_executed": 0,
+      "site": 2214641332,
+      "site_word": "ef80dfec",
+      "source_link": 1179713544,
+      "stack_stores": [
+        [
+          -8,
+          4
+        ],
+        [
+          -12,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ]
+    },
+    "8400bea8:17": {
+      "arrival": {
+        "link": 2214641336,
+        "public": 2214612352,
+        "sp_delta": -16
+      },
+      "caller_pcs": [
+        2214641320,
+        2214641322,
+        2214641324,
+        2214641326,
+        2214641328,
+        2214641330,
+        2214641332
+      ],
+      "entry": 2214641320,
+      "index": 17,
+      "index_read_width": 4,
+      "issued_ids": 0,
+      "public_instructions_executed": 0,
+      "site": 2214641332,
+      "site_word": "ef80dfec",
+      "source_link": 1179713544,
+      "stack_stores": [
+        [
+          -8,
+          4
+        ],
+        [
+          -12,
+          4
+        ],
+        [
+          -4,
+          4
+        ]
+      ]
+    }
+  },
+  "scope": "Selected/W26/W27 public caller prefixes. No callee instruction executed, no inferred admission, completion or returned ID."
+}

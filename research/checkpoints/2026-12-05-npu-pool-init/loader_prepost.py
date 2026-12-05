@@ -16,7 +16,7 @@ FILES={"input_code":"CODE.bin","before_code":"CODE-before.bin","copied":"CODE-co
        "input_data":"DATA.bin","before_data":"DATA-before.bin","published_data":"DATA-published.bin"}
 
 
-def run(out,gdb=None):
+def run(out,gdb=None,*,generation="w26"):
     native=get(HERE/"LOADER.json");need(sha(old.BIN)==native["observer"] and sha(old.SRC)==native["source"],"Different checked loader")
     debugger=Path(gdb or (shutil.which("gdb") or GDB_ROOT/"usr/bin/gdb")).resolve(strict=True)
     env=dict(os.environ,LC_ALL="C",DEBUGINFOD_URLS="",ASAN_OPTIONS="detect_leaks=0:detect_stack_use_after_return=1")
@@ -44,8 +44,8 @@ def run(out,gdb=None):
         hashes={k:sha(dest/f) for k,f in FILES.items()};sizes={k:(dest/f).stat().st_size for k,f in FILES.items()}
         need((dest/"CODE-before.bin").read_bytes()==b"\xa5"*n and (dest/"DATA-before.bin").read_bytes()==b"\xa5"*m and
              all(hashes[k]==expected[k] for k in ("input_code","input_data","copied","published_data")),"Different full buffer snapshots")
-        cases[label]=dict(**hashes,lengths=sizes,run_id=f"w26-loader-{serial:02d}-{label}",measurements=obj)
-    return dict(schema="w26-loader-v1",fixture="healthy-initialized-cpu-owned",physical=False,production_selected=False,
+        cases[label]=dict(**hashes,lengths=sizes,run_id=f"{generation}-loader-{serial:02d}-{label}",measurements=obj)
+    return dict(schema=generation+"-loader-v1",fixture="healthy-initialized-cpu-owned",physical=False,production_selected=False,
                 raw_data_descriptor_offset=p.cold.image.DESCRIPTOR_OFFSET,device_io="mocked by checked Linux C harness",
                 pair=sha(HERE/"PAIR.json"),previous=sha(W25/"PAIR.json"),observer=sha(old.BIN),source=sha(old.SRC),cases=cases)
 

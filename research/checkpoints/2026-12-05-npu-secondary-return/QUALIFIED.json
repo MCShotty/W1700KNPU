@@ -1,0 +1,50 @@
+{
+  "01-pair-contract": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "02-source-reference": {
+    "skipped": 0,
+    "tests": 16
+  },
+  "03-ordered-effects": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "04-caller-provenance": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "05-producer-source": {
+    "skipped": 0,
+    "tests": 7
+  },
+  "06-lock-order": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "07-token-ownership": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "08-prefix-observations": {
+    "skipped": 0,
+    "tests": 16
+  },
+  "09-cold-parity": {
+    "skipped": 0,
+    "tests": 16
+  },
+  "10-loader-check": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "11-pool-isolation": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "12-composition": {
+    "skipped": 0,
+    "tests": 14
+  }
+}

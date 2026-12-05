@@ -2,6 +2,8 @@
 
 ## Experimental NPU Progress
 
+The [secondary ID return](research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md) is now source-compiled in the checked experimental pair. Eight uninterrupted CPU programs returned 608 IDs per image. Each reached a full 16,384-entry secondary pool with no missing or duplicate ID. Two public enclosing routines demonstrably call the selected allocation entry, but neither cold reset entered that allocator or the secondary return. Production TX7 remains unchanged.
+
 The [pool initializer](research/checkpoints/2026-12-05-npu-pool-init/REPORT.md) ran from its original public caller in an emulated cold reset after Linux loader publication. The W25 parent and W26 candidate matched on 73,743 ordered stores; the ordinary startup allocator read a 28,672-entry regular limit 2,048 times per image. The distinct 16,384-entry secondary reset was verified separately on fresh, CPU-owned state. Production TX7 and physical qualification are unchanged.
 
 ## Current Source: OpenWrt r38728

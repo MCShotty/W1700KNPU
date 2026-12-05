@@ -1,0 +1,25 @@
+{
+  "elf": "402f0095740f508355fbeabc47f641f1a649f739ace2c86a024ffafdc4fce4ee",
+  "ghidra": {
+    "w27_hook": {
+      "assembly": "f83d7f7273e28e036d14dd1c1824b74371b414155b54e1a81031844e80a4570e",
+      "bytes": 4,
+      "evidence": "ev_7b7ec00ea6c6dfaf9cf9d804b93f42c16e0e60cbc4d5b7d87ecc055bf87408d0",
+      "pc": 2214612258
+    },
+    "w27_put_owned": {
+      "assembly": "048ad3a4f1684470dba977371ccc9fcc5e93e2069a49b7a817c1b34ecfaf69b8",
+      "bytes": 56,
+      "evidence": "ev_0ae3cfb29cef88c74f1bd584c6e59b990732b6a6bc94da6474cc43ff5559fd10",
+      "pc": 2214959132
+    },
+    "w27_select": {
+      "assembly": "132fbe19aadefd227f08aa7df253d66bd23de170361abef782088a062af3bf4f",
+      "bytes": 28,
+      "evidence": "ev_7ac48b84597476d9ae2f99bc44d5ae91f8af3fd98ba94765f10a56a527d78ee5",
+      "pc": 2214959104
+    }
+  },
+  "pair": "383c7f15e0180b6d2f443a006e8fe09e595a773747313f91d84fee52ea7cc9a3",
+  "physical": false
+}

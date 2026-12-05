@@ -1,0 +1,246 @@
+{
+  "cases": {
+    "candidate": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "input_code": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "input_data": "8ff7ea34efd232a858c9e1385553e877179f3e6485dbfcf29f9925cc9fd53f79",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": true,
+        "copies": 2,
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0
+      },
+      "published_data": "3686981540f71074b58d96354a16b319b86817b4e57fabd193cc05d9f541ebf6",
+      "run_id": "w27-loader-01-candidate"
+    },
+    "corrupt-data-payload": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "input_data": "017da2284b9786bb94df65361c5a9e54d6b3e576e7efbeb58db4142ad77707b4",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w27-loader-02-corrupt-data-payload"
+    },
+    "mixed-code": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "input_data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w27-loader-03-mixed-code"
+    },
+    "mixed-data": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "input_data": "8ff7ea34efd232a858c9e1385553e877179f3e6485dbfcf29f9925cc9fd53f79",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w27-loader-04-mixed-data"
+    },
+    "new-code-parent-data": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "input_data": "3de0d8cfec590bbf80f9b7bb53000721283389e132aa39954a7c1465c7524157",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w27-loader-05-new-code-parent-data"
+    },
+    "parent-code-new-data": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "633ffee99d979972924b0df35c8d41af48395c3f19cc79b1301bbed55740d91a",
+      "input_data": "8ff7ea34efd232a858c9e1385553e877179f3e6485dbfcf29f9925cc9fd53f79",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w27-loader-06-parent-code-new-data"
+    },
+    "previous": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "633ffee99d979972924b0df35c8d41af48395c3f19cc79b1301bbed55740d91a",
+      "input_code": "633ffee99d979972924b0df35c8d41af48395c3f19cc79b1301bbed55740d91a",
+      "input_data": "3de0d8cfec590bbf80f9b7bb53000721283389e132aa39954a7c1465c7524157",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": true,
+        "copies": 2,
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0
+      },
+      "published_data": "041661a3c89871200062ccc108a4bd7e05e33215f81e113bb78101d7e6c2378d",
+      "run_id": "w27-loader-07-previous"
+    },
+    "repeated": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "input_code": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "input_data": "8ff7ea34efd232a858c9e1385553e877179f3e6485dbfcf29f9925cc9fd53f79",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": true,
+        "copies": 2,
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0
+      },
+      "published_data": "3686981540f71074b58d96354a16b319b86817b4e57fabd193cc05d9f541ebf6",
+      "run_id": "w27-loader-08-repeated"
+    }
+  },
+  "device_io": "mocked by checked Linux C harness",
+  "fixture": "healthy-initialized-cpu-owned",
+  "observer": "eb9044d145371fdc39b5e1d04ae9044a5052d50441028453b2453f66ec832878",
+  "pair": "383c7f15e0180b6d2f443a006e8fe09e595a773747313f91d84fee52ea7cc9a3",
+  "physical": false,
+  "previous": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "production_selected": false,
+  "raw_data_descriptor_offset": 25600,
+  "schema": "w27-loader-v1",
+  "source": "44a71bbe0bbcc6cd5fbb2c412ef746f53a5475a95b8ab789060045ec425b6f66"
+}

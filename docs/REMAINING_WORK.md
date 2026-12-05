@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After Secondary Return
+
+The [W27 secondary producer](../research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md) and six selected-image allocation call sites are verified. Two ordinary enclosing functions actually reached the allocation entry in isolated caller-prefix tests; the observer stopped before the callee's first instruction. Two different enclosing workers entered on fresh cold reset, without reaching any secondary producer call.
+
+1. Trace the normal lifecycle of the two cold-entered worker routines using passive evidence. Distinguish registration, entry, actual work dispatch and return. A matched call instruction, a caller prefix and a terminal parked state establish different facts.
+2. Complete the remaining source-owned cold pool setup around the W26 fill loops: separate the public four-descriptor initializer from its duplicated inline setup, and preserve native getter calls, wait behavior and actual pointer/cursor ordering. A one-time setup is not permission to reset a live table.
+3. Device-issued return ownership and generation, natural hardware admission, IRQ and engine retirement, current FIT, board boot and bidirectional client qualification remain independent. Preserve the production pair, recovery assets and pending TX ownership.
+
 ## After Pool Initialization
 
 The [W26 checked pair](../research/checkpoints/2026-12-05-npu-pool-init/REPORT.md) closes the ordinary cold builder and the separate, fresh secondary reset. It corrects W25's regular-pool extent attribution. The held ID and cursor tests are CPU-only; they do not establish an external buffer lifecycle.
