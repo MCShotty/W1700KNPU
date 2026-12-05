@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Joined Bootstrap Delivery
+
+The [W29 checked pair](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md) has six complete stationary wrapper sources, two compiled local value readers and no native setter changes. A real AArch64 provider call delivered six requests to one reset-started RV32 instance per image. [All 30 full-register comparisons](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/ABI.json) matched W28. The six table slots existed at initial publication; no new registration was observed.
+
+[TXcheck chronology](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/WAIT.json) separates the guest reply from Linux delivery. [Loader captures](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/LOADER_OBS.json) show three matching runs and five pre-copy refusals. A [separate fixture-driven reset](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/BOOT.json) retained 2,048 IDs, 8,192 descriptor events and eight parked harts. None of this changes the production selection or proves physical admission, retirement, or traffic.
+
 ## 2026-12-05 - Source-Owned Cold Pool Setup
 
 The [W28 checked pair](../research/checkpoints/2026-12-05-npu-pool-setup/REPORT.md) builds the entire 66-byte standalone descriptor initializer and 212-byte builder from source. Ordinary cold reset ran five C calls for 15 fixed data stores and retained W26's three source fill loops. The public standalone leaf did not run on cold boot. A guest bootstrap callback published the nonzero resident pointer after a zero read and before native delay entry. All five full-register rejoins and inherited startup/parking results matched.

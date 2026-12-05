@@ -1,0 +1,328 @@
+{
+  "buffer_read_scope": "CPU instructions in the 12-byte shared source after bus return until command caller resumes",
+  "cohorts": {
+    "child": [
+      {
+        "api": 18,
+        "bus_reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004908,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004908,
+          1096871520,
+          0
+        ],
+        "resume": 302004908,
+        "sp": 1096871520
+      },
+      {
+        "api": 32,
+        "bus_reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 8,
+        "bus_reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 23,
+        "bus_reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 7,
+        "bus_reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 12,
+        "bus_reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004988,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004988,
+          1096871520,
+          0
+        ],
+        "resume": 302004988,
+        "sp": 1096871520
+      }
+    ],
+    "parent": [
+      {
+        "api": 18,
+        "bus_reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004908,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004908,
+          1096871520,
+          0
+        ],
+        "resume": 302004908,
+        "sp": 1096871520
+      },
+      {
+        "api": 32,
+        "bus_reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 8,
+        "bus_reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 23,
+        "bus_reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 7,
+        "bus_reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004956,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004956,
+          1096871520,
+          0
+        ],
+        "resume": 302004956,
+        "sp": 1096871520
+      },
+      {
+        "api": 12,
+        "bus_reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+        "delay_entries": 10,
+        "entry": 302004008,
+        "events": [
+          "bus-return",
+          "regmap-status",
+          "command-ret",
+          "caller-resume"
+        ],
+        "link": 302004988,
+        "phase": "replied",
+        "post_reply_flag_reads": [
+          7
+        ],
+        "post_reply_source_reads": [],
+        "real_return": [
+          302004172,
+          302004988,
+          1096871520,
+          0
+        ],
+        "resume": 302004988,
+        "sp": 1096871520
+      }
+    ]
+  },
+  "delivery": "631c418038164c6c7c827d1caa0baace0ec9e25ab2f8045aad653adb15993961",
+  "includes_modeled_kernel_memcpy": false,
+  "new_messages": false,
+  "physical": false,
+  "provider": "077128e0c761dd2cf1fe85fc7839b181ec3047ea69a18b5b0fe56e03bf6c9eca",
+  "schema": "w29-host-completion/v1",
+  "scope": "six-successful-provider-calls/host-side-receipt-observation"
+}

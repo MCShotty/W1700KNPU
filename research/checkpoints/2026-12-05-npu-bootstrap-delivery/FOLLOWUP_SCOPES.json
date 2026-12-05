@@ -1,0 +1,93 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/01-image-contract/contract.py"
+  ],
+  "02-stationary-sources": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/02-stationary-sources/stationary.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/02-stationary-sources/reference.ld",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/02-stationary-sources/reference.S"
+  ],
+  "03-snapshot-kernels": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/03-snapshot-kernels/proposal.c",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/03-snapshot-kernels/kernels.py",
+    "firmware/npu/bootstrap-delivery/snapshot.c"
+  ],
+  "04-host-provenance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/04-host-provenance/provider.py"
+  ],
+  "05-request-identity": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/05-request-identity/wire_identity.py"
+  ],
+  "06-wrapper-execution": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/06-wrapper-execution/wrappers.py"
+  ],
+  "07-caller-route": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/07-caller-route/route.py"
+  ],
+  "08-txcheck-chain": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/08-txcheck-chain/txcheck.py"
+  ],
+  "09-cold-inheritance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/09-cold-inheritance/cold.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PHASES.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json"
+  ],
+  "10-loader-capture": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/LOADER.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/10-loader-capture/loader.py"
+  ],
+  "11-preserved-paths": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/11-preserved-paths/inherited.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PRODUCTION.json"
+  ],
+  "12-scope-integration": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/12-scope-integration/reconcile.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PRODUCTION.json"
+  ]
+}

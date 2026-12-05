@@ -1,0 +1,163 @@
+{
+  "cohorts": {
+    "child": {
+      "descriptor_events": 8192,
+      "descriptor_hash": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "fields": "a3d89fecf2c7f450232ce37cc691083812b8faae33a59ad4eb867d4a7f679717",
+      "fills": "362aa3d7ff53bd8a4f24cf4a269947d24e0a8c82aed7d8c2212a693269745a52",
+      "id_order": "cc76b029564c7257d6c27e130546ac40603f1e3ae5efc1106b2656294f599ec5",
+      "ids": 2048,
+      "l2_hash": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+      "limit_reads": 2048,
+      "nominal_events": "bc1de2215612c5b5ae79bf9b5796266ae3437a61913edd05377e29e5ccb00bda",
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "b1db7bdaff2a5ebbee1f2fde60571fc1030878cd58df1eb3d50c1025be177713"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "1d2f7dd3803826cd61724e5b2a20309b68f3fd0a25ee7020d1d7295dc31f606e"
+        }
+      },
+      "samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "source": [
+        [
+          0,
+          "w29_read_byte"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_byte"
+        ]
+      ],
+      "terminal": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      },
+      "workers": "b911760c741abf6f705c64b959defea346b1d80130d0e8567b84359f1463f695"
+    },
+    "parent": {
+      "descriptor_events": 8192,
+      "descriptor_hash": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "fields": "a3d89fecf2c7f450232ce37cc691083812b8faae33a59ad4eb867d4a7f679717",
+      "fills": "362aa3d7ff53bd8a4f24cf4a269947d24e0a8c82aed7d8c2212a693269745a52",
+      "id_order": "cc76b029564c7257d6c27e130546ac40603f1e3ae5efc1106b2656294f599ec5",
+      "ids": 2048,
+      "l2_hash": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+      "limit_reads": 2048,
+      "nominal_events": "bc1de2215612c5b5ae79bf9b5796266ae3437a61913edd05377e29e5ccb00bda",
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "7df47b312ca6b9a4eda29e0ee14325d269b01b1a8dcae332c8f82f138bc8181c"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "1a678283f1692cae8d11ea734b8093a232cdc65219879be3b69b31e5c34e0e47"
+        }
+      },
+      "samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "source": [],
+      "terminal": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      },
+      "workers": "b911760c741abf6f705c64b959defea346b1d80130d0e8567b84359f1463f695"
+    }
+  },
+  "denial_cases_run": false,
+  "fixture_producer": true,
+  "forced_ready": false,
+  "pair": "d636dac326ed37f108694b88454ed8cf5256a77feeba4c6a227d7449283b93d8",
+  "physical": false,
+  "previous": "070562e99083c3840e3fc29b88d3142589c6d00a8462ecb6ff7d0b21b2833390",
+  "schema": "w29-nominal-cold/v1",
+  "scope": "nominal-fixture-full-reset/checked-W28-W29/no-denied-requests"
+}

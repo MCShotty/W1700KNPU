@@ -1,0 +1,152 @@
+{
+  "cohorts": {
+    "child": {
+      "ba": {
+        "api": 7,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214969476,
+        "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+        "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+        "serial": 6,
+        "value_digest": "ae81a8228fba0b5a91942129eec0f03993ff82a8eeb097adfc4fdc010ea49b2a",
+        "width": 4
+      },
+      "band0": {
+        "api": 18,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214969480,
+        "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+        "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+        "serial": 2,
+        "value_digest": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "width": 1
+      },
+      "force": {
+        "api": 12,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214969480,
+        "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+        "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+        "serial": 7,
+        "value_digest": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "width": 1
+      },
+      "pkt": {
+        "api": 8,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214969476,
+        "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+        "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+        "serial": 4,
+        "value_digest": "8f784a056143fe39c950668743001b1ac86f805fe5664325bc4aa14d06ca3175",
+        "width": 4
+      },
+      "txcheck": {
+        "api": 32,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214969476,
+        "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+        "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+        "serial": 3,
+        "value_digest": "225eb5b49d2541a70fa53812547a634a908181ae1cc092f89a0d7d5f9fe94f4a",
+        "width": 4
+      },
+      "txpkt": {
+        "api": 23,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214969476,
+        "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+        "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+        "serial": 5,
+        "value_digest": "cc22fe3371a2edab286b2c3fe56f32c4cf51e3ca0188597c0871bac5e02e3712",
+        "width": 4
+      }
+    },
+    "parent": {
+      "ba": {
+        "api": 7,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214657708,
+        "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+        "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+        "serial": 6,
+        "value_digest": "ae81a8228fba0b5a91942129eec0f03993ff82a8eeb097adfc4fdc010ea49b2a",
+        "width": 4
+      },
+      "band0": {
+        "api": 18,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214657928,
+        "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+        "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+        "serial": 2,
+        "value_digest": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "width": 1
+      },
+      "force": {
+        "api": 12,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214657804,
+        "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+        "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+        "serial": 7,
+        "value_digest": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "width": 1
+      },
+      "pkt": {
+        "api": 8,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214657726,
+        "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+        "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+        "serial": 4,
+        "value_digest": "8f784a056143fe39c950668743001b1ac86f805fe5664325bc4aa14d06ca3175",
+        "width": 4
+      },
+      "txcheck": {
+        "api": 32,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214656932,
+        "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+        "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+        "serial": 3,
+        "value_digest": "225eb5b49d2541a70fa53812547a634a908181ae1cc092f89a0d7d5f9fe94f4a",
+        "width": 4
+      },
+      "txpkt": {
+        "api": 23,
+        "bytes": 12,
+        "flags": 7,
+        "load_pc": 2214656814,
+        "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+        "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+        "serial": 5,
+        "value_digest": "cc22fe3371a2edab286b2c3fe56f32c4cf51e3ca0188597c0871bac5e02e3712",
+        "width": 4
+      }
+    }
+  },
+  "delivery": "631c418038164c6c7c827d1caa0baace0ec9e25ab2f8045aad653adb15993961",
+  "one_guest_per_side": true,
+  "packet_capture": "eac26d88dad959de5e88dcca96f7196ca4970647c849d38769f9e510a14000b9",
+  "physical": false,
+  "sequence": [
+    18,
+    32,
+    8,
+    23,
+    7,
+    12
+  ]
+}

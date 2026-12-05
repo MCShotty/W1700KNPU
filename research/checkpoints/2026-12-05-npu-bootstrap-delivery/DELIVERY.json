@@ -1,0 +1,2344 @@
+{
+  "cohorts": {
+    "child": {
+      "clear_halfwords": 28672,
+      "host": {
+        "caller_resume": [
+          302005472,
+          302005472,
+          1096871856,
+          0
+        ],
+        "discovery": [
+          {
+            "reply": "66d3cd20b55f17e3c7a1cc931052a1a6ed67dede7ce868cc536cc16c225772f2",
+            "request": "3c17e601d6aac74cf44130d7d02ab32be78253773982ed9c122d7717f4fdd259",
+            "serial": 1
+          }
+        ],
+        "endpoint_entered": false,
+        "entries": [
+          [
+            "airoha_npu_wlan_init_session",
+            302005072,
+            335544320,
+            1096871936
+          ],
+          [
+            "airoha_npu_wlan_init_memory",
+            302004832,
+            302005472,
+            1096871856
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004908,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004988,
+            1096871520
+          ]
+        ],
+        "frames": [
+          {
+            "api": 18,
+            "bytes": 12,
+            "flags": 7,
+            "header": 17,
+            "host_service_link": 301992108,
+            "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+            "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+            "serial": 2
+          },
+          {
+            "api": 32,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+            "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+            "serial": 3
+          },
+          {
+            "api": 8,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+            "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+            "serial": 4
+          },
+          {
+            "api": 23,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+            "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+            "serial": 5
+          },
+          {
+            "api": 7,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+            "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+            "serial": 6
+          },
+          {
+            "api": 12,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+            "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+            "serial": 7
+          }
+        ],
+        "functions": {
+          "airoha_npu_wlan_cmd_with_retry": {
+            "bytes": 168,
+            "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+            "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+            "pc": 302004008,
+            "sha256": "f5d5cc68f5d8fb829c5f3d419eaa68d318bcc15cc3864e2f79ef86db622ecfc0"
+          },
+          "airoha_npu_wlan_init_memory": {
+            "bytes": 240,
+            "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+            "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+            "pc": 302004832,
+            "sha256": "0afa183055f4372524797a4d2eee79c51842c20065e0f439b308db5ec5d94162"
+          },
+          "airoha_npu_wlan_init_session": {
+            "bytes": 608,
+            "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+            "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+            "pc": 302005072,
+            "sha256": "e2b37fa27fe8ff4365776b14b88b0da7641fdc2659b3d80a29ad8baf6b615328"
+          },
+          "mt76_npu_init": {
+            "bytes": 568,
+            "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+            "module": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+            "pc": 285274372,
+            "sha256": "fd639b620dd174052d4348dadbe4b0ab3ad9868bc21765e7670b4b2f1bc999fa"
+          }
+        },
+        "host_entry": "airoha_npu_wlan_init_session",
+        "module_pins": {
+          "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+          "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+          "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+        },
+        "mt76_probe_executed": false,
+        "outer_probe_returned": false,
+        "provider_call": {
+          "call_pc": 302005468,
+          "call_word": 2550136673,
+          "link": 302005472,
+          "sp": 1096871856
+        },
+        "provider_ret": [
+          "airoha_npu_wlan_init_memory",
+          302005004,
+          302005472,
+          1096871856,
+          0
+        ],
+        "simulated_kernel_services": true,
+        "software_delays": 60
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "b1db7bdaff2a5ebbee1f2fde60571fc1030878cd58df1eb3d50c1025be177713"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "1d2f7dd3803826cd61724e5b2a20309b68f3fd0a25ee7020d1d7295dc31f606e"
+        }
+      },
+      "requests": [
+        {
+          "api": 18,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "88d6f5d6a30248c79638afe500b25d3d9610de97f71227941622717505590db7",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "e9b5f58a9e8f8b054841e55c6a4beeda4119f389b924cf48e97aa159a8fbab61",
+              "ra": 2214657940,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "65286594df29381b7269078909d2c68ac79f97cce2658f97519baabc193be390",
+              "ra": 2214657940,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "553bfd44ff64cc5c8444ad4545a80a0717e99fbf6221eebe1f13c9cfb06ab6f0",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "88d6f5d6a30248c79638afe500b25d3d9610de97f71227941622717505590db7",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657928,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657928
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657928,
+              2214873776
+            ],
+            [
+              "C-reader",
+              2214969480,
+              2214969356
+            ],
+            [
+              "value-read",
+              2214969480,
+              1
+            ],
+            [
+              "implementation",
+              2214649024,
+              2214657940
+            ],
+            [
+              "implementation-link",
+              2214657940,
+              2214657940
+            ],
+            [
+              "wrapper-ret",
+              2214657946,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214969480,
+              "value_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+              "width": 1
+            }
+          ],
+          "name": "band0",
+          "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "ret_target": 2214873776,
+          "serial": 2,
+          "snapshot": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8"
+        },
+        {
+          "api": 32,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "8699274a8b0ad55ab6f32f67e80b18f824e27947e8c87f715520cd2743afb664",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "ea0f3cbf28548703557f7ecf1c4dbc59d0ba90b935d9e8235463ee3f34e84800",
+              "ra": 2214656938,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "3a7713f4c470decc9c51088e43f9d6365ecdb211f499b3109f897b466a67104c",
+              "ra": 2214656938,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "35f8e114f23e79b8d0acb6d9258d2d0dd89fb269230f00b2d164072909de124e",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "8699274a8b0ad55ab6f32f67e80b18f824e27947e8c87f715520cd2743afb664",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214656900,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214656900
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214656900,
+              2214873776
+            ],
+            [
+              "pre-diagnostic-call",
+              2214656928,
+              2214656932
+            ],
+            [
+              "pre-diagnostic-link",
+              2214656932,
+              2214656932
+            ],
+            [
+              "C-reader",
+              2214969476,
+              2214969380
+            ],
+            [
+              "value-read",
+              2214969476,
+              4
+            ],
+            [
+              "implementation",
+              2214650638,
+              2214656938
+            ],
+            [
+              "resident-store",
+              2214650656,
+              "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+            ],
+            [
+              "implementation-link",
+              2214656938,
+              2214656938
+            ],
+            [
+              "wrapper-ret",
+              2214656946,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214969476,
+              "value_sha256": "225eb5b49d2541a70fa53812547a634a908181ae1cc092f89a0d7d5f9fe94f4a",
+              "width": 4
+            }
+          ],
+          "name": "txcheck",
+          "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "ret_target": 2214873776,
+          "serial": 3,
+          "snapshot": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8"
+        },
+        {
+          "api": 8,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "a3662a1b61def3d8c0222edb2836a3775e3d566e104330674d831dd11a07ad83",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "9455251cb1dee3fa7475b7ef34b2c65e3ace0a1f71b0da601e6ef6b26c3eb167",
+              "ra": 2214657736,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "70b234c7d8f4da905e309d77df7c7c11f399809bf867bea11fd218d0ae7a5be0",
+              "ra": 2214657736,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "da98ecae105a5ccdc8ac09e7a0661633c4201a6b33c66ea83f939308d50932f4",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "a3662a1b61def3d8c0222edb2836a3775e3d566e104330674d831dd11a07ad83",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657726,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657726
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657726,
+              2214873776
+            ],
+            [
+              "C-reader",
+              2214969476,
+              2214969404
+            ],
+            [
+              "value-read",
+              2214969476,
+              4
+            ],
+            [
+              "implementation",
+              2214648766,
+              2214657736
+            ],
+            [
+              "implementation-link",
+              2214657736,
+              2214657736
+            ],
+            [
+              "wrapper-ret",
+              2214657742,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214969476,
+              "value_sha256": "8f784a056143fe39c950668743001b1ac86f805fe5664325bc4aa14d06ca3175",
+              "width": 4
+            }
+          ],
+          "name": "pkt",
+          "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "ret_target": 2214873776,
+          "serial": 4,
+          "snapshot": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409"
+        },
+        {
+          "api": 23,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "babca038e2d25db2f37c1ac6e2d1adb75a032095e83b0866f6dee69f09b88090",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "01fb45573e5ec062178522b29b588c8f6e72994e3d882d7a00f61afab29d1ac2",
+              "ra": 2214656824,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "67d59006eb83faa9b566ae6342ef886e841742cf7b89cb13ec32fadb9c22675f",
+              "ra": 2214656824,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "d648039ed8d5ba72ef1a753bc9c2123bf4f3499e20f19502cede6ad54722dd99",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "babca038e2d25db2f37c1ac6e2d1adb75a032095e83b0866f6dee69f09b88090",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214656814,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214656814
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214656814,
+              2214873776
+            ],
+            [
+              "C-reader",
+              2214969476,
+              2214969424
+            ],
+            [
+              "value-read",
+              2214969476,
+              4
+            ],
+            [
+              "implementation",
+              2214650556,
+              2214656824
+            ],
+            [
+              "implementation-link",
+              2214656824,
+              2214656824
+            ],
+            [
+              "wrapper-ret",
+              2214656830,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214969476,
+              "value_sha256": "cc22fe3371a2edab286b2c3fe56f32c4cf51e3ca0188597c0871bac5e02e3712",
+              "width": 4
+            }
+          ],
+          "name": "txpkt",
+          "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "ret_target": 2214873776,
+          "serial": 5,
+          "snapshot": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741"
+        },
+        {
+          "api": 7,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "61b64b3472832b4db221c1bb38a2f48d631e01601c21419ab4c912f178de097a",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "66ddc87d8a1ae6e6f8bc18fef346a43aef426b6c73938a2c30f46efa9b2f6ef4",
+              "ra": 2214657718,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "426a87089b8fc0a7a7e037348ccd111eba029bcce6ee16d3d5532f8675f390a2",
+              "ra": 2214657718,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "bf8932d3e46e9eee25429088cac82ea5693c5bb8fc5a20162c821490171dae8e",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "61b64b3472832b4db221c1bb38a2f48d631e01601c21419ab4c912f178de097a",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657708,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657708
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657708,
+              2214873776
+            ],
+            [
+              "C-reader",
+              2214969476,
+              2214969444
+            ],
+            [
+              "value-read",
+              2214969476,
+              4
+            ],
+            [
+              "implementation",
+              2214648846,
+              2214657718
+            ],
+            [
+              "implementation-link",
+              2214657718,
+              2214657718
+            ],
+            [
+              "wrapper-ret",
+              2214657724,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214969476,
+              "value_sha256": "ae81a8228fba0b5a91942129eec0f03993ff82a8eeb097adfc4fdc010ea49b2a",
+              "width": 4
+            }
+          ],
+          "name": "ba",
+          "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "ret_target": 2214873776,
+          "serial": 6,
+          "snapshot": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d"
+        },
+        {
+          "api": 12,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "a4f5f1401805f4eaae630d8fd575027d97376de4051a720f4f25c1dee3dfed57",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "984f4a26136f46d3e83f9fad24d27d593e6d43cf888cfa7a64dca93970e2ee79",
+              "ra": 2214657816,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "6b3841fe043e76efb04f0b6f886dc4e37257a47cb5fa9299b7c5bd9ff38d3360",
+              "ra": 2214657816,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "7ef064e484ef84483a9ef8100afc165c9f7ca8ebcb1836e3f1d2bb0baf75da65",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "a4f5f1401805f4eaae630d8fd575027d97376de4051a720f4f25c1dee3dfed57",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657804,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657804
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657804,
+              2214873776
+            ],
+            [
+              "C-reader",
+              2214969480,
+              2214969464
+            ],
+            [
+              "value-read",
+              2214969480,
+              1
+            ],
+            [
+              "implementation",
+              2214648526,
+              2214657816
+            ],
+            [
+              "implementation-link",
+              2214657816,
+              2214657816
+            ],
+            [
+              "wrapper-ret",
+              2214657822,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214969480,
+              "value_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+              "width": 1
+            }
+          ],
+          "name": "force",
+          "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "ret_target": 2214873776,
+          "serial": 7,
+          "snapshot": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8"
+        }
+      ],
+      "reset_stop": 2214609418,
+      "table": {
+        "ba": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "band0": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "force": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "pkt": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "txcheck": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "txpkt": {
+          "initial": "wrapper",
+          "writes": []
+        }
+      },
+      "timeline": [
+        [
+          "store",
+          2214592662,
+          "zero"
+        ],
+        [
+          "builder-read",
+          2214612746,
+          "zero"
+        ],
+        [
+          "submit",
+          18,
+          2
+        ],
+        [
+          "guest-reply",
+          18,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          18,
+          7
+        ],
+        [
+          "reply",
+          18,
+          2
+        ],
+        [
+          "submit",
+          32,
+          3
+        ],
+        [
+          "store",
+          2214650656,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "guest-reply",
+          32,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          32,
+          7
+        ],
+        [
+          "wait",
+          2214609418,
+          100
+        ],
+        [
+          "builder-read",
+          2214612758,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "reply",
+          32,
+          3
+        ],
+        [
+          "submit",
+          8,
+          4
+        ],
+        [
+          "guest-reply",
+          8,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          8,
+          7
+        ],
+        [
+          "reply",
+          8,
+          4
+        ],
+        [
+          "submit",
+          23,
+          5
+        ],
+        [
+          "guest-reply",
+          23,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          23,
+          7
+        ],
+        [
+          "reply",
+          23,
+          5
+        ],
+        [
+          "submit",
+          7,
+          6
+        ],
+        [
+          "guest-reply",
+          7,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          7,
+          7
+        ],
+        [
+          "reply",
+          7,
+          6
+        ],
+        [
+          "submit",
+          12,
+          7
+        ],
+        [
+          "guest-reply",
+          12,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          12,
+          7
+        ],
+        [
+          "reply",
+          12,
+          7
+        ]
+      ]
+    },
+    "parent": {
+      "clear_halfwords": 28672,
+      "host": {
+        "caller_resume": [
+          302005472,
+          302005472,
+          1096871856,
+          0
+        ],
+        "discovery": [
+          {
+            "reply": "66d3cd20b55f17e3c7a1cc931052a1a6ed67dede7ce868cc536cc16c225772f2",
+            "request": "3c17e601d6aac74cf44130d7d02ab32be78253773982ed9c122d7717f4fdd259",
+            "serial": 1
+          }
+        ],
+        "endpoint_entered": false,
+        "entries": [
+          [
+            "airoha_npu_wlan_init_session",
+            302005072,
+            335544320,
+            1096871936
+          ],
+          [
+            "airoha_npu_wlan_init_memory",
+            302004832,
+            302005472,
+            1096871856
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004908,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004956,
+            1096871520
+          ],
+          [
+            "airoha_npu_wlan_cmd_with_retry",
+            302004008,
+            302004988,
+            1096871520
+          ]
+        ],
+        "frames": [
+          {
+            "api": 18,
+            "bytes": 12,
+            "flags": 7,
+            "header": 17,
+            "host_service_link": 301992108,
+            "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+            "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+            "serial": 2
+          },
+          {
+            "api": 32,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+            "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+            "serial": 3
+          },
+          {
+            "api": 8,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+            "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+            "serial": 4
+          },
+          {
+            "api": 23,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+            "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+            "serial": 5
+          },
+          {
+            "api": 7,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+            "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+            "serial": 6
+          },
+          {
+            "api": 12,
+            "bytes": 12,
+            "flags": 7,
+            "header": 16,
+            "host_service_link": 301992108,
+            "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+            "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+            "serial": 7
+          }
+        ],
+        "functions": {
+          "airoha_npu_wlan_cmd_with_retry": {
+            "bytes": 168,
+            "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+            "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+            "pc": 302004008,
+            "sha256": "f5d5cc68f5d8fb829c5f3d419eaa68d318bcc15cc3864e2f79ef86db622ecfc0"
+          },
+          "airoha_npu_wlan_init_memory": {
+            "bytes": 240,
+            "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+            "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+            "pc": 302004832,
+            "sha256": "0afa183055f4372524797a4d2eee79c51842c20065e0f439b308db5ec5d94162"
+          },
+          "airoha_npu_wlan_init_session": {
+            "bytes": 608,
+            "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+            "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+            "pc": 302005072,
+            "sha256": "e2b37fa27fe8ff4365776b14b88b0da7641fdc2659b3d80a29ad8baf6b615328"
+          },
+          "mt76_npu_init": {
+            "bytes": 568,
+            "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+            "module": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+            "pc": 285274372,
+            "sha256": "fd639b620dd174052d4348dadbe4b0ab3ad9868bc21765e7670b4b2f1bc999fa"
+          }
+        },
+        "host_entry": "airoha_npu_wlan_init_session",
+        "module_pins": {
+          "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+          "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+          "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+        },
+        "mt76_probe_executed": false,
+        "outer_probe_returned": false,
+        "provider_call": {
+          "call_pc": 302005468,
+          "call_word": 2550136673,
+          "link": 302005472,
+          "sp": 1096871856
+        },
+        "provider_ret": [
+          "airoha_npu_wlan_init_memory",
+          302005004,
+          302005472,
+          1096871856,
+          0
+        ],
+        "simulated_kernel_services": true,
+        "software_delays": 60
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "7df47b312ca6b9a4eda29e0ee14325d269b01b1a8dcae332c8f82f138bc8181c"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "1a678283f1692cae8d11ea734b8093a232cdc65219879be3b69b31e5c34e0e47"
+        }
+      },
+      "requests": [
+        {
+          "api": 18,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "88d6f5d6a30248c79638afe500b25d3d9610de97f71227941622717505590db7",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "e9b5f58a9e8f8b054841e55c6a4beeda4119f389b924cf48e97aa159a8fbab61",
+              "ra": 2214657940,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "65286594df29381b7269078909d2c68ac79f97cce2658f97519baabc193be390",
+              "ra": 2214657940,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "553bfd44ff64cc5c8444ad4545a80a0717e99fbf6221eebe1f13c9cfb06ab6f0",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "88d6f5d6a30248c79638afe500b25d3d9610de97f71227941622717505590db7",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657928,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657928
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657928,
+              2214873776
+            ],
+            [
+              "value-read",
+              2214657928,
+              1
+            ],
+            [
+              "implementation",
+              2214649024,
+              2214657940
+            ],
+            [
+              "implementation-link",
+              2214657940,
+              2214657940
+            ],
+            [
+              "wrapper-ret",
+              2214657946,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214657928,
+              "value_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+              "width": 1
+            }
+          ],
+          "name": "band0",
+          "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "ret_target": 2214873776,
+          "serial": 2,
+          "snapshot": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8"
+        },
+        {
+          "api": 32,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "8699274a8b0ad55ab6f32f67e80b18f824e27947e8c87f715520cd2743afb664",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "ea0f3cbf28548703557f7ecf1c4dbc59d0ba90b935d9e8235463ee3f34e84800",
+              "ra": 2214656938,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "3a7713f4c470decc9c51088e43f9d6365ecdb211f499b3109f897b466a67104c",
+              "ra": 2214656938,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "35f8e114f23e79b8d0acb6d9258d2d0dd89fb269230f00b2d164072909de124e",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "8699274a8b0ad55ab6f32f67e80b18f824e27947e8c87f715520cd2743afb664",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214656900,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214656900
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214656900,
+              2214873776
+            ],
+            [
+              "pre-diagnostic-call",
+              2214656928,
+              2214656932
+            ],
+            [
+              "pre-diagnostic-link",
+              2214656932,
+              2214656932
+            ],
+            [
+              "value-read",
+              2214656932,
+              4
+            ],
+            [
+              "implementation",
+              2214650638,
+              2214656938
+            ],
+            [
+              "resident-store",
+              2214650656,
+              "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+            ],
+            [
+              "implementation-link",
+              2214656938,
+              2214656938
+            ],
+            [
+              "wrapper-ret",
+              2214656946,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214656932,
+              "value_sha256": "225eb5b49d2541a70fa53812547a634a908181ae1cc092f89a0d7d5f9fe94f4a",
+              "width": 4
+            }
+          ],
+          "name": "txcheck",
+          "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "ret_target": 2214873776,
+          "serial": 3,
+          "snapshot": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8"
+        },
+        {
+          "api": 8,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "a3662a1b61def3d8c0222edb2836a3775e3d566e104330674d831dd11a07ad83",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "9455251cb1dee3fa7475b7ef34b2c65e3ace0a1f71b0da601e6ef6b26c3eb167",
+              "ra": 2214657736,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "70b234c7d8f4da905e309d77df7c7c11f399809bf867bea11fd218d0ae7a5be0",
+              "ra": 2214657736,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "da98ecae105a5ccdc8ac09e7a0661633c4201a6b33c66ea83f939308d50932f4",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "a3662a1b61def3d8c0222edb2836a3775e3d566e104330674d831dd11a07ad83",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657726,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657726
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657726,
+              2214873776
+            ],
+            [
+              "value-read",
+              2214657726,
+              4
+            ],
+            [
+              "implementation",
+              2214648766,
+              2214657736
+            ],
+            [
+              "implementation-link",
+              2214657736,
+              2214657736
+            ],
+            [
+              "wrapper-ret",
+              2214657742,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214657726,
+              "value_sha256": "8f784a056143fe39c950668743001b1ac86f805fe5664325bc4aa14d06ca3175",
+              "width": 4
+            }
+          ],
+          "name": "pkt",
+          "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "ret_target": 2214873776,
+          "serial": 4,
+          "snapshot": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409"
+        },
+        {
+          "api": 23,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "babca038e2d25db2f37c1ac6e2d1adb75a032095e83b0866f6dee69f09b88090",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "01fb45573e5ec062178522b29b588c8f6e72994e3d882d7a00f61afab29d1ac2",
+              "ra": 2214656824,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "67d59006eb83faa9b566ae6342ef886e841742cf7b89cb13ec32fadb9c22675f",
+              "ra": 2214656824,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "d648039ed8d5ba72ef1a753bc9c2123bf4f3499e20f19502cede6ad54722dd99",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "babca038e2d25db2f37c1ac6e2d1adb75a032095e83b0866f6dee69f09b88090",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214656814,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214656814
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214656814,
+              2214873776
+            ],
+            [
+              "value-read",
+              2214656814,
+              4
+            ],
+            [
+              "implementation",
+              2214650556,
+              2214656824
+            ],
+            [
+              "implementation-link",
+              2214656824,
+              2214656824
+            ],
+            [
+              "wrapper-ret",
+              2214656830,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214656814,
+              "value_sha256": "cc22fe3371a2edab286b2c3fe56f32c4cf51e3ca0188597c0871bac5e02e3712",
+              "width": 4
+            }
+          ],
+          "name": "txpkt",
+          "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "ret_target": 2214873776,
+          "serial": 5,
+          "snapshot": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741"
+        },
+        {
+          "api": 7,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "61b64b3472832b4db221c1bb38a2f48d631e01601c21419ab4c912f178de097a",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "66ddc87d8a1ae6e6f8bc18fef346a43aef426b6c73938a2c30f46efa9b2f6ef4",
+              "ra": 2214657718,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "426a87089b8fc0a7a7e037348ccd111eba029bcce6ee16d3d5532f8675f390a2",
+              "ra": 2214657718,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "bf8932d3e46e9eee25429088cac82ea5693c5bb8fc5a20162c821490171dae8e",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "61b64b3472832b4db221c1bb38a2f48d631e01601c21419ab4c912f178de097a",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657708,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657708
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657708,
+              2214873776
+            ],
+            [
+              "value-read",
+              2214657708,
+              4
+            ],
+            [
+              "implementation",
+              2214648846,
+              2214657718
+            ],
+            [
+              "implementation-link",
+              2214657718,
+              2214657718
+            ],
+            [
+              "wrapper-ret",
+              2214657724,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214657708,
+              "value_sha256": "ae81a8228fba0b5a91942129eec0f03993ff82a8eeb097adfc4fdc010ea49b2a",
+              "width": 4
+            }
+          ],
+          "name": "ba",
+          "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "ret_target": 2214873776,
+          "serial": 6,
+          "snapshot": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d"
+        },
+        {
+          "api": 12,
+          "bytes": 12,
+          "cuts": {
+            "binding-link": {
+              "gpr": "a4f5f1401805f4eaae630d8fd575027d97376de4051a720f4f25c1dee3dfed57",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "implementation": {
+              "gpr": "984f4a26136f46d3e83f9fad24d27d593e6d43cf888cfa7a64dca93970e2ee79",
+              "ra": 2214657816,
+              "sp": 2214727040
+            },
+            "implementation-link": {
+              "gpr": "6b3841fe043e76efb04f0b6f886dc4e37257a47cb5fa9299b7c5bd9ff38d3360",
+              "ra": 2214657816,
+              "sp": 2214727040
+            },
+            "wrapper": {
+              "gpr": "7ef064e484ef84483a9ef8100afc165c9f7ca8ebcb1836e3f1d2bb0baf75da65",
+              "ra": 2214873776,
+              "sp": 2214727056
+            },
+            "wrapper-ret": {
+              "gpr": "a4f5f1401805f4eaae630d8fd575027d97376de4051a720f4f25c1dee3dfed57",
+              "ra": 2214873776,
+              "sp": 2214727056
+            }
+          },
+          "dispatch": {
+            "link": 2214873776,
+            "pc": 2214873774,
+            "size": 2,
+            "sp": 2214727056,
+            "target": 2214657804,
+            "word": 38274
+          },
+          "events": [
+            [
+              "public-irq",
+              2214604978,
+              2216689664
+            ],
+            [
+              "binding",
+              2214873658,
+              2214872936
+            ],
+            [
+              "npu_bootstrap_begin",
+              2214857486,
+              2214873736
+            ],
+            [
+              "table-read",
+              2214873764,
+              2214657804
+            ],
+            [
+              "dispatch",
+              2214873774,
+              2214873776
+            ],
+            [
+              "wrapper",
+              2214657804,
+              2214873776
+            ],
+            [
+              "value-read",
+              2214657804,
+              1
+            ],
+            [
+              "implementation",
+              2214648526,
+              2214657816
+            ],
+            [
+              "implementation-link",
+              2214657816,
+              2214657816
+            ],
+            [
+              "wrapper-ret",
+              2214657822,
+              2214873776
+            ],
+            [
+              "binding-link",
+              2214873776,
+              2214873776,
+              1
+            ],
+            [
+              "npu_bootstrap_finish",
+              2214857744,
+              2214873804
+            ],
+            [
+              "reply-store",
+              2214873022,
+              4,
+              7
+            ],
+            [
+              "mailbox-return",
+              7
+            ]
+          ],
+          "flags": 7,
+          "loads": [
+            {
+              "offset": 8,
+              "pc": 2214657804,
+              "value_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+              "width": 1
+            }
+          ],
+          "name": "force",
+          "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "ret_target": 2214873776,
+          "serial": 7,
+          "snapshot": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8"
+        }
+      ],
+      "reset_stop": 2214609418,
+      "table": {
+        "ba": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "band0": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "force": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "pkt": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "txcheck": {
+          "initial": "wrapper",
+          "writes": []
+        },
+        "txpkt": {
+          "initial": "wrapper",
+          "writes": []
+        }
+      },
+      "timeline": [
+        [
+          "store",
+          2214592662,
+          "zero"
+        ],
+        [
+          "builder-read",
+          2214612746,
+          "zero"
+        ],
+        [
+          "submit",
+          18,
+          2
+        ],
+        [
+          "guest-reply",
+          18,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          18,
+          7
+        ],
+        [
+          "reply",
+          18,
+          2
+        ],
+        [
+          "submit",
+          32,
+          3
+        ],
+        [
+          "store",
+          2214650656,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "guest-reply",
+          32,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          32,
+          7
+        ],
+        [
+          "wait",
+          2214609418,
+          100
+        ],
+        [
+          "builder-read",
+          2214612758,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "reply",
+          32,
+          3
+        ],
+        [
+          "submit",
+          8,
+          4
+        ],
+        [
+          "guest-reply",
+          8,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          8,
+          7
+        ],
+        [
+          "reply",
+          8,
+          4
+        ],
+        [
+          "submit",
+          23,
+          5
+        ],
+        [
+          "guest-reply",
+          23,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          23,
+          7
+        ],
+        [
+          "reply",
+          23,
+          5
+        ],
+        [
+          "submit",
+          7,
+          6
+        ],
+        [
+          "guest-reply",
+          7,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          7,
+          7
+        ],
+        [
+          "reply",
+          7,
+          6
+        ],
+        [
+          "submit",
+          12,
+          7
+        ],
+        [
+          "guest-reply",
+          12,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          12,
+          7
+        ],
+        [
+          "reply",
+          12,
+          7
+        ]
+      ]
+    }
+  },
+  "fixture_sequence_sent": false,
+  "notes": "The existing register service models transportation and IRQ8 delivery, not a physical interrupt. The AArch64 caller is paused after the real init_memory return.",
+  "observer_writes": false,
+  "packet_capture": "eac26d88dad959de5e88dcca96f7196ca4970647c849d38769f9e510a14000b9",
+  "pair": "d636dac326ed37f108694b88454ed8cf5256a77feeba4c6a227d7449283b93d8",
+  "physical": false,
+  "register_capture": "089f191b27a6590a17ce73ae3716d611bced979664de2ab2526b489822a69e48",
+  "schema": "w29-provider/v1",
+  "scope": "normal-only/relocated-provider/checked-RV32/six-SET-replies",
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105"
+}

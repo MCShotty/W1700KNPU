@@ -2,6 +2,8 @@
 
 ## Selected OpenWrt And TX7
 
+For normal bootstrap delivery start at [W29](research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md). Its joined AArch64 provider and RV32 guest stop at the real inner initialization return; its separate full reset uses a fixed producer. Binding-table entries were present before reset, not freshly registered. Keep the guest reply store, mailbox return, and later bus return to Linux distinct. Native TXcheck setter input and its published resident value are not the same word. Do not infer physical backing or retirement.
+
 For cold pool setup and hart 3/5 dispatch, use [W28](research/checkpoints/2026-12-05-npu-pool-setup/REPORT.md). The separately callable descriptor initializer and the inline descriptor stores are distinct. Keep the original compressed getters and true wait links. Two arrivals at an inner helper and one inner link visit do not establish two completed calls, an outer return, hardware admission, or device completion.
 
 For the secondary RX producer, start with the [W27 checked pair](research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md). The secondary optional statistic precedes the native cursor publication, unlike the regular producer. A true call from a public enclosing routine to the selected secondary pop is not an observed allocation. The harts 3/5 enclosing routines entered on cold boot without reaching a secondary return. Use only genuinely CPU-held IDs for standalone public ownership tests.

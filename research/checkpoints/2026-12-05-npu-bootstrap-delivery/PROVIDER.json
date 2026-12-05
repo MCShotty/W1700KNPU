@@ -1,0 +1,53 @@
+{
+  "caller_resume_pc": 302005472,
+  "command_entries": 6,
+  "delivery": "631c418038164c6c7c827d1caa0baace0ec9e25ab2f8045aad653adb15993961",
+  "earlier_frame_digests": [
+    "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+    "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+    "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+    "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+    "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+    "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8"
+  ],
+  "earlier_probe": "af4c25a5ba8d8784e94421f72f18c73349400cec38e87e7326e73cd64fe9d538",
+  "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+  "host_entry": "airoha_npu_wlan_init_session",
+  "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+  "original_functions": {
+    "airoha_npu_wlan_cmd_with_retry": {
+      "bytes": 168,
+      "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+      "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "pc": 302004008,
+      "sha256": "f5d5cc68f5d8fb829c5f3d419eaa68d318bcc15cc3864e2f79ef86db622ecfc0"
+    },
+    "airoha_npu_wlan_init_memory": {
+      "bytes": 240,
+      "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+      "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "pc": 302004832,
+      "sha256": "0afa183055f4372524797a4d2eee79c51842c20065e0f439b308db5ec5d94162"
+    },
+    "airoha_npu_wlan_init_session": {
+      "bytes": 608,
+      "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+      "module": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "pc": 302005072,
+      "sha256": "e2b37fa27fe8ff4365776b14b88b0da7641fdc2659b3d80a29ad8baf6b615328"
+    },
+    "mt76_npu_init": {
+      "bytes": 568,
+      "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+      "module": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "pc": 285274372,
+      "sha256": "fd639b620dd174052d4348dadbe4b0ab3ad9868bc21765e7670b4b2f1bc999fa"
+    }
+  },
+  "physical": false,
+  "provider_call_pc": 302005468,
+  "provider_ret_pc": 302005004,
+  "result": 0,
+  "tx5_fixture": "fa2ff9cc6a9450b8ff5d132ca34c73db624912aa1532512107f847860f7768a7",
+  "tx5_report": "4fad98c2642277f4da42c0cfa395121d7a768b7918d833a5c63b0ff0f478728c"
+}

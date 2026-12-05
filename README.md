@@ -2,6 +2,8 @@
 
 ## Experimental NPU Progress
 
+The [joined bootstrap delivery](research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md) runs the compiled Linux provider against one reset-started RV32 guest per image. All six nominal setup messages returned through their real firmware callers on both W28 and W29. The W29 C readers preserved every register at 30 measured boundaries. The checked loader retained the RX ordering fix; production TX7 and physical qualification are unchanged.
+
 The [complete cold pool setup](research/checkpoints/2026-12-05-npu-pool-setup/REPORT.md) now builds both public functions from source. W28 ran all 15 fixed stores from C during ordinary emulated cold reset and matched the W27 data and registers. A separate 12-program test initialized previously unused descriptors and used both public CPU-owned return paths without interstage writes. Production firmware remains unchanged.
 
 The [secondary ID return](research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md) is now source-compiled in the checked experimental pair. Eight uninterrupted CPU programs returned 608 IDs per image. Each reached a full 16,384-entry secondary pool with no missing or duplicate ID. Two public enclosing routines demonstrably call the selected allocation entry, but neither cold reset entered that allocator or the secondary return. Production TX7 remains unchanged.

@@ -1,0 +1,50 @@
+{
+  "01-image-contract": {
+    "skipped": 0,
+    "tests": 17
+  },
+  "02-stationary-sources": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "03-snapshot-kernels": {
+    "skipped": 0,
+    "tests": 7
+  },
+  "04-host-provenance": {
+    "skipped": 0,
+    "tests": 18
+  },
+  "05-request-identity": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "06-wrapper-execution": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "07-caller-route": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "08-txcheck-chain": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "09-cold-inheritance": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "10-loader-capture": {
+    "skipped": 0,
+    "tests": 17
+  },
+  "11-preserved-paths": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "12-scope-integration": {
+    "skipped": 0,
+    "tests": 14
+  }
+}

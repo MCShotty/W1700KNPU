@@ -1,0 +1,140 @@
+{
+  "cohorts": {
+    "child": {
+      "before": [
+        [
+          "store",
+          2214592662,
+          "zero"
+        ],
+        [
+          "builder-read",
+          2214612746,
+          "zero"
+        ]
+      ],
+      "clear_halfwords": 28672,
+      "diagnostic": [
+        [
+          "pre-diagnostic-call",
+          2214656928,
+          2214656932
+        ],
+        [
+          "pre-diagnostic-link",
+          2214656932,
+          2214656932
+        ]
+      ],
+      "events": [
+        [
+          "submit",
+          32,
+          3
+        ],
+        [
+          "store",
+          2214650656,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "guest-reply",
+          32,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          32,
+          7
+        ],
+        [
+          "wait",
+          2214609418,
+          100
+        ],
+        [
+          "builder-read",
+          2214612758,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "reply",
+          32,
+          3
+        ]
+      ],
+      "resident_value": "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853",
+      "setter_input": "225eb5b49d2541a70fa53812547a634a908181ae1cc092f89a0d7d5f9fe94f4a"
+    },
+    "parent": {
+      "before": [
+        [
+          "store",
+          2214592662,
+          "zero"
+        ],
+        [
+          "builder-read",
+          2214612746,
+          "zero"
+        ]
+      ],
+      "clear_halfwords": 28672,
+      "diagnostic": [
+        [
+          "pre-diagnostic-call",
+          2214656928,
+          2214656932
+        ],
+        [
+          "pre-diagnostic-link",
+          2214656932,
+          2214656932
+        ]
+      ],
+      "events": [
+        [
+          "submit",
+          32,
+          3
+        ],
+        [
+          "store",
+          2214650656,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "guest-reply",
+          32,
+          2214873022
+        ],
+        [
+          "mailbox-return",
+          32,
+          7
+        ],
+        [
+          "wait",
+          2214609418,
+          100
+        ],
+        [
+          "builder-read",
+          2214612758,
+          "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+        ],
+        [
+          "reply",
+          32,
+          3
+        ]
+      ],
+      "resident_value": "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853",
+      "setter_input": "225eb5b49d2541a70fa53812547a634a908181ae1cc092f89a0d7d5f9fe94f4a"
+    }
+  },
+  "delivery": "631c418038164c6c7c827d1caa0baace0ec9e25ab2f8045aad653adb15993961",
+  "device_retirement": false,
+  "physical": false,
+  "source_registration_observed": false
+}

@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After Joined Bootstrap Delivery
+
+[W29](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md) closes the W28 question about the six setup messages. The real compiled Linux provider generated them and returned success after the selected guest callbacks. All six public wrappers now have reconstructed sources; their original resource setters remain native. Only the already validated local value reads have moved to C.
+
+1. Reconstruct the ordinary CPU-local state updates in the six native setters incrementally, starting with fixed scalar bookkeeping. Compare the real public caller and return, input versus stored values, and effects from the same nominal transaction. Do not replace admission or resource ownership.
+2. Establish the current outer mt76 caller using the correct initialized Linux object cohort. The present joined run starts at the provider session function, not PCI probe; the older full Linux trace used a fixture at its six-message boundary. Distinguish CPU reads, modeled service copies, and physical bus accesses.
+3. Device-originated return generation and ownership, genuine retirement and IRQ, natural admission, a deployable FIT, board boot and bidirectional client traffic remain open. Preserve the current production lock, recovery images and pending ownership.
+
 ## After Cold Pool Setup
 
 [W28](../research/checkpoints/2026-12-05-npu-pool-setup/REPORT.md) closes reconstruction of both stationary setup functions and the actual cold publication of their data. The hart 3/5 traces distinguish real worker entry, out-of-line dispatch, one inner-link observation, and no return to either original worker caller. They do not establish physical activation or retirement.

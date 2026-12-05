@@ -1,0 +1,71 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json"
+  ],
+  "02-stationary-sources": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "@native/8400ff88",
+    "@native/8400fb84",
+    "@native/8400febe",
+    "@native/8400fb2e",
+    "@native/8400feac",
+    "@native/8400ff0c"
+  ],
+  "03-snapshot-kernels": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "@native/8400fb84",
+    "@native/8400ff88"
+  ],
+  "04-host-provenance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-03-cold-probe/REPORT.md",
+    "research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md"
+  ],
+  "05-request-identity": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/WAIT.json"
+  ],
+  "06-wrapper-execution": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "@native/8400ff88",
+    "@native/8400fb84",
+    "@native/8400febe",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PHASES.json"
+  ],
+  "07-caller-route": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/CHRONOLOGY.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/CALLERS.json"
+  ],
+  "08-txcheck-chain": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "@native/8400fb84",
+    "research/checkpoints/2026-12-05-npu-pool-setup/WAIT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/CHRONOLOGY.json"
+  ],
+  "09-cold-inheritance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PHASES.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/WAIT.json"
+  ],
+  "10-loader-capture": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/10-checked-loader/loader.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json"
+  ],
+  "11-preserved-paths": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json"
+  ],
+  "12-scope-integration": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/WAIT.json",
+    "research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md",
+    "research/checkpoints/2026-12-03-cold-probe/REPORT.md"
+  ]
+}

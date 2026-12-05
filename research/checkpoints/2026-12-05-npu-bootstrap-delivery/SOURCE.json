@@ -1,0 +1,59 @@
+{
+  "candidate_elf": "84f2c3450e9c8c82dc46701b6f85e564c6432251a7863a7e6c9ff66e83f68a24",
+  "independent_elf": "1e07e3c0cfa9bbabcd810d327df77f3d72df0bdcbba054c5a5cf3d266b764cf1",
+  "linker": "df9fca72e090ea9a58f1c8904288e191c13884f45114a005d92aed2d8871d3c9",
+  "pair": "d636dac326ed37f108694b88454ed8cf5256a77feeba4c6a227d7449283b93d8",
+  "physical": false,
+  "reference_elf": "bda67ad17d624d0154bb9d1e54da6e316df9a3973c8aba8165e9828dd0d18304",
+  "source": "430dc9eccc8647b1cd63548006c8adbe8b2fe3e2e97657f6950fd5d95bc6e1d5",
+  "wrappers": {
+    "ba": {
+      "bytes": 18,
+      "candidate": "be1f58cfe0dfd446820f52e3b4c8736143cd5cf0e4c50983b36617940770b271",
+      "different_bytes": 4,
+      "original": "ac1a0f45b7fa5ca502ac2568f7ffe83777c92dec476898241444a4206bca93c4",
+      "pc": 2214657708,
+      "replacement_bytes": 4
+    },
+    "band0": {
+      "bytes": 20,
+      "candidate": "7e1ac81e2866198eec27394267d811ab07ba28d235ebf8bba07ffd0167ddb9ab",
+      "different_bytes": 4,
+      "original": "66b459452d251f7e0bd0e47e0d56bedb5dfa597c967b68b1d4a8d73dd0097c62",
+      "pc": 2214657928,
+      "replacement_bytes": 4
+    },
+    "force": {
+      "bytes": 20,
+      "candidate": "fbb738eb3179bd16fcfff2bafb575ff726cb8803e28f7c3a571d22715ec93dbf",
+      "different_bytes": 4,
+      "original": "ea501e5a9225ca07986029355d3623aa5b9c8f6c1df5ba0198bac257eecc11a8",
+      "pc": 2214657804,
+      "replacement_bytes": 4
+    },
+    "pkt": {
+      "bytes": 18,
+      "candidate": "98c1886f2f4a2a94cb0ee3d61d1ee3fb8524e3225c065fe042818a2ae161aa0d",
+      "different_bytes": 4,
+      "original": "299bdc1d68b830f59cf50276c3ca4a2d7f4238e4d08972d88a6f4217c6476364",
+      "pc": 2214657726,
+      "replacement_bytes": 4
+    },
+    "txcheck": {
+      "bytes": 48,
+      "candidate": "9e2e97cf9069aadde3cfe2c0891873e9eb4c9e1b4f6835ca012181cf7acf9b0b",
+      "different_bytes": 5,
+      "original": "2e6038680def60036331b2458a89f2f538bdfa9b322a620ef4b655273c385ef3",
+      "pc": 2214656900,
+      "replacement_bytes": 6
+    },
+    "txpkt": {
+      "bytes": 18,
+      "candidate": "3e4adab5b226d0b9e3b4da02bd4a3b6339dfb587b794d049bbfe1886ca7e98e6",
+      "different_bytes": 4,
+      "original": "bbb3ab529efd0266ac1d4432f2fa976287f46e5357aa1c020fb4e6ba125fce8a",
+      "pc": 2214656814,
+      "replacement_bytes": 4
+    }
+  }
+}

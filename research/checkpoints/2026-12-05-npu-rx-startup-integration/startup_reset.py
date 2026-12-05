@@ -50,7 +50,7 @@ def checked_views(mode):
     return pair,out
 
 
-def run_view(mode,name,boot,rb,prior,parent,peer,pair,views,syms,manifest,expected):
+def run_view(mode,name,boot,rb,prior,parent,peer,pair,views,syms,manifest,expected,*,nominal_only=False):
     from unicorn import UC_HOOK_CODE,UC_HOOK_MEM_WRITE
     from unicorn import riscv_const as rv
     import test_native_wifi_boot as wifi
@@ -176,8 +176,13 @@ def run_view(mode,name,boot,rb,prior,parent,peer,pair,views,syms,manifest,expect
                 need(len(decisions)==1,'Missing draft comparison')
                 return dict(pre=pre,cut=decisions[0],getters=gets,calls=calls,gate=gate,source=name)
             raise
-    need(mode!='draft' and events==expected and rb.event_id(events)==co.EVENT_PIN and samples==[dict(parked=[1]*8,admission=0)]*5,
-         'Unexpected native reset or parking result')
+    if nominal_only:
+        keys=('workers','setup','parked','version_before_discover')
+        need(mode=='final' and rb.event_id(expected)==co.EVENT_PIN and events=={k:expected[k] for k in keys} and
+             samples==[dict(parked=[1]*8,admission=0)]*2,'Different nominal reset/parking projection')
+    else:
+        need(mode!='draft' and events==expected and rb.event_id(events)==co.EVENT_PIN and samples==[dict(parked=[1]*8,admission=0)]*5,
+             'Unexpected native reset or parking result')
     need([r['role'] for r in calls]==EXPECTED and all('returned' in r for r in calls) and focus is None and gst is None,
          'Incomplete startup call scope: '+str([(r['role'],r.get('returned')) for r in calls]))
     need(clear_count==65536 and id_count==8192 and ids==list(range(2048)) and len(credits)==2048*4 and

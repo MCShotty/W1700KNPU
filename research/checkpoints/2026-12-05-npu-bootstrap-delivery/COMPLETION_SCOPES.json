@@ -1,0 +1,16 @@
+{
+  "04-host-provenance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/HOST_COMPLETION.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PROVIDER.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/04-host-provenance/actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/04-host-provenance/test_actual.py"
+  ],
+  "12-scope-integration": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/HOST_COMPLETION.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PROVIDER.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/12-scope-integration/actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/12-scope-integration/test_actual.py"
+  ]
+}

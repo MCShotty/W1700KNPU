@@ -1,0 +1,62 @@
+{
+  "01-image-contract": {
+    "actual_check": "37fb023e0aa468bc06e9c23c46958e0b0cdf40395f1d2dbeef7a66ad46b7d08a",
+    "qualified": true,
+    "result": "6f8cade5588fe4c194a643f46d733fef8c0cd84a294ce2cc3905af93e7c16e8b"
+  },
+  "02-stationary-sources": {
+    "actual_check": "3c6694bf48599a2b916454c2f5fba9f45c8218da53b7e2303c476de4efedbe76",
+    "qualified": true,
+    "result": "5cece89c685cdf88d74b0cbcb637f5c36876fc46c9e216025419ef15a273a351"
+  },
+  "03-snapshot-kernels": {
+    "actual_check": "5a062724368d4f138c9004f5a3f74576cd6c75dfb57f22b96b67a4067ab42d4f",
+    "qualified": true,
+    "result": "d2ee9db9859a76faf8e53621a0715959202a6b176a42cd528412a5f5b1dc6e02"
+  },
+  "04-host-provenance": {
+    "actual_check": "3bc7bc280a5229ae508355769615adc5d075864cc008a32052e3fe88ee3faaee",
+    "qualified": true,
+    "result": "c3219ea3f3ff26a23d4b8a825bf2283be20219bb2ae9748575d682ab6ccc7f32"
+  },
+  "05-request-identity": {
+    "actual_check": "adf6554215c5b12a474609cef194299602f7020eb4e1fb796969d15b5721d344",
+    "qualified": true,
+    "result": "7f291f54a94be445516a8e5505070e2bb22ecb0a850a74183d9ff7e14cef96a8"
+  },
+  "06-wrapper-execution": {
+    "actual_check": "0de3ad4f2c71460a53354c69a1ab6c00eb8fc7a5b216b4b35a58d1a84a7f344e",
+    "qualified": true,
+    "result": "8b758e827e17473b47c7f3a6a8a05fd052d47a7e346f28da5223506ef1e3a2ac"
+  },
+  "07-caller-route": {
+    "actual_check": "32c87ac81f030d641439b5fb0fbefb8334a537eb864eb7c47632b1580d59f45f",
+    "qualified": true,
+    "result": "49e073772a5a84137643bd4f0f10d553f83dee7191060d2c07edd50805cfe251"
+  },
+  "08-txcheck-chain": {
+    "actual_check": "ab6e2a81fab3dba7e39142a019f3f7f28703650f1217607543f976bdd5be631c",
+    "qualified": true,
+    "result": "c4fe5a72aeee39ec2a3d021253faefc45aef0f0da05e26279397f8c8ed2fa864"
+  },
+  "09-cold-inheritance": {
+    "actual_check": "40d3741ad65e813306b5586ae43a01633a283768cedf8398f935ec32321edb17",
+    "qualified": true,
+    "result": "e5c7c13f8d62b31b4d7700e49fc40606730d3a3913316f30940ee0c70b80cdb4"
+  },
+  "10-loader-capture": {
+    "actual_check": "7877328eb53e18e559936ab387a073dd2dfbb302b018d2a801af48a5f7de7910",
+    "qualified": true,
+    "result": "35ea533d2703046f31ff1aab4c386739adece8f9cb512ecf0c105d1a648d0f69"
+  },
+  "11-preserved-paths": {
+    "actual_check": "87aacc2b8d7f14d02689039edf515716445a0ad95ab866d0b044ba124644d75e",
+    "qualified": true,
+    "result": "f8febf2f81fc61b734a62be61b815967427f140155b7774552972cd6f245b0aa"
+  },
+  "12-scope-integration": {
+    "actual_check": "21f5f6e0364e109bbc66e0d856d5c14f09458ddaa50df427922eb13a9c390ea7",
+    "qualified": true,
+    "result": "3606e8392ff980e1ac2278c95635434331f40df82107ef4f813d3c94eb5e3b25"
+  }
+}
