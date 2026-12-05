@@ -31,12 +31,12 @@ def nominal(stage,h,paths,prior,peer,plan,identity,sites,poll):
     return dict(workers=workers,setup=setup,parked=samples[0]["parked"],version_before_discover=version),dict(hart=0,reset_pc=hex(pc),discovered=True,queried=True),tr,samples
 
 
-def inner():
+def inner(*,images=None,parent_has_readers=False,observe_extra=None):
     w22=b.cold.old_boot.prev.prior.w22;old=w22.parent_boot;rt=old.co.project_runtime(ROOT);stage=rt.stage_boot_module(ROOT);stage.check_sandbox(ROOT,HERE)
     import reader_boot as rb
     imp=old.co.scoped(rb,ROOT,stage.INGRESS,"ingress_inputs");parent=imp.parent;prior=old.co.scoped(rb,ROOT,stage.DELIVERY,"boot_candidate");peer=prior.raw.composition
     _,_,expected=rb.read_reference(ROOT,parent);symbols,manifest=old.paths(parent);w20=get(w22.PARENT/"PAIR.json")
-    ims=p.views();comp=ims["selected"];oldb=get(W28/"BOOT.json");ref=oldb["cohorts"]["child"]
+    ims=p.views() if images is None else images;comp=ims["selected"];oldb=get(W28/"BOOT.json");ref=oldb["cohorts"]["child"]
     pair=get(HERE/"PAIR.json")["build"];w28sy=get(W28/"PAIR.json")["build"]["symbols"];fills=get(p.prev.W26/"PAIR.json")["build"]["symbols"]
     rows={}
     for side in ("parent","child"):
@@ -50,6 +50,7 @@ def inner():
             with install(cpu) as add:
                 if cpu is state["h"].cpu and "watch" not in state:
                     hart=lambda:state["h"].hart
+                    if observe_extra is not None:observe_extra(side,cpu,add,hart)
                     def begin(vm,pc,n,_):
                         nonlocal active
                         if hart()==0:active=True
@@ -82,7 +83,7 @@ def inner():
         reference=get(p.prev.W26/"BOOT.json")["cohorts"]["child"]
         need((row["pops"],row["descriptor_event_count"],row["descriptor_events_sha256"],row["footprint"]["l2_sha256"],row["source_calls"])==
              (2048,8192,reference["descriptor_events"],reference["l2"],reference["initializers"]),"Different coupled RX result")
-        need(source==([[0,"w29_read_byte"],*[[0,"w29_read_word"]]*4,[0,"w29_read_byte"]] if side=="child" else []),"Extra or missing W29 read")
+        need(source==([[0,"w29_read_byte"],*[[0,"w29_read_word"]]*4,[0,"w29_read_byte"]] if side=="child" or parent_has_readers else []),"Extra or missing W29 read")
         rows[side]=dict(pre=row["pre"],ids=row["pops"],id_order=row["popped_ids_sha256"],descriptor_events=row["descriptor_event_count"],
               descriptor_hash=row["descriptor_events_sha256"],l2_hash=row["footprint"]["l2_sha256"],samples=row["closed_samples"],terminal=terminals,
               fields=b.norm(ph),fills=b.norm(tr.rows),workers=b.norm(wr),source=source,limit_reads=len(limit),nominal_events=row["events"])

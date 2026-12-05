@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Paired PCI Bootstrap And Scalar State
+
+The [W30 experimental CODE/DATA pair](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json) changes five stationary words and adds 216 bytes of adapters and 28 C bytes (225 actual CODE differences). Independent assembly reproduces the full 126 original bytes; Ghidra corroborates all ten linked functions. The checked loader accepted the child twice and W29 once and refused five bad pairs without destination changes. All earlier W25-W29 source sections and the complete selected RX ordering sequence remain intact.
+
+[Paired Linux PCI execution](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json) starts with a fresh radio object. The companion probe returned. The primary reached the real core, platform lookup, indirect provider session call and six synchronous guest callbacks. After the real inner return the [supplemental trace](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json) stopped before the next control exchange; no BIND or endpoint activation occurred. The provider's operation slot was read once and not written during observation. The primary did not return.
+
+[Scalar state](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json), [unchanged native resource publications](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json), [18 isolated public calls per image](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCALAR_CASES.json), and the [separate full reset](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/BOOT.json) distinguish the true/false isolated flag from boot's zero input and a parked CPU cohort from physical retirement. Twelve direct API assignments were independently qualified. No shipping image, FIT, board, or device-ownership status changed.
+
 ## 2026-12-05 - Joined Linux Provider And Six Bootstrap Callbacks
 
 The [W29 experimental pair](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json) reconstructs the six stationary public wrappers (142 bytes), placing 132 adapter bytes and 10 C bytes in the checked descendant. The actual CODE delta is 147 bytes. An independent assembly reproduces all original wrapper bytes. Ghidra covers all 14 candidate symbols. Both RX fences, all earlier W25-W28 sections and the shipping source lock are unchanged. Three independent matching loader runs accepted; five nonmatching pairs were rejected before either destination was changed.

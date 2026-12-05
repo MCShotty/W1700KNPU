@@ -1,0 +1,1193 @@
+{
+  "calls_per_program": 6,
+  "cohorts": {
+    "child": [
+      {
+        "initial": 0,
+        "rows": [
+          {
+            "accesses": [],
+            "after": 0,
+            "before": 0,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 12,
+            "registers": "4f38e7a866906b3ecb2a686d443204e26fe4faa876ecc702b594e33604ef7b6d",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "e5f0a3356f173069b754e61eee076356881ed205705e4c037b18568b94b61eda",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 0,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "c71dc779fd384b2500bda06aedf6a0d2be5fb6355bb9f499be5f3b2dfe29dd83",
+            "value": 1
+          },
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 12,
+            "registers": "cbae2718fef043b00c25f9600cb4fb2aace65240f944eeedc1e920edf820518f",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "c71dc779fd384b2500bda06aedf6a0d2be5fb6355bb9f499be5f3b2dfe29dd83",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "e5f0a3356f173069b754e61eee076356881ed205705e4c037b18568b94b61eda",
+            "value": 0
+          }
+        ],
+        "seed": 1376273
+      },
+      {
+        "initial": 1,
+        "rows": [
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 12,
+            "registers": "b84142bb9e4f4252a192f6a1f1e068fe926c12a5cd62daeb6587447f9881be1e",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "d0373b8873042ef0c302efb634840710b0df7d587df60bfff4e1044aed16c610",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 0,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "feaec2e490d83585885c4f6cb2e487f9a549bc950fc13c45803596c28782d26b",
+            "value": 1
+          },
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 12,
+            "registers": "67815f752bf00720dfcf169a6f64629b24e5fb137e0ed4d3f3fab5f4cc74cc9f",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "feaec2e490d83585885c4f6cb2e487f9a549bc950fc13c45803596c28782d26b",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "d0373b8873042ef0c302efb634840710b0df7d587df60bfff4e1044aed16c610",
+            "value": 0
+          }
+        ],
+        "seed": 3407923
+      },
+      {
+        "initial": 1,
+        "rows": [
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 12,
+            "registers": "7270b05e8ef184a1d0d08b81adaad5481cd3183804a4cbccebcbbde672130e36",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "a58cbda77413937afd0ab49c3edd3ca6563765a1cc072b1049042487fa200eb1",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 0,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "4170b50a76b73259496db0623908bc638c0eca967bd81415d7a2f8748f215dd2",
+            "value": 1
+          },
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 12,
+            "registers": "2164f31e3c8c77ced19795f3421a1e63000789241c706b2a7dafd7ea9ed50b70",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "4170b50a76b73259496db0623908bc638c0eca967bd81415d7a2f8748f215dd2",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214971620,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214971630,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 28,
+            "registers": "a58cbda77413937afd0ab49c3edd3ca6563765a1cc072b1049042487fa200eb1",
+            "value": 0
+          }
+        ],
+        "seed": 6750321
+      }
+    ],
+    "parent": [
+      {
+        "initial": 0,
+        "rows": [
+          {
+            "accesses": [],
+            "after": 0,
+            "before": 0,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 0,
+            "registers": "4f38e7a866906b3ecb2a686d443204e26fe4faa876ecc702b594e33604ef7b6d",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "e5f0a3356f173069b754e61eee076356881ed205705e4c037b18568b94b61eda",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 0,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "c71dc779fd384b2500bda06aedf6a0d2be5fb6355bb9f499be5f3b2dfe29dd83",
+            "value": 1
+          },
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 0,
+            "registers": "cbae2718fef043b00c25f9600cb4fb2aace65240f944eeedc1e920edf820518f",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "c71dc779fd384b2500bda06aedf6a0d2be5fb6355bb9f499be5f3b2dfe29dd83",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "e5f0a3356f173069b754e61eee076356881ed205705e4c037b18568b94b61eda",
+            "value": 0
+          }
+        ],
+        "seed": 1376273
+      },
+      {
+        "initial": 1,
+        "rows": [
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 0,
+            "registers": "b84142bb9e4f4252a192f6a1f1e068fe926c12a5cd62daeb6587447f9881be1e",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "d0373b8873042ef0c302efb634840710b0df7d587df60bfff4e1044aed16c610",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 0,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "feaec2e490d83585885c4f6cb2e487f9a549bc950fc13c45803596c28782d26b",
+            "value": 1
+          },
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 0,
+            "registers": "67815f752bf00720dfcf169a6f64629b24e5fb137e0ed4d3f3fab5f4cc74cc9f",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "feaec2e490d83585885c4f6cb2e487f9a549bc950fc13c45803596c28782d26b",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "d0373b8873042ef0c302efb634840710b0df7d587df60bfff4e1044aed16c610",
+            "value": 0
+          }
+        ],
+        "seed": 3407923
+      },
+      {
+        "initial": 1,
+        "rows": [
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 0,
+            "registers": "7270b05e8ef184a1d0d08b81adaad5481cd3183804a4cbccebcbbde672130e36",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "a58cbda77413937afd0ab49c3edd3ca6563765a1cc072b1049042487fa200eb1",
+            "value": 0
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 0,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 0,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "4170b50a76b73259496db0623908bc638c0eca967bd81415d7a2f8748f215dd2",
+            "value": 1
+          },
+          {
+            "accesses": [],
+            "after": 1,
+            "before": 1,
+            "function": "band0",
+            "notice": {
+              "argument": "wifi_mail_set_wait_npu_band0_on_cpu_wrapper",
+              "format": "%s L%d not support on eagle\n",
+              "line": 9003,
+              "link": 2248146944
+            },
+            "private_stack_bytes": 0,
+            "registers": "2164f31e3c8c77ced19795f3421a1e63000789241c706b2a7dafd7ea9ed50b70",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 1,
+                "value": 1
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 1,
+                "value": 1
+              }
+            ],
+            "after": 1,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "true",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "4170b50a76b73259496db0623908bc638c0eca967bd81415d7a2f8748f215dd2",
+            "value": 1
+          },
+          {
+            "accesses": [
+              {
+                "op": "write",
+                "pc": 2214648532,
+                "prior": 1,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648544,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648586,
+                "prior": 0,
+                "value": 0
+              },
+              {
+                "op": "read",
+                "pc": 2214648590,
+                "prior": 0,
+                "value": 0
+              }
+            ],
+            "after": 0,
+            "before": 1,
+            "function": "force",
+            "notice": {
+              "argument": "false",
+              "format": "isForceToCpu=%s\n",
+              "line": null,
+              "link": 2214648586
+            },
+            "private_stack_bytes": 8,
+            "registers": "a58cbda77413937afd0ab49c3edd3ca6563765a1cc072b1049042487fa200eb1",
+            "value": 0
+          }
+        ],
+        "seed": 6750321
+      }
+    ]
+  },
+  "device": false,
+  "field_writes_between_calls": false,
+  "mailbox": false,
+  "modeled_diagnostic": true,
+  "pair": "cafa11fbd1513f5bb411bd48dacf176e23d6a666716846383ef4c3a76492bdb8",
+  "physical": false,
+  "programs_per_image": 3,
+  "schema": "w30-isolated-boolean/v1"
+}

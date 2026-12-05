@@ -1,0 +1,22 @@
+{
+  "04-outer-pci": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/04-outer-pci/actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/04-outer-pci/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PROVIDER.json"
+  ],
+  "05-platform-provenance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/05-platform-provenance/actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/05-platform-provenance/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PROVIDER.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/HOST_COMPLETION.json"
+  ]
+}

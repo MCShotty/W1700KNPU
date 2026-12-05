@@ -1,0 +1,211 @@
+{
+  "cohorts": {
+    "child": {
+      "descriptor_events": 8192,
+      "descriptor_hash": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "fields": "a3d89fecf2c7f450232ce37cc691083812b8faae33a59ad4eb867d4a7f679717",
+      "fills": "362aa3d7ff53bd8a4f24cf4a269947d24e0a8c82aed7d8c2212a693269745a52",
+      "id_order": "cc76b029564c7257d6c27e130546ac40603f1e3ae5efc1106b2656294f599ec5",
+      "ids": 2048,
+      "inherited_source": [
+        [
+          0,
+          "w29_read_byte"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_byte"
+        ]
+      ],
+      "l2_hash": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+      "limit_reads": 2048,
+      "nominal_events": "bc1de2215612c5b5ae79bf9b5796266ae3437a61913edd05377e29e5ccb00bda",
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "6104a1fd77b253980a0f69b3ebd1cf4bff7dd159bed9c5f4d88ad906bbfa9e0d"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "49314946058f552f4a1f8683004e0d0826a390b0ee676fb26659cc93b0816530"
+        }
+      },
+      "samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "source": [
+        [
+          0,
+          "w30_band_line"
+        ],
+        [
+          0,
+          "w30_flag_store"
+        ],
+        [
+          0,
+          "w30_flag_read"
+        ],
+        [
+          0,
+          "w30_flag_read"
+        ],
+        [
+          0,
+          "w30_flag_read"
+        ]
+      ],
+      "terminal": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      },
+      "workers": "b911760c741abf6f705c64b959defea346b1d80130d0e8567b84359f1463f695"
+    },
+    "parent": {
+      "descriptor_events": 8192,
+      "descriptor_hash": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "fields": "a3d89fecf2c7f450232ce37cc691083812b8faae33a59ad4eb867d4a7f679717",
+      "fills": "362aa3d7ff53bd8a4f24cf4a269947d24e0a8c82aed7d8c2212a693269745a52",
+      "id_order": "cc76b029564c7257d6c27e130546ac40603f1e3ae5efc1106b2656294f599ec5",
+      "ids": 2048,
+      "inherited_source": [
+        [
+          0,
+          "w29_read_byte"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_word"
+        ],
+        [
+          0,
+          "w29_read_byte"
+        ]
+      ],
+      "l2_hash": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+      "limit_reads": 2048,
+      "nominal_events": "bc1de2215612c5b5ae79bf9b5796266ae3437a61913edd05377e29e5ccb00bda",
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "b1db7bdaff2a5ebbee1f2fde60571fc1030878cd58df1eb3d50c1025be177713"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "1d2f7dd3803826cd61724e5b2a20309b68f3fd0a25ee7020d1d7295dc31f606e"
+        }
+      },
+      "samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "source": [],
+      "terminal": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      },
+      "workers": "b911760c741abf6f705c64b959defea346b1d80130d0e8567b84359f1463f695"
+    }
+  },
+  "denial_cases_run": false,
+  "fixture_producer": true,
+  "forced_ready": false,
+  "pair": "cafa11fbd1513f5bb411bd48dacf176e23d6a666716846383ef4c3a76492bdb8",
+  "physical": false,
+  "previous": "5717c8b2b8da67081d6d77df24e3357e08d1b5987582a8bf23df7b1690616146",
+  "schema": "w30-nominal-cold/v1",
+  "scope": "fixture-driven-nominal-only/checked-W29-W30/closed-eight-harts"
+}

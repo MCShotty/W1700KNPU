@@ -1,0 +1,62 @@
+{
+  "01-image-contract": {
+    "actual_check": "d8ca1647653eb475363f5d2d18687e762f4360f0b0d27f05ab17a702499150cd",
+    "qualified": true,
+    "result": "2547957b77d8c5ff8e7f0811cb2b9326da02786592fe1bff61fee2897586e2a9"
+  },
+  "02-stationary-source": {
+    "actual_check": "1f2939afefd95317612d3ec16cef9a0a22f62afc4e77e251eafa328d879fb530",
+    "qualified": true,
+    "result": "17a43a1329b2bab6f4e1f026d7b51afb8cb7984e8f909211a2470588d11e587b"
+  },
+  "03-volatile-scalars": {
+    "actual_check": "b23d25768b6a1d36b231ebba5c063bde6c0c53d5fb0865233c44435c7267bb69",
+    "qualified": true,
+    "result": "f41bffb9cf63366711c682b91dc83265908b7c128e36ec9e95902791a6a1a364"
+  },
+  "04-outer-pci": {
+    "actual_check": "8a88a36351a41b03fa732186e18751f95c63d21ac9ab1be191d1788735982c9b",
+    "qualified": true,
+    "result": "2ccb44ab080aee1d249efd4556eea11cb0cae23694e27008366c77acb93c3007"
+  },
+  "05-platform-provenance": {
+    "actual_check": "7f6dce8731a4a22a92927db68f347bcb8e974d03a5c40d3df4b3c223a3552077",
+    "qualified": true,
+    "result": "ad4853bb1406f3060134ba4c8d9d34b2e8b71e77fa9f4c89fd471e8b917c5dc2"
+  },
+  "06-flag-observer": {
+    "actual_check": "757fcdcb5ca71f56a3f72df5c1ccd78e39c9dd4ffa6f7607070ed5cd6098ae0a",
+    "qualified": true,
+    "result": "c41de1d58fa3c9ba25e4e04a5dc5420fcd7615b7db0b8ae28f2f8e993719c6b5"
+  },
+  "07-live-registers": {
+    "actual_check": "80ddcf8e5cb349a9502c66cd4d3d70046ae241c03f2eed4c4eb31ec484aafc51",
+    "qualified": true,
+    "result": "2bb1f3a83a5088407f962c8cac2a3b50031cf637289905f2f9acc65c658f0f6b"
+  },
+  "08-resource-observation": {
+    "actual_check": "5c93357d5fc039f3b99172adad409654a0018ce57374730d9bb5302269158b28",
+    "qualified": true,
+    "result": "169efc5688758b731ce1cfdb464cd5e7fae3ce0bffa19ad209b28c2988cda09e"
+  },
+  "09-diagnostic-chain": {
+    "actual_check": "27b729be1376ba9af9bbbd28999986867cc75926bc4a82203b10752666cfff29",
+    "qualified": true,
+    "result": "aabb04e6decbbaa2972e6eb72b2c4e24e6e806b36eb8dee4cd1cc98730e56c3c"
+  },
+  "10-loader-observations": {
+    "actual_check": "5bd118fdbdb59bb1e34b2d4de2927837fe313fd6becaf6cc0f6c0e83712f0612",
+    "qualified": true,
+    "result": "d111294d42871686157c297c4384a45c2024f541200f0e741d547f911bf7c2ce"
+  },
+  "11-rx-inheritance": {
+    "actual_check": "be50e03a8d7c6feb31c860a516d121df16afd48ffb6effa7eaf71a4ec122e9b4",
+    "qualified": true,
+    "result": "a3d5f9a0898577207633f6dc2f82ef522291479fd92ed2ab579cb8cf7da277e4"
+  },
+  "12-reset-and-scope": {
+    "actual_check": "b12080a8325e12188f5892624ae4e9684b80d8af5e152ecd4138175aad5184a5",
+    "qualified": true,
+    "result": "b8800b030c164167b4ca938ff62f3934b2d64aa6228f1556f79794e9d708b1e9"
+  }
+}

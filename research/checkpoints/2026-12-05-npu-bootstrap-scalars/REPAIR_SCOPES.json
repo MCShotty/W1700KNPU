@@ -1,0 +1,32 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/01-image-contract/actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/01-image-contract/contract.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/01-image-contract/test_actual.py"
+  ],
+  "02-stationary-source": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/02-stationary-source/actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/02-stationary-source/test_actual.py"
+  ],
+  "11-rx-inheritance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/11-rx-inheritance/actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/11-rx-inheritance/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/11-rx-inheritance/inherit.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/11-rx-inheritance/test_inherit.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-id-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "elf": {
+    "airoha_npu.elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+    "mt76-connac-lib.elf": "949ef31dff13b917d0ba08debfdbe3a6a9e5c44d1f7fa4a8340003bb0eac76ba",
+    "mt76.elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+    "mt7996e.elf": "49ee2dd4c107e54a14bb8ae77233fc6af84f67a139f588ff638f8a4d9cae39a6"
+  },
+  "functions": {
+    "airoha_npu_get": {
+      "bytes": 312,
+      "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+      "module": "airoha_npu.ko",
+      "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "pc": 302001668,
+      "sha256": "d965adf53594a0a8d13322f83a30b13d2bdc7d160c42d2bfa88b794f672e2339"
+    },
+    "airoha_npu_wlan_cmd_with_retry": {
+      "bytes": 168,
+      "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+      "module": "airoha_npu.ko",
+      "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "pc": 302004008,
+      "sha256": "f5d5cc68f5d8fb829c5f3d419eaa68d318bcc15cc3864e2f79ef86db622ecfc0"
+    },
+    "airoha_npu_wlan_init_memory": {
+      "bytes": 240,
+      "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+      "module": "airoha_npu.ko",
+      "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "pc": 302004832,
+      "sha256": "0afa183055f4372524797a4d2eee79c51842c20065e0f439b308db5ec5d94162"
+    },
+    "airoha_npu_wlan_init_session": {
+      "bytes": 608,
+      "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+      "module": "airoha_npu.ko",
+      "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+      "pc": 302005072,
+      "sha256": "e2b37fa27fe8ff4365776b14b88b0da7641fdc2659b3d80a29ad8baf6b615328"
+    },
+    "mt76_alloc_device": {
+      "bytes": 548,
+      "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+      "module": "mt76.ko",
+      "module_sha256": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "pc": 285230088,
+      "sha256": "07464e8dab06a6d981cb0557797e088ffc7848776bc4cf00b34db6764051b241"
+    },
+    "mt76_npu_init": {
+      "bytes": 568,
+      "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+      "module": "mt76.ko",
+      "module_sha256": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+      "pc": 285274372,
+      "sha256": "fd639b620dd174052d4348dadbe4b0ab3ad9868bc21765e7670b4b2f1bc999fa"
+    },
+    "mt7996_mmio_probe": {
+      "bytes": 416,
+      "elf": "49ee2dd4c107e54a14bb8ae77233fc6af84f67a139f588ff638f8a4d9cae39a6",
+      "module": "mt7996e.ko",
+      "module_sha256": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "pc": 352452432,
+      "sha256": "f47216c133a1398124ef03d93b8322f35b7387c82b3baca2c8eca59a67e10040"
+    },
+    "mt7996_pci_probe": {
+      "bytes": 2364,
+      "elf": "49ee2dd4c107e54a14bb8ae77233fc6af84f67a139f588ff638f8a4d9cae39a6",
+      "module": "mt7996e.ko",
+      "module_sha256": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+      "pc": 352322256,
+      "sha256": "1d830db3bbd619d71d23e16ac0953487466682d8ea1eb14579779247913db730"
+    }
+  },
+  "modules": {
+    "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+    "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+    "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+    "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+  },
+  "pair": "cafa11fbd1513f5bb411bd48dacf176e23d6a666716846383ef4c3a76492bdb8",
+  "physical": false,
+  "source_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105"
+}

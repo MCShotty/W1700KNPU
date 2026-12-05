@@ -1,0 +1,59 @@
+{
+  "cohorts": [
+    "selected",
+    "parent",
+    "child"
+  ],
+  "effects": "e91bc480139237371d0e6dc2c298b7f8ce809381cae930c26aa733187ca4e2e9",
+  "exercised": [
+    "parent",
+    "child"
+  ],
+  "native": {
+    "ba": {
+      "body": "f2b4e830861499d1c868891bfbd8fd9d6892903c4c465f2dde5605415a6001d6",
+      "bytes": 80,
+      "entry": 2214648846,
+      "incoming": "ae81a8228fba0b5a91942129eec0f03993ff82a8eeb097adfc4fdc010ea49b2a",
+      "operation": 7,
+      "same_word": true,
+      "store_pc": 2214648866,
+      "stored": "ae81a8228fba0b5a91942129eec0f03993ff82a8eeb097adfc4fdc010ea49b2a"
+    },
+    "pkt": {
+      "body": "a2ccc3e77f5a276fb64136b15045af507f5204312f02839ff69681b6db37f2d6",
+      "bytes": 80,
+      "entry": 2214648766,
+      "incoming": "8f784a056143fe39c950668743001b1ac86f805fe5664325bc4aa14d06ca3175",
+      "operation": 8,
+      "same_word": true,
+      "store_pc": 2214648786,
+      "stored": "8f784a056143fe39c950668743001b1ac86f805fe5664325bc4aa14d06ca3175"
+    },
+    "txcheck": {
+      "body": "274d2979a355a209dd3bb89a779c1dbf774956033ef7de27588e407d41d808e3",
+      "bytes": 34,
+      "entry": 2214650638,
+      "incoming": "225eb5b49d2541a70fa53812547a634a908181ae1cc092f89a0d7d5f9fe94f4a",
+      "operation": 32,
+      "same_word": false,
+      "store_pc": 2214650656,
+      "stored": "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+    },
+    "txpkt": {
+      "body": "3edb2362a988ca74d42d9ac041ea21871c40bd82fb65c3d6e9b1d55eb3e25161",
+      "bytes": 82,
+      "entry": 2214650556,
+      "incoming": "cc22fe3371a2edab286b2c3fe56f32c4cf51e3ca0188597c0871bac5e02e3712",
+      "operation": 23,
+      "same_word": true,
+      "store_pc": 2214650576,
+      "stored": "cc22fe3371a2edab286b2c3fe56f32c4cf51e3ca0188597c0871bac5e02e3712"
+    }
+  },
+  "pair": "cafa11fbd1513f5bb411bd48dacf176e23d6a666716846383ef4c3a76492bdb8",
+  "physical": false,
+  "physical_backing_known": false,
+  "previous_wait": "80ffce1b4be068a4a5756c13949f87811e434afe97e039d9530e7ad43e35525a",
+  "previous_wire": "05e79a0a3c56933dfc9f953e7ec05d5f755a939b7d1ffa05b028cc5ccf322b7a"
+}

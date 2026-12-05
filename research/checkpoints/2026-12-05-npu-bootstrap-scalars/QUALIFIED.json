@@ -1,0 +1,50 @@
+{
+  "01-image-contract": {
+    "skipped": 0,
+    "tests": 17
+  },
+  "02-stationary-source": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "03-volatile-scalars": {
+    "skipped": 0,
+    "tests": 8
+  },
+  "04-outer-pci": {
+    "skipped": 0,
+    "tests": 19
+  },
+  "05-platform-provenance": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "06-flag-observer": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "07-live-registers": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "08-resource-observation": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "09-diagnostic-chain": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "10-loader-observations": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "11-rx-inheritance": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "12-reset-and-scope": {
+    "skipped": 0,
+    "tests": 17
+  }
+}

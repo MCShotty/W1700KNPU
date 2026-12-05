@@ -1,0 +1,27 @@
+{
+  "candidate_elf": "efe6bc4d9548da7465bd4d3ae09599551a66abcbf15eee59c2998108149269db",
+  "independent_elf": "14dd1b003bc5a0cafe07debc87a0edce849b53e9e502efcfbf0fcb4d0571a6f4",
+  "linker": "c11e3a195c929b6affa662bb47d5487418d0bb5ed3c72bd7b288947ba0481a3f",
+  "pair": "cafa11fbd1513f5bb411bd48dacf176e23d6a666716846383ef4c3a76492bdb8",
+  "physical": false,
+  "reference_elf": "bdeb87d193426c080f2a3f3a0df257ba59547401888b59b51242b420965af80b",
+  "setters": {
+    "band0": {
+      "bytes": 26,
+      "candidate": "1f6be221b05fbf7618d23a5bc694665232ef4d1d50cb7f1bbd4189b79697faa2",
+      "different_bytes": 4,
+      "original": "bc4f97d5ded0a7dbf1964976ff2e07056dfacb87fcb4e7e10bb092cacec360e4",
+      "pc": 2214649024,
+      "replacement_bytes": 4
+    },
+    "force": {
+      "bytes": 100,
+      "candidate": "fd3ce953ef090867f19d3e78bb66f88f9b2713d03668c643e8770df37e96c099",
+      "different_bytes": 16,
+      "original": "a7a231717bb352d20633d8d9bb94f7c22282f9efa02b0bb4ee9668373da9677f",
+      "pc": 2214648526,
+      "replacement_bytes": 16
+    }
+  },
+  "source": "122606586828d06d59f3a78685e1a4f63ff5a77fc9300263b5b0590ca8782829"
+}

@@ -1,0 +1,65 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json"
+  ],
+  "02-stationary-source": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "@native/8400dace",
+    "@native/8400dcc0"
+  ],
+  "03-volatile-scalars": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "@native/8400dace",
+    "@native/8400dcc0"
+  ],
+  "04-outer-pci": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PROVIDER.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md",
+    "research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md"
+  ],
+  "05-platform-provenance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/HOST_COMPLETION.json",
+    "research/checkpoints/2026-12-03-tx6-pci-ownership/REPORT.md"
+  ],
+  "06-flag-observer": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "@native/8400dace",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/DELIVERY.json"
+  ],
+  "07-live-registers": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ABI.json",
+    "@native/8400dcc0",
+    "@native/8400dace"
+  ],
+  "08-resource-observation": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/WAIT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/WIRE.json"
+  ],
+  "09-diagnostic-chain": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "@native/8400dcc0",
+    "@native/8400dace",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ABI.json"
+  ],
+  "10-loader-observations": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/workers/10-loader-capture/actual.py"
+  ],
+  "11-rx-inheritance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PRODUCTION.json"
+  ],
+  "12-reset-and-scope": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/HOST_COMPLETION.json"
+  ]
+}

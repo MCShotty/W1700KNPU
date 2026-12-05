@@ -1,0 +1,108 @@
+{
+  "additional_requests": 0,
+  "cohorts": {
+    "child": {
+      "indirect": [
+        {
+          "link": 285274604,
+          "pc": 285274600,
+          "receiver": "published-provider",
+          "register": 1,
+          "target": 302005072,
+          "word": 3594453024
+        }
+      ],
+      "next_call": {
+        "entered": false,
+        "operation": "BIND",
+        "pc": 302005488,
+        "returned": false,
+        "symbol": "npu_linux_control_exchange",
+        "target": 302018896,
+        "word": 2483031320
+      },
+      "slot_initial": "provider-session",
+      "slot_reads": [
+        {
+          "object": "provider-session",
+          "pc": 285274592,
+          "width": 8
+        }
+      ],
+      "slot_writes": [],
+      "success_prefix": [
+        [
+          302005472,
+          704644086
+        ],
+        [
+          302005476,
+          905968000
+        ],
+        [
+          302005480,
+          2853635040
+        ],
+        [
+          302005484,
+          1384120353
+        ]
+      ]
+    },
+    "parent": {
+      "indirect": [
+        {
+          "link": 285274604,
+          "pc": 285274600,
+          "receiver": "published-provider",
+          "register": 1,
+          "target": 302005072,
+          "word": 3594453024
+        }
+      ],
+      "next_call": {
+        "entered": false,
+        "operation": "BIND",
+        "pc": 302005488,
+        "returned": false,
+        "symbol": "npu_linux_control_exchange",
+        "target": 302018896,
+        "word": 2483031320
+      },
+      "slot_initial": "provider-session",
+      "slot_reads": [
+        {
+          "object": "provider-session",
+          "pc": 285274592,
+          "width": 8
+        }
+      ],
+      "slot_writes": [],
+      "success_prefix": [
+        [
+          302005472,
+          704644086
+        ],
+        [
+          302005476,
+          905968000
+        ],
+        [
+          302005480,
+          2853635040
+        ],
+        [
+          302005484,
+          1384120353
+        ]
+      ]
+    }
+  },
+  "effects": "e91bc480139237371d0e6dc2c298b7f8ce809381cae930c26aa733187ca4e2e9",
+  "pci": "4bbd69a5bcdbc246b51e12b2192d6be81bd9aaa57e1c071ade050abc0febbcdf",
+  "physical": false,
+  "primary_returned": false,
+  "producer": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "schema": "w30-outer-boundary/v1",
+  "scope": "normal-real-PCI/success-fallthrough/stop-before-next-control-call"
+}

@@ -1,0 +1,102 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/01-image-contract/contract.py"
+  ],
+  "02-stationary-source": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/02-stationary-source/stationary.py"
+  ],
+  "03-volatile-scalars": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/03-volatile-scalars/test_hosted.py"
+  ],
+  "10-loader-observations": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOADER.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/10-loader-observations/loader.py"
+  ],
+  "11-rx-inheritance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PRODUCTION.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/11-rx-inheritance/inherit.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json"
+  ],
+  "04-outer-pci": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/04-outer-pci/outer.py"
+  ],
+  "05-platform-provenance": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/05-platform-provenance/provenance.py"
+  ],
+  "06-flag-observer": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCALAR_CASES.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/06-flag-observer/access.py"
+  ],
+  "07-live-registers": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/07-live-registers/registers.py"
+  ],
+  "08-resource-observation": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/08-resource-observation/effects.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/ABI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/WAIT.json"
+  ],
+  "09-diagnostic-chain": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCALAR_CASES.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/09-diagnostic-chain/diagnostics.py"
+  ],
+  "12-reset-and-scope": [
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCOPE.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/12-reset-and-scope/reset.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/HOST_COMPLETION.json"
+  ]
+}

@@ -2,6 +2,8 @@
 
 ## Selected OpenWrt And TX7
 
+Use [W30](research/checkpoints/2026-12-05-npu-bootstrap-scalars/REPORT.md) for the current paired PCI caller and two scalar setters. Distinguish the companion probe return from the still-active primary, the genuine platform lookup from modeled kernel services, and the preinstalled provider slot from runtime registration. The next BIND call was prepared but not executed. Only a separate CPU-only program exercised the flag's true case; the genuine host sent zero.
+
 For normal bootstrap delivery start at [W29](research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md). Its joined AArch64 provider and RV32 guest stop at the real inner initialization return; its separate full reset uses a fixed producer. Binding-table entries were present before reset, not freshly registered. Keep the guest reply store, mailbox return, and later bus return to Linux distinct. Native TXcheck setter input and its published resident value are not the same word. Do not infer physical backing or retirement.
 
 For cold pool setup and hart 3/5 dispatch, use [W28](research/checkpoints/2026-12-05-npu-pool-setup/REPORT.md). The separately callable descriptor initializer and the inline descriptor stores are distinct. Keep the original compressed getters and true wait links. Two arrivals at an inner helper and one inner link visit do not establish two completed calls, an outer return, hardware admission, or device completion.

@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Paired PCI Caller And Scalar Setters
+
+The [W30 checked pair](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/REPORT.md) reconstructs the complete unsupported-band and Boolean setters and compiles five scalar operations from C. The [paired PCI run](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json) observed the primary constructing the radio object, the genuine mt76/platform/provider call chain and six completed guest callbacks. Only the companion PCI probe returned. The indirect provider slot was preinstalled; the subsequent [BIND call site](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json) was reached but not executed.
+
+The [scalar observations](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json) distinguish one write and three reads, and a diagnostic tail transfer from a returning diagnostic. Boot sent zero; [isolated CPU programs](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/SCALAR_CASES.json) covered both Boolean values. The four resource setters and shipping selection are unchanged, both RX fences survive the loader, and physical lifecycle qualification remains open.
+
 ## 2026-12-05 - Joined Bootstrap Delivery
 
 The [W29 checked pair](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md) has six complete stationary wrapper sources, two compiled local value readers and no native setter changes. A real AArch64 provider call delivered six requests to one reset-started RV32 instance per image. [All 30 full-register comparisons](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/ABI.json) matched W28. The six table slots existed at initial publication; no new registration was observed.

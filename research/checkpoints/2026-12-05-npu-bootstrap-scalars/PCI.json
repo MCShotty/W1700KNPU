@@ -1,0 +1,1014 @@
+{
+  "cohorts": {
+    "child": {
+      "calls": [
+        {
+          "call_pc": 352322772,
+          "caller": "mt7996_pci_probe",
+          "entry": 352452432,
+          "kind": "BL",
+          "link": 352322776,
+          "target_matches": true,
+          "to": "mt7996_mmio_probe",
+          "word": 2483060383
+        },
+        {
+          "call_pc": 352452484,
+          "caller": "mt7996_mmio_probe",
+          "entry": 285230088,
+          "kind": "BL",
+          "link": 352452488,
+          "target_matches": true,
+          "to": "mt76_alloc_device",
+          "word": 2533331233
+        },
+        {
+          "call_pc": 352323688,
+          "caller": "mt7996_pci_probe",
+          "entry": 285274372,
+          "kind": "BL",
+          "link": 352323692,
+          "target_matches": true,
+          "to": "mt76_npu_init",
+          "word": 2533374503
+        },
+        {
+          "call_pc": 285274556,
+          "caller": "mt76_npu_init",
+          "entry": 302001668,
+          "kind": "BL",
+          "link": 285274560,
+          "target_matches": true,
+          "to": "airoha_npu_get",
+          "word": 2487209746
+        },
+        {
+          "call_pc": 285274600,
+          "caller": "mt76_npu_init",
+          "entry": 302005072,
+          "kind": "BLR",
+          "link": 285274604,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_init_session",
+          "word": 3594453024
+        },
+        {
+          "call_pc": 302005468,
+          "caller": "airoha_npu_wlan_init_session",
+          "entry": 302004832,
+          "kind": "BL",
+          "link": 302005472,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_init_memory",
+          "word": 2550136673
+        },
+        {
+          "call_pc": 302004904,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004908,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136608
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004984,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004988,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136588
+        }
+      ],
+      "commands": [
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004908,
+          "replied": true,
+          "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "result": 0,
+          "resume": 302004908,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004988,
+          "replied": true,
+          "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "result": 0,
+          "resume": 302004988,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        }
+      ],
+      "companion_returned": true,
+      "discovery": [
+        {
+          "reply": "66d3cd20b55f17e3c7a1cc931052a1a6ed67dede7ce868cc536cc16c225772f2",
+          "request": "3c17e601d6aac74cf44130d7d02ab32be78253773982ed9c122d7717f4fdd259",
+          "serial": 1
+        }
+      ],
+      "endpoint_entered": false,
+      "events": [
+        [
+          "enter",
+          "mt7996_pci_probe",
+          "companion"
+        ],
+        [
+          "enter",
+          "mt7996_pci_probe",
+          "primary"
+        ],
+        [
+          "enter",
+          "mt7996_mmio_probe"
+        ],
+        [
+          "enter",
+          "mt76_alloc_device"
+        ],
+        [
+          "enter",
+          "mt76_npu_init"
+        ],
+        [
+          "enter",
+          "airoha_npu_get"
+        ],
+        [
+          "lookup-ret",
+          "airoha_npu_get"
+        ],
+        [
+          "lookup-resume",
+          "mt76_npu_init"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_init_session"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_init_memory"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "inner-resume",
+          "airoha_npu_wlan_init_session"
+        ]
+      ],
+      "frames": [
+        {
+          "api": 18,
+          "bytes": 12,
+          "flags": 7,
+          "header": 17,
+          "host_service_link": 301992108,
+          "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "serial": 2
+        },
+        {
+          "api": 32,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "serial": 3
+        },
+        {
+          "api": 8,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "serial": 4
+        },
+        {
+          "api": 23,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "serial": 5
+        },
+        {
+          "api": 7,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "serial": 6
+        },
+        {
+          "api": 12,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "serial": 7
+        }
+      ],
+      "functions": {
+        "airoha_npu_get": {
+          "bytes": 312,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302001668,
+          "sha256": "d965adf53594a0a8d13322f83a30b13d2bdc7d160c42d2bfa88b794f672e2339"
+        },
+        "airoha_npu_wlan_cmd_with_retry": {
+          "bytes": 168,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302004008,
+          "sha256": "f5d5cc68f5d8fb829c5f3d419eaa68d318bcc15cc3864e2f79ef86db622ecfc0"
+        },
+        "airoha_npu_wlan_init_memory": {
+          "bytes": 240,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302004832,
+          "sha256": "0afa183055f4372524797a4d2eee79c51842c20065e0f439b308db5ec5d94162"
+        },
+        "airoha_npu_wlan_init_session": {
+          "bytes": 608,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302005072,
+          "sha256": "e2b37fa27fe8ff4365776b14b88b0da7641fdc2659b3d80a29ad8baf6b615328"
+        },
+        "mt76_alloc_device": {
+          "bytes": 548,
+          "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+          "module": "mt76.ko",
+          "module_sha256": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+          "pc": 285230088,
+          "sha256": "07464e8dab06a6d981cb0557797e088ffc7848776bc4cf00b34db6764051b241"
+        },
+        "mt76_npu_init": {
+          "bytes": 568,
+          "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+          "module": "mt76.ko",
+          "module_sha256": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+          "pc": 285274372,
+          "sha256": "fd639b620dd174052d4348dadbe4b0ab3ad9868bc21765e7670b4b2f1bc999fa"
+        },
+        "mt7996_mmio_probe": {
+          "bytes": 416,
+          "elf": "49ee2dd4c107e54a14bb8ae77233fc6af84f67a139f588ff638f8a4d9cae39a6",
+          "module": "mt7996e.ko",
+          "module_sha256": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+          "pc": 352452432,
+          "sha256": "f47216c133a1398124ef03d93b8322f35b7387c82b3baca2c8eca59a67e10040"
+        },
+        "mt7996_pci_probe": {
+          "bytes": 2364,
+          "elf": "49ee2dd4c107e54a14bb8ae77233fc6af84f67a139f588ff638f8a4d9cae39a6",
+          "module": "mt7996e.ko",
+          "module_sha256": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+          "pc": 352322256,
+          "sha256": "1d830db3bbd619d71d23e16ac0953487466682d8ea1eb14579779247913db730"
+        }
+      },
+      "inner_return": {
+        "link": 302005472,
+        "pc": 302005004,
+        "result": 0
+      },
+      "lookup_return": {
+        "link": 285274560,
+        "object": "published-provider",
+        "pc": 302001824
+      },
+      "module_pins": {
+        "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+        "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+        "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+        "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+      },
+      "physical": false,
+      "platform_field": [
+        {
+          "object": "published-provider",
+          "owner": "airoha_npu_get",
+          "pc": 302001776,
+          "width": 8
+        }
+      ],
+      "primary_returned": false,
+      "radio_object_writes": [
+        {
+          "identity": "primary-device",
+          "owner": "mt76_alloc_device",
+          "pc": 285230200,
+          "width": 8
+        },
+        {
+          "identity": "primary-device",
+          "owner": "mt76_alloc_device",
+          "pc": 285230204,
+          "width": 8
+        }
+      ],
+      "services": [
+        {
+          "link": 302001720,
+          "result": "success",
+          "returned": true,
+          "service": "__of_parse_phandle_with_args"
+        },
+        {
+          "link": 302001740,
+          "result": "object",
+          "returned": true,
+          "service": "of_find_device_by_node"
+        },
+        {
+          "link": 302001800,
+          "result": "object",
+          "returned": true,
+          "service": "device_link_add"
+        }
+      ],
+      "trace": [
+        "mt7996_pci_probe",
+        "mt7996_pci_probe",
+        "mt7996_mmio_probe",
+        "mt76_alloc_device",
+        "mt76_npu_init",
+        "airoha_npu_get",
+        "airoha_npu_wlan_init_session",
+        "airoha_npu_wlan_init_memory",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry"
+      ],
+      "zero_radio_before_pci": true
+    },
+    "parent": {
+      "calls": [
+        {
+          "call_pc": 352322772,
+          "caller": "mt7996_pci_probe",
+          "entry": 352452432,
+          "kind": "BL",
+          "link": 352322776,
+          "target_matches": true,
+          "to": "mt7996_mmio_probe",
+          "word": 2483060383
+        },
+        {
+          "call_pc": 352452484,
+          "caller": "mt7996_mmio_probe",
+          "entry": 285230088,
+          "kind": "BL",
+          "link": 352452488,
+          "target_matches": true,
+          "to": "mt76_alloc_device",
+          "word": 2533331233
+        },
+        {
+          "call_pc": 352323688,
+          "caller": "mt7996_pci_probe",
+          "entry": 285274372,
+          "kind": "BL",
+          "link": 352323692,
+          "target_matches": true,
+          "to": "mt76_npu_init",
+          "word": 2533374503
+        },
+        {
+          "call_pc": 285274556,
+          "caller": "mt76_npu_init",
+          "entry": 302001668,
+          "kind": "BL",
+          "link": 285274560,
+          "target_matches": true,
+          "to": "airoha_npu_get",
+          "word": 2487209746
+        },
+        {
+          "call_pc": 285274600,
+          "caller": "mt76_npu_init",
+          "entry": 302005072,
+          "kind": "BLR",
+          "link": 285274604,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_init_session",
+          "word": 3594453024
+        },
+        {
+          "call_pc": 302005468,
+          "caller": "airoha_npu_wlan_init_session",
+          "entry": 302004832,
+          "kind": "BL",
+          "link": 302005472,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_init_memory",
+          "word": 2550136673
+        },
+        {
+          "call_pc": 302004904,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004908,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136608
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004952,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004956,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136596
+        },
+        {
+          "call_pc": 302004984,
+          "caller": "airoha_npu_wlan_init_memory",
+          "entry": 302004008,
+          "kind": "BL",
+          "link": 302004988,
+          "target_matches": true,
+          "to": "airoha_npu_wlan_cmd_with_retry",
+          "word": 2550136588
+        }
+      ],
+      "commands": [
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004908,
+          "replied": true,
+          "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "result": 0,
+          "resume": 302004908,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004956,
+          "replied": true,
+          "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "result": 0,
+          "resume": 302004956,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        },
+        {
+          "delays": 10,
+          "entry": 302004008,
+          "link": 302004988,
+          "replied": true,
+          "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "result": 0,
+          "resume": 302004988,
+          "ret": 302004172,
+          "source_reads": 0,
+          "sp": 1096871296,
+          "status": [
+            7
+          ]
+        }
+      ],
+      "companion_returned": true,
+      "discovery": [
+        {
+          "reply": "66d3cd20b55f17e3c7a1cc931052a1a6ed67dede7ce868cc536cc16c225772f2",
+          "request": "3c17e601d6aac74cf44130d7d02ab32be78253773982ed9c122d7717f4fdd259",
+          "serial": 1
+        }
+      ],
+      "endpoint_entered": false,
+      "events": [
+        [
+          "enter",
+          "mt7996_pci_probe",
+          "companion"
+        ],
+        [
+          "enter",
+          "mt7996_pci_probe",
+          "primary"
+        ],
+        [
+          "enter",
+          "mt7996_mmio_probe"
+        ],
+        [
+          "enter",
+          "mt76_alloc_device"
+        ],
+        [
+          "enter",
+          "mt76_npu_init"
+        ],
+        [
+          "enter",
+          "airoha_npu_get"
+        ],
+        [
+          "lookup-ret",
+          "airoha_npu_get"
+        ],
+        [
+          "lookup-resume",
+          "mt76_npu_init"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_init_session"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_init_memory"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "enter",
+          "airoha_npu_wlan_cmd_with_retry"
+        ],
+        [
+          "inner-resume",
+          "airoha_npu_wlan_init_session"
+        ]
+      ],
+      "frames": [
+        {
+          "api": 18,
+          "bytes": 12,
+          "flags": 7,
+          "header": 17,
+          "host_service_link": 301992108,
+          "reply": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "request": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+          "serial": 2
+        },
+        {
+          "api": 32,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "request": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+          "serial": 3
+        },
+        {
+          "api": 8,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "request": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+          "serial": 4
+        },
+        {
+          "api": 23,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "request": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+          "serial": 5
+        },
+        {
+          "api": 7,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "request": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+          "serial": 6
+        },
+        {
+          "api": 12,
+          "bytes": 12,
+          "flags": 7,
+          "header": 16,
+          "host_service_link": 301992108,
+          "reply": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "request": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+          "serial": 7
+        }
+      ],
+      "functions": {
+        "airoha_npu_get": {
+          "bytes": 312,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302001668,
+          "sha256": "d965adf53594a0a8d13322f83a30b13d2bdc7d160c42d2bfa88b794f672e2339"
+        },
+        "airoha_npu_wlan_cmd_with_retry": {
+          "bytes": 168,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302004008,
+          "sha256": "f5d5cc68f5d8fb829c5f3d419eaa68d318bcc15cc3864e2f79ef86db622ecfc0"
+        },
+        "airoha_npu_wlan_init_memory": {
+          "bytes": 240,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302004832,
+          "sha256": "0afa183055f4372524797a4d2eee79c51842c20065e0f439b308db5ec5d94162"
+        },
+        "airoha_npu_wlan_init_session": {
+          "bytes": 608,
+          "elf": "c685325d9ea1eb74803b14f479c36c3176e7553c3361077842f6a87af80a367a",
+          "module": "airoha_npu.ko",
+          "module_sha256": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+          "pc": 302005072,
+          "sha256": "e2b37fa27fe8ff4365776b14b88b0da7641fdc2659b3d80a29ad8baf6b615328"
+        },
+        "mt76_alloc_device": {
+          "bytes": 548,
+          "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+          "module": "mt76.ko",
+          "module_sha256": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+          "pc": 285230088,
+          "sha256": "07464e8dab06a6d981cb0557797e088ffc7848776bc4cf00b34db6764051b241"
+        },
+        "mt76_npu_init": {
+          "bytes": 568,
+          "elf": "76831816a851f9d75c77025572343e10b1c2b90f364ce1e6b3741ffed7da8b56",
+          "module": "mt76.ko",
+          "module_sha256": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+          "pc": 285274372,
+          "sha256": "fd639b620dd174052d4348dadbe4b0ab3ad9868bc21765e7670b4b2f1bc999fa"
+        },
+        "mt7996_mmio_probe": {
+          "bytes": 416,
+          "elf": "49ee2dd4c107e54a14bb8ae77233fc6af84f67a139f588ff638f8a4d9cae39a6",
+          "module": "mt7996e.ko",
+          "module_sha256": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+          "pc": 352452432,
+          "sha256": "f47216c133a1398124ef03d93b8322f35b7387c82b3baca2c8eca59a67e10040"
+        },
+        "mt7996_pci_probe": {
+          "bytes": 2364,
+          "elf": "49ee2dd4c107e54a14bb8ae77233fc6af84f67a139f588ff638f8a4d9cae39a6",
+          "module": "mt7996e.ko",
+          "module_sha256": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d",
+          "pc": 352322256,
+          "sha256": "1d830db3bbd619d71d23e16ac0953487466682d8ea1eb14579779247913db730"
+        }
+      },
+      "inner_return": {
+        "link": 302005472,
+        "pc": 302005004,
+        "result": 0
+      },
+      "lookup_return": {
+        "link": 285274560,
+        "object": "published-provider",
+        "pc": 302001824
+      },
+      "module_pins": {
+        "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+        "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+        "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+        "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+      },
+      "physical": false,
+      "platform_field": [
+        {
+          "object": "published-provider",
+          "owner": "airoha_npu_get",
+          "pc": 302001776,
+          "width": 8
+        }
+      ],
+      "primary_returned": false,
+      "radio_object_writes": [
+        {
+          "identity": "primary-device",
+          "owner": "mt76_alloc_device",
+          "pc": 285230200,
+          "width": 8
+        },
+        {
+          "identity": "primary-device",
+          "owner": "mt76_alloc_device",
+          "pc": 285230204,
+          "width": 8
+        }
+      ],
+      "services": [
+        {
+          "link": 302001720,
+          "result": "success",
+          "returned": true,
+          "service": "__of_parse_phandle_with_args"
+        },
+        {
+          "link": 302001740,
+          "result": "object",
+          "returned": true,
+          "service": "of_find_device_by_node"
+        },
+        {
+          "link": 302001800,
+          "result": "object",
+          "returned": true,
+          "service": "device_link_add"
+        }
+      ],
+      "trace": [
+        "mt7996_pci_probe",
+        "mt7996_pci_probe",
+        "mt7996_mmio_probe",
+        "mt76_alloc_device",
+        "mt76_npu_init",
+        "airoha_npu_get",
+        "airoha_npu_wlan_init_session",
+        "airoha_npu_wlan_init_memory",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry",
+        "airoha_npu_wlan_cmd_with_retry"
+      ],
+      "zero_radio_before_pci": true
+    }
+  },
+  "guest_previous": "631c418038164c6c7c827d1caa0baace0ec9e25ab2f8045aad653adb15993961",
+  "pair": "cafa11fbd1513f5bb411bd48dacf176e23d6a666716846383ef4c3a76492bdb8",
+  "physical": false,
+  "previous": "077128e0c761dd2cf1fe85fc7839b181ec3047ea69a18b5b0fe56e03bf6c9eca",
+  "schema": "w30-pci/v1",
+  "scope": "checked-W29-W30/paired-PCI-to-real-init-memory-return/six-normal-SET"
+}

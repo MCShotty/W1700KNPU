@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After Paired PCI And Scalar Setters
+
+[W30](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/REPORT.md) closes the current PCI-to-provider caller question and the first scalar source port. The companion probe returned, the primary constructed its radio object, and the real mt76/platform/provider chain issued the six normal requests. The four resource setters were left native and observed, not reconstructed in C.
+
+1. Recover the ordinary CPU-side users and lifetime boundaries of the four stored resource declarations, using the [fixed matched observations](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json). Do not infer a physical buffer or a device-owned return from equal software words.
+2. Carry the supported session lifecycle beyond the [observed pre-call boundary](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json) only with evidence of the intended owner, generation and genuine normal transitions. Reaching a BIND call site is not executing it; neither the public session nor primary PCI probe returned in W30.
+3. Natural admission, hardware IRQ and engine retirement, device-owned buffers, a deployable FIT, physical board boot and bidirectional real-client qualification remain separate. The production lock, recovery assets and pending ownership remain unchanged.
+
 ## After Joined Bootstrap Delivery
 
 [W29](../research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md) closes the W28 question about the six setup messages. The real compiled Linux provider generated them and returned success after the selected guest callbacks. All six public wrappers now have reconstructed sources; their original resource setters remain native. Only the already validated local value reads have moved to C.
