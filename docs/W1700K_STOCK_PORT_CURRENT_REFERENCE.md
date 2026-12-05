@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Cold Pool Builder And Secondary Reset
+
+The [W26 checked firmware pair](../research/checkpoints/2026-12-05-npu-pool-init/REPORT.md) executes reconstructed C during ordinary emulated cold reset. W25 and W26 matched on 73,743 ordered stores and all registers at each loop rejoin. The [regular limit](../research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json) was 28,672 and was read 2,048 times per image; 16,384 belongs to the separately initialized secondary pool, not the regular boot extent. The L2 startup ring is distinct again.
+
+The [six fresh public resets](../research/checkpoints/2026-12-05-npu-pool-init/RESET.json) and [six CPU handoffs](../research/checkpoints/2026-12-05-npu-pool-init/HANDOFF.json) did not use device-owned state. The [checked loader](../research/checkpoints/2026-12-05-npu-pool-init/LOADER_OBS.json) admitted three matched inputs and rejected five invalid pairs before copy or I/O. The secondary reset was not called in either cold run. All eight harts remained parked; production TX7, physical boot and real-client status are unchanged.
+
 ## 2026-12-05 - CPU-Owned RX ID Return
 
 The [W25 checked pair](../research/checkpoints/2026-12-05-npu-id-return/REPORT.md) integrates 78 bytes of C return bookkeeping with the actual native acquire and release. Its source-assembled original public routine matches all 128 native bytes. The candidate changes one four-byte word in that routine. W24/W25 agreed on 24 ordinary public puts, eight full-size boundary tests, 26 pre-retirement observations, and 476 serialized put/pop transactions per image. The newly returned ID is held back by one resident slot.

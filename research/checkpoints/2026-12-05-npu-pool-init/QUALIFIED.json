@@ -1,0 +1,50 @@
+{
+  "01-image-contract": {
+    "skipped": 0,
+    "tests": 31
+  },
+  "02-reinit-source": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "03-boot-source": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "04-pool-families": {
+    "skipped": 0,
+    "tests": 28
+  },
+  "05-init-oracle": {
+    "skipped": 0,
+    "tests": 17
+  },
+  "06-acquire-order": {
+    "skipped": 0,
+    "tests": 18
+  },
+  "07-reset-oracle": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "08-incoming-edges": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "09-boot-observer": {
+    "skipped": 0,
+    "tests": 17
+  },
+  "10-loader-replay": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "11-regular-extent": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "12-lifecycle-handoff": {
+    "skipped": 0,
+    "tests": 28
+  }
+}

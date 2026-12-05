@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After Pool Initialization
+
+The [W26 checked pair](../research/checkpoints/2026-12-05-npu-pool-init/REPORT.md) closes the ordinary cold builder and the separate, fresh secondary reset. It corrects W25's regular-pool extent attribution. The held ID and cursor tests are CPU-only; they do not establish an external buffer lifecycle.
+
+1. Identify the selected secondary pop's supported public caller and the software contract it actually reaches. Both selected-image redirects predate W26; preserve them and keep historical-listing inferences separate from observed normal execution.
+2. Establish the higher-level owner and generation of a genuinely device-originated return from supported observations. The cold regular allocator reads the configured limit; that does not mean cold boot calls the public regular put or the secondary reset.
+3. Natural admission, hardware IRQ and engine retirement, a deployable FIT, physical boot and bidirectional real-client traffic still need independent evidence. Leave production and pending device ownership unchanged.
+
 ## After The CPU ID Return
 
 The [normal CPU-owned ID return](../research/checkpoints/2026-12-05-npu-id-return/REPORT.md) is now in the checked experimental pair. Its 78-byte C critical path ran with the native synchronization helpers, while the original public function was separately reconstructed byte-for-byte.

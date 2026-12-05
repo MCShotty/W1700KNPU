@@ -1,0 +1,132 @@
+{
+  "checks": {
+    "01-image-contract": {
+      "measured": {
+        "c_body_bytes": 58,
+        "changed": 670,
+        "elf_extents_including_hooks": 10,
+        "hook_bytes": 16,
+        "route_bytes": 644
+      },
+      "report_sha256": "41513bf623b916c606aee184400304053eedb397701cc1370298fb843c840cc3"
+    },
+    "02-reinit-source": {
+      "measured": {
+        "bytes": 90,
+        "instructions": 27,
+        "transfers": 4
+      },
+      "report_sha256": "334f16247bc39807af9ae96c0da4fc62840e48ddf5bb8c4e929552b20ea35602"
+    },
+    "03-boot-source": {
+      "measured": {
+        "bytes": 212,
+        "instructions": 69,
+        "transfers": 10
+      },
+      "report_sha256": "00d080170c1956a4c86540206138ae6cfd9b91c5cc53225ffa987adb7523d56a"
+    },
+    "04-pool-families": {
+      "measured": {
+        "checked_images": [
+          "child",
+          "parent",
+          "selected"
+        ],
+        "families": 3,
+        "selected_secondary_pop": "redirected"
+      },
+      "report_sha256": "97a8dd17c7571851f83a06b44f7d7b2a4c4dea37decc4718c6b8362bb78fb9a4"
+    },
+    "05-init-oracle": {
+      "measured": {
+        "fill_stores": 73728,
+        "fixed_stores": 15,
+        "observed_builder_writes": 73743,
+        "wait_entries": 1
+      },
+      "report_sha256": "d81a2b241288cbbdd30051e7a61ff1e0dcbdee10ce1a97a01b07473870092e6c"
+    },
+    "06-acquire-order": {
+      "measured": {
+        "modeled_callees": [],
+        "paired_boundaries": 10,
+        "resumed_prefixes": false
+      },
+      "report_sha256": "fac51020069544b2f18fb2e78827f16dacd3982d37cbd02aa6e11104958b9460"
+    },
+    "07-reset-oracle": {
+      "measured": {
+        "full_guards_unchanged": true,
+        "hart": 0,
+        "placements": [
+          "normal",
+          "swapped"
+        ],
+        "prior_halfwords_verified_per_case": 16384,
+        "regular_halfwords_unchanged_per_case": 28672
+      },
+      "report_sha256": "d1f7eb952c0fd60d5f0165f919c192bf35d72616f6041acb9faebfd79ddf5b14"
+    },
+    "08-incoming-edges": {
+      "measured": {
+        "all_callers_known": false,
+        "fresh_execution": false,
+        "hooks": 4,
+        "standalone_cases": 6
+      },
+      "report_sha256": "e299d665044dd58bd4ffb643d586d976d312bd4b357bd389edb37fc1664f75e6"
+    },
+    "09-boot-observer": {
+      "measured": {
+        "cold_reinit": {
+          "w25": 0,
+          "w26": 0
+        },
+        "separate_reset": "unobserved",
+        "sequence": "matched"
+      },
+      "report_sha256": "6eaf30b752dd718575e10cd74d9e192921cb6c5fb402489869627e5bd3b0b089"
+    },
+    "10-loader-replay": {
+      "measured": {
+        "accepted": 3,
+        "corruption": "snapshot-verified",
+        "digest_photos_only": 0,
+        "refused": 5,
+        "row_json_checked": 8,
+        "snapshots_checked": 48
+      },
+      "report_sha256": "b3ee984a0ffd71215bd6a5cc8e7706bebb770ea4cceceb755b4e2adc06b1cb66"
+    },
+    "11-regular-extent": {
+      "measured": {
+        "boot_fields": [
+          "expanded_sequence_checked",
+          "fill_halfwords"
+        ],
+        "physical": false,
+        "regular_boundaries": [
+          "last",
+          "penultimate"
+        ]
+      },
+      "report_sha256": "af3a7ee7423a525ccec55a074f25a25ddf9c63091851bcc782b3742b5c24201b"
+    },
+    "12-lifecycle-handoff": {
+      "measured": {
+        "cold_to_fixture": {
+          "composed": false,
+          "same_owner": false,
+          "status": "independent"
+        },
+        "external_drain": "not_assessed",
+        "handoffs": 6
+      },
+      "report_sha256": "03a0db387918f7f980136bce8b17f4bf688ed3f2971fc4ae2caa8cbf561ec832"
+    }
+  },
+  "pair": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "physical": false,
+  "workers": "e732a2189b8567b8a0d3e96d5c674e5e72ae1195ff9aa316fbc3f3f077260a0c"
+}

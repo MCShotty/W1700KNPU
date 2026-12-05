@@ -1,0 +1,21 @@
+{
+  "manifest": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+  "hooks": [
+    {
+      "site": 2214612352,
+      "symbol": "npu_emulation_packet_entry",
+      "before": "411117d58fba",
+      "after": "6fb057550100",
+      "target": 2215119572,
+      "rd": 0
+    },
+    {
+      "site": 2214612370,
+      "symbol": "npu_emulation_desc10_packet_guard",
+      "before": "97d68fba",
+      "after": "6f10ed49",
+      "target": 2215469616,
+      "rd": 0
+    }
+  ]
+}

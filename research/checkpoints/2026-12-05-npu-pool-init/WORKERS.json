@@ -1,0 +1,541 @@
+{
+  "confirmed_responses": 222,
+  "effort": "max",
+  "model": "gpt-6.2-sol",
+  "route": "https://api.openai.com/v1/responses",
+  "workers": {
+    "01-image-contract": {
+      "files": {
+        "README.md": "039e0e30801c4640f2de1fe5351cc2efbd57c16fa2329e2101997661fe042aba",
+        "actual_image.py": "2ee3a1a65b8bca8013950c55d9e826f50c1618e39b6670f3acf39ff37cc2d817",
+        "routes.S": "b408ab4ebe30aa706c23c36151c15666365eafa5e26501e2226761293ce3515c",
+        "test_actual_image.py": "f89c181eec4306e22aff74e6daec8ec0b8a1fe960f966772a1f4d01b60ab1768",
+        "test_w26_contract.py": "b90c47c89ab61c7a64ae809dab94d4c6f5b1e2a3423baa8160a9ea45de4aa794",
+        "w26.ld": "dcf9810d282c4dc4b94f23c62c69d3fe251a68b4bfe15673af41f5778aa343a0",
+        "w26_adapters.S": "cbb34dc6c613772ccf8ef70e02aec39bac4c373a2761b798a10bc2fa4a1d1d57",
+        "w26_contract.py": "68c3eaf83178168b21bcae304eaff8da4217128d238df32a0ca890fd181ddf5d",
+        "w26_loops.c": "2f17f9d371971d710b148ed998c85d1802a8467e1eb24d94e8b0ae3bfa3a779a"
+      },
+      "integrated": {
+        "README.md": "039e0e30801c4640f2de1fe5351cc2efbd57c16fa2329e2101997661fe042aba",
+        "actual_image.py": "2ee3a1a65b8bca8013950c55d9e826f50c1618e39b6670f3acf39ff37cc2d817",
+        "routes.S": "b408ab4ebe30aa706c23c36151c15666365eafa5e26501e2226761293ce3515c",
+        "test_actual_image.py": "f89c181eec4306e22aff74e6daec8ec0b8a1fe960f966772a1f4d01b60ab1768",
+        "test_w26_contract.py": "b90c47c89ab61c7a64ae809dab94d4c6f5b1e2a3423baa8160a9ea45de4aa794",
+        "w26.ld": "dcf9810d282c4dc4b94f23c62c69d3fe251a68b4bfe15673af41f5778aa343a0",
+        "w26_adapters.S": "cbb34dc6c613772ccf8ef70e02aec39bac4c373a2761b798a10bc2fa4a1d1d57",
+        "w26_contract.py": "68c3eaf83178168b21bcae304eaff8da4217128d238df32a0ca890fd181ddf5d",
+        "w26_loops.c": "2f17f9d371971d710b148ed998c85d1802a8467e1eb24d94e8b0ae3bfa3a779a"
+      },
+      "runs": [
+        {
+          "completed": 8,
+          "digest": "a934e9bd66e19d606492e38a680d307d4b2b83a4bd72f0beb5731af74c5cb73a",
+          "files": {
+            "README.md": "90993a39911563d5166c33bbd27c246ffece436552b6269c26d4e9050bf06ff8",
+            "test_w26_contract.py": "a9353bd990ba3c07ff3697979faa9b7aa87416644d06d8db9452e4c81d6b7484",
+            "w26.ld": "dcf9810d282c4dc4b94f23c62c69d3fe251a68b4bfe15673af41f5778aa343a0",
+            "w26_adapters.S": "cbb34dc6c613772ccf8ef70e02aec39bac4c373a2761b798a10bc2fa4a1d1d57",
+            "w26_contract.py": "e54497234f3be8722742430009c4048c0f3f94bed6a64e0c0e97cd4496458634",
+            "w26_loops.c": "2f17f9d371971d710b148ed998c85d1802a8467e1eb24d94e8b0ae3bfa3a779a"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 23,
+          "digest": "488a7ebc7af31b868bca6cfb46a89936bd5509176c6be6a8b947b7eb268cf513",
+          "files": {
+            "README.md": "039e0e30801c4640f2de1fe5351cc2efbd57c16fa2329e2101997661fe042aba",
+            "actual_image.py": "2ee3a1a65b8bca8013950c55d9e826f50c1618e39b6670f3acf39ff37cc2d817",
+            "routes.S": "b408ab4ebe30aa706c23c36151c15666365eafa5e26501e2226761293ce3515c",
+            "test_actual_image.py": "f89c181eec4306e22aff74e6daec8ec0b8a1fe960f966772a1f4d01b60ab1768",
+            "test_w26_contract.py": "b90c47c89ab61c7a64ae809dab94d4c6f5b1e2a3423baa8160a9ea45de4aa794",
+            "w26.ld": "dcf9810d282c4dc4b94f23c62c69d3fe251a68b4bfe15673af41f5778aa343a0",
+            "w26_adapters.S": "cbb34dc6c613772ccf8ef70e02aec39bac4c373a2761b798a10bc2fa4a1d1d57",
+            "w26_contract.py": "68c3eaf83178168b21bcae304eaff8da4217128d238df32a0ca890fd181ddf5d",
+            "w26_loops.c": "2f17f9d371971d710b148ed998c85d1802a8467e1eb24d94e8b0ae3bfa3a779a"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "02-reinit-source": {
+      "files": {
+        "README.md": "822f045a3b6e2db2cca9a7815b089b4ab9a228b08103083ed77caae8a65eff64",
+        "reinit_reference.S": "b94081b89299e89fcffe3e2896ddc1ae66111c34e18200565755942fcbaefc79",
+        "test_w26_reinit.py": "4958dade093587155f59ae3a22f515ca0a90bd8cbd9aac5705d89536ed932cc6",
+        "w26_reinit.py": "62ba9dc86b292f7ddbf4e26dadf9d70be8860b14470164d3bf6af54437a19c90"
+      },
+      "integrated": {
+        "README.md": "822f045a3b6e2db2cca9a7815b089b4ab9a228b08103083ed77caae8a65eff64",
+        "reinit_reference.S": "b94081b89299e89fcffe3e2896ddc1ae66111c34e18200565755942fcbaefc79",
+        "test_w26_reinit.py": "4958dade093587155f59ae3a22f515ca0a90bd8cbd9aac5705d89536ed932cc6",
+        "w26_reinit.py": "62ba9dc86b292f7ddbf4e26dadf9d70be8860b14470164d3bf6af54437a19c90"
+      },
+      "runs": [
+        {
+          "completed": 6,
+          "digest": "9ea07767410caed1c7bb747e4b32cb81e80ac7910e680b5a3fa1104685e44786",
+          "files": {
+            "README.md": "822f045a3b6e2db2cca9a7815b089b4ab9a228b08103083ed77caae8a65eff64",
+            "reinit_reference.S": "b94081b89299e89fcffe3e2896ddc1ae66111c34e18200565755942fcbaefc79",
+            "test_w26_reinit.py": "4958dade093587155f59ae3a22f515ca0a90bd8cbd9aac5705d89536ed932cc6",
+            "w26_reinit.py": "62ba9dc86b292f7ddbf4e26dadf9d70be8860b14470164d3bf6af54437a19c90"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "03-boot-source": {
+      "files": {
+        "README.md": "4af6f4b59fb21da3ba4055e8e799ac27fb29a0decbc9d1808cc041e857538c43",
+        "boot_reference.S": "c6a84a3362b2a0974ba7f008e4d921e9312d7c073fab1f620f5436a8c18c5ae9",
+        "boot_reference.ld": "f81b82116f88ec83380015b56a10f558a282e80bc73a4cb47db95e52e4a96be3",
+        "test_w26_bootref.py": "7959de7201ab0b9b9c8751241a18a2b7be7a60769c0b6e55507a37dfafa66eb6",
+        "w26_bootref.py": "028e9c80c8785e6b229c3333e37e8adb4c1c2d4c57c2b3d35308300828b81ad9"
+      },
+      "integrated": {
+        "README.md": "4af6f4b59fb21da3ba4055e8e799ac27fb29a0decbc9d1808cc041e857538c43",
+        "boot_reference.S": "c6a84a3362b2a0974ba7f008e4d921e9312d7c073fab1f620f5436a8c18c5ae9",
+        "boot_reference.ld": "f81b82116f88ec83380015b56a10f558a282e80bc73a4cb47db95e52e4a96be3",
+        "test_w26_bootref.py": "7959de7201ab0b9b9c8751241a18a2b7be7a60769c0b6e55507a37dfafa66eb6",
+        "w26_bootref.py": "028e9c80c8785e6b229c3333e37e8adb4c1c2d4c57c2b3d35308300828b81ad9"
+      },
+      "runs": [
+        {
+          "completed": 9,
+          "digest": "d897c4e25f1a1d24e03e0e3d6432868b55b6a4d6f18dee96f952ec0acf3ec37d",
+          "files": {
+            "README.md": "4af6f4b59fb21da3ba4055e8e799ac27fb29a0decbc9d1808cc041e857538c43",
+            "boot_reference.S": "c6a84a3362b2a0974ba7f008e4d921e9312d7c073fab1f620f5436a8c18c5ae9",
+            "boot_reference.ld": "f81b82116f88ec83380015b56a10f558a282e80bc73a4cb47db95e52e4a96be3",
+            "test_w26_bootref.py": "7959de7201ab0b9b9c8751241a18a2b7be7a60769c0b6e55507a37dfafa66eb6",
+            "w26_bootref.py": "028e9c80c8785e6b229c3333e37e8adb4c1c2d4c57c2b3d35308300828b81ad9"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "04-pool-families": {
+      "files": {
+        "README.md": "1303ce6b6598e9845bd0f16f3d1eab90db811fe306819667921256787362f0ae",
+        "actual_families.py": "f9e7863979ddc87c74603006006e0749d54c2abd069eef1990c2c5fa280cfe5e",
+        "test_actual_families.py": "1dd8f86db2f686ff6d63bf4306c5bca69be0065754f6077fc569414e328fe33c",
+        "test_redirected_pop.py": "45767fff6cb9fc4578c42a55f574791e7308dd499b29322046334fc3246d2a5b",
+        "test_w26_families.py": "383ca03525340fc351b86e8c268a5a7a7baf49c6cf58411f6a19b8a3f180e4af",
+        "w26_families.py": "1632018d602106847004295be1e5146d92a1775e3921081c881921dccf404eb5",
+        "w26_family_anchors.S": "ce388c422ca8dc54b0a5b04259b0511468727e9a2cab256e3f0bc6df839b3290"
+      },
+      "integrated": {
+        "README.md": "1303ce6b6598e9845bd0f16f3d1eab90db811fe306819667921256787362f0ae",
+        "actual_families.py": "f9e7863979ddc87c74603006006e0749d54c2abd069eef1990c2c5fa280cfe5e",
+        "test_actual_families.py": "1dd8f86db2f686ff6d63bf4306c5bca69be0065754f6077fc569414e328fe33c",
+        "test_redirected_pop.py": "45767fff6cb9fc4578c42a55f574791e7308dd499b29322046334fc3246d2a5b",
+        "test_w26_families.py": "383ca03525340fc351b86e8c268a5a7a7baf49c6cf58411f6a19b8a3f180e4af",
+        "w26_families.py": "1632018d602106847004295be1e5146d92a1775e3921081c881921dccf404eb5",
+        "w26_family_anchors.S": "ce388c422ca8dc54b0a5b04259b0511468727e9a2cab256e3f0bc6df839b3290"
+      },
+      "runs": [
+        {
+          "completed": 6,
+          "digest": "bbcdc1994c0f6faf36ba407ed5c8ad85e053eef0a860a508aafb4e0de3f9376c",
+          "files": {
+            "README.md": "69949bca7ab420a6c791a571c321d7d16b754f5a6c156877989ff80607aaab6e",
+            "test_w26_families.py": "383ca03525340fc351b86e8c268a5a7a7baf49c6cf58411f6a19b8a3f180e4af",
+            "w26_families.py": "1632018d602106847004295be1e5146d92a1775e3921081c881921dccf404eb5"
+          },
+          "incomplete": 0,
+          "status": "failed"
+        },
+        {
+          "completed": 14,
+          "digest": "189c1ad95a8c9882c8ea35089d58cea4066d9e663bcb5cf2b05b29d25e90af83",
+          "files": {
+            "README.md": "9318f29eb3a0947bedfeaacab24ac701609911870c01f1d5caaf47c2956dae3e",
+            "actual_families.py": "8366cce86cea96272ba9b9b7c293e216260e16eb4823c7fc1c303a719c1e7c4e",
+            "test_actual_families.py": "4300e61afe369f0e727070c8030af4c132f1d47e08ea50b952ad0e7b65b4a533",
+            "test_w26_families.py": "383ca03525340fc351b86e8c268a5a7a7baf49c6cf58411f6a19b8a3f180e4af",
+            "w26_families.py": "1632018d602106847004295be1e5146d92a1775e3921081c881921dccf404eb5",
+            "w26_family_anchors.S": "ce388c422ca8dc54b0a5b04259b0511468727e9a2cab256e3f0bc6df839b3290"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 16,
+          "digest": "e57a2d9fbe348b032e626d79118cb009de00dfa8e42ac7253b10b5d09cd4a031",
+          "files": {
+            "README.md": "1303ce6b6598e9845bd0f16f3d1eab90db811fe306819667921256787362f0ae",
+            "actual_families.py": "f9e7863979ddc87c74603006006e0749d54c2abd069eef1990c2c5fa280cfe5e",
+            "test_actual_families.py": "1dd8f86db2f686ff6d63bf4306c5bca69be0065754f6077fc569414e328fe33c",
+            "test_redirected_pop.py": "45767fff6cb9fc4578c42a55f574791e7308dd499b29322046334fc3246d2a5b",
+            "test_w26_families.py": "383ca03525340fc351b86e8c268a5a7a7baf49c6cf58411f6a19b8a3f180e4af",
+            "w26_families.py": "1632018d602106847004295be1e5146d92a1775e3921081c881921dccf404eb5",
+            "w26_family_anchors.S": "ce388c422ca8dc54b0a5b04259b0511468727e9a2cab256e3f0bc6df839b3290"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "05-init-oracle": {
+      "files": {
+        "README.md": "0c08440ab180618a32cf0f6a29f25075bf4be650d69984dff6418ffefd8470eb",
+        "actual_initializer.py": "880b7aa12934d88f478e0ac618aac47bc9cf0c56fe3b23084621e38a32ff9a05",
+        "test_actual_initializer.py": "597f1a42132b332d2331e5fbda32692a7528757529d90f5b6b0eeb5954cde9b2",
+        "test_w26_init.py": "a4e31a626de26d2dac77674bf71d247391540f313d7c6cd1cf226b1ab5368fe9",
+        "w26_init.py": "4dd91261a53122e6841d75b22620db2de915cfbce41b3b277913bde66643e46e",
+        "w26_init_sites.S": "bdfa68491ad90feb00afd9a90ea43768957bb83b4f97c81d2ecbebd1844b7032"
+      },
+      "integrated": {
+        "README.md": "0c08440ab180618a32cf0f6a29f25075bf4be650d69984dff6418ffefd8470eb",
+        "actual_initializer.py": "880b7aa12934d88f478e0ac618aac47bc9cf0c56fe3b23084621e38a32ff9a05",
+        "test_actual_initializer.py": "597f1a42132b332d2331e5fbda32692a7528757529d90f5b6b0eeb5954cde9b2",
+        "test_w26_init.py": "a4e31a626de26d2dac77674bf71d247391540f313d7c6cd1cf226b1ab5368fe9",
+        "w26_init.py": "4dd91261a53122e6841d75b22620db2de915cfbce41b3b277913bde66643e46e",
+        "w26_init_sites.S": "bdfa68491ad90feb00afd9a90ea43768957bb83b4f97c81d2ecbebd1844b7032"
+      },
+      "runs": [
+        {
+          "completed": 9,
+          "digest": "0ea395fd2c5c0f159fd2e08a3e63ce5d6653e541394792bcc90e7c20e9b2e4b3",
+          "files": {
+            "README.md": "68c1e1380b579ba7202e4787ba9af4d971f16f12fded31b05e958eea0bc77b1d",
+            "test_w26_init.py": "a4e31a626de26d2dac77674bf71d247391540f313d7c6cd1cf226b1ab5368fe9",
+            "w26_init.py": "4dd91261a53122e6841d75b22620db2de915cfbce41b3b277913bde66643e46e",
+            "w26_init_sites.S": "bdfa68491ad90feb00afd9a90ea43768957bb83b4f97c81d2ecbebd1844b7032"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 9,
+          "digest": "3ead516d83b8750a84c3a023bb95a2afc26bc2702970a49f23f6fe21495778be",
+          "files": {
+            "README.md": "0c08440ab180618a32cf0f6a29f25075bf4be650d69984dff6418ffefd8470eb",
+            "actual_initializer.py": "880b7aa12934d88f478e0ac618aac47bc9cf0c56fe3b23084621e38a32ff9a05",
+            "test_actual_initializer.py": "597f1a42132b332d2331e5fbda32692a7528757529d90f5b6b0eeb5954cde9b2",
+            "test_w26_init.py": "a4e31a626de26d2dac77674bf71d247391540f313d7c6cd1cf226b1ab5368fe9",
+            "w26_init.py": "4dd91261a53122e6841d75b22620db2de915cfbce41b3b277913bde66643e46e",
+            "w26_init_sites.S": "bdfa68491ad90feb00afd9a90ea43768957bb83b4f97c81d2ecbebd1844b7032"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "06-acquire-order": {
+      "files": {
+        "README.md": "a070bdb4e8440cff41cd0b2e96ad728b537264748cea7161bfa22c7de130d84a",
+        "actual_locks.py": "4a66f9797ca14ae7e43c2d4c04edad45cbc3165b9df0e3a3e87fa4e1eebfa957",
+        "test_actual_locks.py": "66afe0e355af11212cc2455e5c9f915def7cc8b6be028129821250b0173757f2",
+        "test_w26_locks.py": "dfefa4901ff96d275c5031a6f2ae0950b7ef70a4dc538675210fcbced0bed15a",
+        "w26_locks.py": "da879f2e7b1b22ff69dce05e52aee9f8a8bf6ae5ac3dda3b9f0378676cdf110d",
+        "w26_locks_native.S": "ccb58d27a0fd4ee85421540924e0375b751ccdf5d23e2b3b21763d2efdef86a2"
+      },
+      "integrated": {
+        "README.md": "a070bdb4e8440cff41cd0b2e96ad728b537264748cea7161bfa22c7de130d84a",
+        "actual_locks.py": "4039c23ffc861cd5f235f2f2823b19f1028158d576c20dcd85b6881f7b2d4ed9",
+        "test_actual_locks.py": "66afe0e355af11212cc2455e5c9f915def7cc8b6be028129821250b0173757f2",
+        "test_w26_locks.py": "dfefa4901ff96d275c5031a6f2ae0950b7ef70a4dc538675210fcbced0bed15a",
+        "w26_locks.py": "da879f2e7b1b22ff69dce05e52aee9f8a8bf6ae5ac3dda3b9f0378676cdf110d",
+        "w26_locks_native.S": "ccb58d27a0fd4ee85421540924e0375b751ccdf5d23e2b3b21763d2efdef86a2"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "17ace2f89adde973504218ce0167c4872d5c7b75dac3bd31c6a64475534cc230",
+          "files": {
+            "README.md": "aa475155e4c2bf6d6ce3529104e1b46766f382f86c898a1f76a596a0c03c6269",
+            "test_w26_locks.py": "dfefa4901ff96d275c5031a6f2ae0950b7ef70a4dc538675210fcbced0bed15a",
+            "w26_locks.py": "da879f2e7b1b22ff69dce05e52aee9f8a8bf6ae5ac3dda3b9f0378676cdf110d",
+            "w26_locks_native.S": "ccb58d27a0fd4ee85421540924e0375b751ccdf5d23e2b3b21763d2efdef86a2"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 12,
+          "digest": "70f96af991043e0538145f077ce397424edf36038522c956614ae25541dbacf1",
+          "files": {
+            "README.md": "a070bdb4e8440cff41cd0b2e96ad728b537264748cea7161bfa22c7de130d84a",
+            "actual_locks.py": "4a66f9797ca14ae7e43c2d4c04edad45cbc3165b9df0e3a3e87fa4e1eebfa957",
+            "test_actual_locks.py": "66afe0e355af11212cc2455e5c9f915def7cc8b6be028129821250b0173757f2",
+            "test_w26_locks.py": "dfefa4901ff96d275c5031a6f2ae0950b7ef70a4dc538675210fcbced0bed15a",
+            "w26_locks.py": "da879f2e7b1b22ff69dce05e52aee9f8a8bf6ae5ac3dda3b9f0378676cdf110d",
+            "w26_locks_native.S": "ccb58d27a0fd4ee85421540924e0375b751ccdf5d23e2b3b21763d2efdef86a2"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "07-reset-oracle": {
+      "files": {
+        "README.md": "cae42d83b528563c5a236ef29423207f0d157972130b636d1493304663d99144",
+        "actual_reset.py": "791d5d6a20331596a0644235ed1e5aa0e95af57d6e73985beecbc93da3d3e84d",
+        "test_actual_reset.py": "75fde82234e58861425c9d8e68508e3f94e375e76ed1306b7fb69ddfade575e1",
+        "test_w26_reset.py": "d7cd07dc667b410f8529019755cb7de8aac0a8ec1f0c3fcc6ebe31faa2e4855d",
+        "w26_reset.S": "d8f1ca7dbc2f2ec6f7b634e8527afc6e3ac01d00c428d0313a90ee07ffbe11f1",
+        "w26_reset.py": "12ec2788217e406ebf0d8e3352c2cd61df5e5f7db9f66cdce859ef4a1c91ed63",
+        "w26_reset_fill.c": "afc45ae033af12f8de84e438a1ced62fa8d3ed4c2977321ed15839af1ba9fc88"
+      },
+      "integrated": {
+        "README.md": "cae42d83b528563c5a236ef29423207f0d157972130b636d1493304663d99144",
+        "actual_reset.py": "791d5d6a20331596a0644235ed1e5aa0e95af57d6e73985beecbc93da3d3e84d",
+        "test_actual_reset.py": "75fde82234e58861425c9d8e68508e3f94e375e76ed1306b7fb69ddfade575e1",
+        "test_w26_reset.py": "d7cd07dc667b410f8529019755cb7de8aac0a8ec1f0c3fcc6ebe31faa2e4855d",
+        "w26_reset.S": "d8f1ca7dbc2f2ec6f7b634e8527afc6e3ac01d00c428d0313a90ee07ffbe11f1",
+        "w26_reset.py": "12ec2788217e406ebf0d8e3352c2cd61df5e5f7db9f66cdce859ef4a1c91ed63",
+        "w26_reset_fill.c": "afc45ae033af12f8de84e438a1ced62fa8d3ed4c2977321ed15839af1ba9fc88"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "acd80fe7e06a513f2da9ad3d65727a2c4bc764c2976013591abe9a61e1cab9ec",
+          "files": {
+            "README.md": "21660dbaa94b00c6c74ebf35ca3c36f5589d53ab025b36b47556448739eed5b4",
+            "test_w26_reset.py": "88732f81a3ad6440f796f641ac5e13ce9b9988a90f399a23734b7934be02a92b",
+            "w26_reset.S": "96102350991f7d03f494a54598f20067dae33b8d96bd69dd26941b1df7e5a7e9",
+            "w26_reset.py": "eba199914ffb6e3328c328f307eef60589c17a5dd2d79c9ead04dcda56a516ac",
+            "w26_reset_fill.c": "b637984a979f785369aa2dbdcc5712f450898828fa31dcb02c54995c4fb6c66e"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 11,
+          "digest": "d287d15052553d326bb488d2b5d9b70a88b6d0c4cdbb725d39bf9e7c956ec123",
+          "files": {
+            "README.md": "cae42d83b528563c5a236ef29423207f0d157972130b636d1493304663d99144",
+            "actual_reset.py": "791d5d6a20331596a0644235ed1e5aa0e95af57d6e73985beecbc93da3d3e84d",
+            "test_actual_reset.py": "75fde82234e58861425c9d8e68508e3f94e375e76ed1306b7fb69ddfade575e1",
+            "test_w26_reset.py": "d7cd07dc667b410f8529019755cb7de8aac0a8ec1f0c3fcc6ebe31faa2e4855d",
+            "w26_reset.S": "d8f1ca7dbc2f2ec6f7b634e8527afc6e3ac01d00c428d0313a90ee07ffbe11f1",
+            "w26_reset.py": "12ec2788217e406ebf0d8e3352c2cd61df5e5f7db9f66cdce859ef4a1c91ed63",
+            "w26_reset_fill.c": "afc45ae033af12f8de84e438a1ced62fa8d3ed4c2977321ed15839af1ba9fc88"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "08-incoming-edges": {
+      "files": {
+        "README.md": "a2978ef36aad9a80d03a1378ecf0433790446503dc7e494962c51cdaaad0c341",
+        "actual_routes.py": "f0fd7af096221e5bd8722752790c31020450ce30efd69fb365379d5f44ebf1d2",
+        "test_actual_routes.py": "19e86bcddcc1e538e4dd2a64414368bf657b51d346ad4a0547fcad85c5150c85",
+        "test_w26_routes.py": "8c1706ae1825da1c0cb9eeed21283d033dea353915662a21b18c7254a5398dd3",
+        "w26_routes.py": "052deecb6c22862db4bd21c6af2c229f3be5bae7b4d09f57a2cda303c97f5aea",
+        "w26_routes.s": "bac1f18cf6c949d1fe4308b4e91bbb9796062bbb91c3fc4e78537a53428b96dc"
+      },
+      "integrated": {
+        "README.md": "a2978ef36aad9a80d03a1378ecf0433790446503dc7e494962c51cdaaad0c341",
+        "actual_routes.py": "f0fd7af096221e5bd8722752790c31020450ce30efd69fb365379d5f44ebf1d2",
+        "test_actual_routes.py": "19e86bcddcc1e538e4dd2a64414368bf657b51d346ad4a0547fcad85c5150c85",
+        "test_w26_routes.py": "8c1706ae1825da1c0cb9eeed21283d033dea353915662a21b18c7254a5398dd3",
+        "w26_routes.py": "052deecb6c22862db4bd21c6af2c229f3be5bae7b4d09f57a2cda303c97f5aea",
+        "w26_routes.s": "bac1f18cf6c949d1fe4308b4e91bbb9796062bbb91c3fc4e78537a53428b96dc"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "e632a38ed2c184f6841cea9f45dcc601b5e907a2f76696771e64368e7449a453",
+          "files": {
+            "README.md": "3e83a050c707987368ea71e594461101cbdbfe27e04db2dd816d86dc00bb57d6",
+            "test_w26_routes.py": "d13ae90a9d41c7a911ccbb6bc1be9c913c30273a71529eaa31680fb35dfd2cda",
+            "w26_routes.py": "8ac6da379d321f3f135fa63d193b2f45a9a7f7de64180958f37407936371ede8",
+            "w26_routes.s": "88580b2b50ca0a03b07180abfe1fe96c9ccd159b16423bdb3b5c38692f5a8098"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 12,
+          "digest": "432fcaf3c68e3f95397c26e748c1a83d33f5be8a0b8781e40952ad21a0248af0",
+          "files": {
+            "README.md": "a2978ef36aad9a80d03a1378ecf0433790446503dc7e494962c51cdaaad0c341",
+            "actual_routes.py": "f0fd7af096221e5bd8722752790c31020450ce30efd69fb365379d5f44ebf1d2",
+            "test_actual_routes.py": "19e86bcddcc1e538e4dd2a64414368bf657b51d346ad4a0547fcad85c5150c85",
+            "test_w26_routes.py": "8c1706ae1825da1c0cb9eeed21283d033dea353915662a21b18c7254a5398dd3",
+            "w26_routes.py": "052deecb6c22862db4bd21c6af2c229f3be5bae7b4d09f57a2cda303c97f5aea",
+            "w26_routes.s": "bac1f18cf6c949d1fe4308b4e91bbb9796062bbb91c3fc4e78537a53428b96dc"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "09-boot-observer": {
+      "files": {
+        "README.md": "97e394604356d648b8bb87706743cbe005aab1faf5373b92de52226815006525",
+        "actual_cold.py": "eda4206c1742c97a880f38048fb424f8423222f0c95d8db722ab596922b2bd65",
+        "test_actual_cold.py": "cd63c7d5f696e15bf8f23e35a561c9d75199d843e48631592f46ce7a58a89b3b",
+        "test_w26_boot.py": "f6d0911613addc3393ea7e531dab8c30d48aa4a418fe982fc1a2ba255578ecd2",
+        "w26_boot.py": "fd142f633260b59be1a4f2a1f57394c92236e4e7d1b228bfc0649e49098621ee",
+        "w26_boot_sites.S": "f513d3f9ebce138954d1188bc80d6cba2626f49150eb8f580b5eeb734d81a3e3"
+      },
+      "integrated": {
+        "README.md": "97e394604356d648b8bb87706743cbe005aab1faf5373b92de52226815006525",
+        "actual_cold.py": "eda4206c1742c97a880f38048fb424f8423222f0c95d8db722ab596922b2bd65",
+        "test_actual_cold.py": "cd63c7d5f696e15bf8f23e35a561c9d75199d843e48631592f46ce7a58a89b3b",
+        "test_w26_boot.py": "f6d0911613addc3393ea7e531dab8c30d48aa4a418fe982fc1a2ba255578ecd2",
+        "w26_boot.py": "fd142f633260b59be1a4f2a1f57394c92236e4e7d1b228bfc0649e49098621ee",
+        "w26_boot_sites.S": "f513d3f9ebce138954d1188bc80d6cba2626f49150eb8f580b5eeb734d81a3e3"
+      },
+      "runs": [
+        {
+          "completed": 8,
+          "digest": "1d8571787bf6f13060df2c8150d911c2059185ba8cbb13790ed56361103c50cc",
+          "files": {
+            "README.md": "dda42ca36fdb1e616ef8ede10067f0b0f7c4da35276b1346fde89f2ecb73f8c4",
+            "test_w26_boot.py": "f6d0911613addc3393ea7e531dab8c30d48aa4a418fe982fc1a2ba255578ecd2",
+            "w26_boot.py": "59cbe298d005565fc300c555d515f9bda1b7f6b708f80926659c54f59e72d86a",
+            "w26_boot_sites.S": "f513d3f9ebce138954d1188bc80d6cba2626f49150eb8f580b5eeb734d81a3e3"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 10,
+          "digest": "51b7dc4eaf8c6cab6ecf0748a7e910da77d12940d2a7ea489396cf970a241399",
+          "files": {
+            "README.md": "97e394604356d648b8bb87706743cbe005aab1faf5373b92de52226815006525",
+            "actual_cold.py": "eda4206c1742c97a880f38048fb424f8423222f0c95d8db722ab596922b2bd65",
+            "test_actual_cold.py": "cd63c7d5f696e15bf8f23e35a561c9d75199d843e48631592f46ce7a58a89b3b",
+            "test_w26_boot.py": "f6d0911613addc3393ea7e531dab8c30d48aa4a418fe982fc1a2ba255578ecd2",
+            "w26_boot.py": "fd142f633260b59be1a4f2a1f57394c92236e4e7d1b228bfc0649e49098621ee",
+            "w26_boot_sites.S": "f513d3f9ebce138954d1188bc80d6cba2626f49150eb8f580b5eeb734d81a3e3"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "10-loader-replay": {
+      "files": {
+        "README.md": "cdbed1daa94cacb922b38274a22ed62181a4327cc4f1d33be0afcee5b84b4a18",
+        "test_w26_loader.py": "ca9d73fb6ea316353b942f1f2da169e631f6c8b3b3aa0793f8aad58f6f90f62a",
+        "w26_loader.py": "bd6a2025a1f3d5e741728fa43dccee5ea47026a3d9ddd82ceee0b4173581f865"
+      },
+      "integrated": {
+        "README.md": "cdbed1daa94cacb922b38274a22ed62181a4327cc4f1d33be0afcee5b84b4a18",
+        "test_w26_loader.py": "ca9d73fb6ea316353b942f1f2da169e631f6c8b3b3aa0793f8aad58f6f90f62a",
+        "w26_loader.py": "bd6a2025a1f3d5e741728fa43dccee5ea47026a3d9ddd82ceee0b4173581f865"
+      },
+      "runs": [
+        {
+          "completed": 6,
+          "digest": "4519a004313d1710304c576feda6129fa7b5e73aa5187ec42fe1303a57ef7581",
+          "files": {
+            "README.md": "cdbed1daa94cacb922b38274a22ed62181a4327cc4f1d33be0afcee5b84b4a18",
+            "test_w26_loader.py": "ca9d73fb6ea316353b942f1f2da169e631f6c8b3b3aa0793f8aad58f6f90f62a",
+            "w26_loader.py": "bd6a2025a1f3d5e741728fa43dccee5ea47026a3d9ddd82ceee0b4173581f865"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "11-regular-extent": {
+      "files": {
+        "README.md": "2b8d9d935e5e515310d8fc504e25e8ef58478ce0caa6ef6dc1739c7756c0b4ac",
+        "actual_extent.py": "c4f7fc262f0832c1e418d5562f5cc312db5a4f848e0f5396a0d24705274f47b6",
+        "test_actual_extent.py": "24b0f6fcad6d0e25d634e4b57e2484e15105f97331fa9f29a2f10d9b7257101b",
+        "test_w26_extent.py": "9f4c6b9917dde239ecae71c3e502c229bd64b4594dadfa7ce912119cac9293cf",
+        "w26_extent.py": "f9d3b23b9806740c2168080f626c8b8d949428dea0d7244265277a0533b8d401"
+      },
+      "integrated": {
+        "README.md": "2b8d9d935e5e515310d8fc504e25e8ef58478ce0caa6ef6dc1739c7756c0b4ac",
+        "actual_extent.py": "c4f7fc262f0832c1e418d5562f5cc312db5a4f848e0f5396a0d24705274f47b6",
+        "test_actual_extent.py": "24b0f6fcad6d0e25d634e4b57e2484e15105f97331fa9f29a2f10d9b7257101b",
+        "test_w26_extent.py": "9f4c6b9917dde239ecae71c3e502c229bd64b4594dadfa7ce912119cac9293cf",
+        "w26_extent.py": "f9d3b23b9806740c2168080f626c8b8d949428dea0d7244265277a0533b8d401"
+      },
+      "runs": [
+        {
+          "completed": 6,
+          "digest": "3baa216e25749f9d82b1aaa517595e9bdb8eeb7d48474762d44e5a15793f495d",
+          "files": {
+            "README.md": "84866139bcf0312bdefff7cb3ce803367dc5d2f61c1931a5feaf33872a9255fc",
+            "test_w26_extent.py": "9f4c6b9917dde239ecae71c3e502c229bd64b4594dadfa7ce912119cac9293cf",
+            "w26_extent.py": "28f67f6366bcb9214e27608b3d67bd0e7f8f2ebe39930fa6871fae0d507843d5"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 11,
+          "digest": "0413523d5f6afb9564a6cefa6087588e91df938799a7fce3ce83f984916d2f30",
+          "files": {
+            "README.md": "2b8d9d935e5e515310d8fc504e25e8ef58478ce0caa6ef6dc1739c7756c0b4ac",
+            "actual_extent.py": "c4f7fc262f0832c1e418d5562f5cc312db5a4f848e0f5396a0d24705274f47b6",
+            "test_actual_extent.py": "24b0f6fcad6d0e25d634e4b57e2484e15105f97331fa9f29a2f10d9b7257101b",
+            "test_w26_extent.py": "9f4c6b9917dde239ecae71c3e502c229bd64b4594dadfa7ce912119cac9293cf",
+            "w26_extent.py": "f9d3b23b9806740c2168080f626c8b8d949428dea0d7244265277a0533b8d401"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "12-lifecycle-handoff": {
+      "files": {
+        "README.md": "4734bb89a40607bd432c85bb614e99a386368becddb166045497424597b0acb9",
+        "actual_handoff.py": "78e7cf5883b39cc8fa78ee115ce76131302c43e543d29a8c0b6f8f961f0edb31",
+        "test_actual_handoff.py": "c2e5ba203cc8ec2582980f532561990114b16288a7045f171b1d5abf4b129e20",
+        "test_w26_handoff.py": "2dcf2801dd34f26a1c8177235e99cee9547f374b87f5c4863706ebcabfdcab25",
+        "w26_adapters.S": "34fb28e70435044b83cb37389d332b758be3d8ff83bb98504a65025462a9891c",
+        "w26_adapters.ld": "bdb06976adceea94e9abdb6a87a73d1aecdd96b74338587e40aea036c23e6d06",
+        "w26_handoff.py": "85e9b3646286cd99091c2bf17378ef13379be5625972efde76c02cab17f3c356",
+        "w26_loops.c": "1ade7edc88d9da31432032f860df3f0f90d31fbb8f1372f140a9e246c6078425"
+      },
+      "integrated": {
+        "README.md": "4734bb89a40607bd432c85bb614e99a386368becddb166045497424597b0acb9",
+        "actual_handoff.py": "78e7cf5883b39cc8fa78ee115ce76131302c43e543d29a8c0b6f8f961f0edb31",
+        "test_actual_handoff.py": "c2e5ba203cc8ec2582980f532561990114b16288a7045f171b1d5abf4b129e20",
+        "test_w26_handoff.py": "2dcf2801dd34f26a1c8177235e99cee9547f374b87f5c4863706ebcabfdcab25",
+        "w26_adapters.S": "34fb28e70435044b83cb37389d332b758be3d8ff83bb98504a65025462a9891c",
+        "w26_adapters.ld": "bdb06976adceea94e9abdb6a87a73d1aecdd96b74338587e40aea036c23e6d06",
+        "w26_handoff.py": "85e9b3646286cd99091c2bf17378ef13379be5625972efde76c02cab17f3c356",
+        "w26_loops.c": "1ade7edc88d9da31432032f860df3f0f90d31fbb8f1372f140a9e246c6078425"
+      },
+      "runs": [
+        {
+          "completed": 11,
+          "digest": "87feed766fc033fb44b639826ea5223d76e37ed5294f4a6e1714043f2dc348e6",
+          "files": {
+            "README.md": "15ca1e602f716f4a077ad33eb14424b4d994d2d339e09995139c7dac682bd795",
+            "test_w26_handoff.py": "2dcf2801dd34f26a1c8177235e99cee9547f374b87f5c4863706ebcabfdcab25",
+            "w26_adapters.S": "34fb28e70435044b83cb37389d332b758be3d8ff83bb98504a65025462a9891c",
+            "w26_adapters.ld": "bdb06976adceea94e9abdb6a87a73d1aecdd96b74338587e40aea036c23e6d06",
+            "w26_handoff.py": "85e9b3646286cd99091c2bf17378ef13379be5625972efde76c02cab17f3c356",
+            "w26_loops.c": "1ade7edc88d9da31432032f860df3f0f90d31fbb8f1372f140a9e246c6078425"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 14,
+          "digest": "18594a0642a8fb1eb549193af415db0560563628d5a57ab9ba28c341b582e0ef",
+          "files": {
+            "README.md": "4734bb89a40607bd432c85bb614e99a386368becddb166045497424597b0acb9",
+            "actual_handoff.py": "78e7cf5883b39cc8fa78ee115ce76131302c43e543d29a8c0b6f8f961f0edb31",
+            "test_actual_handoff.py": "c2e5ba203cc8ec2582980f532561990114b16288a7045f171b1d5abf4b129e20",
+            "test_w26_handoff.py": "2dcf2801dd34f26a1c8177235e99cee9547f374b87f5c4863706ebcabfdcab25",
+            "w26_adapters.S": "34fb28e70435044b83cb37389d332b758be3d8ff83bb98504a65025462a9891c",
+            "w26_adapters.ld": "bdb06976adceea94e9abdb6a87a73d1aecdd96b74338587e40aea036c23e6d06",
+            "w26_handoff.py": "85e9b3646286cd99091c2bf17378ef13379be5625972efde76c02cab17f3c356",
+            "w26_loops.c": "1ade7edc88d9da31432032f860df3f0f90d31fbb8f1372f140a9e246c6078425"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    }
+  }
+}

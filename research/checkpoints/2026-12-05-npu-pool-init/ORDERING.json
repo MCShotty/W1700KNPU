@@ -1,0 +1,25 @@
+{
+  "cohorts": {
+    "child": {
+      "code": "633ffee99d979972924b0df35c8d41af48395c3f19cc79b1301bbed55740d91a",
+      "fence_body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "runtime_data": "041661a3c89871200062ccc108a4bd7e05e33215f81e113bb78101d7e6c2378d"
+    },
+    "parent": {
+      "code": "f1ea9aed72bee4f767030946a6c186f931f7e63993d513aff55117c226d150a1",
+      "fence_body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "runtime_data": "191d83a05f5ce7172ff3102571d9e951b30e101fe536c14c866dfb31acfbac79"
+    },
+    "selected": {
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "fence_body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "runtime_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6"
+    }
+  },
+  "first_fence": 2214936622,
+  "owner_store": 2214936626,
+  "pair": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "physical": false,
+  "previous": "591e242991a604b50f5417a53474a9199a86f0fd176569e0d9e8d5bfbc7d9cb6",
+  "second_fence": 2214936628
+}

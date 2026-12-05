@@ -1,0 +1,92 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e76",
+    "@native/84004e1c",
+    "research/checkpoints/2026-12-05-npu-id-return/return_pair.py",
+    "research/checkpoints/2026-12-05-npu-id-return/PAIR.json"
+  ],
+  "02-reinit-source": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e1c",
+    "@native/840064b4",
+    "@native/8400651c",
+    "research/checkpoints/2026-12-05-npu-id-return/workers/06-stationary-source/put_reference.S"
+  ],
+  "03-boot-source": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e76",
+    "@native/84004ccc",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/05-buffer-init-diff/buffer_init_diff.py",
+    "research/checkpoints/2026-12-05-npu-id-return/reference.ld"
+  ],
+  "04-pool-families": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e76",
+    "@native/84004e1c",
+    "@native/84004b96",
+    "@native/84004c16",
+    "@native/84004d0e",
+    "@native/84004d80",
+    "firmware/npu/rx-startup/id_ring.c",
+    "research/checkpoints/2026-12-05-npu-id-return/large_pool.py"
+  ],
+  "05-init-oracle": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e76",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/05-buffer-init-diff/buffer_init_diff.py",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/05-buffer-init-diff/README.md"
+  ],
+  "06-acquire-order": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e1c",
+    "@native/840064b4",
+    "@native/8400651c",
+    "@native/84004212",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/06-return-reset-diff/return_reset_diff.py",
+    "research/checkpoints/2026-12-05-npu-id-return/return_run.py"
+  ],
+  "07-reset-oracle": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e1c",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/06-return-reset-diff/return_reset_diff.py",
+    "research/checkpoints/2026-12-05-npu-id-return/return_prefix.py"
+  ],
+  "08-incoming-edges": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84000164",
+    "@native/84009960",
+    "@native/84004e76",
+    "@native/84004e1c",
+    "research/checkpoints/2026-12-05-npu-id-return/return_boot.py"
+  ],
+  "09-boot-observer": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-id-return/return_boot.py",
+    "research/checkpoints/2026-12-05-npu-id-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/05-buffer-init-diff/README.md",
+    "@native/84004e76"
+  ],
+  "10-loader-replay": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-id-return/return_loader.py",
+    "research/checkpoints/2026-12-05-npu-id-return/LOADER.json",
+    "research/checkpoints/2026-12-05-npu-id-return/workers/09-loader-generations/w25_loader.py",
+    "research/checkpoints/2026-12-05-npu-id-return/PAIR.json"
+  ],
+  "11-regular-extent": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e76",
+    "@native/84004b96",
+    "research/checkpoints/2026-12-05-npu-id-return/large_pool.py",
+    "research/checkpoints/2026-12-05-npu-id-return/return_run.py"
+  ],
+  "12-lifecycle-handoff": [
+    "research/checkpoints/2026-12-05-npu-pool-init/INTERFACES.md",
+    "@native/84004e76",
+    "@native/84004e1c",
+    "research/checkpoints/2026-12-05-npu-id-return/return_chain.py",
+    "research/checkpoints/2026-12-05-npu-id-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/05-buffer-init-diff/README.md"
+  ]
+}

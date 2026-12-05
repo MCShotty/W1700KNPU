@@ -1,0 +1,30 @@
+{
+  "pair": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "physical": false,
+  "references": {
+    "boot": {
+      "bytes": 212,
+      "candidate": "84add04f3c09ef086e8e5930479b11fd10f7af8ed5444bc489947c950cdec7eb",
+      "elf": "fdd1e4db08f683c3a48e437edb86ea3a8648bccbf61f74c1d036fbfac11187a5",
+      "end": 2214612810,
+      "hook_words": 3,
+      "linker": "f81b82116f88ec83380015b56a10f558a282e80bc73a4cb47db95e52e4a96be3",
+      "original": "850d92b0532332012e372a519298d941a9533fa80578c517463319bb2254e6c3",
+      "pc": 2214612598,
+      "retained_bytes": 200,
+      "source": "c6a84a3362b2a0974ba7f008e4d921e9312d7c073fab1f620f5436a8c18c5ae9"
+    },
+    "reinit": {
+      "bytes": 90,
+      "candidate": "c80d118492d4d094a43efccc15514f228eb3185a7e6ddf932e6e53ba2eb4231b",
+      "elf": "4a46489aead129d59ec11f17beaae69f65debb611255ce15f8b6c31f3fe8a6e4",
+      "end": 2214612598,
+      "hook_words": 1,
+      "linker": "3c0693714bf235eafec2fa1c087747c0cec89e726db289ed8cc6ba2d056e0e8b",
+      "original": "8709af64a6c4dd4c7e79cf2c1cbb3c06be85d24f784b21043b1b3abd3a60affd",
+      "pc": 2214612508,
+      "retained_bytes": 86,
+      "source": "b94081b89299e89fcffe3e2896ddc1ae66111c34e18200565755942fcbaefc79"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "boot": "d9e94dc93bb03561e49fa47a862a1cb3c2d4bb93a5f716db8fb80febf59b69f6",
+  "cell": 1049627584,
+  "cohorts": {
+    "child": {
+      "reads": [
+        {
+          "count": 2048,
+          "hart": 0,
+          "pc": 2214948922,
+          "value": 28672
+        }
+      ],
+      "samples": {
+        "builder_entry": 28672,
+        "builder_return": 28672,
+        "parked": 28672,
+        "published": 28672
+      }
+    },
+    "parent": {
+      "reads": [
+        {
+          "count": 2048,
+          "hart": 0,
+          "pc": 2214948922,
+          "value": 28672
+        }
+      ],
+      "samples": {
+        "builder_entry": 28672,
+        "builder_return": 28672,
+        "parked": 28672,
+        "published": 28672
+      }
+    }
+  },
+  "pair": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "physical": false,
+  "scope": "Observed software limit on these checked-loader resets only; the fill-loop bound is independent."
+}

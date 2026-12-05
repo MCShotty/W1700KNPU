@@ -1,0 +1,492 @@
+{
+  "cases": {
+    "h0:0": {
+      "child_pc": null,
+      "events": 16397,
+      "held_id": 28671,
+      "index_stores": 16384,
+      "marks": [
+        [
+          "reset",
+          2214612508,
+          1179713544
+        ],
+        [
+          "acquire-A",
+          2214618292,
+          2214612524
+        ],
+        [
+          "acquired-A",
+          2214612524,
+          2214612524
+        ],
+        [
+          "acquire-B",
+          2214618292,
+          2214612536
+        ],
+        [
+          "acquired-B",
+          2214612536,
+          2214612536
+        ],
+        [
+          "release-A",
+          2214618396,
+          2214612582
+        ],
+        [
+          "release-B",
+          2214618396,
+          1179713544
+        ],
+        [
+          "reset-return",
+          1179713544,
+          0
+        ]
+      ],
+      "old_producer": 28671,
+      "ordered": "6e0945f228023e5f56409ede988e8d537b1918daec673aab8d89c5c287811bb3",
+      "parent_pc": null,
+      "ranges": {
+        "0x1ec03000": "e2281b5fe944cbc87e816c2df0353f6daeeb9fe00787bd7f2f3088c1c8a22f5e",
+        "0x3e900000": "b632748ff36179d072f6c8693e0d80e221feacd9c4c28010fd2128d4504971d3",
+        "0x46240000": "beca8208ef8f3d7d295e54fd7862054ddee74369e4e7c8105c55b4d49f85dbb2",
+        "0x46280000": "31a60b2ddfecbfa15f0a53d3b1c50760a9a299d6e2514b664bfe99ff36aa7b63"
+      },
+      "regular_cursor": [
+        28667,
+        28671
+      ],
+      "regular_table_unchanged": true,
+      "regular_total": 4294967295,
+      "returned": 0,
+      "secondary_cursor": [
+        0,
+        0
+      ],
+      "sources": [
+        {
+          "count": 16384,
+          "entry": 2214957700,
+          "link": 2214957616,
+          "loop": "reset"
+        }
+      ],
+      "status_reads": [
+        1,
+        1
+      ]
+    },
+    "h0:1": {
+      "child_pc": null,
+      "events": 16397,
+      "held_id": 28671,
+      "index_stores": 16384,
+      "marks": [
+        [
+          "reset",
+          2214612508,
+          1179713544
+        ],
+        [
+          "acquire-A",
+          2214618292,
+          2214612524
+        ],
+        [
+          "acquired-A",
+          2214612524,
+          2214612524
+        ],
+        [
+          "acquire-B",
+          2214618292,
+          2214612536
+        ],
+        [
+          "acquired-B",
+          2214612536,
+          2214612536
+        ],
+        [
+          "release-A",
+          2214618396,
+          2214612582
+        ],
+        [
+          "release-B",
+          2214618396,
+          1179713544
+        ],
+        [
+          "reset-return",
+          1179713544,
+          0
+        ]
+      ],
+      "old_producer": 28670,
+      "ordered": "5653c2644c6fdd06447031e06f6af19db8968e1eb61413fffdb97bb7034930b6",
+      "parent_pc": null,
+      "ranges": {
+        "0x1ec03000": "e2281b5fe944cbc87e816c2df0353f6daeeb9fe00787bd7f2f3088c1c8a22f5e",
+        "0x3e900000": "e1d769f7a4e1c8e325e2d73da5bb3473f0919a0be3949c726db822530adfdc80",
+        "0x46240000": "fbca94414acc940e7f94e1896b6d92a4173f0bef8f59bbd1bfe5c5606e165a67",
+        "0x46280000": "beca8208ef8f3d7d295e54fd7862054ddee74369e4e7c8105c55b4d49f85dbb2"
+      },
+      "regular_cursor": [
+        28666,
+        28670
+      ],
+      "regular_table_unchanged": true,
+      "regular_total": 4294967295,
+      "returned": 0,
+      "secondary_cursor": [
+        0,
+        0
+      ],
+      "sources": [
+        {
+          "count": 16384,
+          "entry": 2214957700,
+          "link": 2214957616,
+          "loop": "reset"
+        }
+      ],
+      "status_reads": [
+        1,
+        1
+      ]
+    },
+    "h2:0": {
+      "child_pc": null,
+      "events": 16397,
+      "held_id": 28671,
+      "index_stores": 16384,
+      "marks": [
+        [
+          "reset",
+          2214612508,
+          1179713544
+        ],
+        [
+          "acquire-A",
+          2214618292,
+          2214612524
+        ],
+        [
+          "acquired-A",
+          2214612524,
+          2214612524
+        ],
+        [
+          "acquire-B",
+          2214618292,
+          2214612536
+        ],
+        [
+          "acquired-B",
+          2214612536,
+          2214612536
+        ],
+        [
+          "release-A",
+          2214618396,
+          2214612582
+        ],
+        [
+          "release-B",
+          2214618396,
+          1179713544
+        ],
+        [
+          "reset-return",
+          1179713544,
+          0
+        ]
+      ],
+      "old_producer": 28671,
+      "ordered": "203f564cf52a8878f0042de38b6cf670da2396d32b3355fd318a3051d87ec930",
+      "parent_pc": null,
+      "ranges": {
+        "0x1ec03000": "c0dad1a8c77339bec4953f919bd858ab015016db53853822ca85b9c46fccd85c",
+        "0x3e900000": "b632748ff36179d072f6c8693e0d80e221feacd9c4c28010fd2128d4504971d3",
+        "0x46240000": "beca8208ef8f3d7d295e54fd7862054ddee74369e4e7c8105c55b4d49f85dbb2",
+        "0x46280000": "31a60b2ddfecbfa15f0a53d3b1c50760a9a299d6e2514b664bfe99ff36aa7b63"
+      },
+      "regular_cursor": [
+        28667,
+        28671
+      ],
+      "regular_table_unchanged": true,
+      "regular_total": 4294967295,
+      "returned": 0,
+      "secondary_cursor": [
+        0,
+        0
+      ],
+      "sources": [
+        {
+          "count": 16384,
+          "entry": 2214957700,
+          "link": 2214957616,
+          "loop": "reset"
+        }
+      ],
+      "status_reads": [
+        1,
+        1
+      ]
+    },
+    "h2:1": {
+      "child_pc": null,
+      "events": 16397,
+      "held_id": 28671,
+      "index_stores": 16384,
+      "marks": [
+        [
+          "reset",
+          2214612508,
+          1179713544
+        ],
+        [
+          "acquire-A",
+          2214618292,
+          2214612524
+        ],
+        [
+          "acquired-A",
+          2214612524,
+          2214612524
+        ],
+        [
+          "acquire-B",
+          2214618292,
+          2214612536
+        ],
+        [
+          "acquired-B",
+          2214612536,
+          2214612536
+        ],
+        [
+          "release-A",
+          2214618396,
+          2214612582
+        ],
+        [
+          "release-B",
+          2214618396,
+          1179713544
+        ],
+        [
+          "reset-return",
+          1179713544,
+          0
+        ]
+      ],
+      "old_producer": 28670,
+      "ordered": "3f8a2e8cb14c786f7d4fb49c34a69acff064649145bc5b590b024c70024c1156",
+      "parent_pc": null,
+      "ranges": {
+        "0x1ec03000": "c0dad1a8c77339bec4953f919bd858ab015016db53853822ca85b9c46fccd85c",
+        "0x3e900000": "e1d769f7a4e1c8e325e2d73da5bb3473f0919a0be3949c726db822530adfdc80",
+        "0x46240000": "fbca94414acc940e7f94e1896b6d92a4173f0bef8f59bbd1bfe5c5606e165a67",
+        "0x46280000": "beca8208ef8f3d7d295e54fd7862054ddee74369e4e7c8105c55b4d49f85dbb2"
+      },
+      "regular_cursor": [
+        28666,
+        28670
+      ],
+      "regular_table_unchanged": true,
+      "regular_total": 4294967295,
+      "returned": 0,
+      "secondary_cursor": [
+        0,
+        0
+      ],
+      "sources": [
+        {
+          "count": 16384,
+          "entry": 2214957700,
+          "link": 2214957616,
+          "loop": "reset"
+        }
+      ],
+      "status_reads": [
+        1,
+        1
+      ]
+    },
+    "h7:0": {
+      "child_pc": null,
+      "events": 16397,
+      "held_id": 28671,
+      "index_stores": 16384,
+      "marks": [
+        [
+          "reset",
+          2214612508,
+          1179713544
+        ],
+        [
+          "acquire-A",
+          2214618292,
+          2214612524
+        ],
+        [
+          "acquired-A",
+          2214612524,
+          2214612524
+        ],
+        [
+          "acquire-B",
+          2214618292,
+          2214612536
+        ],
+        [
+          "acquired-B",
+          2214612536,
+          2214612536
+        ],
+        [
+          "release-A",
+          2214618396,
+          2214612582
+        ],
+        [
+          "release-B",
+          2214618396,
+          1179713544
+        ],
+        [
+          "reset-return",
+          1179713544,
+          0
+        ]
+      ],
+      "old_producer": 28671,
+      "ordered": "a85559629cc25008b1a20113955dda47c5ddfe8fc9849c69fc2fa2b553dec34f",
+      "parent_pc": null,
+      "ranges": {
+        "0x1ec03000": "63264475f9108e90fe8ef6ed785c272201baf7cef7657d819706988b64a20559",
+        "0x3e900000": "b632748ff36179d072f6c8693e0d80e221feacd9c4c28010fd2128d4504971d3",
+        "0x46240000": "beca8208ef8f3d7d295e54fd7862054ddee74369e4e7c8105c55b4d49f85dbb2",
+        "0x46280000": "31a60b2ddfecbfa15f0a53d3b1c50760a9a299d6e2514b664bfe99ff36aa7b63"
+      },
+      "regular_cursor": [
+        28667,
+        28671
+      ],
+      "regular_table_unchanged": true,
+      "regular_total": 4294967295,
+      "returned": 0,
+      "secondary_cursor": [
+        0,
+        0
+      ],
+      "sources": [
+        {
+          "count": 16384,
+          "entry": 2214957700,
+          "link": 2214957616,
+          "loop": "reset"
+        }
+      ],
+      "status_reads": [
+        1,
+        1
+      ]
+    },
+    "h7:1": {
+      "child_pc": null,
+      "events": 16397,
+      "held_id": 28671,
+      "index_stores": 16384,
+      "marks": [
+        [
+          "reset",
+          2214612508,
+          1179713544
+        ],
+        [
+          "acquire-A",
+          2214618292,
+          2214612524
+        ],
+        [
+          "acquired-A",
+          2214612524,
+          2214612524
+        ],
+        [
+          "acquire-B",
+          2214618292,
+          2214612536
+        ],
+        [
+          "acquired-B",
+          2214612536,
+          2214612536
+        ],
+        [
+          "release-A",
+          2214618396,
+          2214612582
+        ],
+        [
+          "release-B",
+          2214618396,
+          1179713544
+        ],
+        [
+          "reset-return",
+          1179713544,
+          0
+        ]
+      ],
+      "old_producer": 28670,
+      "ordered": "7e82ae5c431990f55bfe1f1bf2eb2a3ec63ab5c4d9cf3fb4c342092d78fc2f03",
+      "parent_pc": null,
+      "ranges": {
+        "0x1ec03000": "63264475f9108e90fe8ef6ed785c272201baf7cef7657d819706988b64a20559",
+        "0x3e900000": "e1d769f7a4e1c8e325e2d73da5bb3473f0919a0be3949c726db822530adfdc80",
+        "0x46240000": "fbca94414acc940e7f94e1896b6d92a4173f0bef8f59bbd1bfe5c5606e165a67",
+        "0x46280000": "beca8208ef8f3d7d295e54fd7862054ddee74369e4e7c8105c55b4d49f85dbb2"
+      },
+      "regular_cursor": [
+        28666,
+        28670
+      ],
+      "regular_table_unchanged": true,
+      "regular_total": 4294967295,
+      "returned": 0,
+      "secondary_cursor": [
+        0,
+        0
+      ],
+      "sources": [
+        {
+          "count": 16384,
+          "entry": 2214957700,
+          "link": 2214957616,
+          "loop": "reset"
+        }
+      ],
+      "status_reads": [
+        1,
+        1
+      ]
+    }
+  },
+  "device_owned_ids": 0,
+  "kind": "reset",
+  "modeled_callees": [],
+  "pair": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "physical": false,
+  "regular_fixture_limit": 28672,
+  "scope": "Synthetic pre-use pools only. Native lock calls execute; only nonzero mhartid reads are modeled. No active pool reinitialization or external drain claim.",
+  "secondary_entries": 16384
+}

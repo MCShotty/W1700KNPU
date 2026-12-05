@@ -1,0 +1,80 @@
+{
+  "boot": "d9e94dc93bb03561e49fa47a862a1cb3c2d4bb93a5f716db8fb80febf59b69f6",
+  "capacity_load": {
+    "body_sha256": "c204ef9345e3593a2e0f1599274c2ca2213b23f71c4c6e3dce8e3decbce4fbf2",
+    "capacity": "4a4bdb280a05d20903598e45ecb691c34d4ebee58c3b9f85960c466ac83769fd",
+    "displacement": -2024,
+    "pc": 2214948922,
+    "symbol": "w19_rx_id_pop_4c16",
+    "w22_pair": "21c919a4d1e60e1b8762c670875f88db784d1f3ed41cad29a9942625385253ae",
+    "width": 4,
+    "word": 2173150595
+  },
+  "cohorts": {
+    "child": [
+      {
+        "contents": "139bab194f43b3569309d8192131d6ce7e6a8ae863607603999f9590c640b2a5",
+        "halfwords": 16384,
+        "ordered": "9c1ee6936d8100f8e31a62dfb164ab48b476f792f55332bfdebd3390cf3b3470",
+        "store_pc": 2214957708,
+        "store_width": 2,
+        "table": "small"
+      },
+      {
+        "contents": "8c978811e6e08c2acec48b8e4b67f8673f0d17437e3c6adc9503265ac18241e3",
+        "halfwords": 28672,
+        "ordered": "1122136cb4039dc6a09c4a6c3f5d0687cff41b60119d3a7a89bca2db0508f7fc",
+        "store_pc": 2214957708,
+        "store_width": 2,
+        "table": "regular"
+      },
+      {
+        "contents": "4f81904a9b06c58572a0e5769b3b4ffb99e7bd4be88ee8c2b64a804f483d9dc6",
+        "halfwords": 28672,
+        "ordered": "922080143d22a2c80fa2b6acf715a71f8a7e0c17bf5306f24493612001647cb5",
+        "store_pc": 2214957740,
+        "store_width": 2,
+        "table": "zero"
+      }
+    ],
+    "parent": [
+      {
+        "contents": "139bab194f43b3569309d8192131d6ce7e6a8ae863607603999f9590c640b2a5",
+        "halfwords": 16384,
+        "ordered": "9c1ee6936d8100f8e31a62dfb164ab48b476f792f55332bfdebd3390cf3b3470",
+        "store_pc": 2214612690,
+        "store_width": 2,
+        "table": "small"
+      },
+      {
+        "contents": "8c978811e6e08c2acec48b8e4b67f8673f0d17437e3c6adc9503265ac18241e3",
+        "halfwords": 28672,
+        "ordered": "1122136cb4039dc6a09c4a6c3f5d0687cff41b60119d3a7a89bca2db0508f7fc",
+        "store_pc": 2214612726,
+        "store_width": 2,
+        "table": "regular"
+      },
+      {
+        "contents": "4f81904a9b06c58572a0e5769b3b4ffb99e7bd4be88ee8c2b64a804f483d9dc6",
+        "halfwords": 28672,
+        "ordered": "922080143d22a2c80fa2b6acf715a71f8a7e0c17bf5306f24493612001647cb5",
+        "store_pc": 2214612766,
+        "store_width": 2,
+        "table": "zero"
+      }
+    ]
+  },
+  "combined_stores": 73743,
+  "fixed_field_stores": 15,
+  "full_register_rejoins": 3,
+  "getters": [
+    138,
+    18,
+    29
+  ],
+  "pair": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "physical": false,
+  "same_observed_chronology": true,
+  "table_stores": 73728,
+  "wait_calls": 1
+}

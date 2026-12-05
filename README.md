@@ -1,5 +1,9 @@
 # W1700K NPU and OpenWrt Workbench
 
+## Experimental NPU Progress
+
+The [pool initializer](research/checkpoints/2026-12-05-npu-pool-init/REPORT.md) ran from its original public caller in an emulated cold reset after Linux loader publication. The W25 parent and W26 candidate matched on 73,743 ordered stores; the ordinary startup allocator read a 28,672-entry regular limit 2,048 times per image. The distinct 16,384-entry secondary reset was verified separately on fresh, CPU-owned state. Production TX7 and physical qualification are unchanged.
+
 ## Current Source: OpenWrt r38728
 
 The [CPU-owned ID-return pair](research/checkpoints/2026-12-05-npu-id-return/REPORT.md) integrates the producer-side bookkeeping without replacing the native acquire or release. The parent and candidate agreed on 476 serialized CPU pool transactions per image, the full-size table boundary and 29 unchanged outer RX service cases. A returned ID is not necessarily the next readable one. The cold resets did not reach this public return; the shipping TX7 pair is unchanged.

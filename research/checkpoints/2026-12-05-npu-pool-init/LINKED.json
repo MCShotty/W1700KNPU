@@ -1,0 +1,49 @@
+{
+  "elf": "afe307b5d65109b50c9ddd5447b297a2fc264c87fe5d0eef0aa6d00e210976f8",
+  "ghidra": {
+    "w26_index_fill": {
+      "assembly": "f701f45758cfb325ff540f84870f000c1ee4272bf060169ab4ab6587f0ca0f6a",
+      "bytes": 28,
+      "evidence_id": "ev_0cef2f9d33d2a85238225e8dc93e5a4b8888ce99a57ab79663f6e6ec84111c1a",
+      "pc": 2214957700,
+      "pseudocode": "35d57350de57c431e4665b6665e7f3ba67db9043fe7a29cd21330f7cef255685"
+    },
+    "w26_regular_route": {
+      "assembly": "4328ed69780e4782b3fbda316545958b907bb3ad3a036b4619f42af640894ed4",
+      "bytes": 160,
+      "evidence_id": "ev_efa29a348c35d30e29d623cbed165eb13dfd2c50c66fd43011f407b66d7963b5",
+      "pc": 2214957216,
+      "pseudocode": "e2bfdea5caa32b8cc8913bb5cfbd14a7619d78dcf9afe02459afe8d2eb736659"
+    },
+    "w26_reset_route": {
+      "assembly": "a565b98b820b9c21cfc3fa8310db2e5cd1f970ace161ef14835ebc7505cf9f4f",
+      "bytes": 164,
+      "evidence_id": "ev_30b53cb69a52a3fc36315c6acd7a9a41a330f220fa77b2fd54a413360b356c8f",
+      "pc": 2214957536,
+      "pseudocode": "e01fd021db85b8603d6c229a85aac144e2c5c83241de4f7d804bda787f8b1232"
+    },
+    "w26_small_route": {
+      "assembly": "d35680d2a317c4041129127c9c733f9263abe4b8b4e481a9dc9efe1301921166",
+      "bytes": 160,
+      "evidence_id": "ev_936b5fb65dc88b549378cae82b41a9c9485755711c73c2b7151b85dbb56ce9de",
+      "pc": 2214957056,
+      "pseudocode": "9036ffa5e547ebd9be7ceda768de48b86a6ef7da2f9dfc67e0d65062155e2db8"
+    },
+    "w26_zero_fill": {
+      "assembly": "0fbe8e95d45a886030f1e070f91958e667e09fe9868174805cf28c3a08a6e35c",
+      "bytes": 30,
+      "evidence_id": "ev_a596fffbdd0638791d467ccd8dea09c64e68e25169557bf333843970c2728a1b",
+      "pc": 2214957728,
+      "pseudocode": "c154650bad32eead705ee8b56dd219b04d52cb99e47dcfb35f2be128f74edb26"
+    },
+    "w26_zero_route": {
+      "assembly": "e8ecaba2f305bdc8382ff7d3b1b7a4b1e27d6c1023a03f3cba4f04137a7e764d",
+      "bytes": 160,
+      "evidence_id": "ev_1876b9a2caf7e341e48fc149272c51de8f962ee301e999f8daa570851cb2a814",
+      "pc": 2214957376,
+      "pseudocode": "8be1eaac220b864d8ff06c3005bc66d7b4ecdbbfdbf22cba283e91c5213c2202"
+    }
+  },
+  "pair": "f61f955d695863bdbdd8d21d1636dc453cf63ed6c41b7f9b9d6b8690ac1a3550",
+  "physical": false
+}

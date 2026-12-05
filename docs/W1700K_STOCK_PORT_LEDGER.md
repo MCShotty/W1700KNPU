@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Pool Initializers On The Ordinary Cold Path
+
+The [W26 matched pair](../research/checkpoints/2026-12-05-npu-pool-init/PAIR.json) adds 58 bytes of fill C, 644 bytes of ABI adapters and four replacement words in the ordinary builder and separate secondary reset. The [two stationary reconstructions](../research/checkpoints/2026-12-05-npu-pool-init/SOURCE.json) reproduce all 302 parent bytes. Both existing RX publication fences remain in copied CODE. Three checked-loader acceptance runs and five pre-copy refusals matched; a separate host debugger pass captured both complete destination buffers before and after each run.
+
+[Cold traces](../research/checkpoints/2026-12-05-npu-pool-init/BOOT_EFFECTS.json) matched 73,728 halfword stores plus 15 fixed stores, three full-register rejoins, 2,048 allocations and 8,192 descriptor effects. The [four capacity observations and 2,048 reads](../research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json) establish 28,672 for the regular pool in these two images. The 16,384-entry secondary pool has a distinct pointer and cursors. Its reset did not run during cold boot. Six pre-use public resets, 18 passive prefixes and six same-guest reset-to-regular-return sequences matched, including held ID `0x6fff`. Neither a legacy secondary-pop listing nor a CPU observation establishes a device-owner handoff.
+
+All [12 direct API workers](../research/checkpoints/2026-12-05-npu-pool-init/WORKERS.json) submitted; 214 qualification tests passed with zero skips and all [12 checks on actual inputs](../research/checkpoints/2026-12-05-npu-pool-init/CHECKS.json) passed. The independent production rebuild matched 23 component ELFs and all 25 linked-image tests. The full repository suite passed 646 tests. Production selection is unchanged; this experiment did not qualify a FIT, physical boot, or real-client traffic.
+
 ## 2026-12-05 - Public RX ID Return And The Held-Back Slot
 
 The [W25 pair](../research/checkpoints/2026-12-05-npu-id-return/PAIR.json) adds 78 executable C bytes, 24 glue bytes, and a four-byte replacement immediately after the real acquire. Its [stationary assembly](../research/checkpoints/2026-12-05-npu-id-return/REFERENCE.json) reproduces the entire original 128-byte public put. The native release still returns to the original caller. Eight fresh Linux loader invocations accepted the candidate twice and the direct W24 parent, and rejected all five invalid pairs before copy or I/O. The previously selected RX-ordering fences are present in the copied bytes.
