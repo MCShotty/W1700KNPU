@@ -1,0 +1,26 @@
+{
+  "cohorts": {
+    "child": {
+      "code": "7df47b312ca6b9a4eda29e0ee14325d269b01b1a8dcae332c8f82f138bc8181c",
+      "fence_body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "runtime_data": "1a678283f1692cae8d11ea734b8093a232cdc65219879be3b69b31e5c34e0e47"
+    },
+    "parent": {
+      "code": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71",
+      "fence_body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "runtime_data": "3686981540f71074b58d96354a16b319b86817b4e57fabd193cc05d9f541ebf6"
+    },
+    "selected": {
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "fence_body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "runtime_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6"
+    }
+  },
+  "first_fence": 2214936622,
+  "owner_store": 2214936626,
+  "pair": "27e83285122c8b62ac5746627b1935bfb08b942345d7dd639328b024ff5c1d9f",
+  "physical": false,
+  "previous": "8e84f307728849bc22a26f242ef6744c02244ee5bac13a0730673ca8476ec687",
+  "protected_reserved_component": "packets",
+  "second_fence": 2214936628
+}

@@ -1,0 +1,50 @@
+{
+  "independent_leaf": {
+    "body": "4429c8fc5d5207357bb10a906da8e8c2fcfbdc25af9e74a796a5041fa1d5c53e",
+    "elf": "44d295a158e59d9b5b65d18536895eecdf5ea72c4d6c714b9db54ea67a4fedb9",
+    "linker": "849453164ac75b1a0d1f23910646a08a60ac9694a3679b71df89dcfd654a3f65",
+    "source": "fc38eebd5b2a13a1e182bed63a394452025c541c1e6ca32ba870f6d2bdb1d858"
+  },
+  "pair": "27e83285122c8b62ac5746627b1935bfb08b942345d7dd639328b024ff5c1d9f",
+  "physical": false,
+  "stationary": {
+    "child": {
+      ".setup_builder": {
+        "bytes": 212,
+        "instructions": 69,
+        "sha256": "5bb6c2b8af01dfcde80c8a78defdd7257f36e84035da6b9bd90512f84ff11ff2"
+      },
+      ".setup_leaf": {
+        "bytes": 66,
+        "instructions": 21,
+        "sha256": "933ed3ef76bb698deeccb68629c8dbf3abc94142a5d19973b11e07ea21fd0720"
+      }
+    },
+    "parent": {
+      ".setup_builder": {
+        "bytes": 212,
+        "instructions": 69,
+        "sha256": "84add04f3c09ef086e8e5930479b11fd10f7af8ed5444bc489947c950cdec7eb"
+      },
+      ".setup_leaf": {
+        "bytes": 66,
+        "instructions": 21,
+        "sha256": "4429c8fc5d5207357bb10a906da8e8c2fcfbdc25af9e74a796a5041fa1d5c53e"
+      }
+    },
+    "stock": {
+      ".setup_builder": {
+        "bytes": 212,
+        "instructions": 69,
+        "sha256": "850d92b0532332012e372a519298d941a9533fa80578c517463319bb2254e6c3"
+      },
+      ".setup_leaf": {
+        "bytes": 66,
+        "instructions": 21,
+        "sha256": "4429c8fc5d5207357bb10a906da8e8c2fcfbdc25af9e74a796a5041fa1d5c53e"
+      }
+    }
+  },
+  "stock_builder_reference": "c19deec127b826cabd6a08823579bf48dd688ae5a7649b075e24a9947bcf4ffd",
+  "unchanged_outside_replaced_words": 254
+}

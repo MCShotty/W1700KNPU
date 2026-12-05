@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After Cold Pool Setup
+
+[W28](../research/checkpoints/2026-12-05-npu-pool-setup/REPORT.md) closes reconstruction of both stationary setup functions and the actual cold publication of their data. The hart 3/5 traces distinguish real worker entry, out-of-line dispatch, one inner-link observation, and no return to either original worker caller. They do not establish physical activation or retirement.
+
+1. Join the [earlier six-callback Linux/firmware mailbox evidence](../research/checkpoints/2026-12-03-tx5-cold-inflight/REPORT.md) to the current W28 pointer publication. Identify the actual public delivery, native caller ABI and return for this generation, rather than rediscovering the callback table or inferring delivery from its entries. Keep physical backing out of that conclusion.
+2. Use that joined history to identify which ordinary software callback/dispatch bookkeeping is still native in the experimental pair. Compare any source implementation at its real public boundary against the existing bootstrap contract, keeping hardware admission, ownership, and production selection unchanged.
+3. Device-originated return ownership and generation, genuine engine retirement and hardware IRQ, natural admission, a deployable FIT, board boot and bidirectional client traffic remain separate. Do not change shipping selection, recovery images or pending device ownership on the strength of an emulated cold run.
+
 ## After Secondary Return
 
 The [W27 secondary producer](../research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md) and six selected-image allocation call sites are verified. Two ordinary enclosing functions actually reached the allocation entry in isolated caller-prefix tests; the observer stopped before the callee's first instruction. Two different enclosing workers entered on fresh cold reset, without reaching any secondary producer call.

@@ -1,0 +1,50 @@
+{
+  "01-image-contract": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "02-standalone-source": {
+    "skipped": 0,
+    "tests": 8
+  },
+  "03-stationary-builder": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "04-fixed-effects": {
+    "skipped": 0,
+    "tests": 23
+  },
+  "05-source-kernels": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "06-leaf-runtime": {
+    "skipped": 0,
+    "tests": 20
+  },
+  "07-register-joins": {
+    "skipped": 0,
+    "tests": 20
+  },
+  "08-hart3-cold": {
+    "skipped": 0,
+    "tests": 21
+  },
+  "09-hart5-cold": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "10-checked-loader": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "11-inherited-sections": {
+    "skipped": 0,
+    "tests": 21
+  },
+  "12-cohort-reconciliation": {
+    "skipped": 0,
+    "tests": 25
+  }
+}

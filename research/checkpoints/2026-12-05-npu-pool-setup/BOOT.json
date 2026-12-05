@@ -1,0 +1,1948 @@
+{
+  "cohorts": {
+    "child": {
+      "allocated_ids": 2048,
+      "builder": "25e8cb88c65388a7b3275d16be1e4a82bb0aec5aaa75aacffedf9667d46f9d6b",
+      "capacity": "b316d4ebd3e607fd56141c53f1cdb90627e9d9e6b9063ca681aa5155fd22b5e4",
+      "descriptor_effects": 8192,
+      "inherited": "d12d11ad10e11b6bc3b36f58d58eff12b18348d9fe80f3cffe23c10393d1e5d1",
+      "initializer": {
+        "getters": [
+          [
+            138,
+            2214612682,
+            2214731200
+          ],
+          [
+            18,
+            2214612718,
+            2214731200
+          ],
+          [
+            29,
+            2214612780,
+            2214731200
+          ]
+        ],
+        "loops": {
+          "regular": {
+            "all_registers_matched": true,
+            "contents": "8c978811e6e08c2acec48b8e4b67f8673f0d17437e3c6adc9503265ac18241e3",
+            "halfwords": 28672,
+            "ordered": "1122136cb4039dc6a09c4a6c3f5d0687cff41b60119d3a7a89bca2db0508f7fc",
+            "ra": 2214612718,
+            "rejoin": 2214612738,
+            "sp": 2214731200,
+            "store_pcs": [
+              2214957708
+            ]
+          },
+          "small": {
+            "all_registers_matched": true,
+            "contents": "139bab194f43b3569309d8192131d6ce7e6a8ae863607603999f9590c640b2a5",
+            "halfwords": 16384,
+            "ordered": "9c1ee6936d8100f8e31a62dfb164ab48b476f792f55332bfdebd3390cf3b3470",
+            "ra": 2214612682,
+            "rejoin": 2214612702,
+            "sp": 2214731200,
+            "store_pcs": [
+              2214957708
+            ]
+          },
+          "zero": {
+            "all_registers_matched": true,
+            "contents": "4f81904a9b06c58572a0e5769b3b4ffb99e7bd4be88ee8c2b64a804f483d9dc6",
+            "halfwords": 28672,
+            "ordered": "922080143d22a2c80fa2b6acf715a71f8a7e0c17bf5306f24493612001647cb5",
+            "ra": 2214612758,
+            "rejoin": 2214612776,
+            "sp": 2214731200,
+            "store_pcs": [
+              2214957740
+            ]
+          }
+        },
+        "pointer_publications_match": true,
+        "public": [
+          [
+            "entry",
+            0,
+            2214612598,
+            2214592880
+          ],
+          [
+            "returned",
+            0,
+            2214592880,
+            0
+          ]
+        ],
+        "reinit_public_entries": 0,
+        "rejoin_order": [
+          "small",
+          "regular",
+          "zero"
+        ],
+        "resident_reads": [
+          [
+            2214612746,
+            false
+          ],
+          [
+            2214612758,
+            true
+          ]
+        ],
+        "sequence": [
+          [
+            "store",
+            "secondary-pop-selector",
+            4,
+            28
+          ],
+          [
+            "store",
+            "secondary-pop-companion",
+            4,
+            0
+          ],
+          [
+            "store",
+            "secondary-put-selector",
+            4,
+            29
+          ],
+          [
+            "store",
+            "secondary-put-companion",
+            4,
+            0
+          ],
+          [
+            "store",
+            "regular-pop-selector",
+            4,
+            19
+          ],
+          [
+            "store",
+            "regular-pop-companion",
+            4,
+            0
+          ],
+          [
+            "store",
+            "regular-put-selector",
+            4,
+            20
+          ],
+          [
+            "store",
+            "regular-put-companion",
+            4,
+            0
+          ],
+          [
+            "getter",
+            138,
+            2214612682
+          ],
+          [
+            "store",
+            "secondary-pointer",
+            4,
+            "8a"
+          ],
+          [
+            "fill",
+            "small",
+            16384,
+            "9c1ee6936d8100f8e31a62dfb164ab48b476f792f55332bfdebd3390cf3b3470"
+          ],
+          [
+            "store",
+            "secondary-consumer",
+            2,
+            0
+          ],
+          [
+            "store",
+            "secondary-producer",
+            2,
+            0
+          ],
+          [
+            "getter",
+            18,
+            2214612718
+          ],
+          [
+            "store",
+            "regular-pointer",
+            4,
+            "12"
+          ],
+          [
+            "fill",
+            "regular",
+            28672,
+            "1122136cb4039dc6a09c4a6c3f5d0687cff41b60119d3a7a89bca2db0508f7fc"
+          ],
+          [
+            "resident",
+            2214612746,
+            false
+          ],
+          [
+            "wait",
+            100,
+            2214612758
+          ],
+          [
+            "resident",
+            2214612758,
+            true
+          ],
+          [
+            "fill",
+            "zero",
+            28672,
+            "922080143d22a2c80fa2b6acf715a71f8a7e0c17bf5306f24493612001647cb5"
+          ],
+          [
+            "getter",
+            29,
+            2214612780
+          ],
+          [
+            "store",
+            "last-pointer",
+            4,
+            "1d"
+          ],
+          [
+            "store",
+            "regular-consumer",
+            2,
+            0
+          ],
+          [
+            "store",
+            "regular-producer",
+            2,
+            0
+          ]
+        ],
+        "sources": [
+          {
+            "count": 16384,
+            "entry": 2214957700,
+            "link": 2214957132,
+            "loop": "small"
+          },
+          {
+            "count": 28672,
+            "entry": 2214957700,
+            "link": 2214957292,
+            "loop": "regular"
+          },
+          {
+            "count": 28672,
+            "entry": 2214957728,
+            "link": 2214957460,
+            "loop": "zero"
+          }
+        ],
+        "wait_entries": 1
+      },
+      "limit": {
+        "reads": [
+          {
+            "count": 2048,
+            "hart": 0,
+            "pc": 2214948922,
+            "value": 28672
+          }
+        ],
+        "samples": {
+          "builder_entry": 28672,
+          "builder_return": 28672,
+          "parked": 28672,
+          "published": 28672
+        }
+      },
+      "park": {
+        "admission": 0,
+        "parked": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "7df47b312ca6b9a4eda29e0ee14325d269b01b1a8dcae332c8f82f138bc8181c"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "1a678283f1692cae8d11ea734b8093a232cdc65219879be3b69b31e5c34e0e47"
+        }
+      },
+      "secondary_visits": {
+        "caller-84008f6e": 0,
+        "caller-8400a3f6": 0,
+        "caller-8400aedc": 0,
+        "caller-8400b0a6": 0,
+        "caller-8400b432": 0,
+        "caller-8400b6ba": 0,
+        "caller-8400b7e8": 0,
+        "caller-8400bd96": 0,
+        "caller-8400bea8": 0,
+        "caller-8400c284": 0,
+        "caller-8400cb0e": 1,
+        "caller-8400e3fc": 1,
+        "edge-84008fae": 0,
+        "edge-84009008": 0,
+        "edge-8400a58c": 0,
+        "edge-8400b03e": 0,
+        "edge-8400b100": 0,
+        "edge-8400b408": 0,
+        "edge-8400b4e0": 0,
+        "edge-8400b766": 0,
+        "edge-8400b894": 0,
+        "edge-8400bda2": 0,
+        "edge-8400beb4": 0,
+        "edge-8400c5ee": 0,
+        "edge-8400c6d6": 0,
+        "edge-8400c6ee": 0,
+        "edge-8400c7ec": 0,
+        "edge-8400c90c": 0,
+        "edge-8400ccce": 0,
+        "edge-8400cd08": 0,
+        "edge-8400e680": 0,
+        "secondary_C": 0,
+        "secondary_pop": 0,
+        "secondary_put": 0,
+        "secondary_select": 0
+      },
+      "terminal_pcs": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      }
+    },
+    "parent": {
+      "allocated_ids": 2048,
+      "builder": "25e8cb88c65388a7b3275d16be1e4a82bb0aec5aaa75aacffedf9667d46f9d6b",
+      "capacity": "b316d4ebd3e607fd56141c53f1cdb90627e9d9e6b9063ca681aa5155fd22b5e4",
+      "descriptor_effects": 8192,
+      "inherited": "d12d11ad10e11b6bc3b36f58d58eff12b18348d9fe80f3cffe23c10393d1e5d1",
+      "initializer": {
+        "getters": [
+          [
+            138,
+            2214612682,
+            2214731200
+          ],
+          [
+            18,
+            2214612718,
+            2214731200
+          ],
+          [
+            29,
+            2214612780,
+            2214731200
+          ]
+        ],
+        "loops": {
+          "regular": {
+            "all_registers_matched": true,
+            "contents": "8c978811e6e08c2acec48b8e4b67f8673f0d17437e3c6adc9503265ac18241e3",
+            "halfwords": 28672,
+            "ordered": "1122136cb4039dc6a09c4a6c3f5d0687cff41b60119d3a7a89bca2db0508f7fc",
+            "ra": 2214612718,
+            "rejoin": 2214612738,
+            "sp": 2214731200,
+            "store_pcs": [
+              2214957708
+            ]
+          },
+          "small": {
+            "all_registers_matched": true,
+            "contents": "139bab194f43b3569309d8192131d6ce7e6a8ae863607603999f9590c640b2a5",
+            "halfwords": 16384,
+            "ordered": "9c1ee6936d8100f8e31a62dfb164ab48b476f792f55332bfdebd3390cf3b3470",
+            "ra": 2214612682,
+            "rejoin": 2214612702,
+            "sp": 2214731200,
+            "store_pcs": [
+              2214957708
+            ]
+          },
+          "zero": {
+            "all_registers_matched": true,
+            "contents": "4f81904a9b06c58572a0e5769b3b4ffb99e7bd4be88ee8c2b64a804f483d9dc6",
+            "halfwords": 28672,
+            "ordered": "922080143d22a2c80fa2b6acf715a71f8a7e0c17bf5306f24493612001647cb5",
+            "ra": 2214612758,
+            "rejoin": 2214612776,
+            "sp": 2214731200,
+            "store_pcs": [
+              2214957740
+            ]
+          }
+        },
+        "pointer_publications_match": true,
+        "public": [
+          [
+            "entry",
+            0,
+            2214612598,
+            2214592880
+          ],
+          [
+            "returned",
+            0,
+            2214592880,
+            0
+          ]
+        ],
+        "reinit_public_entries": 0,
+        "rejoin_order": [
+          "small",
+          "regular",
+          "zero"
+        ],
+        "resident_reads": [
+          [
+            2214612746,
+            false
+          ],
+          [
+            2214612758,
+            true
+          ]
+        ],
+        "sequence": [
+          [
+            "store",
+            "secondary-pop-selector",
+            4,
+            28
+          ],
+          [
+            "store",
+            "secondary-pop-companion",
+            4,
+            0
+          ],
+          [
+            "store",
+            "secondary-put-selector",
+            4,
+            29
+          ],
+          [
+            "store",
+            "secondary-put-companion",
+            4,
+            0
+          ],
+          [
+            "store",
+            "regular-pop-selector",
+            4,
+            19
+          ],
+          [
+            "store",
+            "regular-pop-companion",
+            4,
+            0
+          ],
+          [
+            "store",
+            "regular-put-selector",
+            4,
+            20
+          ],
+          [
+            "store",
+            "regular-put-companion",
+            4,
+            0
+          ],
+          [
+            "getter",
+            138,
+            2214612682
+          ],
+          [
+            "store",
+            "secondary-pointer",
+            4,
+            "8a"
+          ],
+          [
+            "fill",
+            "small",
+            16384,
+            "9c1ee6936d8100f8e31a62dfb164ab48b476f792f55332bfdebd3390cf3b3470"
+          ],
+          [
+            "store",
+            "secondary-consumer",
+            2,
+            0
+          ],
+          [
+            "store",
+            "secondary-producer",
+            2,
+            0
+          ],
+          [
+            "getter",
+            18,
+            2214612718
+          ],
+          [
+            "store",
+            "regular-pointer",
+            4,
+            "12"
+          ],
+          [
+            "fill",
+            "regular",
+            28672,
+            "1122136cb4039dc6a09c4a6c3f5d0687cff41b60119d3a7a89bca2db0508f7fc"
+          ],
+          [
+            "resident",
+            2214612746,
+            false
+          ],
+          [
+            "wait",
+            100,
+            2214612758
+          ],
+          [
+            "resident",
+            2214612758,
+            true
+          ],
+          [
+            "fill",
+            "zero",
+            28672,
+            "922080143d22a2c80fa2b6acf715a71f8a7e0c17bf5306f24493612001647cb5"
+          ],
+          [
+            "getter",
+            29,
+            2214612780
+          ],
+          [
+            "store",
+            "last-pointer",
+            4,
+            "1d"
+          ],
+          [
+            "store",
+            "regular-consumer",
+            2,
+            0
+          ],
+          [
+            "store",
+            "regular-producer",
+            2,
+            0
+          ]
+        ],
+        "sources": [
+          {
+            "count": 16384,
+            "entry": 2214957700,
+            "link": 2214957132,
+            "loop": "small"
+          },
+          {
+            "count": 28672,
+            "entry": 2214957700,
+            "link": 2214957292,
+            "loop": "regular"
+          },
+          {
+            "count": 28672,
+            "entry": 2214957728,
+            "link": 2214957460,
+            "loop": "zero"
+          }
+        ],
+        "wait_entries": 1
+      },
+      "limit": {
+        "reads": [
+          {
+            "count": 2048,
+            "hart": 0,
+            "pc": 2214948922,
+            "value": 28672
+          }
+        ],
+        "samples": {
+          "builder_entry": 28672,
+          "builder_return": 28672,
+          "parked": 28672,
+          "published": 28672
+        }
+      },
+      "park": {
+        "admission": 0,
+        "parked": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "6114c8d663a9a7269f5bbbb4b0b4ab2b8bba568954669105448c647bf3041f71"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "3686981540f71074b58d96354a16b319b86817b4e57fabd193cc05d9f541ebf6"
+        }
+      },
+      "secondary_visits": {
+        "caller-84008f6e": 0,
+        "caller-8400a3f6": 0,
+        "caller-8400aedc": 0,
+        "caller-8400b0a6": 0,
+        "caller-8400b432": 0,
+        "caller-8400b6ba": 0,
+        "caller-8400b7e8": 0,
+        "caller-8400bd96": 0,
+        "caller-8400bea8": 0,
+        "caller-8400c284": 0,
+        "caller-8400cb0e": 1,
+        "caller-8400e3fc": 1,
+        "edge-84008fae": 0,
+        "edge-84009008": 0,
+        "edge-8400a58c": 0,
+        "edge-8400b03e": 0,
+        "edge-8400b100": 0,
+        "edge-8400b408": 0,
+        "edge-8400b4e0": 0,
+        "edge-8400b766": 0,
+        "edge-8400b894": 0,
+        "edge-8400bda2": 0,
+        "edge-8400beb4": 0,
+        "edge-8400c5ee": 0,
+        "edge-8400c6d6": 0,
+        "edge-8400c6ee": 0,
+        "edge-8400c7ec": 0,
+        "edge-8400c90c": 0,
+        "edge-8400ccce": 0,
+        "edge-8400cd08": 0,
+        "edge-8400e680": 0,
+        "secondary_C": 0,
+        "secondary_pop": 0,
+        "secondary_put": 0,
+        "secondary_select": 0
+      },
+      "terminal_pcs": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      }
+    }
+  },
+  "observer_writes": false,
+  "pair": "27e83285122c8b62ac5746627b1935bfb08b942345d7dd639328b024ff5c1d9f",
+  "phases": {
+    "child": {
+      "calls": [
+        [
+          "boot",
+          "descriptors",
+          2214966200,
+          2214965496
+        ],
+        [
+          "small_ptr",
+          "pointer",
+          2214966246,
+          2214965668
+        ],
+        [
+          "small_clear",
+          "clear_small",
+          2214966250,
+          2214965816
+        ],
+        [
+          "regular_ptr",
+          "pointer",
+          2214966246,
+          2214965968
+        ],
+        [
+          "finish",
+          "finish",
+          2214966264,
+          2214966120
+        ]
+      ],
+      "stages": {
+        "boot": {
+          "after": {
+            "gpr": "688c58caa85b08591b478ca239d1e8b2848f2d6383e443c7527c4a6f96d2fa18",
+            "ra": 2214592880,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "cddd5ac5f6b2fde326faaedcdc3cce7753fe382b286248e88599b7f38da982d3",
+            "ra": 2214592880,
+            "sp": 2214731216
+          }
+        },
+        "finish": {
+          "after": {
+            "gpr": "1a0f7981e340aa59ccde12f9548d22ad510465367b86609f5f37d4bb3feca8f5",
+            "ra": 2214592880,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "c270e267c6c2bf92bae30366c354dc102402ecfa41dbdf48dc1e340eef9610fc",
+            "ra": 2214592880,
+            "sp": 2214731200
+          }
+        },
+        "regular_ptr": {
+          "after": {
+            "gpr": "c1c056f31534d4617c9e8bb1bed45cc505d668fcf6fd786b7c3ef058124d722b",
+            "ra": 2214612718,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "c1c056f31534d4617c9e8bb1bed45cc505d668fcf6fd786b7c3ef058124d722b",
+            "ra": 2214612718,
+            "sp": 2214731200
+          }
+        },
+        "small_clear": {
+          "after": {
+            "gpr": "a73396fb9dfa97ad1ec8e0fb75c0c86733d2e39c71a8832e44819221ba46af6a",
+            "ra": 2214612682,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "a73396fb9dfa97ad1ec8e0fb75c0c86733d2e39c71a8832e44819221ba46af6a",
+            "ra": 2214612682,
+            "sp": 2214731200
+          }
+        },
+        "small_ptr": {
+          "after": {
+            "gpr": "54a07bb9819cf016a1d7f24efb236317ed98e7891d3cc044c8542d0659478f67",
+            "ra": 2214612682,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "54a07bb9819cf016a1d7f24efb236317ed98e7891d3cc044c8542d0659478f67",
+            "ra": 2214612682,
+            "sp": 2214731200
+          }
+        }
+      },
+      "standalone": 0,
+      "stores": [
+        {
+          "cell": 1049631644,
+          "instruction": 3098881571,
+          "pc": 2214966206,
+          "phase": "boot",
+          "value": 28,
+          "width": 4
+        },
+        {
+          "cell": 1049631648,
+          "instruction": 3120898083,
+          "pc": 2214966212,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631656,
+          "instruction": 3132433443,
+          "pc": 2214966216,
+          "phase": "boot",
+          "value": 29,
+          "width": 4
+        },
+        {
+          "cell": 1049631660,
+          "instruction": 3120899619,
+          "pc": 2214966222,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631672,
+          "instruction": 3132435491,
+          "pc": 2214966226,
+          "phase": "boot",
+          "value": 19,
+          "width": 4
+        },
+        {
+          "cell": 1049631676,
+          "instruction": 3120901667,
+          "pc": 2214966232,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631684,
+          "instruction": 3165987363,
+          "pc": 2214966236,
+          "phase": "boot",
+          "value": 20,
+          "width": 4
+        },
+        {
+          "cell": 1049631688,
+          "instruction": 3154453539,
+          "pc": 2214966240,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631624,
+          "instruction": 49420,
+          "pc": 2214966246,
+          "phase": "small_ptr",
+          "value": "8a",
+          "width": 4
+        },
+        {
+          "cell": 1049631652,
+          "instruction": 3120927267,
+          "pc": 2214966254,
+          "phase": "small_clear",
+          "value": 0,
+          "width": 2
+        },
+        {
+          "cell": 1049631616,
+          "instruction": 2080709667,
+          "pc": 2214966258,
+          "phase": "small_clear",
+          "value": 0,
+          "width": 2
+        },
+        {
+          "cell": 1049631620,
+          "instruction": 49420,
+          "pc": 2214966246,
+          "phase": "regular_ptr",
+          "value": "12",
+          "width": 4
+        },
+        {
+          "cell": 1049631680,
+          "instruction": 3166052387,
+          "pc": 2214966268,
+          "phase": "finish",
+          "value": "1d",
+          "width": 4
+        },
+        {
+          "cell": 1049631668,
+          "instruction": 3120962083,
+          "pc": 2214966272,
+          "phase": "finish",
+          "value": 0,
+          "width": 2
+        },
+        {
+          "cell": 1049631636,
+          "instruction": 2114262563,
+          "pc": 2214966276,
+          "phase": "finish",
+          "value": 0,
+          "width": 2
+        }
+      ]
+    },
+    "parent": {
+      "calls": [],
+      "stages": {
+        "boot": {
+          "after": {
+            "gpr": "688c58caa85b08591b478ca239d1e8b2848f2d6383e443c7527c4a6f96d2fa18",
+            "ra": 2214592880,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "cddd5ac5f6b2fde326faaedcdc3cce7753fe382b286248e88599b7f38da982d3",
+            "ra": 2214592880,
+            "sp": 2214731216
+          }
+        },
+        "finish": {
+          "after": {
+            "gpr": "1a0f7981e340aa59ccde12f9548d22ad510465367b86609f5f37d4bb3feca8f5",
+            "ra": 2214592880,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "c270e267c6c2bf92bae30366c354dc102402ecfa41dbdf48dc1e340eef9610fc",
+            "ra": 2214592880,
+            "sp": 2214731200
+          }
+        },
+        "regular_ptr": {
+          "after": {
+            "gpr": "c1c056f31534d4617c9e8bb1bed45cc505d668fcf6fd786b7c3ef058124d722b",
+            "ra": 2214612718,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "c1c056f31534d4617c9e8bb1bed45cc505d668fcf6fd786b7c3ef058124d722b",
+            "ra": 2214612718,
+            "sp": 2214731200
+          }
+        },
+        "small_clear": {
+          "after": {
+            "gpr": "a73396fb9dfa97ad1ec8e0fb75c0c86733d2e39c71a8832e44819221ba46af6a",
+            "ra": 2214612682,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "a73396fb9dfa97ad1ec8e0fb75c0c86733d2e39c71a8832e44819221ba46af6a",
+            "ra": 2214612682,
+            "sp": 2214731200
+          }
+        },
+        "small_ptr": {
+          "after": {
+            "gpr": "54a07bb9819cf016a1d7f24efb236317ed98e7891d3cc044c8542d0659478f67",
+            "ra": 2214612682,
+            "sp": 2214731200
+          },
+          "before": {
+            "gpr": "54a07bb9819cf016a1d7f24efb236317ed98e7891d3cc044c8542d0659478f67",
+            "ra": 2214612682,
+            "sp": 2214731200
+          }
+        }
+      },
+      "standalone": 0,
+      "stores": [
+        {
+          "cell": 1049631644,
+          "instruction": 3539411491,
+          "pc": 2214612604,
+          "phase": "boot",
+          "value": 28,
+          "width": 4
+        },
+        {
+          "cell": 1049631648,
+          "instruction": 3523715107,
+          "pc": 2214612612,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631656,
+          "instruction": 3505860387,
+          "pc": 2214612622,
+          "phase": "boot",
+          "value": 29,
+          "width": 4
+        },
+        {
+          "cell": 1049631660,
+          "instruction": 3490164003,
+          "pc": 2214612630,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631672,
+          "instruction": 3505860131,
+          "pc": 2214612640,
+          "phase": "boot",
+          "value": 19,
+          "width": 4
+        },
+        {
+          "cell": 1049631676,
+          "instruction": 3490163747,
+          "pc": 2214612648,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631684,
+          "instruction": 3505858595,
+          "pc": 2214612664,
+          "phase": "boot",
+          "value": 20,
+          "width": 4
+        },
+        {
+          "cell": 1049631688,
+          "instruction": 3490161955,
+          "pc": 2214612674,
+          "phase": "boot",
+          "value": 0,
+          "width": 4
+        },
+        {
+          "cell": 1049631624,
+          "instruction": 2124521507,
+          "pc": 2214612682,
+          "phase": "small_ptr",
+          "value": "8a",
+          "width": 4
+        },
+        {
+          "cell": 1049631652,
+          "instruction": 3423048227,
+          "pc": 2214612708,
+          "phase": "small_clear",
+          "value": 0,
+          "width": 2
+        },
+        {
+          "cell": 1049631616,
+          "instruction": 2080480291,
+          "pc": 2214612712,
+          "phase": "small_clear",
+          "value": 0,
+          "width": 2
+        },
+        {
+          "cell": 1049631620,
+          "instruction": 2090970659,
+          "pc": 2214612718,
+          "phase": "regular_ptr",
+          "value": "12",
+          "width": 4
+        },
+        {
+          "cell": 1049631680,
+          "instruction": 3366430755,
+          "pc": 2214612788,
+          "phase": "finish",
+          "value": "1d",
+          "width": 4
+        },
+        {
+          "cell": 1049631668,
+          "instruction": 3322388003,
+          "pc": 2214612796,
+          "phase": "finish",
+          "value": 0,
+          "width": 2
+        },
+        {
+          "cell": 1049631636,
+          "instruction": 2114033187,
+          "pc": 2214612800,
+          "phase": "finish",
+          "value": 0,
+          "width": 2
+        }
+      ]
+    }
+  },
+  "physical": false,
+  "previous": "7081462bfae0e5c28c9acc405b4f914e9124fcd915dab8b75b983d2c396b075c",
+  "register_capture": "610c453d51f1570c46c41adb3d9a16064df67904758905a76f3834009599a04e",
+  "resident": {
+    "child": [
+      [
+        "published",
+        "zero"
+      ],
+      [
+        "guest-store",
+        0,
+        2214592662,
+        "zero"
+      ],
+      [
+        "builder-read",
+        0,
+        2214612746,
+        "zero"
+      ],
+      [
+        "guest-store",
+        0,
+        2214650656,
+        "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+      ],
+      [
+        "native-wait",
+        0,
+        2214609418,
+        100
+      ],
+      [
+        "builder-read",
+        0,
+        2214612758,
+        "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+      ]
+    ],
+    "parent": [
+      [
+        "published",
+        "zero"
+      ],
+      [
+        "guest-store",
+        0,
+        2214592662,
+        "zero"
+      ],
+      [
+        "builder-read",
+        0,
+        2214612746,
+        "zero"
+      ],
+      [
+        "guest-store",
+        0,
+        2214650656,
+        "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+      ],
+      [
+        "native-wait",
+        0,
+        2214609418,
+        100
+      ],
+      [
+        "builder-read",
+        0,
+        2214612758,
+        "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+      ]
+    ]
+  },
+  "schema": "w28-pool-setup/v1",
+  "scope": "cold-pool-setup/actual-registers-and-worker-progress",
+  "workers": {
+    "child": {
+      "3": {
+        "before_first_park_blocks": 5,
+        "caller": [
+          [
+            2214595176,
+            424726767,
+            2214780368
+          ]
+        ],
+        "end": 2214651888,
+        "entry": [
+          [
+            2214650876,
+            2214595180,
+            2214780368
+          ]
+        ],
+        "first_park": [
+          [
+            2214854834,
+            2214878020,
+            2214780112,
+            23,
+            2214650944
+          ]
+        ],
+        "first_pcs": [
+          2214650876,
+          2214650878,
+          2214650880,
+          2214650882,
+          2214650884,
+          2214650886,
+          2214650888,
+          2214650890,
+          2214650892,
+          2214650894,
+          2214650896,
+          2214650898
+        ],
+        "hart": 3,
+        "last_owner_pc": 2214650944,
+        "original_link_visits": [],
+        "outgoing": [
+          {
+            "arrivals": 1,
+            "first_ordinal": 23,
+            "issued": 1,
+            "link": 2214650948,
+            "link_visits": 0,
+            "pc": 2214650944,
+            "rd": 0,
+            "sp": 2214780240,
+            "target": 2214877904,
+            "word": 1761833071
+          }
+        ],
+        "owner": 2214650876,
+        "owner_instruction_visits": 23,
+        "owner_stream": "3fb32df0836957107f39f303580016e79a6ab2e3841a9b5cb02a942c5102eaee",
+        "park_call": [
+          [
+            2214878016,
+            1465942247,
+            2214854834,
+            2214878020,
+            2214780112
+          ],
+          [
+            2214878016,
+            1465942247,
+            2214854834,
+            2214878020,
+            2214780112
+          ]
+        ],
+        "park_entry": [
+          [
+            2214854834,
+            2214878020,
+            2214780112,
+            0
+          ],
+          [
+            2214854834,
+            2214878020,
+            2214780112,
+            1
+          ]
+        ],
+        "park_link_visits": [
+          [
+            2214878020,
+            2214878020,
+            2214780112
+          ]
+        ],
+        "park_visits": 1,
+        "pc_counts": [
+          [
+            2214650876,
+            1
+          ],
+          [
+            2214650878,
+            1
+          ],
+          [
+            2214650880,
+            1
+          ],
+          [
+            2214650882,
+            1
+          ],
+          [
+            2214650884,
+            1
+          ],
+          [
+            2214650886,
+            1
+          ],
+          [
+            2214650888,
+            1
+          ],
+          [
+            2214650890,
+            1
+          ],
+          [
+            2214650892,
+            1
+          ],
+          [
+            2214650894,
+            1
+          ],
+          [
+            2214650896,
+            1
+          ],
+          [
+            2214650898,
+            1
+          ],
+          [
+            2214650900,
+            1
+          ],
+          [
+            2214650902,
+            1
+          ],
+          [
+            2214650904,
+            1
+          ],
+          [
+            2214650906,
+            1
+          ],
+          [
+            2214650910,
+            1
+          ],
+          [
+            2214650914,
+            1
+          ],
+          [
+            2214650918,
+            1
+          ],
+          [
+            2214650922,
+            1
+          ],
+          [
+            2214650926,
+            1
+          ],
+          [
+            2214650928,
+            1
+          ],
+          [
+            2214650944,
+            1
+          ]
+        ],
+        "pending": null,
+        "registration_observed": false,
+        "terminal_pc": 2214854834
+      },
+      "5": {
+        "before_first_park_blocks": 5,
+        "caller": [
+          [
+            2214651900,
+            2972705007,
+            2214813120
+          ]
+        ],
+        "end": 2214645018,
+        "entry": [
+          [
+            2214644494,
+            2214651904,
+            2214813120
+          ]
+        ],
+        "first_park": [
+          [
+            2214854834,
+            2214875148,
+            2214812960,
+            20,
+            2214644542
+          ]
+        ],
+        "first_pcs": [
+          2214644494,
+          2214644496,
+          2214644498,
+          2214644500,
+          2214644502,
+          2214644504,
+          2214644506,
+          2214644508,
+          2214644510,
+          2214644512,
+          2214644514,
+          2214644516
+        ],
+        "hart": 5,
+        "last_owner_pc": 2214644542,
+        "original_link_visits": [],
+        "outgoing": [
+          {
+            "arrivals": 1,
+            "first_ordinal": 20,
+            "issued": 1,
+            "link": 2214644546,
+            "link_visits": 0,
+            "pc": 2214644542,
+            "rd": 0,
+            "sp": 2214813056,
+            "target": 2214875048,
+            "word": 1185120367
+          }
+        ],
+        "owner": 2214644494,
+        "owner_instruction_visits": 20,
+        "owner_stream": "0e1825137efd7b2a27e3a115c002346d24aeb29c9bb92b1b0830c0b311f2453a",
+        "park_call": [
+          [
+            2214875144,
+            182485223,
+            2214854834,
+            2214875148,
+            2214812960
+          ],
+          [
+            2214875144,
+            182485223,
+            2214854834,
+            2214875148,
+            2214812960
+          ]
+        ],
+        "park_entry": [
+          [
+            2214854834,
+            2214875148,
+            2214812960,
+            0
+          ],
+          [
+            2214854834,
+            2214875148,
+            2214812960,
+            1
+          ]
+        ],
+        "park_link_visits": [
+          [
+            2214875148,
+            2214875148,
+            2214812960
+          ]
+        ],
+        "park_visits": 1,
+        "pc_counts": [
+          [
+            2214644494,
+            1
+          ],
+          [
+            2214644496,
+            1
+          ],
+          [
+            2214644498,
+            1
+          ],
+          [
+            2214644500,
+            1
+          ],
+          [
+            2214644502,
+            1
+          ],
+          [
+            2214644504,
+            1
+          ],
+          [
+            2214644506,
+            1
+          ],
+          [
+            2214644508,
+            1
+          ],
+          [
+            2214644510,
+            1
+          ],
+          [
+            2214644512,
+            1
+          ],
+          [
+            2214644514,
+            1
+          ],
+          [
+            2214644516,
+            1
+          ],
+          [
+            2214644518,
+            1
+          ],
+          [
+            2214644520,
+            1
+          ],
+          [
+            2214644522,
+            1
+          ],
+          [
+            2214644526,
+            1
+          ],
+          [
+            2214644530,
+            1
+          ],
+          [
+            2214644534,
+            1
+          ],
+          [
+            2214644538,
+            1
+          ],
+          [
+            2214644542,
+            1
+          ]
+        ],
+        "pending": null,
+        "registration_observed": false,
+        "terminal_pc": 2214854834
+      }
+    },
+    "parent": {
+      "3": {
+        "before_first_park_blocks": 5,
+        "caller": [
+          [
+            2214595176,
+            424726767,
+            2214780368
+          ]
+        ],
+        "end": 2214651888,
+        "entry": [
+          [
+            2214650876,
+            2214595180,
+            2214780368
+          ]
+        ],
+        "first_park": [
+          [
+            2214854834,
+            2214878020,
+            2214780112,
+            23,
+            2214650944
+          ]
+        ],
+        "first_pcs": [
+          2214650876,
+          2214650878,
+          2214650880,
+          2214650882,
+          2214650884,
+          2214650886,
+          2214650888,
+          2214650890,
+          2214650892,
+          2214650894,
+          2214650896,
+          2214650898
+        ],
+        "hart": 3,
+        "last_owner_pc": 2214650944,
+        "original_link_visits": [],
+        "outgoing": [
+          {
+            "arrivals": 1,
+            "first_ordinal": 23,
+            "issued": 1,
+            "link": 2214650948,
+            "link_visits": 0,
+            "pc": 2214650944,
+            "rd": 0,
+            "sp": 2214780240,
+            "target": 2214877904,
+            "word": 1761833071
+          }
+        ],
+        "owner": 2214650876,
+        "owner_instruction_visits": 23,
+        "owner_stream": "3fb32df0836957107f39f303580016e79a6ab2e3841a9b5cb02a942c5102eaee",
+        "park_call": [
+          [
+            2214878016,
+            1465942247,
+            2214854834,
+            2214878020,
+            2214780112
+          ],
+          [
+            2214878016,
+            1465942247,
+            2214854834,
+            2214878020,
+            2214780112
+          ]
+        ],
+        "park_entry": [
+          [
+            2214854834,
+            2214878020,
+            2214780112,
+            0
+          ],
+          [
+            2214854834,
+            2214878020,
+            2214780112,
+            1
+          ]
+        ],
+        "park_link_visits": [
+          [
+            2214878020,
+            2214878020,
+            2214780112
+          ]
+        ],
+        "park_visits": 1,
+        "pc_counts": [
+          [
+            2214650876,
+            1
+          ],
+          [
+            2214650878,
+            1
+          ],
+          [
+            2214650880,
+            1
+          ],
+          [
+            2214650882,
+            1
+          ],
+          [
+            2214650884,
+            1
+          ],
+          [
+            2214650886,
+            1
+          ],
+          [
+            2214650888,
+            1
+          ],
+          [
+            2214650890,
+            1
+          ],
+          [
+            2214650892,
+            1
+          ],
+          [
+            2214650894,
+            1
+          ],
+          [
+            2214650896,
+            1
+          ],
+          [
+            2214650898,
+            1
+          ],
+          [
+            2214650900,
+            1
+          ],
+          [
+            2214650902,
+            1
+          ],
+          [
+            2214650904,
+            1
+          ],
+          [
+            2214650906,
+            1
+          ],
+          [
+            2214650910,
+            1
+          ],
+          [
+            2214650914,
+            1
+          ],
+          [
+            2214650918,
+            1
+          ],
+          [
+            2214650922,
+            1
+          ],
+          [
+            2214650926,
+            1
+          ],
+          [
+            2214650928,
+            1
+          ],
+          [
+            2214650944,
+            1
+          ]
+        ],
+        "pending": null,
+        "registration_observed": false,
+        "terminal_pc": 2214854834
+      },
+      "5": {
+        "before_first_park_blocks": 5,
+        "caller": [
+          [
+            2214651900,
+            2972705007,
+            2214813120
+          ]
+        ],
+        "end": 2214645018,
+        "entry": [
+          [
+            2214644494,
+            2214651904,
+            2214813120
+          ]
+        ],
+        "first_park": [
+          [
+            2214854834,
+            2214875148,
+            2214812960,
+            20,
+            2214644542
+          ]
+        ],
+        "first_pcs": [
+          2214644494,
+          2214644496,
+          2214644498,
+          2214644500,
+          2214644502,
+          2214644504,
+          2214644506,
+          2214644508,
+          2214644510,
+          2214644512,
+          2214644514,
+          2214644516
+        ],
+        "hart": 5,
+        "last_owner_pc": 2214644542,
+        "original_link_visits": [],
+        "outgoing": [
+          {
+            "arrivals": 1,
+            "first_ordinal": 20,
+            "issued": 1,
+            "link": 2214644546,
+            "link_visits": 0,
+            "pc": 2214644542,
+            "rd": 0,
+            "sp": 2214813056,
+            "target": 2214875048,
+            "word": 1185120367
+          }
+        ],
+        "owner": 2214644494,
+        "owner_instruction_visits": 20,
+        "owner_stream": "0e1825137efd7b2a27e3a115c002346d24aeb29c9bb92b1b0830c0b311f2453a",
+        "park_call": [
+          [
+            2214875144,
+            182485223,
+            2214854834,
+            2214875148,
+            2214812960
+          ],
+          [
+            2214875144,
+            182485223,
+            2214854834,
+            2214875148,
+            2214812960
+          ]
+        ],
+        "park_entry": [
+          [
+            2214854834,
+            2214875148,
+            2214812960,
+            0
+          ],
+          [
+            2214854834,
+            2214875148,
+            2214812960,
+            1
+          ]
+        ],
+        "park_link_visits": [
+          [
+            2214875148,
+            2214875148,
+            2214812960
+          ]
+        ],
+        "park_visits": 1,
+        "pc_counts": [
+          [
+            2214644494,
+            1
+          ],
+          [
+            2214644496,
+            1
+          ],
+          [
+            2214644498,
+            1
+          ],
+          [
+            2214644500,
+            1
+          ],
+          [
+            2214644502,
+            1
+          ],
+          [
+            2214644504,
+            1
+          ],
+          [
+            2214644506,
+            1
+          ],
+          [
+            2214644508,
+            1
+          ],
+          [
+            2214644510,
+            1
+          ],
+          [
+            2214644512,
+            1
+          ],
+          [
+            2214644514,
+            1
+          ],
+          [
+            2214644516,
+            1
+          ],
+          [
+            2214644518,
+            1
+          ],
+          [
+            2214644520,
+            1
+          ],
+          [
+            2214644522,
+            1
+          ],
+          [
+            2214644526,
+            1
+          ],
+          [
+            2214644530,
+            1
+          ],
+          [
+            2214644534,
+            1
+          ],
+          [
+            2214644538,
+            1
+          ],
+          [
+            2214644542,
+            1
+          ]
+        ],
+        "pending": null,
+        "registration_observed": false,
+        "terminal_pc": 2214854834
+      }
+    }
+  }
+}

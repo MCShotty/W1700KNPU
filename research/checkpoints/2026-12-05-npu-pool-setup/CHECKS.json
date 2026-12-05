@@ -1,0 +1,257 @@
+{
+  "checks": {
+    "01-image-contract": {
+      "bytes": 2274,
+      "fields": [
+        "code_bytes",
+        "different_code_bytes",
+        "different_island_bytes",
+        "different_stationary_bytes",
+        "elf_file_bytes",
+        "elf_payload_bytes",
+        "getter_links",
+        "sections",
+        "sha256",
+        "sites",
+        "symbols"
+      ],
+      "measured": {
+        "code_bytes": 1099244,
+        "different_code_bytes": 998,
+        "different_island_bytes": 974,
+        "different_stationary_bytes": 24,
+        "elf_file_bytes": 358968,
+        "elf_payload_bytes": 1312
+      },
+      "report_sha256": "7687b61b4a286a3d4a3baf7faa433fb2c62b202641831688afe43c8bee578c89"
+    },
+    "02-standalone-source": {
+      "bytes": 117,
+      "fields": [
+        "bytes",
+        "instructions",
+        "sha256",
+        "stores"
+      ],
+      "measured": {
+        "bytes": 66,
+        "instructions": 21,
+        "stores": 8
+      },
+      "report_sha256": "463674d58f99895bc9ff159b177412756f15dbe43bb4341a8aa675a3d5ae685c"
+    },
+    "03-stationary-builder": {
+      "bytes": 2292,
+      "fields": [
+        "boundaries",
+        "bytes",
+        "getters",
+        "native_reachable",
+        "redirects",
+        "return",
+        "span",
+        "wait"
+      ],
+      "measured": {
+        "boundaries": 69,
+        "bytes": 212
+      },
+      "report_sha256": "41179bacccc38067dca11b76303dd9f65c242dc11f57e00bd519b520c4c788cf"
+    },
+    "04-fixed-effects": {
+      "bytes": 9156,
+      "fields": [
+        "combined_stores",
+        "external_use",
+        "fill_encodings",
+        "fills",
+        "fixed_field_stores",
+        "fixed_writes",
+        "limit",
+        "pair",
+        "physical",
+        "pointer_check",
+        "schema",
+        "selector_links",
+        "sequence",
+        "source_calls",
+        "stage_snapshot_pairs_matched",
+        "static_fixed_operands",
+        "table_stores",
+        "w26_bindings",
+        "wait",
+        "wait_calls",
+        "worker_outgoing_arrivals"
+      ],
+      "measured": {
+        "combined_stores": 73743,
+        "fixed_field_stores": 15,
+        "physical": false,
+        "stage_snapshot_pairs_matched": 10,
+        "table_stores": 73728,
+        "wait_calls": 1
+      },
+      "report_sha256": "d1661ce0fa0c918915dec8d04ada90a7e040a44a50d122ef12638d14647a44c1"
+    },
+    "05-source-kernels": {
+      "bytes": 2795,
+      "fields": [
+        "cold",
+        "hosted",
+        "role"
+      ],
+      "measured": {},
+      "report_sha256": "4c6bbfda897db5cb58d5dae374f840286760ac892e8d5ac2f81acb0a1e37fbb7"
+    },
+    "06-leaf-runtime": {
+      "bytes": 6456,
+      "fields": [
+        "cold",
+        "images",
+        "modeled_callees",
+        "physical",
+        "receipts",
+        "schema",
+        "standalone"
+      ],
+      "measured": {
+        "physical": false
+      },
+      "report_sha256": "df92aa07ee84e671d375ded5e0893eed458a4a56fa46c64751cc6bda952c3785"
+    },
+    "07-register-joins": {
+      "bytes": 3171,
+      "fields": [
+        "boot_projections_checked",
+        "cold",
+        "physical",
+        "register_capture_sha256",
+        "schema",
+        "standalone",
+        "strict_gpr_joins"
+      ],
+      "measured": {
+        "boot_projections_checked": 20,
+        "physical": false
+      },
+      "report_sha256": "872efd873db0e666bca64ed57e7caf1922e97a48fbdab58a486456f143a52437"
+    },
+    "08-hart3-cold": {
+      "bytes": 4158,
+      "fields": [
+        "device_handoff",
+        "hart",
+        "listed_producer",
+        "observation_limit",
+        "observer_writes",
+        "physical",
+        "pins",
+        "schema",
+        "w27",
+        "w28"
+      ],
+      "measured": {
+        "hart": 3,
+        "observer_writes": false,
+        "physical": false
+      },
+      "report_sha256": "4a95f148e2c86f55d6493ab902261bbdb0b46fdef55608313ae6a5ce7120c417"
+    },
+    "09-hart5-cold": {
+      "bytes": 2091,
+      "fields": [
+        "external_delivery",
+        "liveness",
+        "registration",
+        "same_recorded_owner_window",
+        "schema",
+        "sides",
+        "status"
+      ],
+      "measured": {
+        "same_recorded_owner_window": true
+      },
+      "report_sha256": "9ece7493e4c4e7ac9cb0d088853eeca13a5f24b449740455930a7b3e63ed6e9d"
+    },
+    "10-checked-loader": {
+      "bytes": 3223,
+      "fields": [
+        "accepted",
+        "candidate_repeated_identical",
+        "capture_files_checked",
+        "cases",
+        "device_io",
+        "mode",
+        "one_bit_damage",
+        "physical",
+        "pointer_offsets",
+        "production_selected",
+        "raw_data_descriptor_offset",
+        "receipt_sha256",
+        "rejected",
+        "sidecars_checked"
+      ],
+      "measured": {
+        "accepted": 3,
+        "candidate_repeated_identical": true,
+        "capture_files_checked": 48,
+        "physical": false,
+        "production_selected": false,
+        "raw_data_descriptor_offset": 25600,
+        "rejected": 5,
+        "sidecars_checked": 8
+      },
+      "report_sha256": "263a84db25458a108562d41e198c0b603c4b77aaf83603a6922946f6028fceba"
+    },
+    "11-inherited-sections": {
+      "bytes": 3141,
+      "fields": [
+        "different_code_bytes",
+        "elf_sections_byte_verified",
+        "emitted_changed",
+        "firmware_manifest",
+        "images",
+        "inherited_sections",
+        "packets",
+        "pair_sha256",
+        "physical",
+        "production_selected",
+        "rx_ordering",
+        "setup_sections",
+        "source_fragments",
+        "source_lock_sha256",
+        "stationary_changed",
+        "status"
+      ],
+      "measured": {
+        "different_code_bytes": 998,
+        "emitted_changed": 974,
+        "physical": false,
+        "production_selected": false,
+        "stationary_changed": 24
+      },
+      "report_sha256": "f56f8f4adfb6d12b266b3aa1cc564d08d7290addda5070d38c3fd454fa5a25e9"
+    },
+    "12-cohort-reconciliation": {
+      "bytes": 6608,
+      "fields": [
+        "code",
+        "cold",
+        "descriptor_contexts",
+        "history",
+        "limits",
+        "physical",
+        "standalone",
+        "status",
+        "workers"
+      ],
+      "measured": {
+        "physical": false
+      },
+      "report_sha256": "75a4eb33bfa796f47bf81e227faec81dac73b884d4da2292adb4e073cbe96cc7"
+    }
+  },
+  "pair": "27e83285122c8b62ac5746627b1935bfb08b942345d7dd639328b024ff5c1d9f",
+  "physical": false,
+  "workers": "3acefddcb5cad463c0ad7c38922c283c88de7dfba66f42bf328123e8112a7d39"
+}

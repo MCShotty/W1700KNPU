@@ -1,0 +1,111 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/01-image-contract/contract.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/01-image-contract/test_contract.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/LINKED.json"
+  ],
+  "04-fixed-effects": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/04-fixed-effects/effects.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/04-fixed-effects/test_effects.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/04-fixed-effects/actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/04-fixed-effects/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/CHRONOLOGY.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/04-fixed-effects/rv_evidence.py"
+  ],
+  "05-source-kernels": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/05-source-kernels/kernels.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/05-source-kernels/test_kernels.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/05-source-kernels/actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/05-source-kernels/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/SOURCE.json"
+  ],
+  "06-leaf-runtime": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/06-leaf-runtime/leaf_runtime.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/06-leaf-runtime/test_leaf_runtime.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/LEAF.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/leaf_run.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/06-leaf-runtime/actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/06-leaf-runtime/test_actual.py"
+  ],
+  "07-register-joins": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/07-register-joins/joins.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/07-register-joins/test_joins.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/LEAF.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/07-register-joins/actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/07-register-joins/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/SOURCE.json"
+  ],
+  "08-hart3-cold": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/08-hart3-cold/hart3.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/08-hart3-cold/test_hart3.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/work_trace.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json"
+  ],
+  "09-hart5-cold": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/CALLERS.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_cold.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/work_trace.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/09-hart5-cold/hart5.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/09-hart5-cold/test_hart5.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json"
+  ],
+  "11-inherited-sections": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/11-inherited-sections/preserved.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/11-inherited-sections/test_preserved.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PRODUCTION.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-id-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/11-inherited-sections/actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/11-inherited-sections/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/CHRONOLOGY.json"
+  ],
+  "12-cohort-reconciliation": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/ACTUAL.md",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/12-cohort-reconciliation/cohorts.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/12-cohort-reconciliation/test_cohorts.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/LEAF.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/12-cohort-reconciliation/actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/workers/12-cohort-reconciliation/test_actual.py",
+    "research/checkpoints/2026-12-05-npu-pool-setup/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/SOURCE.json"
+  ]
+}

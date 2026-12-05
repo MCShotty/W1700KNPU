@@ -18,7 +18,7 @@ SCOPE="two-loader-resets/normal-cold/pre-use-pool-initialization"
 SLOT=0x3e90469c
 
 
-def inner(*,descendants=None,watch=None):
+def inner(*,descendants=None,watch=None,predecessor=None,fixed_owner=None):
     prev=old_boot.prev;prior=prev.prior;old=prior.w22.parent_boot
     rt=old.co.project_runtime(ROOT);boot=rt.stage_boot_module(ROOT);boot.check_sandbox(ROOT,HERE)
     import reader_boot as rb
@@ -28,8 +28,12 @@ def inner(*,descendants=None,watch=None):
     imgs=p.views() if descendants is None else descendants
     if descendants is None:need(imgs["parent"]==p.prev.views()["child"],"Not W25 bytes")
     else:
-        published=p.views();need(imgs["parent"]==published["child"] and imgs["selected"]==published["selected"],"Not a W26 descendant")
+        published=p.views() if predecessor is None else predecessor[0]
+        need(imgs["parent"]==published["child"] and imgs["selected"]==published["selected"],"Not a checked direct descendant")
         baseline=get(HERE/"BOOT.json")["cohorts"]["child"]
+        if predecessor is not None:
+            before=predecessor[1];need((before["code"]["sha256"],before["runtime_data"]["sha256"])==tuple(map(digest,published["child"])),"Wrong cold predecessor")
+            baseline=dict(baseline,pre=before)
     features=get(HERE/"PAIR.json")["build"]["symbols"]
     sites=hist["sites"];rows={};observed={};limits={}
     for side in ("parent","child"):
@@ -90,7 +94,9 @@ def inner(*,descendants=None,watch=None):
                             0x3e901ba4:("secondary-consumer",2,0),gp+0x7d8:("secondary-producer",2,0),
                             0x3e901bb4:("regular-consumer",2,0),gp+0x7ec:("regular-producer",2,0)}
                     def fixed_store(vm,op,a,n,value,_):
-                        if not active["in"] or hart()!=0 or not p.INIT<=vm.reg_read(rv.UC_RISCV_REG_PC)<0x84004f4a:return
+                        if not active["in"] or hart()!=0:return
+                        pc=vm.reg_read(rv.UC_RISCV_REG_PC)
+                        if not (p.INIT<=pc<0x84004f4a if fixed_owner is None else fixed_owner(side,a,pc)):return
                         name,width,want=fields[a];actual=returned.get(int(want,16)) if isinstance(want,str) else want
                         need(n==width and value&((1<<(8*n))-1)==actual,"Wrong builder store "+name)
                         sequence.append(["store",name,n,want])

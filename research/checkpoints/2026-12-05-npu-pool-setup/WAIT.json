@@ -1,0 +1,53 @@
+{
+  "boot": "070562e99083c3840e3fc29b88d3142589c6d00a8462ecb6ff7d0b21b2833390",
+  "cell": 1049642652,
+  "events": [
+    [
+      "published",
+      "zero"
+    ],
+    [
+      "guest-store",
+      0,
+      2214592662,
+      "zero"
+    ],
+    [
+      "builder-read",
+      0,
+      2214612746,
+      "zero"
+    ],
+    [
+      "guest-store",
+      0,
+      2214650656,
+      "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+    ],
+    [
+      "native-wait",
+      0,
+      2214609418,
+      100
+    ],
+    [
+      "builder-read",
+      0,
+      2214612758,
+      "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853"
+    ]
+  ],
+  "linked_words": {
+    "child": 955719715,
+    "parent": 955719715,
+    "selected": 955719715
+  },
+  "pair": "27e83285122c8b62ac5746627b1935bfb08b942345d7dd639328b024ff5c1d9f",
+  "physical": false,
+  "pointer_hash": "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853",
+  "scope": "CPU observation at a known bootstrap callback store. No physical mapping, hardware signal, or device completion is inferred.",
+  "wait_argument": 100,
+  "writer_before_delay": true,
+  "writer_function": 2214650638,
+  "writer_site": 2214650656
+}

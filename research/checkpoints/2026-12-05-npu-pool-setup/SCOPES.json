@@ -1,0 +1,72 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json"
+  ],
+  "02-standalone-source": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "@native/84004ccc",
+    "research/checkpoints/2026-12-05-npu-pool-init/workers/02-reinit-source/reinit_reference.S"
+  ],
+  "03-stationary-builder": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "@native/84004e76",
+    "research/checkpoints/2026-12-05-npu-pool-init/workers/03-boot-source/boot_reference.S",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json"
+  ],
+  "04-fixed-effects": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT_EFFECTS.json"
+  ],
+  "05-source-kernels": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "@native/84004ccc",
+    "@native/84004e76",
+    "firmware/npu/rx-startup/w19.h"
+  ],
+  "06-leaf-runtime": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "@native/84004ccc",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT.json"
+  ],
+  "07-register-joins": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "@native/84004ccc",
+    "@native/84004e76",
+    "research/checkpoints/2026-12-05-npu-pool-init/loop_trace.py"
+  ],
+  "08-hart3-cold": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/CALLERS.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_cold.py"
+  ],
+  "09-hart5-cold": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/CALLERS.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/secondary_cold.py"
+  ],
+  "10-checked-loader": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/workers/10-loader-check/actual.py",
+    "research/checkpoints/2026-12-05-npu-secondary-return/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json"
+  ],
+  "11-inherited-sections": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-secondary-return/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-id-return/PAIR.json"
+  ],
+  "12-cohort-reconciliation": [
+    "research/checkpoints/2026-12-05-npu-pool-setup/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-pool-init/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/CAPACITY.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json"
+  ]
+}

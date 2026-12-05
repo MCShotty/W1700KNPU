@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Source-Owned Cold Pool Setup
+
+The [W28 checked pair](../research/checkpoints/2026-12-05-npu-pool-setup/REPORT.md) builds the entire 66-byte standalone descriptor initializer and 212-byte builder from source. Ordinary cold reset ran five C calls for 15 fixed data stores and retained W26's three source fill loops. The public standalone leaf did not run on cold boot. A guest bootstrap callback published the nonzero resident pointer after a zero read and before native delay entry. All five full-register rejoins and inherited startup/parking results matched.
+
+[Passive worker observations](../research/checkpoints/2026-12-05-npu-pool-setup/BOOT.json) and their [ordered replay](../research/checkpoints/2026-12-05-npu-pool-setup/CHRONOLOGY.json) distinguish hart 3/5 worker entry, taken startup redirects, two inner helper arrivals, one inner-link visit, and no outer caller return. [Twelve separate programs](../research/checkpoints/2026-12-05-npu-pool-setup/COMPOSE.json) established first use of the freshly initialized descriptors by both CPU-owned producers. No production or physical qualification changed.
+
 ## 2026-12-05 - Secondary CPU-Owned RX Return
 
 The [W27 checked pair](../research/checkpoints/2026-12-05-npu-secondary-return/REPORT.md) implements the secondary ID return with 56 bytes of C while preserving the native post-statistic cursor store, acquisition and release. [608 uninterrupted public returns per image](../research/checkpoints/2026-12-05-npu-secondary-return/SERIES.json) finished with complete inventories. The checked Linux loader accepted the candidate twice and W26 once and rejected five invalid pairs without changing either destination buffer.

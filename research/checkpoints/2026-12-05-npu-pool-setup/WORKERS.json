@@ -1,0 +1,607 @@
+{
+  "confirmed_responses": 226,
+  "effort": "max",
+  "model": "gpt-6.2-sol",
+  "route": "https://api.openai.com/v1/responses",
+  "workers": {
+    "01-image-contract": {
+      "files": {
+        "README.md": "249e1fe6c24ea0ac7bd1a4c4c05a64c0b615d1b984f50276baaf997340564e0a",
+        "actual.py": "6c64602f0ee9bb3df5a95a11b7e487815ad48d369ccfbe3d0ee5b8758feece6a",
+        "contract.py": "e98b85fd9878e33f2b36086e9fb26175b7db1829b13c7cedeaef90319db3642b",
+        "test_actual.py": "89ab28fc5e10d43c33b4a311a0dadb74947a5f84415424ff64414ed780064390",
+        "test_contract.py": "630e7265e3bb6d89462cb86961d5cd3fdcbdde5aaa95b3c8c1d2ce25578b4568",
+        "test_parent_word.py": "6c5b43e63aea22b83d2e1183c49b652f3e3ee14d153d4c1d6ea1b5597298faa5"
+      },
+      "integrated": {
+        "README.md": "249e1fe6c24ea0ac7bd1a4c4c05a64c0b615d1b984f50276baaf997340564e0a",
+        "actual.py": "6c64602f0ee9bb3df5a95a11b7e487815ad48d369ccfbe3d0ee5b8758feece6a",
+        "contract.py": "e98b85fd9878e33f2b36086e9fb26175b7db1829b13c7cedeaef90319db3642b",
+        "test_actual.py": "89ab28fc5e10d43c33b4a311a0dadb74947a5f84415424ff64414ed780064390",
+        "test_contract.py": "630e7265e3bb6d89462cb86961d5cd3fdcbdde5aaa95b3c8c1d2ce25578b4568",
+        "test_parent_word.py": "6c5b43e63aea22b83d2e1183c49b652f3e3ee14d153d4c1d6ea1b5597298faa5"
+      },
+      "runs": [
+        {
+          "completed": 5,
+          "digest": "9cc525ec5b4637b25f9d2df69107b634f252be21c7a3228ed539cb987b1347b1",
+          "files": {
+            "README.md": "249e1fe6c24ea0ac7bd1a4c4c05a64c0b615d1b984f50276baaf997340564e0a",
+            "contract.py": "14245ebfaa8f63d75563f716d1baa88efcf4ee33b51daa648c7063bfcf43b019",
+            "test_contract.py": "dc34c1b21ef8a5c6cfe5aa3026cca15157a36737a9b66d312bf0eb76c7cbd47e"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 6,
+          "digest": "3aafb3642f9437a0b8dc3939f57291e49562ad82df6f735e556143206925c0d3",
+          "files": {
+            "README.md": "249e1fe6c24ea0ac7bd1a4c4c05a64c0b615d1b984f50276baaf997340564e0a",
+            "actual.py": "6c64602f0ee9bb3df5a95a11b7e487815ad48d369ccfbe3d0ee5b8758feece6a",
+            "contract.py": "e98b85fd9878e33f2b36086e9fb26175b7db1829b13c7cedeaef90319db3642b",
+            "test_actual.py": "89ab28fc5e10d43c33b4a311a0dadb74947a5f84415424ff64414ed780064390",
+            "test_contract.py": "630e7265e3bb6d89462cb86961d5cd3fdcbdde5aaa95b3c8c1d2ce25578b4568",
+            "test_parent_word.py": "6c5b43e63aea22b83d2e1183c49b652f3e3ee14d153d4c1d6ea1b5597298faa5"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "02-standalone-source": {
+      "files": {
+        "README.md": "92eac331b2c9c8fa1f01e80c9199adf6499371e037f9f0f6384d097f70fe320d",
+        "leaf.py": "e86030d6242328ef455870b53237b7f77f51c087a382544bea163b0f93ef1c7f",
+        "leaf_reference.S": "fc38eebd5b2a13a1e182bed63a394452025c541c1e6ca32ba870f6d2bdb1d858",
+        "leaf_reference.ld": "849453164ac75b1a0d1f23910646a08a60ac9694a3679b71df89dcfd654a3f65",
+        "test_leaf.py": "8eba264670e71fe4ab68a1f95a4ddb2d9c64ace6f9401b6abfaab14b633a270a"
+      },
+      "integrated": {
+        "README.md": "92eac331b2c9c8fa1f01e80c9199adf6499371e037f9f0f6384d097f70fe320d",
+        "leaf.py": "e86030d6242328ef455870b53237b7f77f51c087a382544bea163b0f93ef1c7f",
+        "leaf_reference.S": "fc38eebd5b2a13a1e182bed63a394452025c541c1e6ca32ba870f6d2bdb1d858",
+        "leaf_reference.ld": "849453164ac75b1a0d1f23910646a08a60ac9694a3679b71df89dcfd654a3f65",
+        "test_leaf.py": "8eba264670e71fe4ab68a1f95a4ddb2d9c64ace6f9401b6abfaab14b633a270a"
+      },
+      "runs": [
+        {
+          "completed": 5,
+          "digest": "9ea6232dbac4ee05ddcd01f78a71ecc2f78733c8499ff227cadcc8fc6dd94ff9",
+          "files": {
+            "README.md": "92eac331b2c9c8fa1f01e80c9199adf6499371e037f9f0f6384d097f70fe320d",
+            "leaf.py": "e86030d6242328ef455870b53237b7f77f51c087a382544bea163b0f93ef1c7f",
+            "leaf_reference.S": "fc38eebd5b2a13a1e182bed63a394452025c541c1e6ca32ba870f6d2bdb1d858",
+            "leaf_reference.ld": "849453164ac75b1a0d1f23910646a08a60ac9694a3679b71df89dcfd654a3f65",
+            "test_leaf.py": "8eba264670e71fe4ab68a1f95a4ddb2d9c64ace6f9401b6abfaab14b633a270a"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "03-stationary-builder": {
+      "files": {
+        "README.md": "c5ae5f30892348643e823a59213ab9b18defda1e17daa08f69b20fc3eee0fcff",
+        "builder.py": "0161ca2228aa6a2f9d754dd2d1b50ac94b06476913ecb86bd11680f9d90c8c7a",
+        "test_builder.py": "69f9195860f17c60e02f950b8ff046d4c69918e8079671e4a2ac4e82e3c428b5"
+      },
+      "integrated": {
+        "README.md": "c5ae5f30892348643e823a59213ab9b18defda1e17daa08f69b20fc3eee0fcff",
+        "builder.py": "0161ca2228aa6a2f9d754dd2d1b50ac94b06476913ecb86bd11680f9d90c8c7a",
+        "test_builder.py": "69f9195860f17c60e02f950b8ff046d4c69918e8079671e4a2ac4e82e3c428b5"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "6c04b0a244e87a964ef99bd5945b1a2630744f5b5161c0ea9aa02802aa9bc76a",
+          "files": {
+            "README.md": "c5ae5f30892348643e823a59213ab9b18defda1e17daa08f69b20fc3eee0fcff",
+            "builder.py": "0161ca2228aa6a2f9d754dd2d1b50ac94b06476913ecb86bd11680f9d90c8c7a",
+            "test_builder.py": "69f9195860f17c60e02f950b8ff046d4c69918e8079671e4a2ac4e82e3c428b5"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "04-fixed-effects": {
+      "files": {
+        "README.md": "9d653c8759be53adc09d5d9b879c63aeb84f371ffbee2781971a4e1ce977dadc",
+        "actual.py": "d8acf93c000f7e50a83433847eb831a3f366f351f4b91e4958b9b31263353ca6",
+        "effects.py": "1325209dca48623181439dad83fa39f9e547f59d77378d647c6566c54abd2d75",
+        "fill_hashes.py": "71fda7b1e4482720977f7a63dcb4f9ebe1af07deca1686617a8d9fa4abbeaf4c",
+        "rv_evidence.py": "51974cde290cdb5277a65697ea9d14098a1b77aed7a2b7460c7476d531e0cdaf",
+        "test_actual.py": "cb35b5fd7e1ff776da8428cb8d01c5d500fdbde8296a7dde7dd1694a962eae63",
+        "test_effects.py": "4924b5a3df588bb06bdb7e613f4e4da8fd3aaacb7aadc4f9bd8f174f85cc7504",
+        "test_inner_arrivals.py": "ccf72650b478c71f3505c79f131af19531fa7e1f95f0e1a24bc8284c7f01975c"
+      },
+      "integrated": {
+        "README.md": "9d653c8759be53adc09d5d9b879c63aeb84f371ffbee2781971a4e1ce977dadc",
+        "actual.py": "d8acf93c000f7e50a83433847eb831a3f366f351f4b91e4958b9b31263353ca6",
+        "effects.py": "1325209dca48623181439dad83fa39f9e547f59d77378d647c6566c54abd2d75",
+        "fill_hashes.py": "71fda7b1e4482720977f7a63dcb4f9ebe1af07deca1686617a8d9fa4abbeaf4c",
+        "rv_evidence.py": "51974cde290cdb5277a65697ea9d14098a1b77aed7a2b7460c7476d531e0cdaf",
+        "test_actual.py": "cb35b5fd7e1ff776da8428cb8d01c5d500fdbde8296a7dde7dd1694a962eae63",
+        "test_effects.py": "4924b5a3df588bb06bdb7e613f4e4da8fd3aaacb7aadc4f9bd8f174f85cc7504",
+        "test_inner_arrivals.py": "ccf72650b478c71f3505c79f131af19531fa7e1f95f0e1a24bc8284c7f01975c"
+      },
+      "runs": [
+        {
+          "completed": 8,
+          "digest": "c5be15af3f9906a2efcf3f26950bd2c3a9f342abd9730729d08ac40b0148ff60",
+          "files": {
+            "README.md": "9d653c8759be53adc09d5d9b879c63aeb84f371ffbee2781971a4e1ce977dadc",
+            "effects.py": "1325209dca48623181439dad83fa39f9e547f59d77378d647c6566c54abd2d75",
+            "test_effects.py": "4924b5a3df588bb06bdb7e613f4e4da8fd3aaacb7aadc4f9bd8f174f85cc7504"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 14,
+          "digest": "c2d362d5f314bb6d8fa2d8d601c371a0e97f1f8c49c124c37d24455c363de962",
+          "files": {
+            "README.md": "9d653c8759be53adc09d5d9b879c63aeb84f371ffbee2781971a4e1ce977dadc",
+            "actual.py": "4dc84ba7b883322653d82831c69543a93ebbd972fe91410115b1f7d8f41c655a",
+            "effects.py": "1325209dca48623181439dad83fa39f9e547f59d77378d647c6566c54abd2d75",
+            "fill_hashes.py": "71fda7b1e4482720977f7a63dcb4f9ebe1af07deca1686617a8d9fa4abbeaf4c",
+            "rv_evidence.py": "51974cde290cdb5277a65697ea9d14098a1b77aed7a2b7460c7476d531e0cdaf",
+            "test_actual.py": "cb35b5fd7e1ff776da8428cb8d01c5d500fdbde8296a7dde7dd1694a962eae63",
+            "test_effects.py": "4924b5a3df588bb06bdb7e613f4e4da8fd3aaacb7aadc4f9bd8f174f85cc7504"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 7,
+          "digest": "265b22742c853bd0e83ca2c122a4837fc5fe339dadc0fee531cf213a97e6edad",
+          "files": {
+            "README.md": "9d653c8759be53adc09d5d9b879c63aeb84f371ffbee2781971a4e1ce977dadc",
+            "actual.py": "d8acf93c000f7e50a83433847eb831a3f366f351f4b91e4958b9b31263353ca6",
+            "effects.py": "1325209dca48623181439dad83fa39f9e547f59d77378d647c6566c54abd2d75",
+            "fill_hashes.py": "71fda7b1e4482720977f7a63dcb4f9ebe1af07deca1686617a8d9fa4abbeaf4c",
+            "rv_evidence.py": "51974cde290cdb5277a65697ea9d14098a1b77aed7a2b7460c7476d531e0cdaf",
+            "test_actual.py": "cb35b5fd7e1ff776da8428cb8d01c5d500fdbde8296a7dde7dd1694a962eae63",
+            "test_effects.py": "4924b5a3df588bb06bdb7e613f4e4da8fd3aaacb7aadc4f9bd8f174f85cc7504",
+            "test_inner_arrivals.py": "ccf72650b478c71f3505c79f131af19531fa7e1f95f0e1a24bc8284c7f01975c"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "05-source-kernels": {
+      "files": {
+        "README.md": "5dfcc090c57bf03456439461f27b0fa8fc8f409066cd35e954a69fc20462e34a",
+        "actual.py": "b0876f76910c6ef0c9f3e74b5bcfe367b0e8435a86165b3299a71fe61d6633be",
+        "kernels.py": "ac2582d7b6abc289acb87f3c120647ea01eb7eb8a5444232a7f337fecf0d1bea",
+        "setup_proposal.c": "2e09fecda18e33c661374bb810a3178ace02b7069fef0033371abacde71018c5",
+        "test_actual.py": "e191e7d42043b11477a3e11c706c0c260a307eb1f7f93aa4269166568d634015",
+        "test_artifact_roles.py": "1c3c608d16ff83dc59d5baa096ab3e05193b4b354d2e519755567a761609b58b",
+        "test_kernels.py": "36239badf645502a8d4b2cd24128d60bce7c6a2fd17aa67a472b7630e02957e4"
+      },
+      "integrated": {
+        "README.md": "5dfcc090c57bf03456439461f27b0fa8fc8f409066cd35e954a69fc20462e34a",
+        "actual.py": "b0876f76910c6ef0c9f3e74b5bcfe367b0e8435a86165b3299a71fe61d6633be",
+        "kernels.py": "ac2582d7b6abc289acb87f3c120647ea01eb7eb8a5444232a7f337fecf0d1bea",
+        "setup_proposal.c": "2e09fecda18e33c661374bb810a3178ace02b7069fef0033371abacde71018c5",
+        "test_actual.py": "e191e7d42043b11477a3e11c706c0c260a307eb1f7f93aa4269166568d634015",
+        "test_artifact_roles.py": "1c3c608d16ff83dc59d5baa096ab3e05193b4b354d2e519755567a761609b58b",
+        "test_kernels.py": "36239badf645502a8d4b2cd24128d60bce7c6a2fd17aa67a472b7630e02957e4"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "d91866c70813c3a2f52f8b92392a380e6aa4c7355b04aaeaebb0e7e34baa6444",
+          "files": {
+            "README.md": "5dfcc090c57bf03456439461f27b0fa8fc8f409066cd35e954a69fc20462e34a",
+            "kernels.py": "ac2582d7b6abc289acb87f3c120647ea01eb7eb8a5444232a7f337fecf0d1bea",
+            "setup_proposal.c": "2e09fecda18e33c661374bb810a3178ace02b7069fef0033371abacde71018c5",
+            "test_kernels.py": "36239badf645502a8d4b2cd24128d60bce7c6a2fd17aa67a472b7630e02957e4"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 14,
+          "digest": "c2fdd5db38ccae7bc6fd282c114b6543a5ad5d42f150fb38a9c8086b0eed0ef3",
+          "files": {
+            "README.md": "5dfcc090c57bf03456439461f27b0fa8fc8f409066cd35e954a69fc20462e34a",
+            "actual.py": "db2e87f6e2fd4e783081feffdd6f7d121b4c363b16787d921edc18b766e77742",
+            "kernels.py": "ac2582d7b6abc289acb87f3c120647ea01eb7eb8a5444232a7f337fecf0d1bea",
+            "setup_proposal.c": "2e09fecda18e33c661374bb810a3178ace02b7069fef0033371abacde71018c5",
+            "test_actual.py": "e191e7d42043b11477a3e11c706c0c260a307eb1f7f93aa4269166568d634015",
+            "test_kernels.py": "36239badf645502a8d4b2cd24128d60bce7c6a2fd17aa67a472b7630e02957e4"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 7,
+          "digest": "4953b8d67c79ee67f2bdb01e278266ec517d0a711b25561f61f3f7ff11992c91",
+          "files": {
+            "README.md": "5dfcc090c57bf03456439461f27b0fa8fc8f409066cd35e954a69fc20462e34a",
+            "actual.py": "b0876f76910c6ef0c9f3e74b5bcfe367b0e8435a86165b3299a71fe61d6633be",
+            "kernels.py": "ac2582d7b6abc289acb87f3c120647ea01eb7eb8a5444232a7f337fecf0d1bea",
+            "setup_proposal.c": "2e09fecda18e33c661374bb810a3178ace02b7069fef0033371abacde71018c5",
+            "test_actual.py": "e191e7d42043b11477a3e11c706c0c260a307eb1f7f93aa4269166568d634015",
+            "test_artifact_roles.py": "1c3c608d16ff83dc59d5baa096ab3e05193b4b354d2e519755567a761609b58b",
+            "test_kernels.py": "36239badf645502a8d4b2cd24128d60bce7c6a2fd17aa67a472b7630e02957e4"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "06-leaf-runtime": {
+      "files": {
+        "README.md": "385f59bad2eca3625532211a8787945200303ac0b81a98f898539692d64a922b",
+        "actual.py": "e10410663edbd2f94691f255bd711ad46a56388d27688ba4b804ec350444f74e",
+        "leaf_runtime.py": "b671ae9f1b6868da5b0fdf9456e3e492187144f28962c53a9c4a40372aea0841",
+        "test_actual.py": "ac61caf8eddedaefad7b1b93e954838b97093e8b18d271aba7fd073499cb33ee",
+        "test_leaf_runtime.py": "04b0a64875f91373ee1ada1c6b00e96d080788b49f3d44fe889262572eefbfde",
+        "test_selected_comparator.py": "437c345d78145aca648e7fdc9a927a2bba6e441bb54bf6f9988555eea7589491"
+      },
+      "integrated": {
+        "README.md": "385f59bad2eca3625532211a8787945200303ac0b81a98f898539692d64a922b",
+        "actual.py": "e10410663edbd2f94691f255bd711ad46a56388d27688ba4b804ec350444f74e",
+        "leaf_runtime.py": "b671ae9f1b6868da5b0fdf9456e3e492187144f28962c53a9c4a40372aea0841",
+        "test_actual.py": "ac61caf8eddedaefad7b1b93e954838b97093e8b18d271aba7fd073499cb33ee",
+        "test_leaf_runtime.py": "04b0a64875f91373ee1ada1c6b00e96d080788b49f3d44fe889262572eefbfde",
+        "test_selected_comparator.py": "437c345d78145aca648e7fdc9a927a2bba6e441bb54bf6f9988555eea7589491"
+      },
+      "runs": [
+        {
+          "completed": 8,
+          "digest": "a7cd87ca332e6d0638fe2b1e780ea899be5eee57b2fdcf853ffdc1f488a06595",
+          "files": {
+            "README.md": "385f59bad2eca3625532211a8787945200303ac0b81a98f898539692d64a922b",
+            "leaf_runtime.py": "b671ae9f1b6868da5b0fdf9456e3e492187144f28962c53a9c4a40372aea0841",
+            "test_leaf_runtime.py": "04b0a64875f91373ee1ada1c6b00e96d080788b49f3d44fe889262572eefbfde"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 12,
+          "digest": "ba17397453a73ec88b67ac3b8d9da1bd8e1b50f55480a48b90e2b899f5cbd4e5",
+          "files": {
+            "README.md": "385f59bad2eca3625532211a8787945200303ac0b81a98f898539692d64a922b",
+            "actual.py": "f81af0c31d8f4dfa3808b5b7c233191c86250d2e715e05ab3914aace42fb62a1",
+            "leaf_runtime.py": "b671ae9f1b6868da5b0fdf9456e3e492187144f28962c53a9c4a40372aea0841",
+            "test_actual.py": "ac61caf8eddedaefad7b1b93e954838b97093e8b18d271aba7fd073499cb33ee",
+            "test_leaf_runtime.py": "04b0a64875f91373ee1ada1c6b00e96d080788b49f3d44fe889262572eefbfde"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 8,
+          "digest": "73e2955956d4192413cade5fd0b0fbdb347f60b709d253e34d55ac65b1ca277d",
+          "files": {
+            "README.md": "385f59bad2eca3625532211a8787945200303ac0b81a98f898539692d64a922b",
+            "actual.py": "e10410663edbd2f94691f255bd711ad46a56388d27688ba4b804ec350444f74e",
+            "leaf_runtime.py": "b671ae9f1b6868da5b0fdf9456e3e492187144f28962c53a9c4a40372aea0841",
+            "test_actual.py": "ac61caf8eddedaefad7b1b93e954838b97093e8b18d271aba7fd073499cb33ee",
+            "test_leaf_runtime.py": "04b0a64875f91373ee1ada1c6b00e96d080788b49f3d44fe889262572eefbfde",
+            "test_selected_comparator.py": "437c345d78145aca648e7fdc9a927a2bba6e441bb54bf6f9988555eea7589491"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "07-register-joins": {
+      "files": {
+        "README.md": "3d8f8ceb45d1efed9abc89263545fa73def862166b7dae9d4399969fbc45a460",
+        "actual.py": "2e7845c4a7fd6da6de2290a74b9ad5251efc33ee6d06f7fa565d44f19c834397",
+        "joins.py": "3271be54019bc87981ba5c4c504d757ec9f2fda347a19b74a398577222090399",
+        "rv32_slice.py": "c259565500f4a87d51a91e68baaa6a8f4ab415fc51ca1c519255edf084fa1ea3",
+        "test_actual.py": "f8ab1e48f727ec8a150e5dd01bc6abb182eeca2f5f20b5dc338332eda0d5b298",
+        "test_artifact_roles.py": "588c591f094012fdb0a7632944e22a90b50894751bc7f1c9486457d979166f47",
+        "test_joins.py": "41d613711911c5d0c25a16f5ba146a61ded7a7bc320a476011774cce949cedef"
+      },
+      "integrated": {
+        "README.md": "3d8f8ceb45d1efed9abc89263545fa73def862166b7dae9d4399969fbc45a460",
+        "actual.py": "2e7845c4a7fd6da6de2290a74b9ad5251efc33ee6d06f7fa565d44f19c834397",
+        "joins.py": "3271be54019bc87981ba5c4c504d757ec9f2fda347a19b74a398577222090399",
+        "rv32_slice.py": "c259565500f4a87d51a91e68baaa6a8f4ab415fc51ca1c519255edf084fa1ea3",
+        "test_actual.py": "f8ab1e48f727ec8a150e5dd01bc6abb182eeca2f5f20b5dc338332eda0d5b298",
+        "test_artifact_roles.py": "588c591f094012fdb0a7632944e22a90b50894751bc7f1c9486457d979166f47",
+        "test_joins.py": "41d613711911c5d0c25a16f5ba146a61ded7a7bc320a476011774cce949cedef"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "b7d8f79094303229b328a8ebdc234b2ca9655897120d21bcf38d9e3471eea237",
+          "files": {
+            "README.md": "3d8f8ceb45d1efed9abc89263545fa73def862166b7dae9d4399969fbc45a460",
+            "joins.py": "3271be54019bc87981ba5c4c504d757ec9f2fda347a19b74a398577222090399",
+            "test_joins.py": "41d613711911c5d0c25a16f5ba146a61ded7a7bc320a476011774cce949cedef"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 10,
+          "digest": "280ef84d4192e8e310322a25ee0b3ebf1fb0d42c8de4d6a274b77a457a8cbc98",
+          "files": {
+            "README.md": "3d8f8ceb45d1efed9abc89263545fa73def862166b7dae9d4399969fbc45a460",
+            "actual.py": "5c2cddcc72b369fc764576276e829525ce506fcba2e2d3eb5628102013c1e3db",
+            "joins.py": "3271be54019bc87981ba5c4c504d757ec9f2fda347a19b74a398577222090399",
+            "rv32_slice.py": "c259565500f4a87d51a91e68baaa6a8f4ab415fc51ca1c519255edf084fa1ea3",
+            "test_actual.py": "f8ab1e48f727ec8a150e5dd01bc6abb182eeca2f5f20b5dc338332eda0d5b298",
+            "test_joins.py": "41d613711911c5d0c25a16f5ba146a61ded7a7bc320a476011774cce949cedef"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 5,
+          "digest": "bdd69a73d81866a2e076a862614e64a6e8e65ad13f6739dabab2b78b7550517b",
+          "files": {
+            "README.md": "3d8f8ceb45d1efed9abc89263545fa73def862166b7dae9d4399969fbc45a460",
+            "actual.py": "2e7845c4a7fd6da6de2290a74b9ad5251efc33ee6d06f7fa565d44f19c834397",
+            "joins.py": "3271be54019bc87981ba5c4c504d757ec9f2fda347a19b74a398577222090399",
+            "rv32_slice.py": "c259565500f4a87d51a91e68baaa6a8f4ab415fc51ca1c519255edf084fa1ea3",
+            "test_actual.py": "f8ab1e48f727ec8a150e5dd01bc6abb182eeca2f5f20b5dc338332eda0d5b298",
+            "test_artifact_roles.py": "588c591f094012fdb0a7632944e22a90b50894751bc7f1c9486457d979166f47",
+            "test_joins.py": "41d613711911c5d0c25a16f5ba146a61ded7a7bc320a476011774cce949cedef"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "08-hart3-cold": {
+      "files": {
+        "README.md": "332618c8a366de0935506062563d75562c841ca74cf4f0699169c683556d4ee7",
+        "actual.py": "ee7f91ceae2310429ea177d6a624b2d37126f35b71ae921918971cf898ad2bdf",
+        "hart3.py": "2d04015258d774c11655da52f2b0478e8eddaaabed1b8e34695d706a5aa4562f",
+        "test_actual.py": "8a47e82b6b9a46f9c3f82d65cc0f678401f8505cf515cf0e85c71ab184f99129",
+        "test_hart3.py": "103b0e5a80c7bdbc2283662f912add29f16913a47671d95c26e810f7fddb082b"
+      },
+      "integrated": {
+        "README.md": "332618c8a366de0935506062563d75562c841ca74cf4f0699169c683556d4ee7",
+        "actual.py": "ee7f91ceae2310429ea177d6a624b2d37126f35b71ae921918971cf898ad2bdf",
+        "hart3.py": "2d04015258d774c11655da52f2b0478e8eddaaabed1b8e34695d706a5aa4562f",
+        "test_actual.py": "8a47e82b6b9a46f9c3f82d65cc0f678401f8505cf515cf0e85c71ab184f99129",
+        "test_hart3.py": "103b0e5a80c7bdbc2283662f912add29f16913a47671d95c26e810f7fddb082b"
+      },
+      "runs": [
+        {
+          "completed": 8,
+          "digest": "8096e471d5a81234bb2a93a27c70dfe61f41e30367d3c02e116cbcb66e83d62f",
+          "files": {
+            "README.md": "332618c8a366de0935506062563d75562c841ca74cf4f0699169c683556d4ee7",
+            "hart3.py": "2d04015258d774c11655da52f2b0478e8eddaaabed1b8e34695d706a5aa4562f",
+            "test_hart3.py": "103b0e5a80c7bdbc2283662f912add29f16913a47671d95c26e810f7fddb082b"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 7,
+          "digest": "1b1532c1b85896e589b0f5fe16b0699baf5b22e7aa66de097ffadeec3310adb6",
+          "files": {
+            "README.md": "332618c8a366de0935506062563d75562c841ca74cf4f0699169c683556d4ee7",
+            "actual.py": "ee7f91ceae2310429ea177d6a624b2d37126f35b71ae921918971cf898ad2bdf",
+            "hart3.py": "2d04015258d774c11655da52f2b0478e8eddaaabed1b8e34695d706a5aa4562f",
+            "test_actual.py": "8a47e82b6b9a46f9c3f82d65cc0f678401f8505cf515cf0e85c71ab184f99129",
+            "test_hart3.py": "103b0e5a80c7bdbc2283662f912add29f16913a47671d95c26e810f7fddb082b"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "09-hart5-cold": {
+      "files": {
+        "README.md": "e4150e097d4bda330c7597f62a76c97a65058b189d71e31eed69dad20aea1554",
+        "actual.py": "2cfcd5cb5e9ca30b56361e8df2243e7102056c24f4b3d58324902886c2b092c5",
+        "hart5.py": "ab787604fa5f5ec3d4e8362763a594f3765c031a244143b538ee9bf8bdc73113",
+        "test_actual.py": "e5354c8f2799eed08bfd237d1916b4cd3fbe5f1fa5b81c2dcdeda926136c0a68",
+        "test_hart5.py": "806d2990e20ace20785e6bc84b9a974b3f2b76bae84ad48523093fac96c44c93"
+      },
+      "integrated": {
+        "README.md": "e4150e097d4bda330c7597f62a76c97a65058b189d71e31eed69dad20aea1554",
+        "actual.py": "2cfcd5cb5e9ca30b56361e8df2243e7102056c24f4b3d58324902886c2b092c5",
+        "hart5.py": "ab787604fa5f5ec3d4e8362763a594f3765c031a244143b538ee9bf8bdc73113",
+        "test_actual.py": "e5354c8f2799eed08bfd237d1916b4cd3fbe5f1fa5b81c2dcdeda926136c0a68",
+        "test_hart5.py": "806d2990e20ace20785e6bc84b9a974b3f2b76bae84ad48523093fac96c44c93"
+      },
+      "runs": [
+        {
+          "completed": 2,
+          "digest": "fd15bcc62766c69d9431b0d12980f358e952a3b4266e9539a6088a58bf4b9dbd",
+          "files": {},
+          "incomplete": 1,
+          "status": "failed"
+        },
+        {
+          "completed": 7,
+          "digest": "ec12e7fce17dc996db2be94ae758b26eb6eb12957ae7a080f620b2ec26acb219",
+          "files": {
+            "README.md": "e4150e097d4bda330c7597f62a76c97a65058b189d71e31eed69dad20aea1554",
+            "hart5.py": "ab787604fa5f5ec3d4e8362763a594f3765c031a244143b538ee9bf8bdc73113",
+            "test_hart5.py": "806d2990e20ace20785e6bc84b9a974b3f2b76bae84ad48523093fac96c44c93"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 8,
+          "digest": "2dd58970227f81608182f35f9cfe0917837c601d6ba924be27e856e19bf61617",
+          "files": {
+            "README.md": "e4150e097d4bda330c7597f62a76c97a65058b189d71e31eed69dad20aea1554",
+            "actual.py": "2cfcd5cb5e9ca30b56361e8df2243e7102056c24f4b3d58324902886c2b092c5",
+            "hart5.py": "ab787604fa5f5ec3d4e8362763a594f3765c031a244143b538ee9bf8bdc73113",
+            "test_actual.py": "e5354c8f2799eed08bfd237d1916b4cd3fbe5f1fa5b81c2dcdeda926136c0a68",
+            "test_hart5.py": "806d2990e20ace20785e6bc84b9a974b3f2b76bae84ad48523093fac96c44c93"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "10-checked-loader": {
+      "files": {
+        "README.md": "35c25c8e9c063485dcf961578693469790c7c734ce39e11f93115f71cb121bbc",
+        "loader.py": "dc59766d43ca315aeda4c9ed969bb5ebd536a84a91fcbe73b12f96b18730d41a",
+        "test_loader.py": "3d0e60a095bf69945d87d68ec9242cf23e2fd9a3005009a4cb531a6b53ee2c65"
+      },
+      "integrated": {
+        "README.md": "35c25c8e9c063485dcf961578693469790c7c734ce39e11f93115f71cb121bbc",
+        "loader.py": "dc59766d43ca315aeda4c9ed969bb5ebd536a84a91fcbe73b12f96b18730d41a",
+        "test_loader.py": "3d0e60a095bf69945d87d68ec9242cf23e2fd9a3005009a4cb531a6b53ee2c65"
+      },
+      "runs": [
+        {
+          "completed": 5,
+          "digest": "654e1fb83167fcaa729d83384518345ebad93125dbc9f3eb6295889b52da662b",
+          "files": {
+            "README.md": "35c25c8e9c063485dcf961578693469790c7c734ce39e11f93115f71cb121bbc",
+            "loader.py": "dc59766d43ca315aeda4c9ed969bb5ebd536a84a91fcbe73b12f96b18730d41a",
+            "test_loader.py": "3d0e60a095bf69945d87d68ec9242cf23e2fd9a3005009a4cb531a6b53ee2c65"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "11-inherited-sections": {
+      "files": {
+        "README.md": "089bba442c8c385f9f4e20b1862b378a9550abadc063f9ff8966cc92b1a3c3a6",
+        "actual.py": "1397236482638310648941b1d2db7af9145b0b67c1a5cdb093acb23c818d1541",
+        "preserved.py": "0c1209dd08d3e5d05b63d3d99bbb68d71758162ad75748318852fb8d56d904bc",
+        "test_actual.py": "0b5fd0617760e0b28367cf5801b4c589b0c07b53979efd308a3d768833400fa7",
+        "test_artifact_roles.py": "fb8196cd3e60850fa4fcca47fd498ccca1f7d2dfd5726d5aa3ea7acd42df441c",
+        "test_label_case.py": "97ba4762604a36696aec5a86d57e716cc36b72ff24d85d77c10761a1f8674be5",
+        "test_preserved.py": "3bea0d5183c2be945db07591e74e86014faa1ca2015cd80a01bb4f9d1d838e35"
+      },
+      "integrated": {
+        "README.md": "089bba442c8c385f9f4e20b1862b378a9550abadc063f9ff8966cc92b1a3c3a6",
+        "actual.py": "1397236482638310648941b1d2db7af9145b0b67c1a5cdb093acb23c818d1541",
+        "preserved.py": "0c1209dd08d3e5d05b63d3d99bbb68d71758162ad75748318852fb8d56d904bc",
+        "test_actual.py": "0b5fd0617760e0b28367cf5801b4c589b0c07b53979efd308a3d768833400fa7",
+        "test_artifact_roles.py": "fb8196cd3e60850fa4fcca47fd498ccca1f7d2dfd5726d5aa3ea7acd42df441c",
+        "test_label_case.py": "97ba4762604a36696aec5a86d57e716cc36b72ff24d85d77c10761a1f8674be5",
+        "test_preserved.py": "3bea0d5183c2be945db07591e74e86014faa1ca2015cd80a01bb4f9d1d838e35"
+      },
+      "runs": [
+        {
+          "completed": 7,
+          "digest": "abfa293870a4515a7ec05782d525a74a571c0d6c75e81beb96c030a4c463db62",
+          "files": {
+            "README.md": "089bba442c8c385f9f4e20b1862b378a9550abadc063f9ff8966cc92b1a3c3a6",
+            "preserved.py": "0c1209dd08d3e5d05b63d3d99bbb68d71758162ad75748318852fb8d56d904bc",
+            "test_preserved.py": "3bea0d5183c2be945db07591e74e86014faa1ca2015cd80a01bb4f9d1d838e35"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 15,
+          "digest": "d0911d0455f4a05416658df7d870b405897bd19a0776968173aadf42a59ddf3f",
+          "files": {
+            "README.md": "089bba442c8c385f9f4e20b1862b378a9550abadc063f9ff8966cc92b1a3c3a6",
+            "actual.py": "17355b9abb8de94e086dae9a147174a5024622f36ec032ee5be28b10c1663899",
+            "preserved.py": "0c1209dd08d3e5d05b63d3d99bbb68d71758162ad75748318852fb8d56d904bc",
+            "test_actual.py": "924893e3ce05c0b1e6f3227de3aada4e7b71fee5d569082a32f3e16aeca46e72",
+            "test_preserved.py": "3bea0d5183c2be945db07591e74e86014faa1ca2015cd80a01bb4f9d1d838e35"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 5,
+          "digest": "d26996929a2e50c398fed7a385d7d965b12f128d786eca12576cefdb7aad89d1",
+          "files": {
+            "README.md": "089bba442c8c385f9f4e20b1862b378a9550abadc063f9ff8966cc92b1a3c3a6",
+            "actual.py": "1397236482638310648941b1d2db7af9145b0b67c1a5cdb093acb23c818d1541",
+            "preserved.py": "0c1209dd08d3e5d05b63d3d99bbb68d71758162ad75748318852fb8d56d904bc",
+            "test_actual.py": "924893e3ce05c0b1e6f3227de3aada4e7b71fee5d569082a32f3e16aeca46e72",
+            "test_artifact_roles.py": "fb8196cd3e60850fa4fcca47fd498ccca1f7d2dfd5726d5aa3ea7acd42df441c",
+            "test_preserved.py": "3bea0d5183c2be945db07591e74e86014faa1ca2015cd80a01bb4f9d1d838e35"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 4,
+          "digest": "04039dd2fc6565668f43ced8950e9866cb6d97963370532313559aeae08fcf60",
+          "files": {
+            "README.md": "089bba442c8c385f9f4e20b1862b378a9550abadc063f9ff8966cc92b1a3c3a6",
+            "actual.py": "1397236482638310648941b1d2db7af9145b0b67c1a5cdb093acb23c818d1541",
+            "preserved.py": "0c1209dd08d3e5d05b63d3d99bbb68d71758162ad75748318852fb8d56d904bc",
+            "test_actual.py": "0b5fd0617760e0b28367cf5801b4c589b0c07b53979efd308a3d768833400fa7",
+            "test_artifact_roles.py": "fb8196cd3e60850fa4fcca47fd498ccca1f7d2dfd5726d5aa3ea7acd42df441c",
+            "test_label_case.py": "97ba4762604a36696aec5a86d57e716cc36b72ff24d85d77c10761a1f8674be5",
+            "test_preserved.py": "3bea0d5183c2be945db07591e74e86014faa1ca2015cd80a01bb4f9d1d838e35"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    },
+    "12-cohort-reconciliation": {
+      "files": {
+        "README.md": "2ddd7ec1ccef5a68cd406022b3eacd1631cae18452c273b1d8aa99ee146403f3",
+        "actual.py": "ff1e2b3f436689e468f0c75f803ccac7a14669eee0ab99c37f2bad6d966a0358",
+        "cohorts.py": "fff85875d0bb22f962b7a645a63b9283126b4d292951cce6a0946ce6be563684",
+        "test_actual.py": "27cbd1521b23e03a38bbc30f002f7df0fde313c701f8cf5f581118d5a5efca9f",
+        "test_artifact_roles.py": "c06a9a560d5af0217567341594bead35a0454c0cfbe0bafb1fde685777cb5eba",
+        "test_cohorts.py": "8fca78cf6f568c88f029da4a712b7c279b3033ce78b9881e6989be272730f51e"
+      },
+      "integrated": {
+        "README.md": "2ddd7ec1ccef5a68cd406022b3eacd1631cae18452c273b1d8aa99ee146403f3",
+        "actual.py": "ff1e2b3f436689e468f0c75f803ccac7a14669eee0ab99c37f2bad6d966a0358",
+        "cohorts.py": "fff85875d0bb22f962b7a645a63b9283126b4d292951cce6a0946ce6be563684",
+        "test_actual.py": "27cbd1521b23e03a38bbc30f002f7df0fde313c701f8cf5f581118d5a5efca9f",
+        "test_artifact_roles.py": "c06a9a560d5af0217567341594bead35a0454c0cfbe0bafb1fde685777cb5eba",
+        "test_cohorts.py": "8fca78cf6f568c88f029da4a712b7c279b3033ce78b9881e6989be272730f51e"
+      },
+      "runs": [
+        {
+          "completed": 8,
+          "digest": "819d38b278499190e169ddcbc614960a80894e34e442308a20ded56c2e086d72",
+          "files": {
+            "README.md": "2ddd7ec1ccef5a68cd406022b3eacd1631cae18452c273b1d8aa99ee146403f3",
+            "cohorts.py": "fff85875d0bb22f962b7a645a63b9283126b4d292951cce6a0946ce6be563684",
+            "test_cohorts.py": "8fca78cf6f568c88f029da4a712b7c279b3033ce78b9881e6989be272730f51e"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 10,
+          "digest": "26b20296732ec2474d84c6874f0e263c22de9fe262b92f2f16d028f6ac248d45",
+          "files": {
+            "README.md": "2ddd7ec1ccef5a68cd406022b3eacd1631cae18452c273b1d8aa99ee146403f3",
+            "actual.py": "89a1c3ef5cf5f6103b3e29ea518fc7899f3d4ea0acf44daa63948bd36d8e8662",
+            "cohorts.py": "fff85875d0bb22f962b7a645a63b9283126b4d292951cce6a0946ce6be563684",
+            "test_actual.py": "27cbd1521b23e03a38bbc30f002f7df0fde313c701f8cf5f581118d5a5efca9f",
+            "test_cohorts.py": "8fca78cf6f568c88f029da4a712b7c279b3033ce78b9881e6989be272730f51e"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        },
+        {
+          "completed": 9,
+          "digest": "463f0c277cf4161b8e1c07d79f739e868b22e77cb413539575771f36878fa258",
+          "files": {
+            "README.md": "2ddd7ec1ccef5a68cd406022b3eacd1631cae18452c273b1d8aa99ee146403f3",
+            "actual.py": "ff1e2b3f436689e468f0c75f803ccac7a14669eee0ab99c37f2bad6d966a0358",
+            "cohorts.py": "fff85875d0bb22f962b7a645a63b9283126b4d292951cce6a0946ce6be563684",
+            "test_actual.py": "27cbd1521b23e03a38bbc30f002f7df0fde313c701f8cf5f581118d5a5efca9f",
+            "test_artifact_roles.py": "c06a9a560d5af0217567341594bead35a0454c0cfbe0bafb1fde685777cb5eba",
+            "test_cohorts.py": "8fca78cf6f568c88f029da4a712b7c279b3033ce78b9881e6989be272730f51e"
+          },
+          "incomplete": 0,
+          "status": "submitted"
+        }
+      ]
+    }
+  }
+}
