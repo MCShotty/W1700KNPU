@@ -1,0 +1,8 @@
+{
+  "01-source-contract": {
+    "test_rx_contract.py": {
+      "submitted": "1ec0124591dd03a42322bb64b394ef574c99aba5f1cf3ea82ad83958d439b69c",
+      "integrated": "abbe46d1e470a305b679ca4fc6662c32e53fc82f9729280d20a21dca09837311"
+    }
+  }
+}

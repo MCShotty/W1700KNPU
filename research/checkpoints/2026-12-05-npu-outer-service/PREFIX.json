@@ -1,0 +1,294 @@
+{
+  "cases": {
+    "0:current-prefix": {
+      "cursor": 1023,
+      "echoes": 0,
+      "id_cursor": 251,
+      "ordered": "cce7d02eaf17102989f8e3958551d31fff145bb3e33b322a0b52da1277bfb689",
+      "outgoing_cursor": 511,
+      "owner_stores": 0,
+      "polls": {
+        "current": 1
+      },
+      "ports": [],
+      "reads": {},
+      "returned": null,
+      "scratch_stores": 0,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "fa6d088b9247d614895d014b43c63d117b71a2bf98700c07f8718b8c96123d79",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "5784c6a96f6d63e3874dd9aa29f1d226accd86efc7814c8c0227dc6fc4572687",
+        "out1": "effaf6dbde97a002d5dc86520fa8e4b9c9c3961444ee71f619443807e157a29e",
+        "ram": "552bdf614379e7789391d50aabafd8f819ab202203f25359271473ab2f43c2e9",
+        "rx": "a9537976f8a6d899ce5bd1ba523d15a65917d30a37ea65b0dd9c7722ab4a8afe",
+        "rx-index": "79fc411cce05ace1c7dc6f50bc1342375054970b8cd7990df942ff8cfc63137d",
+        "txwi0": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4",
+        "txwi1": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4"
+      },
+      "stopped": 2214950020,
+      "txwi_unchanged": true
+    },
+    "0:next-prefix": {
+      "cursor": 1023,
+      "echoes": 0,
+      "id_cursor": 251,
+      "ordered": "2a0a1fb53b21f89d518871b812560d1e5fcaf8aa6b24ffc7d83ffa68cf5da5bb",
+      "outgoing_cursor": 511,
+      "owner_stores": 0,
+      "polls": {
+        "current": 1,
+        "next": 1
+      },
+      "ports": [],
+      "reads": {
+        "current": 1
+      },
+      "returned": null,
+      "scratch_stores": 0,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "fa6d088b9247d614895d014b43c63d117b71a2bf98700c07f8718b8c96123d79",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "5784c6a96f6d63e3874dd9aa29f1d226accd86efc7814c8c0227dc6fc4572687",
+        "out1": "effaf6dbde97a002d5dc86520fa8e4b9c9c3961444ee71f619443807e157a29e",
+        "ram": "552bdf614379e7789391d50aabafd8f819ab202203f25359271473ab2f43c2e9",
+        "rx": "a9537976f8a6d899ce5bd1ba523d15a65917d30a37ea65b0dd9c7722ab4a8afe",
+        "rx-index": "79fc411cce05ace1c7dc6f50bc1342375054970b8cd7990df942ff8cfc63137d",
+        "txwi0": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4",
+        "txwi1": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4"
+      },
+      "stopped": 2214950106,
+      "txwi_unchanged": true
+    },
+    "0:posted-second": {
+      "cursor": 0,
+      "echoes": 1,
+      "id_cursor": 251,
+      "ordered": "5c0d154decb0c14071f06f60e5da073e7a686e102d855349fb7c6f6d0df75f4f",
+      "outgoing_cursor": 0,
+      "owner_stores": 2,
+      "polls": {
+        "current": 1,
+        "next": 1,
+        "readback": 2
+      },
+      "ports": [
+        [
+          531958040,
+          1023
+        ],
+        [
+          1201668104,
+          0
+        ]
+      ],
+      "reads": {
+        "current": 1,
+        "next": 1,
+        "readback": 2
+      },
+      "returned": 1,
+      "scratch_stores": 10000,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "7f4a38e8cb2f3d6c7d0b2640a9c45a3174b7153e91b9a728bd6cfde0b9b191f1",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "7b4f4848d029ce721ae137501caa6cd20b4bbbb8330cda0106e5b497dd35998d",
+        "out1": "effaf6dbde97a002d5dc86520fa8e4b9c9c3961444ee71f619443807e157a29e",
+        "ram": "8f3874ac58d94e6e27444e158a4c4467eb7b78b79e8c045d7b4e8e0f833a3d56",
+        "rx": "a9537976f8a6d899ce5bd1ba523d15a65917d30a37ea65b0dd9c7722ab4a8afe",
+        "rx-index": "af2469f34e1fe35cfc3df6f629371287cde1f0e312f4f52f66134ac327036d1e",
+        "txwi0": "62f0f683f95dfca1f988f706450378d37744170c385bd952a31582abff55e32f",
+        "txwi1": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4"
+      },
+      "stopped": null,
+      "txwi_unchanged": false
+    },
+    "0:readback-prefix": {
+      "cursor": 1023,
+      "echoes": 0,
+      "id_cursor": 251,
+      "ordered": "6349e09dc29506360ac4e71422a5b8ad74f2d86fe9fab4efd57b897581fca8d7",
+      "outgoing_cursor": 511,
+      "owner_stores": 1,
+      "polls": {
+        "current": 1,
+        "next": 1,
+        "readback": 1
+      },
+      "ports": [],
+      "reads": {
+        "current": 1,
+        "next": 1
+      },
+      "returned": null,
+      "scratch_stores": 0,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "fa6d088b9247d614895d014b43c63d117b71a2bf98700c07f8718b8c96123d79",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "7b4f4848d029ce721ae137501caa6cd20b4bbbb8330cda0106e5b497dd35998d",
+        "out1": "effaf6dbde97a002d5dc86520fa8e4b9c9c3961444ee71f619443807e157a29e",
+        "ram": "552bdf614379e7789391d50aabafd8f819ab202203f25359271473ab2f43c2e9",
+        "rx": "a9537976f8a6d899ce5bd1ba523d15a65917d30a37ea65b0dd9c7722ab4a8afe",
+        "rx-index": "79fc411cce05ace1c7dc6f50bc1342375054970b8cd7990df942ff8cfc63137d",
+        "txwi0": "62f0f683f95dfca1f988f706450378d37744170c385bd952a31582abff55e32f",
+        "txwi1": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4"
+      },
+      "stopped": 2214950284,
+      "txwi_unchanged": false
+    },
+    "1:current-prefix": {
+      "cursor": 1023,
+      "echoes": 0,
+      "id_cursor": 251,
+      "ordered": "7cf8502e2d56ab72828a06c97321b171db03d552e20016fe54f6c40b46f5c759",
+      "outgoing_cursor": 1023,
+      "owner_stores": 0,
+      "polls": {
+        "current": 1
+      },
+      "ports": [],
+      "reads": {},
+      "returned": null,
+      "scratch_stores": 0,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "fa6d088b9247d614895d014b43c63d117b71a2bf98700c07f8718b8c96123d79",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "5784c6a96f6d63e3874dd9aa29f1d226accd86efc7814c8c0227dc6fc4572687",
+        "out1": "effaf6dbde97a002d5dc86520fa8e4b9c9c3961444ee71f619443807e157a29e",
+        "ram": "c555dc753c64e2d6374f513ec707debbfe7b11b76acfbe584ac7d6d3b9a1a589",
+        "rx": "1a2f3c3e664f64f98cba38fc5cb5e8f699f35145c3f288e24d2f302b3f42fb90",
+        "rx-index": "79fc411cce05ace1c7dc6f50bc1342375054970b8cd7990df942ff8cfc63137d",
+        "txwi0": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4",
+        "txwi1": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4"
+      },
+      "stopped": 2214950020,
+      "txwi_unchanged": true
+    },
+    "1:next-prefix": {
+      "cursor": 1023,
+      "echoes": 0,
+      "id_cursor": 251,
+      "ordered": "2ebe870d77f4c0d04cc38701f6d368ea34e81b8e4ea3b2c09130b43bb4466060",
+      "outgoing_cursor": 1023,
+      "owner_stores": 0,
+      "polls": {
+        "current": 1,
+        "next": 1
+      },
+      "ports": [],
+      "reads": {
+        "current": 1
+      },
+      "returned": null,
+      "scratch_stores": 0,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "fa6d088b9247d614895d014b43c63d117b71a2bf98700c07f8718b8c96123d79",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "5784c6a96f6d63e3874dd9aa29f1d226accd86efc7814c8c0227dc6fc4572687",
+        "out1": "effaf6dbde97a002d5dc86520fa8e4b9c9c3961444ee71f619443807e157a29e",
+        "ram": "c555dc753c64e2d6374f513ec707debbfe7b11b76acfbe584ac7d6d3b9a1a589",
+        "rx": "1a2f3c3e664f64f98cba38fc5cb5e8f699f35145c3f288e24d2f302b3f42fb90",
+        "rx-index": "79fc411cce05ace1c7dc6f50bc1342375054970b8cd7990df942ff8cfc63137d",
+        "txwi0": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4",
+        "txwi1": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4"
+      },
+      "stopped": 2214950106,
+      "txwi_unchanged": true
+    },
+    "1:posted-second": {
+      "cursor": 0,
+      "echoes": 1,
+      "id_cursor": 251,
+      "ordered": "07c905a18ee26ed3f5ae58740e7f7dde05f354d50fc1be8817dea990822fcaac",
+      "outgoing_cursor": 0,
+      "owner_stores": 2,
+      "polls": {
+        "current": 1,
+        "next": 1,
+        "readback": 2
+      },
+      "ports": [
+        [
+          531958024,
+          1023
+        ],
+        [
+          1201672200,
+          0
+        ]
+      ],
+      "reads": {
+        "current": 1,
+        "next": 1,
+        "readback": 2
+      },
+      "returned": 1,
+      "scratch_stores": 10000,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "a4c380da9a5fe216fc537e92853b08280f7dd8ba7f34ca7bce397955d76453ec",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "5784c6a96f6d63e3874dd9aa29f1d226accd86efc7814c8c0227dc6fc4572687",
+        "out1": "24e1bd5b8113348a4e7e9554d501b41063526e542c9b990c9867495c3f08276c",
+        "ram": "cc8b1ed20471c51f4398eb9b7f473cae3d7efb044dbb7f8f5165bf07c73c40e8",
+        "rx": "1a2f3c3e664f64f98cba38fc5cb5e8f699f35145c3f288e24d2f302b3f42fb90",
+        "rx-index": "b7a23ad2497674290b6db0e18f9c196327f0a5091f662438db583e711a418352",
+        "txwi0": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4",
+        "txwi1": "b7d8f1cb113710aad140f2b3c10b71c5942872d3f956a709df36c74967400382"
+      },
+      "stopped": null,
+      "txwi_unchanged": false
+    },
+    "1:readback-prefix": {
+      "cursor": 1023,
+      "echoes": 0,
+      "id_cursor": 251,
+      "ordered": "b230392b16eb6ee743fc62b064bfe8ab758b54c7fc76b162944967995b2c588b",
+      "outgoing_cursor": 1023,
+      "owner_stores": 1,
+      "polls": {
+        "current": 1,
+        "next": 1,
+        "readback": 1
+      },
+      "ports": [],
+      "reads": {
+        "current": 1,
+        "next": 1
+      },
+      "returned": null,
+      "scratch_stores": 0,
+      "source_status": 2048,
+      "state": {
+        "band-ports": "fa6d088b9247d614895d014b43c63d117b71a2bf98700c07f8718b8c96123d79",
+        "ids": "6d8ed919dfe5d480849e3b05353235a73f756bb7efcdb3be110fb4c5a2cb9303",
+        "locks": "7ed5e4ac04721b1c942eb8bcbefc22c8cc6c96c874efbc194e3156dfbd30db5d",
+        "out0": "5784c6a96f6d63e3874dd9aa29f1d226accd86efc7814c8c0227dc6fc4572687",
+        "out1": "24e1bd5b8113348a4e7e9554d501b41063526e542c9b990c9867495c3f08276c",
+        "ram": "c555dc753c64e2d6374f513ec707debbfe7b11b76acfbe584ac7d6d3b9a1a589",
+        "rx": "1a2f3c3e664f64f98cba38fc5cb5e8f699f35145c3f288e24d2f302b3f42fb90",
+        "rx-index": "79fc411cce05ace1c7dc6f50bc1342375054970b8cd7990df942ff8cfc63137d",
+        "txwi0": "3f2d4db28a65f20104b452d76d08e6bb4fcb8626487add9210e55162d62c37f4",
+        "txwi1": "b7d8f1cb113710aad140f2b3c10b71c5942872d3f956a709df36c74967400382"
+      },
+      "stopped": 2214950284,
+      "txwi_unchanged": false
+    }
+  },
+  "irq_synthesized": false,
+  "pair": "a03599acd4adafbceea542b895d4e49ffb9b7b216862da926f65f731f4fc8a2f",
+  "physical": false,
+  "scope": "Isolated callable prefixes. A stopped status load has not executed. Posted-second models one delayed echo; no device retirement."
+}

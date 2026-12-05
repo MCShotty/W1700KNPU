@@ -1,0 +1,58 @@
+{
+  "01-source-contract": [
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "firmware/npu/outer-service/entry.S",
+    "firmware/npu/outer-service/outer.ld",
+    "firmware/npu/outer-service/outer.h",
+    "firmware/npu/outer-service/outer.c"
+  ],
+  "03-abi-history": [
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_run.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json"
+  ],
+  "06-field-lifetimes": [
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_run.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json"
+  ],
+  "08-cost-profile": [
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_run.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json"
+  ],
+  "04-pair-delta": [
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json",
+    "firmware/npu/outer-service/entry.S",
+    "firmware/npu/outer-service/outer.ld"
+  ],
+  "05-loader-contract": [
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/workers_qa.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/loader_replay.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/LOADER.json"
+  ],
+  "12-callers-coverage": [
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_run.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json"
+  ],
+  "09-reset-equivalence": [
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_boot.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py"
+  ]
+}

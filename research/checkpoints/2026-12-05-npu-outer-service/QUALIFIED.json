@@ -1,0 +1,50 @@
+{
+  "01-source-contract": {
+    "skipped": 0,
+    "tests": 37
+  },
+  "02-mixed-batch": {
+    "skipped": 0,
+    "tests": 20
+  },
+  "03-abi-history": {
+    "skipped": 0,
+    "tests": 38
+  },
+  "04-pair-delta": {
+    "skipped": 0,
+    "tests": 37
+  },
+  "05-loader-contract": {
+    "skipped": 0,
+    "tests": 40
+  },
+  "06-field-lifetimes": {
+    "skipped": 0,
+    "tests": 18
+  },
+  "07-budget-edges": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "08-cost-profile": {
+    "skipped": 0,
+    "tests": 26
+  },
+  "09-reset-equivalence": {
+    "skipped": 0,
+    "tests": 16
+  },
+  "10-empty-diagnostic": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "11-cursor-accounting": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "12-callers-coverage": {
+    "skipped": 0,
+    "tests": 45
+  }
+}

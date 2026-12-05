@@ -1,0 +1,33 @@
+{
+  "cohorts": {
+    "child": {
+      "body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "code": "493f96396713f8d23fd77ad17dc2e40a56a23624f64b88642cc1c4ea784123ab",
+      "runtime_data": "47d0b4887816d3ab0ff1fe851749c667f1dc133ab19f9852b905610182181cbd"
+    },
+    "parent": {
+      "body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "code": "55b5e9ad759c7b4b0b8af32e8ff560b41c0726207d06614baf92d5c4c13500ac",
+      "runtime_data": "a8ef028d1b41ed7a722d2bc8eaf95f5646c0fccc38904dd60503c2d45cf1ed15"
+    },
+    "selected": {
+      "body": "5f200593e372f082263e328a1d887dcff8f03e2d115e1ba5671613473c08c685",
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "runtime_data": "63629ad618cbadad12e7a83d1d10be31574d211f0e370224a3057191c44ab0d6"
+    }
+  },
+  "entry": 2214936620,
+  "first_fence": 2214936622,
+  "hook": 2214655486,
+  "original_qualification": "586bff244f72a2af14ae47607285e103daa4e28d66d0f08d1779f07d41bb00c5",
+  "owner_store": 2214936626,
+  "pair": "a03599acd4adafbceea542b895d4e49ffb9b7b216862da926f65f731f4fc8a2f",
+  "physical": false,
+  "rejoin": 2214655490,
+  "scope": "Byte identity in copied CODE, not an instruction witness from the separate W24 outer-service tests.",
+  "second_fence": 2214936628,
+  "source": {
+    "firmware/npu/rx-publish.S": "2211e2b80c1edaee42a02ee90f2fb351844709fdd7046f173faa06fe6262816f",
+    "firmware/npu/rx-publish.ld": "f7a3f9da8984974e20cbe24e5952cf8d2b6141963554d3f3d3872be485cbdd52"
+  }
+}

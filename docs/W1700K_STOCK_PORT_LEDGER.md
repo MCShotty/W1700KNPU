@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Outer RX Service Through The Public ABI
+
+The [W24 matched CODE/DATA pair](../research/checkpoints/2026-12-05-npu-outer-service/PAIR.json) adds 490 bytes of compiled ordinary C, a 20-byte selector and one 4-byte public-entry replacement. Ghidra verified the linked ranges. Two W23 worker caller instructions and both real return addresses are unchanged. The [independent loader replay](../research/checkpoints/2026-12-05-npu-outer-service/LOADER.json) captured eight fresh inputs and output buffers; the candidate, its repeat, and W23 succeeded. Each of five cross-paired or corrupt inputs left both buffers untouched. Both original publication fences were verified in the actual copied CODE.
+
+[29 normal service comparisons](../research/checkpoints/2026-12-05-npu-outer-service/SERVICE.json) agreed on ordered effects, helper boundaries, final state and return. A zero budget with finite work processed 131 items before empty; a high unsigned nonzero budget stopped after 128. The most recent successful band receives the group publication even on mixed batches. Three empty-delay cases executed 150 local stack stores. [Eight separate prefixes or delayed echoes](../research/checkpoints/2026-12-05-npu-outer-service/PREFIX.json) distinguish an issued owner store from a later published index. Two loader-published resets matched W23 and remained closed; neither entered the service.
+
+The [production rebuild](../research/checkpoints/2026-12-05-npu-outer-service/PRODUCTION.json) matched all 23 component ELFs, CODE, DATA and manifest and passed all 25 linked-image tests. All twelve direct OpenAI API workers finished; their 309 qualification tests passed without skips. The full repository suite passed 626 tests. Production TX7, the protected rollback material, physical boot, real READY, engine retirement and bidirectional client status are unchanged.
+
 ## 2026-12-05 - Source-Built Band Handoff And Selected Control Timeline
 
 The [publisher-only and full experimental firmware pairs](../research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) passed the checked Linux loader twice apiece and each refused five bad pairs before copying or I/O. Two batch/tail calls select the 48-byte C cursor publisher; the full pair also selects a 514-byte C forwarder. A Ghidra and byte-level comparison distinguished 102 stationary packing bytes and 56 constant bytes from the new executable code. Both selected RX ordering fences and the native runtime ID allocator are unchanged.

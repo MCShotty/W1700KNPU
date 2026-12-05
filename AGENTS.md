@@ -2,6 +2,8 @@
 
 ## Selected OpenWrt And TX7
 
+For current ordinary outer RX work use the [W24 checked pair](research/checkpoints/2026-12-05-npu-outer-service/REPORT.md). Its normal public entry selects the integrated C implementation for rings 0 and 1; the W23 standalone limitation in older notes only describes that predecessor. Preserve zero-budget post-decrement, mixed-band batch semantics, the original runtime pop and existing device ownership. A CPU readback is not peer retirement.
+
 Use the [band handoff checkpoint](research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) for the two outgoing-band helpers and their checked loader pairs. The outer RX service is still native in both images; the separate C outer-service differential is not a deployment. Do not equate a cursor publication, owner readback or late setup-mode change with device completion or startup admission.
 
 The [buffer ownership checkpoint](research/checkpoints/2026-12-05-npu-buffer-ownership/REPORT.md) now integrates the ordinary ID pop in the experimental startup caller only. The runtime service still calls the original. Keep the real caller links, the packet-header reservation at `0x84056000`, and pending TX ownership intact. The two-hart tests model when a blocked read is granted; IRQ completion value 9 is not a DMA retirement witness.

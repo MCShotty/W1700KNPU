@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Integrated Outer RX Service
+
+The [W24 checked pair](../research/checkpoints/2026-12-05-npu-outer-service/REPORT.md) integrates the ordinary two-ring outer RX routine. Its 490-byte C body uses the original runtime ID pop, full W23 C forwarder and C publisher. Both original caller links remain intact. W23 and W24 matched on 29 ordinary public calls and eight wait/readback observations, including mixed-band batches, post-decrement zero budget and the actual stack-only empty delay. A separate loader-byte check confirms the selected RX-ordering hook and both fences were retained.
+
+The checked loader twice accepted the candidate and rejected five bad pairs before copy or I/O. Two fresh resets parked all eight harts before the public service. No naturally admitted service, external retirement, physical IRQ, client traffic or production change follows.
+
 ## 2026-12-05 - Two-Band Transmit Handoff
 
 The [checked experimental pair](../research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) runs a 514-byte C forwarder and a 48-byte band cursor publisher from the native RX service. Its 56 constant bytes and 102 byte-identical original packing bytes are accounted separately. W22 and both candidates matched 12 whole-service and 14 wait/readback schedules. The C outer service passed 15 standalone comparisons but is not in the linked pair.

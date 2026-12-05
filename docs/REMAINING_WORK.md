@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After The Outer RX Service
+
+The [outer service is linked](../research/checkpoints/2026-12-05-npu-outer-service/REPORT.md) and runs from its real public entry in the experimental pair. The prior standalone-to-link step is complete. The native runtime pop, conditional old-ID put, and concurrent producer/recycle ownership are distinct.
+
+1. Reconstruct the legitimate producer and return-side ID accounting and its individual lock/ring ownership. Establish actual caller and return semantics from source and normal evidence; do not credit a conditional link as an observed release or infer permission to reuse pending TX storage.
+2. Preserve the [closed reset evidence](../research/checkpoints/2026-12-05-npu-outer-service/BOOT.json). A supported, naturally reached device start, actual ingress indication, host IRQ and generation-matched stop/drain are still required for a device lifecycle claim.
+3. Physical boot, full current FIT and real bidirectional client traffic remain open. The shipping selection and rollback images did not change.
+
 ## After The Two-Band Handoff
 
 The [firmware and loader comparison](../research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) closes ordinary RX-to-band-TX forwarding and cursor publication for the experimental pair. It does not close natural service admission, Linux RX, or external transmission.

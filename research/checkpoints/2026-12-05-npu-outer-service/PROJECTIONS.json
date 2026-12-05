@@ -1,0 +1,288 @@
+{
+  "budget": {
+    "boundary-127": [
+      127,
+      0,
+      127,
+      127,
+      "budget"
+    ],
+    "boundary-128": [
+      128,
+      0,
+      128,
+      128,
+      "budget"
+    ],
+    "boundary-129": [
+      128,
+      0,
+      128,
+      128,
+      "budget"
+    ],
+    "budget-cap": [
+      128,
+      0,
+      128,
+      128,
+      "budget"
+    ],
+    "delay-after-eight": [
+      9,
+      1,
+      8,
+      8,
+      "empty"
+    ],
+    "delay-after-tail": [
+      8,
+      5,
+      3,
+      3,
+      "empty"
+    ],
+    "delay-empty": [
+      8,
+      8,
+      0,
+      0,
+      "empty"
+    ],
+    "diag-non-one": [
+      3,
+      3,
+      0,
+      0,
+      "empty"
+    ],
+    "eight-plus-partial-r0": [
+      13,
+      2,
+      11,
+      11,
+      "empty"
+    ],
+    "eight-plus-partial-r1": [
+      9,
+      0,
+      9,
+      9,
+      "budget"
+    ],
+    "eight-r0-wrap": [
+      8,
+      0,
+      8,
+      8,
+      "budget"
+    ],
+    "empty-after-eight": [
+      12,
+      4,
+      9,
+      8,
+      "no-id"
+    ],
+    "empty-on-eighth": [
+      10,
+      3,
+      8,
+      7,
+      "no-id"
+    ],
+    "empty-r0": [
+      9,
+      9,
+      1,
+      0,
+      "no-id"
+    ],
+    "empty-r1-wrap": [
+      1,
+      1,
+      1,
+      0,
+      "no-id"
+    ],
+    "mixed-eight": [
+      8,
+      0,
+      8,
+      8,
+      "budget"
+    ],
+    "mixed-refusal-after-batch": [
+      12,
+      4,
+      9,
+      8,
+      "no-id"
+    ],
+    "mixed-refusal-eighth": [
+      11,
+      4,
+      8,
+      7,
+      "no-id"
+    ],
+    "mixed-two-groups-tail": [
+      19,
+      0,
+      19,
+      19,
+      "budget"
+    ],
+    "no-input-r0": [
+      9,
+      9,
+      0,
+      0,
+      "empty"
+    ],
+    "no-input-r1": [
+      9,
+      9,
+      0,
+      0,
+      "empty"
+    ],
+    "one-r0": [
+      1,
+      0,
+      1,
+      1,
+      "budget"
+    ],
+    "one-r1-wrap-cross": [
+      1,
+      0,
+      1,
+      1,
+      "budget"
+    ],
+    "partial-r0-cross": [
+      4,
+      0,
+      4,
+      4,
+      "budget"
+    ],
+    "partial-r1-drain": [
+      9,
+      2,
+      7,
+      7,
+      "empty"
+    ],
+    "two-batches": [
+      16,
+      0,
+      16,
+      16,
+      "budget"
+    ],
+    "unsigned-high-cap": [
+      128,
+      0,
+      128,
+      128,
+      "budget"
+    ],
+    "zero-empty": [
+      0,
+      0,
+      0,
+      0,
+      "empty"
+    ],
+    "zero-over-cap": [
+      0,
+      4294967165,
+      131,
+      131,
+      "empty"
+    ]
+  },
+  "cases": 29,
+  "cursor_state": [
+    "boundary-127",
+    "boundary-128",
+    "boundary-129",
+    "budget-cap",
+    "delay-after-eight",
+    "delay-after-tail",
+    "delay-empty",
+    "diag-non-one",
+    "eight-plus-partial-r0",
+    "eight-plus-partial-r1",
+    "eight-r0-wrap",
+    "empty-after-eight",
+    "empty-on-eighth",
+    "empty-r0",
+    "empty-r1-wrap",
+    "mixed-eight",
+    "mixed-refusal-after-batch",
+    "mixed-refusal-eighth",
+    "mixed-two-groups-tail",
+    "no-input-r0",
+    "no-input-r1",
+    "one-r0",
+    "one-r1-wrap-cross",
+    "partial-r0-cross",
+    "partial-r1-drain",
+    "two-batches",
+    "unsigned-high-cap",
+    "zero-empty",
+    "zero-over-cap"
+  ],
+  "empty_delay": {
+    "W24_CHILD_CODE": {
+      "flag": 1049642560,
+      "instructions": 8
+    },
+    "W24_PARENT_CODE": {
+      "flag": 1049642560,
+      "instructions": 8
+    },
+    "observed_calls": [
+      "delay-after-eight",
+      "delay-after-tail",
+      "delay-empty"
+    ]
+  },
+  "mixed_batch": [
+    "boundary-127",
+    "boundary-128",
+    "boundary-129",
+    "budget-cap",
+    "delay-after-eight",
+    "delay-after-tail",
+    "delay-empty",
+    "diag-non-one",
+    "eight-plus-partial-r0",
+    "eight-plus-partial-r1",
+    "eight-r0-wrap",
+    "empty-after-eight",
+    "empty-on-eighth",
+    "empty-r0",
+    "empty-r1-wrap",
+    "mixed-eight",
+    "mixed-refusal-after-batch",
+    "mixed-refusal-eighth",
+    "mixed-two-groups-tail",
+    "no-input-r0",
+    "no-input-r1",
+    "one-r0",
+    "one-r1-wrap-cross",
+    "partial-r0-cross",
+    "partial-r1-drain",
+    "two-batches",
+    "unsigned-high-cap",
+    "zero-empty",
+    "zero-over-cap"
+  ],
+  "physical": false,
+  "scope": "Fresh CPU histories; model input and measured projections produced separately.",
+  "service": "a73afae9f4d28c37ae1bd7655db2fd658d4be3ac279e168f4d48e95ec6684b38"
+}

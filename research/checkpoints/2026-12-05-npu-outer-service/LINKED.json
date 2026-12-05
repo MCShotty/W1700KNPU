@@ -1,0 +1,32 @@
+{
+  "elf": "39b2d1a1d206e04f03f0f2cd4ee898028b7eeb0deca205747e932ad2dc1e1aa5",
+  "ghidra": {
+    "w24_dispatch": {
+      "assembly": "8cbbd0dc28c93954af8b4979420afe56111c3154ca382cfe19d40e334b02458f",
+      "bytes": 20,
+      "evidence_id": "ev_5f5b824ed9919fab39551c7b2aabf6a7faa16582c734ee014fa74f8003cbb122",
+      "pc": 2214955008,
+      "pseudocode": "21a8343c7f5c74d633fbfe2dfd480e2e07952848e5e0e2eddfb0e8904e87bd7f",
+      "section_sha": "09827680434b254810917ef5f8793b96a617874ea3215333a81a317c4842cf7c"
+    },
+    "w24_public_rx": {
+      "assembly": "922c1a70a32859d48d8c3c1084f347d9444497dac3e72a4d098b83009408332d",
+      "bytes": 4,
+      "evidence_id": "ev_41067f1f1ce235dfcc3ea36529135d18e7ae70066da6667bff4ead13c29a662f",
+      "pc": 2214632868,
+      "pseudocode": "a699a0f85f8f1a4cc1d0d26db3d4f0ea61d9ba192dbefb5753a5ebe070f3b553",
+      "section_sha": "a17282145cddbbb5eb4b4963a04b733f24c17af528c1e3d16b6c2df25808c3f4"
+    },
+    "w24_rx_service": {
+      "assembly": "c41266f3276d134e2fff0af44d8c4d319d0cf7490cd0ff33b3890523bb2ec6d4",
+      "bytes": 490,
+      "evidence_id": "ev_4f74db9c64e57e71398338121742c1becb34ec25e82c5e508180843fa4641d15",
+      "pc": 2214955028,
+      "pseudocode": "3119244bb423042954b99b93b177e30f3f0d632936b49cddc6929c858b60885a",
+      "section_sha": "a0565088b5f472e26240f389f9d5e76a59e6c0873a03c7a2f45733be92075690"
+    }
+  },
+  "manifest": "52d0b81ef8709eec0b7b8990a659ae3c6e0495661ed256e3e5ea199e2daf1f54",
+  "pair": "a03599acd4adafbceea542b895d4e49ffb9b7b216862da926f65f731f4fc8a2f",
+  "physical": false
+}

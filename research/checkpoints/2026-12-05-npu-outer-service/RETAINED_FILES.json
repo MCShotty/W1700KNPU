@@ -1,0 +1,9 @@
+{
+  "01-source-contract": {
+    "synthetic_contract.py": {
+      "source": "verify_rx_contract.py",
+      "run": 0,
+      "sha256": "689adaba28c2942906cab8531676f44ad7ff4719af0cb4d8ef5553b73d0e1edf"
+    }
+  }
+}

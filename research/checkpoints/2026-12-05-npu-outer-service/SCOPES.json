@@ -1,0 +1,70 @@
+{
+  "01-source-contract": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/routine.c",
+    "firmware/npu/band-forward/forward.h",
+    "firmware/npu/band-handoff/publisher.h",
+    "research/checkpoints/2026-12-05-npu-band-handoff/forward_pair.py",
+    "@native/84009da4"
+  ],
+  "02-mixed-batch": [
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/routine.c",
+    "research/checkpoints/2026-12-05-npu-band-handoff/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/service_run.py"
+  ],
+  "03-abi-history": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/native_rx.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/routine.h",
+    "firmware/npu/band-forward/forward.h",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/native_fixture.py"
+  ],
+  "04-pair-delta": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/forward_pair.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/LINKED.json"
+  ],
+  "05-loader-contract": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/handoff_pair.py"
+  ],
+  "06-field-lifetimes": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/routine.c",
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/native_rx.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/CHRONOLOGY.json"
+  ],
+  "07-budget-edges": [
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/routine.c",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/native_fixture.py"
+  ],
+  "08-cost-profile": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/forward_pair.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/native_rx.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/LINKED.json"
+  ],
+  "09-reset-equivalence": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/band_boot.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/ADMISSION.json"
+  ],
+  "10-empty-diagnostic": [
+    "@native/84009da4",
+    "@native/8400bad6",
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/routine.c"
+  ],
+  "11-cursor-accounting": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/02-receive-service/routine.c",
+    "@native/84009da4",
+    "research/checkpoints/2026-12-05-npu-band-handoff/SERVICE.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/WAITS.json"
+  ],
+  "12-callers-coverage": [
+    "research/checkpoints/2026-12-05-npu-band-handoff/workers/08-copy-predecessor/copy_predecessor.py",
+    "research/checkpoints/2026-12-05-npu-band-handoff/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/OUTER.json",
+    "research/checkpoints/2026-12-05-npu-band-handoff/FULL_PAIR.json",
+    "@native/84009da4"
+  ]
+}
