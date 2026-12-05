@@ -1,0 +1,50 @@
+{
+  "01-return-contract": {
+    "skipped": 0,
+    "tests": 19
+  },
+  "02-put-oracle": {
+    "skipped": 0,
+    "tests": 12
+  },
+  "03-lagged-slot": {
+    "skipped": 0,
+    "tests": 10
+  },
+  "04-lock-history": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "05-table-lifetimes": {
+    "skipped": 0,
+    "tests": 15
+  },
+  "06-stationary-source": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "07-caller-evidence": {
+    "skipped": 0,
+    "tests": 17
+  },
+  "08-rx-continuity": {
+    "skipped": 0,
+    "tests": 27
+  },
+  "09-loader-generations": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "10-prefix-proofs": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "11-accounting-symbols": {
+    "skipped": 0,
+    "tests": 19
+  },
+  "12-cold-ownership": {
+    "skipped": 0,
+    "tests": 18
+  }
+}

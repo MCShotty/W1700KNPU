@@ -1,0 +1,80 @@
+{
+  "01-return-contract": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84004b96",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json"
+  ],
+  "02-put-oracle": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84004b96",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/06-return-reset-diff/return_reset_diff.py",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/06-return-reset-diff/README.md"
+  ],
+  "03-lagged-slot": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84004b96",
+    "@native/84004c16",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/06-return-reset-diff/return_reset_diff.py",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/shared_pop.py"
+  ],
+  "04-lock-history": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84004b96",
+    "@native/840064b4",
+    "@native/8400651c",
+    "@native/84004212",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/02-sem-port-audit/README.md"
+  ],
+  "05-table-lifetimes": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84004b96",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/06-return-reset-diff/return_reset_diff.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/projections.py"
+  ],
+  "06-stationary-source": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84004b96",
+    "@native/840064b4",
+    "@native/8400651c",
+    "research/checkpoints/2026-12-05-npu-band-handoff/INTERFACES.md"
+  ],
+  "07-caller-evidence": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84009da4",
+    "@native/8400b0a6",
+    "research/checkpoints/2026-12-05-npu-outer-service/WORK_CHECKS.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_run.py"
+  ],
+  "08-rx-continuity": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_run.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/SERVICE.json"
+  ],
+  "09-loader-generations": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-outer-service/loader_replay.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/LOADER.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json"
+  ],
+  "10-prefix-proofs": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "@native/84004b96",
+    "research/checkpoints/2026-12-05-npu-buffer-ownership/workers/06-return-reset-diff/README.md",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_prefix.py"
+  ],
+  "11-accounting-symbols": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_pair.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/evidence.py"
+  ],
+  "12-cold-ownership": [
+    "research/checkpoints/2026-12-05-npu-id-return/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-outer-service/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-outer-service/outer_boot.py",
+    "research/checkpoints/2026-12-05-npu-outer-service/REPORT.md"
+  ]
+}

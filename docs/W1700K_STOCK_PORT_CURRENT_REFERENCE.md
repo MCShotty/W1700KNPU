@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - CPU-Owned RX ID Return
+
+The [W25 checked pair](../research/checkpoints/2026-12-05-npu-id-return/REPORT.md) integrates 78 bytes of C return bookkeeping with the actual native acquire and release. Its source-assembled original public routine matches all 128 native bytes. The candidate changes one four-byte word in that routine. W24/W25 agreed on 24 ordinary public puts, eight full-size boundary tests, 26 pre-retirement observations, and 476 serialized put/pop transactions per image. The newly returned ID is held back by one resident slot.
+
+Both cold resets parked all eight harts. They observed seven shared acquires, seven releases and 1,629 hart-ID leaf entries, but no public put or new return-body entry. The 29 public outer RX calls also never invoked put. Production TX7 and physical status are unchanged; CPU ownership is not external TXFREE retirement.
+
 ## 2026-12-05 - Integrated Outer RX Service
 
 The [W24 checked pair](../research/checkpoints/2026-12-05-npu-outer-service/REPORT.md) integrates the ordinary two-ring outer RX routine. Its 490-byte C body uses the original runtime ID pop, full W23 C forwarder and C publisher. Both original caller links remain intact. W23 and W24 matched on 29 ordinary public calls and eight wait/readback observations, including mixed-band batches, post-decrement zero budget and the actual stack-only empty delay. A separate loader-byte check confirms the selected RX-ordering hook and both fences were retained.

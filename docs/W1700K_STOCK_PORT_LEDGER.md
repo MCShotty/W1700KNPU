@@ -1,5 +1,13 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Public RX ID Return And The Held-Back Slot
+
+The [W25 pair](../research/checkpoints/2026-12-05-npu-id-return/PAIR.json) adds 78 executable C bytes, 24 glue bytes, and a four-byte replacement immediately after the real acquire. Its [stationary assembly](../research/checkpoints/2026-12-05-npu-id-return/REFERENCE.json) reproduces the entire original 128-byte public put. The native release still returns to the original caller. Eight fresh Linux loader invocations accepted the candidate twice and the direct W24 parent, and rejected all five invalid pairs before copy or I/O. The previously selected RX-ordering fences are present in the copied bytes.
+
+[Normal public puts](../research/checkpoints/2026-12-05-npu-id-return/RETURN.json), 16,384-slot boundary tests and [476 serial CPU transactions per image](../research/checkpoints/2026-12-05-npu-id-return/CHAIN.json) matched. The active queue has one held-back resident slot. A put can make an older ID readable; the submitted ID need not be the next pop result. Twenty-six paired prefixes separate the unretired semaphore load, table/counter/cursor stores and release. This is not physical arbitration or device completion.
+
+[Two cold resets](../research/checkpoints/2026-12-05-npu-id-return/BOOT.json) matched the inherited 2,048 startup allocations, 8,192 descriptor effects and eight parked harts. Shared acquire/release and hart-ID helpers did run; the public put and its source window did not. All 29 ordinary outer RX scenarios matched without a nested put. Twelve direct API workers finished and their 191 qualification tests passed without skips. The independent production rebuild matched all 23 component ELFs and passed all 25 linked-image tests. The full repository suite passed 636 tests. Production TX7, current FIT, real-client traffic and pending device ownership are unchanged.
+
 ## 2026-12-05 - Outer RX Service Through The Public ABI
 
 The [W24 matched CODE/DATA pair](../research/checkpoints/2026-12-05-npu-outer-service/PAIR.json) adds 490 bytes of compiled ordinary C, a 20-byte selector and one 4-byte public-entry replacement. Ghidra verified the linked ranges. Two W23 worker caller instructions and both real return addresses are unchanged. The [independent loader replay](../research/checkpoints/2026-12-05-npu-outer-service/LOADER.json) captured eight fresh inputs and output buffers; the candidate, its repeat, and W23 succeeded. Each of five cross-paired or corrupt inputs left both buffers untouched. Both original publication fences were verified in the actual copied CODE.

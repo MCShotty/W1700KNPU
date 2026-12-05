@@ -2,6 +2,8 @@
 
 ## Current Source: OpenWrt r38728
 
+The [CPU-owned ID-return pair](research/checkpoints/2026-12-05-npu-id-return/REPORT.md) integrates the producer-side bookkeeping without replacing the native acquire or release. The parent and candidate agreed on 476 serialized CPU pool transactions per image, the full-size table boundary and 29 unchanged outer RX service cases. A returned ID is not necessarily the next readable one. The cold resets did not reach this public return; the shipping TX7 pair is unchanged.
+
 The [outer RX service](research/checkpoints/2026-12-05-npu-outer-service/REPORT.md) is now linked in the experimental pair, including its calls to both C band helpers. W23 and W24 matched on 29 complete public-service invocations and eight ownership observations. The checked loader accepted the matched image and refused all five incorrect pairs before copy or register I/O. Neither fresh reset entered the service; production TX7 is unchanged.
 
 The [two-band transmit handoff](research/checkpoints/2026-12-05-npu-band-handoff/REPORT.md) now runs a C forwarder and cursor publisher from the native RX service in an experimental loader pair. The full pair matched W22 on 12 ordinary service schedules and 14 wait/readback schedules. Three fresh emulated resets and a 339-exchange selected replay still stopped at startup admission. No production or physical status changed.

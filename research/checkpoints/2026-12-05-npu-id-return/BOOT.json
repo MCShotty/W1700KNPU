@@ -1,0 +1,990 @@
+{
+  "cohorts": {
+    "child": {
+      "allocated_id_count": 2048,
+      "descriptor_count": 8192,
+      "descriptor_events": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "first_site_per_hart": [
+        [
+          0,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          0,
+          "native_acquire",
+          2214618292
+        ],
+        [
+          0,
+          "native_release",
+          2214618396
+        ],
+        [
+          1,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          2,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          2,
+          "hart2_entry",
+          2214653450
+        ],
+        [
+          2,
+          "worker",
+          2214653000
+        ],
+        [
+          2,
+          "gate_core2_startup_site",
+          2214653054
+        ],
+        [
+          2,
+          "gate_core2_startup",
+          2214876996
+        ],
+        [
+          3,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          4,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          5,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          6,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          7,
+          "hart_id_leaf",
+          2214609426
+        ]
+      ],
+      "gate": [
+        {
+          "label": "public",
+          "pc": 2214650672,
+          "ra": 2214592884,
+          "sp": 2214731216
+        },
+        {
+          "label": "gate_call",
+          "pc": 2214650746,
+          "ra": 2214942212,
+          "sp": 2214731200
+        },
+        {
+          "label": "gate",
+          "pc": 2214883328,
+          "ra": 2214650750,
+          "sp": 2214731200
+        }
+      ],
+      "initializers": [
+        {
+          "args": [
+            1049100288,
+            0,
+            262144
+          ],
+          "pc": 2214944082,
+          "ra": 2214942246,
+          "returned": 1049100288,
+          "role": "fill",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214639912,
+          "ra": 2214942938,
+          "returned": 0,
+          "role": "anchors",
+          "sp": 2214731168
+        },
+        {
+          "args": [],
+          "pc": 2214640302,
+          "ra": 2214942978,
+          "returned": 2215018496,
+          "role": "strided",
+          "sp": 2214731168
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            3
+          ],
+          "pc": 2214943974,
+          "ra": 2214942278,
+          "returned": 1048694848,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            4
+          ],
+          "pc": 2214943974,
+          "ra": 2214942330,
+          "returned": 1048825952,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214943488,
+          "ra": 2214942374,
+          "returned": 1049287792,
+          "role": "ids",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214943558,
+          "ra": 2214942390,
+          "returned": 0,
+          "role": "rx",
+          "sp": 2214731184
+        }
+      ],
+      "l2": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+      "observed_sites": {
+        "gate_core2_idle": 0,
+        "gate_core2_idle_site": 0,
+        "gate_core2_outer": 0,
+        "gate_core2_outer_site": 0,
+        "gate_core2_startup": 1,
+        "gate_core2_startup_site": 1,
+        "hart2_entry": 1,
+        "hart_id_leaf": 1629,
+        "id_return_epilogue": 0,
+        "id_return_patch": 0,
+        "id_return_public": 0,
+        "id_return_window": 0,
+        "native_acquire": 7,
+        "native_release": 7,
+        "original_publish": 0,
+        "original_writer": 0,
+        "outer_c": 0,
+        "outer_dispatch": 0,
+        "rx_service": 0,
+        "source_publish": 0,
+        "source_writer": 0,
+        "worker": 1
+      },
+      "parked_samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "pop_port_trace": "70ecf9bb93b688f5cc3aee1d3391b340b90f8d0a9bd4d170c26facb85d94a632",
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "f1ea9aed72bee4f767030946a6c186f931f7e63993d513aff55117c226d150a1"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "191d83a05f5ce7172ff3102571d9e951b30e101fe536c14c866dfb31acfbac79"
+        }
+      },
+      "site_counts_per_hart": {
+        "0": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 264,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 7,
+          "native_release": 7,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "1": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "2": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 1,
+          "gate_core2_startup_site": 1,
+          "hart2_entry": 1,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 1
+        },
+        "3": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "4": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "5": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "6": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "7": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        }
+      },
+      "terminal_pcs": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      }
+    },
+    "parent": {
+      "allocated_id_count": 2048,
+      "descriptor_count": 8192,
+      "descriptor_events": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+      "first_site_per_hart": [
+        [
+          0,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          0,
+          "native_acquire",
+          2214618292
+        ],
+        [
+          0,
+          "native_release",
+          2214618396
+        ],
+        [
+          1,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          2,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          2,
+          "hart2_entry",
+          2214653450
+        ],
+        [
+          2,
+          "worker",
+          2214653000
+        ],
+        [
+          2,
+          "gate_core2_startup_site",
+          2214653054
+        ],
+        [
+          2,
+          "gate_core2_startup",
+          2214876996
+        ],
+        [
+          3,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          4,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          5,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          6,
+          "hart_id_leaf",
+          2214609426
+        ],
+        [
+          7,
+          "hart_id_leaf",
+          2214609426
+        ]
+      ],
+      "gate": [
+        {
+          "label": "public",
+          "pc": 2214650672,
+          "ra": 2214592884,
+          "sp": 2214731216
+        },
+        {
+          "label": "gate_call",
+          "pc": 2214650746,
+          "ra": 2214942212,
+          "sp": 2214731200
+        },
+        {
+          "label": "gate",
+          "pc": 2214883328,
+          "ra": 2214650750,
+          "sp": 2214731200
+        }
+      ],
+      "initializers": [
+        {
+          "args": [
+            1049100288,
+            0,
+            262144
+          ],
+          "pc": 2214944082,
+          "ra": 2214942246,
+          "returned": 1049100288,
+          "role": "fill",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214639912,
+          "ra": 2214942938,
+          "returned": 0,
+          "role": "anchors",
+          "sp": 2214731168
+        },
+        {
+          "args": [],
+          "pc": 2214640302,
+          "ra": 2214942978,
+          "returned": 2215018496,
+          "role": "strided",
+          "sp": 2214731168
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            3
+          ],
+          "pc": 2214943974,
+          "ra": 2214942278,
+          "returned": 1048694848,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [
+            1048670240,
+            1,
+            4
+          ],
+          "pc": 2214943974,
+          "ra": 2214942330,
+          "returned": 1048825952,
+          "role": "lookup",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214943488,
+          "ra": 2214942374,
+          "returned": 1049287792,
+          "role": "ids",
+          "sp": 2214731184
+        },
+        {
+          "args": [],
+          "pc": 2214943558,
+          "ra": 2214942390,
+          "returned": 0,
+          "role": "rx",
+          "sp": 2214731184
+        }
+      ],
+      "l2": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+      "observed_sites": {
+        "gate_core2_idle": 0,
+        "gate_core2_idle_site": 0,
+        "gate_core2_outer": 0,
+        "gate_core2_outer_site": 0,
+        "gate_core2_startup": 1,
+        "gate_core2_startup_site": 1,
+        "hart2_entry": 1,
+        "hart_id_leaf": 1629,
+        "id_return_epilogue": 0,
+        "id_return_patch": 0,
+        "id_return_public": 0,
+        "id_return_window": 0,
+        "native_acquire": 7,
+        "native_release": 7,
+        "original_publish": 0,
+        "original_writer": 0,
+        "outer_c": 0,
+        "outer_dispatch": 0,
+        "rx_service": 0,
+        "source_publish": 0,
+        "source_writer": 0,
+        "worker": 1
+      },
+      "parked_samples": [
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "admission": 0,
+          "parked": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "pop_port_trace": "70ecf9bb93b688f5cc3aee1d3391b340b90f8d0a9bd4d170c26facb85d94a632",
+      "pre": {
+        "code": {
+          "base": 2214592512,
+          "bytes": 1099244,
+          "sha256": "493f96396713f8d23fd77ad17dc2e40a56a23624f64b88642cc1c4ea784123ab"
+        },
+        "runtime_data": {
+          "base": 1049624576,
+          "bytes": 25728,
+          "sha256": "47d0b4887816d3ab0ff1fe851749c667f1dc133ab19f9852b905610182181cbd"
+        }
+      },
+      "site_counts_per_hart": {
+        "0": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 264,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 7,
+          "native_release": 7,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "1": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "2": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 1,
+          "gate_core2_startup_site": 1,
+          "hart2_entry": 1,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 1
+        },
+        "3": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "4": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "5": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "6": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        },
+        "7": {
+          "gate_core2_idle": 0,
+          "gate_core2_idle_site": 0,
+          "gate_core2_outer": 0,
+          "gate_core2_outer_site": 0,
+          "gate_core2_startup": 0,
+          "gate_core2_startup_site": 0,
+          "hart2_entry": 0,
+          "hart_id_leaf": 195,
+          "id_return_epilogue": 0,
+          "id_return_patch": 0,
+          "id_return_public": 0,
+          "id_return_window": 0,
+          "native_acquire": 0,
+          "native_release": 0,
+          "original_publish": 0,
+          "original_writer": 0,
+          "outer_c": 0,
+          "outer_dispatch": 0,
+          "rx_service": 0,
+          "source_publish": 0,
+          "source_writer": 0,
+          "worker": 0
+        }
+      },
+      "terminal_pcs": {
+        "0": 2214884574,
+        "1": 2214854834,
+        "2": 2214854834,
+        "3": 2214854834,
+        "4": 2214854834,
+        "5": 2214854834,
+        "6": 2214854834,
+        "7": 2214854834
+      }
+    }
+  },
+  "forced_ready": false,
+  "observer_writes": false,
+  "pair": "489d2a2dc81a4ba9b5540b029065e9f574048cacafb78834e49ee2148afb854d",
+  "physical": false,
+  "previous": "a2ec97b6284dcfc907cab6c340c8e7739e57f99567208a7cd0d2a27500ccaed7",
+  "schema": "w25-id-return-cold/v1",
+  "scope": "two-loader-resets/normal-cold/no-service-injection",
+  "sites": {
+    "gate_core2_idle": 2214877604,
+    "gate_core2_idle_site": 2214653158,
+    "gate_core2_outer": 2214877304,
+    "gate_core2_outer_site": 2214653122,
+    "gate_core2_startup": 2214876996,
+    "gate_core2_startup_site": 2214653054,
+    "hart2_entry": 2214653450,
+    "hart_id_leaf": 2214609426,
+    "id_return_epilogue": 2214611972,
+    "id_return_patch": 2214611882,
+    "id_return_public": 2214611862,
+    "id_return_window": {
+      "base": 2214956032,
+      "bytes": 1024
+    },
+    "native_acquire": 2214618292,
+    "native_release": 2214618396,
+    "original_publish": 2214654388,
+    "original_writer": 2214654442,
+    "outer_c": 2214955028,
+    "outer_dispatch": 2214955008,
+    "rx_service": 2214632868,
+    "source_publish": 2214949376,
+    "source_writer": 2214949888,
+    "worker": 2214653000
+  }
+}

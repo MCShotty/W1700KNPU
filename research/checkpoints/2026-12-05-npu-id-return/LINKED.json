@@ -1,0 +1,31 @@
+{
+  "elf": "5e5a29da68bc5955e0d8c1d07fdde01d994bd4ac50030935f2d587ad537bdaa0",
+  "ghidra": {
+    "w25_after_acquire": {
+      "address": 2214611882,
+      "assembly": "96a3688a9d2bd192c05e25e9762773551cb479eb2c327a9baa5110c78ba3ff27",
+      "bytes": 4,
+      "evidence_id": "ev_4696b4c27d84ae333ec8b22c10be9b50b2d0e2abac035ad66a3bf21e4284c334",
+      "pseudocode": "a2eb4c36127f7fa34e1dadb8ccefe88ce7e04fc341372bc49134666dc94c24ce",
+      "section_sha256": "bb19ddbc71c1b1bf00aff19962cea720678459b3190281d82a42526827c3d69a"
+    },
+    "w25_put_owned": {
+      "address": 2214956056,
+      "assembly": "61ab0ee74abc771ea3ea6b6ac255b9145b35138540b5214469e0c38074f5a538",
+      "bytes": 78,
+      "evidence_id": "ev_f40b6f868fb475b206dada6850287b10b046ad509763fb74ad1639950f5b000f",
+      "pseudocode": "3808131a107e78fa3cac3ad0a9b8cf4f25476fa2ccf0e2d13bf8da0795e7d867",
+      "section_sha256": "661edaeb9343b72a0adb3eaeb235cd1b298b79ceca22681e8bbcbac000e424ce"
+    },
+    "w25_select": {
+      "address": 2214956032,
+      "assembly": "82bd6cc28c8c9b1aa10bce10cf0fb9416b6cb3561b7413c56ac55f18284a8ae2",
+      "bytes": 24,
+      "evidence_id": "ev_4d5a328c5f96abca1e4708ab422de5ffe399dda464cd2afe7935975ea2228b06",
+      "pseudocode": "1bcf307534bb680ae7c0d0ce4a2c4d82d9711e8a07f79ada18b0e2a664824593",
+      "section_sha256": "4163d21ce65c54b21e69eb1845901c0c709c4809e05975cd56088c84b43f7422"
+    }
+  },
+  "pair": "489d2a2dc81a4ba9b5540b029065e9f574048cacafb78834e49ee2148afb854d",
+  "physical": false
+}

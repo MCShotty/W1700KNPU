@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After The CPU ID Return
+
+The [normal CPU-owned ID return](../research/checkpoints/2026-12-05-npu-id-return/REPORT.md) is now in the checked experimental pair. Its 78-byte C critical path ran with the native synchronization helpers, while the original public function was separately reconstructed byte-for-byte.
+
+1. Compare and integrate the distinct primary and secondary table initialization/reset paths on genuinely fresh, pre-use state. Recover which table/cursor pairs and synchronization objects each function owns; preserve their acquisition and release order. A successful CPU put or an equal cursor is not evidence that a running pool is safe to reinitialize.
+2. Establish the genuine higher-level owner and generation for device-originated completion through supported, observed lifecycle events. The full cold resets and 29 ordinary outer RX service schedules never entered the public put. Static references and a shared helper count cannot fill that gap.
+3. Natural startup, physical IRQ, generation-matched engine retirement, full FIT, physical boot and bidirectional client validation remain separate. Preserve production TX7 and pending device ownership.
+
 ## After The Outer RX Service
 
 The [outer service is linked](../research/checkpoints/2026-12-05-npu-outer-service/REPORT.md) and runs from its real public entry in the experimental pair. The prior standalone-to-link step is complete. The native runtime pop, conditional old-ID put, and concurrent producer/recycle ownership are distinct.

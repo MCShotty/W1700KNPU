@@ -1,0 +1,466 @@
+{
+  "cases": {
+    "h0:0:caller": {
+      "child_pc": 1179713544,
+      "events": 13,
+      "ordered": "925a472dd87c1e9c17687279490450385ba969c683cff2cb2e79f7878be60c26",
+      "parent_pc": 1179713544,
+      "returned": false,
+      "stage": "caller",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "d58602092e5843f511c11adf4eff97e36ff54230078980ffcada458e0691b950",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor",
+        "release"
+      ]
+    },
+    "h0:0:count": {
+      "child_pc": 2214956104,
+      "events": 9,
+      "ordered": "a4b6de8fcb5b4d93477128305bb838d6a4a65465cdd1980817ff0c78c97b06d1",
+      "parent_pc": 2214611956,
+      "returned": false,
+      "stage": "count",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "2e109d6184c08f779d89c076b329b0ff0aed8bac20eaebe8bb6fd1d82f77173c",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table"
+      ]
+    },
+    "h0:0:cursor": {
+      "child_pc": 2214956120,
+      "events": 10,
+      "ordered": "8b46655c24f9eacd1ed325dee895b63d2b099bca4757cdf90efadc4e56634951",
+      "parent_pc": 2214611960,
+      "returned": false,
+      "stage": "cursor",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "d5fed4c2d9702c55bbd84964a2223b439909beb209228ac072c864c7a7f3f0c1",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count"
+      ]
+    },
+    "h0:0:release": {
+      "child_pc": 2214618452,
+      "events": 12,
+      "ordered": "58ddd40a467d333163e08b5d616e9356b119fb1bb2d43ca8f51218e29969084c",
+      "parent_pc": 2214618452,
+      "returned": false,
+      "stage": "release",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "d58602092e5843f511c11adf4eff97e36ff54230078980ffcada458e0691b950",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor"
+      ]
+    },
+    "h0:0:status": {
+      "child_pc": 2214618356,
+      "events": 2,
+      "ordered": "295884cab4a714490454502b431356d397f0034788041b66c8995d42d1321cfc",
+      "parent_pc": 2214618356,
+      "returned": false,
+      "stage": "status",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "2e109d6184c08f779d89c076b329b0ff0aed8bac20eaebe8bb6fd1d82f77173c",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 0,
+      "writes": []
+    },
+    "h0:0:table": {
+      "child_pc": 2214956100,
+      "events": 8,
+      "ordered": "9b53d9a35e9682029778d7f62c8f06ac07405e59d0d8e6e8b53ba4f8a67e0931",
+      "parent_pc": 2214611944,
+      "returned": false,
+      "stage": "table",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "2e109d6184c08f779d89c076b329b0ff0aed8bac20eaebe8bb6fd1d82f77173c",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 1,
+      "writes": []
+    },
+    "h0:1:caller": {
+      "child_pc": 1179713544,
+      "events": 15,
+      "ordered": "c5645f0a81f5730490be40f8f7499421d2b5657ac34798372a192b99876bbd75",
+      "parent_pc": 1179713544,
+      "returned": false,
+      "stage": "caller",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "565198e0d9f6ee127e25ec16edd0d3ceec38f46e14d6f350a3e1bd3a0325c0e6",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor",
+        "stat",
+        "release"
+      ]
+    },
+    "h0:1:count": {
+      "child_pc": 2214956104,
+      "events": 9,
+      "ordered": "9e9ada74801d1236bb92ec73359f326f77c8b4880a41ebe2c8196654c5d1e72b",
+      "parent_pc": 2214611956,
+      "returned": false,
+      "stage": "count",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "ab69af8b5106867c5838e629ea8607bde8549849ef0304b82264ebcea83fe53b",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table"
+      ]
+    },
+    "h0:1:cursor": {
+      "child_pc": 2214956120,
+      "events": 10,
+      "ordered": "301e110138ed433ca09007c677013c77104f2fcfda24f22929b18c207510b810",
+      "parent_pc": 2214611960,
+      "returned": false,
+      "stage": "cursor",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "1e0a175e3eaeceb861b234093f931733141df6f0757f648ff9bec4540e7c9cae",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count"
+      ]
+    },
+    "h0:1:release": {
+      "child_pc": 2214618452,
+      "events": 14,
+      "ordered": "5235a535cef493caef6750faa3962a7b833166b0af8f476ae098b8f6140cfadd",
+      "parent_pc": 2214618452,
+      "returned": false,
+      "stage": "release",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "565198e0d9f6ee127e25ec16edd0d3ceec38f46e14d6f350a3e1bd3a0325c0e6",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor",
+        "stat"
+      ]
+    },
+    "h0:1:stat": {
+      "child_pc": 2214956130,
+      "events": 12,
+      "ordered": "e1b67144bb646989ea3f1e5cc4fd101e30b7fbba41482818789265d8e8e49a25",
+      "parent_pc": 2214611970,
+      "returned": false,
+      "stage": "stat",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "48330270f54c66cb6c95e78e6ef768fded40828ac674610a82f9aa4a35f7751e",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor"
+      ]
+    },
+    "h0:1:status": {
+      "child_pc": 2214618356,
+      "events": 2,
+      "ordered": "295884cab4a714490454502b431356d397f0034788041b66c8995d42d1321cfc",
+      "parent_pc": 2214618356,
+      "returned": false,
+      "stage": "status",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "ab69af8b5106867c5838e629ea8607bde8549849ef0304b82264ebcea83fe53b",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 0,
+      "writes": []
+    },
+    "h0:1:table": {
+      "child_pc": 2214956100,
+      "events": 8,
+      "ordered": "253bf2652229647d091946891ea18e0ca82ab89c9712b0f765ee88f83f5d5b92",
+      "parent_pc": 2214611944,
+      "returned": false,
+      "stage": "table",
+      "state": {
+        "0x1ec03000": "24ad93995be77bd588d1788702791d13b9b7705ff988f4d59f8b22a130146577",
+        "0x3e900000": "ab69af8b5106867c5838e629ea8607bde8549849ef0304b82264ebcea83fe53b",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 1,
+      "writes": []
+    },
+    "h7:0:caller": {
+      "child_pc": 1179713544,
+      "events": 13,
+      "ordered": "fbe2981e585597805d86d47bc678bceed339bf78d65aae82bcf578ed53dde574",
+      "parent_pc": 1179713544,
+      "returned": false,
+      "stage": "caller",
+      "state": {
+        "0x1ec03000": "5276222b4bd9a0542292d4d6a5c9bfe2ad4f8fe1e28591eaa40cf7a057be4b42",
+        "0x3e900000": "d58602092e5843f511c11adf4eff97e36ff54230078980ffcada458e0691b950",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor",
+        "release"
+      ]
+    },
+    "h7:0:count": {
+      "child_pc": 2214956104,
+      "events": 9,
+      "ordered": "c7f3ef33fe58574624793abca81c16a48dce044d9418eceaf52c7d53aa5ba12c",
+      "parent_pc": 2214611956,
+      "returned": false,
+      "stage": "count",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "2e109d6184c08f779d89c076b329b0ff0aed8bac20eaebe8bb6fd1d82f77173c",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table"
+      ]
+    },
+    "h7:0:cursor": {
+      "child_pc": 2214956120,
+      "events": 10,
+      "ordered": "bc787a0c51adef6c5cd5de7887860adf8f33d0299c9fd3c3ae879b62ec9b488d",
+      "parent_pc": 2214611960,
+      "returned": false,
+      "stage": "cursor",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "d5fed4c2d9702c55bbd84964a2223b439909beb209228ac072c864c7a7f3f0c1",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count"
+      ]
+    },
+    "h7:0:release": {
+      "child_pc": 2214618452,
+      "events": 12,
+      "ordered": "9949cb8209146e27d76681ba05403857178b0b5a5613afce335ee64a69e56000",
+      "parent_pc": 2214618452,
+      "returned": false,
+      "stage": "release",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "d58602092e5843f511c11adf4eff97e36ff54230078980ffcada458e0691b950",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor"
+      ]
+    },
+    "h7:0:status": {
+      "child_pc": 2214618356,
+      "events": 2,
+      "ordered": "ab34ffc151b4c7a3ee360fab5c1c58674ae580fd804d13ed3aa31b07823b7e10",
+      "parent_pc": 2214618356,
+      "returned": false,
+      "stage": "status",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "2e109d6184c08f779d89c076b329b0ff0aed8bac20eaebe8bb6fd1d82f77173c",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 0,
+      "writes": []
+    },
+    "h7:0:table": {
+      "child_pc": 2214956100,
+      "events": 8,
+      "ordered": "38af38e469348f7ee64146a1eb2d5cf1274a690347b53a3405b22419e75f0c16",
+      "parent_pc": 2214611944,
+      "returned": false,
+      "stage": "table",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "2e109d6184c08f779d89c076b329b0ff0aed8bac20eaebe8bb6fd1d82f77173c",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 1,
+      "writes": []
+    },
+    "h7:1:caller": {
+      "child_pc": 1179713544,
+      "events": 15,
+      "ordered": "82bdda4558a22d5d59188afca37de0d24afa196c86ba51d55b9123b78f995e38",
+      "parent_pc": 1179713544,
+      "returned": false,
+      "stage": "caller",
+      "state": {
+        "0x1ec03000": "5276222b4bd9a0542292d4d6a5c9bfe2ad4f8fe1e28591eaa40cf7a057be4b42",
+        "0x3e900000": "565198e0d9f6ee127e25ec16edd0d3ceec38f46e14d6f350a3e1bd3a0325c0e6",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor",
+        "stat",
+        "release"
+      ]
+    },
+    "h7:1:count": {
+      "child_pc": 2214956104,
+      "events": 9,
+      "ordered": "784a9c735e9b7a554a44098e48f002d43b21f9e1d1a26879798f71643ff11002",
+      "parent_pc": 2214611956,
+      "returned": false,
+      "stage": "count",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "ab69af8b5106867c5838e629ea8607bde8549849ef0304b82264ebcea83fe53b",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table"
+      ]
+    },
+    "h7:1:cursor": {
+      "child_pc": 2214956120,
+      "events": 10,
+      "ordered": "ca6c5a7ce8e29c4fbf57bf321fc38844ae8912bf74b95d0213e3580e466ba356",
+      "parent_pc": 2214611960,
+      "returned": false,
+      "stage": "cursor",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "1e0a175e3eaeceb861b234093f931733141df6f0757f648ff9bec4540e7c9cae",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count"
+      ]
+    },
+    "h7:1:release": {
+      "child_pc": 2214618452,
+      "events": 14,
+      "ordered": "7fce43fd1b35d5bda57ebfee39c47204915376732bbcdccf047f934a652e837d",
+      "parent_pc": 2214618452,
+      "returned": false,
+      "stage": "release",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "565198e0d9f6ee127e25ec16edd0d3ceec38f46e14d6f350a3e1bd3a0325c0e6",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor",
+        "stat"
+      ]
+    },
+    "h7:1:stat": {
+      "child_pc": 2214956130,
+      "events": 12,
+      "ordered": "b6f23728accf9302fbea3c55e2f11f95df4e878f867bfe5ab746ff0012f4427d",
+      "parent_pc": 2214611970,
+      "returned": false,
+      "stage": "stat",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "48330270f54c66cb6c95e78e6ef768fded40828ac674610a82f9aa4a35f7751e",
+        "0x46240000": "33892571a5b30a782ec96e3ae9b0b9b19504f60f74f7010244785bf6d61a97d4"
+      },
+      "status_reads": 1,
+      "writes": [
+        "table",
+        "count",
+        "cursor"
+      ]
+    },
+    "h7:1:status": {
+      "child_pc": 2214618356,
+      "events": 2,
+      "ordered": "ab34ffc151b4c7a3ee360fab5c1c58674ae580fd804d13ed3aa31b07823b7e10",
+      "parent_pc": 2214618356,
+      "returned": false,
+      "stage": "status",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "ab69af8b5106867c5838e629ea8607bde8549849ef0304b82264ebcea83fe53b",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 0,
+      "writes": []
+    },
+    "h7:1:table": {
+      "child_pc": 2214956100,
+      "events": 8,
+      "ordered": "393fcec681a9219dcbe65954953241c84f3b61eed30e544ded73ef3173d957f1",
+      "parent_pc": 2214611944,
+      "returned": false,
+      "stage": "table",
+      "state": {
+        "0x1ec03000": "ffbcf6d5f138ceeb64689b7309fb36f200e4d15ddfa8d95d22e0f36847026e29",
+        "0x3e900000": "ab69af8b5106867c5838e629ea8607bde8549849ef0304b82264ebcea83fe53b",
+        "0x46240000": "960fbd73b597ae006a971dfa6079cb5601f132baa77cfeb2e0b7287df4adc3dd"
+      },
+      "status_reads": 1,
+      "writes": []
+    }
+  },
+  "guest_memory_injected_after_entry": false,
+  "pair": "489d2a2dc81a4ba9b5540b029065e9f574048cacafb78834e49ee2148afb854d",
+  "physical": false,
+  "scope": "Instruction-entry observations of preexisting CPU ownership. No unavailable status was returned; a CPU release store is not engine quiescence."
+}

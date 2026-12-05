@@ -1,0 +1,104 @@
+{
+  "cases": {
+    "h0:last:0": {
+      "consumer": 16379,
+      "id": 16383,
+      "next": 0,
+      "old_slot": 16383,
+      "ordered": "983113ad17b84911b52ec15f7504e771b74fba712308c70ccbf6ce51a46f019b",
+      "stats": 4294967295,
+      "stats_present": false,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "3c05cbda154ffffd5ff8f7f58d5949f602905fe4c7e1e3c93d734f1b637a391f"
+    },
+    "h0:last:1": {
+      "consumer": 16379,
+      "id": 16383,
+      "next": 0,
+      "old_slot": 16383,
+      "ordered": "45394e229ee63828ff294171db36c55ae493901ef2cd68ee7a85d906e49aee4a",
+      "stats": 0,
+      "stats_present": true,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "3c05cbda154ffffd5ff8f7f58d5949f602905fe4c7e1e3c93d734f1b637a391f"
+    },
+    "h0:penultimate:0": {
+      "consumer": 16378,
+      "id": 16383,
+      "next": 16383,
+      "old_slot": 16382,
+      "ordered": "ec8e03ff2af11d389efb9670350d307fd893fbd7ce7cdca0f65a7686ae4d1cc2",
+      "stats": 4294967295,
+      "stats_present": false,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "9cc53934ca557dc1d014f7281131e72cbd7d69f1a19058a76da8c1a67604cb99"
+    },
+    "h0:penultimate:1": {
+      "consumer": 16378,
+      "id": 16383,
+      "next": 16383,
+      "old_slot": 16382,
+      "ordered": "b16582cc3fdba72b07c68d12a8e17d243f54db47b6111b57fb5b3b7c2b518268",
+      "stats": 0,
+      "stats_present": true,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "9cc53934ca557dc1d014f7281131e72cbd7d69f1a19058a76da8c1a67604cb99"
+    },
+    "h7:last:0": {
+      "consumer": 16379,
+      "id": 16383,
+      "next": 0,
+      "old_slot": 16383,
+      "ordered": "e263e84c4f9e310b010115b3d818c9d9edba9d516e0a9d026e9f244b73175e0d",
+      "stats": 4294967295,
+      "stats_present": false,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "3c05cbda154ffffd5ff8f7f58d5949f602905fe4c7e1e3c93d734f1b637a391f"
+    },
+    "h7:last:1": {
+      "consumer": 16379,
+      "id": 16383,
+      "next": 0,
+      "old_slot": 16383,
+      "ordered": "f420371551ee1cc78b8646f339e60a3165c6fe15fdea99aff7f010fc246d5284",
+      "stats": 0,
+      "stats_present": true,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "3c05cbda154ffffd5ff8f7f58d5949f602905fe4c7e1e3c93d734f1b637a391f"
+    },
+    "h7:penultimate:0": {
+      "consumer": 16378,
+      "id": 16383,
+      "next": 16383,
+      "old_slot": 16382,
+      "ordered": "339b74254c292bca11400cd92e0fa74765d4b66af9a12312d12765b64742b852",
+      "stats": 4294967295,
+      "stats_present": false,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "9cc53934ca557dc1d014f7281131e72cbd7d69f1a19058a76da8c1a67604cb99"
+    },
+    "h7:penultimate:1": {
+      "consumer": 16378,
+      "id": 16383,
+      "next": 16383,
+      "old_slot": 16382,
+      "ordered": "8fe6d575575bc77639e5548a590985574113073da7dff6ae39045f3b866c1e22",
+      "stats": 0,
+      "stats_present": true,
+      "table_storage_bytes": 36864,
+      "total": 0,
+      "whole_table": "9cc53934ca557dc1d014f7281131e72cbd7d69f1a19058a76da8c1a67604cb99"
+    }
+  },
+  "pair": "489d2a2dc81a4ba9b5540b029065e9f574048cacafb78834e49ee2148afb854d",
+  "physical": false,
+  "primary_table_entries": 16384,
+  "scope": "Pre-owned fixture matching the native initializer's first table extent, not a live device mapping."
+}

@@ -1,0 +1,754 @@
+{
+  "baseline": "a73afae9f4d28c37ae1bd7655db2fd658d4be3ac279e168f4d48e95ec6684b38",
+  "cases": {
+    "boundary-127": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 6832,
+      "matched_independent_store_oracle": false,
+      "memory": "85b6b5a696ec419904be5d9c6e579eb930fc7b2e331521a863a364e1c04815e9",
+      "ordered": "24c86830b54335189c3327fdb5db92e593c7790179fc3d57bfe55b57ee0436ac",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "boundary-128": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 6885,
+      "matched_independent_store_oracle": false,
+      "memory": "5992fec363ce606958d172febab08cba7c5e3a804275aeb5b2909cee811e912b",
+      "ordered": "94ea9819243dfbfe1f069a5eb0066ac8bf1768311d8c16c516c7a1e27b778413",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "boundary-129": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 6885,
+      "matched_independent_store_oracle": false,
+      "memory": "5d8a27cd6b6dabab8d240932e871777effa4034aff17abba66380d5d03907108",
+      "ordered": "71afd98a268fcdeb3fdc731e784f1a7def0c6dbbe97d46d1ba7ca92cc951be38",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "budget-cap": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 6885,
+      "matched_independent_store_oracle": true,
+      "memory": "43cf357714b137c3d6ad11c7aa2334053005c5a53361785d8a0b9f563b366151",
+      "ordered": "82a540a109b08e999c36870cf510711da683fa19546010b7777db70a0ecdf67b",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "delay-after-eight": {
+      "calls": [
+        [
+          "empty-delay",
+          2214955428,
+          2214640342,
+          2214955432
+        ],
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 439,
+      "matched_independent_store_oracle": false,
+      "memory": "63353dfa015699643ea6c1ce25b29465488a8cb164d8770212f0abe1e9a29bb8",
+      "ordered": "39dc2fd56d6c01b0f394e7a67dd591cfb085dff4fa70e7a45b85326179973ff1",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "delay-after-tail": {
+      "calls": [
+        [
+          "empty-delay",
+          2214955428,
+          2214640342,
+          2214955432
+        ],
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 174,
+      "matched_independent_store_oracle": false,
+      "memory": "0f39401b6a27b783ac808296de41b796f8c2d3b683e10ce6d491e1a0a3eb67db",
+      "ordered": "254badb2515d580beba38d3103f8e6e34726f9f6c5219ef845dea9d29c0ae404",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "delay-empty": {
+      "calls": [
+        [
+          "empty-delay",
+          2214955428,
+          2214640342,
+          2214955432
+        ]
+      ],
+      "events": 9,
+      "matched_independent_store_oracle": false,
+      "memory": "37ed4ae2ace1b0e368dcce7db4cfafe26dd03a8060fdae3f23fd65556c16de71",
+      "ordered": "ed9eba3d1ac3b21d24ebfb4f464fcdb3ecbc98114a5f68a76d2c1f08765da0c3",
+      "put_entries": 0,
+      "returned": 0
+    },
+    "diag-non-one": {
+      "calls": [],
+      "events": 7,
+      "matched_independent_store_oracle": false,
+      "memory": "34c84400417dd69fa90dc816b3292eba71383937bf6de4547f31009f8511b8ad",
+      "ordered": "81363c2bae5040443f87a88a4a512791d54236322f39fe046f3ed96b5e23710e",
+      "put_entries": 0,
+      "returned": 0
+    },
+    "eight-plus-partial-r0": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 602,
+      "matched_independent_store_oracle": true,
+      "memory": "782288c41e288a140c4d29f11c0797545de1188e57f89cf76590ab487e16d26e",
+      "ordered": "761cb9498a5c8c67f2a228f78c9273cb700bf8dcf2b3089755ce94fcc7f90a15",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "eight-plus-partial-r1": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 494,
+      "matched_independent_store_oracle": true,
+      "memory": "337cd975766d7a6cd318bc0e5df038e3c0adcf3393e56dd9549604338bf42f0e",
+      "ordered": "82df5a907cd5ed504b04d07f7b33dfe04a861294187aa2d8037292abfa8c845f",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "eight-r0-wrap": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 435,
+      "matched_independent_store_oracle": true,
+      "memory": "b8f3310194e7be3a2395f4b4b3ad9183b3360f7e6e723a6a1430a32e788a4464",
+      "ordered": "5c7281a9685393adba4d86f7a067f589773dfe45a86d358affc9c36c99dd8e89",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "empty-after-eight": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 461,
+      "matched_independent_store_oracle": true,
+      "memory": "54197ddf0a319d4054b42a361a329fbee90f6b4d3ac7e26da7400da7fe4f5761",
+      "ordered": "94f96fdc2fde0cc10cf3342a74f64af17b119fd617f1ac971faeb77b046e3c11",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "empty-on-eighth": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 407,
+      "matched_independent_store_oracle": true,
+      "memory": "1ea0794bb8e4f5b89c02636a5b10eb5fa69262aad78c9ef119547c4eeb3da1d2",
+      "ordered": "fc0baa4f90fc7e9c8754af681d781b449db49a2ed576e047621a786bae0acec1",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "empty-r0": {
+      "calls": [
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ]
+      ],
+      "events": 31,
+      "matched_independent_store_oracle": true,
+      "memory": "e95851aa143c8394355485f3f973c28cc8d61eb0c8411c355591acd8ba207fc3",
+      "ordered": "205e7c32df7c60e7e2f510e94ba2da708a4b6b7aff7023ffb3a6763ecac3c3fb",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "empty-r1-wrap": {
+      "calls": [
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ]
+      ],
+      "events": 31,
+      "matched_independent_store_oracle": true,
+      "memory": "62888f29f9cfe7c021512121b390e7ad0ab25fd3e54186a88687a6453d591337",
+      "ordered": "f86d1aa105cbc6260686a603fd1a9a189b4ba8cb4b1e1c5fb2c0c5a93cb2f470",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "mixed-eight": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 435,
+      "matched_independent_store_oracle": false,
+      "memory": "e69fea477f99f4783fa83bde8ba9d6f1a1007d00c459f82435a5ce5f9bb19ee5",
+      "ordered": "afec688a05358657044b2e04791cba700974d5eac04dbd9f11c5598eca3c2c04",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "mixed-refusal-after-batch": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 461,
+      "matched_independent_store_oracle": false,
+      "memory": "3a1e29610a8671db713d1fcf5ee21ab46f7415d5be7144e138fd347ecf7168b9",
+      "ordered": "43db1c41400d2daf8abbf5e0ca5022f7f3c66ea581902c2dbf39b56faaf8ebd6",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "mixed-refusal-eighth": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 407,
+      "matched_independent_store_oracle": false,
+      "memory": "a953d206738b18c121d48e54f9aafa717843387f3f0919de3f0446fe737c653b",
+      "ordered": "a11dc83c408b97fc3f2411f859ccacb7a8c06a30b3a0cc5c466ad012b7ef05a0",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "mixed-two-groups-tail": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 1030,
+      "matched_independent_store_oracle": false,
+      "memory": "6d173134e37d11caf089e665850f77ae5d183f2e92ae86ca70f0d5278e4e21ca",
+      "ordered": "fbe20f68a10e5dec081d3b8d702f9556188695819799fcc3b28c2b9db1f9298d",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "no-input-r0": {
+      "calls": [],
+      "events": 7,
+      "matched_independent_store_oracle": true,
+      "memory": "7689a43986e7dafb4ba9f381795aff1420b1658f2d283439fc7fb8f630eb2875",
+      "ordered": "01645bac7435601cd3d4cdff04093f6105f37ae8f4977e1cba2d668ad552459a",
+      "put_entries": 0,
+      "returned": 0
+    },
+    "no-input-r1": {
+      "calls": [],
+      "events": 7,
+      "matched_independent_store_oracle": true,
+      "memory": "3e351affe4dee42dc1eb063fa2d57673dd8c6b3f14b7fcbf970433f80c526573",
+      "ordered": "9b2db6f9767ad66113b432c765c03c7853b21792c7cde76bf53a9db9e8849a5e",
+      "put_entries": 0,
+      "returned": 0
+    },
+    "one-r0": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 64,
+      "matched_independent_store_oracle": true,
+      "memory": "b08b202041113bc8b63726fc0c351112f22b734cc6fc89a39efc210aff1e70ed",
+      "ordered": "a88191ed40366e34143753b1e880cc557623b84d91e9961eb9276784aad10333",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "one-r1-wrap-cross": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 64,
+      "matched_independent_store_oracle": true,
+      "memory": "09c6ac5eb065660166ca4860647d230a0b35e3d11f2365ef2ff45aef151cd7db",
+      "ordered": "815e0b280ad44408e7ecffdb07852ca2cc7c7cf288932f66c2abf34b66682f3c",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "partial-r0-cross": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 223,
+      "matched_independent_store_oracle": true,
+      "memory": "a827c9b0a5bf2399b4b2e880f49f98f1466a42ee1c73e2bdda3c09dbb6f7bff5",
+      "ordered": "e2ecc9279977b417b3b082c4c52b8ad041a41ace5007800bfbc64a8058ee0bce",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "partial-r1-drain": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 384,
+      "matched_independent_store_oracle": true,
+      "memory": "64afe4687455bbdb072c5d0aadfb4bc1e9c7cb6506f0d9f87d38940b52c7f20b",
+      "ordered": "42a81544acafc8b071f3fef46eb331e70832cd734f97d2740a90c8dcbeace5f9",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "two-batches": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 865,
+      "matched_independent_store_oracle": true,
+      "memory": "16442b186e518db15ea5b0897d4f7151bda2824b96feb98cbb3ffd9c408a7b50",
+      "ordered": "546e69607ef910f6f08977d36b3e995badce93060edde9df484a00a3850490db",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "unsigned-high-cap": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ]
+      ],
+      "events": 6885,
+      "matched_independent_store_oracle": false,
+      "memory": "7b4679fe04ab09dab7f7c59b8531b0396985fc2c1546e4c1c0ae50d5f15525e2",
+      "ordered": "633edf10792a28ad492d1b8a50a7b20111c96e3741bc9f2ef34d9dc480d13bee",
+      "put_entries": 0,
+      "returned": 1
+    },
+    "zero-empty": {
+      "calls": [],
+      "events": 7,
+      "matched_independent_store_oracle": false,
+      "memory": "d8e47353961397bf666e61462e8b82742164fa01e5080019d66dcdd5889ea07f",
+      "ordered": "a1e99cc8c99df48c98a7fda83aa04e646d93574257bef02275114e86274a53db",
+      "put_entries": 0,
+      "returned": 0
+    },
+    "zero-over-cap": {
+      "calls": [
+        [
+          "forward",
+          2214955266,
+          2214949888,
+          2214955270
+        ],
+        [
+          "pop",
+          2214955192,
+          2214611990,
+          2214955196
+        ],
+        [
+          "publish",
+          2214955366,
+          2214949376,
+          2214955370
+        ],
+        [
+          "publish",
+          2214955474,
+          2214949376,
+          2214955478
+        ]
+      ],
+      "events": 7052,
+      "matched_independent_store_oracle": false,
+      "memory": "bc2716b55f748171a98beaed6ece55751ed92fcf1fd73c828d37a1606f328ec7",
+      "ordered": "cc45fda9918974f0f085984f2bb9d142999e5b8dda2490792932477e2394f2e6",
+      "put_entries": 0,
+      "returned": 1
+    }
+  },
+  "child": "f1ea9aed72bee4f767030946a6c186f931f7e63993d513aff55117c226d150a1",
+  "entry": "normal RV32 caller through the original public outer entry",
+  "irq_synthesized": false,
+  "modeled_callees": [],
+  "pair": "489d2a2dc81a4ba9b5540b029065e9f574048cacafb78834e49ee2148afb854d",
+  "parent": "493f96396713f8d23fd77ad17dc2e40a56a23624f64b88642cc1c4ea784123ab",
+  "physical": false
+}
