@@ -1,0 +1,593 @@
+{
+  "classification": "Original named decompiler references; selected adjacent AUIPC/addi/load-or-store matches are lower bounds, not execution.",
+  "listing": "08b3cf7e1da9a7e2ce39a184bedb74e271397be4425707070764de5f86059a5e",
+  "pair": "9937b7f1b8f95bd9442a02f56d0ad4a6b842932286becdd5f0e9602cf8c602cf",
+  "physical": false,
+  "reference_counts": {
+    "ba": 6,
+    "pkt": 13,
+    "txcheck": 3,
+    "txpkt": 5
+  },
+  "references": {
+    "ba": [
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214640758,
+            "root": 2214640750
+          }
+        ],
+        "end": 2214641046,
+        "listing": "cbb2eaa70063b7cebbbfdb71af559cf2f135963df2073b3db7ef77c58dd0bc77",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214640758,
+            "root": 2214640750
+          }
+        ],
+        "pc": 2214640642,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214640758,
+            "root": 2214640750
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214641668,
+            "root": 2214641660
+          }
+        ],
+        "end": 2214641832,
+        "listing": "3882da64f9bffce773db936ef841dacd48a1f39443db156140440af61305159c",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214641668,
+            "root": 2214641660
+          }
+        ],
+        "pc": 2214641594,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214641668,
+            "root": 2214641660
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214641906,
+            "root": 2214641898
+          }
+        ],
+        "end": 2214642070,
+        "listing": "e17395c4f6ba56b725c684e79c9213706b9aa47ba499c5438fb7f5d7d05afeda",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214641906,
+            "root": 2214641898
+          }
+        ],
+        "pc": 2214641832,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214641906,
+            "root": 2214641898
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214642144,
+            "root": 2214642136
+          }
+        ],
+        "end": 2214642308,
+        "listing": "f1d286f0f759a0acd73b9286dff7a9fbaab0d162ee8b283e8a6c8c84ca9e5477",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214642144,
+            "root": 2214642136
+          }
+        ],
+        "pc": 2214642070,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214642144,
+            "root": 2214642136
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214642728,
+            "root": 2214642720
+          },
+          {
+            "access": "read",
+            "pc": 2214643216,
+            "root": 2214643208
+          }
+        ],
+        "end": 2214644144,
+        "listing": "eeeda6a10ad0d2fe1cad9c21461acac0d8ea4a95b6b5ea73a50135eae7136204",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214642728,
+            "root": 2214642720
+          },
+          {
+            "access": "read",
+            "pc": 2214643216,
+            "root": 2214643208
+          }
+        ],
+        "pc": 2214642308,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214642728,
+            "root": 2214642720
+          },
+          {
+            "access": "read",
+            "pc": 2214643216,
+            "root": 2214643208
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "write",
+            "pc": 2214648866,
+            "root": 2214648862
+          }
+        ],
+        "end": 2214648926,
+        "listing": "74db0ab7e52da535c32bdaa3de0f850a8bed3a3c3af5ea75d9202c37102bf703",
+        "parent": [
+          {
+            "access": "write",
+            "pc": 2214648866,
+            "root": 2214648862
+          }
+        ],
+        "pc": 2214648846,
+        "selected": [
+          {
+            "access": "write",
+            "pc": 2214648866,
+            "root": 2214648862
+          }
+        ],
+        "statically_referenced": true
+      }
+    ],
+    "pkt": [
+      {
+        "child": [],
+        "end": 2214635002,
+        "listing": "c4d1b1540c7fd44c8f217c62711e95906aa93fd2d593a7632289ddb0bd910e1f",
+        "parent": [],
+        "pc": 2214634486,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214637408,
+            "root": 2214637400
+          }
+        ],
+        "end": 2214637684,
+        "listing": "e5e9efe9fc85df897272aef446853f81900550ee4b5f9cd5f2ddaf7d9406143c",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214637408,
+            "root": 2214637400
+          }
+        ],
+        "pc": 2214637276,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214637408,
+            "root": 2214637400
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214637692,
+            "root": 2214637684
+          }
+        ],
+        "end": 2214637734,
+        "listing": "d7be5944f3c89ef8fe2fe5f98b4c8d44d5e6351aacf105499504cc96d21b13bc",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214637692,
+            "root": 2214637684
+          }
+        ],
+        "pc": 2214637684,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214637692,
+            "root": 2214637684
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214638642,
+        "listing": "185dd0cb5f4faace04cdeffd677ae274efeb04833ab980f83ac0e2d213691477",
+        "parent": [],
+        "pc": 2214637734,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214638960,
+        "listing": "f0938789401827ad4f17287c73ab6a052caf8a47575e641d32b67ac6b6942913",
+        "parent": [],
+        "pc": 2214638642,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214639592,
+        "listing": "c232adab5b26f972cf48e351e5f15da930c364a3250ff0278ee612e798bb9763",
+        "parent": [],
+        "pc": 2214639290,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214639894,
+        "listing": "277bc18848b1f9193949e9b6a185638cf8289f9b57f9f2c44841bc97266c12ab",
+        "parent": [],
+        "pc": 2214639592,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214641116,
+            "root": 2214641108
+          }
+        ],
+        "end": 2214641320,
+        "listing": "40d962805f2eeff88be1d56770301a9616af550975696c37181747ed3837e70e",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214641116,
+            "root": 2214641108
+          }
+        ],
+        "pc": 2214641046,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214641116,
+            "root": 2214641108
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214641390,
+            "root": 2214641382
+          }
+        ],
+        "end": 2214641594,
+        "listing": "02f02dee4a0db8901c5b538f4f832d0ba7bab4e27ecf2808636b1115840f18de",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214641390,
+            "root": 2214641382
+          }
+        ],
+        "pc": 2214641320,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214641390,
+            "root": 2214641382
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214643822,
+            "root": 2214643814
+          },
+          {
+            "access": "read",
+            "pc": 2214643072,
+            "root": 2214643064
+          }
+        ],
+        "end": 2214644144,
+        "listing": "eeeda6a10ad0d2fe1cad9c21461acac0d8ea4a95b6b5ea73a50135eae7136204",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214643822,
+            "root": 2214643814
+          },
+          {
+            "access": "read",
+            "pc": 2214643072,
+            "root": 2214643064
+          }
+        ],
+        "pc": 2214642308,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214643822,
+            "root": 2214643814
+          },
+          {
+            "access": "read",
+            "pc": 2214643072,
+            "root": 2214643064
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214645018,
+        "listing": "84bd3b787218b04bb249e5e05a621d4ebea904c3afa88d97121cf242c352972f",
+        "parent": [],
+        "pc": 2214644494,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "write",
+            "pc": 2214648786,
+            "root": 2214648782
+          }
+        ],
+        "end": 2214648846,
+        "listing": "f6dfb02a26f611a35bd90768364f580db1d93abb73a9347711485f67cbe151ae",
+        "parent": [
+          {
+            "access": "write",
+            "pc": 2214648786,
+            "root": 2214648782
+          }
+        ],
+        "pc": 2214648766,
+        "selected": [
+          {
+            "access": "write",
+            "pc": 2214648786,
+            "root": 2214648782
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214651888,
+        "listing": "303c961dce71903d882b392e0045dab9cdbe33b749714faffa034bd2b1ff40b6",
+        "parent": [],
+        "pc": 2214650876,
+        "selected": [],
+        "statically_referenced": true
+      }
+    ],
+    "txcheck": [
+      {
+        "child": [],
+        "end": 2214611862,
+        "listing": "4ff646f55799e69c6232d8442ec58877ac18e64ec8db97f8b6ff847b989ff598",
+        "parent": [],
+        "pc": 2214611440,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214612810,
+        "listing": "ac77d431eaca6b56cbf4d79895d378f0dab8824130e833445d9660b539e0a2aa",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214612746,
+            "root": 2214612738
+          }
+        ],
+        "pc": 2214612598,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214612746,
+            "root": 2214612738
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "write",
+            "pc": 2214650656,
+            "root": 2214650652
+          }
+        ],
+        "end": 2214650672,
+        "listing": "b8a9ecb3f43e5d8ad2ee2d7b8e20137e8b0518bad098b71205561707dc5e668b",
+        "parent": [
+          {
+            "access": "write",
+            "pc": 2214650656,
+            "root": 2214650652
+          }
+        ],
+        "pc": 2214650638,
+        "selected": [
+          {
+            "access": "write",
+            "pc": 2214650656,
+            "root": 2214650652
+          }
+        ],
+        "statically_referenced": true
+      }
+    ],
+    "txpkt": [
+      {
+        "child": [],
+        "end": 2214632244,
+        "listing": "fb9f06115f9b2debb93cfb2e891a00b5b467b7cc780636fcb47ea8713774ae37",
+        "parent": [],
+        "pc": 2214632102,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214633416,
+        "listing": "90fb2fd65df2a812ceb002a83bd55774f98dfe74352f8a89068a1cffcede607e",
+        "parent": [],
+        "pc": 2214632868,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [],
+        "end": 2214633818,
+        "listing": "e649f59ae7b837b5cb0d86b88f3bdcf1cfb84da493e1e821b5f885f01a491751",
+        "parent": [],
+        "pc": 2214633416,
+        "selected": [],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "read",
+            "pc": 2214635014,
+            "root": 2214635006
+          }
+        ],
+        "end": 2214635212,
+        "listing": "84ca4b5215a3d22122bf634ac89fbff8c327ca735d1e3c3ff009b9af20b2e168",
+        "parent": [
+          {
+            "access": "read",
+            "pc": 2214635014,
+            "root": 2214635006
+          }
+        ],
+        "pc": 2214635002,
+        "selected": [
+          {
+            "access": "read",
+            "pc": 2214635014,
+            "root": 2214635006
+          }
+        ],
+        "statically_referenced": true
+      },
+      {
+        "child": [
+          {
+            "access": "write",
+            "pc": 2214650628,
+            "root": 2214650624
+          },
+          {
+            "access": "write",
+            "pc": 2214650576,
+            "root": 2214650572
+          }
+        ],
+        "end": 2214650638,
+        "listing": "1a19b611960268d75949ac62f4f7ef96efbe2c3aa70de077bf0b9770c63d5223",
+        "parent": [
+          {
+            "access": "write",
+            "pc": 2214650628,
+            "root": 2214650624
+          },
+          {
+            "access": "write",
+            "pc": 2214650576,
+            "root": 2214650572
+          }
+        ],
+        "pc": 2214650556,
+        "selected": [
+          {
+            "access": "write",
+            "pc": 2214650628,
+            "root": 2214650624
+          },
+          {
+            "access": "write",
+            "pc": 2214650576,
+            "root": 2214650572
+          }
+        ],
+        "statically_referenced": true
+      }
+    ]
+  },
+  "unique_procedures": 26
+}

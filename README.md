@@ -2,6 +2,8 @@
 
 ## Experimental NPU Progress
 
+The [W31 resource-wait draft](research/checkpoints/2026-12-05-npu-resource-wait/REPORT.md) ports the cold TXcheck read through the checked firmware pair without changing the RX publication fences. Both emulated schedules returned from the compiled Linux provider to mt76 with all eight harts parked. The observer stopped before endpoint entry; production TX7 and physical qualification are unchanged.
+
 The [paired PCI and scalar checkpoint](research/checkpoints/2026-12-05-npu-bootstrap-scalars/REPORT.md) runs the selected Linux modules from companion and primary PCI probe entry through six successful guest callbacks on both W29 and W30. The native platform lookup and indirect provider call were observed. W30 source-implements five scalar operations; all four resource handlers remain native. Linux reached the next control call site without executing it. No production or physical qualification changed.
 
 The [joined bootstrap delivery](research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md) runs the compiled Linux provider against one reset-started RV32 guest per image. All six nominal setup messages returned through their real firmware callers on both W28 and W29. The W29 C readers preserved every register at 30 measured boundaries. The checked loader retained the RX ordering fix; production TX7 and physical qualification are unchanged.

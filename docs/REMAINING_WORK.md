@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## After The W31 Draft
+
+[W31](../research/checkpoints/2026-12-05-npu-resource-wait/REPORT.md) reaches the ordinary public Linux provider return, ports the cold TXcheck read, and observes the TXpkt availability and per-ID reads. It stops before the next mt76 instruction. The packet and BA declarations have no observed CPU reader in this window, which is not a claim about later consumers.
+
+1. Finish the remaining worker checks and separately qualify the additional guest-dispatch trace.
+2. Identify ordinary downstream packet and BA users and the supported mt76 endpoint lifecycle, preserving owner and generation. Do not infer endpoint registration from provider success.
+3. Keep hardware admission, IRQ, engine retirement, device ownership, a deployable FIT, board boot and real-client qualification open. The shipping pair is unchanged.
+
 ## After Paired PCI And Scalar Setters
 
 [W30](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/REPORT.md) closes the current PCI-to-provider caller question and the first scalar source port. The companion probe returned, the primary constructed its radio object, and the real mt76/platform/provider chain issued the six normal requests. The four resource setters were left native and observed, not reconstructed in C.

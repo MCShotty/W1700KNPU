@@ -1,0 +1,62 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json"
+  ],
+  "02-fragment-source": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/ORDERING.json"
+  ],
+  "03-read-semantics": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/SOURCE.json"
+  ],
+  "04-session-return": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json"
+  ],
+  "05-control-continuity": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json"
+  ],
+  "06-resource-lifetime": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json"
+  ],
+  "07-decision-registers": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/BOOT.json"
+  ],
+  "08-clear-provenance": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/WAIT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json"
+  ],
+  "09-reference-inventory": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json"
+  ],
+  "10-loader-publication": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/workers/10-loader-observations/loader.py"
+  ],
+  "11-section-ownership": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PRODUCTION.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json"
+  ],
+  "12-park-scheduling": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/HOST_COMPLETION.json"
+  ]
+}

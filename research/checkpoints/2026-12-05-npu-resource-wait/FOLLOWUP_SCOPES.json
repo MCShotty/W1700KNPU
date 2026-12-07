@@ -1,0 +1,118 @@
+{
+  "01-image-contract": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/01-image-contract/actual.py",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/01-image-contract/image_contract.py",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/01-image-contract/test_actual.py"
+  ],
+  "02-fragment-source": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/02-fragment-source/reference.py",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/02-fragment-source/test_reference.py"
+  ],
+  "03-read-semantics": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LINKED.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/03-read-semantics/proposal.c",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/03-read-semantics/test_reader.py"
+  ],
+  "10-loader-publication": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOADER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOADER_OBS.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/10-loader-publication/loader.py",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/10-loader-publication/test_loader.py"
+  ],
+  "11-section-ownership": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/INTERFACES.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/ORDERING.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/SOURCE.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/11-section-ownership/ownership.py",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/11-section-ownership/test_ownership.py",
+    "research/checkpoints/2026-12-05-npu-id-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-init/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-secondary-return/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-pool-setup/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PRODUCTION.json"
+  ],
+  "04-session-return": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/MEASURED.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/04-session-return/session.py"
+  ],
+  "05-control-continuity": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/MEASURED.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/HOST.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/05-control-continuity/continuity.py"
+  ],
+  "06-resource-lifetime": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/MEASURED.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/06-resource-lifetime/lifetime.py"
+  ],
+  "07-decision-registers": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/MEASURED.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/EFFECTS.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/07-decision-registers/decision.py",
+    "research/checkpoints/2026-12-05-npu-resource-wait/PAIR.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/CASES.json"
+  ],
+  "08-clear-provenance": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/MEASURED.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/08-clear-provenance/clear.py",
+    "research/checkpoints/2026-12-05-npu-bootstrap-delivery/WAIT.json"
+  ],
+  "09-reference-inventory": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/MEASURED.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/RESOURCES.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/09-reference-inventory/inventory.py",
+    "research/checkpoints/2026-12-05-npu-resource-wait/INVENTORY.json"
+  ],
+  "12-park-scheduling": [
+    "research/checkpoints/2026-12-05-npu-resource-wait/MEASURED.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/LOCAL.md",
+    "research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/BOOT.json",
+    "research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json",
+    "research/checkpoints/2026-12-05-npu-resource-wait/workers/12-park-scheduling/parking.py"
+  ]
+}

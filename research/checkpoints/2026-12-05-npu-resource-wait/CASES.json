@@ -1,0 +1,473 @@
+{
+  "calls_per_program": 4,
+  "cohorts": {
+    "child": [
+      [
+        {
+          "after": "b4b8123d12e43a29210e707ba4364fdb343564e99eb56d84f1e8a5cbd6ae0689",
+          "before": "f08c9aa05a6dd4df49c3434ae249a6357560243ab464e0184012059a6b7cf4d1",
+          "instructions": 14,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214973488
+          ],
+          "site": "first",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612746,
+          "token": "zero"
+        },
+        {
+          "after": "99f596a4a7fda6a0733159a77e128de4408813afb4cf19ff5fb44d4b02e3ee8c",
+          "before": "99f596a4a7fda6a0733159a77e128de4408813afb4cf19ff5fb44d4b02e3ee8c",
+          "instructions": 14,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214973488
+          ],
+          "site": "retry",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612758,
+          "token": "zero"
+        },
+        {
+          "after": "f700352253546513b42044251d5c842e4d75b3b15426d2f176dfddfebb07d5b0",
+          "before": "99f596a4a7fda6a0733159a77e128de4408813afb4cf19ff5fb44d4b02e3ee8c",
+          "instructions": 14,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214973488
+          ],
+          "site": "retry",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612758,
+          "token": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9"
+        },
+        {
+          "after": "ddb87ea423996a96ea5972bbdd865321d6a072c9a464a1923fc5e8e6e63eb876",
+          "before": "ddb87ea423996a96ea5972bbdd865321d6a072c9a464a1923fc5e8e6e63eb876",
+          "instructions": 14,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214973488
+          ],
+          "site": "first",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612746,
+          "token": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9"
+        }
+      ],
+      [
+        {
+          "after": "627b3411161ecc5095caa58946fd23af3975686383caba0bbe9a9465840a9025",
+          "before": "026ef9fd462853be33186cf4f11109c8c94651de3aa79e76cc67645be811a4a6",
+          "instructions": 14,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214973488
+          ],
+          "site": "first",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612746,
+          "token": "6d58692645c9d1cfaf13541cbd258f86193ef63c2f1d38f6bbca9617372d7bd6"
+        },
+        {
+          "after": "de4b360b13ae7c5da21ee0be941240d4a5629a4d53f0b1e14282d95a42e0458c",
+          "before": "c545087250ec808e34b88f971dcfa48d62886c76e6a9d4ffe41bd63f34ea0929",
+          "instructions": 14,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214973488
+          ],
+          "site": "retry",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612758,
+          "token": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+        },
+        {
+          "after": "e69e7dd190b90ec911af1c802af27ed3bc02ceaed988ef4907fe4b468fa1310a",
+          "before": "dae64a21257388ad8835fa5a4699621c404a9e0b258ca9d5fe2e1d68a1bc9e04",
+          "instructions": 14,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214973488
+          ],
+          "site": "first",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612746,
+          "token": "zero"
+        },
+        {
+          "after": "6c81ee7b198666c71e3c06282a06f2a5a4e5b1dc9ec4904b9d12fe276374b84b",
+          "before": "243db44fa7a0715efa734a913d380f0b0029e2d453b525ca66d061cedc96762f",
+          "instructions": 14,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214973488
+          ],
+          "site": "retry",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612758,
+          "token": "e890f350f4385cfe5b486628906ccb2370663d40763f50d39c272d49b3d583a6"
+        }
+      ],
+      [
+        {
+          "after": "63f723931a5721a4f17d2c8268e71ae79dd1dc38e74e242dc1c7cbcac02adfe7",
+          "before": "5fa8ce805cdb56a31cca084181b6c0d7ef23b5b8664ea865eaa6be5ee29d7994",
+          "instructions": 14,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214973488
+          ],
+          "site": "retry",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612758,
+          "token": "zero"
+        },
+        {
+          "after": "c5274ad7f9f0e807159fdeb071039309473d3f1b4c4e079945874cff9065ebb5",
+          "before": "145ac4d063d53e2b8b6a14905428799a5b3ff001803fd962c9d4de88203bf0e2",
+          "instructions": 14,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214973488
+          ],
+          "site": "first",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612746,
+          "token": "6b1e73a0094b7b812d3b9e22cffb4f8239319847522c4fa103753b6950020f93"
+        },
+        {
+          "after": "c5274ad7f9f0e807159fdeb071039309473d3f1b4c4e079945874cff9065ebb5",
+          "before": "c5274ad7f9f0e807159fdeb071039309473d3f1b4c4e079945874cff9065ebb5",
+          "instructions": 14,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214973488
+          ],
+          "site": "first",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612746,
+          "token": "6b1e73a0094b7b812d3b9e22cffb4f8239319847522c4fa103753b6950020f93"
+        },
+        {
+          "after": "63f723931a5721a4f17d2c8268e71ae79dd1dc38e74e242dc1c7cbcac02adfe7",
+          "before": "6e357ce6f19f3f97493007302dbd7c73c9f609103a864754739714e5c770565e",
+          "instructions": 14,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214973488
+          ],
+          "site": "retry",
+          "stack_writes": [
+            [
+              -4,
+              4
+            ],
+            [
+              -8,
+              4
+            ]
+          ],
+          "start": 2214612758,
+          "token": "zero"
+        }
+      ]
+    ],
+    "parent": [
+      [
+        {
+          "after": "b4b8123d12e43a29210e707ba4364fdb343564e99eb56d84f1e8a5cbd6ae0689",
+          "before": "f08c9aa05a6dd4df49c3434ae249a6357560243ab464e0184012059a6b7cf4d1",
+          "instructions": 2,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214612746
+          ],
+          "site": "first",
+          "stack_writes": [],
+          "start": 2214612746,
+          "token": "zero"
+        },
+        {
+          "after": "99f596a4a7fda6a0733159a77e128de4408813afb4cf19ff5fb44d4b02e3ee8c",
+          "before": "99f596a4a7fda6a0733159a77e128de4408813afb4cf19ff5fb44d4b02e3ee8c",
+          "instructions": 2,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214612758
+          ],
+          "site": "retry",
+          "stack_writes": [],
+          "start": 2214612758,
+          "token": "zero"
+        },
+        {
+          "after": "f700352253546513b42044251d5c842e4d75b3b15426d2f176dfddfebb07d5b0",
+          "before": "99f596a4a7fda6a0733159a77e128de4408813afb4cf19ff5fb44d4b02e3ee8c",
+          "instructions": 2,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214612758
+          ],
+          "site": "retry",
+          "stack_writes": [],
+          "start": 2214612758,
+          "token": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9"
+        },
+        {
+          "after": "ddb87ea423996a96ea5972bbdd865321d6a072c9a464a1923fc5e8e6e63eb876",
+          "before": "ddb87ea423996a96ea5972bbdd865321d6a072c9a464a1923fc5e8e6e63eb876",
+          "instructions": 2,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214612746
+          ],
+          "site": "first",
+          "stack_writes": [],
+          "start": 2214612746,
+          "token": "50c8ba3a6170f0a2fb6736ece8a603576ef6309a35e810911599bc6211b554a9"
+        }
+      ],
+      [
+        {
+          "after": "627b3411161ecc5095caa58946fd23af3975686383caba0bbe9a9465840a9025",
+          "before": "026ef9fd462853be33186cf4f11109c8c94651de3aa79e76cc67645be811a4a6",
+          "instructions": 2,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214612746
+          ],
+          "site": "first",
+          "stack_writes": [],
+          "start": 2214612746,
+          "token": "6d58692645c9d1cfaf13541cbd258f86193ef63c2f1d38f6bbca9617372d7bd6"
+        },
+        {
+          "after": "de4b360b13ae7c5da21ee0be941240d4a5629a4d53f0b1e14282d95a42e0458c",
+          "before": "c545087250ec808e34b88f971dcfa48d62886c76e6a9d4ffe41bd63f34ea0929",
+          "instructions": 2,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214612758
+          ],
+          "site": "retry",
+          "stack_writes": [],
+          "start": 2214612758,
+          "token": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e"
+        },
+        {
+          "after": "e69e7dd190b90ec911af1c802af27ed3bc02ceaed988ef4907fe4b468fa1310a",
+          "before": "dae64a21257388ad8835fa5a4699621c404a9e0b258ca9d5fe2e1d68a1bc9e04",
+          "instructions": 2,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214612746
+          ],
+          "site": "first",
+          "stack_writes": [],
+          "start": 2214612746,
+          "token": "zero"
+        },
+        {
+          "after": "6c81ee7b198666c71e3c06282a06f2a5a4e5b1dc9ec4904b9d12fe276374b84b",
+          "before": "243db44fa7a0715efa734a913d380f0b0029e2d453b525ca66d061cedc96762f",
+          "instructions": 2,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214612758
+          ],
+          "site": "retry",
+          "stack_writes": [],
+          "start": 2214612758,
+          "token": "e890f350f4385cfe5b486628906ccb2370663d40763f50d39c272d49b3d583a6"
+        }
+      ],
+      [
+        {
+          "after": "63f723931a5721a4f17d2c8268e71ae79dd1dc38e74e242dc1c7cbcac02adfe7",
+          "before": "5fa8ce805cdb56a31cca084181b6c0d7ef23b5b8664ea865eaa6be5ee29d7994",
+          "instructions": 2,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214612758
+          ],
+          "site": "retry",
+          "stack_writes": [],
+          "start": 2214612758,
+          "token": "zero"
+        },
+        {
+          "after": "c5274ad7f9f0e807159fdeb071039309473d3f1b4c4e079945874cff9065ebb5",
+          "before": "145ac4d063d53e2b8b6a14905428799a5b3ff001803fd962c9d4de88203bf0e2",
+          "instructions": 2,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214612746
+          ],
+          "site": "first",
+          "stack_writes": [],
+          "start": 2214612746,
+          "token": "6b1e73a0094b7b812d3b9e22cffb4f8239319847522c4fa103753b6950020f93"
+        },
+        {
+          "after": "c5274ad7f9f0e807159fdeb071039309473d3f1b4c4e079945874cff9065ebb5",
+          "before": "c5274ad7f9f0e807159fdeb071039309473d3f1b4c4e079945874cff9065ebb5",
+          "instructions": 2,
+          "join": 2214612762,
+          "nonzero": true,
+          "reads": [
+            2214612746
+          ],
+          "site": "first",
+          "stack_writes": [],
+          "start": 2214612746,
+          "token": "6b1e73a0094b7b812d3b9e22cffb4f8239319847522c4fa103753b6950020f93"
+        },
+        {
+          "after": "63f723931a5721a4f17d2c8268e71ae79dd1dc38e74e242dc1c7cbcac02adfe7",
+          "before": "6e357ce6f19f3f97493007302dbd7c73c9f609103a864754739714e5c770565e",
+          "instructions": 2,
+          "join": 2214612750,
+          "nonzero": false,
+          "reads": [
+            2214612758
+          ],
+          "site": "retry",
+          "stack_writes": [],
+          "start": 2214612758,
+          "token": "zero"
+        }
+      ]
+    ]
+  },
+  "declaration_read_only_during_execution": true,
+  "device": false,
+  "mailbox": false,
+  "pair": "9937b7f1b8f95bd9442a02f56d0ad4a6b842932286becdd5f0e9602cf8c602cf",
+  "physical": false,
+  "programs": 3,
+  "schema": "w31-opaque-predicate/v1",
+  "stopped_before_continuation": true
+}

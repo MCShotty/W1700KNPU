@@ -1,5 +1,9 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-05 - Cold Resource Wait And Public Session Draft
+
+The [W31 draft](../research/checkpoints/2026-12-05-npu-resource-wait/REPORT.md) preserves the selected RX fences through the checked loader, with a fixed CPU-local TXcheck read on both cold-builder decisions. The native public Linux provider returns with all eight harts parked on both emulated schedules. The primary PCI probe and endpoint are not complete, the production selection is unchanged, and full worker qualification is pending.
+
 ## 2026-12-05 - Paired PCI Caller And Scalar Setters
 
 The [W30 checked pair](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/REPORT.md) reconstructs the complete unsupported-band and Boolean setters and compiles five scalar operations from C. The [paired PCI run](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/PCI.json) observed the primary constructing the radio object, the genuine mt76/platform/provider call chain and six completed guest callbacks. Only the companion PCI probe returned. The indirect provider slot was preinstalled; the subsequent [BIND call site](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/OUTER_BOUNDARY.json) was reached but not executed.

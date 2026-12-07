@@ -1,0 +1,246 @@
+{
+  "cases": {
+    "candidate": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "49403bd9b23398b805f1df16989d86c2c2c69cbeb954b12dd0c7bfd953decb26",
+      "input_code": "49403bd9b23398b805f1df16989d86c2c2c69cbeb954b12dd0c7bfd953decb26",
+      "input_data": "d5f7344edb77f041c93f764a8b4309276ac999d6810c53cb170e3c39461f4692",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": true,
+        "copies": 2,
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0
+      },
+      "published_data": "716b4ab1ba9dd66678dff6ccb6cf4814c1376f16f83659db926450f855c3b163",
+      "run_id": "w31-loader-01-candidate"
+    },
+    "corrupt-data-payload": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "49403bd9b23398b805f1df16989d86c2c2c69cbeb954b12dd0c7bfd953decb26",
+      "input_data": "3b928c754bbece606be6672a1be07e22627c1cbbceb49962a5e8bef0cd030bd1",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w31-loader-02-corrupt-data-payload"
+    },
+    "mixed-code": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "49403bd9b23398b805f1df16989d86c2c2c69cbeb954b12dd0c7bfd953decb26",
+      "input_data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w31-loader-03-mixed-code"
+    },
+    "mixed-data": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "input_data": "d5f7344edb77f041c93f764a8b4309276ac999d6810c53cb170e3c39461f4692",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w31-loader-04-mixed-data"
+    },
+    "new-code-parent-data": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "49403bd9b23398b805f1df16989d86c2c2c69cbeb954b12dd0c7bfd953decb26",
+      "input_data": "8aff5c059d351f84f00898ae1a91ca369d396850f03b94aa5edd68929d8153c5",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w31-loader-05-new-code-parent-data"
+    },
+    "parent-code-new-data": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "input_code": "6104a1fd77b253980a0f69b3ebd1cf4bff7dd159bed9c5f4d88ad906bbfa9e0d",
+      "input_data": "d5f7344edb77f041c93f764a8b4309276ac999d6810c53cb170e3c39461f4692",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": false,
+        "copies": 0,
+        "exposed": false,
+        "io_reads": 0,
+        "io_writes": 0,
+        "module_pins": 0,
+        "published": false,
+        "random_calls": 0,
+        "requests": 2,
+        "result": -22
+      },
+      "published_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "run_id": "w31-loader-06-parent-code-new-data"
+    },
+    "previous": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "6104a1fd77b253980a0f69b3ebd1cf4bff7dd159bed9c5f4d88ad906bbfa9e0d",
+      "input_code": "6104a1fd77b253980a0f69b3ebd1cf4bff7dd159bed9c5f4d88ad906bbfa9e0d",
+      "input_data": "8aff5c059d351f84f00898ae1a91ca369d396850f03b94aa5edd68929d8153c5",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": true,
+        "copies": 2,
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0
+      },
+      "published_data": "49314946058f552f4a1f8683004e0d0826a390b0ee676fb26659cc93b0816530",
+      "run_id": "w31-loader-07-previous"
+    },
+    "repeated": {
+      "before_code": "f24e24803551a1a495ea0bb275f65ec3e816228309294920b00025d98e0a6279",
+      "before_data": "ca9861ac7e74993aa383813f229e545c71bfb289d7a21ed317d57fba59add033",
+      "copied": "49403bd9b23398b805f1df16989d86c2c2c69cbeb954b12dd0c7bfd953decb26",
+      "input_code": "49403bd9b23398b805f1df16989d86c2c2c69cbeb954b12dd0c7bfd953decb26",
+      "input_data": "d5f7344edb77f041c93f764a8b4309276ac999d6810c53cb170e3c39461f4692",
+      "lengths": {
+        "before_code": 1099244,
+        "before_data": 25728,
+        "copied": 1099244,
+        "input_code": 1099244,
+        "input_data": 25728,
+        "published_data": 25728
+      },
+      "measurements": {
+        "checked_pair": true,
+        "copies": 2,
+        "exposed": true,
+        "io_reads": 19,
+        "io_writes": 14,
+        "module_pins": 1,
+        "published": true,
+        "random_calls": 1,
+        "requests": 2,
+        "result": 0
+      },
+      "published_data": "716b4ab1ba9dd66678dff6ccb6cf4814c1376f16f83659db926450f855c3b163",
+      "run_id": "w31-loader-08-repeated"
+    }
+  },
+  "device_io": "mocked by checked Linux C harness",
+  "fixture": "healthy-initialized-cpu-owned",
+  "observer": "eb9044d145371fdc39b5e1d04ae9044a5052d50441028453b2453f66ec832878",
+  "pair": "9937b7f1b8f95bd9442a02f56d0ad4a6b842932286becdd5f0e9602cf8c602cf",
+  "physical": false,
+  "previous": "cafa11fbd1513f5bb411bd48dacf176e23d6a666716846383ef4c3a76492bdb8",
+  "production_selected": false,
+  "raw_data_descriptor_offset": 25600,
+  "schema": "w31-loader-v1",
+  "source": "44a71bbe0bbcc6cd5fbb2c412ef746f53a5475a95b8ab789060045ec425b6f66"
+}

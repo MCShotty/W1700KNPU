@@ -2,6 +2,8 @@
 
 ## Selected OpenWrt And TX7
 
+Use the [W31 draft](research/checkpoints/2026-12-05-npu-resource-wait/REPORT.md) for the experimental TXcheck wait reader and the public Linux provider return. The two schedules observed the same owner and boot generation within each session. A public return to mt76 with all eight harts parked is not primary probe return, endpoint registration, hardware admission or device retirement. W30 remains the predecessor; worker qualification is incomplete in W31.
+
 Use [W30](research/checkpoints/2026-12-05-npu-bootstrap-scalars/REPORT.md) for the current paired PCI caller and two scalar setters. Distinguish the companion probe return from the still-active primary, the genuine platform lookup from modeled kernel services, and the preinstalled provider slot from runtime registration. The next BIND call was prepared but not executed. Only a separate CPU-only program exercised the flag's true case; the genuine host sent zero.
 
 For normal bootstrap delivery start at [W29](research/checkpoints/2026-12-05-npu-bootstrap-delivery/REPORT.md). Its joined AArch64 provider and RV32 guest stop at the real inner initialization return; its separate full reset uses a fixed producer. Binding-table entries were present before reset, not freshly registered. Keep the guest reply store, mailbox return, and later bus return to Linux distinct. Native TXcheck setter input and its published resident value are not the same word. Do not infer physical backing or retirement.

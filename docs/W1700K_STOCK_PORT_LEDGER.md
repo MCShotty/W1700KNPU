@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-05 - Cold Resource Wait And Public Session Draft
+
+The [W31 experimental pair](../research/checkpoints/2026-12-05-npu-resource-wait/PAIR.json) adds one fixed TXcheck declaration reader behind the two original cold-builder decisions. Its 54 actual CODE byte differences preserve the selected RX fences. The [checked loader](../research/checkpoints/2026-12-05-npu-resource-wait/LOADER.json) accepted three matching pairs and refused five before copying.
+
+The [together](../research/checkpoints/2026-12-05-npu-resource-wait/TOGETHER.json) and [staggered](../research/checkpoints/2026-12-05-npu-resource-wait/STAGGERED.json) runs reproduced the six ordinary SETs and reached the native return to mt76 after the provider's DISCOVER/BIND/STOP/STATUS sequence. Each recorded 2,048 TXpkt reads between ID return and individual descriptor stores. Endpoint entry, hardware admission and device retirement are not established. The [draft report](../research/checkpoints/2026-12-05-npu-resource-wait/REPORT.md) records the pending worker and guest observer checks. No production, physical or device-ownership status changed.
+
 ## 2026-12-05 - Paired PCI Bootstrap And Scalar State
 
 The [W30 experimental CODE/DATA pair](../research/checkpoints/2026-12-05-npu-bootstrap-scalars/PAIR.json) changes five stationary words and adds 216 bytes of adapters and 28 C bytes (225 actual CODE differences). Independent assembly reproduces the full 126 original bytes; Ghidra corroborates all ten linked functions. The checked loader accepted the child twice and W29 once and refused five bad pairs without destination changes. All earlier W25-W29 source sections and the complete selected RX ordering sequence remain intact.
