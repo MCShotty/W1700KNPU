@@ -1,5 +1,7 @@
 # Host Control Client Candidate
 
+> **Reconciliation status (2026-12-07):** `control-client.c/.h` is synced into the canonical Linux NPU provider (`target/linux/airoha/files-6.18/drivers/net/ethernet/airoha/w1700k/control-client.c`, per [firmware/source-lock.json](../source-lock.json)) and linked into `airoha_npu.ko` beneath `control-v2-client.c` and `linux-control.c`. Production callers use the V2 envelope ([CONTROL_V2_CONTRACT.md](CONTROL_V2_CONTRACT.md)); physical drains, buffer reclamation, and safe L1/full-reset recovery remain open. Historical V1 helper specification is preserved below.
+
 `control-client.c/.h` is an **unpromoted, transport-independent host helper** for
 the candidate `ADMISSION_ABI.md` V1 protocol. It is not linked into mt76, the
 Linux NPU provider, or a firmware image. Existing L1 recovery is not made safe

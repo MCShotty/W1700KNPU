@@ -1,5 +1,7 @@
 # Linux V2 Control Executor
 
+> **Reconciliation status (2026-12-07):** Since the 2026-10-10 notes below, the canonical `airoha_npu.ko` provider and shipping TX7 checked pair (`r38728-merged-3e2654d3e6-tx7`, lock `fcc181b2`) completed and offline-qualified the full cold-setup lane through API21 TX buffers, API22 RX-event enrollment (`9999-w1700k-rx-event-admission.patch`), DESC10/TXDONE, RX-PCIe, PCIe-tail, INODE, V3 RRO constructor (139 extents / 129 publications), checked RRO CLOSE ack (`9999-w1700k-zz-rro-close-ack.patch`), dedicated 16 MiB coherent `"dma"` pool (`9999-w1700k-npu-coherent-*`), and 339-exchange r7/TX7 joint startup (`2026-12-04-tx7-joint-irq`). Physical DMA/TXFREE retirement, electrical RX-to-GIC IRQ assertion, recovery/rearm, and board qualification remain open. See [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md).
+
 `linux-control.c/.h` bind the existing V2 client to a Linux mutex and the
 provider's `airoha_npu_wlan_control()` transport. The 2026-10-10 provider-session
 change moves these canonical objects from mt76 into `airoha_npu.ko`. The checked

@@ -1,0 +1,39 @@
+{
+  "elf": "cd5973dbf4f99cc9a39bd9cd97541ddfb67fc32b4c9d399262cf02bda298779c",
+  "pair": "625f6d2db6eef86b5f1b54ada5c528113ed1783ea97479f9f214816bdedcde31",
+  "physical": false,
+  "schema": "w34-linked-ghidra/v1",
+  "symbols": {
+    "w34_primary_pop_c": {
+      "analyzed_bytes": 144,
+      "assembly_sha256": "ccfe507d0f0281886387eb2f24a4acfc18d64c9d61ad8f27530e7c3b877cbea4",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 144,
+      "evidence_id": "ev_3d3f87227e4d1d6ba22e798141b6055f9c4510959f5cc336b252b3e669eb2c44",
+      "insn_count": 49,
+      "pc": 2214977560,
+      "provider_version": "12.2"
+    },
+    "w34_secondary_pop_c": {
+      "analyzed_bytes": 94,
+      "assembly_sha256": "037a4126674a96151450bafa89eea8f6ecdf610d2e489773c4e8e767692e753e",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 94,
+      "evidence_id": "ev_4421e4fb28ba7744e2fc51f449cd58328a04d9fbb7dc27065ece07fa8d9d2a09",
+      "insn_count": 35,
+      "pc": 2214977704,
+      "provider_version": "12.2"
+    },
+    "w34_secondary_route": {
+      "analyzed_bytes": 24,
+      "assembly_sha256": "bfc39d08526cccba5fce15d27f3ca70ae78fdac587cd94e98b6e283a8db19c26",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 24,
+      "evidence_id": "ev_4697f828f13fe0f0235c99419d949dba30cec1f6dce93c4336a179c0ac405779",
+      "insn_count": 6,
+      "pc": 2214977536,
+      "provider_version": "12.2"
+    }
+  },
+  "tool": "rea-7.0.0/ghidra-12.2"
+}

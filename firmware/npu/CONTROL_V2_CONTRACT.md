@@ -1,5 +1,7 @@
 # V2 Control Identity
 
+> **Reconciliation status (2026-12-07):** `control-v2.c` is canonical in `libw1700k-npu.a` and the shipping TX7 checked pair (`mt7996-native-cold-v3`, lock `fcc181b2`); `control-v2-client.c` and `linux-control.c` moved from `mt76` into `airoha_npu.ko` on 2026-10-10, and the checked Linux provider now validates the pair and publishes the runtime boot identity (`0x3e9063a0`) and memory plan (`0x3e906300`) to SRAM. Capabilities remain `0x27` (`SAFE_RECLAIM` and `RESTART` clear); physical containment, engine drains, and board qualification remain open. See [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md).
+
 Started 2026-09-14; original checkpoint completed 2026-09-16. The 2026-09-23
 non-OC merge includes the provider transport and Linux client in the main
 driver build and folds the bootstrap gate into the canonical V2 server.

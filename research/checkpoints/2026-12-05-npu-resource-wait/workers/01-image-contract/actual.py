@@ -70,7 +70,7 @@ def check() -> dict:
 
     report = verify_images(
         evidence('W31_PARENT_CODE'), evidence('W31_CHILD_CODE'), evidence('W31_ELF'),
-        evidence('W31_STOCK_ELF'), evidence('W31_REFERENCE_ELF'), build, previous, leaf_pin=LEAF_PIN,
+        evidence('W31_REFERENCE_ELF'), evidence('W31_STOCK_ELF'), build, previous, leaf_pin=LEAF_PIN,
     )
     shipping = digest(evidence('W31_SHIPPING_CODE'))
     need(shipping not in (report['hashes']['parent_code'], report['hashes']['code']),

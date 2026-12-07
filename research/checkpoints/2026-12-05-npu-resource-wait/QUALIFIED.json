@@ -1,0 +1,50 @@
+{
+  "01-image-contract": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "02-fragment-source": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "03-read-semantics": {
+    "skipped": 0,
+    "tests": 6
+  },
+  "04-session-return": {
+    "skipped": 0,
+    "tests": 18
+  },
+  "05-control-continuity": {
+    "skipped": 0,
+    "tests": 14
+  },
+  "06-resource-lifetime": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "07-decision-registers": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "08-clear-provenance": {
+    "skipped": 0,
+    "tests": 11
+  },
+  "09-reference-inventory": {
+    "skipped": 0,
+    "tests": 9
+  },
+  "10-loader-publication": {
+    "skipped": 0,
+    "tests": 13
+  },
+  "11-section-ownership": {
+    "skipped": 0,
+    "tests": 24
+  },
+  "12-park-scheduling": {
+    "skipped": 0,
+    "tests": 16
+  }
+}

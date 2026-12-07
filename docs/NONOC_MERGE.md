@@ -1,6 +1,19 @@
 # Unified Experimental Non-OC Merge
 
-## Current comparison: 2026-12-03
+## Current comparison: 2026-12-07
+
+The shipping project source lock is **`r38728-merged-3e2654d3e6-tx7`** (lock `fcc181b2`, [firmware/source-lock.json](../firmware/source-lock.json)): official OpenWrt integrated through `3e2654d3`, carrier `e5a5b349`, Linux **6.18.64**, `mt76` `0936617d` (`r7`, 8 local NPU patches), 8 Airoha kernel NPU/coherent-pool/PPE/QDMA/RRO patches, and the checked **TX7** RV32 pair (`3b28d3f2…` / `0d34c8c8…`, 23 components, 173 hooks, park-before-rings, TXFREE retry, and RX publication fences). Separately, experimental RV32 source reconstruction progressed through **W30** on `main` (`c4e2594`) and the **W31** draft on `codex/w31-npu-resource-wait-draft` (`9c0d677`); see [docs/NPU_REVERSE_ENGINEERING_MAP.md](NPU_REVERSE_ENGINEERING_MAP.md).
+
+On **2026-12-07**, the live official OpenWrt `airoha/an7581` snapshot was downloaded into `.local/openwrt-snapshots/r38868-e4f75793b0/` (`latest`), verified against both `sha256sums` (7/7 `OK`) and `profiles.json`, and inspected with `tools/inspect_w1700k_snapshot.py` (`INSPECT.json`):
+
+| Area | Official OpenWrt Snapshot (`r38868-e4f75793b0`, 2026-12-07) | W1700KNPU (`r38728` / TX7 / `mt76` `r7`) |
+| --- | --- | --- |
+| **Upstream delta (`3e2654d3…e4f75793`)** | 172 commits ahead: Linux bumped `6.18.64 → 6.18.66` plus Airoha thermal, SerDes SCU PHY, UART, and flowtable patch refreshes. **0 upstream NPU or `mt76` commits.** | Pinned at `3e2654d3` / `6.18.64`; `OpenW1700k` `ubi2` diverged (`220 ahead / 32 behind` vs `e5a5b349` after fork rebase). |
+| **Built FIT & kernel modules** | Sysupgrade FIT `337516ce8b1910c7a4e5de7167b587c1facfe22e3b36e906512bcfdfe5d190bd` (`13,534,019 B`, Linux `6.18.66`, `hardware_tested: false`). Rebuilt `mt76.ko` (`91e377d8…`) and `mt7996e.ko` (`de4cb8bc…`) keep the same upstream NPU symbol set (`mt76_npu_alloc_queue_mem` and `mt7996_npu_rro_reset_join` remain absent). | Full December TX7 world/FIT not yet built or sealed (last board-flashed image is September `Daybreak21-R1` on `r36536`). Adds 8 Airoha kernel patches + 8 `mt76` patches (`900`–`907`) for coherent-pool retention, checked DMA/RRO/PPE/QDMA ownership, >4 GiB FW-TXP unmap, RXWI drain, V3 RRO credit preservation, WFDMA fetch stop, and publisher joining. |
+| **NPU firmware & DT memory** | Unmodified proprietary vendor blobs (`rv32` `e743d1b5…` 122,336 B, `data` `61a75afb…` 3,084 B); 5 DT memory regions (`tx-bufid` `0x6800`, no dedicated `"dma"` pool). | Reproducibly built checked TX7 pair (`3b28d3f2…` / `0d34c8c8…`) + 6th 16 MiB `shared-dma-pool` (`"dma"`) + `0xe000` `tx-bufid` + W12–W31 experimental RV32 C/asm reconstruction. |
+| **Wi-Fi userspace** | Shared Wi-Fi MAC allocator wired across `netifd`/`hostapd`/`wpa_supplicant`. | Still behind on the shared MAC allocator (20 `wifi-scripts` files diverged to preserve MLO transaction/rollback); migration remains queued in [REMAINING_WORK.md](REMAINING_WORK.md). |
+
+## Previous comparison: 2026-12-03
 
 The selected project now integrates **seven newer official commits** through
 [`3e2654d3`](https://github.com/openwrt/openwrt/commit/3e2654d3e69b35e07d1648afd049b47ff0fee870).

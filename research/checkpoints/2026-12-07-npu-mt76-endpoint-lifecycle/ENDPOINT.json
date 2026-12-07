@@ -1,0 +1,623 @@
+{
+  "bar_write_count": 153,
+  "coherent_allocations": 24,
+  "dma_witness_verified": {
+    "bidirectional_checks": true,
+    "checked_event_dma": 2197905408,
+    "coherent_reserved_pages": 125,
+    "descriptor_sha256": "23f2033ea2c2dc209cb839897e68882036204a457046d734e27c5d2ab83e418a",
+    "entries_bytes": 476160,
+    "event_serial": 17,
+    "mailboxes": [
+      2197815296,
+      2197819392,
+      2197823488,
+      2197827584,
+      2197831680,
+      2197835776,
+      2197839872,
+      2197843968
+    ],
+    "physical_drains": false,
+    "posted": {
+      "band2": 1535,
+      "band2-wa": 511,
+      "main": 1535,
+      "main-wa": 511,
+      "npu-rx0": 511,
+      "npu-rx1": 511,
+      "rro0": 0,
+      "rro2": 0,
+      "txfree0": 511,
+      "txfree2": 511,
+      "wa-event": 1023,
+      "wm-event": 511
+    },
+    "posted_pages": 7670,
+    "posted_sha256": "773ef14f69315cabaa599b4ada9843614e9ea9315726e852b10880287594cf20",
+    "provider_queue_bytes": 871424
+  },
+  "endpoint_bound": 1,
+  "fabricated_radio_ready": false,
+  "firmware_pair_generation": "2026-12-07-npu-bootstrap-resources",
+  "hif_companion_actions": [
+    "pcim_enable_device",
+    "pcim_iomap_regions",
+    "pci_set_master",
+    "dma_set_mask",
+    "dma_set_coherent_mask",
+    "pcie_capability_read_word",
+    "devm_kmalloc",
+    "pcim_iomap_table",
+    "pcie_bandwidth_available",
+    "pci_dev_present",
+    "get_device",
+    "device_link_add",
+    "pci_dev_get",
+    "pci_alloc_irq_vectors",
+    "devm_request_threaded_irq"
+  ],
+  "milestone_count": 45,
+  "milestones_summary": [
+    "mt7996_pci_probe",
+    "mt7996_pci_probe",
+    "mt7996_mmio_probe",
+    "mt76_alloc_device",
+    "mt76_npu_init",
+    "airoha_npu_get",
+    "airoha_npu_wlan_init_session",
+    "airoha_npu_wlan_init_memory",
+    "airoha_npu_wlan_bind_endpoint_session",
+    "mt7996_register_device",
+    "mt7996_dma_init",
+    "mt7996_init_tx_queues",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt7996_npu_rx_queues_init",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem",
+    "mt76_dma_alloc_queue",
+    "airoha_npu_wlan_alloc_queue_mem"
+  ],
+  "modules": {
+    "airoha_npu.ko": "b25e74a7abd43348317c1356d74d49fc26919f8a718bbec226470bfc6da20e29",
+    "mt76-connac-lib.ko": "d31505522029992b45f9c553f6ad35bc2e61ef1a4f8e180b11ffb32bbb7e9118",
+    "mt76.ko": "8a040f3bef89fcfe4863e5b643ff6358895e036d89765be0caca76421b571b62",
+    "mt7996e.ko": "257f54d17723c75dd3508550e838f73b12e5459d9c5ef446a8fb0e693b2e525d"
+  },
+  "mt76_npu_init_returns": [
+    {
+      "result": 0,
+      "resume_pc": "0x1500086c",
+      "wire_count": 12
+    }
+  ],
+  "physical": false,
+  "queue_count": 16,
+  "queues": [
+    {
+      "bar": "0xd8450",
+      "n": 1024,
+      "name": "tx0",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4410",
+      "n": 256,
+      "name": "wm",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4440",
+      "n": 256,
+      "name": "wa",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4400",
+      "n": 128,
+      "name": "download",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4500",
+      "n": 512,
+      "name": "wm-event",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4510",
+      "n": 1024,
+      "name": "wa-event",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4540",
+      "n": 1536,
+      "name": "main",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4520",
+      "n": 512,
+      "name": "main-wa",
+      "rc": 0
+    },
+    {
+      "bar": "0xd8550",
+      "n": 1536,
+      "name": "band2",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4530",
+      "n": 512,
+      "name": "band2-wa",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4580",
+      "n": 1536,
+      "name": "rro0",
+      "rc": 0
+    },
+    {
+      "bar": "0xd4590",
+      "n": 512,
+      "name": "txfree0",
+      "rc": 0
+    },
+    {
+      "bar": "0xd8560",
+      "n": 1024,
+      "name": "rro2",
+      "rc": 0
+    },
+    {
+      "bar": "0xd8570",
+      "n": 512,
+      "name": "txfree2",
+      "rc": 0
+    },
+    {
+      "bar": "0x0",
+      "n": 512,
+      "name": "npu-rx0",
+      "rc": 0
+    },
+    {
+      "bar": "0x0",
+      "n": 512,
+      "name": "npu-rx1",
+      "rc": 0
+    }
+  ],
+  "recognition": [
+    [
+      "write",
+      2147483649
+    ],
+    [
+      "read",
+      2147483649
+    ],
+    [
+      "read",
+      2147483649
+    ]
+  ],
+  "rv32_fw_status_masks": [
+    255,
+    255,
+    255
+  ],
+  "rv32_parked_words": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "rv32_rx_pop_hits": {
+    "primary_0x84004c16": 0,
+    "secondary_0x84004d80": 0
+  },
+  "rv32_w31_c_reader_hit_count": 2,
+  "rv32_w32_c_setter_hits": [
+    {
+      "fn": "w32_store_txcheck",
+      "pc": "0x8405d8dc",
+      "phase": "wire:2:len=12:op=32",
+      "wire_idx": 2
+    },
+    {
+      "fn": "w32_store_pkt",
+      "pc": "0x8405d8f0",
+      "phase": "wire:3:len=12:op=8",
+      "wire_idx": 3
+    },
+    {
+      "fn": "w32_store_txpkt",
+      "pc": "0x8405d8fa",
+      "phase": "wire:4:len=12:op=23",
+      "wire_idx": 4
+    },
+    {
+      "fn": "w32_store_ba",
+      "pc": "0x8405d904",
+      "phase": "wire:5:len=12:op=7",
+      "wire_idx": 5
+    }
+  ],
+  "rv32_windows": [
+    2198077440,
+    1024,
+    0,
+    0,
+    2198044672,
+    2198061056
+  ],
+  "schema": "w33-mt76-endpoint-lifecycle/v1",
+  "stop_boundary": {
+    "function": "mt7996_mcu_init",
+    "primary_pci_probe_returned": false,
+    "reason": "Genuine unmodeled MT7996 radio MCU hardware boundary; no fabricated READY or physical radio replies"
+  },
+  "stream_pages": 7680,
+  "w32_code_sha256": "41dc813113559a52fcc1bb2eeb6c54b1da4a408ae84332b3dbde1ba85aa9dabe",
+  "w32_pair_sha256": "5c983026cf7f96a7d4784c9bcdda9f3bab3ef522c6aea8ebc5d57c30505ef3fb",
+  "wire_count": 23,
+  "wires": [
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 80,
+      "control_op": 0,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 0,
+      "op_word1": 0,
+      "reply_bytes": 80,
+      "reply_sha256": "66d3cd20b55f17e3c7a1cc931052a1a6ed67dede7ce868cc536cc16c225772f2",
+      "reply_status": 0,
+      "request_sha256": "3c17e601d6aac74cf44130d7d02ab32be78253773982ed9c122d7717f4fdd259",
+      "serial": 1
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 12,
+      "control_op": null,
+      "flags": 7,
+      "header_word0": 17,
+      "index": 1,
+      "op_word1": 18,
+      "reply_bytes": 12,
+      "reply_sha256": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+      "reply_status": null,
+      "request_sha256": "465096b47991ab6a9b3f5e27b35f5bea8c3150e2156be9690dc99683e6e9ecd8",
+      "serial": 2
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 12,
+      "control_op": null,
+      "flags": 7,
+      "header_word0": 16,
+      "index": 2,
+      "op_word1": 32,
+      "reply_bytes": 12,
+      "reply_sha256": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+      "reply_status": null,
+      "request_sha256": "72740f761beeb3e33f8a2a46381744f1d6485493f2819136857687c72a8a11a8",
+      "serial": 3
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 12,
+      "control_op": null,
+      "flags": 7,
+      "header_word0": 16,
+      "index": 3,
+      "op_word1": 8,
+      "reply_bytes": 12,
+      "reply_sha256": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+      "reply_status": null,
+      "request_sha256": "b883df7703600bb3a3d9b7a4a767625cb29d6eb641ef7fc493235af7a427d409",
+      "serial": 4
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 12,
+      "control_op": null,
+      "flags": 7,
+      "header_word0": 16,
+      "index": 4,
+      "op_word1": 23,
+      "reply_bytes": 12,
+      "reply_sha256": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+      "reply_status": null,
+      "request_sha256": "956209b565946ada96dcca5f117d405fdd2863adb5c3f807809bdc5ff1c59741",
+      "serial": 5
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 12,
+      "control_op": null,
+      "flags": 7,
+      "header_word0": 16,
+      "index": 5,
+      "op_word1": 7,
+      "reply_bytes": 12,
+      "reply_sha256": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+      "reply_status": null,
+      "request_sha256": "70d996fe692059c8afe7f76cb995fa648516c536f0b64cff0d52623c22f9637d",
+      "serial": 6
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 12,
+      "control_op": null,
+      "flags": 7,
+      "header_word0": 16,
+      "index": 6,
+      "op_word1": 12,
+      "reply_bytes": 12,
+      "reply_sha256": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+      "reply_status": null,
+      "request_sha256": "77d9b2037709e0886a2debe79e68745400af630bd69f43d03be4b656124cc8e8",
+      "serial": 7
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 7,
+      "op_word1": 0,
+      "reply_bytes": 80,
+      "reply_sha256": "c9b8bc73ed97a707060896e0dd9d6a71e475ed359cddc7f9eeb0440366919d3a",
+      "reply_status": 0,
+      "request_sha256": "c9c9d02c9e92feb08237a582fe91ceb9385ddb21395c807ec2e12f405469ec20",
+      "serial": 8
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 80,
+      "control_op": 2,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 8,
+      "op_word1": 0,
+      "reply_bytes": 80,
+      "reply_sha256": "75acb9c763e349b2b56fc2fa0b1ddf14c0354af60a98436754871f351f8fb617",
+      "reply_status": 0,
+      "request_sha256": "66b098edec4f6846c5def16315f593b02391309d7a38206e87b9abc8e148de26",
+      "serial": 9
+    },
+    {
+      "active_host_fn": "airoha_npu_get",
+      "bytes": 80,
+      "control_op": 3,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 9,
+      "op_word1": 0,
+      "reply_bytes": 80,
+      "reply_sha256": "71a8aee73d0d2e942f5890175985b9aafd9c35c433902fbea7f29b07bcbc5ced",
+      "reply_status": 0,
+      "request_sha256": "3ac81d449d0ad17e93fb87e34805cd7e39544c4d898cd36cdbcb345b7afc01a8",
+      "serial": 10
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_bind_endpoint_session",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 10,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "154ba614993f6acd598f80119863ca66a3c179ca3f78aec4a81143ae501aa148",
+      "reply_status": 305419896,
+      "request_sha256": "8a6836a1edc23509ecf3f9cb87129bb29cc88f0f622d06f51b9aaea35472737e",
+      "serial": 11
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_bind_endpoint_session",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 11,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "afc9e62722ad7de517b2312da4de959981776da8376c90a1ddb1eb30e284eb3d",
+      "reply_status": 305419896,
+      "request_sha256": "f76264add237ed241db0f4f5492bbdd218962297e2e986c12bd9e95199f4bd54",
+      "serial": 12
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 3,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 12,
+      "op_word1": 0,
+      "reply_bytes": 80,
+      "reply_sha256": "6952072abe3789a0bb1cb165364fa42717ac89d28a6a582ef680cedcfe6cb3f7",
+      "reply_status": 0,
+      "request_sha256": "1facba790d0e57219fff2bed6d768856856b3fead6b0b0179befcf71e123f410",
+      "serial": 13
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 13,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "5f357bb0d05a504556748e46b8fb8aee27e201be13f30b6da14f9ff588100f42",
+      "reply_status": 305419896,
+      "request_sha256": "6c9764983015cc577a3e4387912204858412b4b4753203be1ae6256e9204f7c1",
+      "serial": 14
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 14,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "902da4773a4396615b8ef35f5c1d483c831992ea42c41deff8d7f964695f8eee",
+      "reply_status": 305419896,
+      "request_sha256": "60f1f0cfaf6c4258b604fec992b01aff9baf9198098b1d6fab0632b49d871779",
+      "serial": 15
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 15,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "8fda4bc07e5334e9eaba81b36ab9a321ad5dbc0dcda3606e967aa5c879023206",
+      "reply_status": 305419896,
+      "request_sha256": "bdcb7774aa655e54c70bdeab151b3d1fe7a4b26a3bc48caedcddcea33ecbb631",
+      "serial": 16
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 16,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "31907e63608eb24f57d318c1c9856435ce03cf37c0482e16d76a8bbb4821f4ac",
+      "reply_status": 305419896,
+      "request_sha256": "42dccb93e46126bba0611928912cd0bb2f4d6992cbe059acab303812b27afc96",
+      "serial": 17
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 17,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "1b54a13b14c43976c8c2834600fed45a3aee4fb95bce1941e75b8a6d4ce52653",
+      "reply_status": 305419896,
+      "request_sha256": "6bc40bad9be7b8b7a0b6a3dc3f1f42fa493ff16215d6024d1045db9a23206630",
+      "serial": 18
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 18,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "7f7298cbeef6e130c8053eabfa0c187184ac3946f4a45e8a0ef7e5ddb26f19c5",
+      "reply_status": 305419896,
+      "request_sha256": "a092eb036f3c8c95943048004fca2d22330f33d0bc16847859c5557e2bc717d6",
+      "serial": 19
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 19,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "54ac27d30b782ac1e17ca30e33e2e0c98080818e153e5cf8a9e9b2970b346196",
+      "reply_status": 305419896,
+      "request_sha256": "40cc7daeecfa884b99fc7986d6a84ef7a469629fc96ad59b83c9dad8111de16d",
+      "serial": 20
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 20,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "d5fa0c06dccdee26cdc3a42b57b82a414a8754b32ee5d676eb5358de3f51fd97",
+      "reply_status": 305419896,
+      "request_sha256": "b011032414ecfec0e536cf60d12cc2ca10eb16e7f642e67cb37b1d73dd9986c6",
+      "serial": 21
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 1,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 21,
+      "op_word1": 1,
+      "reply_bytes": 80,
+      "reply_sha256": "9a3ea397976eb2bb353b1ce1394050d7afbc55932e98531b38fe2d0c01fd0627",
+      "reply_status": 305419896,
+      "request_sha256": "15324268198d06cdfb6291cba1985c826d43f95ecede04a12471520ce072e81e",
+      "serial": 22
+    },
+    {
+      "active_host_fn": "airoha_npu_wlan_alloc_queue_mem",
+      "bytes": 80,
+      "control_op": 3,
+      "flags": 7,
+      "header_word0": 63,
+      "index": 22,
+      "op_word1": 0,
+      "reply_bytes": 80,
+      "reply_sha256": "4b8f2b5a717dedb94caf07a2c1a3ced9d878c50d0bd473e24e52b0fe37f27c48",
+      "reply_status": 0,
+      "request_sha256": "2f497a735fcfac904875ed8dfc2cb81ab0730700515ab1e9bc325b57218db0a5",
+      "serial": 23
+    }
+  ]
+}

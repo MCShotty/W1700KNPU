@@ -1,0 +1,155 @@
+{
+  "cells": {
+    "ba": {
+      "count": 2,
+      "final": "ae81a8228fba0b5a91942129eec0f03993ff82a8eeb097adfc4fdc010ea49b2a",
+      "matches_w31_final": true,
+      "set_write_in_c_function": "w32_store_ba",
+      "set_write_pc": "0x8405d908"
+    },
+    "pkt": {
+      "count": 2,
+      "final": "8f784a056143fe39c950668743001b1ac86f805fe5664325bc4aa14d06ca3175",
+      "matches_w31_final": true,
+      "set_write_in_c_function": "w32_store_pkt",
+      "set_write_pc": "0x8405d8f4"
+    },
+    "txcheck": {
+      "count": 4,
+      "final": "dc37ea2681293c2e9781da8029a9c2777c59f29f8028d48d5a2244ba26c66853",
+      "matches_w31_final": true,
+      "set_write_in_c_function": "w32_store_txcheck",
+      "set_write_pc": "0x8405d8ea"
+    },
+    "txpkt": {
+      "count": 2051,
+      "final": "cc22fe3371a2edab286b2c3fe56f32c4cf51e3ca0188597c0871bac5e02e3712",
+      "matches_w31_final": true,
+      "set_write_in_c_function": "w32_store_txpkt",
+      "set_write_pc": "0x8405d8fe"
+    }
+  },
+  "clear": {
+    "after": "4f81904a9b06c58572a0e5769b3b4ffb99e7bd4be88ee8c2b64a804f483d9dc6",
+    "halfwords": 28672,
+    "matches_w31": true,
+    "sequence": "4c3f231983510a49000c4cecd4361b730a0b7ea56b6134dce5c3a4d44cb077c7"
+  },
+  "endpoint_entered": false,
+  "pair": "5c983026cf7f96a7d4784c9bcdda9f3bab3ef522c6aea8ebc5d57c30505ef3fb",
+  "physical": false,
+  "plan": "together",
+  "pre": {
+    "code": {
+      "base": 2214592512,
+      "bytes": 1099244,
+      "sha256": "41dc813113559a52fcc1bb2eeb6c54b1da4a408ae84332b3dbde1ba85aa9dabe"
+    },
+    "runtime_data": {
+      "base": 1049624576,
+      "bytes": 25728,
+      "sha256": "569d76afeacf039131e1284fa6f89829e5922a6721ed61f754db5bdb23cab63b"
+    }
+  },
+  "previous_w31_together": "965b770b12ab3fd32b9dbc306875903670aa9415134fc0500a12cc6e2366c469",
+  "primary_returned": false,
+  "public_return": {
+    "caller": "mt76_npu_init",
+    "caller_resume": 285274604,
+    "completed_controls": [
+      {
+        "call_pc": 302005432,
+        "entry": 302018896,
+        "link": 302005436,
+        "operation": "DISCOVER",
+        "result": 0,
+        "sp_restored": true,
+        "word": 2483031334
+      },
+      {
+        "call_pc": 302005488,
+        "entry": 302018896,
+        "link": 302005492,
+        "operation": "BIND",
+        "result": 0,
+        "sp_restored": true,
+        "word": 2483031320
+      },
+      {
+        "call_pc": 302005528,
+        "entry": 302018896,
+        "link": 302005532,
+        "operation": "STOP",
+        "result": 0,
+        "sp_restored": true,
+        "word": 2483031310
+      },
+      {
+        "call_pc": 302005568,
+        "entry": 302018896,
+        "link": 302005572,
+        "operation": "STATUS",
+        "result": 0,
+        "sp_restored": true,
+        "word": 2483031300
+      }
+    ],
+    "endpoint_entered": false,
+    "entry": 302005072,
+    "exchange": {
+      "bytes": 364,
+      "pc": 302018896,
+      "sha256": "486b03454b5c14190ea95046860f69242ce980b551b3ec8a2f02c61077aaa59e"
+    },
+    "outer_locks_restored": true,
+    "primary_returned": false,
+    "result": 0,
+    "ret": 302005324,
+    "sp_restored": true
+  },
+  "rx": {
+    "clear_words": 65536,
+    "descriptor_events": 8192,
+    "descriptor_hash": "9477b5f7c46bb12bab59103ebc0d88f10748e583a55657bea52dfef5e2935c4b",
+    "ids": 2048,
+    "l2_hash": "76717ae9c218b9c0624320319f811670abe6e3961c3ee8021383fe5c384c6757",
+    "matches_w31": true
+  },
+  "schema": "w32-joined-session/v1",
+  "terminal": {
+    "0": 2214884574,
+    "1": 2214854834,
+    "2": 2214854834,
+    "3": 2214854834,
+    "4": 2214854834,
+    "5": 2214854834,
+    "6": 2214854834,
+    "7": 2214854834
+  },
+  "terminal_mask": {
+    "epoch": 1,
+    "mask": 255
+  },
+  "w32_c_store_calls": [
+    {
+      "fn": "w32_store_txcheck",
+      "hart": 0,
+      "pc": 2214975708
+    },
+    {
+      "fn": "w32_store_pkt",
+      "hart": 0,
+      "pc": 2214975728
+    },
+    {
+      "fn": "w32_store_txpkt",
+      "hart": 0,
+      "pc": 2214975738
+    },
+    {
+      "fn": "w32_store_ba",
+      "hart": 0,
+      "pc": 2214975748
+    }
+  ]
+}

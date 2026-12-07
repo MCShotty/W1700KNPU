@@ -1,0 +1,21 @@
+{
+  "candidate_elf": "cd5973dbf4f99cc9a39bd9cd97541ddfb67fc32b4c9d399262cf02bda298779c",
+  "different_code_bytes": 256,
+  "hosted_c_verified": true,
+  "pair": "625f6d2db6eef86b5f1b54ada5c528113ed1783ea97479f9f214816bdedcde31",
+  "physical": false,
+  "reference_elf": "401440a92cf410291b16ebc3527cc04d10375e45831cc448c01e9e07940a3564",
+  "schema": "w34-source/v1",
+  "tx7_preserved_hooks": {
+    "secondary_hook1": {
+      "bytes": 6,
+      "pc": 2214612352,
+      "sha256": "e532a622548d5f16846ecc2c225526186f7a5e088755b0c4661900649174f362"
+    },
+    "secondary_hook2": {
+      "bytes": 4,
+      "pc": 2214612370,
+      "sha256": "bb34b0a132852f4febae2549caf83dd89ffba744cbd84731220e12b814d55321"
+    }
+  }
+}

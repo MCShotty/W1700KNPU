@@ -1,5 +1,7 @@
 # RRO Lifetime Requirements
 
+> **Reconciliation status (2026-12-07):** The shipping `r38728-merged-3e2654d3e6-tx7` stack (lock `fcc181b2`, Linux `6.18.64`, `mt76` `r7`) now satisfies the offline V3 RRO constructor (139 extents / 129 publications), checked RRO CLOSE error retention, V3 RRO credit preservation, and 339-exchange r7/TX7 joint startup gates; see [RRO_LIFETIME_CONTRACT.md](RRO_LIFETIME_CONTRACT.md) and [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md). Physical backing/coherency, BA-ID reuse fencing across hot reset, generation-matched DMA/TXFREE retirement, and board qualification remain open operational requirements below.
+
 Status: operational implementation requirements, **not a qualified RRO ABI**.
 The portable journal is now connected to actual retained provider allocations,
 process-context mt76 calls, initializer errors and early closing handoff; see

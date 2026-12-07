@@ -1,0 +1,162 @@
+{
+  "device": false,
+  "mailbox": false,
+  "pair": "5c983026cf7f96a7d4784c9bcdda9f3bab3ef522c6aea8ebc5d57c30505ef3fb",
+  "physical": false,
+  "schema": "w32-setter-cases/v1",
+  "setters": {
+    "ba": [
+      {
+        "case": "in_range_dram",
+        "child_store_pc": "0x8405d908",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0x91234560",
+        "parent_store_pc": "0x8400dc22",
+        "stored": "0x91234560"
+      },
+      {
+        "case": "in_range_boundary",
+        "child_store_pc": "0x8405d908",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0xbffffffc",
+        "parent_store_pc": "0x8400dc22",
+        "stored": "0xbffffffc"
+      },
+      {
+        "case": "out_of_range_low",
+        "child_store_pc": "0x8405d908",
+        "diagnostic_calls": 3,
+        "diagnostics_equal": true,
+        "input": "0xc0000000",
+        "parent_store_pc": "0x8400dc22",
+        "stored": "0xc0000000"
+      },
+      {
+        "case": "out_of_range_high",
+        "child_store_pc": "0x8405d908",
+        "diagnostic_calls": 3,
+        "diagnostics_equal": true,
+        "input": "0xf1234568",
+        "parent_store_pc": "0x8400dc22",
+        "stored": "0xf1234568"
+      }
+    ],
+    "pkt": [
+      {
+        "case": "in_range_dram",
+        "child_store_pc": "0x8405d8f4",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0x91234560",
+        "parent_store_pc": "0x8400dbd2",
+        "stored": "0x91234560"
+      },
+      {
+        "case": "in_range_boundary",
+        "child_store_pc": "0x8405d8f4",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0xbffffffc",
+        "parent_store_pc": "0x8400dbd2",
+        "stored": "0xbffffffc"
+      },
+      {
+        "case": "out_of_range_low",
+        "child_store_pc": "0x8405d8f4",
+        "diagnostic_calls": 3,
+        "diagnostics_equal": true,
+        "input": "0xc0000000",
+        "parent_store_pc": "0x8400dbd2",
+        "stored": "0xc0000000"
+      },
+      {
+        "case": "out_of_range_high",
+        "child_store_pc": "0x8405d8f4",
+        "diagnostic_calls": 3,
+        "diagnostics_equal": true,
+        "input": "0xf1234568",
+        "parent_store_pc": "0x8400dbd2",
+        "stored": "0xf1234568"
+      }
+    ],
+    "txcheck": [
+      {
+        "case": "in_range_dram",
+        "child_store_pc": "0x8405d8ea",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0x91234560",
+        "parent_store_pc": "0x8400e320",
+        "stored": "0x51234560"
+      },
+      {
+        "case": "in_range_boundary",
+        "child_store_pc": "0x8405d8ea",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0xbffffffc",
+        "parent_store_pc": "0x8400e320",
+        "stored": "0x7ffffffc"
+      },
+      {
+        "case": "out_of_range_low",
+        "child_store_pc": "0x8405d8ea",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0xc0000000",
+        "parent_store_pc": "0x8400e320",
+        "stored": "0x40000000"
+      },
+      {
+        "case": "out_of_range_high",
+        "child_store_pc": "0x8405d8ea",
+        "diagnostic_calls": 1,
+        "diagnostics_equal": true,
+        "input": "0xf1234568",
+        "parent_store_pc": "0x8400e320",
+        "stored": "0x71234568"
+      }
+    ],
+    "txpkt": [
+      {
+        "case": "in_range_dram",
+        "child_store_pc": "0x8405d8fe",
+        "diagnostic_calls": 0,
+        "diagnostics_equal": true,
+        "input": "0x91234560",
+        "parent_store_pc": "0x8400e2d0",
+        "stored": "0x91234560"
+      },
+      {
+        "case": "in_range_boundary",
+        "child_store_pc": "0x8405d8fe",
+        "diagnostic_calls": 0,
+        "diagnostics_equal": true,
+        "input": "0xbffffffc",
+        "parent_store_pc": "0x8400e2d0",
+        "stored": "0xbffffffc"
+      },
+      {
+        "case": "out_of_range_low",
+        "child_store_pc": "0x8405d8fe",
+        "diagnostic_calls": 2,
+        "diagnostics_equal": true,
+        "input": "0xc0000000",
+        "parent_store_pc": "0x8400e304",
+        "stored": "0xc0000000"
+      },
+      {
+        "case": "out_of_range_high",
+        "child_store_pc": "0x8405d8fe",
+        "diagnostic_calls": 2,
+        "diagnostics_equal": true,
+        "input": "0xf1234568",
+        "parent_store_pc": "0x8400e304",
+        "stored": "0xf1234568"
+      }
+    ]
+  },
+  "total_cases": 16
+}

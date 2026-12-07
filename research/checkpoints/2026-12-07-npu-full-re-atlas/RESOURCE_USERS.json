@@ -1,0 +1,1187 @@
+{
+  "cells": {
+    "ba": {
+      "mailbox_op": 7,
+      "readers": [
+        "0x8400bc02",
+        "0x8400bfba",
+        "0x8400c0a8",
+        "0x8400c196",
+        "0x8400c284"
+      ],
+      "same_word": true,
+      "setter_entry": "0x8400dc0e",
+      "setter_store_pc": "0x8400dc22",
+      "sram_addr": "0x3e902ce4",
+      "static_function_count": 6,
+      "users": [
+        {
+          "bytes": 404,
+          "callees": [
+            "0x840048f4",
+            "0x8400bb9c"
+          ],
+          "callers": [
+            "0x8400dd82"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214640758,
+              "pc_hex": "0x8400bc76",
+              "via": "a5"
+            }
+          ],
+          "end": 2214641046,
+          "end_hex": "0x8400bd96",
+          "entry": 2214640642,
+          "entry_hex": "0x8400bc02",
+          "name": "FUN_ram_8400bc02",
+          "read": true,
+          "strings": [
+            "ERROR! rx_ring_size = %d\n",
+            "npu_rro_msdu_pg_ring_init_eagle",
+            "[%s]rx ring init: alloc buffid fail!\n"
+          ],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 238,
+          "callees": [
+            "0x8400bb9c"
+          ],
+          "callers": [
+            "0x8400c9b0",
+            "0x8400cdc6"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214641668,
+              "pc_hex": "0x8400c004",
+              "via": "a5"
+            }
+          ],
+          "end": 2214641832,
+          "end_hex": "0x8400c0a8",
+          "entry": 2214641594,
+          "entry_hex": "0x8400bfba",
+          "name": "FUN_ram_8400bfba",
+          "read": true,
+          "strings": [],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 238,
+          "callees": [
+            "0x8400bb9c"
+          ],
+          "callers": [
+            "0x8400c9b0",
+            "0x8400cdc6"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214641906,
+              "pc_hex": "0x8400c0f2",
+              "via": "a5"
+            }
+          ],
+          "end": 2214642070,
+          "end_hex": "0x8400c196",
+          "entry": 2214641832,
+          "entry_hex": "0x8400c0a8",
+          "name": "FUN_ram_8400c0a8",
+          "read": true,
+          "strings": [],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 238,
+          "callees": [
+            "0x8400bb9c"
+          ],
+          "callers": [
+            "0x8400c9b0",
+            "0x8400cdc6"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214642144,
+              "pc_hex": "0x8400c1e0",
+              "via": "a5"
+            }
+          ],
+          "end": 2214642308,
+          "end_hex": "0x8400c284",
+          "entry": 2214642070,
+          "entry_hex": "0x8400c196",
+          "name": "FUN_ram_8400c196",
+          "read": true,
+          "strings": [],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 1836,
+          "callees": [
+            "0x840048f4",
+            "0x84004d0e",
+            "0x8400ac30"
+          ],
+          "callers": [
+            "0x8400cd1a"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214642728,
+              "pc_hex": "0x8400c428",
+              "via": "a5"
+            }
+          ],
+          "end": 2214644144,
+          "end_hex": "0x8400c9b0",
+          "entry": 2214642308,
+          "entry_hex": "0x8400c284",
+          "name": "FUN_ram_8400c284",
+          "read": true,
+          "strings": [],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 80,
+          "callees": [
+            "0x840048f4"
+          ],
+          "callers": [
+            "0x8400feac"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "write",
+              "mnemonic": "sw",
+              "pc": 2214648866,
+              "pc_hex": "0x8400dc22",
+              "via": "a5"
+            }
+          ],
+          "end": 2214648926,
+          "end_hex": "0x8400dc5e",
+          "entry": 2214648846,
+          "entry_hex": "0x8400dc0e",
+          "name": "FUN_ram_8400dc0e",
+          "read": false,
+          "strings": [
+            "got MSDU PG packet pool address:%x\n",
+            "********** ERROR ***************\n",
+            "npu_mbox_set_wait_dram_ba_reordering_node_addr_wrapper",
+            "%s() ERROR !!! out of available range:%x \n",
+            ");\n    FUN_ram_840048f4(",
+            ",\n                     "
+          ],
+          "subsystem": "mailbox_rro_config",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": true
+        }
+      ],
+      "w31_observed_event_count": 2,
+      "w31_observed_pcs": [
+        "0x84000096",
+        "0x8400dc22"
+      ],
+      "w31_window_read_explanation": "All static readers reside in runtime RX/TX/BA/RRO packet-handling & post-endpoint setup handlers not entered inside W31's bounded stop at airoha_npu_wlan_init_session return before mt76 endpoint/queue setup",
+      "writers": [
+        "0x8400dc0e"
+      ]
+    },
+    "pkt": {
+      "mailbox_op": 8,
+      "readers": [
+        "0x8400a3f6",
+        "0x8400a718",
+        "0x8400aedc",
+        "0x8400b074",
+        "0x8400b0a6",
+        "0x8400b432",
+        "0x8400b6ba",
+        "0x8400b7e8",
+        "0x8400bd96",
+        "0x8400bea8",
+        "0x8400c284",
+        "0x8400cb0e",
+        "0x8400e3fc"
+      ],
+      "same_word": true,
+      "setter_entry": "0x8400dbbe",
+      "setter_store_pc": "0x8400dbd2",
+      "sram_addr": "0x3e90396c",
+      "static_function_count": 14,
+      "users": [
+        {
+          "bytes": 516,
+          "callees": [
+            "0x84004d0e",
+            "0x8400f8be"
+          ],
+          "callers": [
+            "0x8400e3fc"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [],
+          "end": 2214635002,
+          "end_hex": "0x8400a5fa",
+          "entry": 2214634486,
+          "entry_hex": "0x8400a3f6",
+          "name": "FUN_ram_8400a3f6",
+          "read": true,
+          "strings": [],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 1304,
+          "callees": [
+            "0x840048f4"
+          ],
+          "callers": [],
+          "decompiler_referenced": false,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214635460,
+              "pc_hex": "0x8400a7c4",
+              "via": "a5"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214635702,
+              "pc_hex": "0x8400a8b6",
+              "via": "a5"
+            }
+          ],
+          "end": 2214636592,
+          "end_hex": "0x8400ac30",
+          "entry": 2214635288,
+          "entry_hex": "0x8400a718",
+          "name": "FUN_ram_8400a718",
+          "read": true,
+          "strings": [
+            "data: pktaddr = %x pktlen = %d \n",
+            "%02x ",
+            "\n",
+            "!!!!! HO diff:%x\n",
+            ",param_1,param_2);\n  if (param_2 != 0) {\n    uVar2 = 0;\n    FUN_ram_840048f4("
+          ],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 408,
+          "callees": [
+            "0x84004d0e",
+            "0x840091b4",
+            "0x8400ac30"
+          ],
+          "callers": [],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214637408,
+              "pc_hex": "0x8400af60",
+              "via": "a5"
+            }
+          ],
+          "end": 2214637684,
+          "end_hex": "0x8400b074",
+          "entry": 2214637276,
+          "entry_hex": "0x8400aedc",
+          "name": "FUN_ram_8400aedc",
+          "read": true,
+          "strings": [],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 50,
+          "callees": [
+            "0x8400ac30"
+          ],
+          "callers": [
+            "0x84008f6e"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214637692,
+              "pc_hex": "0x8400b07c",
+              "via": "a5"
+            }
+          ],
+          "end": 2214637734,
+          "end_hex": "0x8400b0a6",
+          "entry": 2214637684,
+          "entry_hex": "0x8400b074",
+          "name": "FUN_ram_8400b074",
+          "read": true,
+          "strings": [],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 908,
+          "callees": [
+            "0x840048f4",
+            "0x84004b96",
+            "0x84004d0e",
+            "0x84004d80",
+            "0x8400ac30"
+          ],
+          "callers": [
+            "0x8400d0ae"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214637880,
+              "pc_hex": "0x8400b138",
+              "via": "s11"
+            }
+          ],
+          "end": 2214638642,
+          "end_hex": "0x8400b432",
+          "entry": 2214637734,
+          "entry_hex": "0x8400b0a6",
+          "name": "FUN_ram_8400b0a6",
+          "read": true,
+          "strings": [],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 318,
+          "callees": [
+            "0x840048f4",
+            "0x840049f0",
+            "0x84004d80",
+            "0x84005200"
+          ],
+          "callers": [
+            "0x8400dd82"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214638748,
+              "pc_hex": "0x8400b49c",
+              "via": "s5"
+            }
+          ],
+          "end": 2214638960,
+          "end_hex": "0x8400b570",
+          "entry": 2214638642,
+          "entry_hex": "0x8400b432",
+          "name": "FUN_ram_8400b432",
+          "read": true,
+          "strings": [
+            "[BAND0] txdone init: alloc buffid fail!\n",
+            "npu_init_txdone_ring0_eagle",
+            "ERROR! %s() rx_ring_size = %d\n"
+          ],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 302,
+          "callees": [
+            "0x840048f4",
+            "0x84004d80"
+          ],
+          "callers": [
+            "0x8400dd82"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214639400,
+              "pc_hex": "0x8400b728",
+              "via": "s6"
+            }
+          ],
+          "end": 2214639592,
+          "end_hex": "0x8400b7e8",
+          "entry": 2214639290,
+          "entry_hex": "0x8400b6ba",
+          "name": "FUN_ram_8400b6ba",
+          "read": true,
+          "strings": [
+            "[NPU] Enter %s, band_idx=%d, rx_ring_size=%lu\n",
+            "npu_npu_init_rxd_band0_eagle",
+            "BAND0",
+            "BAND1",
+            "[%s]rx ring init: alloc buffid fail!\n",
+            "ERROR! rx_ring_size = %d\n"
+          ],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 302,
+          "callees": [
+            "0x840048f4",
+            "0x84004d80"
+          ],
+          "callers": [
+            "0x8400dd82"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214639702,
+              "pc_hex": "0x8400b856",
+              "via": "s6"
+            }
+          ],
+          "end": 2214639894,
+          "end_hex": "0x8400b916",
+          "entry": 2214639592,
+          "entry_hex": "0x8400b7e8",
+          "name": "FUN_ram_8400b7e8",
+          "read": true,
+          "strings": [
+            "[NPU] Enter(2.4G) %s, band_idx=%d, rx_ring_size=%lu\n",
+            "npu_npu_init_rxd_band1_eagle",
+            "BAND0",
+            "BAND1",
+            "[%s]rx ring init: alloc buffid fail!\n",
+            "ERROR! rx_ring_size = %d\n"
+          ],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 274,
+          "callees": [
+            "0x84004d80"
+          ],
+          "callers": [
+            "0x8400cdc6"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214641116,
+              "pc_hex": "0x8400bddc",
+              "via": "a5"
+            }
+          ],
+          "end": 2214641320,
+          "end_hex": "0x8400bea8",
+          "entry": 2214641046,
+          "entry_hex": "0x8400bd96",
+          "name": "FUN_ram_8400bd96",
+          "read": true,
+          "strings": [],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 274,
+          "callees": [
+            "0x84004d80"
+          ],
+          "callers": [
+            "0x8400cdc6"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214641390,
+              "pc_hex": "0x8400beee",
+              "via": "a5"
+            }
+          ],
+          "end": 2214641594,
+          "end_hex": "0x8400bfba",
+          "entry": 2214641320,
+          "entry_hex": "0x8400bea8",
+          "name": "FUN_ram_8400bea8",
+          "read": true,
+          "strings": [],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 1836,
+          "callees": [
+            "0x840048f4",
+            "0x84004d0e",
+            "0x8400ac30"
+          ],
+          "callers": [
+            "0x8400cd1a"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [],
+          "end": 2214644144,
+          "end_hex": "0x8400c9b0",
+          "entry": 2214642308,
+          "entry_hex": "0x8400c284",
+          "name": "FUN_ram_8400c284",
+          "read": true,
+          "strings": [],
+          "subsystem": "rro_ba_reorder",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 524,
+          "callees": [
+            "0x840048f4",
+            "0x84004d0e",
+            "0x840091b4",
+            "0x8400ac30"
+          ],
+          "callers": [
+            "0x8400e7f8"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214644876,
+              "pc_hex": "0x8400cc8c",
+              "via": "s9"
+            }
+          ],
+          "end": 2214645018,
+          "end_hex": "0x8400cd1a",
+          "entry": 2214644494,
+          "entry_hex": "0x8400cb0e",
+          "name": "worker_8400cb0e",
+          "read": true,
+          "strings": [
+            "eagle_handle_ind_cmd_ring_part2",
+            "start %s\n",
+            "%s() exception case. msg:%d \n",
+            "enq slow path faill\n"
+          ],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 80,
+          "callees": [
+            "0x840048f4"
+          ],
+          "callers": [
+            "0x8400febe"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "write",
+              "mnemonic": "sw",
+              "pc": 2214648786,
+              "pc_hex": "0x8400dbd2",
+              "via": "a5"
+            }
+          ],
+          "end": 2214648846,
+          "end_hex": "0x8400dc0e",
+          "entry": 2214648766,
+          "entry_hex": "0x8400dbbe",
+          "name": "FUN_ram_8400dbbe",
+          "read": false,
+          "strings": [
+            "pkt_buf_addr=%x\n",
+            "********** ERROR ***************\n",
+            "npu_mbox_set_wait_pkt_buf_addr_wrapper",
+            "%s() ERROR !!! out of available range:%x \n",
+            ");\n    FUN_ram_840048f4(",
+            ",\n                     "
+          ],
+          "subsystem": "mailbox_rro_config",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": true
+        },
+        {
+          "bytes": 1012,
+          "callees": [
+            "0x840048f4",
+            "0x84004d0e",
+            "0x8400a3f6",
+            "0x8400f638",
+            "0x8400f8be"
+          ],
+          "callers": [
+            "0x840009bc"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214651578,
+              "pc_hex": "0x8400e6ba",
+              "via": "s8"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214651800,
+              "pc_hex": "0x8400e798",
+              "via": "s8"
+            }
+          ],
+          "end": 2214651888,
+          "end_hex": "0x8400e7f0",
+          "entry": 2214650876,
+          "entry_hex": "0x8400e3fc",
+          "name": "worker_8400e3fc",
+          "read": true,
+          "strings": [
+            "npu_tx_rx_slow_path_handle",
+            "start %s\n"
+          ],
+          "subsystem": "rx_pool_and_rings",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        }
+      ],
+      "w31_observed_event_count": 2,
+      "w31_observed_pcs": [
+        "0x84000096",
+        "0x8400dbd2"
+      ],
+      "w31_window_read_explanation": "All static readers reside in runtime RX/TX/BA/RRO packet-handling & post-endpoint setup handlers not entered inside W31's bounded stop at airoha_npu_wlan_init_session return before mt76 endpoint/queue setup",
+      "writers": [
+        "0x8400dbbe"
+      ]
+    },
+    "txcheck": {
+      "mailbox_op": 32,
+      "readers": [
+        "0x840049f0",
+        "0x84004e76"
+      ],
+      "same_word": false,
+      "setter_entry": "0x8400e30e",
+      "setter_store_pc": "0x8400e320",
+      "sram_addr": "0x3e90469c",
+      "static_function_count": 3,
+      "users": [
+        {
+          "bytes": 422,
+          "callees": [
+            "0x840048f4",
+            "0x840064b4",
+            "0x8400651c",
+            "0x84009aa6"
+          ],
+          "callers": [
+            "0x8400b432"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214611618,
+              "pc_hex": "0x84004aa2",
+              "via": "a6"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214611642,
+              "pc_hex": "0x84004aba",
+              "via": "a6"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214611682,
+              "pc_hex": "0x84004ae2",
+              "via": "a6"
+            }
+          ],
+          "end": 2214611862,
+          "end_hex": "0x84004b96",
+          "entry": 2214611440,
+          "entry_hex": "0x840049f0",
+          "name": "FUN_ram_840049f0",
+          "read": true,
+          "strings": [
+            "np_skb_tx_force_reset",
+            "run %s()\n",
+            "np_skb_set_tx_buf_state",
+            "%s() enter\n",
+            "finish run %s() total_buf_in_tdmaRx:%d(%d)\n"
+          ],
+          "subsystem": "tx_pool_and_txdone",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 280,
+          "callees": [
+            "0x8400420a",
+            "0x84005200"
+          ],
+          "callers": [
+            "0x84000164"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214612746,
+              "pc_hex": "0x84004f0a",
+              "via": "s0"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214612758,
+              "pc_hex": "0x84004f16",
+              "via": "s0"
+            }
+          ],
+          "end": 2214612878,
+          "end_hex": "0x84004f8e",
+          "entry": 2214612598,
+          "entry_hex": "0x84004e76",
+          "name": "FUN_ram_84004e76",
+          "read": true,
+          "strings": [],
+          "subsystem": "tx_pool_and_txdone",
+          "tx7_hooked": false,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 34,
+          "callees": [
+            "0x840048f4"
+          ],
+          "callers": [
+            "0x8400fb84"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "write",
+              "mnemonic": "sw",
+              "pc": 2214650656,
+              "pc_hex": "0x8400e320",
+              "via": "a4"
+            }
+          ],
+          "end": 2214650672,
+          "end_hex": "0x8400e330",
+          "entry": 2214650638,
+          "entry_hex": "0x8400e30e",
+          "name": "FUN_ram_8400e30e",
+          "read": false,
+          "strings": [
+            "tx_bufid_pool_chk addr =%lx\n"
+          ],
+          "subsystem": "tx_pool_and_txdone",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": true
+        }
+      ],
+      "w31_observed_event_count": 4,
+      "w31_observed_pcs": [
+        "0x84000096",
+        "0x8400e320",
+        "0x8405d030"
+      ],
+      "w31_window_read_explanation": "Read twice by W31 C reader (0x8405d030) during cold builder wait/retry before 28,672 halfword clear",
+      "writers": [
+        "0x8400e30e"
+      ]
+    },
+    "txpkt": {
+      "mailbox_op": 23,
+      "readers": [
+        "0x84009aa6",
+        "0x84009da4",
+        "0x84009fc8",
+        "0x8400a5fa"
+      ],
+      "same_word": true,
+      "setter_entry": "0x8400e2bc",
+      "setter_store_pc": "0x8400e2d0",
+      "sram_addr": "0x3e902ab8",
+      "static_function_count": 5,
+      "users": [
+        {
+          "bytes": 766,
+          "callees": [
+            "0x840048f4",
+            "0x84004b96",
+            "0x84004c16",
+            "0x8400f1b4",
+            "0x8400f1ea"
+          ],
+          "callers": [
+            "0x840049f0"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214632166,
+              "pc_hex": "0x84009ae6",
+              "via": "s1"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214632538,
+              "pc_hex": "0x84009c5a",
+              "via": "s5"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214632550,
+              "pc_hex": "0x84009c66",
+              "via": "s5"
+            }
+          ],
+          "end": 2214632868,
+          "end_hex": "0x84009da4",
+          "entry": 2214632102,
+          "entry_hex": "0x84009aa6",
+          "name": "FUN_ram_84009aa6",
+          "read": true,
+          "strings": [
+            "prepared array not enough %d\n"
+          ],
+          "subsystem": "tx_pool_and_txdone",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 548,
+          "callees": [
+            "0x84004b96",
+            "0x84004c16",
+            "0x8400bad6",
+            "0x8400f1b4",
+            "0x8400f1ea"
+          ],
+          "callers": [
+            "0x8400ec48"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214633066,
+              "pc_hex": "0x84009e6a",
+              "via": "s5"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214633088,
+              "pc_hex": "0x84009e80",
+              "via": "s5"
+            }
+          ],
+          "end": 2214633416,
+          "end_hex": "0x84009fc8",
+          "entry": 2214632868,
+          "entry_hex": "0x84009da4",
+          "name": "FUN_ram_84009da4",
+          "read": true,
+          "strings": [],
+          "subsystem": "tx_pool_and_txdone",
+          "tx7_hooked": false,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 402,
+          "callees": [
+            "0x8400420a",
+            "0x840048f4",
+            "0x84004c16",
+            "0x84005200"
+          ],
+          "callers": [
+            "0x8400e330"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214633540,
+              "pc_hex": "0x8400a044",
+              "via": "s2"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214633554,
+              "pc_hex": "0x8400a052",
+              "via": "s2"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "lw",
+              "pc": 2214633624,
+              "pc_hex": "0x8400a098",
+              "via": "s2"
+            }
+          ],
+          "end": 2214633818,
+          "end_hex": "0x8400a15a",
+          "entry": 2214633416,
+          "entry_hex": "0x84009fc8",
+          "name": "FUN_ram_84009fc8",
+          "read": true,
+          "strings": [
+            "skbufid=%d index=%d maclloc failed\n"
+          ],
+          "subsystem": "tx_pool_and_txdone",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": false
+        },
+        {
+          "bytes": 210,
+          "callees": [
+            "0x8400420a",
+            "0x84005200"
+          ],
+          "callers": [
+            "0x8400e84c",
+            "0x8400ef36",
+            "0x8400f0c2"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214635014,
+              "pc_hex": "0x8400a606",
+              "via": "s0"
+            },
+            {
+              "kind": "read",
+              "mnemonic": "c.lw",
+              "pc": 2214635032,
+              "pc_hex": "0x8400a618",
+              "via": "s0"
+            }
+          ],
+          "end": 2214635212,
+          "end_hex": "0x8400a6cc",
+          "entry": 2214635002,
+          "entry_hex": "0x8400a5fa",
+          "name": "FUN_ram_8400a5fa",
+          "read": true,
+          "strings": [],
+          "subsystem": "tx_pool_and_txdone",
+          "tx7_hooked": true,
+          "w31_touched": true,
+          "write": false
+        },
+        {
+          "bytes": 82,
+          "callees": [
+            "0x840048f4"
+          ],
+          "callers": [
+            "0x8400fb2e"
+          ],
+          "decompiler_referenced": true,
+          "disasm_accesses": [
+            {
+              "kind": "write",
+              "mnemonic": "sw",
+              "pc": 2214650576,
+              "pc_hex": "0x8400e2d0",
+              "via": "a5"
+            },
+            {
+              "kind": "write",
+              "mnemonic": "sw",
+              "pc": 2214650628,
+              "pc_hex": "0x8400e304",
+              "via": "a5"
+            }
+          ],
+          "end": 2214650638,
+          "end_hex": "0x8400e30e",
+          "entry": 2214650556,
+          "entry_hex": "0x8400e2bc",
+          "name": "FUN_ram_8400e2bc",
+          "read": false,
+          "strings": [
+            "********** ERROR ***************\n",
+            "npu_mbox_set_wait_tx_pkt_buf_addr_wrapper",
+            "%s() ERROR !!! out of available range:%x \n",
+            ");\n  FUN_ram_840048f4(",
+            ",\n                   "
+          ],
+          "subsystem": "mailbox_rro_config",
+          "tx7_hooked": false,
+          "w31_touched": false,
+          "write": true
+        }
+      ],
+      "w31_observed_event_count": 2051,
+      "w31_observed_pcs": [
+        "0x84000096",
+        "0x8400e2d0",
+        "0x84055bc6",
+        "0x84055c3c"
+      ],
+      "w31_window_read_explanation": "Read once at presence check (0x84055bc6) and 2,048 times in W19 cold RX descriptor fill (0x84055c3c)",
+      "writers": [
+        "0x8400e2bc"
+      ]
+    }
+  },
+  "distinct_functions_across_four_cells": 27,
+  "newly_discovered_unlisted_pkt_readers": [
+    {
+      "enclosing_ghidra_span": "0x8400a718",
+      "gap": "0x8400a7bc..0x8400ac30",
+      "load_pc": "0x8400a7c4",
+      "reason_missed_by_w31_inventory": "Unlisted function inside 1140-byte gap after FUN_ram_8400a718 not decompiled in Ghidra listing",
+      "root_pc": "0x8400a7bc",
+      "sram_addr": "0x3e90396c",
+      "transform": "(pkt & 0x3fffffff) | 0x40000000"
+    },
+    {
+      "enclosing_ghidra_span": "0x8400a718",
+      "gap": "0x8400a7bc..0x8400ac30",
+      "load_pc": "0x8400a8b6",
+      "reason_missed_by_w31_inventory": "Second unlisted function inside 1140-byte gap after FUN_ram_8400a718 not decompiled in Ghidra listing",
+      "root_pc": "0x8400a8ac",
+      "sram_addr": "0x3e90396c",
+      "transform": "(pkt & 0x3fffffff) | 0x40000000"
+    }
+  ],
+  "physical": false,
+  "schema": "w1700k-rv32-resource-users/v1",
+  "w31_inventory_cross_check": {
+    "ba": {
+      "atlas_count": 6,
+      "exact_entry_match": true,
+      "extra_in_atlas": [],
+      "missing_from_atlas": [],
+      "w31_inventory_count": 6
+    },
+    "pkt": {
+      "atlas_count": 14,
+      "exact_entry_match": false,
+      "extra_in_atlas": [
+        "0x8400a718"
+      ],
+      "missing_from_atlas": [],
+      "w31_inventory_count": 13
+    },
+    "txcheck": {
+      "atlas_count": 3,
+      "exact_entry_match": true,
+      "extra_in_atlas": [],
+      "missing_from_atlas": [],
+      "w31_inventory_count": 3
+    },
+    "txpkt": {
+      "atlas_count": 5,
+      "exact_entry_match": true,
+      "extra_in_atlas": [],
+      "missing_from_atlas": [],
+      "w31_inventory_count": 5
+    }
+  }
+}

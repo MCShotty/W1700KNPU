@@ -1,0 +1,637 @@
+{
+  "five_engine_dma_and_txfree_drain": {
+    "engines_mapped_in_rv32_firmware": {
+      "1_mt7996_pcie_wfdma": {
+        "register_count": 6,
+        "registers": [
+          {
+            "addr": "0x1fc08030",
+            "mention_functions": [
+              "0x8400d490"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400d490"
+            ]
+          },
+          {
+            "addr": "0x1fc08034",
+            "mention_functions": [
+              "0x8400d490"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400d490"
+            ]
+          },
+          {
+            "addr": "0x1fc28030",
+            "mention_functions": [
+              "0x8400d490"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400d490"
+            ]
+          },
+          {
+            "addr": "0x1fc28034",
+            "mention_functions": [
+              "0x8400d490"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400d490"
+            ]
+          },
+          {
+            "addr": "0x1fc48030",
+            "mention_functions": [
+              "0x8400d490"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400d490"
+            ]
+          },
+          {
+            "addr": "0x1fc48034",
+            "mention_functions": [
+              "0x8400d490"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400d490"
+            ]
+          }
+        ]
+      },
+      "2_npu_wlan_tx_rx_rings": {
+        "register_count": 10,
+        "registers": [
+          {
+            "addr": "0x1ec0d0a0",
+            "mention_functions": [
+              "0x8400f638",
+              "0x8400f832"
+            ],
+            "read_functions": [
+              "0x8400f638",
+              "0x8400f832"
+            ],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0d0a4",
+            "mention_functions": [
+              "0x8400f832"
+            ],
+            "read_functions": [
+              "0x8400f832"
+            ],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0d0ac",
+            "mention_functions": [
+              "0x8400f638"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400f638"
+            ]
+          },
+          {
+            "addr": "0x1ec0d0b0",
+            "mention_functions": [
+              "0x8400f638",
+              "0x8400f832"
+            ],
+            "read_functions": [
+              "0x8400f638",
+              "0x8400f832"
+            ],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0d0b4",
+            "mention_functions": [
+              "0x8400f832"
+            ],
+            "read_functions": [
+              "0x8400f832"
+            ],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0d0bc",
+            "mention_functions": [
+              "0x8400f638"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x8400f638"
+            ]
+          },
+          {
+            "addr": "0x1ec0d180",
+            "mention_functions": [
+              "0x8400f832",
+              "0x8400f8be"
+            ],
+            "read_functions": [
+              "0x8400f832",
+              "0x8400f8be"
+            ],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0d188",
+            "mention_functions": [
+              "0x8400f8be"
+            ],
+            "read_functions": [
+              "0x8400f8be"
+            ],
+            "write_functions": [
+              "0x8400f8be"
+            ]
+          },
+          {
+            "addr": "0x1ec0d190",
+            "mention_functions": [
+              "0x8400f832",
+              "0x8400f8be"
+            ],
+            "read_functions": [
+              "0x8400f832",
+              "0x8400f8be"
+            ],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0d198",
+            "mention_functions": [
+              "0x8400f8be"
+            ],
+            "read_functions": [
+              "0x8400f8be"
+            ],
+            "write_functions": [
+              "0x8400f8be"
+            ]
+          }
+        ]
+      },
+      "3_fe_qdma_ppe_offload": {
+        "addr_range": [
+          "0x1fb50000",
+          "0x1fb5f01c"
+        ],
+        "register_count": 104
+      },
+      "4_npu_mbox_and_control": {
+        "register_count": 15,
+        "registers": [
+          {
+            "addr": "0x1ec0c000",
+            "mention_functions": [
+              "0x84003cd6"
+            ],
+            "read_functions": [
+              "0x84003cd6"
+            ],
+            "write_functions": [
+              "0x84003cd6"
+            ]
+          },
+          {
+            "addr": "0x1ec0c004",
+            "mention_functions": [
+              "0x84003f00"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x84003f00"
+            ]
+          },
+          {
+            "addr": "0x1ec0c008",
+            "mention_functions": [
+              "0x84003f00"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x84003f00"
+            ]
+          },
+          {
+            "addr": "0x1ec0c00c",
+            "mention_functions": [
+              "0x84003f00"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x84003f00"
+            ]
+          },
+          {
+            "addr": "0x1ec0c030",
+            "mention_functions": [
+              "0x84003cd6"
+            ],
+            "read_functions": [],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0c034",
+            "mention_functions": [
+              "0x84003cd6"
+            ],
+            "read_functions": [],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0c03c",
+            "mention_functions": [
+              "0x84003cd6"
+            ],
+            "read_functions": [],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0c0b0",
+            "mention_functions": [
+              "0x84003c28"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x84003c28"
+            ]
+          },
+          {
+            "addr": "0x1ec0c0b4",
+            "mention_functions": [
+              "0x84003c28"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x84003c28"
+            ]
+          },
+          {
+            "addr": "0x1ec0c0b8",
+            "mention_functions": [
+              "0x84003c28"
+            ],
+            "read_functions": [
+              "0x84003c28"
+            ],
+            "write_functions": [
+              "0x84003c28"
+            ]
+          },
+          {
+            "addr": "0x1ec0c0bc",
+            "mention_functions": [
+              "0x84003c28"
+            ],
+            "read_functions": [
+              "0x84003c28"
+            ],
+            "write_functions": [
+              "0x84003c28"
+            ]
+          },
+          {
+            "addr": "0x1ec0c140",
+            "mention_functions": [
+              "0x84000000",
+              "0x84004348"
+            ],
+            "read_functions": [
+              "0x84000000"
+            ],
+            "write_functions": [
+              "0x84004348"
+            ]
+          },
+          {
+            "addr": "0x1ec0c170",
+            "mention_functions": [
+              "0x84004348"
+            ],
+            "read_functions": [
+              "0x84004348"
+            ],
+            "write_functions": []
+          },
+          {
+            "addr": "0x1ec0c194",
+            "mention_functions": [
+              "0x84004348",
+              "0x840048f4"
+            ],
+            "read_functions": [
+              "0x84004348",
+              "0x840048f4"
+            ],
+            "write_functions": [
+              "0x84004348"
+            ]
+          },
+          {
+            "addr": "0x1ec0c1bc",
+            "mention_functions": [
+              "0x84004348"
+            ],
+            "read_functions": [],
+            "write_functions": [
+              "0x84004348"
+            ]
+          }
+        ]
+      },
+      "5_npu_spinlock_and_tx_rx_pools": {
+        "pool_lock_ids_from_84004ccc": {
+          "0x3e901b9c": {
+            "lock_id": 28,
+            "pool": "secondary_rx_pop (0x84004d80)"
+          },
+          "0x3e901ba8": {
+            "lock_id": 29,
+            "pool": "secondary_rx_put (0x84004d0e)"
+          },
+          "0x3e901bb8": {
+            "lock_id": 19,
+            "pool": "primary_rx_pop (0x84004c16)"
+          },
+          "0x3e901bc4": {
+            "lock_id": 20,
+            "pool": "primary_rx_put (0x84004b96)"
+          }
+        },
+        "resource_cells": {
+          "ba": "0x3e902ce4",
+          "pkt": "0x3e90396c",
+          "txcheck": "0x3e90469c",
+          "txpkt": "0x3e902ab8"
+        },
+        "spinlock_register_count": 6
+      }
+    },
+    "software_verified_offline": [
+      "8-hart software parking under admission=0 (epoch/parked mask 0xff) across together and staggered schedules (W31)",
+      "All 4 bootstrap resource declarations (txcheck/pkt/txpkt/ba), 28,672 halfword txcheck clear, 65,536 L2 clear, 2,048 RX ID descriptor init",
+      "TX7 quiescence barrier sites (WORKER_SITES, CORE5_SITES) and RRO lifetime journal state machine in airoha_npu.c"
+    ],
+    "unestablished_physical_silicon_gates": [
+      "Hardware DMA engine idle verification across all 5 silicon engines under active PCIe/WFDMA/QDMA/PPE/GDMA bursts",
+      "Generation-matched TXFREE descriptor retirement from physical MT7996 MAC/MCU back through NPU to Linux skb free",
+      "Board-level hot reset / reload / 2.4+5+6 GHz multi-band traffic soak"
+    ]
+  },
+  "physical": false,
+  "rx_producer_to_host_gic_irq": {
+    "host_gic_interrupts": {
+      "rx_q0": {
+        "gic_intid": 150,
+        "gic_spi": 118,
+        "mask_bit": 16,
+        "reg_rxdone_offset": "0x30d034",
+        "rv32_addr": "0x1ec0d034"
+      },
+      "rx_q1": {
+        "gic_intid": 151,
+        "gic_spi": 119,
+        "mask_bit": 17,
+        "reg_rxdone_offset": "0x30d038",
+        "rv32_addr": "0x1ec0d038"
+      },
+      "shared_status": {
+        "reg_status_offset": "0x30d030",
+        "rv32_addr": "0x1ec0d030"
+      }
+    },
+    "linux_driver_functions": [
+      "airoha_npu_wlan_irq_status_get",
+      "airoha_npu_wlan_irq_enable",
+      "airoha_npu_wlan_irq_disable",
+      "airoha_npu_wlan_irq_read_checked",
+      "airoha_npu_wlan_irq_ack_checked",
+      "airoha_npu_wlan_irq_arm_checked",
+      "airoha_npu_wlan_irq_mask_checked"
+    ],
+    "rv32_direct_writes_to_reg_irq_status_or_rxdone": 0,
+    "rv32_plic_registers": [
+      {
+        "addr": "0xc000004",
+        "mention_functions": [
+          "0x840032e2"
+        ],
+        "read_functions": [],
+        "write_functions": []
+      },
+      {
+        "addr": "0xc000180",
+        "mention_functions": [
+          "0x840032e2"
+        ],
+        "read_functions": [],
+        "write_functions": [
+          "0x840032e2"
+        ]
+      },
+      {
+        "addr": "0xc001000",
+        "mention_functions": [
+          "0x840034a6"
+        ],
+        "read_functions": [],
+        "write_functions": []
+      },
+      {
+        "addr": "0xc002000",
+        "mention_functions": [
+          "0x84003200",
+          "0x8400326a",
+          "0x840034a6"
+        ],
+        "read_functions": [],
+        "write_functions": []
+      },
+      {
+        "addr": "0xc003000",
+        "mention_functions": [
+          "0x84003200",
+          "0x8400326a",
+          "0x840034a6"
+        ],
+        "read_functions": [],
+        "write_functions": []
+      },
+      {
+        "addr": "0xc200000",
+        "mention_functions": [
+          "0x84003168",
+          "0x840032e2",
+          "0x840034a6"
+        ],
+        "read_functions": [],
+        "write_functions": [
+          "0x84003106",
+          "0x84003168",
+          "0x840032e2"
+        ]
+      },
+      {
+        "addr": "0xc200004",
+        "mention_functions": [
+          "0x840030b2",
+          "0x84004230"
+        ],
+        "read_functions": [
+          "0x84004230"
+        ],
+        "write_functions": [
+          "0x840030b2"
+        ]
+      }
+    ],
+    "rv32_rx_producer_hardware_doorbell_proof": {
+      "descriptor_fill_callee": "0x8400f528",
+      "descriptor_stride_bytes": 24,
+      "mechanism": "RV32 never writes REG_IRQ_STATUS (0x1ec0d030) or REG_IRQ_RXDONE (0x1ec0d034/0x1ec0d038); FUN_ram_8400f8be writes REG_RX_CPU_IDX(0/1) (0x1ec0d188/0x1ec0d198) to publish each descriptor and deliberately writes (idx-1) then idx on ring-full to re-kick the silicon IRQ doorbell.",
+      "producer_function": "0x8400f8be",
+      "ring0_cpu_idx_reg": "0x1ec0d188",
+      "ring1_cpu_idx_reg": "0x1ec0d198",
+      "ring_size_descriptors": 512
+    },
+    "rv32_wlan_irq_control_registers": [],
+    "rv32_wlan_ring_registers": [
+      {
+        "addr": "0x1ec0d0a0",
+        "mention_functions": [
+          "0x8400f638",
+          "0x8400f832"
+        ],
+        "read_functions": [
+          "0x8400f638",
+          "0x8400f832"
+        ],
+        "write_functions": []
+      },
+      {
+        "addr": "0x1ec0d0a4",
+        "mention_functions": [
+          "0x8400f832"
+        ],
+        "read_functions": [
+          "0x8400f832"
+        ],
+        "write_functions": []
+      },
+      {
+        "addr": "0x1ec0d0ac",
+        "mention_functions": [
+          "0x8400f638"
+        ],
+        "read_functions": [],
+        "write_functions": [
+          "0x8400f638"
+        ]
+      },
+      {
+        "addr": "0x1ec0d0b0",
+        "mention_functions": [
+          "0x8400f638",
+          "0x8400f832"
+        ],
+        "read_functions": [
+          "0x8400f638",
+          "0x8400f832"
+        ],
+        "write_functions": []
+      },
+      {
+        "addr": "0x1ec0d0b4",
+        "mention_functions": [
+          "0x8400f832"
+        ],
+        "read_functions": [
+          "0x8400f832"
+        ],
+        "write_functions": []
+      },
+      {
+        "addr": "0x1ec0d0bc",
+        "mention_functions": [
+          "0x8400f638"
+        ],
+        "read_functions": [],
+        "write_functions": [
+          "0x8400f638"
+        ]
+      },
+      {
+        "addr": "0x1ec0d180",
+        "mention_functions": [
+          "0x8400f832",
+          "0x8400f8be"
+        ],
+        "read_functions": [
+          "0x8400f832",
+          "0x8400f8be"
+        ],
+        "write_functions": []
+      },
+      {
+        "addr": "0x1ec0d188",
+        "mention_functions": [
+          "0x8400f8be"
+        ],
+        "read_functions": [
+          "0x8400f8be"
+        ],
+        "write_functions": [
+          "0x8400f8be"
+        ]
+      },
+      {
+        "addr": "0x1ec0d190",
+        "mention_functions": [
+          "0x8400f832",
+          "0x8400f8be"
+        ],
+        "read_functions": [
+          "0x8400f832",
+          "0x8400f8be"
+        ],
+        "write_functions": []
+      },
+      {
+        "addr": "0x1ec0d198",
+        "mention_functions": [
+          "0x8400f8be"
+        ],
+        "read_functions": [
+          "0x8400f8be"
+        ],
+        "write_functions": [
+          "0x8400f8be"
+        ]
+      }
+    ],
+    "software_verified_offline": [
+      "TX7 rx-publish.S fence w,w before ring tail/index advance (verified in W12/W24/W31 ordering checks)",
+      "Linux regmap bit manipulation & checked arm/mask/read/ack contracts in airoha_npu.c (verified in W9/W10)",
+      "RV32-side WLAN ring/IRQ register addresses and callers mapped exhaustively across all 424 functions"
+    ],
+    "unestablished_physical_silicon_gates": [
+      "Electrical assertion of GIC SPI 118/119 (INTID 150/151) from physical NPU RX completion hardware to ARM Cortex-A53 GIC",
+      "Live hardware write-to-clear / reassert timing race behavior on REG_IRQ_STATUS (0x1ec0d030) under real PCIe/MT7996 RX traffic",
+      "Physical coherent DMA visibility between NPU SRAM/DRAM descriptor writes and host ARM64 NAPI poll"
+    ]
+  },
+  "schema": "w1700k-rv32-irq-and-drain-analysis/v1"
+}

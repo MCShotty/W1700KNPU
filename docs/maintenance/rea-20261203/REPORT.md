@@ -1,5 +1,7 @@
 # REA 7 and Ghidra 12.2: verified WSL launcher
 
+> **Host-layout update (2026-12-07):** The C-backed scratch distro (`W1700K-BuildScratch-20261021` / `/mnt/wsl/w1700k-native-c2`) was retired after migrating `host-tools/` (REA 7.0.0, Ghidra 12.2, JDK 25.0.5.1+2, Node 22.23.5) into `Ubuntu` on `D:` at `/home/captain/W1700KNPU/.local/npu-build-scratch/native-c2/host-tools/` and updating `~/.local/bin/rea` + shell `PATH`. See [reconcile-20261207/REPORT.md](../reconcile-20261207/REPORT.md). The historical 2026-12-03 provenance record and proof scripts in this directory remain preserved below.
+
 The workstation's existing `~/.local/bin/rea` entry point now starts
 [REA 7.0.0](https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0)
 with native Linux [Ghidra 12.2](https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build),

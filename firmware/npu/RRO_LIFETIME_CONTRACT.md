@@ -1,5 +1,7 @@
 # RRO Ownership Journal
 
+> **Reconciliation status (2026-12-07):** Since the 2026-10-23/24 notes below, the shipping `r38728-merged-3e2654d3e6-tx7` stack (lock `fcc181b2`, Linux `6.18.64`, `mt76` `r7`, checked pair `3b28d3f2…`/`0d34c8c8…`) completed offline qualification of the full V3 RRO constructor (139 extents, 129 publications, `2026-12-04-rro-constructor`), checked RRO CLOSE ack (`tx5` / `9999-w1700k-zz-rro-close-ack.patch`), V3 RRO receive-credit preservation (`tx6p3` / `905-w1700k-preserve-checked-rro-credits.patch`), radio WFDMA fetch stop (`tx6p4` / `906-w1700k-quiesce-checked-radio-dma.patch`), publisher joining (`tx6p5` / `907-w1700k-join-checked-npu-publishers.patch`), and the 339-exchange r7/TX7 joint run (`2026-12-04-tx7-joint-irq`). Physical DMA/TXFREE retirement, BA-ID reuse fencing across hot reset, and board qualification remain open. See [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md).
+
 Status: identity-bearing transport integration under qualification, not a
 physical retirement mechanism. `rro-lifetime.c` is part of the normal RV32
 archive and the canonical provider Kbuild. Actual provider-owned allocation,

@@ -1,5 +1,7 @@
 # Coordinator Admission Candidate
 
+> **Reconciliation status (2026-12-07):** `admission.c/.h` and `barrier.c/.h` are compiled into `libw1700k-npu.a` and integrated into the shipping TX7 checked firmware pair (`mt7996-native-cold-v3`) under the V2 identity envelope ([CONTROL_V2_CONTRACT.md](CONTROL_V2_CONTRACT.md)), with V1 retained as the wire baseline beneath V2. Physical reclaim (`NPU_CAP_SAFE_RECLAIM=0x08`), restart (`NPU_CAP_RESTART=0x10`), physical DMA drains, and board qualification remain open. See [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md).
+
 This is an **unpromoted candidate**, not the packaged firmware/driver ABI.
 Neither physical reclaim nor restart capability is implemented. Do not deploy
 these adapters with an unmodified host driver or infer safety from legacy

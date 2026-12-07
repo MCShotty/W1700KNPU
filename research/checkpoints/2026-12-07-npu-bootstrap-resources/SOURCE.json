@@ -1,0 +1,46 @@
+{
+  "candidate_elf": "d017413b5e7921ac8168168bf7cf3298763142c75511600e8379b4732d7a2dfd",
+  "different_code_bytes": 243,
+  "hosted_c_cases": [
+    {
+      "direct_stored": "0x0",
+      "input": "0x0",
+      "txcheck_stored": "0x40000000"
+    },
+    {
+      "direct_stored": "0x12345678",
+      "input": "0x12345678",
+      "txcheck_stored": "0x52345678"
+    },
+    {
+      "direct_stored": "0x80000000",
+      "input": "0x80000000",
+      "txcheck_stored": "0x40000000"
+    },
+    {
+      "direct_stored": "0x9abcdef0",
+      "input": "0x9abcdef0",
+      "txcheck_stored": "0x5abcdef0"
+    },
+    {
+      "direct_stored": "0xbffffffc",
+      "input": "0xbffffffc",
+      "txcheck_stored": "0x7ffffffc"
+    },
+    {
+      "direct_stored": "0xc0000000",
+      "input": "0xc0000000",
+      "txcheck_stored": "0x40000000"
+    },
+    {
+      "direct_stored": "0xffffffff",
+      "input": "0xffffffff",
+      "txcheck_stored": "0x7fffffff"
+    }
+  ],
+  "pair": "5c983026cf7f96a7d4784c9bcdda9f3bab3ef522c6aea8ebc5d57c30505ef3fb",
+  "physical": false,
+  "reference_elf": "0c83270a6f6ee4d82f9d5872c42166a0c534cfea76485c0c8050a7d809a35f2e",
+  "reference_total_bytes": 276,
+  "schema": "w32-source/v1"
+}

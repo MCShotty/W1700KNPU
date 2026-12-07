@@ -1,5 +1,7 @@
 # V2 Cold-Bootstrap Adapter Candidate
 
+> **Reconciliation status (2026-12-07):** `bootstrap-v2.c/.h` and the V2 BIND bootstrap gate were folded into the canonical V2 server (`control-v2.c`), `libw1700k-npu.a`, and the shipping TX7 checked firmware pair (`mt7996-native-cold-v3`, lock `fcc181b2`), and are driven by the canonical `airoha_npu.ko` provider loader/session. Physical containment, drain/reclaim, restart, and hardware qualification remain open. Historical 2026-09-16 candidate details are preserved below. See [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md).
+
 This is an **unpromoted software candidate** for the selected MT7996 bootstrap
 profile. It joins V2 control with the existing cold-start/IRQ registration and
 six-command memory setup. It is not a production loader, complete all-hart boot,

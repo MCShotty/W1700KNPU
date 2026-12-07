@@ -1,0 +1,99 @@
+{
+  "elf": "d017413b5e7921ac8168168bf7cf3298763142c75511600e8379b4732d7a2dfd",
+  "pair": "5c983026cf7f96a7d4784c9bcdda9f3bab3ef522c6aea8ebc5d57c30505ef3fb",
+  "physical": false,
+  "schema": "w32-linked-ghidra/v1",
+  "symbols": {
+    "w32_ba_route": {
+      "analyzed_bytes": 44,
+      "assembly_sha256": "e1fc4c398bdb0f120b3bae8b97cfc3e1cb4e734ae9f6557cbf1b19323cd1f217",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 44,
+      "evidence_id": "ev_6f68d34b25eba07ee5e51c380c6fb8eb6e755086c3f858118e23aa1443dc4f65",
+      "insn_count": 11,
+      "pc": 2214975576,
+      "provider_version": "12.2"
+    },
+    "w32_pkt_route": {
+      "analyzed_bytes": 44,
+      "assembly_sha256": "8d0f46a6d30b0fa134d67b29f678c1a0025ae86748e572116a91070a16609874",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 44,
+      "evidence_id": "ev_b0cbc73296b18700c3a2b9f34d9ac8bc47a5cb5199d7ec5a23d34d2b92f627cb",
+      "insn_count": 11,
+      "pc": 2214975532,
+      "provider_version": "12.2"
+    },
+    "w32_store_ba": {
+      "analyzed_bytes": 10,
+      "assembly_sha256": "436cf8077fed107e22513b16331779ddbce571408030903edc081cd621850dbb",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 10,
+      "evidence_id": "ev_90a1b62d22829aa21fead07419dfef397ba5b4bb0efdda3105c897db5acb4ab4",
+      "insn_count": 3,
+      "pc": 2214975748,
+      "provider_version": "12.2"
+    },
+    "w32_store_pkt": {
+      "analyzed_bytes": 10,
+      "assembly_sha256": "781c7bf264d1635d383bb0deb2a80afd621136d4d17c1c9ed8bd52f4f79e4c95",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 10,
+      "evidence_id": "ev_3e44356cab4014abed97bf88c05294731b3a32ae00ff9897437fe646dff75447",
+      "insn_count": 3,
+      "pc": 2214975728,
+      "provider_version": "12.2"
+    },
+    "w32_store_txcheck": {
+      "analyzed_bytes": 20,
+      "assembly_sha256": "333f50aea225be3d5f15274068521a37bb40da13b2c09813e919401cf7823e00",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 20,
+      "evidence_id": "ev_0074c6331c0a4a12fcc4de856573da0a143d6ef25d1943edbec4f7223816647c",
+      "insn_count": 7,
+      "pc": 2214975708,
+      "provider_version": "12.2"
+    },
+    "w32_store_txpkt": {
+      "analyzed_bytes": 10,
+      "assembly_sha256": "800cb90ec1a3739a9b3148a94877f5ea364b80bc652297e3513e2206d6668804",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 10,
+      "evidence_id": "ev_d90ff31c9ae6d100b2fdc45dd9dd6174d0a4f1a99b13bbaee9942e83f48a25e7",
+      "insn_count": 3,
+      "pc": 2214975738,
+      "provider_version": "12.2"
+    },
+    "w32_txcheck_route": {
+      "analyzed_bytes": 44,
+      "assembly_sha256": "69ca6929b0ea1123c9092fe1f50ef2cf30f32633a6b7c139dbe372b54d4418e7",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 44,
+      "evidence_id": "ev_9de0890d170d98bd2aa5a027786935d455c7a2bf787c6b10ec345176cba97ebc",
+      "insn_count": 11,
+      "pc": 2214975488,
+      "provider_version": "12.2"
+    },
+    "w32_txpkt_oob_route": {
+      "analyzed_bytes": 44,
+      "assembly_sha256": "7a11dfe79dc8c4edc8c381014ed0488b938f46b9c1e0de62517b8c85a130e199",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 44,
+      "evidence_id": "ev_2a9e71603e0ee321025cc42c6847a643035b973d657f71a2bf91c0e43d821b1b",
+      "insn_count": 11,
+      "pc": 2214975664,
+      "provider_version": "12.2"
+    },
+    "w32_txpkt_route": {
+      "analyzed_bytes": 44,
+      "assembly_sha256": "d33daafda59708b3f9928fa06ce042bca0e5ae9fe3844012be942804699f586e",
+      "decompiled_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "elf_bytes": 44,
+      "evidence_id": "ev_bc7a9df9ca6f4adc6628080649d0d9166f3564fd14e7be0f618e110910c19ec9",
+      "insn_count": 11,
+      "pc": 2214975620,
+      "provider_version": "12.2"
+    }
+  },
+  "tool": "rea-7.0.0/ghidra-12.2"
+}

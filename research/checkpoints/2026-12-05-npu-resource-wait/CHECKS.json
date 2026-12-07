@@ -1,0 +1,62 @@
+{
+  "01-image-contract": {
+    "actual_check": "86ad2c98abc7367319e1ae1254f5689994af5c7938ae92a11f3a46b575223351",
+    "qualified": true,
+    "result": "3bca7f67e31765cef56f61d6a38b3d38eac8a3cdd1403f58ae5ad13fc2a7b31f"
+  },
+  "02-fragment-source": {
+    "actual_check": "9b14136682dad089f4d466472a4bd306e4fdf49b375609f02a4046abf11c1240",
+    "qualified": true,
+    "result": "9d827d61c01b17648d0bdc8887e1988981098e808a264383eac741ebddfe972a"
+  },
+  "03-read-semantics": {
+    "actual_check": "e837e1a2e6a7a1dc7663c75770a5d97d58eb9ea93d324a03465e8a71436ac69a",
+    "qualified": true,
+    "result": "ccf770390fa9897bd94264b160a41c3873955370b4959bf57bdce53fd89bf379"
+  },
+  "04-session-return": {
+    "actual_check": "cb9382b430ee670d3f2a132575d8d29a311dbcd3e457494e58e0997310c98292",
+    "qualified": true,
+    "result": "ae87126a00fb98dd0494d3bf282210ba0c28d5c17291a48764dfb2ec5af27350"
+  },
+  "05-control-continuity": {
+    "actual_check": "a10df3f6c1d496eb5c467e3aa1e1d9ea9853cc79b90f5d7a9883e1bdd14ba1d8",
+    "qualified": true,
+    "result": "ea0f143af32a75474f9315e50a4af626ee861c77acdf8a39a11d40355278b205"
+  },
+  "06-resource-lifetime": {
+    "actual_check": "54ceac4393788cb68183a06b3f62845ef36de0d87cee2c8e8b53a4477b22d3e5",
+    "qualified": true,
+    "result": "c88959f3dae79557245cf2ac6aa1e6b1b256009dc3ea630200f607a9fd842155"
+  },
+  "07-decision-registers": {
+    "actual_check": "cd234f82a7dd227e28e685ff83f46c09ae5cfbbf4534d8db5ca72dbee6548007",
+    "qualified": true,
+    "result": "ef2d3be0950ff9ca9addc8c8ff969cc3ba7e4f8013c6d1404eb5e11cb70a85c2"
+  },
+  "08-clear-provenance": {
+    "actual_check": "23da723a98e246fbf98bfb4e0cd030e3811579be7a1eaa75fd1e5850d7ae7220",
+    "qualified": true,
+    "result": "10436d98025d94619fe1f43f150cdf2603aee1f38ebd6551ecdfaaef468f7d9f"
+  },
+  "09-reference-inventory": {
+    "actual_check": "4e362af19b4bddd4191195f6d7695c58bb2d9a1a08aeb54190b9248b70f949a7",
+    "qualified": true,
+    "result": "c44b413a2c0441b061b16f09bfa0dcea7b23fcd1226ef2d3c936d29f78f8360f"
+  },
+  "10-loader-publication": {
+    "actual_check": "b64bb017ce7faa7d2c6d2d45675f9e35d1179d06e4c634f64c405d98e658ceeb",
+    "qualified": true,
+    "result": "5c4bc748b97668f7fa2ac81d3ddcd3dfa17fc2ef3ff7339372e29af327885730"
+  },
+  "11-section-ownership": {
+    "actual_check": "333d7eded30d813b1c82513447b7727c7a2394e39aa5bd71de924a51ac5290f4",
+    "qualified": true,
+    "result": "af19af4708efc3d7c51c92154e6eab94302113a9348602dee80fe3c01c6f0ed3"
+  },
+  "12-park-scheduling": {
+    "actual_check": "1fa84856ba18bff68e7845266813bd84e2850d2fffb8649b2cb7d5f65cc30edd",
+    "qualified": true,
+    "result": "74cd8cb0649c626037a374dfc1316fc499487a6536c1070fb9a9cd0b0b0cdec0"
+  }
+}

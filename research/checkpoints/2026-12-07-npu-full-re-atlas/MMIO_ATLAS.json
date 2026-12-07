@@ -1,0 +1,2881 @@
+{
+  "blocks": {
+    "fe_qdma_ppe": {
+      "description": "Frame Engine / CDM / GDM / PPE / QDMA offload engine registers",
+      "distinct_register_count": 104,
+      "range": [
+        "0x1fb50000",
+        "0x1fb60000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1fb50000",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007162",
+            "0x84007e6c"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb50280",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400739a",
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50284",
+          "mention_functions": [
+            "0x84007524",
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x8400739a",
+            "0x84007524",
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x8400739a",
+            "0x84007524",
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50290",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50294",
+          "mention_functions": [
+            "0x84007524",
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007524",
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007524",
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50298",
+          "mention_functions": [
+            "0x84007524",
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007524",
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007524",
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb504fc",
+          "mention_functions": [
+            "0x8400a2ec"
+          ],
+          "read_functions": [
+            "0x8400a2ec"
+          ],
+          "write_functions": [
+            "0x8400a2ec"
+          ]
+        },
+        {
+          "addr": "0x1fb50500",
+          "mention_functions": [
+            "0x840078bc",
+            "0x84007c08",
+            "0x8400a2ec"
+          ],
+          "read_functions": [
+            "0x840078bc",
+            "0x84007c08",
+            "0x8400a2ec"
+          ],
+          "write_functions": [
+            "0x840078bc",
+            "0x84007c08",
+            "0x8400a2ec"
+          ]
+        },
+        {
+          "addr": "0x1fb50514",
+          "mention_functions": [
+            "0x840075d6",
+            "0x84007698"
+          ],
+          "read_functions": [
+            "0x840075d6",
+            "0x84007698"
+          ],
+          "write_functions": [
+            "0x840075d6",
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb50528",
+          "mention_functions": [
+            "0x8400a2ec"
+          ],
+          "read_functions": [
+            "0x8400a2ec"
+          ],
+          "write_functions": [
+            "0x8400a2ec"
+          ]
+        },
+        {
+          "addr": "0x1fb50800",
+          "mention_functions": [
+            "0x8400981c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400981c"
+          ]
+        },
+        {
+          "addr": "0x1fb50804",
+          "mention_functions": [
+            "0x8400981c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400981c"
+          ]
+        },
+        {
+          "addr": "0x1fb50808",
+          "mention_functions": [
+            "0x840091b4",
+            "0x84009606",
+            "0x84009626",
+            "0x8400981c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400981c"
+          ]
+        },
+        {
+          "addr": "0x1fb5080c",
+          "mention_functions": [
+            "0x8400909c",
+            "0x840091b4",
+            "0x84009626",
+            "0x8400990e"
+          ],
+          "read_functions": [
+            "0x8400990e"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb50810",
+          "mention_functions": [
+            "0x8400971c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400971c"
+          ]
+        },
+        {
+          "addr": "0x1fb50814",
+          "mention_functions": [
+            "0x8400971c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400971c"
+          ]
+        },
+        {
+          "addr": "0x1fb50818",
+          "mention_functions": [
+            "0x8400971c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400971c"
+          ]
+        },
+        {
+          "addr": "0x1fb50900",
+          "mention_functions": [
+            "0x84009fc8"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84009fc8"
+          ]
+        },
+        {
+          "addr": "0x1fb50904",
+          "mention_functions": [
+            "0x84009960",
+            "0x84009fc8"
+          ],
+          "read_functions": [
+            "0x84009fc8"
+          ],
+          "write_functions": [
+            "0x84009fc8"
+          ]
+        },
+        {
+          "addr": "0x1fb50908",
+          "mention_functions": [
+            "0x84008f6e",
+            "0x84009aa6",
+            "0x84009da4",
+            "0x84009fc8",
+            "0x8400a15a"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84009fc8"
+          ]
+        },
+        {
+          "addr": "0x1fb5090c",
+          "mention_functions": [
+            "0x84009960"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84009fc8"
+          ]
+        },
+        {
+          "addr": "0x1fb50910",
+          "mention_functions": [
+            "0x84009fc8"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84009fc8"
+          ]
+        },
+        {
+          "addr": "0x1fb50914",
+          "mention_functions": [
+            "0x84009fc8"
+          ],
+          "read_functions": [
+            "0x84009fc8"
+          ],
+          "write_functions": [
+            "0x84009fc8"
+          ]
+        },
+        {
+          "addr": "0x1fb50920",
+          "mention_functions": [
+            "0x8400a1c6"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400a1c6"
+          ]
+        },
+        {
+          "addr": "0x1fb50924",
+          "mention_functions": [
+            "0x8400a1c6"
+          ],
+          "read_functions": [
+            "0x8400a1c6"
+          ],
+          "write_functions": [
+            "0x8400a1c6"
+          ]
+        },
+        {
+          "addr": "0x1fb50928",
+          "mention_functions": [
+            "0x84009fc8",
+            "0x8400a1c6"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400a1c6"
+          ]
+        },
+        {
+          "addr": "0x1fb5092c",
+          "mention_functions": [
+            "0x8400a1c6"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400a1c6"
+          ]
+        },
+        {
+          "addr": "0x1fb50a04",
+          "mention_functions": [
+            "0x8400981c",
+            "0x84009fc8",
+            "0x8400a1c6"
+          ],
+          "read_functions": [
+            "0x8400981c",
+            "0x84009960",
+            "0x84009fc8",
+            "0x8400a1c6"
+          ],
+          "write_functions": [
+            "0x8400981c",
+            "0x84009960",
+            "0x84009fc8",
+            "0x8400a1c6"
+          ]
+        },
+        {
+          "addr": "0x1fb50a20",
+          "mention_functions": [
+            "0x84009174",
+            "0x84009194"
+          ],
+          "read_functions": [
+            "0x84009174",
+            "0x84009194"
+          ],
+          "write_functions": [
+            "0x84009174",
+            "0x84009194"
+          ]
+        },
+        {
+          "addr": "0x1fb50a28",
+          "mention_functions": [
+            "0x8400971c",
+            "0x8400981c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400971c",
+            "0x8400981c",
+            "0x84009960"
+          ]
+        },
+        {
+          "addr": "0x1fb50a2c",
+          "mention_functions": [
+            "0x8400971c",
+            "0x8400981c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400971c",
+            "0x8400981c",
+            "0x84009960"
+          ]
+        },
+        {
+          "addr": "0x1fb50e00",
+          "mention_functions": [
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "read_functions": [
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "write_functions": [
+            "0x84007e6c",
+            "0x84008c94"
+          ]
+        },
+        {
+          "addr": "0x1fb50e04",
+          "mention_functions": [
+            "0x84007162",
+            "0x84007796",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "read_functions": [
+            "0x84007162",
+            "0x84007698",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "write_functions": [
+            "0x84007162",
+            "0x84007698",
+            "0x84007e6c",
+            "0x84008c94"
+          ]
+        },
+        {
+          "addr": "0x1fb50e08",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb50e0c",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [
+            "0x84007162"
+          ],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb50e10",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [
+            "0x84007162"
+          ],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb50e14",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb50e18",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb50e1c",
+          "mention_functions": [
+            "0x840078bc",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "read_functions": [
+            "0x840078bc",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "write_functions": [
+            "0x840078bc",
+            "0x84007e6c",
+            "0x84008c94"
+          ]
+        },
+        {
+          "addr": "0x1fb50e20",
+          "mention_functions": [],
+          "read_functions": [
+            "0x84009960"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb50e28",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e2c",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e30",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e34",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e38",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e3c",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e40",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e44",
+          "mention_functions": [
+            "0x840078bc"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840078bc"
+          ]
+        },
+        {
+          "addr": "0x1fb50e48",
+          "mention_functions": [
+            "0x84007c08"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007c08"
+          ]
+        },
+        {
+          "addr": "0x1fb50e50",
+          "mention_functions": [
+            "0x840077c8",
+            "0x840078bc"
+          ],
+          "read_functions": [
+            "0x840077c8",
+            "0x840078bc"
+          ],
+          "write_functions": [
+            "0x840077c8",
+            "0x840078bc"
+          ]
+        },
+        {
+          "addr": "0x1fb50e58",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e88",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50e8c",
+          "mention_functions": [
+            "0x8400739a"
+          ],
+          "read_functions": [
+            "0x8400739a"
+          ],
+          "write_functions": [
+            "0x8400739a"
+          ]
+        },
+        {
+          "addr": "0x1fb50ef0",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50ef4",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb50f04",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb50f08",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb50f0c",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb50f10",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb50f14",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb50f1c",
+          "mention_functions": [
+            "0x84005e0e",
+            "0x84005f64"
+          ],
+          "read_functions": [
+            "0x84005e0e",
+            "0x84005f64"
+          ],
+          "write_functions": [
+            "0x84005e0e",
+            "0x84005f64"
+          ]
+        },
+        {
+          "addr": "0x1fb50f20",
+          "mention_functions": [
+            "0x84005f64"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84005f64"
+          ]
+        },
+        {
+          "addr": "0x1fb50f34",
+          "mention_functions": [
+            "0x840075d6"
+          ],
+          "read_functions": [
+            "0x840075d6"
+          ],
+          "write_functions": [
+            "0x840075d6"
+          ]
+        },
+        {
+          "addr": "0x1fb50fdc",
+          "mention_functions": [
+            "0x84008f6e"
+          ],
+          "read_functions": [
+            "0x84008f6e"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb50fe0",
+          "mention_functions": [
+            "0x84008f6e"
+          ],
+          "read_functions": [
+            "0x84008f6e"
+          ],
+          "write_functions": [
+            "0x84008f6e"
+          ]
+        },
+        {
+          "addr": "0x1fb50fe4",
+          "mention_functions": [
+            "0x84008f6e",
+            "0x84009960"
+          ],
+          "read_functions": [
+            "0x84008f6e",
+            "0x84009960"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb50fe8",
+          "mention_functions": [
+            "0x8400981c"
+          ],
+          "read_functions": [
+            "0x8400981c"
+          ],
+          "write_functions": [
+            "0x8400981c"
+          ]
+        },
+        {
+          "addr": "0x1fb50ff0",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51100",
+          "mention_functions": [
+            "0x840078bc",
+            "0x84007c08"
+          ],
+          "read_functions": [
+            "0x84007c08"
+          ],
+          "write_functions": [
+            "0x84007c08"
+          ]
+        },
+        {
+          "addr": "0x1fb51114",
+          "mention_functions": [
+            "0x840075d6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb51500",
+          "mention_functions": [
+            "0x840078bc",
+            "0x84007c08"
+          ],
+          "read_functions": [
+            "0x840078bc",
+            "0x84007c08"
+          ],
+          "write_functions": [
+            "0x840078bc",
+            "0x84007c08"
+          ]
+        },
+        {
+          "addr": "0x1fb51514",
+          "mention_functions": [
+            "0x840075d6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb51e00",
+          "mention_functions": [
+            "0x84005e0e",
+            "0x84005f64",
+            "0x840078bc",
+            "0x84007c08",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "read_functions": [
+            "0x84005e0e",
+            "0x84005f64",
+            "0x840078bc",
+            "0x84007c08",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "write_functions": [
+            "0x84007e6c",
+            "0x84008c94"
+          ]
+        },
+        {
+          "addr": "0x1fb51e04",
+          "mention_functions": [
+            "0x84007162",
+            "0x84007796",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "read_functions": [
+            "0x84007162",
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007162",
+            "0x84007698",
+            "0x84007e6c",
+            "0x84008c94"
+          ]
+        },
+        {
+          "addr": "0x1fb51e08",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb51e0c",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [
+            "0x84007162"
+          ],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb51e10",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [
+            "0x84007162"
+          ],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb51e14",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb51e18",
+          "mention_functions": [
+            "0x84007162"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007162"
+          ]
+        },
+        {
+          "addr": "0x1fb51e1c",
+          "mention_functions": [
+            "0x840078bc",
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x840078bc",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "write_functions": [
+            "0x840078bc",
+            "0x84007e6c",
+            "0x84008c94"
+          ]
+        },
+        {
+          "addr": "0x1fb51e28",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e2c",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e30",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e34",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e38",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e3c",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e40",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e44",
+          "mention_functions": [
+            "0x840078bc"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840078bc"
+          ]
+        },
+        {
+          "addr": "0x1fb51e48",
+          "mention_functions": [
+            "0x84007c08"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007c08"
+          ]
+        },
+        {
+          "addr": "0x1fb51e50",
+          "mention_functions": [
+            "0x840077c8",
+            "0x840078bc"
+          ],
+          "read_functions": [
+            "0x840077c8",
+            "0x840078bc"
+          ],
+          "write_functions": [
+            "0x840077c8",
+            "0x840078bc"
+          ]
+        },
+        {
+          "addr": "0x1fb51e88",
+          "mention_functions": [
+            "0x84007e6c"
+          ],
+          "read_functions": [
+            "0x84007e6c"
+          ],
+          "write_functions": [
+            "0x84007e6c"
+          ]
+        },
+        {
+          "addr": "0x1fb51e8c",
+          "mention_functions": [
+            "0x8400739a"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400739a"
+          ]
+        },
+        {
+          "addr": "0x1fb51f04",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb51f08",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb51f0c",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb51f10",
+          "mention_functions": [
+            "0x84007698"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84007698"
+          ]
+        },
+        {
+          "addr": "0x1fb51f1c",
+          "mention_functions": [
+            "0x84005e0e",
+            "0x84005f64"
+          ],
+          "read_functions": [
+            "0x84005e0e",
+            "0x84005f64"
+          ],
+          "write_functions": [
+            "0x84005e0e",
+            "0x84005f64"
+          ]
+        },
+        {
+          "addr": "0x1fb51f20",
+          "mention_functions": [
+            "0x84005f64"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84005f64"
+          ]
+        },
+        {
+          "addr": "0x1fb521f0",
+          "mention_functions": [
+            "0x8400981c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400981c"
+          ]
+        },
+        {
+          "addr": "0x1fb52230",
+          "mention_functions": [
+            "0x8400981c"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400981c",
+            "0x8400990e"
+          ]
+        },
+        {
+          "addr": "0x1fb52500",
+          "mention_functions": [
+            "0x840078bc",
+            "0x84007c08"
+          ],
+          "read_functions": [
+            "0x840078bc",
+            "0x84007c08"
+          ],
+          "write_functions": [
+            "0x840078bc",
+            "0x84007c08"
+          ]
+        },
+        {
+          "addr": "0x1fb52514",
+          "mention_functions": [
+            "0x840075d6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb54710",
+          "mention_functions": [
+            "0x84009fc8",
+            "0x8400a1c6"
+          ],
+          "read_functions": [
+            "0x84009fc8",
+            "0x8400a1c6"
+          ],
+          "write_functions": [
+            "0x84009fc8",
+            "0x8400a1c6"
+          ]
+        },
+        {
+          "addr": "0x1fb5f01c",
+          "mention_functions": [
+            "0x840052e8"
+          ],
+          "read_functions": [
+            "0x840052e8"
+          ],
+          "write_functions": [
+            "0x840052e8"
+          ]
+        }
+      ]
+    },
+    "gdma_ppe_aux": {
+      "description": "GDMA / PPE auxiliary offload control",
+      "distinct_register_count": 4,
+      "range": [
+        "0x1fb30000",
+        "0x1fb40000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1fb30000",
+          "mention_functions": [
+            "0x840053a6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb30004",
+          "mention_functions": [
+            "0x840053a6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb30008",
+          "mention_functions": [
+            "0x840053a6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb30204",
+          "mention_functions": [
+            "0x840053a6"
+          ],
+          "read_functions": [
+            "0x840053a6"
+          ],
+          "write_functions": [
+            "0x840053a6"
+          ]
+        }
+      ]
+    },
+    "mt7996_pcie_wfdma": {
+      "description": "MT7996 PCIe BAR0 / WFDMA direct register windows (bands/rings)",
+      "distinct_register_count": 6,
+      "range": [
+        "0x1fc00000",
+        "0x1fc60000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1fc08030",
+          "mention_functions": [
+            "0x8400d490"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400d490"
+          ]
+        },
+        {
+          "addr": "0x1fc08034",
+          "mention_functions": [
+            "0x8400d490"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400d490"
+          ]
+        },
+        {
+          "addr": "0x1fc28030",
+          "mention_functions": [
+            "0x8400d490"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400d490"
+          ]
+        },
+        {
+          "addr": "0x1fc28034",
+          "mention_functions": [
+            "0x8400d490"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400d490"
+          ]
+        },
+        {
+          "addr": "0x1fc48030",
+          "mention_functions": [
+            "0x8400d490"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400d490"
+          ]
+        },
+        {
+          "addr": "0x1fc48034",
+          "mention_functions": [
+            "0x8400d490"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400d490"
+          ]
+        }
+      ]
+    },
+    "npu_cluster_dbg": {
+      "description": "NPU cluster boot / PC debug / system control",
+      "distinct_register_count": 2,
+      "range": [
+        "0x1ec04000",
+        "0x1ec0c000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1ec05000",
+          "mention_functions": [
+            "0x84003fb8"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec08800",
+          "mention_functions": [
+            "0x84004e76"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        }
+      ]
+    },
+    "npu_core": {
+      "description": "NPU core / L2 / CSR control registers",
+      "distinct_register_count": 11,
+      "range": [
+        "0x1ec00000",
+        "0x1ec03000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1ec00100",
+          "mention_functions": [
+            "0x840060a8"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec00400",
+          "mention_functions": [
+            "0x840060a8"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec00500",
+          "mention_functions": [],
+          "read_functions": [
+            "0x840060a8"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec00600",
+          "mention_functions": [],
+          "read_functions": [
+            "0x840060a8"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec00700",
+          "mention_functions": [
+            "0x84006270"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec00b00",
+          "mention_functions": [
+            "0x84006270"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec00f00",
+          "mention_functions": [
+            "0x84004348"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84004348"
+          ]
+        },
+        {
+          "addr": "0x1ec01500",
+          "mention_functions": [
+            "0x840060a8",
+            "0x840062da"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec01700",
+          "mention_functions": [
+            "0x840062da"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec01800",
+          "mention_functions": [
+            "0x840060a8",
+            "0x840062da"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec02008",
+          "mention_functions": [
+            "0x84006270",
+            "0x840062da",
+            "0x8400640c",
+            "0x840066f2",
+            "0x8400678e"
+          ],
+          "read_functions": [
+            "0x8400640c",
+            "0x8400651c",
+            "0x840066f2"
+          ],
+          "write_functions": []
+        }
+      ]
+    },
+    "npu_mbox": {
+      "description": "NPU host/RV32 mailbox & MIB registers (host offset 0x30c000)",
+      "distinct_register_count": 15,
+      "range": [
+        "0x1ec0c000",
+        "0x1ec0d000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1ec0c000",
+          "mention_functions": [
+            "0x84003cd6"
+          ],
+          "read_functions": [
+            "0x84003cd6"
+          ],
+          "write_functions": [
+            "0x84003cd6"
+          ]
+        },
+        {
+          "addr": "0x1ec0c004",
+          "mention_functions": [
+            "0x84003f00"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84003f00"
+          ]
+        },
+        {
+          "addr": "0x1ec0c008",
+          "mention_functions": [
+            "0x84003f00"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84003f00"
+          ]
+        },
+        {
+          "addr": "0x1ec0c00c",
+          "mention_functions": [
+            "0x84003f00"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84003f00"
+          ]
+        },
+        {
+          "addr": "0x1ec0c030",
+          "mention_functions": [
+            "0x84003cd6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0c034",
+          "mention_functions": [
+            "0x84003cd6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0c03c",
+          "mention_functions": [
+            "0x84003cd6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0c0b0",
+          "mention_functions": [
+            "0x84003c28"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84003c28"
+          ]
+        },
+        {
+          "addr": "0x1ec0c0b4",
+          "mention_functions": [
+            "0x84003c28"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84003c28"
+          ]
+        },
+        {
+          "addr": "0x1ec0c0b8",
+          "mention_functions": [
+            "0x84003c28"
+          ],
+          "read_functions": [
+            "0x84003c28"
+          ],
+          "write_functions": [
+            "0x84003c28"
+          ]
+        },
+        {
+          "addr": "0x1ec0c0bc",
+          "mention_functions": [
+            "0x84003c28"
+          ],
+          "read_functions": [
+            "0x84003c28"
+          ],
+          "write_functions": [
+            "0x84003c28"
+          ]
+        },
+        {
+          "addr": "0x1ec0c140",
+          "mention_functions": [
+            "0x84000000",
+            "0x84004348"
+          ],
+          "read_functions": [
+            "0x84000000"
+          ],
+          "write_functions": [
+            "0x84004348"
+          ]
+        },
+        {
+          "addr": "0x1ec0c170",
+          "mention_functions": [
+            "0x84004348"
+          ],
+          "read_functions": [
+            "0x84004348"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0c194",
+          "mention_functions": [
+            "0x84004348",
+            "0x840048f4"
+          ],
+          "read_functions": [
+            "0x84004348",
+            "0x840048f4"
+          ],
+          "write_functions": [
+            "0x84004348"
+          ]
+        },
+        {
+          "addr": "0x1ec0c1bc",
+          "mention_functions": [
+            "0x84004348"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84004348"
+          ]
+        }
+      ]
+    },
+    "npu_misc": {
+      "description": "NPU auxiliary control / bus registers",
+      "distinct_register_count": 1,
+      "range": [
+        "0x1ec0e000",
+        "0x1ec10000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1ec0f200",
+          "mention_functions": [
+            "0x8400d1a0"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400d1a0"
+          ]
+        }
+      ]
+    },
+    "npu_spinlock": {
+      "description": "NPU hardware spinlock unit (0x1ec03000 lock/0x1ec03180 acquire/0x1ec03200 release)",
+      "distinct_register_count": 6,
+      "range": [
+        "0x1ec03000",
+        "0x1ec04000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1ec03000",
+          "mention_functions": [
+            "0x8400640c",
+            "0x840064b4",
+            "0x840065be",
+            "0x840066f2",
+            "0x840067b8"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec03080",
+          "mention_functions": [
+            "0x8400640c",
+            "0x840067b8"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec03100",
+          "mention_functions": [
+            "0x8400651c",
+            "0x840065be"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec03180",
+          "mention_functions": [
+            "0x840049f0",
+            "0x84004c16",
+            "0x840064b4",
+            "0x840067b8"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec03200",
+          "mention_functions": [
+            "0x840049f0",
+            "0x84004c16",
+            "0x8400640c",
+            "0x8400651c",
+            "0x840066f2",
+            "0x84006854"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec03380",
+          "mention_functions": [
+            "0x8400666a",
+            "0x840066b6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        }
+      ]
+    },
+    "npu_timer_offload": {
+      "description": "NPU timers / watchdog (host 0x310100) & WLAN offload/RRO accelerator registers",
+      "distinct_register_count": 48,
+      "range": [
+        "0x1ec10000",
+        "0x1ec20000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1ec10000",
+          "mention_functions": [
+            "0x8400452a",
+            "0x840047d2"
+          ],
+          "read_functions": [
+            "0x84004604"
+          ],
+          "write_functions": [
+            "0x84004348",
+            "0x8400452a",
+            "0x84004604",
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1ec10004",
+          "mention_functions": [
+            "0x840047d2"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1ec10008",
+          "mention_functions": [
+            "0x840047d2"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1ec1000c",
+          "mention_functions": [
+            "0x840047d2"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1ec10010",
+          "mention_functions": [
+            "0x840047d2"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1ec10014",
+          "mention_functions": [
+            "0x8400452a"
+          ],
+          "read_functions": [
+            "0x84004348",
+            "0x8400452a",
+            "0x84004604"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec10024",
+          "mention_functions": [
+            "0x840047d2"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1ec1002c",
+          "mention_functions": [
+            "0x840047d2"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1ec10100",
+          "mention_functions": [
+            "0x84003610",
+            "0x84003712",
+            "0x840037c8",
+            "0x840038b0",
+            "0x84003916"
+          ],
+          "read_functions": [
+            "0x84003712",
+            "0x840037c8",
+            "0x840038b0"
+          ],
+          "write_functions": [
+            "0x840037c8",
+            "0x840038b0"
+          ]
+        },
+        {
+          "addr": "0x1ec10104",
+          "mention_functions": [
+            "0x84003712",
+            "0x840037c8"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec10108",
+          "mention_functions": [
+            "0x84003712"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec1012c",
+          "mention_functions": [
+            "0x84003916"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec10134",
+          "mention_functions": [
+            "0x840038b0",
+            "0x84003916"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840038b0"
+          ]
+        },
+        {
+          "addr": "0x1ec10200",
+          "mention_functions": [
+            "0x84003610"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84003610"
+          ]
+        },
+        {
+          "addr": "0x1ec107b7",
+          "mention_functions": [
+            "0x84004348"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec10900",
+          "mention_functions": [
+            "0x840039dc"
+          ],
+          "read_functions": [
+            "0x840039dc"
+          ],
+          "write_functions": [
+            "0x840039dc"
+          ]
+        },
+        {
+          "addr": "0x1ec10904",
+          "mention_functions": [
+            "0x840039dc"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec10908",
+          "mention_functions": [
+            "0x840039dc"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec11080",
+          "mention_functions": [],
+          "read_functions": [
+            "0x84004230"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec11834",
+          "mention_functions": [
+            "0x84004348"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84004348"
+          ]
+        },
+        {
+          "addr": "0x1ec12008",
+          "mention_functions": [
+            "0x84001472"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84001472"
+          ]
+        },
+        {
+          "addr": "0x1ec12010",
+          "mention_functions": [
+            "0x84001472"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84001472"
+          ]
+        },
+        {
+          "addr": "0x1ec12018",
+          "mention_functions": [
+            "0x84001472"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84001472"
+          ]
+        },
+        {
+          "addr": "0x1ec12050",
+          "mention_functions": [
+            "0x84001528",
+            "0x84001582",
+            "0x84002cce"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12080",
+          "mention_functions": [
+            "0x84001528"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12100",
+          "mention_functions": [
+            "0x84001582",
+            "0x84002cce"
+          ],
+          "read_functions": [
+            "0x84002cce"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12104",
+          "mention_functions": [
+            "0x84001582",
+            "0x84002cce"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12108",
+          "mention_functions": [
+            "0x84001582",
+            "0x84002cce"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec1210c",
+          "mention_functions": [
+            "0x84001582"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12110",
+          "mention_functions": [
+            "0x84001582"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12114",
+          "mention_functions": [
+            "0x84001582"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12118",
+          "mention_functions": [
+            "0x84001582"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12210",
+          "mention_functions": [
+            "0x84001472"
+          ],
+          "read_functions": [
+            "0x84001472"
+          ],
+          "write_functions": [
+            "0x84001472"
+          ]
+        },
+        {
+          "addr": "0x1ec12290",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12294",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12298",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec1229c",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec122a0",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec122a4",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec122a8",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec122ac",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec122b0",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec122d0",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec122f0",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12310",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12330",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12350",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [
+            "0x840017fe"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec12370",
+          "mention_functions": [
+            "0x840017fe"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840017fe"
+          ]
+        }
+      ]
+    },
+    "npu_wlan_ring_irq": {
+      "description": "NPU WLAN TX/RX rings & host RX-done IRQ status/mask (host offset 0x30d000)",
+      "distinct_register_count": 10,
+      "range": [
+        "0x1ec0d000",
+        "0x1ec0e000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1ec0d0a0",
+          "mention_functions": [
+            "0x8400f638",
+            "0x8400f832"
+          ],
+          "read_functions": [
+            "0x8400f638",
+            "0x8400f832"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0d0a4",
+          "mention_functions": [
+            "0x8400f832"
+          ],
+          "read_functions": [
+            "0x8400f832"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0d0ac",
+          "mention_functions": [
+            "0x8400f638"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400f638"
+          ]
+        },
+        {
+          "addr": "0x1ec0d0b0",
+          "mention_functions": [
+            "0x8400f638",
+            "0x8400f832"
+          ],
+          "read_functions": [
+            "0x8400f638",
+            "0x8400f832"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0d0b4",
+          "mention_functions": [
+            "0x8400f832"
+          ],
+          "read_functions": [
+            "0x8400f832"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0d0bc",
+          "mention_functions": [
+            "0x8400f638"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x8400f638"
+          ]
+        },
+        {
+          "addr": "0x1ec0d180",
+          "mention_functions": [
+            "0x8400f832",
+            "0x8400f8be"
+          ],
+          "read_functions": [
+            "0x8400f832",
+            "0x8400f8be"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0d188",
+          "mention_functions": [
+            "0x8400f8be"
+          ],
+          "read_functions": [
+            "0x8400f8be"
+          ],
+          "write_functions": [
+            "0x8400f8be"
+          ]
+        },
+        {
+          "addr": "0x1ec0d190",
+          "mention_functions": [
+            "0x8400f832",
+            "0x8400f8be"
+          ],
+          "read_functions": [
+            "0x8400f832",
+            "0x8400f8be"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1ec0d198",
+          "mention_functions": [
+            "0x8400f8be"
+          ],
+          "read_functions": [
+            "0x8400f8be"
+          ],
+          "write_functions": [
+            "0x8400f8be"
+          ]
+        }
+      ]
+    },
+    "pcie_bus_bridge": {
+      "description": "PCIe RC / SerDes / bus bridge registers",
+      "distinct_register_count": 12,
+      "range": [
+        "0x1fa00000",
+        "0x1fb00000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1fa201bc",
+          "mention_functions": [],
+          "read_functions": [
+            "0x84003506"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fa201fc",
+          "mention_functions": [
+            "0x8400404a",
+            "0x84004096",
+            "0x840040e4",
+            "0x84004130",
+            "0x84004348"
+          ],
+          "read_functions": [
+            "0x8400404a",
+            "0x84004096",
+            "0x840040e4",
+            "0x84004130",
+            "0x84004348"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fa5b460",
+          "mention_functions": [],
+          "read_functions": [],
+          "write_functions": [
+            "0x840001c0",
+            "0x8400693a"
+          ]
+        },
+        {
+          "addr": "0x1fa5c460",
+          "mention_functions": [],
+          "read_functions": [],
+          "write_functions": [
+            "0x840001c0",
+            "0x8400693a"
+          ]
+        },
+        {
+          "addr": "0x1fac0000",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fac0318",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [
+            "0x8400585c"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fac080c",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [
+            "0x8400585c"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fac1000",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fae0000",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fae0318",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [
+            "0x8400585c"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fae080c",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [
+            "0x8400585c"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fae1000",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        }
+      ]
+    },
+    "plic": {
+      "description": "RISC-V PLIC interrupt controller (priorities, enables, claim/complete)",
+      "distinct_register_count": 7,
+      "range": [
+        "0xc000000",
+        "0xc300000"
+      ],
+      "registers": [
+        {
+          "addr": "0xc000004",
+          "mention_functions": [
+            "0x840032e2"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0xc000180",
+          "mention_functions": [
+            "0x840032e2"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x840032e2"
+          ]
+        },
+        {
+          "addr": "0xc001000",
+          "mention_functions": [
+            "0x840034a6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0xc002000",
+          "mention_functions": [
+            "0x84003200",
+            "0x8400326a",
+            "0x840034a6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0xc003000",
+          "mention_functions": [
+            "0x84003200",
+            "0x8400326a",
+            "0x840034a6"
+          ],
+          "read_functions": [],
+          "write_functions": []
+        },
+        {
+          "addr": "0xc200000",
+          "mention_functions": [
+            "0x84003168",
+            "0x840032e2",
+            "0x840034a6"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84003106",
+            "0x84003168",
+            "0x840032e2"
+          ]
+        },
+        {
+          "addr": "0xc200004",
+          "mention_functions": [
+            "0x840030b2",
+            "0x84004230"
+          ],
+          "read_functions": [
+            "0x84004230"
+          ],
+          "write_functions": [
+            "0x840030b2"
+          ]
+        }
+      ]
+    },
+    "soc_scu": {
+      "description": "AN7581 SoC SCU / chip ID / clock / reset control",
+      "distinct_register_count": 4,
+      "range": [
+        "0x1fb00000",
+        "0x1fb30000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1fb00040",
+          "mention_functions": [
+            "0x84005a00"
+          ],
+          "read_functions": [],
+          "write_functions": [
+            "0x84005a00"
+          ]
+        },
+        {
+          "addr": "0x1fb00064",
+          "mention_functions": [
+            "0x840001c0",
+            "0x84005e0e",
+            "0x84005f64",
+            "0x8400693a",
+            "0x84007162",
+            "0x8400739a",
+            "0x84007524",
+            "0x840075d6",
+            "0x84007698",
+            "0x84007796",
+            "0x840077c8",
+            "0x840078bc",
+            "0x84007c08",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "read_functions": [
+            "0x840001c0",
+            "0x84005458",
+            "0x840057b6",
+            "0x84005e0e",
+            "0x84005f64",
+            "0x8400693a",
+            "0x84007162",
+            "0x8400739a",
+            "0x84007524",
+            "0x840075d6",
+            "0x84007698",
+            "0x840077c8",
+            "0x840078bc",
+            "0x84007c08",
+            "0x84007e6c",
+            "0x84008c94"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb00284",
+          "mention_functions": [
+            "0x840001c0",
+            "0x8400693a"
+          ],
+          "read_functions": [
+            "0x840001c0",
+            "0x84005458",
+            "0x8400693a"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fb00830",
+          "mention_functions": [
+            "0x8400099c",
+            "0x84007116"
+          ],
+          "read_functions": [
+            "0x8400099c",
+            "0x84007116"
+          ],
+          "write_functions": [
+            "0x8400099c",
+            "0x84007116"
+          ]
+        }
+      ]
+    },
+    "uart_systick": {
+      "description": "UART / console / system timer registers",
+      "distinct_register_count": 7,
+      "range": [
+        "0x1fbf0000",
+        "0x1fc00000"
+      ],
+      "registers": [
+        {
+          "addr": "0x1fbf0000",
+          "mention_functions": [
+            "0x840048f4"
+          ],
+          "read_functions": [
+            "0x840047d2"
+          ],
+          "write_functions": [
+            "0x840047d2",
+            "0x840048f4"
+          ]
+        },
+        {
+          "addr": "0x1fbf0004",
+          "mention_functions": [],
+          "read_functions": [
+            "0x840047d2"
+          ],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1fbf0008",
+          "mention_functions": [],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1fbf000c",
+          "mention_functions": [],
+          "read_functions": [],
+          "write_functions": [
+            "0x840047d2"
+          ]
+        },
+        {
+          "addr": "0x1fbf0014",
+          "mention_functions": [
+            "0x840048f4"
+          ],
+          "read_functions": [
+            "0x840047d2",
+            "0x840048f4"
+          ],
+          "write_functions": []
+        },
+        {
+          "addr": "0x1fbf0214",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [
+            "0x8400585c"
+          ],
+          "write_functions": [
+            "0x8400585c"
+          ]
+        },
+        {
+          "addr": "0x1fbf0278",
+          "mention_functions": [
+            "0x8400585c"
+          ],
+          "read_functions": [
+            "0x8400585c"
+          ],
+          "write_functions": [
+            "0x8400585c"
+          ]
+        }
+      ]
+    }
+  },
+  "hart_architecture": {
+    "hart_count": 8,
+    "main_dispatch_callees": [
+      "FUN_ram_84000104",
+      "FUN_ram_84000164",
+      "FUN_ram_84000190",
+      "FUN_ram_840001a0",
+      "FUN_ram_840009bc",
+      "FUN_ram_84000a82",
+      "FUN_ram_84000aa6",
+      "FUN_ram_84000aca",
+      "FUN_ram_84004212",
+      "FUN_ram_840048f4"
+    ],
+    "main_entry": "0x84000104",
+    "reset_bss_clear_range": [
+      "0x3e900c10",
+      "0x3e904754"
+    ],
+    "reset_skip_register": "0x1ec0c140 (skipped if == -1)",
+    "stack_stride_bytes": 16384,
+    "stack_tops": {
+      "0": "0x84021e00",
+      "1": "0x84025e00",
+      "2": "0x84029e00",
+      "3": "0x8402de00",
+      "4": "0x84031e00",
+      "5": "0x84035e00",
+      "6": "0x84039e00",
+      "7": "0x8403de00"
+    }
+  },
+  "host_to_rv32_npu_base_mapping": {
+    "host_npu_reg_base": "0x1ec00000 (host NPU base 0x1e900000 + offset 0x300000)",
+    "host_npu_sram_base": "0x1e900000",
+    "mbox_regs": {
+      "host_offset": "0x30c000",
+      "rv32_addr": "0x1ec0c000"
+    },
+    "rv32_gp_register": "0x3e9013a8",
+    "rv32_npu_sram_alias": "0x3e900000",
+    "timer_wdt_regs": {
+      "host_offset": "0x310100",
+      "rv32_addr": "0x1ec10100"
+    },
+    "wlan_ring_irq_regs": {
+      "host_offset": "0x30d000",
+      "rv32_addr": "0x1ec0d000"
+    }
+  },
+  "linux_airoha_npu_c_defines": {
+    "NPU_AN7583_FIRMWARE_DATA": "\"airoha/an7583_npu_data.bin\"",
+    "NPU_AN7583_FIRMWARE_RV32": "\"airoha/an7583_npu_rv32.bin\"",
+    "NPU_CLUSTER_BASE_ADDR": "0x306000",
+    "NPU_DUMP_SIZE": "512",
+    "NPU_EN7581_7996_FIRMWARE_DATA": "\"airoha/en7581_MT7996_npu_data.bin\"",
+    "NPU_EN7581_7996_FIRMWARE_RV32": "\"airoha/en7581_MT7996_npu_rv32.bin\"",
+    "NPU_EN7581_7996_INODE_DATA_SIZE": "(4 * sizeof(u32))",
+    "NPU_EN7581_7996_PLAN_REGIONS": "6",
+    "NPU_EN7581_7996_TX_CHECK_SIZE": "(0x7000 * sizeof(u16))",
+    "NPU_EN7581_CODE_TAG": "0x3f000",
+    "NPU_EN7581_DATA_DESCRIPTOR": "0x6400",
+    "NPU_EN7581_DESCRIPTOR_SIZE": "128",
+    "NPU_EN7581_DMA_LIFETIME": "1",
+    "NPU_EN7581_DRAM_END": "0xbfffffffULL",
+    "NPU_EN7581_DRAM_START": "0x80000000ULL",
+    "NPU_EN7581_FIRMWARE_DATA": "\"airoha/en7581_npu_data.bin\"",
+    "NPU_EN7581_FIRMWARE_DATA_MAX_SIZE": "0x10000",
+    "NPU_EN7581_FIRMWARE_RV32": "\"airoha/en7581_npu_rv32.bin\"",
+    "NPU_EN7581_FIRMWARE_RV32_MAX_SIZE": "0x200000",
+    "NPU_EN7581_NATIVE_IDENTITY": "0x63a0",
+    "NPU_EN7581_NATIVE_PLAN": "0x6300",
+    "NPU_EN7581_NATIVE_SESSION": "0x6380",
+    "NPU_EN7581_NATIVE_VERSION": "0x457",
+    "NPU_EN7581_PAIR_MAGIC": "0x32504e57",
+    "NPU_EN7581_PAIR_VERSION": "2",
+    "NPU_IRQ_RX_MASK(_n)": "((_n) == 1 ? BIT(17) : BIT(16))",
+    "NPU_MBOX_BASE_ADDR": "0x30c000",
+    "NPU_PC_BASE_ADDR": "0x305000",
+    "NPU_SRAM_BACKUP_SIZE": "0x40000",
+    "NPU_TIMER_BASE_ADDR": "0x310100",
+    "NPU_WLAN_BASE_ADDR": "0x30d000",
+    "NPU_WLAN_MAX_QUEUE_BYTES": "SZ_8M",
+    "NPU_WLAN_MAX_QUEUE_MEM": "48",
+    "REG_CR_BOOT_BASE(_n)": "(NPU_CLUSTER_BASE_ADDR + 0x020 + ((_n) << 2))",
+    "REG_CR_BOOT_CONFIG": "(NPU_CLUSTER_BASE_ADDR + 0x004)",
+    "REG_CR_BOOT_TRIGGER": "(NPU_CLUSTER_BASE_ADDR + 0x000)",
+    "REG_CR_MBOX_INT_MASK(_n)": "(NPU_MBOX_BASE_ADDR + 0x004 + ((_n) << 2))",
+    "REG_CR_MBOX_INT_STATUS": "(NPU_MBOX_BASE_ADDR + 0x000)",
+    "REG_CR_MBQ0_CTRL(_n)": "(NPU_MBOX_BASE_ADDR + 0x030 + ((_n) << 2))",
+    "REG_CR_MBQ8_CTRL(_n)": "(NPU_MBOX_BASE_ADDR + 0x0b0 + ((_n) << 2))",
+    "REG_CR_NPU_MIB(_n)": "(NPU_MBOX_BASE_ADDR + 0x140 + ((_n) << 2))",
+    "REG_IRQ_RXDONE(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 2) + 0x034)",
+    "REG_IRQ_STATUS": "(NPU_WLAN_BASE_ADDR + 0x030)",
+    "REG_NPU_LOCAL_SRAM": "0x0",
+    "REG_PC_DBG(_n)": "(0x305000 + ((_n) * 0x100))",
+    "REG_RX_BASE(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x180)",
+    "REG_RX_CPU_IDX(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x188)",
+    "REG_RX_DMA_IDX(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x18c)",
+    "REG_RX_DSCP_NUM(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x184)",
+    "REG_TX_BASE(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x080)",
+    "REG_TX_CPU_IDX(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x088)",
+    "REG_TX_DMA_IDX(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x08c)",
+    "REG_TX_DSCP_NUM(_n)": "(NPU_WLAN_BASE_ADDR + ((_n) << 4) + 0x084)",
+    "REG_WDT_TIMER_CTRL(_n)": "(NPU_TIMER_BASE_ADDR + ((_n) * 0x100))"
+  },
+  "physical": false,
+  "schema": "w1700k-rv32-mmio-atlas/v1"
+}

@@ -1,5 +1,7 @@
 # MT7996 Bootstrap Candidate
 
+> **Reconciliation status (2026-12-07):** `bootstrap.c/.h` is compiled into `libw1700k-npu.a` and integrated into the shipping TX7 checked pair (`r38728-merged-3e2654d3e6-tx7`, lock `fcc181b2`) via the V2 cold-bootstrap binding ([BOOTSTRAP_V2_CONTRACT.md](BOOTSTRAP_V2_CONTRACT.md)), and the 6 ordinary bootstrap callbacks have been exercised end-to-end from compiled Linux PCI/provider callers in experimental W29–W31. Full physical containment, downstream packet/BA consumer footprints, drain/reclaim, and board qualification remain open. See [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md).
+
 This is an unpromoted coordinator-only policy and test binding. It is not in the
 packaged firmware, does not implement full mt76 attachment, and supplies no
 physical containment, drain, reclaim or restart capability.

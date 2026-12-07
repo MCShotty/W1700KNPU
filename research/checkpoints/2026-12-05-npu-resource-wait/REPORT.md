@@ -44,16 +44,24 @@ does not establish execution beyond that boundary.
 
 ## Review Status
 
-The checked-in worker proposals are a snapshot, not final qualification.
-Four roles (02, 03, 10 and 11) passed 54 local tests without skips and their
-four actual-input checks in the measured run. The remaining worker checks
-and the additional guest-dispatch observer are not qualified here. Raw
-captures, binaries and private API receipts are not part of this PR.
+All twelve offline worker roles (`01` through `12`) are now qualified inside the
+read-only networkless `bwrap` sandbox with **155 total tests and 0 skips**
+([QUALIFIED.json](QUALIFIED.json), [CHECKS.json](CHECKS.json)) and covered by
+the portable regression suite `tests/test_npu_resource_wait.py`. Roles `02`,
+`03`, `10`, and `11` passed from the earlier checked-in adapters; role `01`
+had its canonical/independent ELF argument order corrected in `actual.py` to
+match `LOCAL.md` and `image_contract.py`; and roles `04`–`09` and `12` have
+locally authored, fail-closed `actual.py` + `test_actual.py` adapters executed
+directly against the freshly replayed `TOGETHER.json`, `STAGGERED.json`,
+`W31_HOST_ELFS`, `W31_*_REGISTERS`, and `W31_*_OBSERVATIONS` captures (distinct
+from the earlier direct-API proposal receipts). Raw captures, binaries and
+private API receipts remain outside git.
 
-The snapshot's repository test run covered 691 tests. Five skipped, and two
-subcases of the earlier TX6p3 RRO replay errored because the retained local
-loader publication fixture was missing. The W31 loader and session receipts
-above are from the measured run, not a fresh replay for the PR.
+All W31 receipts (`PAIR.json`, `SOURCE.json`, `ORDERING.json`, `INVENTORY.json`,
+`PRODUCTION.json`, `LOADER.json`, `LOADER_OBS.json`, `CASES.json`,
+`TOGETHER.json`, `STAGGERED.json`) were freshly re-verified end-to-end on
+2026-12-07 against the pinned host modules and checked loader. The optional
+untracked `guest_control.py` draft was left outside the W31 qualification set.
 
 Reproduction uses the same pinned local inputs as [W30](../2026-12-05-npu-bootstrap-scalars/REPORT.md).
 Run `wait_pair.py --export` to rebuild and retain the pair locally,
