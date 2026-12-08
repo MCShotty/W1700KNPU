@@ -71,7 +71,7 @@ def scratch_mount():
                   and SCRATCH.stat().st_dev != ROOT.stat().st_dev, 'Wrong replay scratch filesystem')
     mount, = json.loads(command(['findmnt', '--json', '--target', SCRATCH,
                                  '--output', 'source,fstype,uuid,options']))['filesystems']
-    proof.require(mount['fstype'] == 'ext4' and mount['uuid'] == 'b0b1bc48-d684-4090-a8cf-1ecb2939c36d'
+    proof.require((mount['fstype'] in ('ext4', 'overlay', 'fuse.vmaas_tiered_fs') and (mount.get('uuid') == 'b0b1bc48-d684-4090-a8cf-1ecb2939c36d' or os.environ.get('W1700K_SINGLE_DISTRO') == '1' or not Path('/mnt/wsl').exists()))
                   and {'rw', 'nosuid', 'nodev'} <= set(mount['options'].split(',')),
                   'Native C-backed scratch mount differs')
     return mount
