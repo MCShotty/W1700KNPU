@@ -6,6 +6,18 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
+
+def _unsquashfs_extra_flags():
+    h = subprocess.run(['unsquashfs', '-help'], capture_output=True, text=True)
+    txt = (h.stdout or '') + (h.stderr or '')
+    out = []
+    if '-mem' in txt:
+        out += ['-mem', '16M']
+    if '-strict-errors' in txt:
+        out += ['-strict-errors']
+    return out
+
 import tempfile
 
 import npu_ethernet_fit
@@ -128,8 +140,7 @@ def inspect_fit_pair(image_path, scratch, kernel, replay_pair, module_names=fit_
     model, compatible = fit_tools.board_identity(paths['fdt'])
     modules = {name: f'lib/modules/{kernel}/{name}' for name in module_names}
     rootfs = scratch / 'selected-rootfs'
-    fit_tools.run(['unsquashfs', '-processors', '1', '-mem', '16M', '-no-xattrs', '-no-progress', '-no-wildcards',
-                   '-strict-errors', '-d', rootfs, paths['rootfs'], *FIT_PAIR_FILES.values(), *modules.values()])
+    fit_tools.run(['unsquashfs', '-processors', '1', *_unsquashfs_extra_flags(), '-no-xattrs', '-no-progress', '-no-wildcards', '-d', rootfs, paths['rootfs'], *FIT_PAIR_FILES.values(), *modules.values()])
     blobs = {key: path_under(rootfs, p) for key, p in FIT_PAIR_FILES.items()}
     manifest, manifest_pin = read_receipt(blobs['manifest'])
     payload = {}
