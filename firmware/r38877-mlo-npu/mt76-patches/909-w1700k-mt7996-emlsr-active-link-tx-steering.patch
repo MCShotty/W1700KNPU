@@ -1,0 +1,228 @@
+Subject: [PATCH 1/2] mt76: mt7996: cap PS non-AQL budget and steer eMLSR TX to active link
+
+Cap non-AQL frames queued while MT_WCID_FLAG_PS is set to MT_MAX_PS_NON_AQL_PKT (2),
+steer all TIDs of eMLSR (and single-live-link) MLO peers to active_rx_link instead
+of blind (tid % 2) striping, and guard AN7581 NPU/PPE offload when off deflink_id.
+
+--- a/mt76.h
++++ b/mt76.h
+@@ -63,4 +63,5 @@
+ 
+ #define MT_MAX_NON_AQL_PKT	16
++#define MT_MAX_PS_NON_AQL_PKT	2
+ #define MT_TXQ_FREE_THR		32
+ 
+@@ -425,4 +426,5 @@
+ 
+ 	atomic_t non_aql_packets;
++	atomic_t hw_pending;
+ 	unsigned long flags;
+ 
+@@ -497,4 +499,5 @@
+ 	u8 qid;
+ 	u8 phy_idx;
++	u16 tx_wcid_idx;
+ 	/* Original streaming mapping; FW-TXP entries can be slices of it. */
+ 	u16 npu_dma_len;
+--- a/tx.c
++++ b/tx.c
+@@ -249,5 +249,6 @@
+ 
+ 	sta = wcid_to_sta(wcid);
+-	if (!sta || pending != MT_MAX_NON_AQL_PKT - 1)
++	if (!sta || (pending != MT_MAX_NON_AQL_PKT - 1 &&
++		     pending != MT_MAX_PS_NON_AQL_PKT - 1))
+ 		return;
+ 
+@@ -536,4 +537,7 @@
+ 		if (ieee80211_txq_aql_pending(phy->hw, txq))
+ 			return 0;
++		if (atomic_read(&mt76_wcid_primary(wcid)->non_aql_packets) >=
++		    MT_MAX_PS_NON_AQL_PKT)
++			return 0;
+ 	}
+ 
+@@ -624,4 +628,7 @@
+ 			if (!(dev->drv->drv_flags & MT_DRV_HW_PS_BUFFERING))
+ 				continue;
++			if (atomic_read(&mt76_wcid_primary(wcid)->non_aql_packets) >=
++			    MT_MAX_PS_NON_AQL_PKT)
++				continue;
+ 
+ 			if (!mt76_txq_stopped(q))
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -21,4 +21,8 @@
+ 
+ #define MT7996_WATCHDOG_TIME		(HZ / 10)
++#define MT7996_STA_RC_EMLSR_PS_FLUSH	BIT(30)
++#define MT7996_STA_RC_EMLSR_FLOW_CLEAN	BIT(31)
++#define MT7996_EMLSR_LINK_IDLE_JIFFIES	(2 * HZ)
++#define MT7996_EMLSR_PS_FLUSH_COOLDOWN	msecs_to_jiffies(25)
+ #define MT7996_TOKEN_SKB_TIMEOUT	(5 * HZ)
+ #define MT7996_RESET_TIMEOUT		(30 * HZ)
+@@ -301,4 +305,7 @@
+ 
+ 	unsigned long changed;
++	unsigned long last_rx_jiffies;
++	unsigned long last_ps_flush_jiffies;
++	bool has_rx;
+ 
+ 	struct mt76_connac_sta_key_conf bip;
+@@ -323,4 +330,5 @@
+ 	u8 deflink_id;
+ 	u8 seclink_id;
++	u8 active_rx_link;
+ 	u8 conn_state;
+ 	u16 peer_mld_links;
+@@ -600,4 +608,6 @@
+ 
+ 	bool npu_bypass_5g;
++	atomic64_t emlsr_link_switches;
++	atomic64_t emlsr_ps_flushes;
+ 
+ 	bool ibf;
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -6,5 +6,7 @@
+ #include <linux/etherdevice.h>
+ #include <linux/if_vlan.h>
++#include <linux/jiffies.h>
+ #include <linux/timekeeping.h>
++#include <net/netfilter/nf_flow_table.h>
+ #include "coredump.h"
+ #include "mt7996.h"
+@@ -445,4 +447,36 @@
+ 					 wcid);
+ 		msta = msta_link->sta;
++		if (unicast && status->wcid->sta && msta) {
++			struct ieee80211_sta *sta;
++			unsigned long now = jiffies;
++			u8 cur_link = msta_link->wcid.link_id;
++			u8 prev_link = READ_ONCE(msta->active_rx_link);
++
++			WRITE_ONCE(msta_link->last_rx_jiffies, now);
++			WRITE_ONCE(msta_link->has_rx, true);
++			sta = wcid_to_sta(&msta->deflink.wcid);
++			if (sta && sta->mlo && prev_link != cur_link) {
++				struct mt7996_sta_link *prev_msta_link = NULL;
++				bool is_emlsr = !!(sta->eml_cap &
++						   IEEE80211_EML_CAP_EMLSR_SUPP);
++				bool switched = is_emlsr ||
++						prev_link >= IEEE80211_MLD_MAX_NUM_LINKS;
++
++				if (prev_link < IEEE80211_MLD_MAX_NUM_LINKS)
++					prev_msta_link = mt7996_sta_link(msta, prev_link);
++
++				if (!switched && prev_msta_link &&
++				    (!READ_ONCE(prev_msta_link->has_rx) ||
++				     time_after(now,
++						READ_ONCE(prev_msta_link->last_rx_jiffies) +
++						HZ / 4)))
++					switched = true;
++
++				if (switched) {
++					WRITE_ONCE(msta->active_rx_link, cur_link);
++					atomic64_inc(&dev->emlsr_link_switches);
++				}
++			}
++		}
+ 	}
+ 
+@@ -1011,4 +1045,44 @@
+ }
+ 
++static u8
++mt7996_mlo_select_tx_link(struct ieee80211_sta *sta, struct mt7996_sta *msta,
++			  u8 tid)
++{
++	struct mt7996_sta_link *def_link, *sec_link;
++	bool def_active, sec_active;
++	unsigned long now = jiffies;
++	u8 active;
++
++	if (msta->seclink_id == IEEE80211_LINK_UNSPECIFIED ||
++	    msta->seclink_id == msta->deflink_id)
++		return msta->deflink_id;
++
++	active = READ_ONCE(msta->active_rx_link);
++
++	/* eMLSR peers operate a single active transceiver link at a time.
++	 * Never stripe odd/even TIDs across links or WM firmware holds frames
++	 * indefinitely on the inactive link during band switches.
++	 */
++	if (sta->eml_cap & IEEE80211_EML_CAP_EMLSR_SUPP)
++		return (active == msta->seclink_id) ? msta->seclink_id :
++						      msta->deflink_id;
++
++	def_link = mt7996_sta_link(msta, msta->deflink_id);
++	sec_link = mt7996_sta_link(msta, msta->seclink_id);
++	def_active = def_link && READ_ONCE(def_link->has_rx) &&
++		     time_before(now, READ_ONCE(def_link->last_rx_jiffies) +
++				      MT7996_EMLSR_LINK_IDLE_JIFFIES);
++	sec_active = sec_link && READ_ONCE(sec_link->has_rx) &&
++		     time_before(now, READ_ONCE(sec_link->last_rx_jiffies) +
++				      MT7996_EMLSR_LINK_IDLE_JIFFIES);
++
++	if (def_active && !sec_active)
++		return msta->deflink_id;
++	if (sec_active && !def_active)
++		return msta->seclink_id;
++
++	return (tid % 2) ? msta->seclink_id : msta->deflink_id;
++}
++
+ static void mt7996_fw_txp_buf(struct mt76_connac_fw_txp *fw, int i,
+ 			      dma_addr_t addr, u16 len)
+@@ -1054,5 +1128,5 @@
+ 		u8 tid = tx_info->skb->priority & IEEE80211_QOS_CTL_TID_MASK;
+ 
+-		link_id = (tid % 2) ? msta->seclink_id : msta->deflink_id;
++		link_id = mt7996_mlo_select_tx_link(sta, msta, tid);
+ 	} else if (is_8023) {
+ 		/* mac80211 does not set the MLO link of an 802.3 frame */
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -1311,6 +1311,10 @@
+ {
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
++	u8 old_deflink = msta->deflink_id;
+ 
+ 	msta->deflink_id = link_id;
++	if (READ_ONCE(msta->active_rx_link) == IEEE80211_LINK_UNSPECIFIED ||
++	    READ_ONCE(msta->active_rx_link) == old_deflink)
++		WRITE_ONCE(msta->active_rx_link, link_id);
+ 	mt7996_sta_init_txq_wcid(sta, idx);
+ }
+@@ -1497,4 +1501,6 @@
+ 		msta_link->wcid.link_valid = false;
+ 		msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
++		if (READ_ONCE(msta->active_rx_link) == link_id)
++			WRITE_ONCE(msta->active_rx_link, msta->deflink_id);
+ 	}
+ 
+@@ -1702,4 +1708,5 @@
+ 	msta->deflink_id = IEEE80211_LINK_UNSPECIFIED;
+ 	msta->seclink_id = IEEE80211_LINK_UNSPECIFIED;
++	WRITE_ONCE(msta->active_rx_link, IEEE80211_LINK_UNSPECIFIED);
+ 	msta->conn_state = CONN_STATE_DISCONNECT;
+ 	msta->peer_mld_links = 0;
+@@ -3433,4 +3440,18 @@
+ 		return -ENODEV;
+ 
++	/* eMLSR peers listen on only one link at a time. Offload via AN7581
++	 * NPU/PPE while the peer is actively on deflink_id (e.g. 6 GHz Ring 1
++	 * or 2.4 GHz Ring 0), and fall back to host TX link steering whenever
++	 * the peer switches onto a secondary link so PPE never injects frames
++	 * into the vacated link's NPU ring.
++	 */
++	if (sta->mlo && (sta->eml_cap & IEEE80211_EML_CAP_EMLSR_SUPP)) {
++		u8 rx_link = READ_ONCE(msta->active_rx_link);
++
++		if (rx_link != IEEE80211_LINK_UNSPECIFIED &&
++		    rx_link != msta->deflink_id)
++			return -ENODEV;
++	}
++
+ 	path->type = DEV_PATH_MTK_WDMA;
+ 	path->dev = ctx->dev;
