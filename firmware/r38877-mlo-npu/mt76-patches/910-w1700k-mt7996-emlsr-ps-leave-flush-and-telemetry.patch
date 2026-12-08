@@ -1,0 +1,190 @@
+Subject: [PATCH 2/2] mt76: mt7996: flush vacated eMLSR links via STA_REC_PS_LEAVE and export telemetry
+
+Track per-WCID in-flight TX tokens (hw_pending) and issue STA_REC_PS_LEAVE on vacated
+MLO links both immediately via dev->rc_work (with netfilter flow cleanup) and via a
+100 ms in-flight watchdog sweep in mt7996_mac_work, plus debugfs counters.
+
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -476,4 +476,34 @@
+ 					WRITE_ONCE(msta->active_rx_link, cur_link);
+ 					atomic64_inc(&dev->emlsr_link_switches);
++					if (prev_msta_link && prev_msta_link->connected) {
++						u32 rc_flags = 0;
++
++						if ((is_emlsr ||
++						     atomic_read(&prev_msta_link->wcid.hw_pending) > 0 ||
++						     test_bit(MT_WCID_FLAG_PS,
++							      &prev_msta_link->wcid.flags)) &&
++						    time_after_eq(now,
++								  READ_ONCE(prev_msta_link->last_ps_flush_jiffies) +
++								  MT7996_EMLSR_PS_FLUSH_COOLDOWN)) {
++							WRITE_ONCE(prev_msta_link->last_ps_flush_jiffies,
++								   now);
++							rc_flags |= MT7996_STA_RC_EMLSR_PS_FLUSH;
++						}
++						if (is_emlsr &&
++						    (prev_link == msta->deflink_id ||
++						     cur_link == msta->deflink_id))
++							rc_flags |= MT7996_STA_RC_EMLSR_FLOW_CLEAN;
++
++						if (rc_flags) {
++							spin_lock_bh(&dev->mt76.sta_poll_lock);
++							prev_msta_link->changed |= rc_flags;
++							if (list_empty(&prev_msta_link->rc_list))
++								list_add_tail(&prev_msta_link->rc_list,
++									      &dev->sta_rc_list);
++							spin_unlock_bh(&dev->mt76.sta_poll_lock);
++							ieee80211_queue_work(mt76_hw(dev),
++									     &dev->rc_work);
++						}
++					}
+ 				}
+ 			}
+@@ -1296,4 +1326,11 @@
+ 	}
+ 
++	if (sta && wcid->sta) {
++		t->tx_wcid_idx = wcid->idx;
++		atomic_inc(&wcid->hw_pending);
++	} else {
++		t->tx_wcid_idx = 0;
++	}
++
+ 	tx_info->skb = NULL;
+ 
+@@ -1429,4 +1466,15 @@
+ 	u16 wcid_idx;
+ 
++	if (t->tx_wcid_idx) {
++		struct mt76_wcid *tx_wcid;
++
++		rcu_read_lock();
++		tx_wcid = __mt76_wcid_ptr(mdev, t->tx_wcid_idx);
++		if (tx_wcid)
++			atomic_dec_if_positive(&tx_wcid->hw_pending);
++		rcu_read_unlock();
++		t->tx_wcid_idx = 0;
++	}
++
+ 	mt7996_txp_skb_unmap(mdev, t);
+ 	if (!t->skb)
+@@ -3125,4 +3173,23 @@
+ 						   RATE_PARAM_MMPS_UPDATE);
+ 
++		if (changed & MT7996_STA_RC_EMLSR_PS_FLUSH) {
++			struct mt7996_vif_link *link;
++
++			link = mt7996_vif_link(dev, vif,
++					       msta_link->wcid.link_id);
++			if (link) {
++				mt7996_mcu_ps_leave(dev, link, msta_link);
++				atomic64_inc(&dev->emlsr_ps_flushes);
++			}
++		}
++
++		if ((changed & MT7996_STA_RC_EMLSR_FLOW_CLEAN) &&
++		    IS_ENABLED(CONFIG_NF_FLOW_TABLE)) {
++			struct wireless_dev *wdev = ieee80211_vif_to_wdev(vif);
++
++			if (wdev && wdev->netdev)
++				nf_flow_table_cleanup(wdev->netdev);
++		}
++
+ 		spin_lock_bh(&dev->mt76.sta_poll_lock);
+ 	}
+@@ -3167,4 +3234,67 @@
+ }
+ 
++static void
++mt7996_mac_emlsr_stale_tx_check(struct mt7996_dev *dev)
++{
++	unsigned long now = jiffies;
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(dev->mt76.wcid); i++) {
++		struct mt7996_sta_link *msta_link, *active_link;
++		struct mt7996_vif_link *link;
++		struct ieee80211_vif *vif;
++		struct ieee80211_sta *sta;
++		struct mt7996_sta *msta;
++		struct mt76_wcid *wcid;
++		u8 active;
++
++		wcid = rcu_dereference_protected(dev->mt76.wcid[i],
++						 lockdep_is_held(&dev->mt76.mutex));
++		if (!wcid || !wcid->sta || !atomic_read(&wcid->hw_pending))
++			continue;
++
++		msta_link = container_of(wcid, struct mt7996_sta_link, wcid);
++		msta = msta_link->sta;
++		if (!msta_link->connected || !msta || !msta->vif)
++			continue;
++
++		sta = wcid_to_sta(&msta->deflink.wcid);
++		if (!sta || !sta->mlo)
++			continue;
++
++		active = READ_ONCE(msta->active_rx_link);
++		if (active == IEEE80211_LINK_UNSPECIFIED ||
++		    active == wcid->link_id)
++			continue;
++
++		active_link = mt7996_sta_link_protected(dev, msta, active);
++		if (!active_link || !READ_ONCE(active_link->has_rx))
++			continue;
++
++		if (READ_ONCE(msta_link->has_rx) &&
++		    !time_after(now, READ_ONCE(msta_link->last_rx_jiffies) +
++				     HZ / 10))
++			continue;
++
++		if (READ_ONCE(msta_link->has_rx) &&
++		    !time_after(READ_ONCE(active_link->last_rx_jiffies),
++				READ_ONCE(msta_link->last_rx_jiffies)))
++			continue;
++
++		if (!time_after_eq(now, READ_ONCE(msta_link->last_ps_flush_jiffies) +
++					HZ / 5))
++			continue;
++
++		vif = container_of((void *)msta->vif, struct ieee80211_vif,
++				   drv_priv);
++		link = mt7996_vif_link(dev, vif, wcid->link_id);
++		if (link) {
++			WRITE_ONCE(msta_link->last_ps_flush_jiffies, now);
++			mt7996_mcu_ps_leave(dev, link, msta_link);
++			atomic64_inc(&dev->emlsr_ps_flushes);
++		}
++	}
++}
++
+ void mt7996_mac_work(struct work_struct *work)
+ {
+@@ -3177,4 +3307,6 @@
+ 
+ 	mutex_lock(&mphy->dev->mutex);
++	if (mphy->band_idx == MT_BAND0)
++		mt7996_mac_emlsr_stale_tx_check(phy->dev);
+ 
+ 	mt76_update_survey(mphy);
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1055,6 +1055,6 @@
+ static int mt7996_npu_state_show(struct seq_file *file, void *data)
+ {
+-#ifdef CONFIG_MT7996_NPU
+ 	struct mt7996_dev *dev = file->private;
++#ifdef CONFIG_MT7996_NPU
+ 	struct mt76_dev *mdev = &dev->mt76;
+ #endif
+@@ -1078,4 +1078,9 @@
+ 	seq_puts(file, "provider_attached: 0\nppe_attached: 0\nnpu_bypass_5g: 0\n");
+ #endif
++	seq_puts(file, "emlsr_tx_guard: active_link_steer+ps_leave_flush\n");
++	seq_printf(file, "emlsr_link_switches: %lld\n",
++		   (long long)atomic64_read(&dev->emlsr_link_switches));
++	seq_printf(file, "emlsr_ps_flushes: %lld\n",
++		   (long long)atomic64_read(&dev->emlsr_ps_flushes));
+ 
+ 	return 0;
