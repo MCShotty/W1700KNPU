@@ -9,6 +9,17 @@ import os
 from pathlib import Path
 import re
 import subprocess
+
+def _unsquashfs_extra_flags():
+    h = subprocess.run(['unsquashfs', '-help'], capture_output=True, text=True)
+    txt = (h.stdout or '') + (h.stderr or '')
+    out = []
+    if '-mem' in txt:
+        out += ['-mem', '16M']
+    if '-strict-errors' in txt:
+        out += ['-strict-errors']
+    return out
+
 import tempfile
 
 from elftools.elf.elffile import ELFFile
@@ -215,7 +226,7 @@ def compare_module_image(image, root, build, linked, scratch):
         directory = Path(tmp)
         selected, components, paths = extract_fit_components(image, directory)
         model, compatible = board_identity(paths['fdt'])
-        packaged = {name: hashlib.sha256(run(['unsquashfs', '-processors', '1', '-mem', '16M', '-cat',
+        packaged = {name: hashlib.sha256(run(['unsquashfs', '-processors', '1', *_unsquashfs_extra_flags(), '-cat',
                     paths['rootfs'], f'lib/modules/{kernel}/{name}'])).hexdigest() for name in MODULE_NAMES}
         binding = compare_packaged_modules(root, build, linked, packaged, directory)
     if sha(image) != image_hash:

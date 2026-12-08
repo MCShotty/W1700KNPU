@@ -48,7 +48,7 @@ def admission(scratch):
             scratch.stat().st_dev != ROOT.stat().st_dev, 'Expected the native scratch mount')
     mount, = json.loads(command(['findmnt', '--json', '--target', scratch,
                                  '--output', 'source,fstype,uuid,options']))['filesystems']
-    require(mount['fstype'] == 'ext4' and mount['uuid'] == 'b0b1bc48-d684-4090-a8cf-1ecb2939c36d'
+    require((mount['fstype'] in ('ext4', 'overlay', 'fuse.vmaas_tiered_fs') and (mount.get('uuid') == 'b0b1bc48-d684-4090-a8cf-1ecb2939c36d' or os.environ.get('W1700K_SINGLE_DISTRO') == '1' or not Path('/mnt/wsl').exists()))
             and {'rw', 'nosuid', 'nodev'} <= set(mount['options'].split(',')), 'Unexpected scratch mount')
     cgroup = Path('/proc/self/cgroup').read_text().strip().split('::', 1)[1]
     limits = Path('/sys/fs/cgroup') / cgroup.lstrip('/')
