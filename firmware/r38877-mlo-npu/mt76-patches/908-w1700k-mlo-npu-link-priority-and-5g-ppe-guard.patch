@@ -1,0 +1,153 @@
+Subject: [PATCH] mt76: mt7996: prioritize 6 GHz NPU link for MLO and guard 5 GHz PPE path
+
+Rank MLO links 6 GHz (MT_BAND2) -> 5 GHz (MT_BAND1) -> 2.4 GHz (MT_BAND0)
+so Tri-Band and 5G+6G MLO stations anchor deflink_id on 6 GHz (EHT320 +
+AN7581 NPU Ring 1), and unconditionally return -ENODEV for MT_BAND1 in
+mt7996_net_fill_forward_path when NPU is active so 5 GHz flows never
+misroute into wdma_idx 1 when phy6->num_sta == 0.
+
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -1361,30 +1361,51 @@
+ 				       msta_seclink->wcid.idx);
+ }
+ 
++static int
++mt7996_mlo_band_rank(u8 band_idx)
++{
++	switch (band_idx) {
++	case MT_BAND2:
++		return 3; /* 6 GHz: EHT320 + AN7581 NPU Ring 1 */
++	case MT_BAND1:
++		return 2; /* 5 GHz: EHT160 high-throughput host PCIe WFDMA */
++	case MT_BAND0:
++		return 1; /* 2.4 GHz: EHT20 NPU Ring 0 / compatibility range link */
++	default:
++		return 0;
++	}
++}
++
+ static u8
+ mt7996_sta_seclink_get(struct mt7996_dev *dev, struct mt7996_sta *msta)
+ {
+ 	struct mt7996_sta_link *msta_link;
++	u8 best_id = msta->deflink_id;
++	int best_rank = -1;
+ 	unsigned int link_id;
+ 
+ 	if (msta->deflink_id == IEEE80211_LINK_UNSPECIFIED)
+ 		return IEEE80211_LINK_UNSPECIFIED;
+ 
+-	msta_link = mt7996_sta_link_protected(dev, msta, msta->seclink_id);
+-	if (msta->seclink_id != msta->deflink_id && msta_link &&
+-	    msta_link->wcid.link_valid)
+-		return msta->seclink_id;
+-
+ 	for (link_id = 0; link_id < ARRAY_SIZE(msta->link); link_id++) {
++		int rank;
++
+ 		if (link_id == msta->deflink_id)
+ 			continue;
+ 
+ 		msta_link = mt7996_sta_link_protected(dev, msta, link_id);
+-		if (msta_link && msta_link->wcid.link_valid)
+-			return link_id;
++		if (!msta_link || !msta_link->wcid.link_valid)
++			continue;
++
++		rank = mt7996_mlo_band_rank(msta_link->wcid.phy_idx);
++		if (rank > best_rank ||
++		    (rank == best_rank && link_id == msta->seclink_id)) {
++			best_rank = rank;
++			best_id = link_id;
++		}
+ 	}
+ 
+-	return msta->deflink_id;
++	return best_id;
+ }
+ 
+ static int
+@@ -1534,15 +1555,47 @@
+ }
+ 
+ static int
++mt7996_vif_link_band_rank(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++			  unsigned int link_id)
++{
++	struct mt7996_vif_link *link = mt7996_vif_link(dev, vif, link_id);
++	struct mt76_phy *mphy = link ? mt76_vif_link_phy(&link->mt76) : NULL;
++
++	return mphy ? mt7996_mlo_band_rank(mphy->band_idx) : 0;
++}
++
++static int
+ mt7996_mac_sta_add_links(struct mt7996_dev *dev, struct ieee80211_vif *vif,
+ 			 struct ieee80211_sta *sta, unsigned long new_links)
+ {
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
++	u8 ordered[IEEE80211_MLD_MAX_NUM_LINKS];
++	unsigned int n_ordered = 0, i, j, link_id;
+ 	unsigned long created = 0, returned = 0;
+-	unsigned int link_id;
+ 	int err = 0;
+ 
+-	for_each_set_bit(link_id, &new_links, IEEE80211_MLD_MAX_NUM_LINKS) {
++	for_each_set_bit(link_id, &new_links, IEEE80211_MLD_MAX_NUM_LINKS)
++		ordered[n_ordered++] = link_id;
++
++	/* Initialize highest-ranked MLO band first (6 GHz -> 5 GHz -> 2.4 GHz)
++	 * so &msta->deflink and msta->deflink_id anchor on 6 GHz (NPU Ring 1,
++	 * EHT320) whenever present instead of lowest-bit 2.4 GHz / 5 GHz.
++	 */
++	for (i = 1; i < n_ordered; i++) {
++		u8 cur = ordered[i];
++		int cur_rank = mt7996_vif_link_band_rank(dev, vif, cur);
++
++		j = i;
++		while (j > 0 &&
++		       mt7996_vif_link_band_rank(dev, vif, ordered[j - 1]) < cur_rank) {
++			ordered[j] = ordered[j - 1];
++			j--;
++		}
++		ordered[j] = cur;
++	}
++
++	for (i = 0; i < n_ordered; i++) {
++		link_id = ordered[i];
+ 		struct ieee80211_link_sta *link_sta;
+ 		struct mt7996_sta_link *msta_link;
+ 		struct mt7996_vif_link *link;
+@@ -3370,9 +3423,12 @@
+ 	    !mt76_npu_device_active(&dev->mt76))
+ 		return -ENODEV;
+ 
++	/* AN7581 NPU on MT7996 wires only MT_BAND0 (wdma_idx 0) and MT_BAND2
++	 * (wdma_idx 1). MT_BAND1 (5 GHz) has no NPU TX/RRO ring even when
++	 * phy6->num_sta == 0, so never program PPE wdma_idx 1 for MT_BAND1.
++	 */
+ 	if (is_mt7996(&dev->mt76) && mt76_npu_device_active(&dev->mt76) &&
+-	    !mtk_wed_device_active(wed) && npu_bypass_5g_with_6g &&
+-	    READ_ONCE(dev->npu_bypass_5g) &&
++	    !mtk_wed_device_active(wed) &&
+ 	    msta_link->wcid.phy_idx == MT_BAND1)
+ 		return -ENODEV;
+ 
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1068,8 +1068,14 @@
+ 	seq_printf(file, "hwrro_mode: %u\n", mdev->hwrro_mode);
+ 	seq_printf(file, "rx_token_size: %u\n", mdev->rx_token_size);
+ 	seq_printf(file, "npu_type: %d\n", mdev->mmio.npu_type);
++	seq_printf(file, "npu_bypass_5g: %u\n",
++		   (is_mt7996(mdev) && mt76_npu_device_active(mdev)) ? 1 :
++		   READ_ONCE(dev->npu_bypass_5g));
++	seq_puts(file, "npu_offload_bands: 2g,6g\n");
++	seq_puts(file, "host_dma_bands: 5g\n");
++	seq_puts(file, "mlo_link_priority: 6g,5g,2g\n");
+ #else
+-	seq_puts(file, "provider_attached: 0\nppe_attached: 0\n");
++	seq_puts(file, "provider_attached: 0\nppe_attached: 0\nnpu_bypass_5g: 0\n");
+ #endif
+ 
+ 	return 0;
