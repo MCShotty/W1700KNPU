@@ -7,6 +7,16 @@ import json
 from pathlib import Path
 import re
 import subprocess
+
+def _unsquashfs_extra_flags():
+    h = subprocess.run(['unsquashfs', '-help'], capture_output=True, text=True)
+    txt = (h.stdout or '') + (h.stderr or '')
+    out = []
+    if '-mem' in txt:
+        out += ['-mem', '16M']
+    if '-strict-errors' in txt:
+        out += ['-strict-errors']
+    return out
 import tempfile
 
 from elftools.elf.elffile import ELFFile
@@ -36,7 +46,7 @@ def inspect(profiles, image):
         dtb = bodies['fdt']
         model, _ = board_identity(dtb)
         def read(path):
-            return subprocess.check_output(['unsquashfs', '-processors', '1', '-mem', '16M',
+            return subprocess.check_output(['unsquashfs', '-processors', '1',*_unsquashfs_extra_flags(),
                                             '-cat', bodies['rootfs'], path])
         pair, modules = {}, {}
         for kind, pin in (('rv32', npu_image.CODE_SHA), ('data', npu_image.DATA_SHA)):
