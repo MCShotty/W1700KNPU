@@ -41,5 +41,19 @@ static int bootstrap_control(struct npu_control_v2_session *session,
 
 #define npu_control_v2_init bootstrap_session_init
 #define npu_control_v2_dispatch bootstrap_control
+#ifdef W1700K_TX8
+#include "ppe-command.h"
+
+/* Only function 5 can send 28 bytes. Keep the Wi-Fi transport unchanged. */
+static int npu_bootstrap_transport_tx8(const struct npu_bootstrap *boot,
+                                      uint32_t address, uint32_t bytes, uint32_t flags)
+{
+    if (bytes == sizeof(struct npu_ppe_command))
+        return npu_ppe_transport(boot, address, bytes, flags);
+    return npu_bootstrap_v2_transport(boot, address, bytes, flags);
+}
+#define npu_bootstrap_transport npu_bootstrap_transport_tx8
+#else
 #define npu_bootstrap_transport npu_bootstrap_v2_transport
+#endif
 #include "control-v2-platform-emulation.c"

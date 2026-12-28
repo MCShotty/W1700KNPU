@@ -171,10 +171,18 @@ int npu_emulation_rro_mailbox(void *packet, uint32_t bytes)
     if (bytes != NPU_RRO_WIRE_SIZE || (uintptr_t)packet != alias ||
         !irq_excluded() || !npu_bootstrap_v2_transport(boot, request->base, bytes, 1))
         return 0;
-    return npu_rro_session_dispatch(&npu_emulation_rro_session_state,
+    int result = npu_rro_session_dispatch(&npu_emulation_rro_session_state,
         &npu_emulation_control_v2_state, &npu_emulation_admission_state,
         &npu_emulation_barrier_state, boot, &npu_emulation_cold_setup_state,
         packet, bytes, &native_context);
+#ifdef W1700K_TX8
+    /* A correlated CLOSE must stop worker admission after first launch.
+     * It cannot release hardware-owned resources or authorize a restart. */
+    if (npu_emulation_rro_session_state.owner.phase == NPU_RRO_CLOSING &&
+        load(&npu_emulation_barrier_state.released) == 1)
+        npu_admission_close(&npu_emulation_admission_state, &npu_emulation_barrier_state);
+#endif
+    return result;
 }
 
 int npu_emulation_rro_cold_ready(void)

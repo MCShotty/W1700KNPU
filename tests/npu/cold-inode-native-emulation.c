@@ -162,11 +162,55 @@ static int owned(void)
     return lock_owned && context() && neighbors_live();
 }
 
+#ifdef W1700K_TX8
+/* The private 4104-byte ICV clear is one lock-held operation. Keep the
+ * complete predecessor/credit/ICV checks at both ends and for every flag
+ * store. Inside the clear validate the address, private journal and exact
+ * preimage/readback at each store. A partial clear cannot enable a worker. */
+static int icv_interior(uint32_t index)
+{
+    return !phase && index > 3 && index < NPU_COLD_INODE_FIRST_STORES - 2;
+}
+
+static int icv_word(uint32_t address, uint32_t bytes, uint32_t expected, int publishing)
+{
+    struct npu_cold_inode_state *s = OWNER;
+    const struct npu_barrier *b = &npu_emulation_barrier_state;
+    const struct npu_admission *a = &npu_emulation_admission_state;
+    const volatile uint32_t *current = (const volatile void *)SETUP;
+    uint32_t index = s->published, value;
+
+    if (!lock_owned || !icv_interior(index) || bytes != 4 || expected ||
+        address != NPU_COLD_INODE_ICV + (index - 3) * 4 ||
+        s->magic != NPU_COLD_INODE_MAGIC || s->epoch != 1 || s->fault ||
+        s->active != 1 || s->stage || s->reserved != 1 || s->completed ||
+        s->committed != index + (uint32_t)publishing || s->captured != NPU_COLD_INODE_FIRST_STORES ||
+        a->fault || a->active != 1 || a->closed != 1 || b->prepared || b->armed ||
+        !npu_barrier_workers_parked(b, 1) || SETUP->failed || SETUP->inflight != 1 ||
+        !npu_cold_inode_inflight(SETUP) || TAIL->fault || DONE->fault ||
+        word(0x3e902ac0u) != NPU_COLD_INODE_ICV || !neighbors_live() ||
+        !inode_read(s, address, bytes, &value) || value != (publishing ? 0 : s->before[index]))
+        return fail();
+    for (uint32_t i = 0; i < sizeof(held_setup) / 4; ++i)
+        if (current[i] != held_setup[i])
+            return fail();
+    for (uint32_t i = 0; i < sizeof(plan); ++i)
+        if (((const volatile uint8_t *)&plan)[i] != ((const volatile uint8_t *)&s->plan)[i])
+            return fail();
+    __atomic_store_n(publishing ? &s->published : &s->committed, index + 1, __ATOMIC_RELEASE);
+    return 1;
+}
+#endif
+
 uint32_t npu_emulation_inode_reserve(uint32_t address, uint32_t expected, uint32_t bytes)
 {
     struct npu_cold_inode_store store;
     struct npu_cold_inode_context c = prior();
 
+#ifdef W1700K_TX8
+    if (icv_interior(OWNER->published))
+        return icv_word(address, bytes, expected, 0);
+#endif
     if (!owned() || npu_cold_inode_recipe(&plan, OWNER->committed, &store) ||
         address != store.address || bytes != store.bytes || expected != store.value ||
         npu_cold_inode_reserve(OWNER, &plan, 1, &c, address, bytes, expected, value(address, bytes)) || !owned())
@@ -179,6 +223,10 @@ uint32_t npu_emulation_inode_publish(uint32_t address, uint32_t bytes)
     struct npu_cold_inode_store store;
     struct npu_cold_inode_context c = prior();
 
+#ifdef W1700K_TX8
+    if (icv_interior(OWNER->published))
+        return icv_word(address, bytes, 0, 1);
+#endif
     if (!owned() || npu_cold_inode_recipe(&plan, OWNER->published, &store) ||
         address != store.address || bytes != store.bytes ||
         npu_cold_inode_publish(OWNER, &plan, 1, &c, address, bytes, value(address, bytes)) || !owned())

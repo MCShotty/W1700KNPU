@@ -1,5 +1,8 @@
 /* Test-only native callback binding; no production loader or drain witness. */
 #include "bootstrap.h"
+#ifdef W1700K_TX8
+#include "ppe-command.h"
+#endif
 
 extern struct npu_barrier npu_emulation_barrier_state;
 extern struct npu_admission npu_emulation_admission_state;
@@ -17,6 +20,11 @@ uint32_t npu_emulation_bootstrap_mailbox(uint32_t address, uint32_t bytes)
     struct npu_bootstrap_packet packet;
     uint32_t callback, slot, result;
 
+#ifdef W1700K_TX8
+    /* npu_bootstrap_transport_tx8 already validated the original flags. */
+    if (bytes == sizeof(struct npu_ppe_command))
+        return npu_ppe_dispatch(address, bytes);
+#endif
     if (bytes != sizeof(packet))
         return 0;
     packet.header = host->header;

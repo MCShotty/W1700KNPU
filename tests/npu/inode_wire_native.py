@@ -14,12 +14,12 @@ SITES = {0x8400fc2c: 'npu_emulation_inode_callback'} | {
 EXTRA_START, EXTRA_BYTES = 0x840f0000, 0x8000
 
 
-def build(destination, parts, tail_path, rx_pcie_path, tx_path, desc10_path, rx_event_path, packet_path):
+def build(destination, parts, tail_path, rx_pcie_path, tx_path, desc10_path, rx_event_path, packet_path, *, tx8=False):
     path = destination / 'native-inode.elf'
     symbols = {}
     for component in (tail_path, rx_pcie_path, tx_path, desc10_path, rx_event_path, packet_path):
         symbols.update(composition.symbols(component))
-    command = ['clang', '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+    command = ['clang', *(['-DW1700K_TX8'] if tx8 else []), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
         '-std=c11', '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-fno-builtin',
         '-fno-stack-protector', '-nostdlib', '-I' + str(CORE), CORE / 'cold-inode.c',
         TESTS / 'cold-inode-native-emulation.c', TESTS / 'cold-inode-native-stores.S',

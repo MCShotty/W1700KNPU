@@ -66,7 +66,7 @@ def check_imports(path, imports):
     assert not differences, ('stale-imported-symbol', differences)
 
 
-def build(*, destination=BUILD, negative_controls=True, rro_wire=False):
+def build(*, destination=BUILD, negative_controls=True, rro_wire=False, tx8=False):
     destination.mkdir(parents=True, exist_ok=True)
     target = destination / 'staged/firmware/npu/control-v2.c'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -75,7 +75,9 @@ def build(*, destination=BUILD, negative_controls=True, rro_wire=False):
     common = [shutil.which('clang'), '-O2', '-g', '-Wall', '-Wextra', '-Werror',
               '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-I', BASE]
     lld = shutil.which('ld.lld') or ROOT / '.local/npu-barrier/lld/usr/lib/llvm-21/bin/ld.lld'
-    rv = ['--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32', '-nostdlib', f'--ld-path={lld}']
+    if tx8 and not rro_wire:
+        raise ValueError('TX8 requires the checked RRO binding')
+    rv = [*(['-DW1700K_TX8'] if tx8 else []), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32', '-nostdlib', f'--ld-path={lld}']
     sources = [BASE / name for name in ('barrier.c', 'admission.c', 'bootstrap.c', 'bootstrap-v2.c', 'cold-setup.c', 'cold-tx-buffer.c', 'cold-rx-event.c')]
     host = [BASE / 'control-client.c', BASE / 'control-v2-client.c', BASE / 'cold-client.c']
     paths = [destination / name for name in ('control.so', 'host-arm.elf', 'base-rv.elf')]
@@ -85,6 +87,7 @@ def build(*, destination=BUILD, negative_controls=True, rro_wire=False):
     run([*common, *rv, *sources, target, BASE / 'startup.c', BASE / 'gdma.c',
          '-DNPU_EMULATION_BOOTSTRAP', '-DNPU_GDMA_POLL_LIMIT=65536',
          *(['-DNPU_EMULATION_RRO_WIRE'] if rro_wire else []), boot.PLATFORM,
+         *([BASE / 'ppe-command.c'] if tx8 else []),
          *[TESTS / name for name in ('startup-platform-emulation.c', 'bootstrap-platform-emulation.c',
              'gdma-platform-emulation.c', 'cold-setup-platform-emulation.c', 'startup-emulation.S', 'bootstrap-emulation.S',
              'admission-emulation.S', 'barrier-core5-emulation.S', 'barrier-workers-emulation.S')],

@@ -1,0 +1,105 @@
+"""Portable controls for candidate selection, version binding and PPE input policy."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tools'))
+import tx8_candidate
+import verify_merged_image
+
+
+class CandidateTests(unittest.TestCase):
+    def copy_inputs(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name)
+        for name in ('tx8.json', 'source-lock.json', 'overlay/openwrt/version',
+                     'patches/openwrt.patch', 'build.config'):
+            target = root / 'firmware' / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / 'firmware' / name, target)
+        return root
+
+    def test_selects_consistent_revision_and_firmware(self):
+        root = self.copy_inputs()
+        parent = (root / 'firmware/source-lock.json').read_bytes()
+        spec = tx8_candidate.candidate(root)
+        tx8_candidate.select(root)
+        lock = json.loads((root / 'firmware/source-lock.json').read_bytes())
+        self.assertEqual(lock['parent_source_lock'], hashlib.sha256(parent).hexdigest())
+        self.assertFalse(lock['production_selected'] or lock['physical'])
+        self.assertEqual(lock['checked_npu_pair'], spec['checked_npu_pair'])
+        self.assertNotEqual(lock['checked_npu_pair'], json.loads(parent)['checked_npu_pair'])
+        self.assertEqual(lock['checked_npu_first_start'], 'tx8')
+        self.assertIn('$(PKG_RELEASE)-r4', (root / 'firmware/patches/openwrt.patch').read_text())
+        self.assertIn(f'CONFIG_VERSION_CODE="{spec["version"]}"',
+                      (root / 'firmware/build.config').read_text())
+        recipe = root / 'package/kernel/mt76/Makefile'
+        recipe.parent.mkdir(parents=True)
+        recipe.write_text(f"PKG_SOURCE_DATE:=2026-10-28\nPKG_SOURCE_VERSION:={lock['mt76']}\n")
+        files = {r['path']: r for r in lock['openwrt']['changed_files']}
+        files['package/kernel/mt76/Makefile']['sha256'] = verify_merged_image.sha(recipe)
+        self.assertEqual(verify_merged_image.image_versions(root, root, lock)[1], spec['version'])
+        with self.assertRaisesRegex(ValueError, 'parent'):
+            tx8_candidate.select(root)
+
+    def test_wrong_parent_and_changed_config_are_refused(self):
+        root = self.copy_inputs()
+        (root / 'firmware/source-lock.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'parent'):
+            tx8_candidate.select(root)
+        root = self.copy_inputs()
+        with (root / 'firmware/build.config').open('a') as f:
+            f.write('CONFIG_UNEXPECTED=y\n')
+        with self.assertRaisesRegex(ValueError, 'config'):
+            tx8_candidate.select(root)
+
+
+class MailboxTests(unittest.TestCase):
+    def test_exact_length_flag_address_and_payload(self):
+        program = r"""
+#include <assert.h>
+#include "ppe-command.h"
+
+int main(void) {
+    struct npu_bootstrap boot = {.magic = NPU_BOOTSTRAP_MAGIC};
+    const uint32_t base = 0x83000000u;
+    boot.plan.region[NPU_BOOT_REQUEST] = (struct npu_bootstrap_range){base, 256};
+    for (unsigned flags = 0; flags < 65536; flags++)
+        assert(npu_ppe_transport(&boot, base, 28, flags) == (flags == 0x2801u));
+    for (unsigned size = 0; size <= 256; size++)
+        assert(npu_ppe_transport(&boot, base, size, 0x2801) == (size == 28));
+    assert(!npu_ppe_transport(&boot, base + 4, 28, 0x2801));
+    assert(!npu_ppe_transport(&boot, base ^ 0xc0000000u, 28, 0x2801));
+    boot.inflight = 1;
+    assert(!npu_ppe_transport(&boot, base, 28, 0x2801));
+    boot.failed = 1;
+    boot.inflight = 0;
+    assert(!npu_ppe_transport(&boot, base, 28, 0x2801));
+    struct npu_ppe_command init = {.type=1, .selector=1, .ppe_type=3, .wan_mode=1};
+    struct npu_ppe_command stop = {.type=1, .selector=2};
+    assert(npu_ppe_valid(&init) && npu_ppe_valid(&stop));
+    for (unsigned byte=0; byte<28; byte++) {
+        struct npu_ppe_command x=init, y=stop;
+        ((unsigned char *)&x)[byte] ^= 1;
+        ((unsigned char *)&y)[byte] ^= 1;
+        assert(!npu_ppe_valid(&x) && !npu_ppe_valid(&y));
+    }
+    return 0;
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp) / 'ppe'
+            subprocess.run(['cc', '-std=c11', '-Wall', '-Werror', '-I', ROOT / 'firmware/npu',
+                            '-x', 'c', '-', '-o', binary], input=program, text=True, check=True)
+            subprocess.run([binary], check=True)
+
+
+if __name__ == '__main__':
+    unittest.main()

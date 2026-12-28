@@ -1,0 +1,14 @@
+{
+  "parent": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "snapshot": "ubi2-20261228-3e2654d3-checked-npu-tx8",
+  "build_directory": ".build/openwrt-ubi2-20261228-3e26-tx8",
+  "version": "r38728-merged-3e2654d3e6-tx8",
+  "recipe_sha256": "7b0af33f911912ee0d3c480637a975c33af4756e51128b4fd2bee0c99722ef75",
+  "config_sha256": "ccca50f539304f9424f6d77239c10f329fde75be154b3061c4a0c126b7f2e47e",
+  "checked_npu_pair": {
+    "code": "febf10f11c2f49eab2e86f79037cc124e3349764e960bd37e39b7f0397aef34c",
+    "data": "7b42e8d1b73b3ade3447df31174b5571df293427140a645d12c9226100c7a493"
+  },
+  "physical": false,
+  "production_selected": false
+}
