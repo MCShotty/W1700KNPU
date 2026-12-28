@@ -24,6 +24,11 @@ class HwPrimitivesW35Tests(unittest.TestCase):
         pair = get("PAIR")
         b = pair["build"]
         src = get("SOURCE")
+        for evidence in ("SOURCE", "LINKED", "ORDERING", "CASES"):
+            with self.subTest(evidence=evidence):
+                self.assertEqual(get(evidence)["pair"], sha(Q / "PAIR.json"))
+        for section in b["wave0_reconciled_in_linear_parent"].values():
+            self.assertRegex(section["body_prefix_sha256"], r"^[0-9a-f]{64}$")
         self.assertFalse(pair["production_selected"] or pair["physical"])
         self.assertEqual(b["parent"], sha(W34 / "PAIR.json"))
         self.assertEqual(b["parent_code"], get("PAIR", W34)["build"]["code"])

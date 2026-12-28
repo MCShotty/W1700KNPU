@@ -255,8 +255,26 @@ def image_versions(root, build, lock):
     if len(dates) != 1 or re.findall(r'^PKG_SOURCE_VERSION:=(.+)$', makefile, re.M) != [mt76]:
         raise ValueError('Prepared mt76 recipe differs from its pin')
     revision = (root / 'firmware/overlay/openwrt/version').read_text().strip()
-    if not re.fullmatch(r'r[0-9]+-merged-[0-9a-f]{10}', revision) or not lock['openwrt']['base'].startswith(revision.rsplit('-', 1)[1]):
-        raise ValueError('Revision does not identify the pinned carrier')
+    # The merge label identifies the integrated upstream tree. The carrier
+    # checkout is a different commit. Bind the TX iteration to the snapshot.
+    carrier = lock['openwrt']['base']
+    upstream = lock.get('official_openwrt_integrated', carrier)
+    if not all(isinstance(pin, str) and re.fullmatch(r'[0-9a-f]{40}', pin)
+               for pin in (carrier, upstream)):
+        raise ValueError('Invalid pinned carrier or integrated revision')
+    snapshot = lock.get('snapshot', '')
+    tag = re.fullmatch(r'ubi2-[0-9]{8}-([0-9a-f]{8})-checked-npu-(tx[0-9]+)', snapshot)
+    suffix = ''
+    if tag:
+        if 'official_openwrt_integrated' not in lock or tag[1] != upstream[:8]:
+            raise ValueError('Integrated source and snapshot differ')
+        suffix = '-' + tag[2]
+    elif '-checked-npu-tx' in snapshot:
+        raise ValueError('Invalid checked NPU snapshot')
+    if not re.fullmatch(r'r[0-9]+-merged-' + upstream[:10] + suffix, revision):
+        raise ValueError('Revision does not identify the pinned carrier or integrated snapshot')
+    if (build / 'version').exists() and sha(build / 'version') != files['version']:
+        raise ValueError('Prepared version differs from the source lock')
     return kernel, revision, 'mt76-' + dates[0].replace('-', '.') + '~' + mt76[:8]
 
 

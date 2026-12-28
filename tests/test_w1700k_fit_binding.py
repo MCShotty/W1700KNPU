@@ -16,6 +16,34 @@ import verify_merged_image as image
 
 
 class ImageVersionTests(unittest.TestCase):
+    def test_real_integrated_tx_label_and_rehashed_wrong_variants(self):
+        project = Path(__file__).resolve().parents[1]
+        lock = json.loads((project / 'firmware/source-lock.json').read_bytes())
+        label = (project / 'firmware/overlay/openwrt/version').read_text().strip()
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            recipe = root / 'package/kernel/mt76/Makefile'
+            recipe.parent.mkdir(parents=True)
+            recipe.write_text(f"PKG_SOURCE_DATE:=2026-10-28\nPKG_SOURCE_VERSION:={lock['mt76']}\n")
+            files = {row['path']: row for row in lock['openwrt']['changed_files']}
+            files['package/kernel/mt76/Makefile']['sha256'] = image.sha(recipe)
+            self.assertEqual(image.image_versions(project, root, lock)[1], label)
+            stale = root / 'version'
+            stale.write_text(label + '-stale\n')
+            with self.assertRaisesRegex(ValueError, 'Prepared version'):
+                image.image_versions(project, root, lock)
+            stale.unlink()
+            with self.assertRaisesRegex(ValueError, 'Integrated source'):
+                image.image_versions(project, root, dict(lock, official_openwrt_integrated='0' * 40))
+            version = root / 'firmware/overlay/openwrt/version'
+            version.parent.mkdir(parents=True)
+            for wrong in (label.rsplit('-', 1)[0], label + '1', label + '-extra',
+                          label.replace(lock['official_openwrt_integrated'][:10], lock['openwrt']['base'][:10])):
+                with self.subTest(wrong=wrong), self.assertRaisesRegex(ValueError, 'pinned carrier'):
+                    version.write_text(wrong + '\n')
+                    files['version']['sha256'] = image.sha(version)
+                    image.image_versions(root, root, lock)
+
     def test_locked_recipe_and_version_select_paths_not_host_or_image(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
