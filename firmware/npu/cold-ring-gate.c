@@ -7,6 +7,14 @@ extern struct npu_bootstrap npu_emulation_bootstrap_state;
 extern struct npu_control_v2_session npu_emulation_control_v2_state;
 extern struct npu_cold_setup npu_emulation_cold_setup_state;
 
+/* TX8 r6 matches the two host-adapter queues. The downstream radio
+ * descriptor depths remain 512 and 1024, independently of these spans. */
+#ifdef W1700K_TX8_R6
+#define TX1_HOST_ENTRIES 1024u
+#else
+#define TX1_HOST_ENTRIES 512u
+#endif
+
 #define ENTRY __attribute__((section(".cold_ring_entry")))
 #define LOCAL static __attribute__((section(".cold_ring_text"), noinline))
 #define MMIO(a) (*(volatile uint32_t *)(uintptr_t)(a))
@@ -44,6 +52,11 @@ LOCAL int bound(void)
     const struct npu_control_v2_session *v = &npu_emulation_control_v2_state;
     const struct npu_cold_setup *c = &npu_emulation_cold_setup_state;
     const struct npu_admission *a = &npu_emulation_admission_state;
+#ifdef W1700K_TX8_R6
+    if (!npu_cold_tx2_register_valid(c) ||
+        c->tx2_register != c->endpoint_base + NPU_COLD_TX_REG2 + NPU_COLD_TX_HIF2)
+        return 0;
+#endif
     return boot->magic == NPU_BOOTSTRAP_MAGIC && !boot->failed && !boot->inflight &&
            boot->step == NPU_BOOTSTRAP_STEPS && !c->failed && !c->inflight &&
            (c->completed & ENDPOINT) == ENDPOINT && npu_cold_endpoint_valid(c->endpoint_base, c->endpoint_bytes) &&
@@ -55,7 +68,7 @@ LOCAL int bound(void)
 
 LOCAL uint32_t ring_bytes(unsigned i)
 {
-    return i == 0 ? 1024u * 208u : (i == 1 ? 512u * 208u : 512u * 24u);
+    return i == 0 ? 1024u * 208u : (i == 1 ? TX1_HOST_ENTRIES * 208u : 512u * 24u);
 }
 
 LOCAL int valid(const struct ring_set *s)
@@ -66,7 +79,7 @@ LOCAL int valid(const struct ring_set *s)
 
     if (m->bytes != 256 || m->base < 0x80000000u || m->base > 0xc0000000u - 256u ||
         (m->base & 3u) || m->base - mailbox > 4096u - m->bytes ||
-        s->tx_count[0] != 1024 || s->tx_count[1] != 512)
+        s->tx_count[0] != 1024 || s->tx_count[1] != TX1_HOST_ENTRIES)
         return 0;
     for (i = 0; i < 4; ++i) {
         uint32_t a = s->base[i], n = ring_bytes(i);

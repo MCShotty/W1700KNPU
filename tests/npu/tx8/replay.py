@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild and exercise the committed TX8 candidate in an isolated local directory."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -20,7 +21,7 @@ def verify(file, pin):
         raise ValueError(f"Digest mismatch for {file}")
 
 
-def run(repo):
+def run(repo, revision='r5'):
     commit = subprocess.check_output(
         ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
     ).strip()
@@ -40,6 +41,9 @@ def run(repo):
         if not shutil.which(tool):
             raise SystemExit(f"Missing {tool}. See the replay instructions.")
     paths = ["firmware", "tools", "tests", "research/checkpoints", "releases/Daybreak21-R1"]
+    if revision == 'r6':
+        paths.append("research/stock/WXK001-05.00.30.82.bin.parts")
+        paths.append("research/stock/WXK001-05.00.30.82.bin.parts.json")
     repo = repo.resolve()
     if not (repo / "firmware/source-lock.json").is_file():
         raise SystemExit("Specify the W1700KNPU checkout.")
@@ -65,10 +69,10 @@ def run(repo):
     (job / "tmp").mkdir()
     os.environ["TMPDIR"] = str(job / "tmp")
     sys.path.insert(0, str(job / "tools"))
-    from tx8_candidate import select
+    from tx8_candidate import read_spec, select
 
-    select(job)
-    spec = json.loads((job / "firmware/tx8.json").read_bytes())
+    select(job, revision)
+    spec = read_spec(job, revision)
     import verify_merged_image as fit
     import npu_image as image
 
@@ -194,4 +198,6 @@ def run(repo):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled")
-    run(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", choices=("r5", "r6"), default="r5")
+    run(ROOT, parser.parse_args().revision)

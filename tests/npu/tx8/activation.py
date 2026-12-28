@@ -37,6 +37,7 @@ from test_firmware_memory_layout import STACK_TOPS
 from test_firmware_stop_counterexample import END
 from test_multihart_cold_boot import STARTUPS
 import host as linux
+import tx8_candidate
 from control import Control
 from meter import Meter, report
 
@@ -73,7 +74,11 @@ def test_ppe(h, lib):
     address = h.request_address
     before = len(h.mmio)
     init = linux.exchange(lib, h, address, "PPE_HW_NAT_INIT")
-    assert init["flags"] == "0x2801" and init["reply"] == "0x2807" and init["linux_rc"] == 0
+    assert (
+        init["flags"] == "0x2801"
+        and init["reply"] == "0x2807"
+        and init["linux_rc"] == 0
+    )
     applied = [
         e
         for e in h.mmio[before:]
@@ -101,13 +106,23 @@ def test_ppe(h, lib):
     assert not any(e["address"].startswith("0x1fb5") for e in h.mmio[before:])
     stop = linux.exchange(lib, h, address, "PPE_DEINIT")
     assert stop["linux_rc"] == 0 and stop["reply"] == "0x2807"
-    return dict(linux_init=init, linux_deinit=stop, register_writes=len(applied), refusals=refusals)
+    return dict(
+        linux_init=init,
+        linux_deinit=stop,
+        register_writes=len(applied),
+        refusals=refusals,
+    )
 
 
 def boot(pair, publication, driver, work, result):
-    code, data = [(publication / f).read_bytes() for f in ("CODE-copied.bin", "DATA-published.bin")]
+    code, data = [
+        (publication / f).read_bytes()
+        for f in ("CODE-copied.bin", "DATA-published.bin")
+    ]
     (addr,) = struct.unpack_from("<I", data, 0x6328)
-    h, paths, files, m = raw.load(pair, factory=partial(Peer, request=addr), published=(code, data))
+    h, paths, files, m = raw.load(
+        pair, factory=partial(Peer, request=addr), published=(code, data)
+    )
     h.hart = 0
     h.cpu.context_restore(h.fresh)
     assert h.reset() == 0x8400420A
@@ -180,9 +195,16 @@ def watch_clear(cpu, inode, result):
         w32(peer, addr, 1)
         ret = peer.reg_read(rv.UC_RISCV_REG_RA)
         peer.emu_start(publish, ret, count=100000)
-        assert peer.reg_read(rv.UC_RISCV_REG_PC) == ret and peer.reg_read(rv.UC_RISCV_REG_A0) == 0
+        assert (
+            peer.reg_read(rv.UC_RISCV_REG_PC) == ret
+            and peer.reg_read(rv.UC_RISCV_REG_A0) == 0
+        )
         assert rd(peer, inode["npu_emulation_inode_state"] + 8) == 1
-        assert rd(peer, STATE + 16) == 1 and rd(peer, ADM) == 1 and rd(peer, STATE + 8) == 0
+        assert (
+            rd(peer, STATE + 16) == 1
+            and rd(peer, ADM) == 1
+            and rd(peer, STATE + 8) == 0
+        )
         result["bad_icv_readback_rejected"] = True
 
     return cpu.hook_add(u.UC_HOOK_CODE, visit, begin=store, end=store)
@@ -287,11 +309,22 @@ class Live:
                 pc = c.reg_read(rv.UC_RISCV_REG_PC)
                 if pc == END:
                     break
-                print("slow", words[11:14], round(time.monotonic() - start), hex(pc), flush=True)
+                print(
+                    "slow",
+                    words[11:14],
+                    round(time.monotonic() - start),
+                    hex(pc),
+                    flush=True,
+                )
         finally:
             pc = c.reg_read(rv.UC_RISCV_REG_PC)
             if pc != END:
-                print("stalled at", hex(pc), hex(c.reg_read(rv.UC_RISCV_REG_RA)), flush=True)
+                print(
+                    "stalled at",
+                    hex(pc),
+                    hex(c.reg_read(rv.UC_RISCV_REG_RA)),
+                    flush=True,
+                )
         assert pc == END
         assert c.reg_read(rv.UC_RISCV_REG_SP) == STACK_TOPS[0] - 0x1000
         assert rd(c, MBOX + 0x3C) == flags | 6
@@ -370,18 +403,46 @@ class Live:
                 out = self.msg(words)
             if words[6] >= 327:
                 print("Completed setup sequence", words[6], flush=True)
-            assert out[:2] == words[:2] and out[3:13] == words[3:13] and not any(out[15:])
+            assert (
+                out[:2] == words[:2] and out[3:13] == words[3:13] and not any(out[15:])
+            )
             assert out[2] == 0x3252434E and out[14] == 0, (cmd, out)
 
         for cmd in commands:
             command(cmd)
         assert self.seq() == 25
         rsp = self.msg(
-            [0x3F, 0, 0x3243514E, 2, 80, 3, 1, nonce, nhi, *([0] * 7), self.seq(), boot, high, 0]
+            [
+                0x3F,
+                0,
+                0x3243514E,
+                2,
+                80,
+                3,
+                1,
+                nonce,
+                nhi,
+                *([0] * 7),
+                self.seq(),
+                boot,
+                high,
+                0,
+            ]
         )
         assert rsp[9:16] == [0, 39, 255, 0, 0, 0, 0], rsp
         native = rro.words(c.mem_read(0x3E906220, 48))
-        plan = [0x11223344, 0xDEADBEEF, 0x55667788, 0x9ABCDEF0, boot, high, nonce, nhi, 1, 0]
+        plan = [
+            0x11223344,
+            0xDEADBEEF,
+            0x55667788,
+            0x9ABCDEF0,
+            boot,
+            high,
+            nonce,
+            nhi,
+            1,
+            0,
+        ]
         plan += [word for address in mailbox for word in (address, 256)]
         plan += [
             word
@@ -417,7 +478,9 @@ class Live:
                         out = self.msg(rro.words(req))
                         rro.reply(req, rro.packed(out))
                         assert (
-                            c.mem_read(broker + oracle.layout["owner_offset"], len(journal))
+                            c.mem_read(
+                                broker + oracle.layout["owner_offset"], len(journal)
+                            )
                             == journal
                         )
                         if not i % 32:
@@ -434,15 +497,19 @@ class Live:
             (0xA0, 0x83040000),
             (0xA4, 1024),
             (0xB0, 0x83A80000),
-            (0xB4, 512),
+            (0xB4, 1024 if result["revision"] == "r6" else 512),
             (0x180, 0x83038000),
             (0x190, 0x8303C000),
         ]:
             w32(c, 0x1EC0D000 + offset, value)
         change = dict(zip(wlan.A, tx))
         change[wlan.TXFREE] = event
-        txbuf = watch_readback(c, files, "cold-tx-buffer", "npu_emulation_txbuf_publish", result)
-        txdone = watch_readback(c, files, "cold-txdone", "npu_emulation_desc10_publish", result)
+        txbuf = watch_readback(
+            c, files, "cold-tx-buffer", "npu_emulation_txbuf_publish", result
+        )
+        txdone = watch_readback(
+            c, files, "cold-txdone", "npu_emulation_desc10_publish", result
+        )
         watch = watch_clear(c, raw.image.symbols(files["cold-inode"]), result)
         for item in wlan.expected(True, 2):
             if item["kind"] != "message":
@@ -451,8 +518,13 @@ class Live:
             # must preserve the ticket, journal, sequence and mailbox.
             ticket = C.c_uint32(0)
             serial = self.control.lib.serial()
-            self.control.call("reset_slot", 0, 1, C.byref(ticket), expected=-errno.EAGAIN)
-            assert not ticket.value and self.control.lib.serial() == serial == self.seq() - 1
+            self.control.call(
+                "reset_slot", 0, 1, C.byref(ticket), expected=-errno.EAGAIN
+            )
+            assert (
+                not ticket.value
+                and self.control.lib.serial() == serial == self.seq() - 1
+            )
             assert len(self.control.calls) == result["early_resets_deferred"]
             self.control.compare()
             result["early_resets_deferred"] += 1
@@ -461,7 +533,10 @@ class Live:
         c.hook_del(watch)
         result["txbuf_publications"] = txbuf()
         result["txdone_publications"] = txdone()
-        assert result["txbuf_publications"] == 53260 and result["txdone_publications"] == 25606
+        assert (
+            result["txbuf_publications"] == 53260
+            and result["txdone_publications"] == 25606
+        )
         assert result["icv_stores"] == 1026 and result["bad_icv_readback_rejected"]
         assert self.seq() == 334
         assert len(self.control.calls) == result["early_resets_deferred"] == 38
@@ -479,7 +554,9 @@ def run_until(cpu, context, target):
         cpu.emu_start(pc, END, count=1)
         pc = cpu.reg_read(rv.UC_RISCV_REG_PC)
     cpu.emu_start(pc, target, timeout=5000000)
-    assert cpu.reg_read(rv.UC_RISCV_REG_PC) == target, hex(cpu.reg_read(rv.UC_RISCV_REG_PC))
+    assert cpu.reg_read(rv.UC_RISCV_REG_PC) == target, hex(
+        cpu.reg_read(rv.UC_RISCV_REG_PC)
+    )
     return cpu.context_save()
 
 
@@ -497,7 +574,8 @@ def exercise_gate(live, result):
         "deferred_irq": (ADM + 20, 1),
         "overlap": (0x1EC0D0B0, 0x83040000),
         "mailbox_alias": (0x1EC0D0A0, 0x83000000),
-        "wrong_depth": (0x1EC0D0B4, 1024),
+        "wrong_primary_depth": (0x1EC0D0A4, 512),
+        "wrong_depth": (0x1EC0D0B4, 512 if result["revision"] == "r6" else 1024),
         "stale_boot": (cold + 16, 0),
     }
     for label, (address, value) in controls.items():
@@ -505,7 +583,11 @@ def exercise_gate(live, result):
         assert rd(guest, address) != value
         w32(guest, address, value)
         run_until(guest, live.contexts[0], window)
-        assert not rd(guest, STATE + 4) and not rd(guest, STATE + 8) and rd(guest, ADM) == 1, label
+        assert (
+            not rd(guest, STATE + 4)
+            and not rd(guest, STATE + 8)
+            and rd(guest, ADM) == 1
+        ), label
         assert not rd(guest, 0x3E904708), label
     result["blocked_start"] = list(controls)
 
@@ -528,7 +610,12 @@ def exercise_gate(live, result):
     barrier = rro.words(c.mem_read(STATE, 104))
     assert barrier == [1, 1, 1, 1, 0] + [1] * 16 + [0] * 5
     assert rd(c, ADM) == 0 and rd(c, 0x3E904708) == 1
-    assert rro.words(c.mem_read(0x3E90470C, 16)) == [0x4303C000, 0x43038000, 0x43A80000, 0x43040000]
+    assert rro.words(c.mem_read(0x3E90470C, 16)) == [
+        0x4303C000,
+        0x43038000,
+        0x43A80000,
+        0x43040000,
+    ]
     result.update(
         ready=sum(barrier[13:21]),
         armed=barrier[2],
@@ -545,7 +632,9 @@ def exercise_gate(live, result):
         c.context_restore(live.contexts[i])
         targets = [pc for pc in STARTUPS[i][2:] if pc]
         handles = [
-            c.hook_add(u.UC_HOOK_CODE, lambda cpu, *args: cpu.emu_stop(), begin=pc, end=pc)
+            c.hook_add(
+                u.UC_HOOK_CODE, lambda cpu, *args: cpu.emu_stop(), begin=pc, end=pc
+            )
             for pc in targets
         ]
         c.ctl_flush_tb()
@@ -572,9 +661,13 @@ def exercise_gate(live, result):
     result["closed_epoch"] = rd(c, STATE)
     post = live.fork()
     seq = post.seq()
-    late = rro.probe(live.plan, rro.RESET, seq, [(10, 0), (11, 2), (12, 1156), (13, 3), (14, 0)])
+    late = rro.probe(
+        live.plan, rro.RESET, seq, [(10, 0), (11, 2), (12, 1156), (13, 3), (14, 0)]
+    )
     assert post.msg(rro.words(late))[7] == 5 and post.seq() == seq
-    assert rd(post.c, ADM) == 1 and rd(post.c, STATE) == 2 and rd(post.c, STATE + 8) == 1
+    assert (
+        rd(post.c, ADM) == 1 and rd(post.c, STATE) == 2 and rd(post.c, STATE + 8) == 1
+    )
     post.meter.close()
     result["reset_after_close_refused"] = True
 
@@ -641,7 +734,9 @@ def refuse_invalid_resets(live, result):
             assert peer.msg(valid)[7] == 0
             begin = rro.probe(live.plan, rro.MCU_BEGIN, seq + 1, fields[:3])
             assert peer.msg(rro.words(begin))[7] == 0
-            error = rro.probe(live.plan, rro.MCU_COMPLETE, seq + 2, fields[:3] + [(13, 0xFFFFFFFB)])
+            error = rro.probe(
+                live.plan, rro.MCU_COMPLETE, seq + 2, fields[:3] + [(13, 0xFFFFFFFB)]
+            )
             assert peer.msg(rro.words(error))[7] != 0
         assert rd(c, ADM) == 1 and rd(c, STATE + 16) == 1 and rd(c, live.broker + 4)
         assert rro.words(c.mem_read(STATE + 84, 20)) == [0] * 5
@@ -697,15 +792,29 @@ def receive_cases(code, data):
 
     ref = json.loads((folder / "RX_PUBLICATION.json").read_bytes())["cases"]
     for row in ref:
-        assert trial(code, data, row["group"], row["head"], row["busy"], row["reloaded"]) == row
+        assert (
+            trial(code, data, row["group"], row["head"], row["busy"], row["reloaded"])
+            == row
+        )
     copies = 0
     for group in [0, 1]:
         for head in [37, 511]:
             for early in [False, True]:
-                reply = trial(code, data, group, head, False, False, partial(finish, early=early))
-                assert reply["publication"] == ["extra", "info", "fence", "owner", "fence", "index"]
+                reply = trial(
+                    code, data, group, head, False, False, partial(finish, early=early)
+                )
+                assert reply["publication"] == [
+                    "extra",
+                    "info",
+                    "fence",
+                    "owner",
+                    "fence",
+                    "index",
+                ]
                 copies += 1
-    return dict(selection=len(ref), congested=sum(x["busy"] for x in ref), copies=copies)
+    return dict(
+        selection=len(ref), congested=sum(x["busy"] for x in ref), copies=copies
+    )
 
 
 def main():
@@ -719,7 +828,9 @@ def main():
         p.error("Run with Python assertions enabled")
     if Path.cwd() != ROOT:
         p.error("Run from the project root")
-    spec = json.loads((ROOT / "firmware/tx8.json").read_bytes())
+    lock = json.loads((ROOT / "firmware/source-lock.json").read_bytes())
+    revision = tx8_candidate.selected_revision(lock)
+    spec = tx8_candidate.read_spec(ROOT, revision)
     pair = args.pair.resolve()
     assert digest(args.driver) == spec["driver_sha256"]
     for k in ("code", "data"):
@@ -727,13 +838,23 @@ def main():
     loader = json.loads((args.publication.parent / "result.json").read_bytes())
     for name, pin in loader["publication_output"].items():
         assert digest(args.publication / name) == pin
-    assert loader["passed"] and len(loader["cases"]) == 60 and len(loader["rejected_mutants"]) == 8
-    assert loader["inputs"][str(args.driver.resolve().relative_to(ROOT))] == digest(args.driver)
-    assert loader["publication_output"]["CODE-copied.bin"] == spec["checked_npu_pair"]["code"]
+    assert (
+        loader["passed"]
+        and len(loader["cases"]) == 60
+        and len(loader["rejected_mutants"]) == 8
+    )
+    assert loader["inputs"][str(args.driver.resolve().relative_to(ROOT))] == digest(
+        args.driver
+    )
+    assert (
+        loader["publication_output"]["CODE-copied.bin"]
+        == spec["checked_npu_pair"]["code"]
+    )
     result = dict(
         pair=spec["checked_npu_pair"],
         physical=False,
         driver=digest(args.driver),
+        revision=revision,
         full_radio=False,
         physical_drain=False,
         host_kernel_booted=False,

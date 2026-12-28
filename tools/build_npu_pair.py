@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / 'tests/npu'))
 import npu_image as image
+import tx8_candidate
 import test_bootstrap_v2_composition as composition
 import test_cold_page_native as pages
 import test_rx_stats as stats
@@ -104,13 +105,14 @@ def hook_plan(code, components):
     return sorted(hooks.values(), key=lambda row: row['site'])
 
 
-def build_cold_rings(destination, base, *, tx8=False):
+def build_cold_rings(destination, base, *, tx8=False, revision='r5'):
     path = destination / 'cold-ring-gate.elf'
     lld = shutil.which('ld.lld') or ROOT / '.local/npu-barrier/lld/usr/lib/llvm-21/bin/ld.lld'
     composition.run([shutil.which('clang'), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
                      '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-builtin',
                      '-fno-stack-protector', '-nostdlib', f'--ld-path={lld}', '-I', ROOT / 'firmware/npu',
                      *(['-DW1700K_TX8'] if tx8 else []),
+                     *(['-DW1700K_TX8_R6'] if revision == 'r6' else []),
                      ROOT / 'firmware/npu/cold-ring-gate.c', f'-Wl,--just-symbols={base}', '-Wl,--no-relax',
                      '-Wl,-T,'+str(ROOT / 'tests/npu/cold-ring-gate.ld'), '-o', path])
     return path
@@ -138,10 +140,14 @@ def selected_rx_publish(lock):
     return mode == 'owner-fences-v1'
 
 
-def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publish=None, tx8=False):
+def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publish=None, tx8=False, revision=None):
     lock = json.loads((ROOT / 'firmware/source-lock.json').read_bytes())
     if lock.get('checked_npu_first_start') == 'tx8':
-        tx8 = True
+        selected = tx8_candidate.selected_revision(lock)
+        image.require(revision in (None, selected), 'tx8-revision-mismatch')
+        revision = selected
+    tx8 = tx8 or revision is not None
+    revision = revision or 'r5'
     if cold_ring_gate is None or rx_publish is None:
         if cold_ring_gate is None:
             cold_ring_gate = selected_cold_rings(lock)
@@ -195,7 +201,7 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
                           'cold-rx-event': rx_event_path, 'cold-txdone': desc10_path,
                           'cold-rx-pcie': rx_pcie_path, 'cold-pcie-tail': tail_path, 'cold-inode': inode_path}
     if cold_ring_gate:
-        components['cold-rings'] = build_cold_rings(destination, parts['rro-wire' if tx8 else 'base'], tx8=tx8)
+        components['cold-rings'] = build_cold_rings(destination, parts['rro-wire' if tx8 else 'base'], tx8=tx8, revision=revision)
     if rx_publish:
         components['rx-publish'] = build_rx_publish(destination)
     layout = composition.memory_layout(components, original_code_bytes=len(original_code), negative_controls=False)
@@ -216,7 +222,7 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     manifest['symbol_files'] = {name: str(path.relative_to(ROOT)) for name, path in components.items()}
     manifest['host_files'] = [str(path.relative_to(ROOT)) for path in paths[:2]]
     if tx8:
-        spec = json.loads((ROOT / 'firmware/tx8.json').read_bytes())
+        spec = tx8_candidate.read_spec(ROOT, revision)
         pins = dict(code=image.sha(code), data=image.sha(data))
         image.require(spec['checked_npu_pair'] == pins, 'tx8-pair-pin-mismatch')
         if lock.get('checked_npu_first_start') == 'tx8':
@@ -235,11 +241,12 @@ def main():
     parser.add_argument('--rx-publish', action=argparse.BooleanOptionalAction, default=None,
                         help='qualify an explicit RX ordering profile before selecting its source lock')
     parser.add_argument('--tx8', action='store_true', help='Build the PPE and first-start candidate')
+    parser.add_argument('--revision', choices=tx8_candidate.REVISIONS, help='Select a TX8 revision')
     parser.add_argument('--firmware-directory', type=Path,
                         help='Pinned original MT7996 pair directory inside the workspace')
     args = parser.parse_args()
     path, manifest = build(args.output, firmware_directory=args.firmware_directory,
-                           cold_ring_gate=args.cold_ring_gate, rx_publish=args.rx_publish, tx8=args.tx8)
+                           cold_ring_gate=args.cold_ring_gate, rx_publish=args.rx_publish, tx8=args.tx8, revision=args.revision)
     print(json.dumps(dict(output=str(path), code=manifest['code'], data=manifest['data'], hooks=len(manifest['hooks']),
                           loader_provisioned=False)))
 

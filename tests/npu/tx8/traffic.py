@@ -19,6 +19,8 @@ sys.path[:0] = [
     str(ROOT / "tools"),
 ]
 from return_peer import ReturnPeer
+import peer
+import tx8_candidate
 from peer import Peer
 from npu_image import validate
 
@@ -30,13 +32,17 @@ def descriptor(lane, length):
     struct.pack_into("<H", txp, 34, token)
     todo, spans = length, []
     while todo:
-        n = min(todo, 4095)
+        n = 2048 if todo > 4095 else todo
         struct.pack_into("<I", txp, 40 + len(spans) * 4, dma + length - todo)
         struct.pack_into("<H", txp, 64 + len(spans) * 2, n)
         spans.append(n)
         todo -= n
     txp[39] = len(spans)
-    desc = struct.pack("<IIII", 1 | (76 << 1) | (length << 18), dma, 0, 0) + txp + bytes(116)
+    desc = (
+        struct.pack("<IIII", 1 | (76 << 1) | (length << 18), dma, 0, 0)
+        + txp
+        + bytes(116)
+    )
     row = dict(
         group=lane,
         dma_addr=dma,
@@ -50,12 +56,22 @@ def descriptor(lane, length):
 
 
 def run(pair):
-    pins = json.loads((ROOT / "firmware/tx8.json").read_bytes())["checked_npu_pair"]
+    revision = tx8_candidate.selected_revision(
+        json.loads((ROOT / "firmware/source-lock.json").read_bytes())
+    )
+    pins = tx8_candidate.read_spec(ROOT, revision)["checked_npu_pair"]
+    # A new process owns each revision's archived worker harness. Keep the
+    # radio depths (512/1024) independent of the host-adapter allocation.
+    peer.HOST_DEPTH = (1024, 1024 if revision == "r6" else 512)
     manifest = (pair / "manifest.json").read_bytes()
     validate(
-        (pair / "CODE.bin").read_bytes(), (pair / "DATA.bin").read_bytes(), json.loads(manifest)
+        (pair / "CODE.bin").read_bytes(),
+        (pair / "DATA.bin").read_bytes(),
+        json.loads(manifest),
     )
-    args = dict(pins=(pins["code"], pins["data"]), manifest_pin=sha256(manifest).hexdigest())
+    args = dict(
+        pins=(pins["code"], pins["data"]), manifest_pin=sha256(manifest).hexdigest()
+    )
     send = Peer(pair, **args)
     receive = ReturnPeer(pair, retry=True, **args)
     lengths = [64, 1500, 4095, 4096, 6143, 8191]
@@ -64,7 +80,10 @@ def run(pair):
             desc, row = descriptor(lane, length)
             assert not send.run(desc, row, busy=True)["advanced"]
             transfer = send.run(desc, row)
-            assert transfer["wire_txp_length"] == length and transfer["working_slot_released"]
+            assert (
+                transfer["wire_txp_length"] == length
+                and transfer["working_slot_released"]
+            )
     returns = {}
     for mode in (
         "ready",
@@ -75,13 +94,18 @@ def run(pair):
         "both-busy",
         "stay-busy",
     ):
-        _, result = receive.receive([0, 8191, 8192, 24575], mode=mode, followup=mode == "both-busy")
+        _, result = receive.receive(
+            [0, 8191, 8192, 24575], mode=mode, followup=mode == "both-busy"
+        )
         if mode in ("empty", "no-replacement"):
             assert not result["consumed"]
         elif mode == "stay-busy":
             assert result["host_must_retain"] and result["private_owner_retained"]
         else:
-            assert result["host_ids_forwarded"] == [8192, 24575] and result["packet_returns"] == 1
+            assert (
+                result["host_ids_forwarded"] == [8192, 24575]
+                and result["packet_returns"] == 1
+            )
             assert result["firmware_ids_returned"] == [0, 8191]
         returns[mode] = {
             k: result[k]
@@ -96,6 +120,9 @@ def run(pair):
         }
     return dict(
         pair=pins,
+        revision=revision,
+        host_depth=peer.HOST_DEPTH,
+        radio_depth=peer.WIRE_DEPTH,
         lanes=2,
         lengths=lengths,
         accepted=2 * len(lengths),

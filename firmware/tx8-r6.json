@@ -1,0 +1,19 @@
+{
+  "parent": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "snapshot": "ubi2-20261228-3e2654d3-checked-npu-tx8-r6",
+  "build_directory": ".build/openwrt-ubi2-20261228-3e26-tx8-r6",
+  "version": "r38728-merged-3e2654d3e6-tx8-r6",
+  "recipe_sha256": "ff21ef18512193ade880f84511708bb5ef8680892c55bf58648804b44b08aba1",
+  "config_sha256": "4dd582fa9edad75db1133337dd9389d7957a4ca4bb25f40ab8d34a6cda523e5b",
+  "checked_npu_pair": {
+    "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+    "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+  },
+  "physical": false,
+  "production_selected": false,
+  "provider_patch_sha256": "bfa3e11cb1b40e1b4767cd3b5476d63cef05180f995471725fa0383a17078414",
+  "driver_sha256": "a1edd678f29430206dcbb7a57d498b41bd88da24a2a73ed70cb890e67f435b0e",
+  "header_sha256": "1519f3555d56931c733d2d092c01dfce3fbaf3c82eb486ededaf0c39d44006ab",
+  "mt76_recipe_sha256": "bbf05491e9269649641f7a4d4befd74f74b0efc0f481b7cba7aa903d25fecd42",
+  "radio_patch_sha256": "132921ce92e13a6bad99c4b0bbc7bf55547215c9e76d8169304807229f95153e"
+}

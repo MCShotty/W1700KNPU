@@ -11,9 +11,32 @@ RECIPE = 'package/firmware/linux-firmware/airoha.mk'
 PROVIDER = '9999-w1700k-zzz-live-rro.patch'
 
 
-def candidate(root):
+RADIO = '911-w1700k-tx8-r6-triband.patch'
+MT76 = 'package/kernel/mt76/Makefile'
+REVISIONS = ('r5', 'r6')
+
+
+def read_spec(root, revision):
+    if revision not in REVISIONS:
+        raise ValueError('Unknown TX8 revision')
+    name = 'tx8.json' if revision == 'r5' else 'tx8-r6.json'
+    spec = json.loads((root / 'firmware' / name).read_bytes())
+    if not all(spec[k].endswith('-tx8-' + revision) for k in ('version', 'snapshot', 'build_directory')):
+        raise ValueError('Inconsistent TX8 revision')
+    return spec
+
+
+def selected_revision(lock):
+    rev = lock.get('tx8_revision', 'r5')
+    if rev not in REVISIONS or (lock.get('checked_npu_first_start') == 'tx8' and
+                                not lock['snapshot'].endswith('-tx8-' + rev)):
+        raise ValueError('TX8 revision differs from lock')
+    return rev
+
+
+def candidate(root, revision='r5'):
     lock = (root / 'firmware/source-lock.json').read_bytes()
-    spec = json.loads((root / 'firmware/tx8.json').read_bytes())
+    spec = read_spec(root, revision)
     if (spec['parent'] != sha256(lock).hexdigest() or
             spec['production_selected'] is not False or spec['physical'] is not False):
         raise ValueError('Expected the pinned TX7 parent and an offline TX8 candidate')
@@ -27,21 +50,34 @@ def substitute(path, old, new):
     path.write_text(text.replace(old, new))
 
 
-def select(root):
-    spec = candidate(root)
+def select(root, revision='r5'):
+    spec = candidate(root, revision)
     directory = root / 'firmware'
     pin = directory / 'source-lock.json'
     lock = json.loads(pin.read_bytes())
     patch = (directory / 'tx8' / PROVIDER).read_bytes()
     if sha256(patch).hexdigest() != spec['provider_patch_sha256']:
         raise ValueError('TX8 provider patch differs from the candidate lock')
+    if revision == 'r6':
+        radio = (directory / 'tx8' / RADIO).read_bytes()
+        if sha256(radio).hexdigest() != spec['radio_patch_sha256']:
+            raise ValueError('TX8 radio patch differs from the candidate lock')
+        relative = 'package/kernel/mt76/patches/' + RADIO
+        output = directory / 'overlay/openwrt' / relative
+        output.parent.mkdir(parents=True, exist_ok=True)
+        with output.open('xb') as f:
+            f.write(radio)
+        lock['openwrt']['changed_files'].append(dict(path=relative, mode='0o644',
+                                               sha256=spec['radio_patch_sha256']))
+        substitute(directory / 'patches/openwrt.patch', '+PKG_RELEASE:=7\n', '+PKG_RELEASE:=8\n')
+        lock['tx8_revision'] = revision
     version = directory / 'overlay/openwrt/version'
     cfg = directory / 'build.config'
     substitute(cfg, version.read_text().strip(), spec['version'])
     if sha256(cfg.read_bytes()).hexdigest() != spec['config_sha256']:
         raise ValueError('Unexpected TX8 config')
     version.write_text(spec['version'] + '\n')
-    substitute(directory / 'patches/openwrt.patch', '$(PKG_RELEASE)-r3', '$(PKG_RELEASE)-r5')
+    substitute(directory / 'patches/openwrt.patch', '$(PKG_RELEASE)-r3', '$(PKG_RELEASE)-' + revision)
     relative = 'target/linux/airoha/patches-6.18/' + PROVIDER
     output = directory / 'overlay/openwrt' / relative
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -52,6 +88,8 @@ def select(root):
     changed = {row['path']: row for row in lock['openwrt']['changed_files']}
     changed['version']['sha256'] = sha256(version.read_bytes()).hexdigest()
     changed[RECIPE]['sha256'] = spec['recipe_sha256']
+    if revision == 'r6':
+        changed[MT76]['sha256'] = spec['mt76_recipe_sha256']
     for key in ('snapshot', 'build_directory', 'checked_npu_pair'):
         lock[key] = spec[key]
     lock.update(checked_npu_first_start='tx8', parent_source_lock=spec['parent'],
@@ -62,7 +100,9 @@ def select(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--destination', type=Path, default=ROOT / '.build/tx8-candidate')
-    out = parser.parse_args().destination.resolve()
+    parser.add_argument('--revision', choices=REVISIONS, default='r5')
+    args = parser.parse_args()
+    out = args.destination.resolve()
     if not out.is_relative_to(ROOT / '.build') or out == ROOT / '.build':
         parser.error('Use a fresh subdirectory under .build')
     rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
@@ -75,7 +115,7 @@ def main():
         subprocess.run(['tar', '-x', '-C', out], stdin=archive.stdout, check=True)
         if archive.wait():
             raise RuntimeError('Incomplete source export')
-    select(out)
+    select(out, args.revision)
     print(f'TX8 candidate exported from {rev} to {out}')
 
 
