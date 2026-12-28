@@ -41,8 +41,54 @@ struct rx_packet {u8 *data; size_t len;};
 #define skb_pull(skb,n) do { (skb)->data += (n); (skb)->len -= (n); } while (0)
 #define le16_to_cpu(x) (x)
 #define le32_to_cpu(x) (x)
+/* Model clear-on-read MIB words. Key by register name and PHY, without
+ * inventing a mapping of aggregates onto ACs. */
+static unsigned mib_reads[3][5];
+static u32 read_mib(const char *name, unsigned band)
+{
+    static const char *reg[]={"MT_MIB_TSCR3(band_idx)", "MT_MIB_TSCR4(band_idx)",
+        "MT_MIB_RSCR31(band_idx)", "MT_MIB_RSCR28(band_idx)", "MT_MIB_RSCR1(band_idx)"};
+    static const u32 value[]={3000000000U,2700000000U,100,UINT32_MAX,3};
+    for(unsigned i=0;i<ARRAY_SIZE(reg);i++)
+        if(!strcmp(name,reg[i])) {
+            mib_reads[band][i]++;
+            return value[i] - (i==3 ? band : 0);
+        }
+    return 0;
+}
+struct seq_file {struct mt7996_dev *private; char text[256];};
+#define seq_printf(f,...) snprintf((f)->text+strlen((f)->text),sizeof((f)->text)-strlen((f)->text),__VA_ARGS__)
+#define mutex_lock(m) ((void)0)
+#define mutex_unlock(m) ((void)0)
+#define FIELD_GET(m,x) (x)
+#define mt76_rr(dev,reg) read_mib(#reg,band_idx)
+#define mul_u64_u64_div_u64(a,b,d) ((u64)((__uint128_t)(a)*(b)/(d)))
 #include "counters.inc"
 #undef sk_buff
+
+static void check_mib(struct mt7996_phy *phy)
+{
+    struct mt7996_dev *dev=phy->dev;
+    struct seq_file f={.private=dev};
+    u32 per;
+    assert(!mt7996_tx8_per(0,0,&per) && !mt7996_tx8_per(9,10,&per));
+    assert(mt7996_tx8_per(100000000,99000000,&per) && per==1);
+    for(unsigned i=0;i<3;i++){
+        struct mt7996_tx8_counters *c=&dev->tx8_hw[i];
+        mt7996_mac_update_stats(&phy[i]);
+        mt7996_mac_update_stats(&phy[i]);
+        assert(c->tx_attempts==6000000000ULL && c->tx_success==5400000000ULL);
+        assert(mt7996_tx8_per(c->tx_attempts,c->tx_success,&per) && per==10);
+        assert(c->fcs_errors==6 && c->rx_mpdu==200 && c->rx_ampdu_bytes==2ULL*(UINT32_MAX-i));
+        assert(phy[i].mib.rx_ampdu_bytes_cnt==(u32)c->rx_ampdu_bytes && !c->pending_air);
+    }
+    assert(!mt7996_band_bytes_show(&f,NULL));
+    assert(!strcmp(f.text,"Phy band 0\nrx_ampdu_bytes: 8589934590\n"
+                          "Phy band 1\nrx_ampdu_bytes: 8589934588\n"
+                          "Phy band 2\nrx_ampdu_bytes: 8589934586\n"));
+    for(unsigned i=0;i<3;i++)
+        for(unsigned j=0;j<5;j++) assert(mib_reads[i][j]==2);
+}
 
 static void sample(struct mt7996_phy *p,unsigned n,unsigned expected);
 static void check_packet(unsigned bss,unsigned be);

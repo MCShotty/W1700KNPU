@@ -12,7 +12,7 @@ typedef uint8_t u8;
 typedef uint16_t u16, __le16;
 typedef uint32_t u32, __le32;
 typedef int64_t atomic64_t, s64;
-typedef uint64_t u64;
+typedef unsigned long long u64;
 #define DECLARE_FLEX_ARRAY(type,name) struct { struct {} __pad_##name; type name[]; }
 #define atomic64_xchg atomic_xchg
 #define atomic64_inc atomic_inc
@@ -61,8 +61,9 @@ struct ieee80211_hw {};
 struct mt76_queue { unsigned id; };
 struct channel { u32 center_freq; };
 struct mt76_phy { struct { struct channel *chan; u8 width; } chandef;
+    u32 aggr_stats[16];
     struct mt76_queue *q_tx[5]; u8 band_idx; bool offchannel; unsigned state; };
-struct mt7996_phy { struct mt76_phy *mt76; struct mt7996_dev *dev; };
+struct mt7996_phy { struct mt76_phy *mt76; struct mt7996_dev *dev; struct mt76_mib_stats mib; };
 struct mt76_dev { bool tx8_dual,closed; struct mt76_phy *phys[3]; struct { bool wed; } mmio; };
 struct mt7996_dev {
     struct mt76_dev mt76;
@@ -223,12 +224,13 @@ int main(void)
     assert(!mt7996_mcu_set_tx(&dev,&vif,&info[1]));
     sample(p,250,1); check_packet(15,0);
     sample(p,0,1); check_packet(15,31);
+    check_mib(phy);
     check_counters(phy);
     info[1].enable_beacon=false;
     assert(!mt7996_mcu_set_tx(&dev,&vif,&info[1]) && !links[1].tx8_valid);
     sample(p,250,0);
     check_aliases(&dev);
-    printf("{\"guard_updates\":%u,\"injected_errors\":%u,\"cleanup_before\":6,\"cleanup_after\":2,\"airtime_rows\":%lld,\"bad_events\":%lld,\"no_station\":%lld}\n",
+    printf("{\"guard_updates\":%u,\"injected_errors\":%u,\"cleanup_before\":6,\"cleanup_after\":2,\"mib_bands\":3,\"wide_per\":true,\"airtime_rows\":%lld,\"bad_events\":%lld,\"no_station\":%lld}\n",
            w->updates,w->errors,(long long)dev.tx8_hw[1].airtime_rows,
            (long long)dev.tx8_bad_event,(long long)dev.tx8_no_station);
     return 0;

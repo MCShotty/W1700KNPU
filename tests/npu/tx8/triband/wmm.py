@@ -26,6 +26,8 @@ def verify(tree, folder):
         declaration((driver / "mcu.h").read_text(), "struct", k)
         for k in ("mt7996_mcu_rxd", "all_sta_trx_rate", "mt7996_mcu_all_sta_info_event")
     )
+    types.append(declaration((tree / "mt76.h").read_text(), "struct", "mt76_mib_stats"))
+    debug = (driver / "debugfs.c").read_text()
     tags = (tree / "mt76_connac_mcu.h").read_text()
     pos = tags.index("UNI_ALL_STA_TXRX_RATE,")
     types.append(tags[tags.rindex("enum {", 0, pos) : tags.index("};", pos) + 2])
@@ -39,6 +41,9 @@ def verify(tree, folder):
             )
         ],
         function(mcu, "mt7996_mcu_rx_all_sta_info_event"),
+        function(mac, "mt7996_mac_update_stats"),
+        function(debug, "mt7996_tx8_per"),
+        function(debug, "mt7996_band_bytes_show"),
         function(mac, "mt7996_tx8_poll_owner"),
         function(mac, "mt7996_tx8_poll_counters"),
     ]

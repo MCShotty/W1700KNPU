@@ -2,7 +2,7 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
 
 --- a/mt7996/mt7996.h
 +++ b/mt7996/mt7996.h
-@@ -343,7 +343,17 @@
+@@ -343,7 +343,19 @@
  	struct ieee80211_tx_queue_params ac[IEEE80211_NUM_ACS];
  };
  
@@ -12,6 +12,8 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
 +	atomic64_t tx_msdu, rx_msdu;
 +	atomic64_t airtime_rows, byte_rows, msdu_rows;
 +	atomic64_t pending_air;
++	/* Already drained by mt7996_mac_update_stats under mt76.mutex. */
++	u64 tx_attempts, tx_success, rx_mpdu, rx_ampdu_bytes, fcs_errors;
 +};
 +
  struct mt7996_tx8_wmm {
@@ -20,7 +22,7 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
  	atomic_t other;
  	u32 ticks, sample, updates, errors;
  	bool limited, retry;
-@@ -615,6 +625,8 @@
+@@ -615,6 +627,8 @@
  
  	bool npu_bypass_5g;
  	struct mt7996_tx8_wmm tx8_wmm[MT7996_MAX_RADIOS];
@@ -29,7 +31,7 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
  
  	bool ibf;
  	u8 fw_debug_wm;
-@@ -811,6 +823,8 @@
+@@ -811,6 +825,8 @@
  extern bool npu_bypass_5g_with_6g;
  extern bool tx8_shared_ppe;
  extern bool tx8_wmm_guard;
@@ -79,7 +81,52 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
  		s->limited = false;
 --- a/mt7996/mac.c
 +++ b/mt7996/mac.c
-@@ -3124,6 +3124,45 @@
+@@ -2903,17 +2903,22 @@
+ 	struct mt76_mib_stats *mib = &phy->mib;
+ 	struct mt7996_dev *dev = phy->dev;
+ 	u8 band_idx = phy->mt76->band_idx;
++	struct mt7996_tx8_counters *c = dev->mt76.tx8_dual ? &dev->tx8_hw[band_idx] : NULL;
+ 	u32 cnt;
+ 	int i;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_RSCR1(band_idx));
+ 	mib->fcs_err_cnt += cnt;
++	if (c)
++		c->fcs_errors += cnt;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_RSCR33(band_idx));
+ 	mib->rx_fifo_full_cnt += cnt;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_RSCR31(band_idx));
+ 	mib->rx_mpdu_cnt += cnt;
++	if (c)
++		c->rx_mpdu += cnt;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_SDR6(band_idx));
+ 	mib->channel_idle_cnt += FIELD_GET(MT_MIB_SDR6_CHANNEL_IDL_CNT_MASK, cnt);
+@@ -2935,15 +2940,21 @@
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_TSCR3(band_idx));
+ 	mib->tx_mpdu_attempts_cnt += cnt;
++	if (c)
++		c->tx_attempts += cnt;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_TSCR4(band_idx));
+ 	mib->tx_mpdu_success_cnt += cnt;
++	if (c)
++		c->tx_success += cnt;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_RSCR27(band_idx));
+ 	mib->rx_ampdu_cnt += cnt;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_RSCR28(band_idx));
+ 	mib->rx_ampdu_bytes_cnt += cnt;
++	if (c)
++		c->rx_ampdu_bytes += cnt;
+ 
+ 	cnt = mt76_rr(dev, MT_MIB_RSCR29(band_idx));
+ 	mib->rx_ampdu_valid_subframe_cnt += cnt;
+@@ -3124,6 +3135,45 @@
  	}
  }
  
@@ -125,7 +172,7 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
  void mt7996_mac_work(struct work_struct *work)
  {
  	struct mt7996_phy *phy;
-@@ -3143,12 +3182,8 @@
+@@ -3143,12 +3193,8 @@
  		mt7996_mac_update_stats(phy);
  
  		mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_RATE);
@@ -357,7 +404,75 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
  	    test_bit(MT76_RESET, &mphy->state) || mt76_npu_io_admit(&dev->mt76))
 --- a/mt7996/debugfs.c
 +++ b/mt7996/debugfs.c
-@@ -1079,9 +1079,16 @@
+@@ -542,11 +542,20 @@
+ 	seq_puts(s, "\n");
+ }
+ 
++static bool mt7996_tx8_per(u64 attempts, u64 success, u32 *per)
++{
++	if (!attempts || success > attempts)
++		return false;
++	*per = 100 - mul_u64_u64_div_u64(success, 100, attempts);
++	return true;
++}
++
+ static void
+ mt7996_tx_stats_show_phy(struct seq_file *file, struct mt7996_phy *phy)
+ {
+ 	struct mt76_mib_stats *mib = &phy->mib;
+-	u32 attempts, success, per;
++	u64 attempts, success;
++	u32 per;
+ 	int i;
+ 
+ 	mt7996_mac_update_stats(phy);
+@@ -554,10 +563,18 @@
+ 
+ 	attempts = mib->tx_mpdu_attempts_cnt;
+ 	success = mib->tx_mpdu_success_cnt;
+-	per = attempts ? 100 - success * 100 / attempts : 100;
+-	seq_printf(file, "Tx attempts: %8u (MPDUs)\n", attempts);
+-	seq_printf(file, "Tx success: %8u (MPDUs)\n", success);
+-	seq_printf(file, "Tx PER: %u%%\n", per);
++	if (phy->dev->mt76.tx8_dual) {
++		struct mt7996_tx8_counters *c = &phy->dev->tx8_hw[phy->mt76->band_idx];
++
++		attempts = c->tx_attempts;
++		success = c->tx_success;
++	}
++	seq_printf(file, "Tx attempts: %8llu (MPDUs)\n", attempts);
++	seq_printf(file, "Tx success: %8llu (MPDUs)\n", success);
++	if (mt7996_tx8_per(attempts, success, &per))
++		seq_printf(file, "Tx PER: %u%%\n", per);
++	else
++		seq_puts(file, "Tx PER: n/a\n");
+ 
+ 	mt7996_txbf_stat_read_phy(phy, file);
+ 
+@@ -596,6 +613,22 @@
+ }
+ 
+ DEFINE_SHOW_ATTRIBUTE(mt7996_tx_stats);
++
++/* FlowSense RX input. Read the existing software accumulation only. */
++static int mt7996_band_bytes_show(struct seq_file *file, void *data)
++{
++	struct mt7996_dev *dev = file->private;
++	int i;
++
++	mutex_lock(&dev->mt76.mutex);
++	for (i = 0; i < MT7996_MAX_RADIOS; i++)
++		if (dev->mt76.phys[i])
++			seq_printf(file, "Phy band %d\nrx_ampdu_bytes: %llu\n",
++				   i, dev->tx8_hw[i].rx_ampdu_bytes);
++	mutex_unlock(&dev->mt76.mutex);
++	return 0;
++}
++DEFINE_SHOW_ATTRIBUTE(mt7996_band_bytes);
+ 
+ enum {
+ 	MT_QUEUE_PORT_HIF,
+@@ -1079,9 +1112,16 @@
  			   atomic64_read(&mdev->tx8_unavailable),
  			   atomic64_read(&mdev->tx8_bypass));
  		seq_printf(file, "tx8_wmm_guard: %u\n", tx8_wmm_guard);
@@ -374,10 +489,12 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
  			struct mt76_phy *phy = mdev->phys[i];
  			struct mt76_queue *q = phy ? phy->q_tx[0] : NULL;
  
-@@ -1097,6 +1104,15 @@
+@@ -1097,6 +1137,17 @@
  				   atomic64_read(&mdev->tx8_band[i].txfree));
  			seq_printf(file, "tx8_wmm%d: other=%u limit=%u retry=%u updates=%u errors=%u\n",
  				   i, s->sample, s->limited, s->retry, s->updates, s->errors);
++			seq_printf(file, "tx8_mib%d: tx_attempts=%llu tx_success=%llu rx_mpdu=%llu rx_ampdu_bytes=%llu fcs_errors=%llu\n",
++				   i, c->tx_attempts, c->tx_success, c->rx_mpdu, c->rx_ampdu_bytes, c->fcs_errors);
 +			seq_printf(file, "tx8_air%d: sample_us=%u trigger=%u rows=%lld adm_rows=%lld msdu_rows=%lld tx_msdu=%lld rx_msdu=%lld\n",
 +				   i, s->sample_us, s->air_limit,
 +				   atomic64_read(&c->airtime_rows), atomic64_read(&c->byte_rows),
@@ -390,3 +507,12 @@ Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queu
  		}
  		mutex_unlock(&mdev->mutex);
  	}
+@@ -1119,6 +1170,8 @@
+ 	debugfs_create_file("xmit-queues", 0400, dir, dev,
+ 			    &mt7996_xmit_queues_fops);
+ 	debugfs_create_file("tx_stats", 0400, dir, dev, &mt7996_tx_stats_fops);
++	if (dev->mt76.tx8_dual)
++		debugfs_create_file("band_bytes", 0400, dir, dev, &mt7996_band_bytes_fops);
+ 	debugfs_create_file("sys_recovery", 0600, dir, dev,
+ 			    &mt7996_sys_recovery_ops);
+ 	debugfs_create_file("fw_debug_wm", 0600, dir, dev, &fops_fw_debug_wm);
