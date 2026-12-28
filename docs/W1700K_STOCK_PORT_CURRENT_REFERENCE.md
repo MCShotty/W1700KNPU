@@ -1,5 +1,9 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-28 - TX8 offline activation and hardware NAT
+
+[TX8](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) runs through the 339-exchange model, admission opening, all eight worker acknowledgments, native start, epoch 2 CLOSE and isolated traffic controls. Reproduce with `python3 tests/npu/tx8/replay.py`. Export the isolated development tree with `python3 tools/tx8_candidate.py`. Its pair begins `febf10f1` / `7b42e8d1`, package revision r4. Default TX7 lock `fcc181b2` stays unchanged. Next work covers real mailbox timing, active-session behavior, image qualification, IRQ and DMA lifecycle, and physical clients.
+
 ## 2026-12-07 - Complete Offline NPU RE Closure: W31 12/12 Qualified, Full 424-Function RE Atlas, W32 Bootstrap Setters, W33 `mt76` Endpoint Lifecycle, and W34 Runtime RX ID Pops
 
 Completed all remaining offline-achievable NPU reverse-engineering milestones on `codex/w31-npu-resource-wait-draft` without modifying shipping TX7 (`fcc181b2`) or claiming physical silicon/board acceptance (`production_selected: false`, `physical: false`):

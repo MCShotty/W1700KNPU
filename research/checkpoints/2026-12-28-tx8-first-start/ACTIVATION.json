@@ -1,0 +1,170 @@
+{
+  "pair": {
+    "code": "febf10f11c2f49eab2e86f79037cc124e3349764e960bd37e39b7f0397aef34c",
+    "data": "7b42e8d1b73b3ade3447df31174b5571df293427140a645d12c9226100c7a493"
+  },
+  "physical": false,
+  "driver": "e3b8356f852e232a3384d043a0ddca41c66631431a15a0770beff0561a6d5211",
+  "full_radio": false,
+  "physical_drain": false,
+  "host_kernel_booted": false,
+  "limits": "Modeled MMIO, serialized RV32 harts, host C and AArch64 control clients, modeled hardware setup inputs. No measured throughput.",
+  "before_discovery": {
+    "linux_init": {
+      "command": "PPE_HW_NAT_INIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "linux_deinit": {
+      "command": "PPE_DEINIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "register_writes": 101,
+    "refusals": 13
+  },
+  "parked": {
+    "linux_init": {
+      "command": "PPE_HW_NAT_INIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "linux_deinit": {
+      "command": "PPE_DEINIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "register_writes": 101,
+    "refusals": 13
+  },
+  "icv_stores": 1026,
+  "bad_icv_readback_rejected": true,
+  "inode_table_scans": [
+    176,
+    179
+  ],
+  "tail_table_scans": 527,
+  "model_exchanges": 339,
+  "rro_journal_compares": 270,
+  "blocked_start": [
+    "missing_inode",
+    "invalid_rro",
+    "lost_worker",
+    "deferred_irq",
+    "overlap",
+    "mailbox_alias",
+    "wrong_depth",
+    "stale_boot"
+  ],
+  "ready": 8,
+  "armed": 1,
+  "released": 1,
+  "admission_closed": 0,
+  "start": 1,
+  "drains": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "worker_continuations": [
+    "0x8400ce20",
+    "0x8400ec82",
+    "0x8400e444",
+    "0x8400d0ee",
+    "0x8400cb42",
+    "0x8400cd42",
+    "0x84001472"
+  ],
+  "closed_epoch": 2,
+  "isolated_rx": {
+    "selection": 32,
+    "congested": 16,
+    "copies": 8
+  }
+}

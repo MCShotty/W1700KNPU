@@ -1,5 +1,7 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
+**December 28 update.** The [TX8 development image](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) adds function 5 SET handling and one-time initial packet admission after INODE completion. It retains TX7's hook count and loader ABI. The addresses and payload hashes below describe the TX7 baseline. Use the TX8 manifest for its linked symbol addresses.
+
 **Reconciled:** 2026-12-07  
 **Canonical Workspace:** `/home/captain/W1700KNPU` (`Ubuntu` WSL2 on `D:\WSL\Ubuntu`)  
 **Shipping Lock:** `r38728-merged-3e2654d3e6-tx7` (lock `fcc181b2`, Linux `6.18.64`, `mt76` `r7`, profile `mt7996-native-cold-v3`)  

@@ -1,0 +1,66 @@
+{
+  "tested_commit": "5433465bd85c7309bd72ca6079d59103627fc029",
+  "parent_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "candidate_lock": "2631a137ee21e44d84e160c94def3f2902d5444448dea86906b56d7c6e7af7ae",
+  "candidate": {
+    "code": "febf10f11c2f49eab2e86f79037cc124e3349764e960bd37e39b7f0397aef34c",
+    "data": "7b42e8d1b73b3ade3447df31174b5571df293427140a645d12c9226100c7a493"
+  },
+  "tx7_payloads_unchanged": true,
+  "prepared_source_files": 121,
+  "revisions_checked": [
+    "r38728-merged-3e2654d3e6-tx7",
+    "r38728-merged-3e2654d3e6-tx8"
+  ],
+  "staging_matched": true,
+  "firmware_package": "20261124_p4-r4",
+  "loader": {
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "cases": 60,
+    "rejected_mutants": 8,
+    "publication": {
+      "CODE-copied.bin": "febf10f11c2f49eab2e86f79037cc124e3349764e960bd37e39b7f0397aef34c",
+      "DATA-published.bin": "9016526785bfe7bc45a8a2d36d8e6956b3bc88d801b92cf05e1ca356a8d590b5"
+    }
+  },
+  "pair_tests": 25,
+  "repeat_pair": true,
+  "toolchain": {
+    "clang": "21.1.8",
+    "lld": "21.1.8",
+    "unicorn": "2.1.4",
+    "capstone": "5.0.9",
+    "pyelftools": "0.33"
+  },
+  "general_discovery": {
+    "total": 714,
+    "passed": 710,
+    "skips": [
+      "test_selected_provider_probe_and_allocation_failures (test_npu_hw_start.EndpointTests.test_selected_provider_probe_and_allocation_failures)",
+      "test_original_checked_provider_stop_routing (test_npu_pcie_tail_evidence.TailEvidenceTests.test_original_checked_provider_stop_routing)",
+      "test_selected_idr_allocation_and_neighbor (test_npu_pcie_tail_evidence.TailEvidenceTests.test_selected_idr_allocation_and_neighbor)",
+      "test_selected_arm_callees_reproduce_both_receipts (test_tx6p3_rro_credits.CheckedRroCredits.test_selected_arm_callees_reproduce_both_receipts)"
+    ],
+    "failed": 0
+  },
+  "first_inode_sweeps": {
+    "before": 24752,
+    "after": 176,
+    "words_per_sweep": 20998,
+    "scope": "Comparison of the boot validation workload. No elapsed-time inference."
+  },
+  "active_mt76_patches": 17,
+  "additional_patches_checked_for_application_only": [
+    908,
+    909,
+    910
+  ],
+  "image_built": false,
+  "physical": false,
+  "hardware_throughput": null,
+  "production_selected": false
+}

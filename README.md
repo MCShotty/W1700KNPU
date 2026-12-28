@@ -2,11 +2,23 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
-> **Current Reality (2026-12-07):** The shipping **TX7** checked firmware pair and Linux `6.18.64` / `mt76` `r7` driver stack plus experimental RV32 source reconstructions through **W34**, the full 424-function / 237-MMIO RV32 RE Atlas, and the **W33** `mt76` endpoint lifecycle trace are merged on `main` and verified offline across **708** automated tests. **Full clean-room RV32 replacement and physical hardware parity are not complete:** `31 / 424` named stock functions (**7.9%** of `107,242 B` `.text`) are reconstructed in C (`393 / 424` = **92.1%** plus 53 gaps, `.rodata`/`.data`, and the separate Ethernet-only `en7581_npu_rv32.bin` remain proprietary vendor code — tracked as `Wave 0` → `Wave 5` in [docs/REMAINING_WORK.md](docs/REMAINING_WORK.md)); no December full FIT image has been sealed or board-flashed yet (the last board-tested image is September's `Daybreak21-R1` on `r36536`), and physical DMA/TXFREE retirement, electrical RX-to-GIC IRQ assertion, device-origin radio `READY`, and real-client Wi-Fi traffic remain open silicon/board gates.
+## TX8 development candidate · December 28, 2026
+
+**Use TX8 to test the hardware NAT and Wi-Fi startup fixes.** The default build remains pinned to TX7. TX8 returned Linux success for PPE initialization and shutdown, completed 339 modeled setup exchanges, and brought all eight NPU cores through startup in RV32 emulation. A complete candidate FIT and physical performance measurements are still outstanding.
+
+```sh
+# Rebuild twice, run the loader and repeat the offline activation and packet tests
+python3 tests/npu/tx8/replay.py
+
+# Export the isolated TX8 source tree for OpenWrt preparation
+python3 tools/tx8_candidate.py
+```
+
+See the [TX8 results, prerequisites and remaining hardware checks](research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) and [candidate pins](firmware/tx8.json). The branch reconciliation restored the W35 evidence digest. The [908–910 eMLSR patch series](firmware/r38877-mlo-npu/mt76-patches) stays experimental and outside the selected driver build. Earlier Daybreak21-R1 hardware results used WLAN NPU support compiled out.
 
 ---
 
-## Current Status Snapshot
+## TX7 baseline and reconstruction history
 
 | Track | Current Pin / Artifact | Verified Scope | Open Gates |
 | --- | --- | --- | --- |
@@ -36,9 +48,9 @@ Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + 
 ## Repository Layout
 
 - `firmware/`: pinned [source-lock.json](firmware/source-lock.json), cumulative [openwrt.patch](firmware/patches/openwrt.patch) & [luci.patch](firmware/patches/luci.patch), tracked OpenWrt overlays (8 Airoha kernel patches, 8 `mt76` patches, W1700K DTS, MLO/LuCI packages), RV32/provider C & assembly under `firmware/npu/`, and `build.config`.
-- `tests/`: 708 automated host, sanitizer, ELF/source-replay, Unicorn RV32/ARM64 emulation, and Wi-Fi/MLO tests.
+- `tests/`: Automated host, sanitizer, ELF/source-replay, Unicorn RV32/ARM64 emulation, and Wi-Fi/MLO tests.
 - `tools/`: build preparation, checked firmware assembly (`build_npu_pair.py`, `npu_image.py`), FIT verification (`verify_merged_image.py`, `inspect_w1700k_snapshot.py`, `seal_npu_image.py`), and multi-part artifact restoration (`restore_artifact.py`).
-- `research/`: 243 dated checkpoint directories (`research/checkpoints/2026-09-05-*` .. `2026-12-07-*`), stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
+- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-first-start`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
 - `releases/`: immutable `Daybreak21-R1` and `V6.87-rollback` release bundles with checksums and verification receipts.
 - `.build/`, `.local/` *(gitignored)*: active local OpenWrt tree (`.build/merged-openwrt`), shared download cache (`.build/openwrt/dl`), reconciled RE/REA runtime (`.local/npu-build-scratch/native-c2/host-tools/`), signing-key archive (`.local/signing-key-archive/`), historical `.itb` archives (`.local/npu-qualified-images/`), and downloaded official snapshots (`.local/openwrt-snapshots/latest`).
 
@@ -51,7 +63,7 @@ Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + 
 - **Python Emulation Dependencies:** Unicorn, Capstone, and `pyelftools` are provided in `.local/npu-reset/python-lib`.
 
 ```sh
-# 1. Run the full repository test suite (708 tests)
+# 1. Run the repository discovery suite
 PYTHONPATH=.local/npu-reset/python-lib python3 -m unittest discover -s tests
 
 # 2. Rebuild the 26-object RV32 archive and verify the shipping TX7 checked pair

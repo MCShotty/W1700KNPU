@@ -1,5 +1,7 @@
 # W1700K NPU Firmware & Provider Components (`firmware/npu/`)
 
+**December 28 update.** See the [TX8 development candidate](../../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) for the checked PPE command receiver, fresh-boot ring activation, ICV clear validation and replay. Only the TX8 build defines `W1700K_TX8`. The default remains the byte-identical TX7 baseline documented below.
+
 **Reconciled:** 2026-12-07  
 **Shipping Lock:** `r38728-merged-3e2654d3e6-tx7` (`fcc181b2`, profile `mt7996-native-cold-v3`, loader ABI `2`)  
 **Master RE Architecture & Address Map:** [docs/NPU_REVERSE_ENGINEERING_MAP.md](../../docs/NPU_REVERSE_ENGINEERING_MAP.md)

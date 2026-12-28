@@ -1,5 +1,9 @@
 # Remaining W1700K Work
 
+## December 28, 2026 · TX8 development status
+
+The [TX8 replay](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) now reaches the first native run state and accepts the board's hardware NAT setup and shutdown commands. The TX7 default remains intact. Before promotion, qualify the 500 ms mailbox deadline, live reorder-session changes, complete image and hardware gates below. W35's restored digest reconciles its four evidence files. The 908–910 Wi-Fi patches are staged separately. The following December 7 reconstruction plan is historical where superseded by later checkpoints.
+
 **Reconciled:** 2026-12-07  
 **Shipping Lock:** `r38728-merged-3e2654d3e6-tx7` (`fcc181b2`, Linux `6.18.64`, `mt76` `r7`, checked TX7 pair `3b28d3f2…`/`0d34c8c8…`)  
 **Main Branch Status:** `main` includes shipping TX7 (`fcc181b2`) + verified offline experimental milestones **W12–W34** + **Full RV32 RE Atlas** (`708/708` tests OK)  

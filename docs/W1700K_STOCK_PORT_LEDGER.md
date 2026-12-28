@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - TX8 first start, evidence repair and branch reconciliation
+
+- Fast-forwarded the four outstanding commits through `e036292`. The recovered W35 PAIR digest matches all four linked records. Patches 908–910 applied without fuzz after the locked mt76 series in a scratch tree. They remain experimental. All five branch tips were ancestors of published main before deletion.
+- `3b71e65` qualifies integrated version labels against the source-lock snapshot. [TX8 replay and results](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) cover the PPE exchange, first run, clear-loop validation, backpressure and worker stop request. Fresh source exports and firmware staging passed. No complete FIT build, physical execution, or reboot took place.
+- General discovery ran 714 tests with 710 passes, four unavailable retained-object cases and zero failures. The isolated TX8 checks run separately. Preserve the TX7 baseline and do not infer physical drains from this run.
+
 ## 2026-12-07 - Complete Offline NPU RE Closure: W31 12/12 Qualified, Full RV32 RE Atlas, W32 Bootstrap Resource Setters, W33 `mt76` Endpoint Lifecycle & W34 Runtime RX ID Pops
 
 - **W31 12/12 Qualification ([2026-12-05-npu-resource-wait/REPORT.md](../research/checkpoints/2026-12-05-npu-resource-wait/REPORT.md)):** Restored local scratch prerequisites (`airoha_npu.c` `44a71bbe…`, stock `originals/`, empty `bwrap` mountpoint), regenerated W30/W31 caches & receipts, fixed swapped ELF arguments in `workers/01-image-contract/actual.py`, implemented fail-closed `actual.py` + `test_actual.py` for roles `04`–`09` and `12`, verified `resource_workers.py qa` **12/12 roles (155 worker tests, 0 skips)** writing `QUALIFIED.json` & `CHECKS.json`, and added [tests/test_npu_resource_wait.py](../tests/test_npu_resource_wait.py) (`5/5 OK`). Untracked `guest_control.py` remains explicitly outside qualification.
