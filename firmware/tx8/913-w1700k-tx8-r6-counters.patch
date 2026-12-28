@@ -1,0 +1,392 @@
+Subject: [PATCH] mt76: accept MT7996 airtime events and measure checked TX8 queues
+
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -343,7 +343,17 @@
+ 	struct ieee80211_tx_queue_params ac[IEEE80211_NUM_ACS];
+ };
+ 
++struct mt7996_tx8_counters {
++	atomic64_t tx_us[IEEE80211_NUM_ACS], rx_us[IEEE80211_NUM_ACS];
++	atomic64_t tx_bytes[IEEE80211_NUM_ACS], rx_bytes[IEEE80211_NUM_ACS];
++	atomic64_t tx_msdu, rx_msdu;
++	atomic64_t airtime_rows, byte_rows, msdu_rows;
++	atomic64_t pending_air;
++};
++
+ struct mt7996_tx8_wmm {
++	u32 sample_us;
++	bool air_limit;
+ 	atomic_t other;
+ 	u32 ticks, sample, updates, errors;
+ 	bool limited, retry;
+@@ -615,6 +625,8 @@
+ 
+ 	bool npu_bypass_5g;
+ 	struct mt7996_tx8_wmm tx8_wmm[MT7996_MAX_RADIOS];
++	struct mt7996_tx8_counters tx8_hw[MT7996_MAX_RADIOS];
++	atomic64_t tx8_bad_event, tx8_no_station, tx8_poll_errors;
+ 
+ 	bool ibf;
+ 	u8 fw_debug_wm;
+@@ -811,6 +823,8 @@
+ extern bool npu_bypass_5g_with_6g;
+ extern bool tx8_shared_ppe;
+ extern bool tx8_wmm_guard;
++extern bool tx8_mcu_counters;
++extern unsigned int tx8_airtime_us;
+ void mt7996_tx8_wmm_poll(struct mt7996_phy *phy);
+ 
+ extern const struct ieee80211_ops mt7996_ops;
+--- a/mt7996/mmio.c
++++ b/mt7996/mmio.c
+@@ -19,10 +19,20 @@
+ 
+ MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_INFO(w1700k_wmm, "guard-v1");
++MODULE_INFO(w1700k_counters, "v1");
++bool tx8_mcu_counters;
++module_param(tx8_mcu_counters, bool, 0444);
++MODULE_PARM_DESC(tx8_mcu_counters, "Request additional NPU station byte/MSDU reports");
++
++unsigned int tx8_airtime_us = 100000;
++module_param(tx8_airtime_us, uint, 0444);
++MODULE_PARM_DESC(tx8_airtime_us,
++		 "Non-BE TX airtime threshold per WMM sample in us (0 disables airtime input)");
++
+ bool tx8_wmm_guard;
+ module_param(tx8_wmm_guard, bool, 0444);
+ MODULE_PARM_DESC(tx8_wmm_guard,
+-		 "Limit AP BE bursts during non-BE host traffic on TX8 dual HIF (default off)");
++		 "Limit AP BE bursts during non-BE TX traffic on TX8 dual HIF (default off)");
+ 
+ bool tx8_shared_ppe = true;
+ module_param(tx8_shared_ppe, bool, 0444);
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -15,7 +15,11 @@
+ 
+ 	if (dev->mt76.tx8_dual && tx8_wmm_guard) {
+ 		struct mt7996_tx8_wmm *s = &dev->tx8_wmm[phy->mt76->band_idx];
+-
++		struct mt7996_tx8_counters *c = &dev->tx8_hw[phy->mt76->band_idx];
++
++		atomic64_set(&c->pending_air, 0);
++		s->sample_us = 0;
++		s->air_limit = false;
+ 		atomic_set(&s->other, 0);
+ 		s->ticks = 0;
+ 		s->limited = false;
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -3124,6 +3124,45 @@
+ 	}
+ }
+ 
++/* ALL_STA_INFO carries no band selector. One running PHY issues the
++ * device-wide requests. Replies are attributed by link WCID.
++ */
++static bool mt7996_tx8_poll_owner(struct mt7996_phy *phy)
++{
++	struct mt76_dev *m = &phy->dev->mt76;
++	int i;
++
++	if (!m->tx8_dual)
++		return true;
++	if (mt76_npu_io_admit(m))
++		return false;
++	for (i = 0; i < MT7996_MAX_RADIOS; i++) {
++		struct mt76_phy *p = m->phys[i];
++
++		if (p && test_bit(MT76_STATE_RUNNING, &p->state) &&
++		    !test_bit(MT76_RESET, &p->state))
++			return p == phy->mt76;
++	}
++	return false;
++}
++
++static void mt7996_tx8_poll_counters(struct mt7996_phy *phy)
++{
++	struct mt7996_dev *dev = phy->dev;
++
++	if (!mt7996_tx8_poll_owner(phy))
++		return;
++	if (mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_AIR_TIME))
++		atomic64_inc(&dev->tx8_poll_errors);
++	if (mtk_wed_device_active(&dev->mt76.mmio.wed) ||
++	    (dev->mt76.tx8_dual && tx8_mcu_counters)) {
++		if (mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_ADM_STAT))
++			atomic64_inc(&dev->tx8_poll_errors);
++		if (mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_MSDU_COUNT))
++			atomic64_inc(&dev->tx8_poll_errors);
++	}
++}
++
+ void mt7996_mac_work(struct work_struct *work)
+ {
+ 	struct mt7996_phy *phy;
+@@ -3143,12 +3182,8 @@
+ 		mt7996_mac_update_stats(phy);
+ 
+ 		mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_RATE);
+-		mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_AIR_TIME);
++		mt7996_tx8_poll_counters(phy);
+ 		mt7996_mcu_get_per_sta_info(phy, UNI_PER_STA_RSSI);
+-		if (mtk_wed_device_active(&phy->dev->mt76.mmio.wed)) {
+-			mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_ADM_STAT);
+-			mt7996_mcu_get_all_sta_info(phy, UNI_ALL_STA_TXRX_MSDU_COUNT);
+-		}
+ 	}
+ 
+ 	mutex_unlock(&mphy->dev->mutex);
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -947,23 +947,60 @@
+ 	return 0;
+ }
+ 
++static struct mt7996_tx8_counters *
++mt7996_tx8_counter_owner(struct mt7996_dev *dev, struct mt76_wcid *wcid)
++{
++	struct mt76_phy *phy;
++	u8 band;
++
++	if (!dev->mt76.tx8_dual || !wcid || !wcid->sta)
++		return NULL;
++	band = wcid->phy_idx;
++	if (band >= MT7996_MAX_RADIOS)
++		return NULL;
++	phy = dev->mt76.phys[band];
++	if (!phy || !test_bit(MT76_STATE_RUNNING, &phy->state) ||
++	    test_bit(MT76_RESET, &phy->state))
++		return NULL;
++	return &dev->tx8_hw[band];
++}
++
++/* Publish start time and sum as a single value to the watchdog. New
++ * activity cannot make an expired window fresh again.
++ */
++static void mt7996_tx8_add_air(struct mt7996_tx8_counters *c, u32 tx)
++{
++	s64 old = atomic64_read(&c->pending_air), next;
++
++	do {
++		u32 then = (u64)old >> 32;
++		u32 now = jiffies, us = old;
++
++		if (!us || now - then > HZ) {
++			then = now;
++			us = 0;
++		}
++		us = min_t(u32, us + tx, USEC_PER_SEC + 1);
++		next = (u64)then << 32 | us;
++	} while (!atomic64_try_cmpxchg(&c->pending_air, &old, next));
++}
++
+ static void
+ mt7996_mcu_rx_all_sta_info_event(struct mt7996_dev *dev, struct sk_buff *skb)
+ {
+ 	struct mt7996_mcu_all_sta_info_event *res;
+-	u32 elem_size;
++	u32 elem_size, len;
+ 	u16 sta_num;
+ 	u16 i;
+ 
+-	if (skb->len < sizeof(struct mt7996_mcu_rxd))
+-		return;
+-
++	if (skb->len < sizeof(struct mt7996_mcu_rxd) + sizeof(*res) ||
++	    !pskb_may_pull(skb, skb->len))
++		goto bad;
+ 	skb_pull(skb, sizeof(struct mt7996_mcu_rxd));
+-
+ 	res = (struct mt7996_mcu_all_sta_info_event *)skb->data;
+-	if (skb->len < sizeof(*res))
+-		return;
+-
++	len = le16_to_cpu(res->len) + offsetof(struct mt7996_mcu_all_sta_info_event, tag);
++	if (len < sizeof(*res) || len > skb->len)
++		goto bad;
+ 	sta_num = le16_to_cpu(res->sta_num);
+ 	switch (le16_to_cpu(res->tag)) {
+ 	case UNI_ALL_STA_TXRX_RATE:
+@@ -972,6 +1009,9 @@
+ 	case UNI_ALL_STA_TXRX_ADM_STAT:
+ 		elem_size = sizeof(res->adm_stat[0]);
+ 		break;
++	case UNI_ALL_STA_TXRX_AIR_TIME:
++		elem_size = sizeof(res->airtime[0]);
++		break;
+ 	case UNI_ALL_STA_TXRX_MSDU_COUNT:
+ 		elem_size = sizeof(res->msdu_cnt[0]);
+ 		break;
+@@ -979,10 +1019,13 @@
+ 		return;
+ 	}
+ 
+-	if (sta_num > (skb->len - sizeof(*res)) / elem_size)
+-		sta_num = (skb->len - sizeof(*res)) / elem_size;
+-
++	/* Reject the entire malformed batch before publishing partial data. */
++	if (sta_num > (len - sizeof(*res)) / elem_size)
++		goto bad;
++
++	rcu_read_lock();
+ 	for (i = 0; i < sta_num; i++) {
++		struct mt7996_tx8_counters *c;
+ 		u8 ac;
+ 		u16 wlan_idx;
+ 		struct mt76_wcid *wcid;
+@@ -1005,6 +1048,20 @@
+ 			if (!wcid)
+ 				break;
+ 
++			/* Keep hardware reports out of mt76's software totals. */
++			if (dev->mt76.tx8_dual) {
++				c = mt7996_tx8_counter_owner(dev, wcid);
++				if (!c || !tx8_mcu_counters)
++					break;
++				for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
++					atomic64_add(le32_to_cpu(res->adm_stat[i].tx_bytes[ac]),
++						     &c->tx_bytes[ac]);
++					atomic64_add(le32_to_cpu(res->adm_stat[i].rx_bytes[ac]),
++						     &c->rx_bytes[ac]);
++				}
++				atomic64_inc(&c->byte_rows);
++				break;
++			}
+ 			for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
+ 				wcid->stats.tx_bytes +=
+ 					le32_to_cpu(res->adm_stat[i].tx_bytes[ac]);
+@@ -1019,6 +1076,15 @@
+ 			if (!wcid)
+ 				break;
+ 
++			if (dev->mt76.tx8_dual) {
++				c = mt7996_tx8_counter_owner(dev, wcid);
++				if (!c || !tx8_mcu_counters)
++					break;
++				atomic64_add(le32_to_cpu(res->msdu_cnt[i].tx_msdu_cnt), &c->tx_msdu);
++				atomic64_add(le32_to_cpu(res->msdu_cnt[i].rx_msdu_cnt), &c->rx_msdu);
++				atomic64_inc(&c->msdu_rows);
++				break;
++			}
+ 			wcid->stats.tx_packets +=
+ 				le32_to_cpu(res->msdu_cnt[i].tx_msdu_cnt);
+ 			wcid->stats.rx_packets +=
+@@ -1036,8 +1102,22 @@
+ 			wlan_idx = le16_to_cpu(res->airtime[i].wlan_idx);
+ 			wcid = mt76_wcid_ptr(dev, wlan_idx);
+ 			sta = wcid_to_sta(wcid);
+-			if (!sta)
++			c = mt7996_tx8_counter_owner(dev, wcid);
++			if (!sta || (dev->mt76.tx8_dual && !c)) {
++				atomic64_inc(&dev->tx8_no_station);
+ 				break;
++			}
++			if (c) {
++				for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
++					if (le32_to_cpu(res->airtime[i].tx[ac]) > USEC_PER_SEC ||
++					    le32_to_cpu(res->airtime[i].rx[ac]) > USEC_PER_SEC)
++						break;
++				if (ac != IEEE80211_NUM_ACS) {
++					atomic64_inc(&dev->tx8_bad_event);
++					break;
++				}
++				atomic64_inc(&c->airtime_rows);
++			}
+ 
+ 			for (ac = 0; ac < IEEE80211_NUM_ACS; ac++) {
+ 				u8 lmac_ac = mt76_connac_lmac_mapping(ac);
+@@ -1047,6 +1127,13 @@
+ 				if (!tx_cur && !rx_cur)
+ 					continue;
+ 
++				if (c) {
++					atomic64_add(tx_cur, &c->tx_us[ac]);
++					atomic64_add(rx_cur, &c->rx_us[ac]);
++					if (tx8_wmm_guard && tx8_airtime_us &&
++					    ac != IEEE80211_AC_BE && tx_cur)
++						mt7996_tx8_add_air(c, tx_cur);
++				}
+ 				ieee80211_sta_register_airtime(sta, ac_to_tid[ac], tx_cur, rx_cur);
+ 			}
+ 			break;
+@@ -1055,6 +1142,10 @@
+ 			break;
+ 		}
+ 	}
++	rcu_read_unlock();
++	return;
++bad:
++	atomic64_inc(&dev->tx8_bad_event);
+ }
+ 
+ static void
+@@ -4718,9 +4809,8 @@
+ 	}
+ }
+ 
+-/* One sample per ten watchdog ticks. Count only host TXFREE completions
+- * for BK/VI/VO. PPE-only traffic is invisible here. This opt-in experiment
+- * implements the recovered >200 threshold, not the vendor counter source.
++/* One sample per ten watchdog ticks. Use host BK/VI/VO completions
++ * and fresh radio-reported non-BE TX airtime as independent inputs.
+  */
+ void mt7996_tx8_wmm_poll(struct mt7996_phy *phy)
+ {
+@@ -4741,7 +4831,18 @@
+ 
+ 	wmm->ticks = 0;
+ 	wmm->sample = atomic_xchg(&wmm->other, 0);
+-	limit = wmm->sample > 200;
++	/* Never add microseconds to host packet counts. A fresh independent
++	 * airtime measurement can protect voice/video even with no TXFREE.
++	 */
++	{
++		struct mt7996_tx8_counters *c = &dev->tx8_hw[mphy->band_idx];
++		u64 pending = atomic64_xchg(&c->pending_air, 0);
++		u32 age = (u32)jiffies - (u32)(pending >> 32), us = pending;
++
++		wmm->sample_us = age <= HZ && us <= USEC_PER_SEC ? us : 0;
++		wmm->air_limit = tx8_airtime_us && wmm->sample_us >= tx8_airtime_us;
++	}
++	limit = wmm->sample > 200 || wmm->air_limit;
+ 	if ((limit == wmm->limited && !wmm->retry) || mphy->offchannel ||
+ 	    !test_bit(MT76_STATE_RUNNING, &mphy->state) ||
+ 	    test_bit(MT76_RESET, &mphy->state) || mt76_npu_io_admit(&dev->mt76))
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1079,9 +1079,16 @@
+ 			   atomic64_read(&mdev->tx8_unavailable),
+ 			   atomic64_read(&mdev->tx8_bypass));
+ 		seq_printf(file, "tx8_wmm_guard: %u\n", tx8_wmm_guard);
++		seq_printf(file, "tx8_mcu: extra=%u threshold_us=%u bad=%lld no_sta=%lld poll_err=%lld\n",
++			   tx8_mcu_counters, tx8_airtime_us,
++			   atomic64_read(&dev->tx8_bad_event),
++			   atomic64_read(&dev->tx8_no_station),
++			   atomic64_read(&dev->tx8_poll_errors));
+ 		mutex_lock(&mdev->mutex);
+ 		for (i = 0; i <= MT_BAND2; i++) {
+ 			struct mt7996_tx8_wmm *s = &dev->tx8_wmm[i];
++			struct mt7996_tx8_counters *c = &dev->tx8_hw[i];
++			int ac;
+ 			struct mt76_phy *phy = mdev->phys[i];
+ 			struct mt76_queue *q = phy ? phy->q_tx[0] : NULL;
+ 
+@@ -1097,6 +1104,15 @@
+ 				   atomic64_read(&mdev->tx8_band[i].txfree));
+ 			seq_printf(file, "tx8_wmm%d: other=%u limit=%u retry=%u updates=%u errors=%u\n",
+ 				   i, s->sample, s->limited, s->retry, s->updates, s->errors);
++			seq_printf(file, "tx8_air%d: sample_us=%u trigger=%u rows=%lld adm_rows=%lld msdu_rows=%lld tx_msdu=%lld rx_msdu=%lld\n",
++				   i, s->sample_us, s->air_limit,
++				   atomic64_read(&c->airtime_rows), atomic64_read(&c->byte_rows),
++				   atomic64_read(&c->msdu_rows), atomic64_read(&c->tx_msdu),
++				   atomic64_read(&c->rx_msdu));
++			for (ac = 0; ac < IEEE80211_NUM_ACS; ac++)
++				seq_printf(file, "tx8_ac%d: mac_ac=%d tx_us=%lld rx_us=%lld adm_slot=%d tx_bytes=%lld rx_bytes=%lld\n",
++					   i, ac, atomic64_read(&c->tx_us[ac]), atomic64_read(&c->rx_us[ac]),
++					   ac, atomic64_read(&c->tx_bytes[ac]), atomic64_read(&c->rx_bytes[ac]));
+ 		}
+ 		mutex_unlock(&mdev->mutex);
+ 	}

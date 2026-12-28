@@ -19,7 +19,7 @@ class CandidateTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        for name in ('tx8.json', 'tx8-r6.json', 'tx8/' + tx8_candidate.RADIO, 'tx8/' + tx8_candidate.WMM,
+        for name in ('tx8.json', 'tx8-r6.json', *('tx8/' + name for name, _ in tx8_candidate.R6_PATCHES),
                      'source-lock.json', 'overlay/openwrt/version',
                      'patches/openwrt.patch', 'build.config', 'tx8/' + tx8_candidate.PROVIDER):
             target = root / 'firmware' / name
@@ -61,8 +61,8 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(lock['checked_npu_pair'], r6['checked_npu_pair'])
         self.assertFalse(lock['production_selected'] or lock['physical'])
         files = {r['path']: r['sha256'] for r in lock['openwrt']['changed_files']}
-        for name, key in tx8_candidate.RADIO_PATCHES:
-            relative = 'package/kernel/mt76/patches/' + name
+        for name, key in tx8_candidate.R6_PATCHES:
+            relative = tx8_candidate.overlay_path(name)
             self.assertEqual(files[relative], r6[key])
             data = (root / 'firmware/overlay/openwrt' / relative).read_bytes()
             self.assertEqual(hashlib.sha256(data).hexdigest(), r6[key])
@@ -70,7 +70,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(files[tx8_candidate.RECIPE], r6['recipe_sha256'])
         patch = (root / 'firmware/patches/openwrt.patch').read_text()
         self.assertIn('$(PKG_RELEASE)-r6', patch)
-        self.assertIn('+PKG_RELEASE:=9\n', patch)
+        self.assertIn('+PKG_RELEASE:=10\n', patch)
         del lock['tx8_revision']
         with self.assertRaisesRegex(ValueError, 'revision'):
             tx8_candidate.selected_revision(lock)
@@ -78,17 +78,24 @@ class CandidateTests(unittest.TestCase):
             tx8_candidate.read_spec(root, 'r99')
 
     def test_mixed_modules_and_changed_radio_patch_are_rejected(self):
-        for name, _ in tx8_candidate.RADIO_PATCHES:
+        for name, _ in tx8_candidate.R6_PATCHES:
             root = self.copy_inputs()
             (root / 'firmware/tx8' / name).write_text('stale')
-            with self.assertRaisesRegex(ValueError, 'radio patch'):
+            with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
+        verify_merged_image.verify_radio_revision('airoha-eth.ko', ['w1700k_ppe=qdma-v1'], 'abc-tx8-r6')
+        for tag in ([], ['w1700k_ppe=bad'], ['w1700k_ppe=qdma-v1'] * 2):
+            with self.assertRaisesRegex(ValueError, 'PPE revision'):
+                verify_merged_image.verify_radio_revision('airoha-eth.ko', tag, 'abc-tx8-r6')
         for name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
             tag = ['w1700k_tx8=r6']
             if name == 'mt7996e.ko':
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
                 tag.append('w1700k_wmm=guard-v1')
+                with self.assertRaisesRegex(ValueError, 'radio revision'):
+                    verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
+                tag.append('w1700k_counters=v1')
             verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
             verify_merged_image.verify_radio_revision(name, [], 'abc-tx8-r5')
             for info, version in ((tag, 'abc-tx7'), (tag, 'abc-tx8-r5'),

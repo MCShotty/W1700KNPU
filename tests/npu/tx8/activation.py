@@ -99,6 +99,10 @@ def test_ppe(h, lib):
         bad = packet.copy()
         bad[k] = v
         assert h.message(bad, flags=0x2801)["flags"] == 0x2803
+    # Linux statistics setup carries a host DMA address in stats_info.foe_stats_addr.
+    stats = [1, 4, 0, 0x88000000, 0, 0, 0]
+    assert h.message(stats, flags=0x2801)["flags"] == 0x2803
+    refusals += 1
     assert not any(e["address"].startswith("0x1fb5") for e in h.mmio[before:])
     stop = linux.exchange(lib, h, address, "PPE_DEINIT")
     assert stop["linux_rc"] == 0 and stop["reply"] == "0x2807"

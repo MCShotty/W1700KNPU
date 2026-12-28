@@ -20,6 +20,9 @@ from unicorn.arm64_const import (
 ROOT = Path(__file__).resolve().parents[4]
 IMAGE = "33b3f9238ba18c2b7f49a1f174692357e078afa57f96b0c09abf63b3ed052051"
 PINS = {
+    "qdma_lan": "cad7c2494eaeb9883bc0596839f17d650ab4ce93179c8271b91ae0f9953c02c2",
+    "qdma_wan": "711cb5e8a1c7971b0eaee361382d9002e742696567d19131f03688259b933f11",
+    "fe_core": "8571f3969246a8524edc66924600e82cb80f0cde365e80de2bd73d91b5ea60e7",
     "mt7990": "502cd4b1ddab60b5a23a0d4d904f49ddae795dfa09154d70b63f933add323f81",
     "mt7991": "ae97aef1644033f47edc50994dc70f583e0d91abc0d460aa221147c0d8e96222",
     "mtk_pci": "c71b2073eeb2498c05c5e42bb5ceaf3df664cff42bf0b0740eb6152458e0857b",

@@ -4,12 +4,27 @@
 #include <errno.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 typedef uint8_t u8;
 typedef uint16_t u16, __le16;
-typedef uint32_t u32;
+typedef uint32_t u32, __le32;
+typedef int64_t atomic64_t, s64;
+typedef uint64_t u64;
+#define DECLARE_FLEX_ARRAY(type,name) struct { struct {} __pad_##name; type name[]; }
+#define atomic64_xchg atomic_xchg
+#define atomic64_inc atomic_inc
+#define atomic64_add(v,p) (*(p) += (v))
+#define atomic64_read(p) (*(p))
+#define atomic64_try_cmpxchg(p,old,new) __atomic_compare_exchange_n(p,old,new,false,__ATOMIC_SEQ_CST,__ATOMIC_SEQ_CST)
+#define min_t(t,a,b) ((t)(a) < (t)(b) ? (t)(a) : (t)(b))
+#define HZ 100
+#define USEC_PER_SEC 1000000
+#define MT7996_MAX_RADIOS 3
+static u32 jiffies=100,tx8_airtime_us=100000;
+static bool tx8_mcu_counters;
 typedef unsigned int atomic_t;
 enum {
     IEEE80211_AC_VO, IEEE80211_AC_VI, IEEE80211_AC_BE, IEEE80211_AC_BK,
@@ -48,8 +63,11 @@ struct channel { u32 center_freq; };
 struct mt76_phy { struct { struct channel *chan; u8 width; } chandef;
     struct mt76_queue *q_tx[5]; u8 band_idx; bool offchannel; unsigned state; };
 struct mt7996_phy { struct mt76_phy *mt76; struct mt7996_dev *dev; };
+struct mt76_dev { bool tx8_dual,closed; struct mt76_phy *phys[3]; struct { bool wed; } mmio; };
 struct mt7996_dev {
-    struct { bool tx8_dual,closed; struct mt76_phy *phys[3]; } mt76;
+    struct mt76_dev mt76;
+    struct mt7996_tx8_counters tx8_hw[3];
+    atomic64_t tx8_bad_event,tx8_no_station,tx8_poll_errors;
     struct mt76_phy mphy;
     struct mt7996_tx8_wmm tx8_wmm[3];
 };
@@ -91,6 +109,7 @@ static int send_packet(void)
 #define mt7996_mcu_add_uni_tlv(skb,tag,len) ((struct tlv *)&(skb)->ac[next++])
 #define mt76_mcu_skb_send_msg(dev,skb,cmd,wait) send_packet()
 #include "wmm-functions.inc"
+#include "airtime.h"
 
 static void check_packet(unsigned bss,unsigned be)
 {
@@ -204,11 +223,13 @@ int main(void)
     assert(!mt7996_mcu_set_tx(&dev,&vif,&info[1]));
     sample(p,250,1); check_packet(15,0);
     sample(p,0,1); check_packet(15,31);
+    check_counters(phy);
     info[1].enable_beacon=false;
     assert(!mt7996_mcu_set_tx(&dev,&vif,&info[1]) && !links[1].tx8_valid);
     sample(p,250,0);
     check_aliases(&dev);
-    printf("{\"guard_updates\":%u,\"injected_errors\":%u,\"cleanup_before\":6,\"cleanup_after\":2}\n",
-           w->updates,w->errors);
+    printf("{\"guard_updates\":%u,\"injected_errors\":%u,\"cleanup_before\":6,\"cleanup_after\":2,\"airtime_rows\":%lld,\"bad_events\":%lld,\"no_station\":%lld}\n",
+           w->updates,w->errors,(long long)dev.tx8_hw[1].airtime_rows,
+           (long long)dev.tx8_bad_event,(long long)dev.tx8_no_station);
     return 0;
 }

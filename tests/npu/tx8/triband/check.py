@@ -16,6 +16,7 @@ from test_host_queue_publication import function
 import factory
 import admission
 import wmm
+import qdma
 import source
 import tx8_candidate
 
@@ -159,6 +160,7 @@ def main(args):
             factory=stock,
             wmm_factory=admission.verify(modules["mt_wifi"], profiles),
             wmm_radio=wmm.verify(tree, folder),
+            accounting=qdma.verify(modules, folder, spec, args.pair),
             physical=False,
             compiled_driver_extracts=True,
             kernel_services_modeled=True,

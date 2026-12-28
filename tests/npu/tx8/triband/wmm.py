@@ -14,9 +14,36 @@ def verify(tree, folder):
     mac = (driver / "mac.c").read_text()
     types = [
         declaration(header, "struct", k)
-        for k in ("mt7996_tx8_edca", "mt7996_tx8_wmm", "mt7996_vif_link_info")
+        for k in (
+            "mt7996_tx8_edca",
+            "mt7996_tx8_counters",
+            "mt7996_tx8_wmm",
+            "mt7996_vif_link_info",
+        )
     ]
     types.append(declaration((driver / "mcu.h").read_text(), "struct", "edca"))
+    types.extend(
+        declaration((driver / "mcu.h").read_text(), "struct", k)
+        for k in ("mt7996_mcu_rxd", "all_sta_trx_rate", "mt7996_mcu_all_sta_info_event")
+    )
+    tags = (tree / "mt76_connac_mcu.h").read_text()
+    pos = tags.index("UNI_ALL_STA_TXRX_RATE,")
+    types.append(tags[tags.rindex("enum {", 0, pos) : tags.index("};", pos) + 2])
+    mapping = (tree / "mt76_connac.h").read_text()
+    start = mapping.index("static inline u8 mt76_connac_lmac_mapping(")
+    counters = [
+        mapping[start : mapping.index("\n}", start) + 2],
+        mcu[
+            mcu.index("static struct mt7996_tx8_counters *\nmt7996_tx8_counter_owner") : mcu.index(
+                "static void\nmt7996_mcu_rx_all_sta_info_event"
+            )
+        ],
+        function(mcu, "mt7996_mcu_rx_all_sta_info_event"),
+        function(mac, "mt7996_tx8_poll_owner"),
+        function(mac, "mt7996_tx8_poll_counters"),
+    ]
+    assert "mt7996_tx8_poll_counters(phy);" in function(mac, "mt7996_mac_work")
+    (folder / "counters.inc").write_text("\n".join(counters))
     (folder / "wmm-types.inc").write_text("\n".join(types))
     funcs = [
         function(main, "mt7996_conf_tx"),

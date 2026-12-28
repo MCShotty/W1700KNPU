@@ -258,10 +258,10 @@ def image_versions(root, build, lock):
     if revision.endswith('-tx8-r6') or 'tx8_revision' in lock:
         import tx8_candidate
         spec = tx8_candidate.read_spec(root, 'r6')
-        for name, key in tx8_candidate.RADIO_PATCHES:
-            patch = 'package/kernel/mt76/patches/' + name
+        for name, key in tx8_candidate.R6_PATCHES:
+            patch = tx8_candidate.overlay_path(name)
             if files.get(patch) != spec[key] or sha(build / patch) != spec[key]:
-                raise ValueError(f'TX8 r6 radio patch mismatch: {name}')
+                raise ValueError(f'TX8 r6 host patch mismatch: {name}')
         if (tx8_candidate.selected_revision(lock) != 'r6' or
                 lock.get('checked_npu_first_start') != 'tx8' or
                 lock.get('checked_npu_pair') != spec['checked_npu_pair'] or
@@ -299,18 +299,26 @@ def module(path, kernel):
     defined = {s.name for s in table.iter_symbols() if s['st_shndx'] != 'SHN_UNDEF'}
     imports = {s.name for s in table.iter_symbols() if s['st_shndx'] == 'SHN_UNDEF'}
     return dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
-                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8=', b'w1700k_wmm='))],
+                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8=', b'w1700k_wmm=',
+                                                              b'w1700k_counters=', b'w1700k_ppe='))],
                 npu_definitions=sorted(s for s in defined if 'npu' in s),
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
 
 
 def verify_radio_revision(name, info, revision):
+    if name == 'airoha-eth.ko':
+        tags = [v for v in info if v.startswith('w1700k_ppe=')]
+        if tags != (['w1700k_ppe=qdma-v1'] if revision.endswith('-tx8-r6') else []):
+            raise ValueError('Ethernet driver does not match the selected PPE revision')
+        return
     if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
         return
     tags = [v for v in info if v.startswith('w1700k_tx8=')]
     wmm = [v for v in info if v.startswith('w1700k_wmm=')]
+    counters = [v for v in info if v.startswith('w1700k_counters=')]
     r6 = revision.endswith('-tx8-r6')
     if (tags != (['w1700k_tx8=r6'] if r6 else []) or
+            counters != (['w1700k_counters=v1'] if r6 and name == 'mt7996e.ko' else []) or
             wmm != (['w1700k_wmm=guard-v1'] if r6 and name == 'mt7996e.ko' else [])):
         raise ValueError(f'{name} does not match the selected TX8 radio revision')
 
@@ -470,6 +478,9 @@ def main():
         verify_control_ownership(name, defined, imports)
         if name == 'mt7996e.ko':
             assert 'mt76_npu_init' in imports
+    if revision.endswith('-tx8-r6'):
+        eth, _, _ = module(root / 'lib/modules' / release / 'airoha-eth.ko', release)
+        verify_radio_revision('airoha-eth.ko', eth['info'], revision)
     binding = None
     if linked is not None:
         binding = compare_packaged_modules(producer_root, BUILD, linked, {n: m['sha256'] for n, m in modules.items()}, OUT)

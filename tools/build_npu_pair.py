@@ -224,11 +224,11 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     if tx8:
         spec = tx8_candidate.read_spec(ROOT, revision)
         if revision == 'r6':
-            for name, key in tx8_candidate.RADIO_PATCHES:
-                radio = 'firmware/tx8/' + name
-                digest = image.sha((ROOT / radio).read_bytes())
-                image.require(digest == spec[key], 'tx8-radio-pin-mismatch')
-                manifest['inputs'][radio] = digest
+            for name, key in tx8_candidate.R6_PATCHES:
+                patch = 'firmware/tx8/' + name
+                digest = image.sha((ROOT / patch).read_bytes())
+                image.require(digest == spec[key], 'tx8-host-patch-pin-mismatch')
+                manifest['inputs'][patch] = digest
         pins = dict(code=image.sha(code), data=image.sha(data))
         image.require(spec['checked_npu_pair'] == pins, 'tx8-pair-pin-mismatch')
         if lock.get('checked_npu_first_start') == 'tx8':
