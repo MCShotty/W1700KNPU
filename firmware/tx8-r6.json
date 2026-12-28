@@ -38,8 +38,8 @@
   "ppe_sources": {
     "airoha_eth.h": "80b59fb33abf7e8f41991f3cecf39846125fb7f8f2be044ba1dec29ca9a0e3ee",
     "airoha_eth.c": "c4272e5b14942f1edafbe42b3ff66187bf5fa59cf24cf3ee78a62d02428ca5f3",
-    "airoha_ppe.c": "b04662865619cace3780420d41008e0ade33c457445ce20a9bd4bcc5031c639f",
+    "airoha_ppe.c": "63d689167bb74bc4ca05d8d8f48d41395e9ab091054e971b5935aad89e58bdb5",
     "airoha_ppe_debugfs.c": "db4385e8e515d3c2f0c81815a166ccd807f996e7b7d1c0590f083eab1fa53f28"
   },
-  "ppe_patch_sha256": "b8e3072f2729523295336f1773cbcd08c8354d05a9b779e8ff408426603f7dbd"
+  "ppe_patch_sha256": "8dc5fdd35372602848e2aad5d42ab6971f4ae9e4ff75b6757abb6c6d56988606"
 }

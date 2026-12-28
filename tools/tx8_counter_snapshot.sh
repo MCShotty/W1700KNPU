@@ -28,7 +28,7 @@ if [ -r "$root/ppe/accounting" ]; then
     awk '/^qdma=off$/ || /^lan=[01] wan=[01] active=[0-9]+ retired=[0-9]+ full=[0-9]+ errors=[0-9]+ invalid=[0-9]+$/ {
         print "ppe", $0
     }
-    /^lan_slots=[0-9]+ wan_slots=[0-9]+ lan_capacity=[0-9]+ wan_capacity=[0-9]+ wifi=[01] wifi_in=[0-9]+ paired=[0-9]+ ambiguous=[0-9]+ migrated=[01]$/ {
+    /^lan_slots=[0-9]+ wan_slots=[0-9]+ lan_capacity=[0-9]+ wan_capacity=[0-9]+ wifi=[01] wifi_in=[0-9]+ paired=[0-9]+ probe_limit=[0-9]+ probe_full=[0-9]+ ambiguous=[0-9]+ migrated=[01]$/ {
         print "ppe", $0
     }' "$root/ppe/accounting"
     found=1

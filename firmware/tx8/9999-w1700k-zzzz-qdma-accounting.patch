@@ -58,7 +58,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  			netif_tx_disable(netdev);
 --- a/drivers/net/ethernet/airoha/airoha_ppe.c
 +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -25,6 +25,400 @@
+@@ -25,6 +25,419 @@
   */
  DEFINE_MUTEX(flow_offload_mutex);
  static DEFINE_SPINLOCK(ppe_lock);
@@ -86,7 +86,10 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +MODULE_PARM_DESC(tx8_ppe_counters, "W1700K: use QDMA accounting for eligible PPE flows");
 +static bool tx8_wifi_counters;
 +module_param(tx8_wifi_counters, bool, 0444);
-+MODULE_PARM_DESC(tx8_wifi_counters, "W1700K: include routed WLAN ingress and probe CDM4 in debugfs");
++MODULE_PARM_DESC(tx8_wifi_counters, "W1700K: include routed WLAN ingress in QDMA accounting");
++static unsigned int tx8_cdm4_probes;
++module_param(tx8_cdm4_probes, uint, 0444);
++MODULE_PARM_DESC(tx8_cdm4_probes, "W1700K: maximum simultaneous paired WLAN downlink probes (0-91)");
 +MODULE_INFO(w1700k_ppe, "qdma-v2");
 +
 +struct tx8_counter {
@@ -104,8 +107,16 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	struct tx8_counter group[AIROHA_MAX_NUM_QDMA][TX8_Q_KEYS];
 +	u8 enabled[AIROHA_MAX_NUM_QDMA], owned[AIROHA_MAX_NUM_QDMA];
 +	u32 timeouts, full, invalid, ambiguous, generation;
++	u32 paired, probe_full;
 +	bool migrated;
 +};
++
++static u32 tx8_probe_limit(void)
++{
++	if (!tx8_wifi_counters)
++		return 0;
++	return min(tx8_cdm4_probes, 91U);
++}
 +
 +/* Reserve host/default IDs 0 and G0:31. The all-ones ID in each
 + * field means no counting. Only one field is active per binding.
@@ -294,6 +305,8 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +		s->retired |= uncertain;
 +		s->banks = 0;
 +	}
++	if (e->tx8_banks == TX8_Q_BOTH)
++		ppe->tx8->paired--;
 +	e->tx8_group = 0;
 +	e->tx8_banks = 0;
 +	e->stats = (struct airoha_foe_stats64){};
@@ -333,8 +346,12 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	    FIELD_GET(AIROHA_FOE_IB2_PORT_AG, *ib2) != 31)
 +		return;
 +	if (FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2) == FE_PSE_PORT_CDM4) {
-+		if (!tx8_wifi_counters || rx_wlan || e->tx8_port)
++		if (!tx8_probe_limit() || rx_wlan || e->tx8_port)
 +			return;
++		if (ac->paired >= tx8_probe_limit()) {
++			ac->probe_full++;
++			return;
++		}
 +		banks = TX8_Q_BOTH;
 +	} else {
 +		if ((rx_wlan && !tx8_wifi_counters) || !e->tx8_port ||
@@ -366,6 +383,8 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +			s->wifi_in = rx_wlan;
 +			s->last = s->base;
 +		}
++		if (banks == TX8_Q_BOTH)
++			ac->paired++;
 +		e->tx8_group = key;
 +		e->tx8_banks = banks;
 +		e->stats = (struct airoha_foe_stats64){};
@@ -459,7 +478,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  
  struct airoha_ppe_dma_buf {
  	void *va;
-@@ -515,6 +909,12 @@
+@@ -515,6 +928,12 @@
  				return -EINVAL;
  
  			port = dev->port;
@@ -472,7 +491,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  			if (dsa_port >= 0 || airoha_is_lan_gdm_dev(dev))
  				pse_port = port->id == 4 ? FE_PSE_PORT_GDM4
  							 : port->id;
-@@ -944,10 +1344,36 @@
+@@ -944,10 +1363,36 @@
  
  	hlist_del_init(&e->list);
  	if (e->hash != 0xffff) {
@@ -510,7 +529,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		e->hash = 0xffff;
  	}
  	if (e->type == FLOW_TYPE_L2_SUBFLOW) {
-@@ -1120,6 +1546,20 @@
+@@ -1120,6 +1565,20 @@
  		if (!airoha_ppe_foe_compare_entry(e, hwe))
  			continue;
  
@@ -531,7 +550,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
  		commit_done = true;
  		e->hash = hash;
-@@ -1266,6 +1706,7 @@
+@@ -1266,6 +1725,7 @@
  
  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
  	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
@@ -539,7 +558,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		e->hash = 0xffff;
  		goto unlock;
  	}
-@@ -1473,6 +1914,9 @@
+@@ -1473,6 +1933,9 @@
  		return -ENOMEM;
  
  	e->cookie = f->cookie;
@@ -549,7 +568,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  	e->ingress_dev_idx = meta.key->ingress_ifindex;
  	e->ingress_stamp = jiffies;
  	memcpy(&e->data, &hwe, sizeof(e->data));
-@@ -1514,7 +1958,7 @@
+@@ -1514,7 +1977,7 @@
  	return 0;
  }
  
@@ -558,7 +577,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  				    struct airoha_foe_stats64 *stats)
  {
  	struct airoha_eth *eth = ppe->eth;
-@@ -1524,13 +1968,13 @@
+@@ -1524,13 +1987,13 @@
  
  	ppe_num_stats_entries = airoha_ppe_get_total_num_stats_entries(ppe);
  	if (ppe_num_stats_entries < 0)
@@ -575,7 +594,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  
  	rcu_read_lock();
  
-@@ -1547,6 +1991,88 @@
+@@ -1547,6 +2010,87 @@
  	}
  
  	rcu_read_unlock();
@@ -606,7 +625,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +void airoha_tx8_counter_status(struct airoha_ppe *ppe, struct seq_file *m)
 +{
 +	struct tx8_accounting *ac = ppe->tx8;
-+	u32 used = 0, retired = 0, paired = 0, wifi_in = 0;
++	u32 used = 0, retired = 0, wifi_in = 0;
 +	u32 slots[2] = {}, capacity[2] = {};
 +	int bank, key;
 +
@@ -632,14 +651,13 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +				continue;
 +			used++;
 +			wifi_in += s->wifi_in;
-+			paired += s->banks == TX8_Q_BOTH;
 +		}
 +	}
 +	seq_printf(m, "lan=%u wan=%u active=%u retired=%u full=%u errors=%u invalid=%u\n",
 +		   !!capacity[0], !!capacity[1], used, retired, ac->full, ac->timeouts, ac->invalid);
-+	seq_printf(m, "lan_slots=%u wan_slots=%u lan_capacity=%u wan_capacity=%u wifi=%u wifi_in=%u paired=%u ambiguous=%u migrated=%u\n",
++	seq_printf(m, "lan_slots=%u wan_slots=%u lan_capacity=%u wan_capacity=%u wifi=%u wifi_in=%u paired=%u probe_limit=%u probe_full=%u ambiguous=%u migrated=%u\n",
 +		   slots[0], slots[1], capacity[0], capacity[1], tx8_wifi_counters,
-+		   wifi_in, paired, ac->ambiguous, ac->migrated);
++		   wifi_in, ac->paired, tx8_probe_limit(), ac->probe_full, ac->ambiguous, ac->migrated);
 +	spin_unlock_bh(&ppe_lock);
 +}
 +
@@ -664,7 +682,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  }
  
  static int airoha_ppe_flow_offload_stats(struct airoha_eth *eth,
-@@ -1563,7 +2089,9 @@
+@@ -1563,7 +2107,9 @@
  	idle = airoha_ppe_entry_idle_time(eth->ppe, e);
  	f->stats.lastused = jiffies - idle * HZ;
  
@@ -675,7 +693,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		struct airoha_foe_stats64 stats = {};
  
  		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
-@@ -1692,6 +2220,7 @@
+@@ -1692,6 +2238,7 @@
  	if (err)
  		goto error_npu_put;
  	airoha_ppe_hw_init(ppe);
@@ -683,7 +701,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  	airoha_ppe_foe_flow_stats_reset(ppe, npu);
  
  	rcu_assign_pointer(eth->npu, npu);
-@@ -1847,6 +2376,12 @@
+@@ -1847,6 +2394,12 @@
  	ppe->dev.priv = ppe;
  	ppe->eth = eth;
  	eth->ppe = ppe;
@@ -696,7 +714,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  
  	ppe_num_entries = airoha_ppe_get_total_num_entries(ppe);
  	foe_size = ppe_num_entries * sizeof(struct airoha_foe_entry);
-@@ -1907,6 +2442,7 @@
+@@ -1907,6 +2460,7 @@
  	mutex_lock(&flow_offload_mutex);
  
  	clear_bit(DEV_STATE_REGISTERED, &eth->state);

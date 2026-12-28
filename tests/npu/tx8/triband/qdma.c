@@ -9,6 +9,7 @@
 typedef uint8_t u8;
 typedef uint32_t u32;
 typedef uint64_t u64;
+#define min(a,b) ((a)<(b)?(a):(b))
 #define BIT(n) (1U << (n))
 #define GENMASK(h,l) ((UINT32_MAX << (l)) & (UINT32_MAX >> (31 - (h))))
 #define FIELD_GET(m,x) (((x) & (m)) >> __builtin_ctz(m))
@@ -105,7 +106,7 @@ int main(void)
     struct airoha_flow_table_entry e={.tx8_port=1,.hash=23};
     struct airoha_foe_stats64 v;
     struct flow_cls_offload f={};
-    assert(!tx8_ppe_counters && !tx8_wifi_counters);
+    assert(!tx8_ppe_counters && !tx8_wifi_counters && !tx8_cdm4_probes);
     tx8_start(&p);
     lan->regs=wan->regs=true;
     lan->cfg=0x100; wan->cfg=2;
@@ -183,7 +184,13 @@ int main(void)
     e.tx8_port=0; live=rule(0,7);
     tx8_claim(&p,&e,&live,e.hash,false);
     assert(!e.tx8_group);
+    tx8_cdm4_probes=2;
+    assert(!tx8_probe_limit());
     tx8_wifi_counters=true;
+    tx8_cdm4_probes=0;
+    tx8_claim(&p,&e,&live,e.hash,false);
+    assert(!e.tx8_group && !ac.paired && !ac.probe_full);
+    tx8_cdm4_probes=1;
     tx8_claim(&p,&e,&live,e.hash,true);
     assert(!e.tx8_group);
     live.ipv4.ib2|=BIT(11);
@@ -244,7 +251,11 @@ int main(void)
     assert(!e.tx8_group && old==live.ipv6.ib2 && ac.full==3);
     tx8_release(&p,&owner[1][61],false);
     tx8_claim(&p,&e,&live,e.hash,false);
-    assert(e.tx8_group==65 && e.tx8_banks==3);
+    assert(e.tx8_group==65 && e.tx8_banks==3 && ac.paired==1);
+    struct airoha_flow_table_entry blocked={.hash=789};
+    struct airoha_foe_entry pending=rule(0,7);
+    tx8_claim(&p,&blocked,&pending,789,false);
+    assert(!blocked.tx8_group && ac.probe_full==1 && ac.paired==1);
     assert(!((live.ipv6.ib2^old) & ~AIROHA_FOE_IB2_PORT_AG));
     assert(!tx8_sample(&p,e.hash,&live,NULL,&v,&report) && report.probe);
     /* A hit on the same hash and group cannot transfer attribution to a
@@ -275,7 +286,7 @@ int main(void)
     lan->value[1][0][1]+=80; lan->value[1][1][1]++;
     assert(!tx8_sample(&p,e.hash,&live,NULL,&v,&report) && ac.ambiguous==1);
     tx8_release(&p,&e,false);
-    assert(ac.group[0][65].retired && ac.group[1][65].retired);
+    assert(!ac.paired && ac.group[0][65].retired && ac.group[1][65].retired);
     spin_unlock_bh(NULL);
     airoha_tx8_migrate(&p);
     assert(ac.migrated);
@@ -293,11 +304,13 @@ int main(void)
     live=rule(0,7);
     tx8_claim(&p,&e,&live,e.hash,false);
     assert(!e.tx8_group);
+    tx8_cdm4_probes=UINT32_MAX;
+    assert(tx8_probe_limit()==91);
     for(unsigned i=0;i<=91;i++){
         e=(struct airoha_flow_table_entry){.hash=4000+i,.tx8_generation=ac.generation};
         live=rule(0,7);
         tx8_claim(&p,&e,&live,e.hash,false);
-        if(i==91){assert(!e.tx8_group && ac.full==1); break;}
+        if(i==91){assert(!e.tx8_group && ac.probe_full==1 && ac.paired==91 && !ac.full); break;}
         assert(e.tx8_group && e.tx8_banks==3);
         unsigned id=e.tx8_group&63,fam=e.tx8_group>>6;
         lan->value[fam][0][id]+=64;
@@ -313,14 +326,14 @@ int main(void)
     e=(struct airoha_flow_table_entry){.hash=570};
     live=rule(0,7); old=live.ipv4.ib2;
     wan->timeout=true; tx8_claim(&p,&e,&live,e.hash,false); wan->timeout=false;
-    assert(!ac.group[0][1].banks && !ac.group[1][1].banks && !e.tx8_group);
+    assert(!ac.paired && !ac.group[0][1].banks && !ac.group[1][1].banks && !e.tx8_group);
     assert(old==live.ipv4.ib2 && ac.enabled[0] && !ac.enabled[1]);
     live=rule(0,1); e.tx8_port=1;
     tx8_claim(&p,&e,&live,e.hash,true);
     assert(e.tx8_group==1 && e.tx8_banks==1);
     spin_unlock_bh(NULL); tx8_stop(&p);
     printf("{\"per_bank\":91,\"single_bank_bindings\":182,\"wifi_ingress_in_mix\":%u,"
-           "\"paired_probe_bindings\":91,\"partial_claim_rolled_back\":true,"
+           "\"probe_quota_enforced\":true,\"paired_probe_bindings\":91,\"partial_claim_rolled_back\":true,"
            "\"ambiguous_retired\":true,\"probe_excluded_from_tc\":true,\"migration_closed\":true,"
            "\"counter_rollover\":true,\"reuse\":true,\"debugfs_preserved_tc_delta\":true,"
            "\"reset_retired\":true,\"timeout_disabled_bank\":true}\n",wifi_in);

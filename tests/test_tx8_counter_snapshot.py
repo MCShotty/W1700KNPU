@@ -45,7 +45,7 @@ class SnapshotTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             ppe = Path(tmp) / "ppe"
             ppe.mkdir()
-            level = "lan_slots=2 wan_slots=3 lan_capacity=91 wan_capacity=91 wifi=1 wifi_in=1 paired=2 ambiguous=0 migrated=0"
+            level = "lan_slots=2 wan_slots=3 lan_capacity=91 wan_capacity=91 wifi=1 wifi_in=1 paired=2 probe_limit=2 probe_full=3 ambiguous=0 migrated=0"
             (ppe / "accounting").write_text(level + "\n")
             (ppe / "bind").write_text(
                 "00001 BND IPv4 5T orig=192.0.2.1:22 path=wifi-in bank=wan family=1 id=3 packets=5 bytes=800 source=qdma\n"
