@@ -95,6 +95,41 @@ class SnapshotTests(unittest.TestCase):
                 ],
             )
 
+    def test_direct_counts_are_measured_once_and_checked_separately(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            status = "g2_bank=wan state=ready reason=none tests=5 required=5 first_mask=31 live_mask=0 used=4 capacity=126 reserved=0 retired=0"
+            failed = "g2_bank=lan state=failed reason=alias tests=1 required=5 first_mask=1 live_mask=3 used=0 capacity=0 reserved=3 retired=0"
+            (ppe / "accounting").write_text(
+                status + "\n" + failed + "\ng2_bank=lan state=private\n"
+            )
+            row = "BND IPv6 5T orig=private path=wired bank=wan family=2"
+            count = "observed=direct packets=9 bytes=18446744073709551614 source=qdma-g2"
+            ids = (1, 63, 64, 65, 126)
+            (ppe / "bind").write_text(
+                "".join(f"{i:05x} {row} id={n} {count}\n" for i, n in enumerate(ids))
+                + f"00005 {row} id=0 {count}\n"
+                + f"00006 {row} id=127 {count}\n"
+                + f"00007 {row} id=2 observed=high packets=9 bytes=88 source=qdma-g2\n"
+                + f"00008 {row} id=1 observed=low packets=9 bytes=88 source=qdma-g2-probe\n"
+                + "00009 BND IPv4 5T orig=private g2_check=66 path=wired bank=lan family=0 id=2 packets=4 bytes=300 source=qdma\n"
+            )
+            output = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True)
+            self.assertEqual(
+                output.splitlines(),
+                [
+                    "ppe " + status,
+                    "ppe " + failed,
+                    *(
+                        f"ppe_slot={i:05x} path=wired bank=wan family=2 id={n} {count}"
+                        for i, n in enumerate(ids)
+                    ),
+                    "ppe_slot=00009 g2_check=66 path=wired bank=lan family=0 id=2 packets=4 bytes=300 source=qdma",
+                    "ppe_bound=10 qdma_measured=6 unavailable=4 g2_direct=5",
+                ],
+            )
+
     def test_absent_debugfs(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(["sh", SNAPSHOT, tmp], capture_output=True)

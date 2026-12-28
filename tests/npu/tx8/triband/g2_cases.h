@@ -2,7 +2,7 @@
 /* Selected driver helpers with synthetic counters. Nothing runs on a board. */
 void check_g2(void)
 {
-    static struct tx8_g2_counter extra[2][TX8_G2_MAX];
+    static struct tx8_g2_bank extra[2];
     struct airoha_eth eth = {.npu=true, .qdma={{.regs=true},{.regs=true}}};
     struct airoha_qdma *q = eth.qdma;
     struct tx8_accounting ac = {};
@@ -16,7 +16,7 @@ void check_g2(void)
     tx8_g2_probes=UINT32_MAX;
     assert(tx8_g2_limit()==62);
     for (u32 policy=0; policy<16; policy++) {
-        ac=(struct tx8_accounting){.g2={extra[0],extra[1]}};
+        ac=(struct tx8_accounting){.g2={&extra[0],&extra[1]}};
         q[0].cfg=0x100 | policy;
         q[1].cfg=BIT(31) | policy;
         tx8_start(&p);
@@ -29,7 +29,7 @@ void check_g2(void)
     }
 
     q[0].cfg=q[1].cfg=0;
-    ac=(struct tx8_accounting){.g2={extra[0],extra[1]}};
+    ac=(struct tx8_accounting){.g2={&extra[0],&extra[1]}};
     tx8_start(&p);
     /* Regular G0/G1 allocations are exhausted first. Additional bindings
      * use disjoint pairs 1/65 .. 62/126 without changing the meter or MTU.
@@ -46,7 +46,7 @@ void check_g2(void)
                 assert(!*tx8_meter(&live) && !ac.g2_used[b]);
             } else if (i<153) {
                 unsigned id=i-90;
-                assert(e.tx8_group==(TX8_G2_KEY | id) && e.tx8_banks==BIT(b));
+                assert(e.tx8_group==(TX8_G2_KEY | (64+id)) && e.tx8_banks==BIT(b));
                 assert(*tx8_ib2(&live)==(prior | AIROHA_FOE_IB2_PORT_AG));
                 assert(*tx8_meter(&live)==((64+id)<<9));
                 assert(tx8_entry_key(&live,*tx8_ib2(&live))==e.tx8_group);
@@ -79,7 +79,7 @@ void check_g2(void)
     tx8_stop(&p);
 
     memset(extra,0,sizeof(extra));
-    ac=(struct tx8_accounting){.g2={extra[0],extra[1]}};
+    ac=(struct tx8_accounting){.g2={&extra[0],&extra[1]}};
     tx8_g2_first=true;
     tx8_g2_probes=1;
     tx8_start(&p);
@@ -101,7 +101,7 @@ void check_g2(void)
     live=rule(5,1);
     e=(struct airoha_flow_table_entry){.tx8_port=1,.hash=90};
     tx8_claim(&p,&e,&live,e.hash,false);
-    assert(e.tx8_group==129 && ac.g2_used[0]==1);
+    assert(e.tx8_group==193 && ac.g2_used[0]==1);
     struct airoha_flow_table_entry normal={.tx8_port=1,.hash=91};
     struct airoha_foe_entry fallback=rule(0,1);
     tx8_claim(&p,&normal,&fallback,normal.hash,false);
@@ -114,21 +114,21 @@ void check_g2(void)
     assert(!tx8_sample(&p,90,&live,NULL,&v,&r));
     assert(!strcmp(r.observed,"ambiguous") && ac.g2_ambiguous==1);
     tx8_release(&p,&e,false);
-    assert(extra[0][0].slot.retired && ac.g2_used[0]==0);
+    assert(extra[0].slots[65].retired && ac.g2_used[0]==0);
 
     live=rule(5,1);
     tx8_claim(&p,&e,&live,90,false);
-    assert(e.tx8_group==130);
+    assert(e.tx8_group==194);
     q[0].value[2][0][2]=0;
     assert(!tx8_sample(&p,90,&live,NULL,&v,&r));
-    assert(!strcmp(r.observed,"reset") && extra[0][1].slot.retired);
+    assert(!strcmp(r.observed,"reset") && extra[0].slots[66].retired);
     tx8_release(&p,&e,false);
     live=rule(0,1);
     tx8_claim(&p,&e,&live,90,false);
-    assert(e.tx8_group==131);
+    assert(e.tx8_group==195);
     tx8_release(&p,&e,true);
-    assert(extra[0][2].slot.retired && !ac.g2_used[0]);
-    /* Failed upper baseline cannot publish a partial pair. */
+    assert(extra[0].slots[67].retired && !ac.g2_used[0]);
+    /* Failed second baseline cannot publish a partial pair. */
     q[0].fail_at=q[0].selects+7;
     live=rule(0,1);
     tx8_claim(&p,&e,&live,90,false);
@@ -138,7 +138,7 @@ void check_g2(void)
     tx8_stop(&p);
     /* A policy change during a read invalidates it. Never overwrite
      * someone else's configuration on teardown. */
-    ac=(struct tx8_accounting){.g2={NULL,extra[1]}};
+    ac=(struct tx8_accounting){.g2={NULL,&extra[1]}};
     tx8_start(&p);
     assert(ac.enabled[0]==3 && ac.enabled[1]==7);
     spin_lock_bh(NULL);
@@ -153,18 +153,18 @@ void check_g2(void)
     q[1].cfg=0;
     /* Active G2-only bindings must also block bank migration. */
     memset(extra,0,sizeof(extra));
-    ac=(struct tx8_accounting){.g2={extra[0],extra[1]}};
+    ac=(struct tx8_accounting){.g2={&extra[0],&extra[1]}};
     tx8_start(&p);
     spin_lock_bh(NULL);
     e=(struct airoha_flow_table_entry){.tx8_port=1,.hash=450};
     live=rule(0,1);
     tx8_claim(&p,&e,&live,e.hash,false);
-    assert(e.tx8_group==129);
+    assert(e.tx8_group==193);
     tx8_release(&p,&e,false);
     assert(!ac.g2_used[0]);
     live=rule(0,1);
     tx8_claim(&p,&e,&live,e.hash,false);
-    assert(e.tx8_group==129 && !tx8_sample(&p,e.hash,&live,NULL,&v,&r));
+    assert(e.tx8_group==193 && !tx8_sample(&p,e.hash,&live,NULL,&v,&r));
     spin_unlock_bh(NULL);
     airoha_tx8_migrate(&p);
     assert(ac.migrated);

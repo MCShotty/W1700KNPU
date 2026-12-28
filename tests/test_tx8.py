@@ -77,14 +77,30 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unknown'):
             tx8_candidate.read_spec(root, 'r99')
 
+    def test_g2_allocation_qualification_and_legacy_controls(self):
+        tool = ROOT / 'tests/npu/tx8/triband/counter_driver.py'
+        result = json.loads(subprocess.check_output([sys.executable, tool]))
+        checks = result['g2_direct']
+        self.assertEqual(checks['usable_per_bank'], 126)
+        self.assertEqual(checks['release_and_reuse'], 252)
+        self.assertEqual(checks['simultaneous'], 182 + 252)
+        self.assertEqual(checks['reference_tags'], [1, 66, 63, 64, 126])
+        for flag in ('alias_faults_rejected', 'stale_owner_rejected',
+                     'stop_requires_requalification'):
+            self.assertTrue(checks[flag])
+        self.assertTrue(result['g2']['tc_excluded'])
+        self.assertTrue(result['probe_excluded_from_tc'])
+
     def test_mixed_modules_and_changed_radio_patch_are_rejected(self):
         for name, _ in tx8_candidate.R6_PATCHES:
             root = self.copy_inputs()
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        verify_merged_image.verify_radio_revision('airoha-eth.ko', ['w1700k_ppe=qdma-v3'], 'abc-tx8-r6')
-        for tag in ([], ['w1700k_ppe=qdma-v1'], ['w1700k_ppe=qdma-v2'], ['w1700k_ppe=bad'], ['w1700k_ppe=qdma-v3'] * 2):
+        current = ['w1700k_ppe=qdma-v4']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3)]
+        verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
+        for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):
                 verify_merged_image.verify_radio_revision('airoha-eth.ko', tag, 'abc-tx8-r6')
         for name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):

@@ -24,22 +24,13 @@ for radio in "$root"/ieee80211/phy*/mt76/npu_state; do
     ' "$radio"
     found=1
 done
-if [ -r "$root/ppe/accounting" ]; then
-    awk '/^qdma=off$/ || /^lan=[01] wan=[01] active=[0-9]+ retired=[0-9]+ full=[0-9]+ errors=[0-9]+ invalid=[0-9]+$/ {
-        print "ppe", $0
-    }
-    /^lan_slots=[0-9]+ wan_slots=[0-9]+ lan_capacity=[0-9]+ wan_capacity=[0-9]+ wifi=[01] wifi_in=[0-9]+ paired=[0-9]+ probe_limit=[0-9]+ probe_full=[0-9]+ ambiguous=[0-9]+ migrated=[01]$/ {
-        print "ppe", $0
-    }
-    /^g2_limit=[0-9]+ g2_first=[01] g2_lan=[0-9]+ g2_wan=[0-9]+ g2_lan_capacity=[0-9]+ g2_wan_capacity=[0-9]+ g2_ambiguous=[0-9]+ policy_changes=[0-9]+$/ {
-        print "ppe", $0
-    }' "$root/ppe/accounting"
-    found=1
-fi
+# Reading bind can complete or reject a G2 check. Sample status afterward,
+# buffering only the redacted rows so the reported state reflects this read.
+summary=
 if [ -r "$root/ppe/bind" ]; then
     # Never echo raw entries. Keep packet and byte values as decimal strings
     # so awk on a 32-bit target cannot round a 64-bit counter.
-    awk '
+    summary=$(awk '
         $2 == "BND" && length($1)==5 && $1 ~ /^[[:xdigit:]]+$/ {
             total++
             info=""
@@ -47,17 +38,24 @@ if [ -r "$root/ppe/bind" ]; then
                 $(NF-5) ~ /^bank=(lan|wan|pending)$/ && $(NF-4) ~ /^family=[01]$/ &&
                 $(NF-3) ~ /^id=[0-9]+$/)
                 info=" " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
-            # G2 IDs are the programmed tag. observed identifies the
-            # active member of the paired reads. Keep these out of TC totals.
+            if (info ~ /path=wired / && NF>=11 && $(NF-7) ~ /^g2_check=(1|66|63|64|126)$/)
+                info=" " $(NF-7) info
+            # Direct counters carry the exact seven-bit ID. A check or paired
+            # probe must never be reclassified as a direct measurement.
             if (NF>=11 && $(NF-7)=="path=wired" && $(NF-6) ~ /^bank=(lan|wan)$/ &&
-                $(NF-5)=="family=2" && $(NF-4) ~ /^id=(6[5-9]|[7-9][0-9]|1[01][0-9]|12[0-6])$/ &&
-                $(NF-3) ~ /^observed=(low|high|pending|ambiguous|reset|unavailable)$/) {
+                $(NF-5)=="family=2" && $(NF-4) ~ /^id=([1-9]|[1-9][0-9]|1[01][0-9]|12[0-6])$/ &&
+                $(NF-3) ~ /^observed=(direct|low|high|pending|ambiguous|reset|unavailable)$/) {
                 info=" " $(NF-7) " " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
-                if ($NF=="source=qdma-g2-probe" && $(NF-3) ~ /^observed=(low|high)$/ &&
-                    $(NF-2) ~ /^packets=[1-9][0-9]*$/ && $(NF-1) ~ /^bytes=[1-9][0-9]*$/) {
+                if ($(NF-2) ~ /^packets=[1-9][0-9]*$/ && $(NF-1) ~ /^bytes=[1-9][0-9]*$/) {
+                    if ($NF=="source=qdma-g2" && $(NF-3)=="observed=direct") {
+                        measured++
+                        direct++
+                    } else if ($NF=="source=qdma-g2-probe" && $(NF-3) ~ /^observed=(low|high)$/ &&
+                               substr($(NF-4),4)+0 >= 65)
+                        g2++
+                    else next
                     print "ppe_slot=" $1 info, $(NF-2), $(NF-1), $NF
-                    g2++
-                } else if ($NF=="source=unavailable")
+                } else if ($NF=="source=unavailable" && $(NF-3)!="observed=direct")
                     print "ppe_slot=" $1 info, $NF
                 next
             }
@@ -71,12 +69,31 @@ if [ -r "$root/ppe/bind" ]; then
         }
         END {
             printf "ppe_bound=%d qdma_measured=%d unavailable=%d", total, measured, total-measured-probes-g2
+            if (direct) printf " g2_direct=%d", direct
             if (probes) printf " qdma_probes=%d", probes
             if (g2) printf " g2_probes=%d", g2
             print ""
         }
-    ' "$root/ppe/bind"
+    ' "$root/ppe/bind")
     found=1
+fi
+if [ -r "$root/ppe/accounting" ]; then
+    awk '/^qdma=off$/ || /^lan=[01] wan=[01] active=[0-9]+ retired=[0-9]+ full=[0-9]+ errors=[0-9]+ invalid=[0-9]+$/ {
+        print "ppe", $0
+    }
+    /^lan_slots=[0-9]+ wan_slots=[0-9]+ lan_capacity=[0-9]+ wan_capacity=[0-9]+ wifi=[01] wifi_in=[0-9]+ paired=[0-9]+ probe_limit=[0-9]+ probe_full=[0-9]+ ambiguous=[0-9]+ migrated=[01]$/ {
+        print "ppe", $0
+    }
+    /^g2_limit=[0-9]+ g2_first=[01] g2_lan=[0-9]+ g2_wan=[0-9]+ g2_lan_capacity=[0-9]+ g2_wan_capacity=[0-9]+ g2_ambiguous=[0-9]+ policy_changes=[0-9]+$/ {
+        print "ppe", $0
+    }
+    /^g2_bank=(lan|wan) state=(off|invalid|blocked|testing|ready|failed) reason=(none|options|memory|migration|policy|read|alias|reset|mismatch|ownership|foreign|readback) tests=[0-5] required=5 first_mask=[0-9]+ live_mask=[0-9]+ used=[0-9]+ capacity=[0-9]+ reserved=[0-9]+ retired=[0-9]+$/ {
+        print "ppe", $0
+    }' "$root/ppe/accounting"
+    found=1
+fi
+if [ -n "$summary" ]; then
+    printf '%s\n' "$summary"
 fi
 if [ "$found" = 0 ]; then
     echo "No readable mt76 or PPE debugfs counters" >&2

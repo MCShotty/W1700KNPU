@@ -17,6 +17,8 @@ typedef uint64_t u64;
 #define AIROHA_FOE_DPI BIT(7)
 #define AIROHA_FOE_TUNNEL BIT(6)
 #define AIROHA_FOE_TUNNEL_ID GENMASK(5,0)
+#define BIT_ULL(n) (1ULL<<(n))
+#define __ffs64(v) __builtin_ctzll(v)
 #define BIT(n) (1U << (n))
 #define GENMASK(h,l) ((UINT32_MAX << (l)) & (UINT32_MAX >> (31 - (h))))
 #define FIELD_GET(m,x) (((x) & (m)) >> __builtin_ctz(m))
@@ -53,6 +55,8 @@ struct airoha_foe_stats64 {u64 bytes,packets;};
 struct airoha_qdma {
     bool regs,blocked,parked,timeout,rollover;
     u32 cfg,cmd,selects,fail_at,flip_at;
+    u32 race_at,race_id;
+    u32 g2_reads[127];
     u64 value[3][2][127];
 };
 struct airoha_eth {struct airoha_qdma qdma[2]; bool npu;};
@@ -61,6 +65,7 @@ struct airoha_flow_table_entry {
     struct airoha_foe_stats64 stats;
     u32 hash,type;
     u8 tx8_port,tx8_group,tx8_banks;
+    u64 tx8_binding;
     u32 tx8_generation;
 };
 struct flow_cls_offload {struct {u64 pkts,bytes;} stats;};
@@ -89,9 +94,14 @@ static void airoha_qdma_wr(struct airoha_qdma *q,u32 reg,u32 cmd)
     unsigned family=cmd>>17, id=cmd&127;
     assert(held && reg==0x804 && !(cmd & ~(BIT(18)|BIT(17)|BIT(16)|127)));
     assert(family<=2 && id && id<(family==2 ? 127 : family==1 ? 31 : 63));
-    assert((family || id!=31) && (family!=2 || (id!=63 && id!=64)));
+    assert(family || id!=31);
     assert((q->cfg & BIT(31)) && !(q->cfg & BIT(family)));
     q->cmd=cmd; q->selects++;
+    if (family==2) q->g2_reads[id]++;
+    if (q->selects==q->race_at) {
+        q->value[0][0][q->race_id]+=128;
+        q->value[0][1][q->race_id]++;
+    }
     if(q->flip_at==q->selects) q->cfg^=BIT(1);
 }
 #define airoha_qdma_set(q,r,b) do {assert((r)==0x800 && (b)==BIT(31));(q)->cfg|=(b);} while(0)
@@ -112,6 +122,7 @@ static struct airoha_foe_entry rule(unsigned type,unsigned port)
     return h;
 }
 void check_g2(void);
+void check_direct(void);
 int main(void)
 {
     struct airoha_eth eth={.npu=true};
@@ -129,7 +140,7 @@ int main(void)
     assert(ac.enabled[0]==3 && ac.enabled[1]==1);
     assert(lan->cfg==0x80000100U && wan->cfg==0x80000002U);
     tx8_stop(&p); assert(lan->cfg==0x100 && wan->cfg==2);
-    wan->cfg=0; tx8_start(&p);
+    wan->cfg=0; tx8_start(&p); e.tx8_generation=ac.generation;
     assert(ac.enabled[0] && ac.enabled[1]);
     spin_lock_bh(NULL);
     for(unsigned i=0;i<5;i++){
@@ -349,7 +360,13 @@ int main(void)
     assert(e.tx8_group==1 && e.tx8_banks==1);
     spin_unlock_bh(NULL); tx8_stop(&p);
     check_g2();
-    printf("{\"g2\":{\"per_bank\":62,\"combined_tags\":306,\"tc_excluded\":true,\"policy_controls\":16,\"conflict_retired\":true},"
+    check_direct();
+    printf("{\"g2_direct\":{\"usable_per_bank\":126,\"qualified_banks\":2,\"direct_ids\":252,"
+           "\"regular_ids\":182,\"simultaneous\":434,\"release_and_reuse\":252,"
+           "\"reference_tags\":[1,66,63,64,126],\"distinct_samples_per_tag\":2,"
+           "\"alias_faults_rejected\":true,\"stale_owner_rejected\":true,"
+           "\"stop_requires_requalification\":true},"
+           "\"g2\":{\"per_bank\":62,\"combined_tags\":306,\"tc_excluded\":true,\"policy_controls\":16,\"conflict_retired\":true},"
            "\"per_bank\":91,\"single_bank_bindings\":182,\"wifi_ingress_in_mix\":%u,"
            "\"probe_quota_enforced\":true,\"paired_probe_bindings\":91,\"partial_claim_rolled_back\":true,"
            "\"ambiguous_retired\":true,\"probe_excluded_from_tc\":true,\"migration_closed\":true,"
@@ -357,3 +374,4 @@ int main(void)
            "\"reset_retired\":true,\"timeout_disabled_bank\":true}\n",wifi_in);
 }
 #include "g2_cases.h"
+#include "g2_direct_cases.h"
