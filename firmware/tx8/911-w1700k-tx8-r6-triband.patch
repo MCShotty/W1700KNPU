@@ -1,5 +1,21 @@
 Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layout
 
+--- a/util.c
++++ b/util.c
+@@ -140,4 +140,5 @@
+ EXPORT_SYMBOL_GPL(__mt76_worker_fn);
+ 
+ MODULE_DESCRIPTION("MediaTek MT76x helpers");
++MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_LICENSE("Dual BSD/GPL");
+--- a/mt76_connac_mcu.c
++++ b/mt76_connac_mcu.c
+@@ -3620,4 +3620,5 @@
+ 
+ MODULE_AUTHOR("Lorenzo Bianconi <lorenzo@kernel.org>");
+ MODULE_DESCRIPTION("MediaTek MT76x connac layer helpers");
++MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_LICENSE("Dual BSD/GPL");
 --- a/mt76.h
 +++ b/mt76.h
 @@ -1126,6 +1126,14 @@
@@ -39,7 +55,7 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
  	} else {
 --- a/mt7996/dma.c
 +++ b/mt7996/dma.c
-@@ -130,7 +130,15 @@
+@@ -130,7 +130,18 @@
  
  	/* data tx queue */
  	if (is_mt7996(&dev->mt76)) {
@@ -52,11 +68,14 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
 +				   MT7996_TXQ_BAND0);
 +			TXQ_CONFIG(1, WFDMA0, MT_INT_TX_DONE_BAND2,
 +				   MT7996_TXQ_BAND2);
++			/* Prefetch still indexes the third entry. */
++			TXQ_CONFIG(2, WFDMA0, MT_INT_TX_DONE_BAND1,
++				   MT7996_TXQ_BAND1);
 +		} else if (mt76_npu_device_active(&dev->mt76)) {
  			TXQ_CONFIG(0, WFDMA0, MT_INT_TX_DONE_BAND2,
  				   MT7996_TXQ_BAND2);
  			TXQ_CONFIG(1, WFDMA0, MT_INT_TX_DONE_BAND0,
-@@ -700,7 +708,8 @@
+@@ -700,7 +711,8 @@
  	if (is_mt7996(&dev->mt76) && mt76_npu_device_active(&dev->mt76))
  		ret = mt7996_init_tx_queues(&dev->phy, MT_TXQ_ID(0),
  					    MT7996_NPU_TX_RING_SIZE,
@@ -81,8 +100,8 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
  	     (band == MT_BAND2 && mt76_npu_device_active(&dev->mt76)))) {
  		int i;
  
-+		if (!dev->mt76.phys[band - 1] ||
-+		    !dev->mt76.phys[band - 1]->q_tx[0]) {
++		if (dev->mt76.tx8_dual &&
++		    (!dev->mt76.phys[band - 1] || !dev->mt76.phys[band - 1]->q_tx[0])) {
 +			ret = -ENODEV;
 +			goto error;
 +		}
@@ -189,11 +208,12 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
  extern struct pci_driver mt7996_pci_driver;
 --- a/mt7996/mmio.c
 +++ b/mt7996/mmio.c
-@@ -16,6 +16,11 @@
+@@ -16,6 +16,12 @@
  
  static bool wed_enable;
  module_param(wed_enable, bool, 0644);
 +
++MODULE_INFO(w1700k_tx8, "r6");
 +bool tx8_shared_ppe = true;
 +module_param(tx8_shared_ppe, bool, 0444);
 +MODULE_PARM_DESC(tx8_shared_ppe,
@@ -306,7 +326,7 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
  
  	mt7996_npu_bypass_check(dev);
  }
-@@ -3340,6 +3367,112 @@
+@@ -3340,6 +3367,114 @@
  	return idle;
  }
  
@@ -387,7 +407,9 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
 +	if (!q || !mt76_queue_is_npu_tx(q) || q->ndesc != MT7996_NPU_TX_RING_SIZE ||
 +	    q->hw_idx != (group ? MT7996_TXQ_BAND2 : MT7996_TXQ_BAND0) ||
 +	    FIELD_GET(MT_QFLAG_WED_RING, q->flags) != group ||
-+	    !q->wed_regs || atomic_read(&mvif->tx8_changing))
++	    q->wed_regs != 0x30d0a0 + 16 * group ||
++	    q->regs != mdev->mmio.regs + (group ? 0xd8450 : 0xd4420) ||
++	    atomic_read(&mvif->tx8_changing))
 +		goto unavailable;
 +
 +	/* Optional A/B control keeps the original concurrent-band guard. */
@@ -419,7 +441,7 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
  static int
  mt7996_net_fill_forward_path(struct ieee80211_hw *hw,
  			     struct ieee80211_vif *vif,
-@@ -3352,6 +3485,9 @@
+@@ -3352,6 +3487,9 @@
  	struct mt7996_sta_link *msta_link;
  	struct mt7996_vif_link *link;
  	struct mtk_wed_device *wed;
@@ -429,7 +451,7 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
  
  	link = mt7996_vif_link(dev, vif, msta->deflink_id);
  	if (!link)
-@@ -3455,6 +3591,7 @@
+@@ -3455,6 +3593,7 @@
  	if (sta_links_destroy)
  		mt7996_vif_link_roc_abort(dev, vif);
  
@@ -437,7 +459,7 @@ Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layou
  	mutex_lock(&dev->mt76.mutex);
  
  	if (!old_links) {
-@@ -3493,6 +3630,7 @@
+@@ -3493,6 +3632,7 @@
  
  out:
  	mutex_unlock(&dev->mt76.mutex);

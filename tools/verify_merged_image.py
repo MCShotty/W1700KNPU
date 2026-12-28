@@ -255,6 +255,17 @@ def image_versions(root, build, lock):
     if len(dates) != 1 or re.findall(r'^PKG_SOURCE_VERSION:=(.+)$', makefile, re.M) != [mt76]:
         raise ValueError('Prepared mt76 recipe differs from its pin')
     revision = (root / 'firmware/overlay/openwrt/version').read_text().strip()
+    if revision.endswith('-tx8-r6') or 'tx8_revision' in lock:
+        import tx8_candidate
+        spec = tx8_candidate.read_spec(root, 'r6')
+        patch = 'package/kernel/mt76/patches/' + tx8_candidate.RADIO
+        if (tx8_candidate.selected_revision(lock) != 'r6' or
+                lock.get('checked_npu_first_start') != 'tx8' or
+                lock.get('checked_npu_pair') != spec['checked_npu_pair'] or
+                files.get(patch) != spec['radio_patch_sha256'] or
+                sha(build / patch) != spec['radio_patch_sha256'] or
+                files[recipe] != spec['mt76_recipe_sha256']):
+            raise ValueError('TX8 r6 radio, pair or version mismatch')
     # The merge label identifies the integrated upstream tree. The carrier
     # checkout is a different commit. Bind the TX iteration to the snapshot.
     carrier = lock['openwrt']['base']
@@ -287,9 +298,17 @@ def module(path, kernel):
     defined = {s.name for s in table.iter_symbols() if s['st_shndx'] != 'SHN_UNDEF'}
     imports = {s.name for s in table.iter_symbols() if s['st_shndx'] == 'SHN_UNDEF'}
     return dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
-                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends='))],
+                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8='))],
                 npu_definitions=sorted(s for s in defined if 'npu' in s),
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
+
+
+def verify_radio_revision(name, info, revision):
+    if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
+        return
+    tags = [v for v in info if v.startswith('w1700k_tx8=')]
+    if tags != (['w1700k_tx8=r6'] if revision.endswith('-tx8-r6') else []):
+        raise ValueError(f'{name} does not match the selected TX8 radio revision')
 
 
 def verify_control_ownership(name, defined, imports):
@@ -443,6 +462,7 @@ def main():
         path = root / 'lib/modules' / release / name
         row, defined, imports = module(path, release)
         modules[name] = row
+        verify_radio_revision(name, row["info"], revision)
         verify_control_ownership(name, defined, imports)
         if name == 'mt7996e.ko':
             assert 'mt76_npu_init' in imports

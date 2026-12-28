@@ -74,11 +74,7 @@ def test_ppe(h, lib):
     address = h.request_address
     before = len(h.mmio)
     init = linux.exchange(lib, h, address, "PPE_HW_NAT_INIT")
-    assert (
-        init["flags"] == "0x2801"
-        and init["reply"] == "0x2807"
-        and init["linux_rc"] == 0
-    )
+    assert init["flags"] == "0x2801" and init["reply"] == "0x2807" and init["linux_rc"] == 0
     applied = [
         e
         for e in h.mmio[before:]
@@ -115,14 +111,9 @@ def test_ppe(h, lib):
 
 
 def boot(pair, publication, driver, work, result):
-    code, data = [
-        (publication / f).read_bytes()
-        for f in ("CODE-copied.bin", "DATA-published.bin")
-    ]
+    code, data = [(publication / f).read_bytes() for f in ("CODE-copied.bin", "DATA-published.bin")]
     (addr,) = struct.unpack_from("<I", data, 0x6328)
-    h, paths, files, m = raw.load(
-        pair, factory=partial(Peer, request=addr), published=(code, data)
-    )
+    h, paths, files, m = raw.load(pair, factory=partial(Peer, request=addr), published=(code, data))
     h.hart = 0
     h.cpu.context_restore(h.fresh)
     assert h.reset() == 0x8400420A
@@ -195,16 +186,9 @@ def watch_clear(cpu, inode, result):
         w32(peer, addr, 1)
         ret = peer.reg_read(rv.UC_RISCV_REG_RA)
         peer.emu_start(publish, ret, count=100000)
-        assert (
-            peer.reg_read(rv.UC_RISCV_REG_PC) == ret
-            and peer.reg_read(rv.UC_RISCV_REG_A0) == 0
-        )
+        assert peer.reg_read(rv.UC_RISCV_REG_PC) == ret and peer.reg_read(rv.UC_RISCV_REG_A0) == 0
         assert rd(peer, inode["npu_emulation_inode_state"] + 8) == 1
-        assert (
-            rd(peer, STATE + 16) == 1
-            and rd(peer, ADM) == 1
-            and rd(peer, STATE + 8) == 0
-        )
+        assert rd(peer, STATE + 16) == 1 and rd(peer, ADM) == 1 and rd(peer, STATE + 8) == 0
         result["bad_icv_readback_rejected"] = True
 
     return cpu.hook_add(u.UC_HOOK_CODE, visit, begin=store, end=store)
@@ -403,9 +387,7 @@ class Live:
                 out = self.msg(words)
             if words[6] >= 327:
                 print("Completed setup sequence", words[6], flush=True)
-            assert (
-                out[:2] == words[:2] and out[3:13] == words[3:13] and not any(out[15:])
-            )
+            assert out[:2] == words[:2] and out[3:13] == words[3:13] and not any(out[15:])
             assert out[2] == 0x3252434E and out[14] == 0, (cmd, out)
 
         for cmd in commands:
@@ -478,9 +460,7 @@ class Live:
                         out = self.msg(rro.words(req))
                         rro.reply(req, rro.packed(out))
                         assert (
-                            c.mem_read(
-                                broker + oracle.layout["owner_offset"], len(journal)
-                            )
+                            c.mem_read(broker + oracle.layout["owner_offset"], len(journal))
                             == journal
                         )
                         if not i % 32:
@@ -504,12 +484,8 @@ class Live:
             w32(c, 0x1EC0D000 + offset, value)
         change = dict(zip(wlan.A, tx))
         change[wlan.TXFREE] = event
-        txbuf = watch_readback(
-            c, files, "cold-tx-buffer", "npu_emulation_txbuf_publish", result
-        )
-        txdone = watch_readback(
-            c, files, "cold-txdone", "npu_emulation_desc10_publish", result
-        )
+        txbuf = watch_readback(c, files, "cold-tx-buffer", "npu_emulation_txbuf_publish", result)
+        txdone = watch_readback(c, files, "cold-txdone", "npu_emulation_desc10_publish", result)
         watch = watch_clear(c, raw.image.symbols(files["cold-inode"]), result)
         for item in wlan.expected(True, 2):
             if item["kind"] != "message":
@@ -518,13 +494,8 @@ class Live:
             # must preserve the ticket, journal, sequence and mailbox.
             ticket = C.c_uint32(0)
             serial = self.control.lib.serial()
-            self.control.call(
-                "reset_slot", 0, 1, C.byref(ticket), expected=-errno.EAGAIN
-            )
-            assert (
-                not ticket.value
-                and self.control.lib.serial() == serial == self.seq() - 1
-            )
+            self.control.call("reset_slot", 0, 1, C.byref(ticket), expected=-errno.EAGAIN)
+            assert not ticket.value and self.control.lib.serial() == serial == self.seq() - 1
             assert len(self.control.calls) == result["early_resets_deferred"]
             self.control.compare()
             result["early_resets_deferred"] += 1
@@ -533,10 +504,7 @@ class Live:
         c.hook_del(watch)
         result["txbuf_publications"] = txbuf()
         result["txdone_publications"] = txdone()
-        assert (
-            result["txbuf_publications"] == 53260
-            and result["txdone_publications"] == 25606
-        )
+        assert result["txbuf_publications"] == 53260 and result["txdone_publications"] == 25606
         assert result["icv_stores"] == 1026 and result["bad_icv_readback_rejected"]
         assert self.seq() == 334
         assert len(self.control.calls) == result["early_resets_deferred"] == 38
@@ -554,9 +522,7 @@ def run_until(cpu, context, target):
         cpu.emu_start(pc, END, count=1)
         pc = cpu.reg_read(rv.UC_RISCV_REG_PC)
     cpu.emu_start(pc, target, timeout=5000000)
-    assert cpu.reg_read(rv.UC_RISCV_REG_PC) == target, hex(
-        cpu.reg_read(rv.UC_RISCV_REG_PC)
-    )
+    assert cpu.reg_read(rv.UC_RISCV_REG_PC) == target, hex(cpu.reg_read(rv.UC_RISCV_REG_PC))
     return cpu.context_save()
 
 
@@ -578,16 +544,19 @@ def exercise_gate(live, result):
         "wrong_depth": (0x1EC0D0B4, 512 if result["revision"] == "r6" else 1024),
         "stale_boot": (cold + 16, 0),
     }
+    if result["revision"] == "r6":
+        # The extra 512 host entries consume 0x1a000 more bytes. Put RX0 at
+        # the old end to ensure the full enlarged interval is protected.
+        controls["upper_ring_tail_alias"] = (0x1EC0D180, 0x83A9A000)
+        # npu_cold_setup.tx2_register, the accepted HIF2 address.
+        assert rd(c, cold + 388) == 0x200D8450
+        controls["single_hif"] = (cold + 388, 0x200D4450)
     for label, (address, value) in controls.items():
         guest = isolate(c)
         assert rd(guest, address) != value
         w32(guest, address, value)
         run_until(guest, live.contexts[0], window)
-        assert (
-            not rd(guest, STATE + 4)
-            and not rd(guest, STATE + 8)
-            and rd(guest, ADM) == 1
-        ), label
+        assert not rd(guest, STATE + 4) and not rd(guest, STATE + 8) and rd(guest, ADM) == 1, label
         assert not rd(guest, 0x3E904708), label
     result["blocked_start"] = list(controls)
 
@@ -632,9 +601,7 @@ def exercise_gate(live, result):
         c.context_restore(live.contexts[i])
         targets = [pc for pc in STARTUPS[i][2:] if pc]
         handles = [
-            c.hook_add(
-                u.UC_HOOK_CODE, lambda cpu, *args: cpu.emu_stop(), begin=pc, end=pc
-            )
+            c.hook_add(u.UC_HOOK_CODE, lambda cpu, *args: cpu.emu_stop(), begin=pc, end=pc)
             for pc in targets
         ]
         c.ctl_flush_tb()
@@ -661,13 +628,9 @@ def exercise_gate(live, result):
     result["closed_epoch"] = rd(c, STATE)
     post = live.fork()
     seq = post.seq()
-    late = rro.probe(
-        live.plan, rro.RESET, seq, [(10, 0), (11, 2), (12, 1156), (13, 3), (14, 0)]
-    )
+    late = rro.probe(live.plan, rro.RESET, seq, [(10, 0), (11, 2), (12, 1156), (13, 3), (14, 0)])
     assert post.msg(rro.words(late))[7] == 5 and post.seq() == seq
-    assert (
-        rd(post.c, ADM) == 1 and rd(post.c, STATE) == 2 and rd(post.c, STATE + 8) == 1
-    )
+    assert rd(post.c, ADM) == 1 and rd(post.c, STATE) == 2 and rd(post.c, STATE + 8) == 1
     post.meter.close()
     result["reset_after_close_refused"] = True
 
@@ -734,9 +697,7 @@ def refuse_invalid_resets(live, result):
             assert peer.msg(valid)[7] == 0
             begin = rro.probe(live.plan, rro.MCU_BEGIN, seq + 1, fields[:3])
             assert peer.msg(rro.words(begin))[7] == 0
-            error = rro.probe(
-                live.plan, rro.MCU_COMPLETE, seq + 2, fields[:3] + [(13, 0xFFFFFFFB)]
-            )
+            error = rro.probe(live.plan, rro.MCU_COMPLETE, seq + 2, fields[:3] + [(13, 0xFFFFFFFB)])
             assert peer.msg(rro.words(error))[7] != 0
         assert rd(c, ADM) == 1 and rd(c, STATE + 16) == 1 and rd(c, live.broker + 4)
         assert rro.words(c.mem_read(STATE + 84, 20)) == [0] * 5
@@ -792,17 +753,12 @@ def receive_cases(code, data):
 
     ref = json.loads((folder / "RX_PUBLICATION.json").read_bytes())["cases"]
     for row in ref:
-        assert (
-            trial(code, data, row["group"], row["head"], row["busy"], row["reloaded"])
-            == row
-        )
+        assert trial(code, data, row["group"], row["head"], row["busy"], row["reloaded"]) == row
     copies = 0
     for group in [0, 1]:
         for head in [37, 511]:
             for early in [False, True]:
-                reply = trial(
-                    code, data, group, head, False, False, partial(finish, early=early)
-                )
+                reply = trial(code, data, group, head, False, False, partial(finish, early=early))
                 assert reply["publication"] == [
                     "extra",
                     "info",
@@ -812,9 +768,7 @@ def receive_cases(code, data):
                     "index",
                 ]
                 copies += 1
-    return dict(
-        selection=len(ref), congested=sum(x["busy"] for x in ref), copies=copies
-    )
+    return dict(selection=len(ref), congested=sum(x["busy"] for x in ref), copies=copies)
 
 
 def main():
@@ -838,18 +792,9 @@ def main():
     loader = json.loads((args.publication.parent / "result.json").read_bytes())
     for name, pin in loader["publication_output"].items():
         assert digest(args.publication / name) == pin
-    assert (
-        loader["passed"]
-        and len(loader["cases"]) == 60
-        and len(loader["rejected_mutants"]) == 8
-    )
-    assert loader["inputs"][str(args.driver.resolve().relative_to(ROOT))] == digest(
-        args.driver
-    )
-    assert (
-        loader["publication_output"]["CODE-copied.bin"]
-        == spec["checked_npu_pair"]["code"]
-    )
+    assert loader["passed"] and len(loader["cases"]) == 60 and len(loader["rejected_mutants"]) == 8
+    assert loader["inputs"][str(args.driver.resolve().relative_to(ROOT))] == digest(args.driver)
+    assert loader["publication_output"]["CODE-copied.bin"] == spec["checked_npu_pair"]["code"]
     result = dict(
         pair=spec["checked_npu_pair"],
         physical=False,

@@ -38,11 +38,7 @@ def descriptor(lane, length):
         spans.append(n)
         todo -= n
     txp[39] = len(spans)
-    desc = (
-        struct.pack("<IIII", 1 | (76 << 1) | (length << 18), dma, 0, 0)
-        + txp
-        + bytes(116)
-    )
+    desc = struct.pack("<IIII", 1 | (76 << 1) | (length << 18), dma, 0, 0) + txp + bytes(116)
     row = dict(
         group=lane,
         dma_addr=dma,
@@ -69,9 +65,7 @@ def run(pair):
         (pair / "DATA.bin").read_bytes(),
         json.loads(manifest),
     )
-    args = dict(
-        pins=(pins["code"], pins["data"]), manifest_pin=sha256(manifest).hexdigest()
-    )
+    args = dict(pins=(pins["code"], pins["data"]), manifest_pin=sha256(manifest).hexdigest())
     send = Peer(pair, **args)
     receive = ReturnPeer(pair, retry=True, **args)
     lengths = [64, 1500, 4095, 4096, 6143, 8191]
@@ -80,10 +74,7 @@ def run(pair):
             desc, row = descriptor(lane, length)
             assert not send.run(desc, row, busy=True)["advanced"]
             transfer = send.run(desc, row)
-            assert (
-                transfer["wire_txp_length"] == length
-                and transfer["working_slot_released"]
-            )
+            assert transfer["wire_txp_length"] == length and transfer["working_slot_released"]
     returns = {}
     for mode in (
         "ready",
@@ -94,18 +85,13 @@ def run(pair):
         "both-busy",
         "stay-busy",
     ):
-        _, result = receive.receive(
-            [0, 8191, 8192, 24575], mode=mode, followup=mode == "both-busy"
-        )
+        _, result = receive.receive([0, 8191, 8192, 24575], mode=mode, followup=mode == "both-busy")
         if mode in ("empty", "no-replacement"):
             assert not result["consumed"]
         elif mode == "stay-busy":
             assert result["host_must_retain"] and result["private_owner_retained"]
         else:
-            assert (
-                result["host_ids_forwarded"] == [8192, 24575]
-                and result["packet_returns"] == 1
-            )
+            assert result["host_ids_forwarded"] == [8192, 24575] and result["packet_returns"] == 1
             assert result["firmware_ids_returned"] == [0, 8191]
         returns[mode] = {
             k: result[k]

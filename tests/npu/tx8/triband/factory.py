@@ -229,6 +229,8 @@ def probe(modules):
         u.reg_write(X + 26, 5)
         execute(u, PCI + 0x7154, PCI + 0x7170)
         row["group"] = u.reg_read(X + 25)
+    # Queue +0x70 is a bit mask, not a single band number. Confirm the bit
+    # test against the actual two-transport callback for all traffic IDs.
     choices = {}
     for band in range(3):
         selected = set()
@@ -236,21 +238,45 @@ def probe(modules):
             put(u, OUT, 0)
             assert call(u, walk, TRANS[0], band, tid, OUT, OUT + 8) == 0
             p = get(u, OUT)
-            assert (
-                p in rows
-                and rows[p]["allowed"]
-                and TRANS[rows[p]["pci"]] == get(u, OUT + 8)
-            )
+            assert p in rows and rows[p]["allowed"] and TRANS[rows[p]["pci"]] == get(u, OUT + 8)
             selected.add(p)
         (only,) = selected
         choices[str(band)] = rows[only]
+    assert [r["mask"] for r in rows.values()] == [1, 0, 6, 0]
+    assert [r["allowed"] for r in rows.values()] == [1, 0, 1, 0]
+    assert [r["group"] for r in choices.values()] == [0, 1, 1]
+    assert [r["depth"] for r in choices.values()] == [512, 1024, 1024]
+    assert [r["reg"] for r in choices.values()] == ["0xd4420", "0xd8450", "0xd8450"]
+    # Execute the normal TXP and alternate token format up to the NAT hook.
+    # Check BSS and station independently of the one-bit group (bit 11).
+    for band, route in choices.items():
+        for fmt in (0, 2):
+            for wcid in (1, 511, 2047):
+                token, txwi = OUT + 256, OUT + 512
+                u.reg_write(X + 19, token)
+                u.reg_write(X + 25, route["group"])
+                u.reg_write(X + 27, txwi)
+                put(u, txwi, fmt << 19, 4)
+                put(u, txwi + 36, ((wcid if not fmt else 0) << 8) | (int(band) + 1), 4)
+                put(u, txwi + 42, wcid, 2)
+                put(u, token + 0x88, 0)
+                execute(u, PCI + 0x717C, PCI + 0x71D8)
+                assert get(u, STACK + 0x6C, 2) == wcid | (route["group"] << 11)
+                assert (
+                    get(u, STACK + 0x6E, 2) == 0x7274 and get(u, STACK + 0x70, 1) == int(band) + 1
+                )
+    # Losing the second transport must not silently move 5 GHz to group 0.
+    put(u, TRANS[0] + 0x48, 0)
+    for band in (1, 2):
+        assert call(u, walk, TRANS[0], band, 0, OUT, OUT + 8) != 0
     assert call(u, walk, TRANS[0], 3, 0, OUT, OUT + 8) != 0
     assert call(u, walk, TRANS[0], 0, 17, OUT, OUT + 8) != 0
     return dict(
         queues=list(rows.values()),
         bands=choices,
         tid_cases=51,
-        invalid_cases=2,
+        invalid_cases=4,
+        nat_metadata_cases=18,
         factory_image=IMAGE,
         modules=PINS,
         option=5,
