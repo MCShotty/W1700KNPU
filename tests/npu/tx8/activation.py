@@ -171,15 +171,51 @@ def rd(cpu, addr):
     return struct.unpack("<I", cpu.mem_read(addr, 4))[0]
 
 
+def isolate(cpu):
+    """Copy memory without installing, replacing or skipping any guest instructions."""
+    other = u.Uc(u.UC_ARCH_RISCV, u.UC_MODE_RISCV32)
+    for lo, hi, perm in cpu.mem_regions():
+        other.mem_map(lo, hi + 1 - lo, perm)
+        other.mem_write(lo, bytes(cpu.mem_read(lo, hi + 1 - lo)))
+    return other
+
+
+def watch_clear(cpu, inode, result):
+    # Copy just one real interior store. Corrupt only the separate machine,
+    # after the original store, before the RV32 readback. The live execution
+    # must independently complete all 1026 writes.
+    store = inode["npu_emulation_inode_e196_store"]
+    publish = inode["npu_emulation_inode_publish"]
+    result["icv_stores"] = 0
+
+    def visit(machine, pc, size, data):
+        index = result["icv_stores"]
+        addr = machine.reg_read(rv.UC_RISCV_REG_A5)
+        assert addr == 0x3E8BC470 + index * 4
+        result["icv_stores"] += 1
+        if index != 1:
+            return
+        peer = isolate(machine)
+        peer.context_restore(machine.context_save())
+        peer.emu_start(pc, publish, count=100)
+        assert peer.reg_read(rv.UC_RISCV_REG_PC) == publish and rd(peer, addr) == 0
+        w32(peer, addr, 1)
+        ret = peer.reg_read(rv.UC_RISCV_REG_RA)
+        peer.emu_start(publish, ret, count=100000)
+        assert peer.reg_read(rv.UC_RISCV_REG_PC) == ret and peer.reg_read(rv.UC_RISCV_REG_A0) == 0
+        assert rd(peer, inode["npu_emulation_inode_state"] + 8) == 1
+        assert rd(peer, STATE + 16) == 1 and rd(peer, ADM) == 1 and rd(peer, STATE + 8) == 0
+        result["bad_icv_readback_rejected"] = True
+
+    return cpu.hook_add(u.UC_HOOK_CODE, visit, begin=store, end=store)
+
+
 class Live:
     def __init__(self, h, work):
         self.work = work
         self.h = h
-        self.c = u.Uc(u.UC_ARCH_RISCV, u.UC_MODE_RISCV32)
+        self.c = isolate(h.cpu)
         c = self.c
-        for lo, hi, perm in h.cpu.mem_regions():
-            c.mem_map(lo, hi + 1 - lo, perm)
-            c.mem_write(lo, bytes(h.cpu.mem_read(lo, hi + 1 - lo)))
         c.mem_map(0x48000000, 0xC00000)
         c.mem_write(0x48000000, b"\xa5" * 0xC00000)
         self.contexts = h.contexts.copy()
@@ -358,6 +394,7 @@ class Live:
             w32(c, 0x1EC0D000 + offset, value)
         change = dict(zip(wlan.A, tx))
         change[wlan.TXFREE] = event
+        watch = watch_clear(c, raw.image.symbols(files["cold-inode"]), result)
         for item in wlan.expected(True, 2):
             if item["kind"] != "message":
                 continue
@@ -366,6 +403,8 @@ class Live:
             command(cmd)
             if cmd[1] == 24:
                 result.setdefault("inode_table_scans", []).append(self.stats() - prior)
+        c.hook_del(watch)
+        assert result["icv_stores"] == 1026 and result["bad_icv_readback_rejected"]
         result["tail_table_scans"] = self.stats(True)
         assert self.seq() == 334
         result["model_exchanges"] = 339
@@ -383,7 +422,7 @@ def run_until(cpu, context, target):
     return cpu.context_save()
 
 
-def exercise_gate(live, files, result):
+def exercise_gate(live, result):
     h, c = live.h, live.c
     window = h.raw_cold_ring_gate[1]
     poll = h.rv.symbols["npu_barrier_poll"]
@@ -401,10 +440,7 @@ def exercise_gate(live, files, result):
         "stale_boot": (cold + 16, 0),
     }
     for label, (address, value) in controls.items():
-        guest = u.Uc(u.UC_ARCH_RISCV, u.UC_MODE_RISCV32)
-        for lo, hi, perm in c.mem_regions():
-            guest.mem_map(lo, hi + 1 - lo, perm)
-            guest.mem_write(lo, bytes(c.mem_read(lo, hi + 1 - lo)))
+        guest = isolate(c)
         assert rd(guest, address) != value
         w32(guest, address, value)
         run_until(guest, live.contexts[0], window)
@@ -510,6 +546,8 @@ def main():
     for name, pin in loader["publication_output"].items():
         assert digest(args.publication / name) == pin
     assert loader["passed"] and len(loader["cases"]) == 60 and len(loader["rejected_mutants"]) == 8
+    assert loader["inputs"][str(args.driver.resolve().relative_to(ROOT))] == digest(args.driver)
+    assert loader["publication_output"]["CODE-copied.bin"] == spec["checked_npu_pair"]["code"]
     result = dict(
         pair=spec["checked_npu_pair"],
         physical=False,
@@ -523,7 +561,7 @@ def main():
         h, files = boot(pair, args.publication, args.driver, Path(tmp), result)
         live = Live(h, Path(tmp))
         live.setup(files, result)
-        exercise_gate(live, files, result)
+        exercise_gate(live, result)
     result["isolated_rx"] = receive_cases(
         *[
             (args.publication / name).read_bytes()

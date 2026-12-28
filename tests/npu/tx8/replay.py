@@ -168,6 +168,14 @@ def run(repo):
         "--report",
         job / "activation.json",
     )
+    call(
+        sys.executable,
+        bundle / "traffic.py",
+        "--pair",
+        ".local/npu-pair",
+        "--report",
+        job / "traffic.json",
+    )
     result = json.loads((job / "activation.json").read_text())
     print(
         json.dumps(
