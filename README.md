@@ -4,7 +4,7 @@ Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + 
 
 ## TX8 r6 tri-band experiment · December 28, 2026
 
-[Wi-Fi flow accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) · [Radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md) · [Wi-Fi admission and burst results](research/checkpoints/2026-12-28-tx8-admission/REPORT.md) · [Factory replay and r6 results](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) · [Hardware test protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md) · [Matched r6 files](firmware/tx8-r6.json)
+[G2 safety and QDMA v3](research/checkpoints/2026-12-28-tx8-g2/REPORT.md) · [Wi-Fi flow accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) · [Radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md) · [Wi-Fi admission and burst results](research/checkpoints/2026-12-28-tx8-admission/REPORT.md) · [Factory replay and r6 results](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) · [Hardware test protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md) · [Matched r6 files](firmware/tx8-r6.json)
 
 The Gemtek option-5 selector assigns 2.4 GHz to group 0 and **both 5 and 6 GHz to group 1**. TX8 r6 restores two 1,024-entry host rings, separates the downstream radio depths and allows simultaneous 5/6 GHz forwarding for validated destinations. Ambiguous MLO destinations use the host fallback. The firmware and compiled driver tests establish offline behavior. Actual throughput still requires the board.
 
@@ -14,7 +14,7 @@ python3 tests/npu/tx8/replay.py --revision r6
 python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 ```
 
-R6 now uses **mt76 release 10**. The parser accepts per-link airtime reports and exposes 64-bit radio counters. The optional WMM guard can limit best-effort bursts on a fresh non-best-effort TX airtime sample or on host completions. The optional QDMA backend now has 91 accounting slots per bank, up to 182 directional bindings with balanced wired outputs. It supports routed Wi-Fi ingress. Direct Wi-Fi downlink probes reserve a slot on both banks and stay separate from traffic-control totals. Accounting and WMM remain opt-in pending physical validation. The [read-only snapshot tool](tools/tx8_counter_snapshot.sh) omits client addresses.
+R6 now uses **mt76 release 10**. The parser accepts per-link airtime reports and exposes 64-bit radio counters. The optional WMM guard can limit best-effort bursts on a fresh non-best-effort TX airtime sample or on host completions. QDMA v3 corrects counter activation and preserves the dropped-packet policy. The two regular families provide 91 slots per bank, up to 182 directional bindings with balanced wired outputs. Separate wired G2 diagnostics can reserve up to 62 additional pairs per bank. They default to zero and stay out of traffic-control totals. The regular pools support routed Wi-Fi ingress. Direct Wi-Fi downlink probes reserve a slot on both banks and stay separate from traffic-control totals. Accounting and WMM remain opt-in pending physical validation. The [read-only snapshot tool](tools/tx8_counter_snapshot.sh) omits client addresses.
 
 The default build stays on TX7. Omitting `--revision` from the TX8 commands selects r5.
 
@@ -66,7 +66,7 @@ See the [r5 results and hardware checks](research/checkpoints/2026-12-28-tx8-liv
 - `firmware/`: pinned [source-lock.json](firmware/source-lock.json), cumulative [openwrt.patch](firmware/patches/openwrt.patch) & [luci.patch](firmware/patches/luci.patch), tracked OpenWrt overlays (8 Airoha kernel patches, 8 `mt76` patches, W1700K DTS, MLO/LuCI packages), RV32/provider C & assembly under `firmware/npu/`, and `build.config`.
 - `tests/`: Automated host, sanitizer, ELF/source-replay, Unicorn RV32/ARM64 emulation, and Wi-Fi/MLO tests.
 - `tools/`: build preparation, checked firmware assembly (`build_npu_pair.py`, `npu_image.py`), FIT verification (`verify_merged_image.py`, `inspect_w1700k_snapshot.py`, `seal_npu_image.py`), and multi-part artifact restoration (`restore_artifact.py`).
-- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-wifi-accounting`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
+- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-g2`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
 - `releases/`: immutable `Daybreak21-R1` and `V6.87-rollback` release bundles with checksums and verification receipts.
 - `.build/`, `.local/` *(gitignored)*: active local OpenWrt tree (`.build/merged-openwrt`), shared download cache (`.build/openwrt/dl`), reconciled RE/REA runtime (`.local/npu-build-scratch/native-c2/host-tools/`), signing-key archive (`.local/signing-key-archive/`), historical `.itb` archives (`.local/npu-qualified-images/`), and downloaded official snapshots (`.local/openwrt-snapshots/latest`).
 

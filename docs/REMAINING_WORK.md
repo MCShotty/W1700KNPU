@@ -1,8 +1,12 @@
 # Remaining W1700K Work
 
+## December 28, 2026 · G2 hardware validation
+
+Use the [QDMA v3 checks](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) with a fresh r6 export. Start with both experimental probe budgets at zero. Verify G0/G1 movement and dropped-packet exclusion first. For G2, isolate one wired flow and determine whether the low or high ID alone follows the measured packets on each bank. Check meter isolation, reuse, contention and unrelated traffic. Keep G2 out of TC and WMM until verified.
+
 ## December 28, 2026 · Wi-Fi PPE accounting
 
-Use the [QDMA v2 validation procedure](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md). Independently verify Wi-Fi ingress on each wired output and the two accounting families using controlled traffic. Start direct downlink experiments with a single paired probe. A silent or ambiguous pair supplies no packet count. Check group reuse and compare throughput with accounting disabled. The 91 slots per bank limit measurement coverage only.
+Retain the [Wi-Fi test cases from QDMA v2](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md). Independently verify Wi-Fi ingress on each wired output and the two accounting families using controlled traffic. Start direct downlink experiments with a single paired probe. A silent or ambiguous pair supplies no packet count. Check group reuse and compare throughput with accounting disabled. The 91 slots per bank limit measurement coverage only.
 
 ## December 28, 2026 · TX8 r6 counter validation
 

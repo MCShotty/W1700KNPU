@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-28 - G2 controls and register semantics
+
+[Linked the Gemtek frame engine and PPE in ARM64 emulation](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md), exercised both QDMA allocator bitmaps and compared the profile with public Airoha sources. Tested paired reads, ambiguous motion, counter resets, dropped-packet policy changes and TC isolation. No router access or flash occurred.
+
 ## 2026-12-28 - Wi-Fi accounting and capacity
 
 [Recovered the kernel flags and QDMA resource paths](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) from the pinned factory image. Executed original ARM64 code with modeled flow records, hardware ID and register responses. Added per-bank allocation, gated Wi-Fi ingress and separately budgeted CDM4 probes. No router was accessed.

@@ -1,5 +1,7 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
+**TX8 r6 QDMA v3.** [The G2 trace](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) supersedes the earlier interpretation of the register at offset `0x800`. Bit 31 enables counting, bit 3 selects CPU RX and bits 0–2 include drops. The stock frame engine initializes G2 to mode 5. A forced table lookup sets bit 6 of the tag while the counter reader requests the original index. The driver therefore pairs the two candidates for diagnostics only.
+
 **TX8 r6 statistics.** The [wireless selector-4 callback and QDMA accounting](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) use separate interfaces. The wireless firmware callback at `0x84005df2` leaves the statistics address empty. Factory HIR 0xe code packs two group IDs into IB2 bits 23 through 13. The [r6 QDMA v2 driver](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) uses both fields, with independent LAN and WAN pools. The factory kernel initializes `TCSUPPORT_DP_MVAL` to `0x4665a361` with its second word zero, disabling the separate seven-bit allocation branch. Per-class TX airtime comes from the MT7996 station event.
 
 **Factory profile update.** [Focused admission analysis](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) recovers `BSSACM` at 0x00283f40 and the diagnostic call at 0x00283f8c in the ARM64 Wi-Fi module. WMM admission, AP queue timing and the RV32 worker admission gate have distinct roles.

@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - G2 investigation and QDMA v3
+
+- [Factory ARM64 replay](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) exposed a lower-word allocation scan, an inactive G2 mode, and a mismatch between the encoded and queried ID. The vendor's decision history remains unknown.
+- Corrected the counter enable and preserved the separate dropped-packet policy. Added independent opt-in G2 pairs for eligible wired bindings only. The 182 regular slots stay separate from up to 124 diagnostic probes.
+- Kept the wireless firmware, TX7 selection and existing WMM inputs unchanged. Real traffic attribution, timing and a complete FIT remain unverified.
+
 ## 2026-12-28 - TX8 r6 Wi-Fi PPE and QDMA v2
 
 - [Factory kernel and driver replay](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) recovered the active six- and five-bit accounting families and the Wi-Fi destination branch. The third allocator is disabled by the factory profile.

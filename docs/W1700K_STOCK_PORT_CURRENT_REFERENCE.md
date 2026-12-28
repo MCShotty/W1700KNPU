@@ -2,7 +2,11 @@
 
 ## 2026-12-28 - Current r6 Ethernet revision
 
-Re-export [r6 with QDMA v2](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md). The image verifier now requires `w1700k_ppe=qdma-v2` in airoha-eth. Keep mt76 release 10 and the same checked NPU pair. Enable QDMA, routed Wi-Fi ingress and paired diagnostic slots separately. Use the current [snapshot script](../tools/tx8_counter_snapshot.sh) for attribution tests.
+Use [QDMA v3](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) with `w1700k_ppe=qdma-v3`, mt76 release 10 and the existing r6 pair. The previous version misread the drop policy as counter enables. Use the current snapshot tool. G2 defaults to zero probes. A controller that already has a running counter engine or CPU RX policy is skipped. The stock profile stays unchanged.
+
+## 2026-12-28 - Earlier QDMA v2 revision
+
+The [r6 build with QDMA v2](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) required `w1700k_ppe=qdma-v2` in airoha-eth. Keep mt76 release 10 and the same checked NPU pair. Enable QDMA, routed Wi-Fi ingress and paired diagnostic slots separately. Use the current [snapshot script](../tools/tx8_counter_snapshot.sh) for attribution tests.
 
 ## 2026-12-28 - Earlier r6 host release 10 with QDMA v1
 
