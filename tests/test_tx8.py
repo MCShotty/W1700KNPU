@@ -20,7 +20,7 @@ class CandidateTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         for name in ('tx8.json', 'source-lock.json', 'overlay/openwrt/version',
-                     'patches/openwrt.patch', 'build.config'):
+                     'patches/openwrt.patch', 'build.config', 'tx8/' + tx8_candidate.PROVIDER):
             target = root / 'firmware' / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / 'firmware' / name, target)
@@ -37,7 +37,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(lock['checked_npu_pair'], spec['checked_npu_pair'])
         self.assertNotEqual(lock['checked_npu_pair'], json.loads(parent)['checked_npu_pair'])
         self.assertEqual(lock['checked_npu_first_start'], 'tx8')
-        self.assertIn('$(PKG_RELEASE)-r4', (root / 'firmware/patches/openwrt.patch').read_text())
+        self.assertIn('$(PKG_RELEASE)-r5', (root / 'firmware/patches/openwrt.patch').read_text())
         self.assertIn(f'CONFIG_VERSION_CODE="{spec["version"]}"',
                       (root / 'firmware/build.config').read_text())
         recipe = root / 'package/kernel/mt76/Makefile'
@@ -47,6 +47,12 @@ class CandidateTests(unittest.TestCase):
         files['package/kernel/mt76/Makefile']['sha256'] = verify_merged_image.sha(recipe)
         self.assertEqual(verify_merged_image.image_versions(root, root, lock)[1], spec['version'])
         with self.assertRaisesRegex(ValueError, 'parent'):
+            tx8_candidate.select(root)
+
+    def test_provider_cannot_drift(self):
+        root = self.copy_inputs()
+        (root / 'firmware/tx8' / tx8_candidate.PROVIDER).write_text('wrong')
+        with self.assertRaisesRegex(ValueError, 'provider patch'):
             tx8_candidate.select(root)
 
     def test_wrong_parent_and_changed_config_are_refused(self):

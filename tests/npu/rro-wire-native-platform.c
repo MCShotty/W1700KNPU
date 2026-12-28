@@ -162,6 +162,10 @@ static const struct npu_rro_native_context native_context = {
     read_memory, write_memory, &npu_emulation_rro_session_state
 };
 
+#ifdef W1700K_TX8
+extern int npu_tx8_live_reset(void *packet, uint32_t bytes);
+#endif
+
 int npu_emulation_rro_mailbox(void *packet, uint32_t bytes)
 {
     const struct npu_bootstrap *boot = &npu_emulation_bootstrap_state;
@@ -171,6 +175,13 @@ int npu_emulation_rro_mailbox(void *packet, uint32_t bytes)
     if (bytes != NPU_RRO_WIRE_SIZE || (uintptr_t)packet != alias ||
         !irq_excluded() || !npu_bootstrap_v2_transport(boot, request->base, bytes, 1))
         return 0;
+#ifdef W1700K_TX8
+    /* Never enter the parked-only dispatcher for live reset requests.
+     * CLOSE continues to use the original retirement journal. */
+    if (load(&npu_emulation_barrier_state.released) &&
+        ((const volatile uint32_t *)packet)[6] != NPU_RRO_WIRE_CLOSE)
+        return npu_tx8_live_reset(packet, bytes);
+#endif
     int result = npu_rro_session_dispatch(&npu_emulation_rro_session_state,
         &npu_emulation_control_v2_state, &npu_emulation_admission_state,
         &npu_emulation_barrier_state, boot, &npu_emulation_cold_setup_state,

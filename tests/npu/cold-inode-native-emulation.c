@@ -1,5 +1,8 @@
 /* Guard original API24 constructors; physical exclusion/drains remain external. */
 #include "cold-setup.h"
+#ifdef W1700K_TX8
+#include "tx8-guard.h"
+#endif
 #include "cold-inode.h"
 
 extern struct npu_cold_setup npu_emulation_cold_setup_state;
@@ -117,7 +120,11 @@ static int context(void)
         word(0x3e9001d8u) != 0x8400fc2cu ||
         word(0x8401cfb8u) != 0x109 || word(0x8401cfbcu) != NPU_COLD_INODE_ICV ||
         word(0x3e902ac0u) != NPU_COLD_INODE_ICV ||
+#ifdef W1700K_TX8
+        (lock_owned ? !tx8_exclusive() : !npu_emulation_pcie_tail_prior_live_inode(&plan.prior)))
+#else
         !npu_emulation_pcie_tail_prior_live_inode(&plan.prior))
+#endif
         return 0;
     for (uint32_t i = 0; i < sizeof(held_setup) / 4; i++)
         if (current[i] != held_setup[i])

@@ -171,19 +171,19 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     descriptor_path = descriptor.build(descriptor_dir, parts, page_path, packet_path, tx_path)
     txbuf_dir = destination / 'tx-buffer'
     txbuf_dir.mkdir()
-    txbuf_path = txbuf.build(txbuf_dir, parts, descriptor_path)
+    txbuf_path = txbuf.build(txbuf_dir, parts, descriptor_path, tx8=tx8)
     rx_event_dir = destination / 'rx-event'
     rx_event_dir.mkdir()
     rx_event_path = rx_event.build(rx_event_dir, parts, txbuf_path)
     desc10_dir = destination / 'desc10'
     desc10_dir.mkdir()
-    desc10_path = desc10.build(desc10_dir, parts, packet_path, rx_event_path)
+    desc10_path = desc10.build(desc10_dir, parts, packet_path, rx_event_path, tx8=tx8)
     rx_pcie_dir = destination / 'rx-pcie'
     rx_pcie_dir.mkdir()
-    rx_pcie_path = rx_pcie.build(rx_pcie_dir, parts, desc10_path, rx_event_path, packet_path)
+    rx_pcie_path = rx_pcie.build(rx_pcie_dir, parts, desc10_path, rx_event_path, packet_path, tx8=tx8)
     tail_dir = destination / 'pcie-tail'
     tail_dir.mkdir()
-    tail_path = pcie_tail.build(tail_dir, parts, rx_pcie_path, desc10_path, rx_event_path, packet_path, tx_path)
+    tail_path = pcie_tail.build(tail_dir, parts, rx_pcie_path, desc10_path, rx_event_path, packet_path, tx_path, tx8=tx8)
     inode_dir = destination / 'inode'
     inode_dir.mkdir()
     inode_path = inode.build(inode_dir, parts, tail_path, rx_pcie_path, tx_path,

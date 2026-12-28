@@ -1,5 +1,8 @@
 /* Bound original selector10 pointer store; no physical DMA/drain authority. */
 #include "cold-setup.h"
+#ifdef W1700K_TX8
+#include "tx8-guard.h"
+#endif
 
 extern struct npu_cold_setup npu_emulation_cold_setup_state;
 extern struct npu_admission npu_emulation_admission_state;
@@ -57,7 +60,11 @@ static int context(void)
         !npu_cold_rx_pcie_command(&SETUP->command) ||
         SETUP->command.value != npu_cold_rx_pcie_value(&plan) ||
         word(0x3e900178u) != 0x8400fdc4u ||
+#ifdef W1700K_TX8
+        (lock_owned ? !tx8_exclusive() : !npu_emulation_desc10_prior_live(&plan.prior)))
+#else
         !npu_emulation_desc10_prior_live(&plan.prior))
+#endif
         return 0;
     for (i = 0; i < sizeof(held_setup) / 4; i++)
         if (current[i] != held_setup[i])

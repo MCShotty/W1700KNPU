@@ -68,6 +68,7 @@ def run(repo):
     from tx8_candidate import select
 
     select(job)
+    spec = json.loads((job / "firmware/tx8.json").read_bytes())
     import verify_merged_image as fit
     import npu_image as image
 
@@ -130,8 +131,8 @@ def run(repo):
     for patch in sorted(patches.glob("999*.patch")):
         if any(f"+++ b/{p}\n" in patch.read_text() for p in (KERNEL_C, KERNEL_H)):
             call("git", "apply", "--include=" + KERNEL_C, "--include=" + KERNEL_H, patch, cwd=k)
-    verify(k / KERNEL_C, "e3b8356f852e232a3384d043a0ddca41c66631431a15a0770beff0561a6d5211")
-    verify(k / KERNEL_H, "50d94c3b480b836d5fc59b2d256fcb0e20cd8ba62d511b0ad30d5e0e86cc10e0")
+    verify(k / KERNEL_C, spec["driver_sha256"])
+    verify(k / KERNEL_H, spec["header_sha256"])
     for name in ("npu-pair", "npu-repeat"):
         call(sys.executable, "tools/build_npu_pair.py", "--output", job / ".local" / name)
     call(

@@ -1,6 +1,9 @@
 /* Original DESC10 binding; physical exclusion, DMA visibility and drains stay external. */
 #include "allocator.h"
 #include "cold-setup.h"
+#ifdef W1700K_TX8
+#include "tx8-guard.h"
+#endif
 #include "cold-txdone.h"
 
 extern struct npu_cold_setup npu_emulation_cold_setup_state;
@@ -137,7 +140,16 @@ int npu_emulation_desc10_read(void *opaque, uint32_t address, uint32_t bytes, ui
     uint32_t i;
 
     if (opaque != OWNER || !value || (bytes != 1 && bytes != 2 && bytes != 4) ||
-        (address & (bytes - 1)) || !npu_cold_txdone_plan_valid(&plan))
+        (address & (bytes - 1)))
+        return 0;
+#ifdef W1700K_TX8
+    /* The full memory-live traversal validates the pinned plan at both
+     * ends. Never compute an I/O address from unverified guest data. */
+    if (!tx8_exclusive() || OWNER->fault || OWNER->active ||
+        !tx8_equal(&OWNER->plan, &plan, sizeof(plan)))
+#else
+    if (!npu_cold_txdone_plan_valid(&plan))
+#endif
         return 0;
     for (i = 0; i < sizeof(bases) / 4; i++) {
         if (address >= bases[i] && address - bases[i] < sizes[i] &&
@@ -212,6 +224,9 @@ int npu_emulation_desc10_prior_live_inode(const struct npu_cold_txdone_plan *can
     return completed_prior_live(candidate, 2);
 }
 
+#ifdef W1700K_TX8
+static int desc10_lease(void);
+#endif
 uint32_t npu_emulation_desc10_take(uint32_t acquired)
 {
     const volatile uint32_t *last;
@@ -220,7 +235,11 @@ uint32_t npu_emulation_desc10_take(uint32_t acquired)
 
     if (acquired)
         return fail(), UINT32_MAX;
+#ifdef W1700K_TX8
+    if (!desc10_lease() ||
+#else
     if (!npu_emulation_callback_guarded || !context(0) ||
+#endif
         npu_cold_txdone_claim_reserve(OWNER, &plan, 1, PKT)) {
         static const uint32_t lock = 28;
 
@@ -234,7 +253,11 @@ uint32_t npu_emulation_desc10_take(uint32_t acquired)
     last = (const volatile void *)&npu_emulation_packet_last;
     published = npu_cold_txdone_claim_publish(OWNER, &plan, 1, PKT,
                                             (const void *)last);
+#ifdef W1700K_TX8
+    if (published || id == UINT32_MAX || !desc10_lease())
+#else
     if (published || id == UINT32_MAX || !context(0))
+#endif
         return fail(), UINT32_MAX;
     return id;
 }
@@ -259,11 +282,75 @@ uint32_t npu_emulation_desc10_skb_prepare(uint32_t acquired)
     return 1;
 }
 
+#ifdef W1700K_TX8
+/* All 25,606 writes still execute the stock instruction, the canonical
+ * ordered recipe, and an exact readback. Reconstruct the complete immutable
+ * allocator, bitmap and descriptor history at transaction boundaries and
+ * before readiness, not four times for every halfword in the SKB table. */
+static int desc10_lease(void)
+{
+    const struct npu_cold_txdone_state *s = OWNER;
+    return tx8_exclusive() && npu_emulation_callback_guarded &&
+           npu_emulation_desc10_running == 1 && SETUP->command.header == 0x1a &&
+           SETUP->command.api == 1 && SETUP->command.value == 512 &&
+           SETUP->rx_event_steps == 1 && SETUP->rx_event == plan.prior.ring &&
+           s->magic == NPU_COLD_TXDONE_MAGIC && s->epoch == 1 && !s->fault && s->active == 1 &&
+           s->reserved == s->committed && s->committed <= NPU_COLD_TXDONE_STORES &&
+           s->published < NPU_COLD_TXDONE_STORES && s->next_free <= NPU_COLD_TXDONE_CAPACITY &&
+           tx8_equal(&s->plan, &plan, sizeof(plan)) && packet_plan_live() &&
+           !RX->fault && !PKT->fault && RX->epoch == 1 && PKT->epoch == 1 &&
+           PKT->count == NPU_COLD_TXDONE_PREFIX + s->claims_committed && PKT->head == PKT->count &&
+           word(NPU_COLD_RX_EVENT_METADATA) == npu_cold_rx_event_value(plan.prior.ring) &&
+           word(0x3e901b88u) == plan.packet_pool && word(0x3e901bc0u) == plan.temporary &&
+           word(0x3e901b84u) == plan.skb_queue;
+}
+
+static int desc10_bulk(void)
+{
+    /* The first two metadata stores and final count, cursor and ready
+     * stores retain the full outer checks. */
+    return OWNER->published >= 2 && OWNER->published < NPU_COLD_TXDONE_STORES - 4;
+}
+
+static uint32_t desc10_word(uint32_t address, uint32_t value, uint32_t bytes, int publishing)
+{
+    struct npu_cold_txdone_state *s = OWNER;
+    struct npu_cold_txdone_store store;
+    const uint32_t free_begin = NPU_COLD_TXDONE_DESCRIPTOR_STORES +
+        NPU_COLD_TXDONE_OCCUPIED * 4u + NPU_COLD_TXDONE_CAPACITY;
+
+    if (!desc10_lease() || s->committed != s->published + (uint32_t)publishing ||
+        npu_cold_txdone_recipe(s, &store) || store.address != address || store.bytes != bytes)
+        return fail();
+    if (!publishing) {
+        if ((bytes == 2 ? value & 0xffffu : value) != store.value)
+            return fail();
+        s->before = read(address, bytes);
+        s->pending_address = address;
+        s->pending_bytes = bytes;
+        s->pending_value = store.value;
+        s->reserved = ++s->committed;
+    } else {
+        if (address != s->pending_address || bytes != s->pending_bytes ||
+            store.value != s->pending_value || read(address, bytes) != store.value)
+            return fail();
+        if (s->published >= free_begin)
+            s->next_free = store.value + 1;
+        s->published++;
+    }
+    return 1;
+}
+#endif
+
 uint32_t npu_emulation_desc10_reserve(uint32_t address, uint32_t value, uint32_t bytes)
 {
     struct npu_cold_txdone_store store;
     uint32_t full = address == 0x3e903974u || address == 0x3e9046fau;
 
+#ifdef W1700K_TX8
+    if (desc10_bulk())
+        return desc10_word(address, value, bytes, 0);
+#endif
     if (!npu_emulation_callback_guarded || !context(full) ||
         npu_cold_txdone_recipe(OWNER, &store) || address != store.address ||
         bytes != store.bytes)
@@ -280,6 +367,10 @@ uint32_t npu_emulation_desc10_reserve(uint32_t address, uint32_t value, uint32_t
 
 uint32_t npu_emulation_desc10_publish(uint32_t address, uint32_t bytes)
 {
+#ifdef W1700K_TX8
+    if (desc10_bulk())
+        return desc10_word(address, 0, bytes, 1);
+#endif
     if (!npu_emulation_callback_guarded || !context(0) ||
         address != OWNER->pending_address || bytes != OWNER->pending_bytes ||
         npu_cold_txdone_publish(OWNER, &plan, 1, address, bytes, read(address, bytes)) ||

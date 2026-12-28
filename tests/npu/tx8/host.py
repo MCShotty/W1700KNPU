@@ -22,11 +22,17 @@ def build_host(tmp, src):
     c += extract.declaration(text, "struct", "ppe_mbox_data") + "\n"
     c += r"""
 #define MSEC_PER_SEC 1000
-#define spin_lock_bh(p) ((void)(p))
-#define spin_unlock_bh(p) ((void)(p))
+#define spin_lock_bh(p) do { assert(!*(p)); *(p) = 1; } while (0)
+#define spin_unlock_bh(p) do { assert(*(p)); *(p) = 0; } while (0)
+#define NSEC_PER_USEC 1000
+static u64 now;
+static unsigned int warns;
+#define ktime_get_ns() (now * NSEC_PER_USEC)
+static u32 get_unaligned_le32(const void *p) { u32 w; memcpy(&w,p,4); return w; }
+#define dev_warn_ratelimited(dev,fmt,api,us,rc) do { (void)(api); warns++; } while (0)
 #define kzalloc(size,flags) calloc(1, size)
 #define kfree(p) free(p)
-struct airoha_npu_core { u32 addr, buf[64]; int lock; bool mbox_pending; };
+struct airoha_npu_core { u32 addr, buf[64]; int lock; bool mbox_pending, mbox_waiting; };
 struct airoha_npu { struct airoha_npu_core cores[1]; u32 regmap[4]; };
 typedef u32 (*dispatch_fn)(u32, u32, u32, u32 *);
 static dispatch_fn dispatch;
@@ -38,9 +44,31 @@ static int regmap_write(u32 *regs, u32 r, u32 v) {
     regs[(r-REG_CR_MBQ0_CTRL(0))/4]=v;
     return 0;
 }
+static u32 latency, collisions;
+static int __airoha_npu_send_msg(struct airoha_npu *, int, const void *, int, void *, u16, bool);
+static int wait_model(struct airoha_npu *n, bool sleeping, u32 interval, u32 timeout, u32 *v)
+{
+    struct airoha_npu_core *c=&n->cores[0];
+    u32 *r=n->regmap;
+    assert(timeout==500000 && interval==100 && c->mbox_pending);
+    assert(c->mbox_waiting==sleeping && c->lock==!sleeping);
+    if (!sleeping) {
+        r[3]=dispatch(r[0],r[1],r[3],c->buf);
+    } else {
+        now+=latency>timeout?timeout:latency;
+        if (latency<=timeout) r[3]|=MBOX_MSG_DONE|(1<<2);
+        /* Also race after DONE but before the original caller takes its reply. */
+        u32 other=123, old=r[2];
+        assert(__airoha_npu_send_msg(n,NPU_FUNC_PPE,&other,4,&other,4,false)==-EBUSY);
+        assert(c->buf[0]==0x3f && r[2]==old);
+        collisions++;
+    }
+    return regmap_read(r,REG_CR_MBQ0_CTRL(3),v);
+}
+#define regmap_read_poll_timeout(map,addr,val,condition,delay,limit) \
+    ({ wait_model(npu,true,delay,limit,&val); (condition) ? 0 : -ETIMEDOUT; })
 #define regmap_read_poll_timeout_atomic(map,addr,val,condition,delay,limit) \
-    ({ u32 *mb=(map); mb[3]=dispatch(mb[0], mb[1], mb[3], core->buf); \
-       regmap_read(mb, addr, &(val)); (condition) ? 0 : -ETIMEDOUT; })
+    ({ wait_model(npu,false,delay,limit,&val); (condition) ? 0 : -ETIMEDOUT; })
 """
     for name in (
         "__airoha_npu_send_msg",
@@ -50,6 +78,30 @@ static int regmap_write(u32 *regs, u32 r, u32 v) {
     ):
         c += extract.function(text, name) + "\n"
     c += r"""
+int deadline_controls(void) {
+    const u32 delays[]={0,399900,400000,499900,500000,500100};
+    for (unsigned i=0;i<ARRAY_SIZE(delays);i++) {
+        struct airoha_npu n={0};
+        u32 message[20]={0x3f,1}, reply[20]={0};
+        latency=delays[i];
+        warns=collisions=0;
+        int rc=__airoha_npu_send_msg(&n,NPU_FUNC_WIFI,message,80,reply,80,true);
+        assert(!n.cores[0].lock && !n.cores[0].mbox_waiting && collisions==1);
+        assert(warns==(latency>=400000));
+        if (latency<=500000) {
+            assert(!rc && !n.cores[0].mbox_pending && reply[0]==message[0]);
+        } else {
+            assert(rc==-ETIMEDOUT && n.cores[0].mbox_pending && !reply[0]);
+            assert(__airoha_npu_send_msg(&n,NPU_FUNC_WIFI,reply,80,reply,80,true)==-EBUSY);
+            assert(n.regmap[2]==1 && n.cores[0].buf[0]==message[0]);
+            n.regmap[3]|=MBOX_MSG_DONE;
+            latency=0;
+            assert(!__airoha_npu_send_msg(&n,NPU_FUNC_WIFI,message,80,reply,80,true));
+            assert(n.regmap[2]==2);
+        }
+    }
+    return ARRAY_SIZE(delays);
+}
 int probe(u32 request, int ppe, dispatch_fn fn) {
     struct airoha_npu n = {0};
     u32 version[3] = {0x30, 10, 0};

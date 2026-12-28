@@ -18,10 +18,10 @@ WIDTHS = {0x8400eeb2: 6, 0x8400a672: 6}
 EXTRA_START, EXTRA_BYTES = 0x84090000, 0x40000
 
 
-def build(destination, parts, descriptor_path):
+def build(destination, parts, descriptor_path, *, tx8=False):
     path = destination / 'native-tx-buffer.elf'
     symbols = composition.symbols(descriptor_path)
-    command = ['clang', '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+    command = ['clang', *(['-DW1700K_TX8'] if tx8 else []), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
                '-std=c11', '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-fno-builtin',
                '-fno-stack-protector', '-nostdlib', '-I' + str(CORE),
                TESTS / 'cold-tx-buffer-native-emulation.c', TESTS / 'cold-tx-buffer-native-emulation.S',

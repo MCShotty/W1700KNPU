@@ -1,0 +1,228 @@
+Subject: [PATCH] airoha: retain the control mailbox while polling and account for TX8 setup before BA reset
+
+--- a/include/linux/soc/airoha/airoha_offload.h
++++ b/include/linux/soc/airoha/airoha_offload.h
+@@ -175,6 +175,7 @@
+ 		spinlock_t lock;
+ 		/* Firmware may still own the buffer after a timeout. */
+ 		bool mbox_pending;
++		bool mbox_waiting; /* sleeping caller still owns the reply */
+ 		struct work_struct wdt_work;
+ 		/* Coherent bounce buffer for mailbox cmd/rsp */
+ 		void *buf;
+--- a/drivers/net/ethernet/airoha/airoha_npu.c
++++ b/drivers/net/ethernet/airoha/airoha_npu.c
+@@ -9,6 +9,7 @@
+ #include <linux/firmware.h>
+ #include <linux/ioport.h>
+ #include <linux/mutex.h>
++#include <linux/ktime.h>
+ #include <linux/platform_device.h>
+ #include <linux/of_net.h>
+ #include <linux/of_platform.h>
+@@ -160,7 +161,7 @@
+ 		u32 bytes;
+ 	} allocations[NPU_RRO_MAX_EXTENTS];
+ 	u32 attempts;
+-	u32 origin_serial, control_serial, wire_steps;
++	u32 origin_serial, control_serial, wire_steps, cold_steps;
+ 	int error;
+ 	bool inflight;
+ 	u32 close_sequence;
+@@ -367,7 +368,7 @@
+ 
+ static int __airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+ 				 const void *data, int len, void *reply,
+-				 u16 reply_len)
++				 u16 reply_len, bool sleepable)
+ {
+ 	struct airoha_npu_core *core = &npu->cores[0]; /* FIXME: core */
+ 	u32 val, sequence, offset = 0;
+@@ -389,6 +390,13 @@
+ 	 */
+ 	spin_lock_bh(&core->lock);
+ 
++	/* A concurrent atomic PPE operation must not consume DONE or
++	 * overwrite the coherent buffer before the sleeping reader returns.
++	 */
++	if (core->mbox_waiting) {
++		ret = -EBUSY;
++		goto unlock;
++	}
+ 	if (core->mbox_pending) {
+ 		ret = regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(3) + offset,
+ 				  &val);
+@@ -427,10 +435,33 @@
+ 	if (ret)
+ 		goto unlock;
+ 
+-	ret = regmap_read_poll_timeout_atomic(npu->regmap,
+-					      REG_CR_MBQ0_CTRL(3) + offset,
+-					      val, (val & MBOX_MSG_DONE),
+-					      100, 500 * MSEC_PER_SEC);
++	/* Only the mutex-serialized V2 control path can sleep. Keep the
++	 * existing half-second deadline and atomic PPE/legacy path.
++	 */
++	if (sleepable) {
++		u64 start = ktime_get_ns();
++		u32 api = get_unaligned_le32((const u8 *)data + 4);
++		u32 elapsed;
++
++		core->mbox_waiting = true;
++		spin_unlock_bh(&core->lock);
++		ret = regmap_read_poll_timeout(npu->regmap,
++					       REG_CR_MBQ0_CTRL(3) + offset,
++					       val, val & MBOX_MSG_DONE,
++					       100, 500 * MSEC_PER_SEC);
++		elapsed = (ktime_get_ns() - start) / NSEC_PER_USEC;
++		if (ret || elapsed >= 400000)
++			dev_warn_ratelimited(npu->dev,
++					     "NPU api %u poll %u us (budget 500000 us), rc %d\n",
++					     api, elapsed, ret);
++		spin_lock_bh(&core->lock);
++		core->mbox_waiting = false;
++	} else {
++		ret = regmap_read_poll_timeout_atomic(npu->regmap,
++						      REG_CR_MBQ0_CTRL(3) + offset,
++						      val, val & MBOX_MSG_DONE,
++						      100, 500 * MSEC_PER_SEC);
++	}
+ 	if (!ret)
+ 		core->mbox_pending = false;
+ 	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) != NPU_MBOX_SUCCESS)
+@@ -448,7 +479,7 @@
+ static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
+ 			       void *data, int len)
+ {
+-	return __airoha_npu_send_msg(npu, func_id, data, len, data, len);
++	return __airoha_npu_send_msg(npu, func_id, data, len, data, len, false);
+ }
+ 
+ int airoha_npu_wlan_control(struct airoha_npu *npu, void *data, int len)
+@@ -466,7 +497,7 @@
+ 		    get_unaligned_le32(bytes + 12) != NPU_RRO_WIRE_VERSION ||
+ 		    get_unaligned_le32(bytes + 16) != NPU_RRO_WIRE_SIZE)
+ 			return -EINVAL;
+-		return __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, data, len, data, len);
++		return __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, data, len, data, len, true);
+ 	}
+ 	/* Dedicated control/cold envelopes, never a generic legacy callback. */
+ 	if (get_unaligned_le32(bytes) != 0x3f ||
+@@ -482,7 +513,7 @@
+ 	/* The coherent bounce buffer, including timeout retention, owns the
+ 	 * firmware transaction. A successful reply is still not a drain witness.
+ 	 */
+-	return __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, data, len, data, len);
++	return __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, data, len, data, len, true);
+ }
+ EXPORT_SYMBOL_GPL(airoha_npu_wlan_control);
+ 
+@@ -589,6 +620,32 @@
+ 	return 0;
+ }
+ 
++/* Dual-HIF MT7996 executes 38 authenticated cold commands after the
++ * hardware RRO ticket. A partially applied constructor is never live.
++ */
++#define W1700K_V3_COLD_STEPS 38u
++
++static bool airoha_npu_rro_runtime_ready(const struct airoha_npu_dma_lifetime *life,
++					 const struct npu_linux_control_snapshot *s)
++{
++	const struct airoha_npu_rro_owner *owner = life->rro;
++
++	return owner && owner->cold_steps == W1700K_V3_COLD_STEPS &&
++	       owner->plan.profile == NPU_RRO_V3 &&
++	       owner->journal.phase == NPU_RRO_LIVE && owner->journal.hardware_exposed &&
++	       !owner->journal.error && !owner->journal.cpu_joined &&
++	       owner->journal.confirmed == NPU_RRO_PUBLICATIONS &&
++	       s->descriptor_gets == NPU_COLD_DESCRIPTOR_STEPS &&
++	       npu_cold_descriptor_arena_valid(s->descriptor_arena) &&
++	       s->txbuf_steps == NPU_COLD_TXBUF_STEPS &&
++	       life->rx_published && s->rx_event_steps == 3 &&
++	       s->pcie_tail_steps == NPU_COLD_PCIE_TAIL_STAGES &&
++	       s->inode_steps == NPU_COLD_INODE_STAGES &&
++	       s->tx0_register == life->endpoint_base + NPU_COLD_TX_REG0 &&
++	       (s->tx2_register == life->endpoint_base + NPU_COLD_TX_REG2 ||
++		s->tx2_register == life->endpoint_base + NPU_COLD_TX_REG2 + NPU_COLD_TX_HIF2);
++}
++
+ static int airoha_npu_rro_guard(struct airoha_npu_priv *priv,
+ 			      struct device *endpoint, struct airoha_npu_rro_owner **result)
+ {
+@@ -841,6 +898,10 @@
+ 	err = airoha_npu_rro_guard(priv, endpoint, &owner);
+ 	if (err)
+ 		goto unlock;
++	if (owner->cold_steps != W1700K_V3_COLD_STEPS) {
++		err = -EAGAIN;
++		goto unlock;
++	}
+ 	status = npu_rro_reset_queue(&owner->journal, &owner->plan, session, generation, &issued);
+ 	if (status == NPU_RRO_OK || status == NPU_RRO_DUPLICATE)
+ 		*ticket = issued;
+@@ -1495,7 +1556,7 @@
+ 	wlan_data->func_id = func_id;
+ 
+ 	err = __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
+-				    data, data_len);
++				    data, data_len, false);
+ 	kfree(wlan_data);
+ 
+ 	return err;
+@@ -2193,7 +2254,9 @@
+ 	    (life->rro ? life->rro->error || life->rro->inflight ||
+ 	     life->rro->origin_serial != life->tx_serial || !life->rro->wire_steps ||
+ 	     life->rro->wire_steps > U32_MAX - life->tx_serial ||
+-	     life->rro->control_serial != life->tx_serial + life->rro->wire_steps ||
++	     life->rro->cold_steps > U32_MAX - life->tx_serial - life->rro->wire_steps ||
++	     life->rro->control_serial != life->tx_serial + life->rro->wire_steps +
++					  life->rro->cold_steps ||
+ 	     life->rro->control_serial != snapshot.client.base.serial :
+ 	     life->tx_serial != snapshot.client.base.serial) ||
+ 	    !npu_cold_endpoint_valid(life->endpoint_base, life->endpoint_bytes) ||
+@@ -2201,9 +2264,11 @@
+ 	    (life->rx_published ? !airoha_npu_wlan_rx_event_valid(priv) :
+ 	     life->rx_event.buf || life->rx_event.addr || life->rx_event.bytes || life->rx_serial) ||
+ 	    snapshot.txbuf_enrolled != NPU_COLD_TXBUF_RECORDS ||
+-	    snapshot.descriptor_gets || snapshot.descriptor_arena || snapshot.txbuf_steps ||
+ 	    snapshot.rx_event != (life->rx_published ? life->rx_event.addr : 0) ||
+-	    snapshot.rx_event_steps) {
++	    (life->rro && life->rro->cold_steps ?
++	     !airoha_npu_rro_runtime_ready(life, &snapshot) :
++	     snapshot.descriptor_gets || snapshot.descriptor_arena || snapshot.txbuf_steps ||
++	     snapshot.rx_event_steps || snapshot.pcie_tail_steps || snapshot.inode_steps)) {
+ 		err = -EPROTO;
+ 		goto hold;
+ 	}
+@@ -2340,6 +2405,30 @@
+ 	     memcmp(plan, priv->native_plan, sizeof(plan)) ||
+ 	     !airoha_npu_wlan_tail_lifetime_valid(priv)))
+ 		err = -EPROTO;
++	/* Advance the existing lease one authenticated reply at a time.
++	 * No resync to a caller-provided serial after a lost transaction.
++	 */
++	if (!err && life && life->rro) {
++		struct airoha_npu_rro_owner *owner = life->rro;
++		struct npu_linux_control_snapshot after;
++
++		err = npu_linux_control_snapshot(&priv->wlan_control, &after);
++		if (!err && (after.error || after.closed || after.client.base.pending ||
++		    owner->error || owner->inflight || owner->journal.phase != NPU_RRO_LIVE ||
++		    owner->cold_steps >= W1700K_V3_COLD_STEPS ||
++		    owner->control_serial == U32_MAX ||
++		    after.client.base.serial != owner->control_serial + 1 ||
++		    life->boot_identity != priv->boot_identity ||
++		    after.client.boot_lo != lower_32_bits(life->boot_identity) ||
++		    after.client.boot_hi != upper_32_bits(life->boot_identity) ||
++		    after.client.base.nonce_lo != life->nonce_lo ||
++		    after.client.base.nonce_hi != life->nonce_hi))
++			err = -EPROTO;
++		if (!err) {
++			owner->control_serial = after.client.base.serial;
++			owner->cold_steps++;
++		}
++	}
+ 	if (err) {
+ 		priv->wlan_session_error = err;
+ 		npu_linux_control_close(&priv->wlan_control);

@@ -120,7 +120,7 @@ def build(*, destination=BUILD, negative_controls=True, rro_wire=False, tx8=Fals
     parts['packets'] = component('packets', [packets.SOURCE, packets.ASM], packets.LINKER, parts['egress'])
     if rro_wire:
         parts['rro-wire'] = component('rro-wire',
-            [*[BASE / name for name in ('rro-lifetime.c', 'rro-native.c', 'rro-wire.c', 'rro-session.c')],
+            [*[BASE / name for name in ('rro-lifetime.c', 'rro-native.c', 'rro-wire.c', 'tx8-rro.c' if tx8 else 'rro-session.c')],
              TESTS / 'rro-wire-native-platform.c', TESTS / 'rro-wire-native-veneers.S'],
             TESTS / 'rro-wire-native-emulation.ld', paths[2])
     if negative_controls:

@@ -263,7 +263,7 @@ def image_versions(root, build, lock):
                for pin in (carrier, upstream)):
         raise ValueError('Invalid pinned carrier or integrated revision')
     snapshot = lock.get('snapshot', '')
-    tag = re.fullmatch(r'ubi2-[0-9]{8}-([0-9a-f]{8})-checked-npu-(tx[0-9]+)', snapshot)
+    tag = re.fullmatch(r'ubi2-[0-9]{8}-([0-9a-f]{8})-checked-npu-(tx[0-9]+(?:-r[1-9][0-9]*)?)', snapshot)
     suffix = ''
     if tag:
         if 'official_openwrt_integrated' not in lock or tag[1] != upstream[:8]:

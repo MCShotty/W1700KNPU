@@ -8,6 +8,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = 'package/firmware/linux-firmware/airoha.mk'
+PROVIDER = '9999-w1700k-zzz-live-rro.patch'
 
 
 def candidate(root):
@@ -31,13 +32,23 @@ def select(root):
     directory = root / 'firmware'
     pin = directory / 'source-lock.json'
     lock = json.loads(pin.read_bytes())
+    patch = (directory / 'tx8' / PROVIDER).read_bytes()
+    if sha256(patch).hexdigest() != spec['provider_patch_sha256']:
+        raise ValueError('TX8 provider patch differs from the candidate lock')
     version = directory / 'overlay/openwrt/version'
     cfg = directory / 'build.config'
     substitute(cfg, version.read_text().strip(), spec['version'])
     if sha256(cfg.read_bytes()).hexdigest() != spec['config_sha256']:
         raise ValueError('Unexpected TX8 config')
     version.write_text(spec['version'] + '\n')
-    substitute(directory / 'patches/openwrt.patch', '$(PKG_RELEASE)-r3', '$(PKG_RELEASE)-r4')
+    substitute(directory / 'patches/openwrt.patch', '$(PKG_RELEASE)-r3', '$(PKG_RELEASE)-r5')
+    relative = 'target/linux/airoha/patches-6.18/' + PROVIDER
+    output = directory / 'overlay/openwrt' / relative
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open('xb') as f:
+        f.write(patch)
+    lock['openwrt']['changed_files'].append(dict(path=relative, mode='0o644',
+                                           sha256=spec['provider_patch_sha256']))
     changed = {row['path']: row for row in lock['openwrt']['changed_files']}
     changed['version']['sha256'] = sha256(version.read_bytes()).hexdigest()
     changed[RECIPE]['sha256'] = spec['recipe_sha256']
