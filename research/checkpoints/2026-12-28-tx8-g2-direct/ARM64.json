@@ -1,0 +1,31 @@
+{
+  "regular": 182,
+  "direct": 252,
+  "simultaneous": 434,
+  "sram_and_dram": true,
+  "stale_unbind_rejected": true,
+  "missing_sram_ack_retired": true,
+  "calls": {
+    "_raw_spin_lock_bh": 1402,
+    "airoha_rr": 28862,
+    "airoha_rmw": 2,
+    "_raw_spin_unlock_bh": 1402,
+    "airoha_wr": 11983,
+    "bcmp": 461,
+    "__rcu_read_lock": 461,
+    "__rcu_read_unlock": 461,
+    "__const_udelay": 10
+  },
+  "mmio": {
+    "airoha_rr": 28862,
+    "airoha_wr": 11983
+  },
+  "object_sha256": "f28e9a1eaa92896684deedda620f8c552336a664a4ffa7cca283042b722f8163",
+  "alias_rejected": true,
+  "opposite_bank_independent": true,
+  "stripped_reference_recovered": true,
+  "stripped_direct_rejected": true,
+  "physical": false,
+  "registers_modeled": true,
+  "kernel_services_modeled": true
+}

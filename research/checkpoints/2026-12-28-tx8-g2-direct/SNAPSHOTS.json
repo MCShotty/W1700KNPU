@@ -1,0 +1,26 @@
+{
+  "paired": [
+    "ppe lan=1 wan=1 active=1 retired=0 full=0 errors=0 invalid=0",
+    "ppe lan_slots=1 wan_slots=0 lan_capacity=91 wan_capacity=91 wifi=0 wifi_in=0 paired=0 probe_limit=0 probe_full=0 ambiguous=0 migrated=0",
+    "ppe g2_limit=4 g2_first=1 g2_lan=4 g2_wan=0 g2_lan_capacity=4 g2_wan_capacity=0 g2_ambiguous=1 policy_changes=0",
+    "ppe_slot=00001 path=wired bank=lan family=2 id=65 observed=low packets=1 bytes=100 source=qdma-g2-probe",
+    "ppe_slot=00002 path=wired bank=lan family=2 id=66 observed=high packets=2 bytes=200 source=qdma-g2-probe",
+    "ppe_slot=00003 path=wired bank=lan family=2 id=67 observed=ambiguous source=unavailable",
+    "ppe_slot=00004 path=wired bank=lan family=2 id=68 observed=pending source=unavailable",
+    "ppe_slot=00005 path=wired bank=lan family=0 id=1 packets=4 bytes=400 source=qdma",
+    "ppe_bound=5 qdma_measured=1 unavailable=2 g2_probes=2"
+  ],
+  "direct": [
+    "ppe g2_bank=lan state=ready reason=none tests=5 required=5 first_mask=0 live_mask=0 used=126 capacity=126 reserved=0 retired=0",
+    "ppe g2_bank=wan state=failed reason=alias tests=0 required=5 first_mask=0 live_mask=1 used=0 capacity=0 reserved=2 retired=0",
+    "ppe lan=1 wan=1 active=128 retired=0 full=0 errors=0 invalid=0",
+    "ppe lan_slots=127 wan_slots=1 lan_capacity=217 wan_capacity=91 wifi=0 wifi_in=0 paired=0 probe_limit=0 probe_full=0 ambiguous=0 migrated=0",
+    "ppe g2_limit=0 g2_first=1 g2_lan=0 g2_wan=0 g2_lan_capacity=0 g2_wan_capacity=0 g2_ambiguous=0 policy_changes=0",
+    "ppe_slot=00001 path=wired bank=lan family=2 id=1 observed=direct packets=1 bytes=100 source=qdma-g2",
+    "ppe_slot=00002 path=wired bank=lan family=2 id=65 observed=direct packets=65 bytes=6500 source=qdma-g2",
+    "ppe_slot=00003 path=wired bank=lan family=2 id=126 observed=direct packets=126 bytes=12600 source=qdma-g2",
+    "ppe_slot=00004 path=wired bank=lan family=0 id=1 packets=3 bytes=512 source=qdma",
+    "ppe_slot=00005 g2_check=1 path=wired bank=wan family=0 id=1 packets=12 bytes=600 source=qdma",
+    "ppe_bound=5 qdma_measured=5 unavailable=0 g2_direct=3"
+  ]
+}

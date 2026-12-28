@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - Direct G2 accounting for TX8 r6
+
+- The [QDMA v4 driver](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) searches both bitmap words, uses explicit per-bank qualification and preserves the full ID for tags, reads and retirement. ID 0 stays reserved and 127 disables counting.
+- The ARM64 Ethernet object replay filled 217 bindings per bank, handled lost acknowledgments and rejected a stale unbind. Hardware MMIO and kernel services were modeled. No stock artifact was edited.
+- Keep the direct and diagnostic modes separate. No board access, firmware flash or production selection occurred.
+
 ## 2026-12-28 - G2 investigation and QDMA v3
 
 - [Factory ARM64 replay](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) exposed a lower-word allocation scan, an inactive G2 mode, and a mismatch between the encoded and queried ID. The vendor's decision history remains unknown.

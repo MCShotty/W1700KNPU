@@ -1,8 +1,12 @@
 # Remaining W1700K Work
 
-## December 28, 2026 · G2 hardware validation
+## December 28, 2026 · Direct G2 acceptance
 
-Use the [QDMA v3 checks](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) with a fresh r6 export. Start with both experimental probe budgets at zero. Verify G0/G1 movement and dropped-packet exclusion first. For G2, isolate one wired flow and determine whether the low or high ID alone follows the measured packets on each bank. Check meter isolation, reuse, contention and unrelated traffic. Keep G2 out of TC and WMM until verified.
+[Validate QDMA v4 on the W1700K](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation). Keep G2 off in the baseline. Test LAN and WAN independently. Compare the five reference tags and live counts around 63/64 to external captures. Verify rebinds, drops, meter isolation, CPU overhead and throughput. The offline ARM64 test covers 434 simultaneous directional assignments under modeled MMIO. No physical attribution or performance result is available.
+
+## December 28, 2026 · Paired G2 diagnostics
+
+For the separate paired mode, use the [QDMA v3 checks](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) with a fresh r6 export. Start with both experimental probe budgets at zero. Verify G0/G1 movement and dropped-packet exclusion first. For G2, isolate one wired flow and determine whether the low or high ID alone follows the measured packets on each bank. Check meter isolation, reuse, contention and unrelated traffic. Paired probes never feed TC or WMM.
 
 ## December 28, 2026 · Wi-Fi PPE accounting
 

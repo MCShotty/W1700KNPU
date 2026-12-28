@@ -2,7 +2,11 @@
 
 ## 2026-12-28 - Current r6 Ethernet revision
 
-Use [QDMA v3](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) with `w1700k_ppe=qdma-v3`, mt76 release 10 and the existing r6 pair. The previous version misread the drop policy as counter enables. Use the current snapshot tool. G2 defaults to zero probes. A controller that already has a running counter engine or CPU RX policy is skipped. The stock profile stays unchanged.
+Re-export [r6 with QDMA v4](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md). The verifier requires `w1700k_ppe=qdma-v4`. The firmware pair and mt76 release 10 remain unchanged. `tx8_g2_direct` selects wired banks for verification with the live G0/G1 counters. Direct accounting and legacy paired probes are mutually exclusive and off by default. A failed bank remains on the ordinary path if the controller is usable.
+
+## 2026-12-28 - Earlier QDMA v3 revision
+
+The [QDMA v3 build](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) used `w1700k_ppe=qdma-v3`, mt76 release 10 and the existing r6 pair. The previous version misread the drop policy as counter enables. Use the current snapshot tool. G2 defaults to zero probes. A controller that already has a running counter engine or CPU RX policy is skipped. The stock profile stays unchanged.
 
 ## 2026-12-28 - Earlier QDMA v2 revision
 

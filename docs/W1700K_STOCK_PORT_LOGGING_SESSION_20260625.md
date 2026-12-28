@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-28 - Seven-bit G2 controls
+
+[Replaced the three software failure modes in the r6 driver](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md), exercised the allocation boundary and tested bank-specific qualification. The new ARM64 replay executes the compiled driver with modeled QDMA registers and SRAM/DRAM tables. The original stock tests still reproduce the vendor behavior. External captures remain required for physical attribution.
+
 ## 2026-12-28 - G2 controls and register semantics
 
 [Linked the Gemtek frame engine and PPE in ARM64 emulation](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md), exercised both QDMA allocator bitmaps and compared the profile with public Airoha sources. Tested paired reads, ambiguous motion, counter resets, dropped-packet policy changes and TC isolation. No router access or flash occurred.
