@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-28 - Radio and wired PPE counter replay
+
+[Traced the airtime parser and flow accounting](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md). Executed the selected RV32 statistics stub and the factory ARM64 counter getters. Exercised malformed MCU reports, clock and counter rollover, link ownership, WMM changes, pool exhaustion and TC/debugfs reads in the driver harnesses. Added a read-only target snapshot tool. Preserve the disabled generic AN7581 statistics option and the hardware acceptance gates.
+
 ## 2026-12-28 - Focused WMM and EDCA verification
 
 [Rechecked stock admission](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) using independent symbolic propagation windows and original ARM64 profile code. Tested the hostapd encoder, ucode defaults, dynamic priority-5 burst requests, r6 queue aliases and guarded EDCA changes. Preserve the current opt-in policy until physical clients establish the cost and benefit of the host-only trigger.

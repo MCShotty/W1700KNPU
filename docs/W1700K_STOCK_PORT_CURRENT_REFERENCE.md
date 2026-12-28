@@ -1,8 +1,12 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-28 - Current r6 host release 10
+
+Re-export the [matched r6 counter revision](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) with mt76 release 10 and the Ethernet overlay. Require `w1700k_counters=v1` and `w1700k_ppe=qdma-v1` alongside the earlier radio tags. The NPU pair remains unchanged. Review the per-radio MIB and airtime output before enabling the WMM experiment. The extra MCU requests and the QDMA group allocator are separate load options. Earlier release 8 and 9 entries document the sequence of changes.
+
 ## 2026-12-28 - WMM admission and r6 release 9
 
-[Current r6 radio revision](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) uses mt76 release 9 with `w1700k_wmm=guard-v1` on mt7996e. The r6 NPU payloads remain unchanged. Re-export the matched set for a new build. Both factory ACM settings were zero for all categories on 2.4, 5 and 6 GHz. TXFREE now skips redundant visits on the verified alias layout. Traffic-based best-effort limiting is experimental and opt-in. The following release 8 entry describes the prior revision.
+[The previous r6 radio revision](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) uses mt76 release 9 with `w1700k_wmm=guard-v1` on mt7996e. The r6 NPU payloads remain unchanged. Re-export the matched set for a new build. Both factory ACM settings were zero for all categories on 2.4, 5 and 6 GHz. TXFREE now skips redundant visits on the verified alias layout. Traffic-based best-effort limiting is experimental and opt-in. The following release 8 entry describes the prior revision.
 
 ## 2026-12-28 - TX8 r6 dual-HIF candidate
 

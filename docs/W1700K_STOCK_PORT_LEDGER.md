@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - TX8 r6 airtime and hardware counters
+
+- [Release 10](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) fixes the missing airtime record size, checks batch lengths and attributes radio replies to link PHYs. The guard accepts a fresh independent TX airtime trigger. MIB totals reuse the original register reads.
+- Verified the missing wireless statistics setup and both factory QDMA command paths. The separate opt-in wired accounting backend exposes per-binding packets and bytes. Generic flow statistics remain disabled.
+- Matched the exported Ethernet and radio sources to the ARM64 build. Retained the shipping TX7 lock and both TX8 payloads. Physical packet attribution, latency, goodput and firmware reporting remain open.
+
 ## 2026-12-28 - Factory WMM analysis and TX8 r6 radio update
 
 - [Focused Ghidra analysis and replay](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) verified 11 profile call sites, including the two previous symbolic-space errors. Reached the original ARM64 key lookup and debug call with independent logging controls. The factory's 12 configured BSSs and the selected OpenWrt encoder agree on all four advertised access categories.

@@ -1,5 +1,7 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
+**TX8 r6 statistics.** The [wireless selector-4 callback and QDMA accounting](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) use separate interfaces. The wireless firmware callback at `0x84005df2` leaves the statistics address empty. Factory HIR 0xe code packs two group IDs into IB2 bits 23 through 13. The optional r6 driver uses only the lower six bits. Per-class TX airtime comes from the MT7996 station event.
+
 **Factory profile update.** [Focused admission analysis](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) recovers `BSSACM` at 0x00283f40 and the diagnostic call at 0x00283f8c in the ARM64 Wi-Fi module. WMM admission, AP queue timing and the RV32 worker admission gate have distinct roles.
 
 **TX8 r6 correction.** [Factory queue selection](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) uses masks 0x01 and 0x06 for the two active data rings. Thus radio bands 1 and 2 share group 1. The unused register 0xd4430 is rejected by the stock NPU predicate. Treat the July group-0 alias description as a superseded hypothesis.
