@@ -56,6 +56,7 @@ def inputs(work, profiles=None):
         b"intr_option_set=0",
     ]
     assert extract("etc/modules.d/64-mt7991").strip() == b"mt7991"
+    assert b"NPU_EN=3" in extract("etc/wireless/mediatek/mt7990.1.dat").splitlines()
     assert b"INDEX0_profile_path=/etc/wireless/mediatek/mt7990.1.dat" in extract(
         "etc/wireless/l1profile.dat"
     )

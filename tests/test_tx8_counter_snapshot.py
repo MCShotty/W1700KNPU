@@ -41,6 +41,31 @@ class SnapshotTests(unittest.TestCase):
                 ],
             )
 
+    def test_wifi_probes_stay_separate_from_confirmed_egress_totals(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            level = "lan_slots=2 wan_slots=3 lan_capacity=91 wan_capacity=91 wifi=1 wifi_in=1 paired=2 ambiguous=0 migrated=0"
+            (ppe / "accounting").write_text(level + "\n")
+            (ppe / "bind").write_text(
+                "00001 BND IPv4 5T orig=192.0.2.1:22 path=wifi-in bank=wan family=1 id=3 packets=5 bytes=800 source=qdma\n"
+                "00002 BND IPv4 5T orig=192.0.2.1:22 path=wifi-out bank=lan family=0 id=2 packets=4 bytes=500 source=qdma-probe\n"
+                "00003 BND IPv6 5T path=wifi-out bank=pending family=1 id=22 packets=n/a bytes=n/a source=unavailable\n"
+                "00004 BND IPv6 5T path=wifi-out bank=private family=1 id=22 packets=1 bytes=1 source=qdma-probe\n"
+                "00005 BND\n"
+            )
+            output = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True)
+            self.assertEqual(
+                output.splitlines(),
+                [
+                    "ppe " + level,
+                    "ppe_slot=00001 path=wifi-in bank=wan family=1 id=3 packets=5 bytes=800 source=qdma",
+                    "ppe_slot=00002 path=wifi-out bank=lan family=0 id=2 packets=4 bytes=500 source=qdma-probe",
+                    "ppe_slot=00003 path=wifi-out bank=pending family=1 id=22 source=unavailable",
+                    "ppe_bound=5 qdma_measured=1 unavailable=3 qdma_probes=1",
+                ],
+            )
+
     def test_absent_debugfs(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(["sh", SNAPSHOT, tmp], capture_output=True)

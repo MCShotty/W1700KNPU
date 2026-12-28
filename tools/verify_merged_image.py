@@ -308,7 +308,7 @@ def module(path, kernel):
 def verify_radio_revision(name, info, revision):
     if name == 'airoha-eth.ko':
         tags = [v for v in info if v.startswith('w1700k_ppe=')]
-        if tags != (['w1700k_ppe=qdma-v1'] if revision.endswith('-tx8-r6') else []):
+        if tags != (['w1700k_ppe=qdma-v2'] if revision.endswith('-tx8-r6') else []):
             raise ValueError('Ethernet driver does not match the selected PPE revision')
         return
     if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):

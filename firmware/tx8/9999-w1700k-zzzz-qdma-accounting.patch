@@ -1,4 +1,4 @@
-Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired PPE bindings
+Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-Fi
 
 --- a/drivers/net/ethernet/airoha/airoha_eth.h
 +++ b/drivers/net/ethernet/airoha/airoha_eth.h
@@ -10,15 +10,16 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  };
  
  enum airoha_flow_entry_type {
-@@ -537,6 +538,7 @@
+@@ -537,6 +538,8 @@
  	u32 hash;
  
  	struct airoha_foe_stats64 stats;
-+	u8 tx8_port, tx8_group;
++	u32 tx8_generation;
++	u8 tx8_port, tx8_group, tx8_banks;
  	enum airoha_flow_entry_type type;
  	u32 ingress_dev_idx;
  	unsigned long ingress_stamp;
-@@ -658,6 +660,7 @@
+@@ -658,6 +661,7 @@
  	struct hlist_head *foe_flow;
  	u16 *foe_check_time;
  
@@ -26,55 +27,113 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  	struct airoha_foe_stats *foe_stats;
  	dma_addr_t foe_stats_dma;
  
-@@ -790,7 +793,10 @@
+@@ -790,7 +794,17 @@
  u32 airoha_ppe_get_total_num_entries(struct airoha_ppe *ppe);
  struct airoha_foe_entry *airoha_ppe_foe_get_entry(struct airoha_ppe *ppe,
  						  u32 hash);
 -void airoha_ppe_foe_entry_get_stats(struct airoha_ppe *ppe, u32 hash,
++struct airoha_tx8_report {
++	const char *path, *bank;
++	u8 family, id;
++	bool valid, probe;
++};
++
++void airoha_tx8_migrate(struct airoha_ppe *ppe);
 +void airoha_tx8_counter_status(struct airoha_ppe *ppe, struct seq_file *m);
 +bool airoha_tx8_snapshot(struct airoha_ppe *ppe, u32 hash, struct airoha_foe_entry *copy,
-+			 struct airoha_foe_stats64 *stats, bool *valid);
++			 struct airoha_foe_stats64 *stats, struct airoha_tx8_report *report);
 +bool airoha_ppe_foe_entry_get_stats(struct airoha_ppe *ppe, u32 hash,
  				    struct airoha_foe_stats64 *stats);
  
  #ifdef CONFIG_DEBUG_FS
+--- a/drivers/net/ethernet/airoha/airoha_eth.c
++++ b/drivers/net/ethernet/airoha/airoha_eth.c
+@@ -2757,6 +2757,7 @@
+ 	if (cur_qdma == qdma)
+ 		return 0;
+ 	if (cur_qdma) {
++		airoha_tx8_migrate(eth->ppe);
+ 		if (eth->owns_qdma && running) {
+ 			WRITE_ONCE(dev->tx_quiescing, true);
+ 			netif_tx_disable(netdev);
 --- a/drivers/net/ethernet/airoha/airoha_ppe.c
 +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -25,6 +25,233 @@
+@@ -25,6 +25,400 @@
   */
  DEFINE_MUTEX(flow_offload_mutex);
  static DEFINE_SPINLOCK(ppe_lock);
 +
-+/* QDMA accounting on EN7581 is independent of the PPE selector-4 DMA
-+ * protocol. Group 0 occupies the low six bits of the 11-bit IB2 AG field.
-+ * Reserve host/default IDs 0 and 31 and never use the no-count ID 63.
-+ * Only the checked W1700K build, with explicit operator opt-in, can arm it.
++/* EN7581 Wi-Fi firmware lacks PPE selector 4. Use the two accounting
++ * fields enabled in the Gemtek profile, independently on each QDMA.
++ * A software key encodes the family in bit 6. These are separate
++ * counters, never the Cartesian product of the two ID ranges.
 + */
 +#define TX8_G0_MASK	GENMASK(18, 13)
++#define TX8_G1_MASK	GENMASK(23, 19)
++#define TX8_G1_KEY	BIT(6)
++#define TX8_Q_KEYS	(TX8_G1_KEY + 31)
++#define TX8_Q_BOTH	(BIT(0) | BIT(1))
 +#define TX8_Q_CFG	0x800
 +#define TX8_Q_SELECT	0x804
 +#define TX8_Q_LO	0x808
 +#define TX8_Q_HI	0x80c
 +#define TX8_Q_PACKETS	BIT(16)
++#define TX8_Q_G1	BIT(17)
 +#define TX8_Q_DONE	BIT(30)
 +
 +static bool tx8_ppe_counters;
 +module_param(tx8_ppe_counters, bool, 0444);
-+MODULE_PARM_DESC(tx8_ppe_counters, "W1700K: use QDMA accounting for eligible wired PPE flows");
-+MODULE_INFO(w1700k_ppe, "qdma-v1");
++MODULE_PARM_DESC(tx8_ppe_counters, "W1700K: use QDMA accounting for eligible PPE flows");
++static bool tx8_wifi_counters;
++module_param(tx8_wifi_counters, bool, 0444);
++MODULE_PARM_DESC(tx8_wifi_counters, "W1700K: include routed WLAN ingress and probe CDM4 in debugfs");
++MODULE_INFO(w1700k_ppe, "qdma-v2");
 +
 +struct tx8_counter {
 +	struct airoha_foe_stats64 base, last;
-+	u32 hash;
-+	u8 bank;
-+	bool used, retired;
++	u32 hash, protocol;
++	/* Original and translated tuples, steering, IB2 and L2 including
++	 * BSS/WCID. Exclude the live timestamp/state and the meter word.
++	 */
++	u8 identity[offsetof(struct airoha_foe_entry, ipv6.meter) - sizeof(u32)];
++	u8 banks;
++	bool wifi_in, retired;
 +};
 +
 +struct tx8_accounting {
-+	struct tx8_counter group[63];
-+	bool enabled[AIROHA_MAX_NUM_QDMA], owned[AIROHA_MAX_NUM_QDMA];
-+	u32 timeouts, full, invalid;
++	struct tx8_counter group[AIROHA_MAX_NUM_QDMA][TX8_Q_KEYS];
++	u8 enabled[AIROHA_MAX_NUM_QDMA], owned[AIROHA_MAX_NUM_QDMA];
++	u32 timeouts, full, invalid, ambiguous, generation;
++	bool migrated;
 +};
++
++/* Reserve host/default IDs 0 and G0:31. The all-ones ID in each
++ * field means no counting. Only one field is active per binding.
++ */
++static bool tx8_key_valid(u8 key)
++{
++	if (key & TX8_G1_KEY)
++		return key > TX8_G1_KEY && key < TX8_Q_KEYS;
++	return key && key < 63 && key != 31;
++}
++
++static u32 tx8_tag(u8 key)
++{
++	if (key & TX8_G1_KEY)
++		return TX8_G0_MASK | FIELD_PREP(TX8_G1_MASK, key & 31);
++	return TX8_G1_MASK | FIELD_PREP(TX8_G0_MASK, key);
++}
++
++static u8 tx8_key(u32 ib2)
++{
++	u8 key = FIELD_GET(TX8_G0_MASK, ib2);
++
++	if (key == 63)
++		key = TX8_G1_KEY | FIELD_GET(TX8_G1_MASK, ib2);
++	if (!tx8_key_valid(key) || tx8_tag(key) != (ib2 & AIROHA_FOE_IB2_PORT_AG))
++		return 0;
++	return key;
++}
 +
 +/* The selector is shared. Neither the clear command (bit 31) nor a write
 + * to the data registers is allowed. An unacknowledged command disables
@@ -110,24 +169,28 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 +	return false;
 +}
 +
-+static bool tx8_raw(struct airoha_ppe *ppe, u8 bank, u8 group,
++static bool tx8_raw(struct airoha_ppe *ppe, u8 bank, u8 key,
 +		    struct airoha_foe_stats64 *out)
 +{
 +	struct tx8_accounting *ac = ppe->tx8;
 +	struct airoha_qdma *q;
++	u32 cmd, family;
 +
 +	lockdep_assert_held(&ppe_lock);
-+	if (!ac || bank >= ARRAY_SIZE(ac->enabled) || !ac->enabled[bank] ||
-+	    !group || group == 31 || group >= ARRAY_SIZE(ac->group))
++	if (!ac || ac->migrated || bank >= ARRAY_SIZE(ac->enabled) || !tx8_key_valid(key))
++		return false;
++	family = !!(key & TX8_G1_KEY);
++	if (!(ac->enabled[bank] & BIT(family)))
 +		return false;
 +	q = &ppe->eth->qdma[bank];
 +	if (READ_ONCE(q->blocked) || READ_ONCE(q->parked) ||
 +	    !rcu_access_pointer(ppe->eth->npu))
 +		return false;
-+	if (!(airoha_qdma_rr(q, TX8_Q_CFG) & BIT(0)) ||
-+	    !tx8_read64(q, group, &out->bytes) ||
-+	    !tx8_read64(q, group | TX8_Q_PACKETS, &out->packets)) {
-+		ac->enabled[bank] = false;
++	cmd = family ? TX8_Q_G1 | (key & 31) : key;
++	if ((airoha_qdma_rr(q, TX8_Q_CFG) & GENMASK(2, 0)) != ac->owned[bank] ||
++	    !tx8_read64(q, cmd, &out->bytes) ||
++	    !tx8_read64(q, cmd | TX8_Q_PACKETS, &out->packets)) {
++		ac->enabled[bank] = 0;
 +		ac->timeouts++;
 +		return false;
 +	}
@@ -145,14 +208,33 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 +	for (i = 0; i < ARRAY_SIZE(ac->enabled); i++) {
 +		struct airoha_qdma *q = &ppe->eth->qdma[i];
 +
-+		/* Do not share the selector with an existing counter owner. */
++		/* An existing owner shares the command register across families. */
 +		if (!q->regs || READ_ONCE(q->blocked) || READ_ONCE(q->parked) ||
 +		    (airoha_qdma_rr(q, TX8_Q_CFG) & GENMASK(2, 0)))
 +			continue;
-+		airoha_qdma_set(q, TX8_Q_CFG, BIT(0));
-+		ac->enabled[i] = !!(airoha_qdma_rr(q, TX8_Q_CFG) & BIT(0));
-+		ac->owned[i] = ac->enabled[i];
++		airoha_qdma_set(q, TX8_Q_CFG, GENMASK(1, 0));
++		ac->owned[i] = airoha_qdma_rr(q, TX8_Q_CFG) & GENMASK(1, 0);
++		ac->enabled[i] = ac->owned[i];
 +	}
++	spin_unlock_bh(&ppe_lock);
++}
++
++/* A device changing from LAN to WAN could send a tagged flow to another
++ * bank's owner. Invalidate unbound plans and fail closed if tags are live.
++ */
++void airoha_tx8_migrate(struct airoha_ppe *ppe)
++{
++	struct tx8_accounting *ac = ppe ? ppe->tx8 : NULL;
++	int i, key;
++
++	if (!ac)
++		return;
++	spin_lock_bh(&ppe_lock);
++	ac->generation++;
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++)
++		for (key = 1; key < TX8_Q_KEYS; key++)
++			if (ac->group[i][key].banks || ac->group[i][key].retired)
++				ac->migrated = true;
 +	spin_unlock_bh(&ppe_lock);
 +}
 +
@@ -167,10 +249,10 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 +	for (i = 0; i < ARRAY_SIZE(ac->enabled); i++) {
 +		struct airoha_qdma *q = &ppe->eth->qdma[i];
 +
-+		ac->enabled[i] = false;
++		ac->enabled[i] = 0;
 +		if (ac->owned[i] && !READ_ONCE(q->blocked) && !READ_ONCE(q->parked))
-+			airoha_qdma_clear(q, TX8_Q_CFG, BIT(0));
-+		ac->owned[i] = false;
++			airoha_qdma_clear(q, TX8_Q_CFG, ac->owned[i]);
++		ac->owned[i] = 0;
 +	}
 +	spin_unlock_bh(&ppe_lock);
 +}
@@ -189,92 +271,195 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 +	}
 +}
 +
++static bool tx8_matches(struct tx8_counter *s, struct airoha_foe_entry *hwe, u32 hash)
++{
++	return s->banks && s->hash == hash &&
++	       s->protocol == (hwe->ib1 & (AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP)) &&
++	       !memcmp(s->identity, hwe->data + sizeof(hwe->ib1), sizeof(s->identity));
++}
++
 +static void tx8_release(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
 +			bool uncertain)
 +{
-+	struct tx8_counter *s;
++	int i;
 +
 +	lockdep_assert_held(&ppe_lock);
 +	if (!e->tx8_group)
 +		return;
-+	s = &ppe->tx8->group[e->tx8_group];
-+	s->retired |= uncertain;
-+	s->used = false;
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
++		struct tx8_counter *s = &ppe->tx8->group[i][e->tx8_group];
++
++		if (!(e->tx8_banks & BIT(i)))
++			continue;
++		s->retired |= uncertain;
++		s->banks = 0;
++	}
 +	e->tx8_group = 0;
++	e->tx8_banks = 0;
 +	e->stats = (struct airoha_foe_stats64){};
 +}
 +
-+/* Snapshot a baseline instead of clearing any live counters. A binding
-+ * that moved without a confirmed invalidation cannot donate its group.
++static bool tx8_free(struct tx8_accounting *ac, u8 banks, u8 key)
++{
++	int i;
++
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
++		struct tx8_counter *s = &ac->group[i][key];
++
++		if (!(banks & BIT(i)))
++			continue;
++		if (s->banks || s->retired || !(ac->enabled[i] & BIT(!!(key & TX8_G1_KEY))))
++			return false;
++	}
++	return true;
++}
++
++/* Routed Wi-Fi ingress has a known wired output. CDM4 has no such
++ * mapping. Reserve the same key on both banks for an isolated probe.
++ * Baseline all required registers before publishing any ownership.
 + */
 +static void tx8_claim(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
-+		      struct airoha_foe_entry *hwe, u32 hash)
++		      struct airoha_foe_entry *hwe, u32 hash, bool rx_wlan)
 +{
 +	struct tx8_accounting *ac = ppe->tx8;
 +	u32 *ib2 = tx8_ib2(hwe);
-+	u8 bank = e->tx8_port - 1;
-+	int id;
++	u8 banks, key;
++	int i;
 +
 +	lockdep_assert_held(&ppe_lock);
-+	if (!ac || !ib2 || bank >= ARRAY_SIZE(ac->enabled) ||
-+	    !ac->enabled[bank] || e->type != FLOW_TYPE_L4 ||
-+	    FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2) == FE_PSE_PORT_CDM4 ||
++	if (!ac || ac->migrated || e->tx8_generation != ac->generation ||
++	    !ib2 || (*ib2 & AIROHA_FOE_IB2_MULTICAST) ||
++	    e->type != FLOW_TYPE_L4 || e->tx8_group ||
 +	    FIELD_GET(AIROHA_FOE_IB2_PORT_AG, *ib2) != 31)
 +		return;
-+	for (id = 1; id < ARRAY_SIZE(ac->group); id++) {
-+		struct tx8_counter *s = &ac->group[id];
-+
-+		if (id == 31 || s->used || s->retired)
-+			continue;
-+		if (!tx8_raw(ppe, bank, id, &s->base))
++	if (FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2) == FE_PSE_PORT_CDM4) {
++		if (!tx8_wifi_counters || rx_wlan || e->tx8_port)
 +			return;
-+		s->hash = hash;
-+		s->bank = bank;
-+		s->last = s->base;
-+		s->used = true;
-+		e->tx8_group = id;
++		banks = TX8_Q_BOTH;
++	} else {
++		if ((rx_wlan && !tx8_wifi_counters) || !e->tx8_port ||
++		    e->tx8_port > AIROHA_MAX_NUM_QDMA)
++			return;
++		banks = BIT(e->tx8_port - 1);
++	}
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++)
++		if ((banks & BIT(i)) && !ac->enabled[i])
++			return;
++	for (key = 1; key < TX8_Q_KEYS; key++) {
++		if (!tx8_key_valid(key) || !tx8_free(ac, banks, key))
++			continue;
++		for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++)
++			if ((banks & BIT(i)) && !tx8_raw(ppe, i, key, &ac->group[i][key].base))
++				return;
++
++		*ib2 = (*ib2 & ~AIROHA_FOE_IB2_PORT_AG) | tx8_tag(key);
++		for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
++			struct tx8_counter *s = &ac->group[i][key];
++
++			if (!(banks & BIT(i)))
++				continue;
++			s->hash = hash;
++			s->protocol = hwe->ib1 & (AIROHA_FOE_IB1_BIND_PACKET_TYPE |
++						  AIROHA_FOE_IB1_BIND_UDP);
++			memcpy(s->identity, hwe->data + sizeof(hwe->ib1), sizeof(s->identity));
++			s->banks = banks;
++			s->wifi_in = rx_wlan;
++			s->last = s->base;
++		}
++		e->tx8_group = key;
++		e->tx8_banks = banks;
 +		e->stats = (struct airoha_foe_stats64){};
-+		*ib2 = (*ib2 & ~TX8_G0_MASK) | FIELD_PREP(TX8_G0_MASK, id);
 +		return;
 +	}
 +	ac->full++;
 +}
 +
++static void tx8_retire(struct tx8_accounting *ac, u8 banks, u8 key)
++{
++	int i;
++
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++)
++		if (banks & BIT(i))
++			ac->group[i][key].retired = true;
++}
++
 +static bool tx8_sample(struct airoha_ppe *ppe, u32 hash, struct airoha_foe_entry *hwe,
-+		       u8 expected, struct airoha_foe_stats64 *out)
++		       struct airoha_flow_table_entry *owner,
++		       struct airoha_foe_stats64 *out, struct airoha_tx8_report *report)
 +{
 +	struct tx8_accounting *ac = ppe->tx8;
-+	struct airoha_foe_stats64 now;
-+	struct tx8_counter *s;
++	struct airoha_foe_stats64 delta = {};
 +	u32 *ib2 = tx8_ib2(hwe);
-+	u8 id;
++	u8 banks = 0, seen = 0, key;
++	bool wifi_in = false;
++	int i;
 +
 +	lockdep_assert_held(&ppe_lock);
-+	if (!ac || !ib2 || FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1) != AIROHA_FOE_STATE_BIND)
++	if (!ac || ac->migrated || !ib2 ||
++	    FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1) != AIROHA_FOE_STATE_BIND)
 +		return false;
-+	id = FIELD_GET(TX8_G0_MASK, *ib2);
-+	if (id >= ARRAY_SIZE(ac->group) || (expected && id != expected) ||
-+	    FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2) == FE_PSE_PORT_CDM4)
++	key = tx8_key(*ib2);
++	if (!key || (owner && key != owner->tx8_group))
 +		return false;
-+	s = &ac->group[id];
-+	if (!s->used || s->retired || s->hash != hash ||
-+	    !tx8_raw(ppe, s->bank, id, &now))
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
++		struct tx8_counter *s = &ac->group[i][key];
++
++		if (!tx8_matches(s, hwe, hash))
++			continue;
++		if (banks && banks != s->banks)
++			return false;
++		banks = s->banks;
++		wifi_in = s->wifi_in;
++	}
++	if (!banks || (owner && (banks != owner->tx8_banks || banks == TX8_Q_BOTH)))
 +		return false;
-+	if (now.packets < s->last.packets || now.bytes < s->last.bytes) {
-+		/* A hardware reset must never turn into a 64-bit delta. */
-+		s->retired = true;
-+		ac->invalid++;
++	if (report) {
++		report->probe = banks == TX8_Q_BOTH;
++		report->path = banks == TX8_Q_BOTH ? "wifi-out" : wifi_in ? "wifi-in" : "wired";
++		report->bank = banks == TX8_Q_BOTH ? "pending" : banks == BIT(0) ? "lan" : "wan";
++		report->family = !!(key & TX8_G1_KEY);
++		report->id = key & 63;
++	}
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
++		struct tx8_counter *s = &ac->group[i][key];
++		struct airoha_foe_stats64 now;
++
++		if (!(banks & BIT(i)))
++			continue;
++		if (s->retired || s->banks != banks || !tx8_matches(s, hwe, hash) ||
++		    !tx8_raw(ppe, i, key, &now))
++			return false;
++		if (now.packets < s->last.packets || now.bytes < s->last.bytes) {
++			tx8_retire(ac, banks, key);
++			ac->invalid++;
++			return false;
++		}
++		s->last = now;
++		if (now.packets == s->base.packets && now.bytes == s->base.bytes)
++			continue;
++		seen |= BIT(i);
++		delta.packets = now.packets - s->base.packets;
++		delta.bytes = now.bytes - s->base.bytes;
++	}
++	/* Never infer a CDM4 bank or add the two readings. This path is
++	 * diagnostic only. Even one-sided movement needs wire validation.
++	 */
++	if (seen == TX8_Q_BOTH) {
++		tx8_retire(ac, banks, key);
++		ac->ambiguous++;
 +		return false;
 +	}
-+	s->last = now;
-+	out->bytes = now.bytes - s->base.bytes;
-+	out->packets = now.packets - s->base.packets;
++	if ((wifi_in || banks == TX8_Q_BOTH) && (!delta.packets || !delta.bytes))
++		return false;
++	if (report && banks == TX8_Q_BOTH)
++		report->bank = seen == BIT(0) ? "lan" : "wan";
++	*out = delta;
 +	return true;
 +}
  
  struct airoha_ppe_dma_buf {
  	void *va;
-@@ -515,6 +742,12 @@
+@@ -515,6 +909,12 @@
  				return -EINVAL;
  
  			port = dev->port;
@@ -287,7 +472,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  			if (dsa_port >= 0 || airoha_is_lan_gdm_dev(dev))
  				pse_port = port->id == 4 ? FE_PSE_PORT_GDM4
  							 : port->id;
-@@ -944,10 +1177,34 @@
+@@ -944,10 +1344,36 @@
  
  	hlist_del_init(&e->list);
  	if (e->hash != 0xffff) {
@@ -295,11 +480,13 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 +
 +		if (e->tx8_group) {
 +			struct airoha_foe_entry *live;
++			u8 bank = e->tx8_banks == BIT(1);
 +			u32 *ib2;
 +
 +			live = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
 +			ib2 = live ? tx8_ib2(live) : NULL;
-+			if (!ib2 || FIELD_GET(TX8_G0_MASK, *ib2) != e->tx8_group ||
++			if (!ib2 || tx8_key(*ib2) != e->tx8_group ||
++			    !tx8_matches(&ppe->tx8->group[bank][e->tx8_group], live, e->hash) ||
 +			    !airoha_ppe_foe_compare_entry(e, live)) {
 +				tx8_release(ppe, e, true);
 +				e->hash = 0xffff;
@@ -323,7 +510,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  		e->hash = 0xffff;
  	}
  	if (e->type == FLOW_TYPE_L2_SUBFLOW) {
-@@ -1120,6 +1377,21 @@
+@@ -1120,6 +1546,20 @@
  		if (!airoha_ppe_foe_compare_entry(e, hwe))
  			continue;
  
@@ -331,8 +518,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 +			struct airoha_foe_entry copy = e->data;
 +
 +			tx8_release(ppe, e, true);
-+			if (!rx_wlan)
-+				tx8_claim(ppe, e, &copy, hash);
++			tx8_claim(ppe, e, &copy, hash, rx_wlan);
 +			if (airoha_ppe_foe_commit_entry(ppe, &copy, hash, rx_wlan)) {
 +				tx8_release(ppe, e, true);
 +				e->hash = 0xffff;
@@ -345,7 +531,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
  		commit_done = true;
  		e->hash = hash;
-@@ -1266,6 +1538,7 @@
+@@ -1266,6 +1706,7 @@
  
  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
  	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
@@ -353,15 +539,17 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  		e->hash = 0xffff;
  		goto unlock;
  	}
-@@ -1473,6 +1746,7 @@
+@@ -1473,6 +1914,9 @@
  		return -ENOMEM;
  
  	e->cookie = f->cookie;
 +	e->tx8_port = data.tx8_port;
++	if (eth->ppe->tx8)
++		e->tx8_generation = READ_ONCE(eth->ppe->tx8->generation);
  	e->ingress_dev_idx = meta.key->ingress_ifindex;
  	e->ingress_stamp = jiffies;
  	memcpy(&e->data, &hwe, sizeof(e->data));
-@@ -1514,7 +1788,7 @@
+@@ -1514,7 +1958,7 @@
  	return 0;
  }
  
@@ -370,7 +558,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  				    struct airoha_foe_stats64 *stats)
  {
  	struct airoha_eth *eth = ppe->eth;
-@@ -1524,13 +1798,13 @@
+@@ -1524,13 +1968,13 @@
  
  	ppe_num_stats_entries = airoha_ppe_get_total_num_stats_entries(ppe);
  	if (ppe_num_stats_entries < 0)
@@ -387,7 +575,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  
  	rcu_read_lock();
  
-@@ -1547,6 +1821,69 @@
+@@ -1547,6 +1991,88 @@
  	}
  
  	rcu_read_unlock();
@@ -398,41 +586,60 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 + * readers never consume the TC baseline.
 + */
 +bool airoha_tx8_snapshot(struct airoha_ppe *ppe, u32 hash, struct airoha_foe_entry *copy,
-+			 struct airoha_foe_stats64 *stats, bool *valid)
++			 struct airoha_foe_stats64 *stats, struct airoha_tx8_report *report)
 +{
 +	struct airoha_foe_entry *entry;
 +
-+	*valid = false;
++	*report = (struct airoha_tx8_report){};
 +	spin_lock_bh(&ppe_lock);
 +	entry = airoha_ppe_foe_get_entry_locked(ppe, hash);
 +	if (entry) {
 +		*copy = *entry;
-+		*valid = tx8_sample(ppe, hash, copy, 0, stats);
++		report->valid = tx8_sample(ppe, hash, copy, NULL, stats, report);
 +	}
 +	spin_unlock_bh(&ppe_lock);
 +	if (entry && !ppe->tx8)
-+		*valid = airoha_ppe_foe_entry_get_stats(ppe, hash, stats);
++		report->valid = airoha_ppe_foe_entry_get_stats(ppe, hash, stats);
 +	return !!entry;
 +}
 +
 +void airoha_tx8_counter_status(struct airoha_ppe *ppe, struct seq_file *m)
 +{
 +	struct tx8_accounting *ac = ppe->tx8;
-+	u32 used = 0, retired = 0;
-+	int i;
++	u32 used = 0, retired = 0, paired = 0, wifi_in = 0;
++	u32 slots[2] = {}, capacity[2] = {};
++	int bank, key;
 +
 +	if (!ac) {
 +		seq_puts(m, "qdma=off\n");
 +		return;
 +	}
 +	spin_lock_bh(&ppe_lock);
-+	for (i = 1; i < ARRAY_SIZE(ac->group); i++) {
-+		used += ac->group[i].used;
-+		retired += ac->group[i].retired;
++	for (bank = 0; bank < AIROHA_MAX_NUM_QDMA; bank++) {
++		for (key = 1; key < TX8_Q_KEYS; key++) {
++			struct tx8_counter *s = &ac->group[bank][key];
++
++			if (!tx8_key_valid(key))
++				continue;
++			if (!ac->migrated && !s->retired &&
++			    (ac->enabled[bank] & BIT(!!(key & TX8_G1_KEY))))
++				capacity[bank]++;
++			retired += s->retired;
++			if (!s->banks)
++				continue;
++			slots[bank]++;
++			if (s->banks == TX8_Q_BOTH && bank)
++				continue;
++			used++;
++			wifi_in += s->wifi_in;
++			paired += s->banks == TX8_Q_BOTH;
++		}
 +	}
 +	seq_printf(m, "lan=%u wan=%u active=%u retired=%u full=%u errors=%u invalid=%u\n",
-+		   ac->enabled[0], ac->enabled[1], used, retired, ac->full,
-+		   ac->timeouts, ac->invalid);
++		   !!capacity[0], !!capacity[1], used, retired, ac->full, ac->timeouts, ac->invalid);
++	seq_printf(m, "lan_slots=%u wan_slots=%u lan_capacity=%u wan_capacity=%u wifi=%u wifi_in=%u paired=%u ambiguous=%u migrated=%u\n",
++		   slots[0], slots[1], capacity[0], capacity[1], tx8_wifi_counters,
++		   wifi_in, paired, ac->ambiguous, ac->migrated);
 +	spin_unlock_bh(&ppe_lock);
 +}
 +
@@ -443,11 +650,11 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 +	struct airoha_foe_entry *hwe;
 +
 +	spin_lock_bh(&ppe_lock);
-+	if (!e->tx8_group || e->hash == 0xffff)
++	if (!e->tx8_group || e->tx8_banks == TX8_Q_BOTH || e->hash == 0xffff)
 +		goto out;
 +	hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
 +	if (!hwe || !airoha_ppe_foe_compare_entry(e, hwe) ||
-+	    !tx8_sample(ppe, e->hash, hwe, e->tx8_group, &stats))
++	    !tx8_sample(ppe, e->hash, hwe, e, &stats, NULL))
 +		goto out;
 +	f->stats.pkts += stats.packets - e->stats.packets;
 +	f->stats.bytes += stats.bytes - e->stats.bytes;
@@ -457,7 +664,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  }
  
  static int airoha_ppe_flow_offload_stats(struct airoha_eth *eth,
-@@ -1563,7 +1900,9 @@
+@@ -1563,7 +2089,9 @@
  	idle = airoha_ppe_entry_idle_time(eth->ppe, e);
  	f->stats.lastused = jiffies - idle * HZ;
  
@@ -468,7 +675,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  		struct airoha_foe_stats64 stats = {};
  
  		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
-@@ -1692,6 +2031,7 @@
+@@ -1692,6 +2220,7 @@
  	if (err)
  		goto error_npu_put;
  	airoha_ppe_hw_init(ppe);
@@ -476,7 +683,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  	airoha_ppe_foe_flow_stats_reset(ppe, npu);
  
  	rcu_assign_pointer(eth->npu, npu);
-@@ -1847,6 +2187,12 @@
+@@ -1847,6 +2376,12 @@
  	ppe->dev.priv = ppe;
  	ppe->eth = eth;
  	eth->ppe = ppe;
@@ -489,7 +696,7 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  
  	ppe_num_entries = airoha_ppe_get_total_num_entries(ppe);
  	foe_size = ppe_num_entries * sizeof(struct airoha_foe_entry);
-@@ -1907,6 +2253,7 @@
+@@ -1907,6 +2442,7 @@
  	mutex_lock(&flow_offload_mutex);
  
  	clear_bit(DEV_STATE_REGISTERED, &eth->state);
@@ -499,23 +706,23 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
  	if (npu) {
 --- a/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
 +++ b/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
-@@ -64,12 +64,11 @@
+@@ -64,12 +64,12 @@
  		unsigned char h_source[ETH_ALEN] = {};
  		struct airoha_foe_stats64 stats = {};
  		unsigned char h_dest[ETH_ALEN];
 -		struct airoha_foe_entry *hwe;
 +		struct airoha_foe_entry snapshot, *hwe = &snapshot;
  		u32 type, state, ib2, data;
--		bool ipv6 = false;
-+		bool ipv6 = false, valid;
++		struct airoha_tx8_report report;
+ 		bool ipv6 = false;
  
 -		hwe = airoha_ppe_foe_get_entry(ppe, i);
 -		if (!hwe)
-+		if (!airoha_tx8_snapshot(ppe, i, &snapshot, &stats, &valid))
++		if (!airoha_tx8_snapshot(ppe, i, &snapshot, &stats, &report))
  			continue;
  
  		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
-@@ -144,18 +143,19 @@
+@@ -144,18 +144,23 @@
  				cpu_to_be16(hwe->ipv4.l2.src_mac_lo);
  		}
  
@@ -533,15 +740,19 @@ Subject: [PATCH] net: airoha: add optional EN7581 QDMA accounting to TX8 wired P
 -			   l2->vlan1, l2->vlan2, hwe->ib1, ib2,
 -			   stats.packets, stats.bytes);
 +			   l2->vlan1, l2->vlan2, hwe->ib1, ib2);
-+		if (valid)
++		if (report.path)
++			seq_printf(m, " path=%s bank=%s family=%u id=%u",
++				   report.path, report.bank, report.family, report.id);
++		if (report.valid)
 +			seq_printf(m, " packets=%llu bytes=%llu source=%s\n",
-+				   stats.packets, stats.bytes, ppe->tx8 ? "qdma" : "npu");
++				   stats.packets, stats.bytes,
++				   report.probe ? "qdma-probe" : ppe->tx8 ? "qdma" : "npu");
 +		else
 +			seq_puts(m, " packets=n/a bytes=n/a source=unavailable\n");
  	}
  
  	return 0;
-@@ -173,9 +173,18 @@
+@@ -173,9 +178,18 @@
  }
  DEFINE_SHOW_ATTRIBUTE(airoha_ppe_debugfs_foe_bind);
  

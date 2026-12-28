@@ -27,6 +27,9 @@ done
 if [ -r "$root/ppe/accounting" ]; then
     awk '/^qdma=off$/ || /^lan=[01] wan=[01] active=[0-9]+ retired=[0-9]+ full=[0-9]+ errors=[0-9]+ invalid=[0-9]+$/ {
         print "ppe", $0
+    }
+    /^lan_slots=[0-9]+ wan_slots=[0-9]+ lan_capacity=[0-9]+ wan_capacity=[0-9]+ wifi=[01] wifi_in=[0-9]+ paired=[0-9]+ ambiguous=[0-9]+ migrated=[01]$/ {
+        print "ppe", $0
     }' "$root/ppe/accounting"
     found=1
 fi
@@ -36,12 +39,24 @@ if [ -r "$root/ppe/bind" ]; then
     awk '
         $2 == "BND" && length($1)==5 && $1 ~ /^[[:xdigit:]]+$/ {
             total++
-            if ($NF == "source=qdma" && $(NF-2) ~ /^packets=[0-9]+$/ && $(NF-1) ~ /^bytes=[0-9]+$/) {
-                print "ppe_slot=" $1, $(NF-2), $(NF-1), $NF
-                measured++
-            }
+            info=""
+            if (NF>=10 && $(NF-6) ~ /^path=(wired|wifi-in|wifi-out)$/ &&
+                $(NF-5) ~ /^bank=(lan|wan|pending)$/ && $(NF-4) ~ /^family=[01]$/ &&
+                $(NF-3) ~ /^id=[0-9]+$/)
+                info=" " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
+            if (NF>=5 && $(NF-2) ~ /^packets=[0-9]+$/ && $(NF-1) ~ /^bytes=[0-9]+$/) {
+                if ($NF == "source=qdma" && info !~ /path=wifi-out/) measured++
+                else if ($NF == "source=qdma-probe" && info ~ /path=wifi-out bank=(lan|wan) /) probes++
+                else next
+                print "ppe_slot=" $1 info, $(NF-2), $(NF-1), $NF
+            } else if ($NF == "source=unavailable" && info != "")
+                print "ppe_slot=" $1 info, $NF
         }
-        END { printf "ppe_bound=%d qdma_measured=%d unavailable=%d\n", total, measured, total-measured }
+        END {
+            printf "ppe_bound=%d qdma_measured=%d unavailable=%d", total, measured, total-measured-probes
+            if (probes) printf " qdma_probes=%d", probes
+            print ""
+        }
     ' "$root/ppe/bind"
     found=1
 fi

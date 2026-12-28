@@ -13,9 +13,10 @@ import subprocess
 import unicorn as uc
 from unicorn import arm64_const as arm, riscv_const as rv
 
-from test_host_queue_publication import function
+from test_host_queue_publication import function, declaration
 import factory
 import tx8_candidate
+import wifi_accounting
 
 
 TEXT, STOP, STACK = 0x100000, 0x1E0000, 0x1FF000
@@ -65,25 +66,26 @@ def getters(elf, base):
         ("PktHigh", 1 << 16, 0x80C),
     ]:
         off, _ = factory.sym(elf, "qdmaGetFlowCnt" + suffix)
-        for group in range(64):
-            reads.clear()
-            writes.clear()
-            ack = 1 << 30 if group < 63 else 0
-            index = group if ack else 1
-            for i, arg in enumerate((base, 0, index)):
-                u.reg_write(X[i], arg)
-            u.reg_write(arm.UC_ARM64_REG_SP, STACK)
-            u.reg_write(arm.UC_ARM64_REG_LR, STOP)
-            u.emu_start(TEXT + off, STOP, count=600)
-            assert u.reg_read(arm.UC_ARM64_REG_PC) == STOP
-            assert writes == [(0x804, mask | index)], writes
-            result = u.reg_read(X[0]) & 0xFFFFFFFF
-            if ack:
-                assert reads == [0x804, reg] and result == values[reg], (reads, result)
-                tests += 1
-            else:
-                assert reads == [0x804] * 3 and result == (-62 & 0xFFFFFFFF), (reads, result)
-                errors += 1
+        for family, limit in ((0, 63), (1, 31)):
+            for group in range(limit + 1):
+                reads.clear()
+                writes.clear()
+                ack = 1 << 30 if group < limit else 0
+                index = group if ack else 1
+                for i, arg in enumerate((base, family, index)):
+                    u.reg_write(X[i], arg)
+                u.reg_write(arm.UC_ARM64_REG_SP, STACK)
+                u.reg_write(arm.UC_ARM64_REG_LR, STOP)
+                u.emu_start(TEXT + off, STOP, count=600)
+                assert u.reg_read(arm.UC_ARM64_REG_PC) == STOP
+                assert writes == [(0x804, mask | (family << 17) | index)], writes
+                result = u.reg_read(X[0]) & 0xFFFFFFFF
+                if ack:
+                    assert reads == [0x804, reg] and result == values[reg], (reads, result)
+                    tests += 1
+                else:
+                    assert reads == [0x804] * 3 and result == (-62 & 0xFFFFFFFF), (reads, result)
+                    errors += 1
     return dict(reads=tests, timeouts=errors)
 
 
@@ -144,12 +146,18 @@ def driver(folder, spec):
         for line in patch.decode().splitlines()
         if line.startswith(("+", " ")) and not line.startswith("+++")
     )
-    assert "if (!rx_wlan)\n\t\t\t\ttx8_claim(" in added
+    assert "tx8_claim(ppe, e, &copy, hash, rx_wlan);" in added
+    assert "airoha_tx8_migrate(eth->ppe);" in added
+    assert '"qdma-probe"' in added
     assert "packets=n/a bytes=n/a source=unavailable" in added
     start = added.index("#define TX8_G0_MASK")
     end = added.index(function(added, "tx8_sample")) + len(function(added, "tx8_sample"))
     (folder / "accounting.inc").write_text(
-        added[start:end] + "\n" + function(added, "tx8_flow_delta")
+        declaration(added, "struct", "airoha_tx8_report")
+        + "\n"
+        + added[start:end]
+        + "\n"
+        + function(added, "tx8_flow_delta")
     )
     exe = folder / "accounting"
     subprocess.run(
@@ -177,6 +185,7 @@ def verify(modules, folder, spec, pair):
     return dict(
         factory_lan=getters(modules["qdma_lan"], 0xBFB54000),
         factory_wan=getters(modules["qdma_wan"], 0xBFB56000),
+        wifi=wifi_accounting.verify(modules, folder),
         packing=packing(modules["hw_nat"], modules["fe_core"]),
         wireless_setup_stub=setup_stub(pair, spec) if pair else None,
         driver=driver(folder, spec),
