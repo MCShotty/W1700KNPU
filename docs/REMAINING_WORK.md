@@ -1,8 +1,12 @@
 # Remaining W1700K Work
 
+## December 28, 2026 · Wi-Fi PPE accounting
+
+Use the [QDMA v2 validation procedure](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md). Independently verify Wi-Fi ingress on each wired output and the two accounting families using controlled traffic. Start direct downlink experiments with a single paired probe. A silent or ambiguous pair supplies no packet count. Check group reuse and compare throughput with accounting disabled. The 91 slots per bank limit measurement coverage only.
+
 ## December 28, 2026 · TX8 r6 counter validation
 
-Use the [release 10 counter checks](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) for new r6 exports. Verify airtime units, interval resets, link attribution, class ordering and MCU reporting on the NPU path. Correlate each QDMA bank with controlled wired traffic, including binding reuse. Compare guard off, host-only and combined inputs under mixed traffic. Keep optional counters and the guard off in the baseline. Hardware throughput and a verified full FIT are outstanding.
+Retain the [radio counter checks](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) for r6 exports. Verify airtime units, interval resets, link attribution, class ordering and MCU reporting on the NPU path. Correlate each QDMA bank with controlled wired traffic, including binding reuse. Compare guard off, host-only and combined inputs under mixed traffic. Keep optional counters and the guard off in the baseline. Hardware throughput and a verified full FIT are outstanding.
 
 ## December 28, 2026 · TX8 r6 admission and queue checks
 

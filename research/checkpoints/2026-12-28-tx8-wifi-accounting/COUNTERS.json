@@ -1,0 +1,98 @@
+{
+  "wmm_radio": {
+    "guard_updates": 12,
+    "injected_errors": 2,
+    "cleanup_before": 6,
+    "cleanup_after": 2,
+    "mib_bands": 3,
+    "wide_per": true,
+    "airtime_rows": 9,
+    "bad_events": 101,
+    "no_station": 4
+  },
+  "accounting": {
+    "factory_lan": {
+      "reads": 376,
+      "timeouts": 8
+    },
+    "factory_wan": {
+      "reads": 376,
+      "timeouts": 8
+    },
+    "wifi": {
+      "kernel": "028762c18c69b62a9e5ffca7c5c460e7d560adcd4d5c50238a733b9b0d5af0d0",
+      "feature_words": {
+        "TCSUPPORT_DP_MVAL": "0x4665a361",
+        "TCSUPPORT_NPU_MVAL": "0xd",
+        "TCSUPPORT_PON_MVAL": "0x3bdff",
+        "TCSUPPORT_WIFI_COMMON_MVAL": "0x3b"
+      },
+      "directional_lookups": 76,
+      "wifi_tag_cases": 1164,
+      "banks": {
+        "lan": {
+          "g0": 63,
+          "g1": 31,
+          "g2": 0,
+          "exhausted": 127,
+          "config_words": [
+            256,
+            257,
+            259,
+            258,
+            256
+          ],
+          "host_message": "0x7f4007ff"
+        },
+        "wan": {
+          "g0": 63,
+          "g1": 31,
+          "g2": 0,
+          "exhausted": 127,
+          "config_words": [
+            256,
+            257,
+            259,
+            258,
+            256
+          ],
+          "host_message": "0x7f4007ff"
+        }
+      },
+      "hir_modeled": 14,
+      "physical": false
+    },
+    "packing": 256,
+    "wireless_setup_stub": {
+      "callback": "0x84005df2",
+      "result": 0,
+      "dma_configured": false
+    },
+    "driver": {
+      "per_bank": 91,
+      "single_bank_bindings": 182,
+      "wifi_ingress_in_mix": 94,
+      "probe_quota_enforced": true,
+      "paired_probe_bindings": 91,
+      "partial_claim_rolled_back": true,
+      "ambiguous_retired": true,
+      "probe_excluded_from_tc": true,
+      "migration_closed": true,
+      "counter_rollover": true,
+      "reuse": true,
+      "debugfs_preserved_tc_delta": true,
+      "reset_retired": true,
+      "timeout_disabled_bank": true
+    },
+    "physical": false
+  },
+  "factory_modules": {
+    "hw_nat": "894b91053435a85fa44abb62bfe218c50ffc316f2a2252a75c0d1847f527f200",
+    "qdma_lan": "cad7c2494eaeb9883bc0596839f17d650ab4ce93179c8271b91ae0f9953c02c2",
+    "qdma_wan": "711cb5e8a1c7971b0eaee361382d9002e742696567d19131f03688259b933f11",
+    "fe_core": "8571f3969246a8524edc66924600e82cb80f0cde365e80de2bd73d91b5ea60e7"
+  },
+  "physical": false,
+  "registers_modeled": true,
+  "radio_events_modeled": true
+}

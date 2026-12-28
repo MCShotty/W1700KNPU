@@ -1,6 +1,6 @@
 # W1700K NPU Firmware & Provider Components (`firmware/npu/`)
 
-**R6 counter update.** Use the [release 10 host patches](../../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) with the unchanged r6 RV32 pair. The checked dispatcher still refuses PPE selector 4. The optional wired accounting backend uses QDMA groups and the WMM guard uses radio TX airtime alongside host completions. Read [the matched inputs](../tx8-r6.json) before preparing the candidate.
+**R6 counter update.** Use the [QDMA v2 Ethernet overlay](../../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) and [release 10 radio patches](../../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) with the unchanged r6 RV32 pair. The checked dispatcher still refuses PPE selector 4. The optional wired and Wi-Fi accounting backend uses two QDMA group families and the WMM guard uses radio TX airtime alongside host completions. Read [the matched inputs](../tx8-r6.json) before preparing the candidate.
 
 **R6 radio update.** [WMM replay and performance controls](../../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) cover the mt76 release 9 companion patch. The radio revision changes TXFREE cleanup and adds an opt-in best-effort burst limit. R6 CODE and DATA retain their previous hashes. Use the updated manifest and matching modules.
 

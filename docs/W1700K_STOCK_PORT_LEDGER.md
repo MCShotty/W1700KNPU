@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - TX8 r6 Wi-Fi PPE and QDMA v2
+
+- [Factory kernel and driver replay](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) recovered the active six- and five-bit accounting families and the Wi-Fi destination branch. The third allocator is disabled by the factory profile.
+- Replaced 61 globally shared slots with 91 per bank. Routed Wi-Fi ingress uses the known wired output. Paired downlink probes use two slots and never update TC. Default probe budget is zero.
+- Rechecked rollover, ownership, exhaustion, address-free diagnostics and bank migration. The firmware pair and TX7 selection remain unchanged. Physical Wi-Fi counter movement still needs the board.
+
 ## 2026-12-28 - TX8 r6 airtime and hardware counters
 
 - [Release 10](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) fixes the missing airtime record size, checks batch lengths and attributes radio replies to link PHYs. The guard accepts a fresh independent TX airtime trigger. MIB totals reuse the original register reads.

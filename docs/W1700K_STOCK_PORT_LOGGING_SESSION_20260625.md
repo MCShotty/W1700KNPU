@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-28 - Wi-Fi accounting and capacity
+
+[Recovered the kernel flags and QDMA resource paths](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) from the pinned factory image. Executed original ARM64 code with modeled flow records, hardware ID and register responses. Added per-bank allocation, gated Wi-Fi ingress and separately budgeted CDM4 probes. No router was accessed.
+
 ## 2026-12-28 - Radio and wired PPE counter replay
 
 [Traced the airtime parser and flow accounting](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md). Executed the selected RV32 statistics stub and the factory ARM64 counter getters. Exercised malformed MCU reports, clock and counter rollover, link ownership, WMM changes, pool exhaustion and TC/debugfs reads in the driver harnesses. Added a read-only target snapshot tool. Preserve the disabled generic AN7581 statistics option and the hardware acceptance gates.
