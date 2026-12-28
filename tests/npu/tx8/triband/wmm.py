@@ -1,0 +1,57 @@
+"""Compile and run the selected radio's WMM and TXFREE bodies with modeled kernel services."""
+
+import json
+from pathlib import Path
+import subprocess
+from test_host_queue_publication import function, declaration
+
+
+def verify(tree, folder):
+    driver = tree / "mt7996"
+    header = (driver / "mt7996.h").read_text()
+    mcu = (driver / "mcu.c").read_text()
+    main = (driver / "main.c").read_text()
+    mac = (driver / "mac.c").read_text()
+    types = [
+        declaration(header, "struct", k)
+        for k in ("mt7996_tx8_edca", "mt7996_tx8_wmm", "mt7996_vif_link_info")
+    ]
+    types.append(declaration((driver / "mcu.h").read_text(), "struct", "edca"))
+    (folder / "wmm-types.inc").write_text("\n".join(types))
+    funcs = [
+        function(main, "mt7996_conf_tx"),
+        function(mac, "mt7996_tx8_non_be"),
+        function(mac, "mt7996_tx8_clean_queues"),
+        function(mcu, "mt7996_tx8_send_edca"),
+        declaration(mcu, "struct", "mt7996_tx8_batch"),
+    ]
+    funcs.extend(
+        function(mcu, k) for k in ("mt7996_tx8_collect", "mt7996_tx8_wmm_poll", "mt7996_mcu_set_tx")
+    )
+    (folder / "wmm-functions.inc").write_text("\n".join(funcs))
+    assert "mt7996_tx8_wmm_poll(phy);" in function(mac, "mt7996_mac_work")
+    assert "mt7996_tx8_clean_queues(dev);" in function(mac, "mt7996_mac_tx_free")
+    assert "bool tx8_wmm_guard;" in (driver / "mmio.c").read_text()
+    exe = folder / "wmm"
+    subprocess.run(
+        [
+            "gcc",
+            "-std=gnu11",
+            "-O2",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-Wno-unused-parameter",
+            "-Wno-sign-compare",
+            "-fsanitize=undefined,address",
+            "-fno-sanitize-recover=all",
+            "-no-pie",
+            "-I",
+            folder,
+            Path(__file__).with_suffix(".c"),
+            "-o",
+            exe,
+        ],
+        check=True,
+    )
+    return json.loads(subprocess.check_output([exe], cwd=folder))

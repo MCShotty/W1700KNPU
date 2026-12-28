@@ -14,6 +14,8 @@ ROOT = HERE.parents[3]
 sys.path[:0] = [str(ROOT / "tests/npu"), str(ROOT / "tools"), str(HERE.parent)]
 from test_host_queue_publication import function
 import factory
+import admission
+import wmm
 import source
 import tx8_candidate
 
@@ -145,14 +147,18 @@ def routes(lib, ref):
 
 def main(args):
     spec = tx8_candidate.read_spec(ROOT, "r6")
-    stock = factory.run()
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
+        profiles = []
+        modules = factory.inputs(folder, profiles)
+        stock = factory.probe(modules)
         tree, before = source.build(folder, args.carrier_git, args.mt76_git, spec)
         lib = compile_driver(folder, tree, before)
         result = routes(lib, stock["bands"])
         result.update(
             factory=stock,
+            wmm_factory=admission.verify(modules["mt_wifi"], profiles),
+            wmm_radio=wmm.verify(tree, folder),
             physical=False,
             compiled_driver_extracts=True,
             kernel_services_modeled=True,

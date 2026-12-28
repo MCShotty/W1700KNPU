@@ -31,7 +31,7 @@ PINS = {
 }
 
 
-def inputs(work):
+def inputs(work, profiles=None):
     manifest = ROOT / "research/stock/WXK001-05.00.30.82.bin.parts.json"
     image = work / "factory.bin"
     subprocess.run(
@@ -61,7 +61,10 @@ def inputs(work):
         assert f"BN{n}_profile_path={conf}".encode() in extract(
             "etc/wireless/mediatek/mt7990.1.dat"
         )
-        data = extract(conf[1:]).splitlines()
+        payload = extract(conf[1:])
+        if profiles is not None:
+            profiles.append(payload)
+        data = payload.splitlines()
         assert f"Channel={channel}".encode() in data
         assert any(s.startswith(f"WirelessMode={22 + n};".encode()) for s in data)
 

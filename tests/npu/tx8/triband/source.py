@@ -5,8 +5,9 @@ import json
 from pathlib import Path
 import subprocess
 
+import tx8_candidate
+
 ROOT = Path(__file__).resolve().parents[4]
-RADIO = "911-w1700k-tx8-r6-triband.patch"
 
 
 def export(repo, revision, folder, *paths):
@@ -31,10 +32,8 @@ def build(folder, carrier, mt76, spec):
     patches = list((base / subdir).glob("*.patch"))
     for path in overlay.glob("*.patch"):
         assert sha256(path.read_bytes()).hexdigest() == pins[f"{subdir}/{path.name}"]
-        if path.name != RADIO:
+        if path.name not in dict(tx8_candidate.RADIO_PATCHES):
             patches.append(path)
-    candidate = ROOT / "firmware/tx8" / RADIO
-    assert sha256(candidate.read_bytes()).hexdigest() == spec["radio_patch_sha256"]
     assert len(patches) == 17
     for path in sorted(patches, key=lambda p: p.name):
         subprocess.run(
@@ -43,11 +42,14 @@ def build(folder, carrier, mt76, spec):
             check=True,
         )
     before = (radio / "mt7996/main.c").read_text()
-    subprocess.run(
-        ["patch", "--batch", "--forward", "--fuzz=0", "-s", "-p1", "-i", candidate],
-        cwd=radio,
-        check=True,
-    )
+    for name, key in tx8_candidate.RADIO_PATCHES:
+        candidate = ROOT / "firmware/tx8" / name
+        assert sha256(candidate.read_bytes()).hexdigest() == spec[key]
+        subprocess.run(
+            ["patch", "--batch", "--forward", "--fuzz=0", "-s", "-p1", "-i", candidate],
+            cwd=radio,
+            check=True,
+        )
     for name, digest in spec["radio_files"].items():
         if sha256((radio / name).read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected radio source {name}")

@@ -258,12 +258,13 @@ def image_versions(root, build, lock):
     if revision.endswith('-tx8-r6') or 'tx8_revision' in lock:
         import tx8_candidate
         spec = tx8_candidate.read_spec(root, 'r6')
-        patch = 'package/kernel/mt76/patches/' + tx8_candidate.RADIO
+        for name, key in tx8_candidate.RADIO_PATCHES:
+            patch = 'package/kernel/mt76/patches/' + name
+            if files.get(patch) != spec[key] or sha(build / patch) != spec[key]:
+                raise ValueError(f'TX8 r6 radio patch mismatch: {name}')
         if (tx8_candidate.selected_revision(lock) != 'r6' or
                 lock.get('checked_npu_first_start') != 'tx8' or
                 lock.get('checked_npu_pair') != spec['checked_npu_pair'] or
-                files.get(patch) != spec['radio_patch_sha256'] or
-                sha(build / patch) != spec['radio_patch_sha256'] or
                 files[recipe] != spec['mt76_recipe_sha256']):
             raise ValueError('TX8 r6 radio, pair or version mismatch')
     # The merge label identifies the integrated upstream tree. The carrier
@@ -298,7 +299,7 @@ def module(path, kernel):
     defined = {s.name for s in table.iter_symbols() if s['st_shndx'] != 'SHN_UNDEF'}
     imports = {s.name for s in table.iter_symbols() if s['st_shndx'] == 'SHN_UNDEF'}
     return dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
-                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8='))],
+                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8=', b'w1700k_wmm='))],
                 npu_definitions=sorted(s for s in defined if 'npu' in s),
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
 
@@ -307,7 +308,10 @@ def verify_radio_revision(name, info, revision):
     if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
         return
     tags = [v for v in info if v.startswith('w1700k_tx8=')]
-    if tags != (['w1700k_tx8=r6'] if revision.endswith('-tx8-r6') else []):
+    wmm = [v for v in info if v.startswith('w1700k_wmm=')]
+    r6 = revision.endswith('-tx8-r6')
+    if (tags != (['w1700k_tx8=r6'] if r6 else []) or
+            wmm != (['w1700k_wmm=guard-v1'] if r6 and name == 'mt7996e.ko' else [])):
         raise ValueError(f'{name} does not match the selected TX8 radio revision')
 
 
