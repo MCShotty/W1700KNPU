@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-28 - Focused WMM and EDCA verification
+
+[Rechecked stock admission](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) using independent symbolic propagation windows and original ARM64 profile code. Tested the hostapd encoder, ucode defaults, dynamic priority-5 burst requests, r6 queue aliases and guarded EDCA changes. Preserve the current opt-in policy until physical clients establish the cost and benefit of the host-only trigger.
+
 ## 2026-12-28 - TX8 r6 stock tri-band replay
 
 Verified the option-5 band masks from the factory modules using [Ghidra and AArch64 replay](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md). Corrected the earlier group hypothesis. The persistent guest exercise pairs host descriptor publication and acknowledged cleanup with the actual RV32 staging and WFDMA workers. Future hardware work must check forwarding hits, actual MLO destination identity and performance against stock. Kept r5 as the default TX8 selection and shipped no board image.

@@ -1,5 +1,9 @@
 # Remaining W1700K Work
 
+## December 28, 2026 · TX8 r6 admission and queue checks
+
+[The focused Ghidra and ARM64 checks](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) resolved both earlier profile analysis sites and verified equivalent WMM access-category bytes on all three bands. Use mt76 release 9 for new r6 exports. Compare the default-off `tx8_wmm_guard` on and off under mixed traffic on real clients. Measure the traffic missing from host-only TXFREE samples, verify negotiated limits through channel changes and confirm queue reclamation progresses during a sustained burst. Keep the existing rollback and hardware gates.
+
 ## December 28, 2026 · TX8 r6 tri-band follow-up
 
 [The r6 experiment](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) supersedes the old group assignment assumption. The recovered secondary mask is 6, which selects bands 1 and 2. Physical PPE installation, runtime queue behavior and simultaneous-client parity remain open.

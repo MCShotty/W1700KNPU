@@ -1,5 +1,9 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-28 - WMM admission and r6 release 9
+
+[Current r6 radio revision](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) uses mt76 release 9 with `w1700k_wmm=guard-v1` on mt7996e. The r6 NPU payloads remain unchanged. Re-export the matched set for a new build. Both factory ACM settings were zero for all categories on 2.4, 5 and 6 GHz. TXFREE now skips redundant visits on the verified alias layout. Traffic-based best-effort limiting is experimental and opt-in. The following release 8 entry describes the prior revision.
+
 ## 2026-12-28 - TX8 r6 dual-HIF candidate
 
 Use [r6](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) for offline tri-band work. The explicit `--revision r6` selector pairs package `20261124_p4-r6` and mt76 release 8 with CODE `3763c6df…` and DATA `eb8201cd…`. Physical bands 0/1/2 map to host groups 0/1/1. Each group has 1,024 host entries. Radio rings 18/21 use 512/1,024 entries. Prove simultaneous per-band parity against stock on physical clients before promotion. The following r5 entry remains the default TX8 replay.

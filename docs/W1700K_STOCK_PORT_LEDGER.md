@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - Factory WMM analysis and TX8 r6 radio update
+
+- [Focused Ghidra analysis and replay](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) verified 11 profile call sites, including the two previous symbolic-space errors. Reached the original ARM64 key lookup and debug call with independent logging controls. The factory's 12 configured BSSs and the selected OpenWrt encoder agree on all four advertised access categories.
+- Bound the additional WMM patch to the r6 manifest, radio build and image verifier. Module release 9 retains the earlier r6 group arrangement. Two queue cleanup calls cover the exact alias layout. The optional burst guard counts non-BE host completions per radio and restores negotiated limits only for the matching BSS and channel.
+- Hardware latency, payload throughput, MCU programming and complete image validation remain open. TX7 and r5 selection are unchanged. No router access or flash occurred.
+
 ## 2026-12-28 - TX8 r6 corrects the legacy option-5 TX interpretation
 
 [Evidence and reproduction](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md). Replayed the verified WXK001-05.00.30.82 chip option writers, PCI predicates and two-transport lookup. The older V6.30 description assigned band 1 to group 0. The installed option-5 data queue masks are 1 and 6. All 51 band/TID selections instead give groups 0, 1, 1. The historical V6.69 measurements describe its experimental mapping and cannot demonstrate current throughput.

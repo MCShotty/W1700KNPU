@@ -1,0 +1,21 @@
+{
+  "ghidra": "12.2",
+  "elf_sha256": "40c8f974ad7317776f602c069c009d1f0d5d939d622ccdee275423fad1e35cb0",
+  "script_sha256": "c4d8398f2958d9d223fb9b19c4a63272bd1a1bb0bf270230b0e46e47cd3c1f45",
+  "mode": "Read-only ELF import, independent Ghidra symbolic propagation per call",
+  "error_count": 0,
+  "whole_function_analysis": false,
+  "sites": {
+    "00283db8": "RTMPGetKeyParameter key=APAifsn size=32 trim=1",
+    "00283ec0": "RTMPGetKeyParameter key=BSSAifsn size=32 trim=1",
+    "00283dd8": "RTMPGetKeyParameter key=APCwmin size=32 trim=1",
+    "00283ee0": "RTMPGetKeyParameter key=BSSCwmin size=32 trim=1",
+    "00283df8": "RTMPGetKeyParameter key=APCwmax size=32 trim=1",
+    "00283f00": "RTMPGetKeyParameter key=BSSCwmax size=32 trim=1",
+    "00283e18": "RTMPGetKeyParameter key=APTxop size=32 trim=1",
+    "00283f20": "RTMPGetKeyParameter key=BSSTxop size=32 trim=1",
+    "00283e38": "RTMPGetKeyParameter key=APACM size=32 trim=1",
+    "00283f40": "RTMPGetKeyParameter key=BSSACM size=32 trim=1",
+    "00283f8c": "mtwf_dbg_prt category=12 level=4 line=1899"
+  }
+}

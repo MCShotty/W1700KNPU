@@ -1,0 +1,164 @@
+{
+  "profiles": {
+    "2g": {
+      "burst": null,
+      "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+      "ap": [
+        [
+          3,
+          4,
+          6,
+          0
+        ],
+        [
+          7,
+          4,
+          10,
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          94
+        ],
+        [
+          1,
+          2,
+          3,
+          47
+        ]
+      ]
+    },
+    "5g": {
+      "burst": "2.0",
+      "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+      "ap": [
+        [
+          3,
+          4,
+          6,
+          63
+        ],
+        [
+          7,
+          4,
+          10,
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          94
+        ],
+        [
+          1,
+          2,
+          3,
+          47
+        ]
+      ]
+    },
+    "6g": {
+      "burst": null,
+      "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+      "ap": [
+        [
+          3,
+          4,
+          6,
+          0
+        ],
+        [
+          7,
+          4,
+          10,
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          94
+        ],
+        [
+          1,
+          2,
+          3,
+          47
+        ]
+      ]
+    },
+    "5g_zero": {
+      "burst": "0",
+      "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+      "ap": [
+        [
+          3,
+          4,
+          6,
+          0
+        ],
+        [
+          7,
+          4,
+          10,
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          94
+        ],
+        [
+          1,
+          2,
+          3,
+          47
+        ]
+      ]
+    },
+    "5g_custom": {
+      "burst": "1.5",
+      "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+      "ap": [
+        [
+          3,
+          4,
+          6,
+          47
+        ],
+        [
+          7,
+          4,
+          10,
+          0
+        ],
+        [
+          1,
+          3,
+          4,
+          94
+        ],
+        [
+          1,
+          2,
+          3,
+          47
+        ]
+      ]
+    }
+  },
+  "sources": {
+    "src/ap/wmm.c": "d7eb6551bec8792cb302e220e192cdafda4b53c8d7304d33a6e43d6162a95836",
+    "src/common/ieee802_11_defs.h": "5b6e6482109a10efcd3f344dd994fbaa93d7eae61f986e0bdd455876231d6f7a",
+    "src/common/ieee802_11_common.h": "436737220b9a1b87b6188cd47ac6a5221d43399a644ce9d483a4221f9b5f51ee",
+    "src/ap/ap_config.c": "ff762385275992da2fc7a7a4b736a9bfbd91cc7538f8c38c790c466446701db9",
+    "src/common/ieee802_11_common.c": "7275cb600cf0665ee080ece2e751bc89f4c7196391b252c6a5616a0a40897948",
+    "src/drivers/driver_nl80211.c": "590fbe4c623b5eb06bd6661f5ea990277b20c636ba97486035bffa531db60564",
+    "src/drivers/driver.h": "9ade37648432fe5db17accd3890144dfb94d47853b8ba115e20d546bcad88445"
+  },
+  "scope": "Selected ucode function with modeled radio capabilities and compiled hostapd extracts. No netlink, physical radio or firmware acknowledgement."
+}

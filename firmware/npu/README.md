@@ -1,5 +1,7 @@
 # W1700K NPU Firmware & Provider Components (`firmware/npu/`)
 
+**R6 radio update.** [WMM replay and performance controls](../../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) cover the mt76 release 9 companion patch. The radio revision changes TXFREE cleanup and adds an opt-in best-effort burst limit. R6 CODE and DATA retain their previous hashes. Use the updated manifest and matching modules.
+
 **Opt-in TX8 r6.** [Verified group mapping and ring geometry](../../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) use 1,024 host entries per group and downstream depths of 512/1,024. The dual-HIF startup gate requires the r6 radio queue layout. Never mix r5 and r6 modules or payloads.
 
 **December 28 update.** The [TX8 r5 candidate](../../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) adds the guarded [live RRO path](tx8-rro.c) and [cold setup checks](tx8-guard.h) to the [first-start and PPE work](../../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md). Only TX8 defines `W1700K_TX8`. Export the [matched provider and firmware](../tx8.json) together. The default TX7 pair below is unchanged.
