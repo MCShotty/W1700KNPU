@@ -38,6 +38,7 @@ headers, egress = packets.headers, packets.egress
 txdone, order, layout = headers.txdone, headers.order, headers.layout
 sha, execute = boot.sha, boot.execute
 COMMANDS = []
+TX8_TXBUF_PATCH = ROOT / 'firmware/tx8/tx-buffer-plan.patch'
 
 
 def run(command):
@@ -84,6 +85,15 @@ def build(*, destination=BUILD, negative_controls=True, rro_wire=False, tx8=Fals
     run([*common, '-std=c11', *sources, target, *host, '-shared', '-fPIC', '-o', paths[0]])
     run([*common, '-std=c11', *host, '--target=aarch64-none-elf', '-mgeneral-regs-only', '-nostdlib',
          f'--ld-path={lld}', f'-Wl,-T,{control.v1.LINKER}', '-o', paths[1]])
+    if tx8:
+        # The historical PCIe differential replay pins cold-tx-buffer.c in
+        # full. Apply the TX8 change only to this RV32 build's private copy.
+        original = BASE / 'cold-tx-buffer.c'
+        staged = target.with_name(original.name)
+        shutil.copyfile(original, staged)
+        subprocess.run(['git', 'apply', '--no-index', TX8_TXBUF_PATCH],
+                       cwd=staged.parent, check=True)
+        sources[sources.index(original)] = staged
     run([*common, *rv, *sources, target, BASE / 'startup.c', BASE / 'gdma.c',
          '-DNPU_EMULATION_BOOTSTRAP', '-DNPU_GDMA_POLL_LIMIT=65536',
          *(['-DNPU_EMULATION_RRO_WIRE'] if rro_wire else []), boot.PLATFORM,

@@ -29,9 +29,11 @@ from test_barrier_workers import SITES as WORKER_SITES
 from test_barrier_core5 import SITES as CORE5_SITES
 
 
-def source_inputs(*, rx_publish=False):
+def source_inputs(*, rx_publish=False, tx8=False):
     sources = {Path(__file__), ROOT / 'tools/npu_image.py',
                ROOT / 'tests/npu/rro-wire-native-abi.h'}
+    if tx8:
+        sources.add(composition.TX8_TXBUF_PATCH)
     if rx_publish:
         sources.update(ROOT / 'firmware/npu' / f for f in ('rx-publish.S', 'rx-publish.ld'))
     for directory, patterns in ((ROOT / 'firmware/npu', ('*.c', '*.h')),
@@ -158,7 +160,7 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     image.require((image.sha(original_code), image.sha(original_data)) == (image.CODE_SHA, image.DATA_SHA),
                   'wrong-original-pair')
     destination.mkdir(parents=True)
-    inputs = source_inputs(rx_publish=rx_publish)
+    inputs = source_inputs(rx_publish=rx_publish, tx8=tx8)
     paths, parts = composition.build(destination=destination / 'components', negative_controls=False,
                                      rro_wire=True, tx8=tx8)
     page_dir, rx_dir, packet_dir, tx_dir, descriptor_dir = [destination / name for name in ('page', 'rx', 'packet', 'tx', 'descriptor')]
@@ -206,7 +208,7 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
              dict(address=composition.boot.SESSION, bytes=20, purpose='fresh V2 session storage'),
              dict(address=composition.boot.LOADER, bytes=8, purpose='fresh per-boot identity')]
     code, data, manifest = image.assemble(original_code, original_data, components, hooks, edits, initializers, slots)
-    image.require(source_inputs(rx_publish=rx_publish) == inputs, 'sources-changed-during-build')
+    image.require(source_inputs(rx_publish=rx_publish, tx8=tx8) == inputs, 'sources-changed-during-build')
     manifest['inputs'] = inputs | {str(code_input.relative_to(ROOT)): image.sha(original_code),
                                   str(data_input.relative_to(ROOT)): image.sha(original_data)}
     manifest['memory_layout'] = layout

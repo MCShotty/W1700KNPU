@@ -52,7 +52,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	if (core->mbox_pending) {
  		ret = regmap_read(npu->regmap, REG_CR_MBQ0_CTRL(3) + offset,
  				  &val);
-@@ -427,10 +435,33 @@
+@@ -427,10 +435,51 @@
  	if (ret)
  		goto unlock;
  
@@ -65,8 +65,23 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
 +	 */
 +	if (sleepable) {
 +		u64 start = ktime_get_ns();
-+		u32 api = get_unaligned_le32((const u8 *)data + 4);
-+		u32 elapsed;
++		const u8 *req = data;
++		u32 api = get_unaligned_le32(req + 4);
++		u32 serial, op, elapsed;
++
++		/* Only validated control envelopes take this path. Log the
++		 * protocol sequence and operation, never the payload or nonce.
++		 */
++		if (api == NPU_RRO_WIRE_API) {
++			serial = get_unaligned_le32(req + 20);
++			op = get_unaligned_le32(req + 24);
++		} else if (api == NPU_COLD_API) {
++			serial = get_unaligned_le32(req + 24);
++			op = get_unaligned_le32(req + 48);
++		} else {
++			serial = get_unaligned_le32(req + 64);
++			op = get_unaligned_le32(req + 20);
++		}
 +
 +		core->mbox_waiting = true;
 +		spin_unlock_bh(&core->lock);
@@ -77,8 +92,11 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
 +		elapsed = (ktime_get_ns() - start) / NSEC_PER_USEC;
 +		if (ret || elapsed >= 400000)
 +			dev_warn_ratelimited(npu->dev,
-+					     "NPU api %u poll %u us (budget 500000 us), rc %d\n",
-+					     api, elapsed, ret);
++					     "NPU api %u seq %u op %u poll %u us (budget 500000 us), rc %d\n",
++					     api, serial, op, elapsed, ret);
++		else
++			dev_dbg(npu->dev, "NPU api %u seq %u op %u poll %u us\n",
++				api, serial, op, elapsed);
 +		spin_lock_bh(&core->lock);
 +		core->mbox_waiting = false;
 +	} else {
@@ -90,7 +108,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	if (!ret)
  		core->mbox_pending = false;
  	if (!ret && FIELD_GET(MBOX_MSG_STATUS, val) != NPU_MBOX_SUCCESS)
-@@ -448,7 +479,7 @@
+@@ -448,7 +497,7 @@
  static int airoha_npu_send_msg(struct airoha_npu *npu, int func_id,
  			       void *data, int len)
  {
@@ -99,7 +117,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  }
  
  int airoha_npu_wlan_control(struct airoha_npu *npu, void *data, int len)
-@@ -466,7 +497,7 @@
+@@ -466,7 +515,7 @@
  		    get_unaligned_le32(bytes + 12) != NPU_RRO_WIRE_VERSION ||
  		    get_unaligned_le32(bytes + 16) != NPU_RRO_WIRE_SIZE)
  			return -EINVAL;
@@ -108,7 +126,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	}
  	/* Dedicated control/cold envelopes, never a generic legacy callback. */
  	if (get_unaligned_le32(bytes) != 0x3f ||
-@@ -482,7 +513,7 @@
+@@ -482,7 +531,7 @@
  	/* The coherent bounce buffer, including timeout retention, owns the
  	 * firmware transaction. A successful reply is still not a drain witness.
  	 */
@@ -117,7 +135,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  }
  EXPORT_SYMBOL_GPL(airoha_npu_wlan_control);
  
-@@ -589,6 +620,32 @@
+@@ -589,6 +638,32 @@
  	return 0;
  }
  
@@ -150,7 +168,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  static int airoha_npu_rro_guard(struct airoha_npu_priv *priv,
  			      struct device *endpoint, struct airoha_npu_rro_owner **result)
  {
-@@ -830,6 +887,7 @@
+@@ -830,6 +905,7 @@
  		struct device *endpoint, u32 session, u32 generation, u32 *ticket)
  {
  	struct airoha_npu_priv *priv = container_of(npu, struct airoha_npu_priv, npu);
@@ -158,7 +176,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	struct airoha_npu_rro_owner *owner;
  	struct npu_rro_wire_message message = { .operation = NPU_RRO_WIRE_RESET_NPU };
  	u32 issued, status;
-@@ -838,6 +896,16 @@
+@@ -838,6 +914,16 @@
  	if (!ticket || !generation || session >= NPU_RRO_SESSIONS)
  		return -EINVAL;
  	mutex_lock(&priv->wlan_session_lock);
@@ -175,7 +193,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	err = airoha_npu_rro_guard(priv, endpoint, &owner);
  	if (err)
  		goto unlock;
-@@ -1495,7 +1563,7 @@
+@@ -1495,7 +1581,7 @@
  	wlan_data->func_id = func_id;
  
  	err = __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
@@ -184,7 +202,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	kfree(wlan_data);
  
  	return err;
-@@ -2193,7 +2261,9 @@
+@@ -2193,7 +2279,9 @@
  	    (life->rro ? life->rro->error || life->rro->inflight ||
  	     life->rro->origin_serial != life->tx_serial || !life->rro->wire_steps ||
  	     life->rro->wire_steps > U32_MAX - life->tx_serial ||
@@ -195,7 +213,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	     life->rro->control_serial != snapshot.client.base.serial :
  	     life->tx_serial != snapshot.client.base.serial) ||
  	    !npu_cold_endpoint_valid(life->endpoint_base, life->endpoint_bytes) ||
-@@ -2201,9 +2271,11 @@
+@@ -2201,9 +2289,11 @@
  	    (life->rx_published ? !airoha_npu_wlan_rx_event_valid(priv) :
  	     life->rx_event.buf || life->rx_event.addr || life->rx_event.bytes || life->rx_serial) ||
  	    snapshot.txbuf_enrolled != NPU_COLD_TXBUF_RECORDS ||
@@ -209,7 +227,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  		err = -EPROTO;
  		goto hold;
  	}
-@@ -2340,6 +2412,30 @@
+@@ -2340,6 +2430,30 @@
  	     memcmp(plan, priv->native_plan, sizeof(plan)) ||
  	     !airoha_npu_wlan_tail_lifetime_valid(priv)))
  		err = -EPROTO;
