@@ -429,8 +429,7 @@ class Live:
             self, self.plan, journal, self.h.parked_client, self.h.driver, self.work
         )
         self.control.compare()
-        self.control.call("reset_slot", 0, 1, C.byref(C.c_uint32()), expected=-errno.EAGAIN)
-        assert not self.control.calls
+        result["early_resets_deferred"] = 0
         for offset, value in [
             (0xA0, 0x83040000),
             (0xA4, 1024),
@@ -448,6 +447,15 @@ class Live:
         for item in wlan.expected(True, 2):
             if item["kind"] != "message":
                 continue
+            # Try before the first command and between every pair. Each refusal
+            # must preserve the ticket, journal, sequence and mailbox.
+            ticket = C.c_uint32(0)
+            serial = self.control.lib.serial()
+            self.control.call("reset_slot", 0, 1, C.byref(ticket), expected=-errno.EAGAIN)
+            assert not ticket.value and self.control.lib.serial() == serial == self.seq() - 1
+            assert len(self.control.calls) == result["early_resets_deferred"]
+            self.control.compare()
+            result["early_resets_deferred"] += 1
             cmd = (item["word0"], item["api"], change.get(item["value"], item["value"]))
             command(cmd)
         c.hook_del(watch)
@@ -456,7 +464,7 @@ class Live:
         assert result["txbuf_publications"] == 53260 and result["txdone_publications"] == 25606
         assert result["icv_stores"] == 1026 and result["bad_icv_readback_rejected"]
         assert self.seq() == 334
-        assert len(self.control.calls) == 38
+        assert len(self.control.calls) == result["early_resets_deferred"] == 38
         self.control.compare()
         result["provider_cold_commands"] = len(self.control.calls)
         assert len(self.costs) == 339

@@ -68,6 +68,26 @@ class CandidateTests(unittest.TestCase):
 
 
 class MailboxTests(unittest.TestCase):
+    def test_meter_counts_mixed_width_instructions_on_repeat_entry(self):
+        import unicorn
+        from unicorn import riscv_const as rv
+        from npu.tx8.meter import Meter
+
+        cpu = unicorn.Uc(unicorn.UC_ARCH_RISCV, unicorn.UC_MODE_RISCV32)
+        base = 0x84000000
+        cpu.mem_map(base, 4096)
+        # c.nop, addi t0,zero,1, c.nop, ret
+        cpu.mem_write(base, bytes.fromhex('0100 93021000 0100 67800000'))
+        cpu.reg_write(rv.UC_RISCV_REG_RA, base + 0x100)
+        with tempfile.TemporaryDirectory() as tmp:
+            meter = Meter(cpu, Path(tmp))
+            try:
+                for expected in (4, 8):
+                    cpu.emu_start(base, base + 0x100)
+                    self.assertEqual(meter.read(), expected)
+            finally:
+                meter.close()
+
     def test_exact_length_flag_address_and_payload(self):
         program = r"""
 #include <assert.h>

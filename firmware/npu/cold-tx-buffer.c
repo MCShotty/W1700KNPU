@@ -1,4 +1,7 @@
 #include "cold-tx-buffer.h"
+#ifdef W1700K_TX8
+#include "tx8-guard.h"
+#endif
 
 _Static_assert(sizeof(struct npu_cold_txbuf_plan) == 116, "TX buffer plan changed");
 _Static_assert(sizeof(struct npu_cold_txbuf_state) == 213200, "TX buffer owner changed");
@@ -201,6 +204,10 @@ void npu_cold_txbuf_plan_copy(struct npu_cold_txbuf_plan *destination,
 int npu_cold_txbuf_plan_equal(const struct npu_cold_txbuf_plan *left,
                              const struct npu_cold_txbuf_plan *right)
 {
+#ifdef W1700K_TX8
+    /* Compare all 116 bytes of the aligned plan on both sides of each store. */
+    return tx8_equal(left, right, sizeof(*left));
+#else
     const unsigned char *a = (const void *)left, *b = (const void *)right;
     uint32_t i;
 
@@ -208,6 +215,7 @@ int npu_cold_txbuf_plan_equal(const struct npu_cold_txbuf_plan *left,
         if (a[i] != b[i])
             return 0;
     return 1;
+#endif
 }
 
 static uint32_t valid(struct npu_cold_txbuf_state *s, const struct npu_cold_txbuf_plan *p,

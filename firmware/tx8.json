@@ -6,12 +6,12 @@
   "recipe_sha256": "8f8ad424b8dd8ce6f7e56e16b0b175b78d5a7ddd7e06941ecf67b8e512928610",
   "config_sha256": "fafaa2ce3adfd9e529db2844e56e1b38cc9a617a2b9ac83df3a1e1d6dfba76d8",
   "checked_npu_pair": {
-    "code": "efb7d7d22e82013d94eb5b1d52e07e1799677a40750e2f530319252bdeb4e7ae",
-    "data": "2d46f833bb5fd451438504ff349b760cadcf1188ebd5724047680d9fbee0e025"
+    "code": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8",
+    "data": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
   },
   "physical": false,
   "production_selected": false,
-  "provider_patch_sha256": "39098512113b214a5139b7ad7c713e349cc1dd73ffd9fcea7fb83c2abab43c0f",
-  "driver_sha256": "9c9463a1d58676cbaad4ae56d5074800dd5029a198fff015171d6b47995d01cc",
+  "provider_patch_sha256": "576a3f8655b7f551c14c651c87537c394911e72eca0753a2cbf8aaa4b2fe0a27",
+  "driver_sha256": "ce0f2fe84538bf0a6106c1cf218f7a902d3ac03f7d34701a50dce16ee6d3d972",
   "header_sha256": "1519f3555d56931c733d2d092c01dfce3fbaf3c82eb486ededaf0c39d44006ab"
 }

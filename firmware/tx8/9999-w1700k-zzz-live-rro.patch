@@ -150,18 +150,32 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  static int airoha_npu_rro_guard(struct airoha_npu_priv *priv,
  			      struct device *endpoint, struct airoha_npu_rro_owner **result)
  {
-@@ -841,6 +898,10 @@
- 	err = airoha_npu_rro_guard(priv, endpoint, &owner);
- 	if (err)
- 		goto unlock;
-+	if (owner->cold_steps != W1700K_V3_COLD_STEPS) {
+@@ -830,6 +887,7 @@
+ 		struct device *endpoint, u32 session, u32 generation, u32 *ticket)
+ {
+ 	struct airoha_npu_priv *priv = container_of(npu, struct airoha_npu_priv, npu);
++	struct airoha_npu_dma_lifetime *life;
+ 	struct airoha_npu_rro_owner *owner;
+ 	struct npu_rro_wire_message message = { .operation = NPU_RRO_WIRE_RESET_NPU };
+ 	u32 issued, status;
+@@ -838,6 +896,16 @@
+ 	if (!ticket || !generation || session >= NPU_RRO_SESSIONS)
+ 		return -EINVAL;
+ 	mutex_lock(&priv->wlan_session_lock);
++	/* Partial cold setup is expected between replies. Checking it as a
++	 * completed lease would latch a permanent protocol fault.
++	 */
++	life = priv->dma_lifetime;
++	if (life && life->endpoint == endpoint && life->rro &&
++	    !life->rro->error && !priv->wlan_session_error &&
++	    life->rro->cold_steps < W1700K_V3_COLD_STEPS) {
 +		err = -EAGAIN;
 +		goto unlock;
 +	}
- 	status = npu_rro_reset_queue(&owner->journal, &owner->plan, session, generation, &issued);
- 	if (status == NPU_RRO_OK || status == NPU_RRO_DUPLICATE)
- 		*ticket = issued;
-@@ -1495,7 +1556,7 @@
+ 	err = airoha_npu_rro_guard(priv, endpoint, &owner);
+ 	if (err)
+ 		goto unlock;
+@@ -1495,7 +1563,7 @@
  	wlan_data->func_id = func_id;
  
  	err = __airoha_npu_send_msg(npu, NPU_FUNC_WIFI, wlan_data, len,
@@ -170,7 +184,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	kfree(wlan_data);
  
  	return err;
-@@ -2193,7 +2254,9 @@
+@@ -2193,7 +2261,9 @@
  	    (life->rro ? life->rro->error || life->rro->inflight ||
  	     life->rro->origin_serial != life->tx_serial || !life->rro->wire_steps ||
  	     life->rro->wire_steps > U32_MAX - life->tx_serial ||
@@ -181,7 +195,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  	     life->rro->control_serial != snapshot.client.base.serial :
  	     life->tx_serial != snapshot.client.base.serial) ||
  	    !npu_cold_endpoint_valid(life->endpoint_base, life->endpoint_bytes) ||
-@@ -2201,9 +2264,11 @@
+@@ -2201,9 +2271,11 @@
  	    (life->rx_published ? !airoha_npu_wlan_rx_event_valid(priv) :
  	     life->rx_event.buf || life->rx_event.addr || life->rx_event.bytes || life->rx_serial) ||
  	    snapshot.txbuf_enrolled != NPU_COLD_TXBUF_RECORDS ||
@@ -195,7 +209,7 @@ Subject: [PATCH] airoha: retain the control mailbox while polling and account fo
  		err = -EPROTO;
  		goto hold;
  	}
-@@ -2340,6 +2405,30 @@
+@@ -2340,6 +2412,30 @@
  	     memcmp(plan, priv->native_plan, sizeof(plan)) ||
  	     !airoha_npu_wlan_tail_lifetime_valid(priv)))
  		err = -EPROTO;
