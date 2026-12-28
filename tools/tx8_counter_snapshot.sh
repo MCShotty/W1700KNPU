@@ -30,6 +30,9 @@ if [ -r "$root/ppe/accounting" ]; then
     }
     /^lan_slots=[0-9]+ wan_slots=[0-9]+ lan_capacity=[0-9]+ wan_capacity=[0-9]+ wifi=[01] wifi_in=[0-9]+ paired=[0-9]+ probe_limit=[0-9]+ probe_full=[0-9]+ ambiguous=[0-9]+ migrated=[01]$/ {
         print "ppe", $0
+    }
+    /^g2_limit=[0-9]+ g2_first=[01] g2_lan=[0-9]+ g2_wan=[0-9]+ g2_lan_capacity=[0-9]+ g2_wan_capacity=[0-9]+ g2_ambiguous=[0-9]+ policy_changes=[0-9]+$/ {
+        print "ppe", $0
     }' "$root/ppe/accounting"
     found=1
 fi
@@ -44,6 +47,20 @@ if [ -r "$root/ppe/bind" ]; then
                 $(NF-5) ~ /^bank=(lan|wan|pending)$/ && $(NF-4) ~ /^family=[01]$/ &&
                 $(NF-3) ~ /^id=[0-9]+$/)
                 info=" " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
+            # G2 IDs are the programmed tag. observed identifies the
+            # active member of the paired reads. Keep these out of TC totals.
+            if (NF>=11 && $(NF-7)=="path=wired" && $(NF-6) ~ /^bank=(lan|wan)$/ &&
+                $(NF-5)=="family=2" && $(NF-4) ~ /^id=(6[5-9]|[7-9][0-9]|1[01][0-9]|12[0-6])$/ &&
+                $(NF-3) ~ /^observed=(low|high|pending|ambiguous|reset|unavailable)$/) {
+                info=" " $(NF-7) " " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
+                if ($NF=="source=qdma-g2-probe" && $(NF-3) ~ /^observed=(low|high)$/ &&
+                    $(NF-2) ~ /^packets=[1-9][0-9]*$/ && $(NF-1) ~ /^bytes=[1-9][0-9]*$/) {
+                    print "ppe_slot=" $1 info, $(NF-2), $(NF-1), $NF
+                    g2++
+                } else if ($NF=="source=unavailable")
+                    print "ppe_slot=" $1 info, $NF
+                next
+            }
             if (NF>=5 && $(NF-2) ~ /^packets=[0-9]+$/ && $(NF-1) ~ /^bytes=[0-9]+$/) {
                 if ($NF == "source=qdma" && info !~ /path=wifi-out/) measured++
                 else if ($NF == "source=qdma-probe" && info ~ /path=wifi-out bank=(lan|wan) /) probes++
@@ -53,8 +70,9 @@ if [ -r "$root/ppe/bind" ]; then
                 print "ppe_slot=" $1 info, $NF
         }
         END {
-            printf "ppe_bound=%d qdma_measured=%d unavailable=%d", total, measured, total-measured-probes
+            printf "ppe_bound=%d qdma_measured=%d unavailable=%d", total, measured, total-measured-probes-g2
             if (probes) printf " qdma_probes=%d", probes
+            if (g2) printf " g2_probes=%d", g2
             print ""
         }
     ' "$root/ppe/bind"

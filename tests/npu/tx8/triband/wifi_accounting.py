@@ -41,6 +41,8 @@ def profile(image):
     assert u.reg_read(PC) == STOP
     words = {}
     for pos, label in [
+        (0x8EE350, "CMCC"),
+        (0x8EE398, "FH"),
         (0x8EE38C, "DP"),
         (0x8EE3B0, "NPU"),
         (0x8EE3C8, "PON"),
@@ -55,11 +57,13 @@ def profile(image):
     return words
 
 
-def machine(elf, words, functions, slices=()):
+def machine(elf, words, functions, slices=(), *, sections=None):
     """Apply AArch64 ADRP, low-offset and call relocations for selected code."""
     reloc = elf.get_section_by_name(".rela.text")
     syms = elf.get_section(reloc["sh_link"])
     addresses = {n: GLOBALS + 16 * i for i, n in enumerate([*words, "gpQdmaPriv"])}
+    if sections:
+        addresses.update(sections)
     ranges = list(slices)
     for name in functions:
         p, n = factory.sym(elf, name)
@@ -71,7 +75,10 @@ def machine(elf, words, functions, slices=()):
         if not any(a <= off < b for a, b in ranges):
             continue
         kind = info & 0xFFFFFFFF
-        name = syms.get_symbol(info >> 32).name
+        symbol = syms.get_symbol(info >> 32)
+        name = symbol.name
+        if not name and sections and symbol["st_info"]["type"] == "STT_SECTION":
+            name = elf.get_section(symbol["st_shndx"]).name
         ins = struct.unpack_from("<I", code, off)[0]
         if kind == 283:
             calls[off] = name

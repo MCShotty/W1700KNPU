@@ -17,6 +17,7 @@ from test_host_queue_publication import function, declaration
 import factory
 import tx8_candidate
 import wifi_accounting
+import g2
 
 
 TEXT, STOP, STACK = 0x100000, 0x1E0000, 0x1FF000
@@ -30,7 +31,7 @@ def guest(elf):
     return u
 
 
-def getters(elf, base):
+def getters(elf, base, families=((0, 63), (1, 31))):
     u = guest(elf)
     reloc = elf.get_section_by_name(".rela.text")
     symbols = elf.get_section(reloc["sh_link"])
@@ -66,7 +67,7 @@ def getters(elf, base):
         ("PktHigh", 1 << 16, 0x80C),
     ]:
         off, _ = factory.sym(elf, "qdmaGetFlowCnt" + suffix)
-        for family, limit in ((0, 63), (1, 31)):
+        for family, limit in families:
             for group in range(limit + 1):
                 reads.clear()
                 writes.clear()
@@ -186,6 +187,7 @@ def verify(modules, folder, spec, pair):
         factory_lan=getters(modules["qdma_lan"], 0xBFB54000),
         factory_wan=getters(modules["qdma_wan"], 0xBFB56000),
         wifi=wifi_accounting.verify(modules, folder),
+        g2=g2.verify(modules, folder, getters),
         packing=packing(modules["hw_nat"], modules["fe_core"]),
         wireless_setup_stub=setup_stub(pair, spec) if pair else None,
         driver=driver(folder, spec),

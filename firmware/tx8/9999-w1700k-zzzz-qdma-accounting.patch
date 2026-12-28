@@ -1,4 +1,4 @@
-Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-Fi
+Subject: [PATCH] net: airoha: correct QDMA enable and add paired G2 diagnostics
 
 --- a/drivers/net/ethernet/airoha/airoha_eth.h
 +++ b/drivers/net/ethernet/airoha/airoha_eth.h
@@ -33,7 +33,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  						  u32 hash);
 -void airoha_ppe_foe_entry_get_stats(struct airoha_ppe *ppe, u32 hash,
 +struct airoha_tx8_report {
-+	const char *path, *bank;
++	const char *path, *bank, *observed;
 +	u8 family, id;
 +	bool valid, probe;
 +};
@@ -58,27 +58,31 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  			netif_tx_disable(netdev);
 --- a/drivers/net/ethernet/airoha/airoha_ppe.c
 +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -25,6 +25,419 @@
+@@ -25,6 +25,637 @@
   */
  DEFINE_MUTEX(flow_offload_mutex);
  static DEFINE_SPINLOCK(ppe_lock);
 +
 +/* EN7581 Wi-Fi firmware lacks PPE selector 4. Use the two accounting
-+ * fields enabled in the Gemtek profile, independently on each QDMA.
-+ * A software key encodes the family in bit 6. These are separate
-+ * counters, never the Cartesian product of the two ID ranges.
++ * fields used by the Gemtek profile, independently on each QDMA.
++ * Software keys use bit 6 for G1 and bit 7 for opt-in G2 probes.
++ * A probe holds both candidate G2 indices and never contributes to TC.
 + */
 +#define TX8_G0_MASK	GENMASK(18, 13)
 +#define TX8_G1_MASK	GENMASK(23, 19)
 +#define TX8_G1_KEY	BIT(6)
 +#define TX8_Q_KEYS	(TX8_G1_KEY + 31)
++#define TX8_G2_KEY	BIT(7)
++#define TX8_G2_HIGH	BIT(6)
++#define TX8_G2_MAX	62
 +#define TX8_Q_BOTH	(BIT(0) | BIT(1))
 +#define TX8_Q_CFG	0x800
 +#define TX8_Q_SELECT	0x804
 +#define TX8_Q_LO	0x808
 +#define TX8_Q_HI	0x80c
 +#define TX8_Q_PACKETS	BIT(16)
-+#define TX8_Q_G1	BIT(17)
++#define TX8_Q_ENABLE	BIT(31)
++#define TX8_Q_CPU_RX	BIT(3)
 +#define TX8_Q_DONE	BIT(30)
 +
 +static bool tx8_ppe_counters;
@@ -90,26 +94,45 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +static unsigned int tx8_cdm4_probes;
 +module_param(tx8_cdm4_probes, uint, 0444);
 +MODULE_PARM_DESC(tx8_cdm4_probes, "W1700K: maximum simultaneous paired WLAN downlink probes (0-91)");
-+MODULE_INFO(w1700k_ppe, "qdma-v2");
++static unsigned int tx8_g2_probes;
++module_param(tx8_g2_probes, uint, 0444);
++MODULE_PARM_DESC(tx8_g2_probes, "W1700K: wired G2 diagnostic pairs per bank (0-62)");
++static bool tx8_g2_first;
++module_param(tx8_g2_first, bool, 0444);
++MODULE_PARM_DESC(tx8_g2_first, "W1700K: prefer budgeted G2 probes before regular accounting");
++MODULE_INFO(w1700k_ppe, "qdma-v3");
 +
 +struct tx8_counter {
 +	struct airoha_foe_stats64 base, last;
 +	u32 hash, protocol;
-+	/* Original and translated tuples, steering, IB2 and L2 including
-+	 * BSS/WCID. Exclude the live timestamp/state and the meter word.
++	/* Include both tuples, steering, IB2, L2, BSS/WCID and the final
++	 * group/meter word. Only the live IB1 timestamp/state is excluded.
 +	 */
-+	u8 identity[offsetof(struct airoha_foe_entry, ipv6.meter) - sizeof(u32)];
++	u8 identity[offsetof(struct airoha_foe_entry, ipv6.meter)];
 +	u8 banks;
 +	bool wifi_in, retired;
 +};
 +
++struct tx8_g2_counter {
++	struct tx8_counter slot;
++	struct airoha_foe_stats64 base, last;
++};
++
 +struct tx8_accounting {
 +	struct tx8_counter group[AIROHA_MAX_NUM_QDMA][TX8_Q_KEYS];
-+	u8 enabled[AIROHA_MAX_NUM_QDMA], owned[AIROHA_MAX_NUM_QDMA];
++	struct tx8_g2_counter *g2[AIROHA_MAX_NUM_QDMA];
++	u32 policy[AIROHA_MAX_NUM_QDMA];
++	u8 enabled[AIROHA_MAX_NUM_QDMA], g2_used[AIROHA_MAX_NUM_QDMA];
++	u32 policy_changes, g2_ambiguous;
 +	u32 timeouts, full, invalid, ambiguous, generation;
 +	u32 paired, probe_full;
 +	bool migrated;
 +};
++
++static u32 tx8_g2_limit(void)
++{
++	return min(tx8_g2_probes, 62U);
++}
 +
 +static u32 tx8_probe_limit(void)
 +{
@@ -180,32 +203,50 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	return false;
 +}
 +
-+static bool tx8_raw(struct airoha_ppe *ppe, u8 bank, u8 key,
-+		    struct airoha_foe_stats64 *out)
++/* The master enable is in CFG. The low three bits include drops in
++ * each family's totals. Preserve that policy and skip affected families.
++ * Bit 31 in SELECT has a different meaning (clear) and is never set.
++ */
++static bool tx8_read_counter(struct airoha_ppe *ppe, u8 bank, u8 family, u8 id,
++			     struct airoha_foe_stats64 *out)
 +{
 +	struct tx8_accounting *ac = ppe->tx8;
 +	struct airoha_qdma *q;
-+	u32 cmd, family;
++	u32 cmd;
 +
 +	lockdep_assert_held(&ppe_lock);
-+	if (!ac || ac->migrated || bank >= ARRAY_SIZE(ac->enabled) || !tx8_key_valid(key))
-+		return false;
-+	family = !!(key & TX8_G1_KEY);
-+	if (!(ac->enabled[bank] & BIT(family)))
++	if (!ac || ac->migrated || bank >= AIROHA_MAX_NUM_QDMA ||
++	    family > 2 || !(ac->enabled[bank] & BIT(family)) ||
++	    !id || id >= (family == 0 ? 63 : family == 1 ? 31 : 127) ||
++	    (!family && id == 31) || (family == 2 && (id == 63 || id == 64)))
 +		return false;
 +	q = &ppe->eth->qdma[bank];
 +	if (READ_ONCE(q->blocked) || READ_ONCE(q->parked) ||
 +	    !rcu_access_pointer(ppe->eth->npu))
 +		return false;
-+	cmd = family ? TX8_Q_G1 | (key & 31) : key;
-+	if ((airoha_qdma_rr(q, TX8_Q_CFG) & GENMASK(2, 0)) != ac->owned[bank] ||
-+	    !tx8_read64(q, cmd, &out->bytes) ||
++
++	cmd = (u32)family << 17 | id;
++	if (airoha_qdma_rr(q, TX8_Q_CFG) != ac->policy[bank])
++		goto changed;
++	if (!tx8_read64(q, cmd, &out->bytes) ||
 +	    !tx8_read64(q, cmd | TX8_Q_PACKETS, &out->packets)) {
 +		ac->enabled[bank] = 0;
 +		ac->timeouts++;
 +		return false;
 +	}
-+	return true;
++	if (airoha_qdma_rr(q, TX8_Q_CFG) == ac->policy[bank])
++		return true;
++changed:
++	ac->enabled[bank] = 0;
++	ac->policy_changes++;
++	return false;
++}
++
++static bool tx8_raw(struct airoha_ppe *ppe, u8 bank, u8 key,
++		    struct airoha_foe_stats64 *out)
++{
++	return tx8_key_valid(key) &&
++	       tx8_read_counter(ppe, bank, !!(key & TX8_G1_KEY), key & 63, out);
 +}
 +
 +static void tx8_start(struct airoha_ppe *ppe)
@@ -216,16 +257,28 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	if (!ac)
 +		return;
 +	spin_lock_bh(&ppe_lock);
-+	for (i = 0; i < ARRAY_SIZE(ac->enabled); i++) {
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
 +		struct airoha_qdma *q = &ppe->eth->qdma[i];
++		u32 cfg, mask = GENMASK(1, 0);
 +
-+		/* An existing owner shares the command register across families. */
-+		if (!q->regs || READ_ONCE(q->blocked) || READ_ONCE(q->parked) ||
-+		    (airoha_qdma_rr(q, TX8_Q_CFG) & GENMASK(2, 0)))
++		if (!q->regs || READ_ONCE(q->blocked) || READ_ONCE(q->parked))
 +			continue;
-+		airoha_qdma_set(q, TX8_Q_CFG, GENMASK(1, 0));
-+		ac->owned[i] = airoha_qdma_rr(q, TX8_Q_CFG) & GENMASK(1, 0);
-+		ac->enabled[i] = ac->owned[i];
++		cfg = airoha_qdma_rr(q, TX8_Q_CFG);
++		if (ac->g2[i] && tx8_g2_limit())
++			mask |= BIT(2);
++		/* Do not take over a running engine, change CPU-RX policy,
++		 * include drops, or clear other users' counts.
++		 */
++		mask &= ~cfg;
++		if (!mask || (cfg & (TX8_Q_ENABLE | TX8_Q_CPU_RX)))
++			continue;
++		airoha_qdma_set(q, TX8_Q_CFG, TX8_Q_ENABLE);
++		if (airoha_qdma_rr(q, TX8_Q_CFG) != (cfg | TX8_Q_ENABLE)) {
++			ac->policy_changes++;
++			continue;
++		}
++		ac->policy[i] = cfg | TX8_Q_ENABLE;
++		ac->enabled[i] = mask;
 +	}
 +	spin_unlock_bh(&ppe_lock);
 +}
@@ -242,10 +295,16 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +		return;
 +	spin_lock_bh(&ppe_lock);
 +	ac->generation++;
-+	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++)
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
 +		for (key = 1; key < TX8_Q_KEYS; key++)
 +			if (ac->group[i][key].banks || ac->group[i][key].retired)
 +				ac->migrated = true;
++		if (!ac->g2[i])
++			continue;
++		for (key = 0; key < TX8_G2_MAX; key++)
++			if (ac->g2[i][key].slot.banks || ac->g2[i][key].slot.retired)
++				ac->migrated = true;
++	}
 +	spin_unlock_bh(&ppe_lock);
 +}
 +
@@ -261,9 +320,10 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +		struct airoha_qdma *q = &ppe->eth->qdma[i];
 +
 +		ac->enabled[i] = 0;
-+		if (ac->owned[i] && !READ_ONCE(q->blocked) && !READ_ONCE(q->parked))
-+			airoha_qdma_clear(q, TX8_Q_CFG, ac->owned[i]);
-+		ac->owned[i] = 0;
++		if (ac->policy[i] && !READ_ONCE(q->blocked) && !READ_ONCE(q->parked) &&
++		    airoha_qdma_rr(q, TX8_Q_CFG) == ac->policy[i])
++			airoha_qdma_clear(q, TX8_Q_CFG, TX8_Q_ENABLE);
++		ac->policy[i] = 0;
 +	}
 +	spin_unlock_bh(&ppe_lock);
 +}
@@ -289,6 +349,157 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	       !memcmp(s->identity, hwe->data + sizeof(hwe->ib1), sizeof(s->identity));
 +}
 +
++static void tx8_record(struct tx8_counter *s, struct airoha_foe_entry *hwe,
++		       u32 hash, u8 banks, bool wifi_in)
++{
++	s->hash = hash;
++	s->protocol = hwe->ib1 & (AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP);
++	memcpy(s->identity, hwe->data + sizeof(hwe->ib1), sizeof(s->identity));
++	s->banks = banks;
++	s->wifi_in = wifi_in;
++	s->last = s->base;
++}
++
++/* The two eligible Linux layouts place this word at the same offset.
++ * It is separate from IB2, the shaper field and the Wi-Fi destination.
++ */
++static u32 *tx8_meter(struct airoha_foe_entry *hwe)
++{
++	static_assert(offsetof(struct airoha_foe_entry, ipv4.l2.meter) == 0x40);
++	static_assert(offsetof(struct airoha_foe_entry, ipv6.meter) == 0x40);
++
++	if (FIELD_GET(AIROHA_FOE_IB1_BIND_PACKET_TYPE, hwe->ib1) >= PPE_PKT_TYPE_IPV6_ROUTE_3T)
++		return &hwe->ipv6.meter;
++	return &hwe->ipv4.l2.meter;
++}
++
++static u8 tx8_entry_key(struct airoha_foe_entry *hwe, u32 ib2)
++{
++	u8 id;
++
++	if ((ib2 & AIROHA_FOE_IB2_PORT_AG) != AIROHA_FOE_IB2_PORT_AG)
++		return tx8_key(ib2);
++	id = FIELD_GET(AIROHA_FOE_ACNT_GRP3, *tx8_meter(hwe));
++	if (id <= TX8_G2_HIGH || id >= 127)
++		return 0;
++	return TX8_G2_KEY | (id & 63);
++}
++
++static struct tx8_counter *tx8_slot(struct tx8_accounting *ac, u8 bank, u8 key)
++{
++	if (key & TX8_G2_KEY) {
++		u8 id = key & 63;
++
++		if (!ac->g2[bank] || !id || id > TX8_G2_MAX)
++			return NULL;
++		return &ac->g2[bank][id - 1].slot;
++	}
++	return &ac->group[bank][key];
++}
++
++/* Probe only unmetered, non-tunnel wired bindings. The stock FE emits
++ * ID | 64 while its reader asks for ID. Keep the pair exclusive, with
++ * a baseline on each side. Do not touch shaper, meter or MTU bits.
++ */
++static bool tx8_g2_claim(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
++			 struct airoha_foe_entry *hwe, u32 hash, u32 *ib2)
++{
++	struct tx8_accounting *ac = ppe->tx8;
++	u8 bank = e->tx8_port - 1;
++	u32 *meter = tx8_meter(hwe);
++	u32 route = ib2 == &hwe->ipv4.ib2 ? hwe->ipv4.data : hwe->ipv6.data;
++	u8 id;
++
++	if (bank >= AIROHA_MAX_NUM_QDMA || !(ac->enabled[bank] & BIT(2)) ||
++	    !ac->g2[bank] || ac->g2_used[bank] >= tx8_g2_limit() || *meter ||
++	    FIELD_GET(AIROHA_FOE_SHAPER_ID, route) != 0x7f ||
++	    (route & (AIROHA_FOE_ACTDP | AIROHA_FOE_DPI |
++		      AIROHA_FOE_TUNNEL | AIROHA_FOE_TUNNEL_ID)))
++		return false;
++	for (id = 1; id <= TX8_G2_MAX; id++) {
++		struct tx8_g2_counter *g = &ac->g2[bank][id - 1];
++		struct tx8_counter *s = &g->slot;
++
++		if (s->banks || s->retired)
++			continue;
++		if (!tx8_read_counter(ppe, bank, 2, id, &s->base) ||
++		    !tx8_read_counter(ppe, bank, 2, id | TX8_G2_HIGH, &g->base))
++			return false;
++		*ib2 |= AIROHA_FOE_IB2_PORT_AG;
++		*meter |= FIELD_PREP(AIROHA_FOE_ACNT_GRP3, id | TX8_G2_HIGH);
++		tx8_record(s, hwe, hash, BIT(bank), false);
++		g->last = g->base;
++		e->stats = (struct airoha_foe_stats64){};
++		e->tx8_group = TX8_G2_KEY | id;
++		e->tx8_banks = BIT(bank);
++		ac->g2_used[bank]++;
++		return true;
++	}
++	return false;
++}
++
++static bool tx8_g2_sample(struct airoha_ppe *ppe, u32 hash, struct airoha_foe_entry *hwe,
++			  u8 key, struct airoha_foe_stats64 *out, struct airoha_tx8_report *report)
++{
++	struct tx8_accounting *ac = ppe->tx8;
++	struct airoha_foe_stats64 low, high;
++	struct tx8_g2_counter *g = NULL;
++	struct tx8_counter *s;
++	u8 bank = 0, id = key & 63;
++	bool a, b;
++	int i;
++
++	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
++		s = tx8_slot(ac, i, key);
++		if (!s || s->banks != BIT(i) || !tx8_matches(s, hwe, hash))
++			continue;
++		if (g)
++			return false;
++		g = &ac->g2[i][id - 1];
++		bank = i;
++	}
++	if (!g)
++		return false;
++	s = &g->slot;
++	report->probe = true;
++	report->path = "wired";
++	report->bank = bank ? "wan" : "lan";
++	report->family = 2;
++	report->id = id | TX8_G2_HIGH;
++	report->observed = "pending";
++	if (s->retired || !tx8_read_counter(ppe, bank, 2, id, &low) ||
++	    !tx8_read_counter(ppe, bank, 2, id | TX8_G2_HIGH, &high)) {
++		report->observed = "unavailable";
++		return false;
++	}
++	if (low.packets < s->last.packets || low.bytes < s->last.bytes ||
++	    high.packets < g->last.packets || high.bytes < g->last.bytes) {
++		s->retired = true;
++		ac->invalid++;
++		report->observed = "reset";
++		return false;
++	}
++	s->last = low;
++	g->last = high;
++	low.packets -= s->base.packets;
++	low.bytes -= s->base.bytes;
++	high.packets -= g->base.packets;
++	high.bytes -= g->base.bytes;
++	a = low.packets || low.bytes;
++	b = high.packets || high.bytes;
++	if (a && b) {
++		s->retired = true;
++		ac->g2_ambiguous++;
++		report->observed = "ambiguous";
++		return false;
++	}
++	if ((!low.packets || !low.bytes) && (!high.packets || !high.bytes))
++		return false;
++	report->observed = a ? "low" : "high";
++	*out = a ? low : high;
++	return true;
++}
++
 +static void tx8_release(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
 +			bool uncertain)
 +{
@@ -298,10 +509,15 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	if (!e->tx8_group)
 +		return;
 +	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
-+		struct tx8_counter *s = &ppe->tx8->group[i][e->tx8_group];
++		struct tx8_counter *s;
 +
 +		if (!(e->tx8_banks & BIT(i)))
 +			continue;
++		s = tx8_slot(ppe->tx8, i, e->tx8_group);
++		if (!s)
++			continue;
++		if (e->tx8_group & TX8_G2_KEY)
++			ppe->tx8->g2_used[i]--;
 +		s->retired |= uncertain;
 +		s->banks = 0;
 +	}
@@ -362,6 +578,9 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++)
 +		if ((banks & BIT(i)) && !ac->enabled[i])
 +			return;
++	if (tx8_g2_first && !rx_wlan && banks != TX8_Q_BOTH &&
++	    tx8_g2_claim(ppe, e, hwe, hash, ib2))
++		return;
 +	for (key = 1; key < TX8_Q_KEYS; key++) {
 +		if (!tx8_key_valid(key) || !tx8_free(ac, banks, key))
 +			continue;
@@ -375,13 +594,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +
 +			if (!(banks & BIT(i)))
 +				continue;
-+			s->hash = hash;
-+			s->protocol = hwe->ib1 & (AIROHA_FOE_IB1_BIND_PACKET_TYPE |
-+						  AIROHA_FOE_IB1_BIND_UDP);
-+			memcpy(s->identity, hwe->data + sizeof(hwe->ib1), sizeof(s->identity));
-+			s->banks = banks;
-+			s->wifi_in = rx_wlan;
-+			s->last = s->base;
++			tx8_record(s, hwe, hash, banks, rx_wlan);
 +		}
 +		if (banks == TX8_Q_BOTH)
 +			ac->paired++;
@@ -390,6 +603,9 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +		e->stats = (struct airoha_foe_stats64){};
 +		return;
 +	}
++	if (!tx8_g2_first && !rx_wlan && banks != TX8_Q_BOTH &&
++	    tx8_g2_claim(ppe, e, hwe, hash, ib2))
++		return;
 +	ac->full++;
 +}
 +
@@ -417,7 +633,9 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	if (!ac || ac->migrated || !ib2 ||
 +	    FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1) != AIROHA_FOE_STATE_BIND)
 +		return false;
-+	key = tx8_key(*ib2);
++	key = tx8_entry_key(hwe, *ib2);
++	if (key & TX8_G2_KEY)
++		return !owner && report && tx8_g2_sample(ppe, hash, hwe, key, out, report);
 +	if (!key || (owner && key != owner->tx8_group))
 +		return false;
 +	for (i = 0; i < AIROHA_MAX_NUM_QDMA; i++) {
@@ -478,7 +696,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  
  struct airoha_ppe_dma_buf {
  	void *va;
-@@ -515,6 +928,12 @@
+@@ -515,6 +1146,12 @@
  				return -EINVAL;
  
  			port = dev->port;
@@ -491,7 +709,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  			if (dsa_port >= 0 || airoha_is_lan_gdm_dev(dev))
  				pse_port = port->id == 4 ? FE_PSE_PORT_GDM4
  							 : port->id;
-@@ -944,10 +1363,36 @@
+@@ -944,10 +1581,37 @@
  
  	hlist_del_init(&e->list);
  	if (e->hash != 0xffff) {
@@ -500,12 +718,13 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +		if (e->tx8_group) {
 +			struct airoha_foe_entry *live;
 +			u8 bank = e->tx8_banks == BIT(1);
++			struct tx8_counter *slot = tx8_slot(ppe->tx8, bank, e->tx8_group);
 +			u32 *ib2;
 +
 +			live = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
 +			ib2 = live ? tx8_ib2(live) : NULL;
-+			if (!ib2 || tx8_key(*ib2) != e->tx8_group ||
-+			    !tx8_matches(&ppe->tx8->group[bank][e->tx8_group], live, e->hash) ||
++			if (!slot || !ib2 || tx8_entry_key(live, *ib2) != e->tx8_group ||
++			    !tx8_matches(slot, live, e->hash) ||
 +			    !airoha_ppe_foe_compare_entry(e, live)) {
 +				tx8_release(ppe, e, true);
 +				e->hash = 0xffff;
@@ -529,7 +748,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		e->hash = 0xffff;
  	}
  	if (e->type == FLOW_TYPE_L2_SUBFLOW) {
-@@ -1120,6 +1565,20 @@
+@@ -1120,6 +1784,20 @@
  		if (!airoha_ppe_foe_compare_entry(e, hwe))
  			continue;
  
@@ -550,7 +769,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
  		commit_done = true;
  		e->hash = hash;
-@@ -1266,6 +1725,7 @@
+@@ -1266,6 +1944,7 @@
  
  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
  	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
@@ -558,7 +777,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		e->hash = 0xffff;
  		goto unlock;
  	}
-@@ -1473,6 +1933,9 @@
+@@ -1473,6 +2152,9 @@
  		return -ENOMEM;
  
  	e->cookie = f->cookie;
@@ -568,7 +787,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  	e->ingress_dev_idx = meta.key->ingress_ifindex;
  	e->ingress_stamp = jiffies;
  	memcpy(&e->data, &hwe, sizeof(e->data));
-@@ -1514,7 +1977,7 @@
+@@ -1514,7 +2196,7 @@
  	return 0;
  }
  
@@ -577,7 +796,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  				    struct airoha_foe_stats64 *stats)
  {
  	struct airoha_eth *eth = ppe->eth;
-@@ -1524,13 +1987,13 @@
+@@ -1524,13 +2206,13 @@
  
  	ppe_num_stats_entries = airoha_ppe_get_total_num_stats_entries(ppe);
  	if (ppe_num_stats_entries < 0)
@@ -594,7 +813,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  
  	rcu_read_lock();
  
-@@ -1547,6 +2010,87 @@
+@@ -1547,6 +2229,97 @@
  	}
  
  	rcu_read_unlock();
@@ -626,7 +845,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +{
 +	struct tx8_accounting *ac = ppe->tx8;
 +	u32 used = 0, retired = 0, wifi_in = 0;
-+	u32 slots[2] = {}, capacity[2] = {};
++	u32 slots[2] = {}, capacity[2] = {}, g2_capacity[2] = {};
 +	int bank, key;
 +
 +	if (!ac) {
@@ -652,12 +871,21 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +			used++;
 +			wifi_in += s->wifi_in;
 +		}
++		if (!ac->g2[bank] || ac->migrated || !(ac->enabled[bank] & BIT(2)))
++			continue;
++		for (key = 0; key < TX8_G2_MAX; key++)
++			g2_capacity[bank] += !ac->g2[bank][key].slot.retired;
++		g2_capacity[bank] = min(g2_capacity[bank], tx8_g2_limit());
 +	}
 +	seq_printf(m, "lan=%u wan=%u active=%u retired=%u full=%u errors=%u invalid=%u\n",
-+		   !!capacity[0], !!capacity[1], used, retired, ac->full, ac->timeouts, ac->invalid);
++		   !!(capacity[0] || g2_capacity[0]), !!(capacity[1] || g2_capacity[1]),
++		   used, retired, ac->full, ac->timeouts, ac->invalid);
 +	seq_printf(m, "lan_slots=%u wan_slots=%u lan_capacity=%u wan_capacity=%u wifi=%u wifi_in=%u paired=%u probe_limit=%u probe_full=%u ambiguous=%u migrated=%u\n",
 +		   slots[0], slots[1], capacity[0], capacity[1], tx8_wifi_counters,
 +		   wifi_in, ac->paired, tx8_probe_limit(), ac->probe_full, ac->ambiguous, ac->migrated);
++	seq_printf(m, "g2_limit=%u g2_first=%u g2_lan=%u g2_wan=%u g2_lan_capacity=%u g2_wan_capacity=%u g2_ambiguous=%u policy_changes=%u\n",
++		   tx8_g2_limit(), tx8_g2_first, ac->g2_used[0], ac->g2_used[1],
++		   g2_capacity[0], g2_capacity[1], ac->g2_ambiguous, ac->policy_changes);
 +	spin_unlock_bh(&ppe_lock);
 +}
 +
@@ -668,7 +896,8 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +	struct airoha_foe_entry *hwe;
 +
 +	spin_lock_bh(&ppe_lock);
-+	if (!e->tx8_group || e->tx8_banks == TX8_Q_BOTH || e->hash == 0xffff)
++	if (!e->tx8_group || (e->tx8_group & TX8_G2_KEY) ||
++	    e->tx8_banks == TX8_Q_BOTH || e->hash == 0xffff)
 +		goto out;
 +	hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
 +	if (!hwe || !airoha_ppe_foe_compare_entry(e, hwe) ||
@@ -682,7 +911,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  }
  
  static int airoha_ppe_flow_offload_stats(struct airoha_eth *eth,
-@@ -1563,7 +2107,9 @@
+@@ -1563,7 +2336,9 @@
  	idle = airoha_ppe_entry_idle_time(eth->ppe, e);
  	f->stats.lastused = jiffies - idle * HZ;
  
@@ -693,7 +922,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  		struct airoha_foe_stats64 stats = {};
  
  		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
-@@ -1692,6 +2238,7 @@
+@@ -1692,6 +2467,7 @@
  	if (err)
  		goto error_npu_put;
  	airoha_ppe_hw_init(ppe);
@@ -701,20 +930,30 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  	airoha_ppe_foe_flow_stats_reset(ppe, npu);
  
  	rcu_assign_pointer(eth->npu, npu);
-@@ -1847,6 +2394,12 @@
+@@ -1847,6 +2623,22 @@
  	ppe->dev.priv = ppe;
  	ppe->eth = eth;
  	eth->ppe = ppe;
 +	if (tx8_ppe_counters && eth->ppe_dma && airoha_is_7581(eth) &&
 +	    !IS_ENABLED(CONFIG_NET_AIROHA_FLOW_STATS)) {
++		int bank;
++
 +		ppe->tx8 = devm_kzalloc(eth->dev, sizeof(*ppe->tx8), GFP_KERNEL);
++		if (ppe->tx8 && tx8_g2_limit()) {
++			for (bank = 0; bank < AIROHA_MAX_NUM_QDMA; bank++) {
++				ppe->tx8->g2[bank] = devm_kcalloc(eth->dev, TX8_G2_MAX,
++						sizeof(struct tx8_g2_counter), GFP_KERNEL);
++				if (!ppe->tx8->g2[bank])
++					dev_warn(eth->dev, "QDMA %d G2 probes unavailable\n", bank);
++			}
++		}
 +		if (!ppe->tx8)
 +			dev_warn(eth->dev, "QDMA flow counters unavailable\n");
 +	}
  
  	ppe_num_entries = airoha_ppe_get_total_num_entries(ppe);
  	foe_size = ppe_num_entries * sizeof(struct airoha_foe_entry);
-@@ -1907,6 +2460,7 @@
+@@ -1907,6 +2699,7 @@
  	mutex_lock(&flow_offload_mutex);
  
  	clear_bit(DEV_STATE_REGISTERED, &eth->state);
@@ -740,7 +979,7 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
  			continue;
  
  		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
-@@ -144,18 +144,23 @@
+@@ -144,18 +144,26 @@
  				cpu_to_be16(hwe->ipv4.l2.src_mac_lo);
  		}
  
@@ -761,16 +1000,19 @@ Subject: [PATCH] net: airoha: extend TX8 QDMA accounting to two families and Wi-
 +		if (report.path)
 +			seq_printf(m, " path=%s bank=%s family=%u id=%u",
 +				   report.path, report.bank, report.family, report.id);
++		if (report.observed)
++			seq_printf(m, " observed=%s", report.observed);
 +		if (report.valid)
 +			seq_printf(m, " packets=%llu bytes=%llu source=%s\n",
 +				   stats.packets, stats.bytes,
++				   report.observed ? "qdma-g2-probe" :
 +				   report.probe ? "qdma-probe" : ppe->tx8 ? "qdma" : "npu");
 +		else
 +			seq_puts(m, " packets=n/a bytes=n/a source=unavailable\n");
  	}
  
  	return 0;
-@@ -173,9 +178,18 @@
+@@ -173,9 +181,18 @@
  }
  DEFINE_SHOW_ATTRIBUTE(airoha_ppe_debugfs_foe_bind);
  

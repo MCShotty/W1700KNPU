@@ -36,10 +36,10 @@
   "wmm_patch_sha256": "ff46415a4b004a06ac711b66387a7857c978d10ddeefc03e2bd9fbfa1efb066c",
   "counter_patch_sha256": "5dde726b2a964f78fd717fefe8a0ff78ab29d870b1843e9e1a26c33442371a4d",
   "ppe_sources": {
-    "airoha_eth.h": "80b59fb33abf7e8f41991f3cecf39846125fb7f8f2be044ba1dec29ca9a0e3ee",
+    "airoha_eth.h": "2867df8293c0fbca1c2345c052ca555dd638acd4b4ba62f4f814ba026649dc0d",
     "airoha_eth.c": "c4272e5b14942f1edafbe42b3ff66187bf5fa59cf24cf3ee78a62d02428ca5f3",
-    "airoha_ppe.c": "63d689167bb74bc4ca05d8d8f48d41395e9ab091054e971b5935aad89e58bdb5",
-    "airoha_ppe_debugfs.c": "db4385e8e515d3c2f0c81815a166ccd807f996e7b7d1c0590f083eab1fa53f28"
+    "airoha_ppe.c": "b063ead8895619eeaf50f544304745087906e66e243a4420025caacc5b953dd6",
+    "airoha_ppe_debugfs.c": "f57636b262394b84b30f62e25ee166dcb224b47a87c59934d6b729a58283a1a9"
   },
-  "ppe_patch_sha256": "8dc5fdd35372602848e2aad5d42ab6971f4ae9e4ff75b6757abb6c6d56988606"
+  "ppe_patch_sha256": "c001e953b8a0298aa4a49106563c29fea8ca98653053e71ce06dd2ebe045062b"
 }

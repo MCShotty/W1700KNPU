@@ -83,8 +83,8 @@ class CandidateTests(unittest.TestCase):
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        verify_merged_image.verify_radio_revision('airoha-eth.ko', ['w1700k_ppe=qdma-v2'], 'abc-tx8-r6')
-        for tag in ([], ['w1700k_ppe=qdma-v1'], ['w1700k_ppe=bad'], ['w1700k_ppe=qdma-v2'] * 2):
+        verify_merged_image.verify_radio_revision('airoha-eth.ko', ['w1700k_ppe=qdma-v3'], 'abc-tx8-r6')
+        for tag in ([], ['w1700k_ppe=qdma-v1'], ['w1700k_ppe=qdma-v2'], ['w1700k_ppe=bad'], ['w1700k_ppe=qdma-v3'] * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):
                 verify_merged_image.verify_radio_revision('airoha-eth.ko', tag, 'abc-tx8-r6')
         for name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):

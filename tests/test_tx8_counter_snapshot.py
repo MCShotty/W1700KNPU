@@ -66,6 +66,35 @@ class SnapshotTests(unittest.TestCase):
                 ],
             )
 
+    def test_paired_g2_output_is_separate_redacted_and_strict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            cfg = "g2_limit=62 g2_first=0 g2_lan=2 g2_wan=1 g2_lan_capacity=62 g2_wan_capacity=62 g2_ambiguous=0 policy_changes=0"
+            (ppe / "accounting").write_text(cfg + "\n")
+            row = "BND IPv4 5T orig=192.0.2.42:1234 path=wired bank=lan family=2 "
+            sample = "packets=1 bytes=18446744073709551614 source=qdma-g2-probe"
+            (ppe / "bind").write_text(
+                f"00001 {row}id=65 observed=low {sample}\n"
+                f"00002 {row}id=126 observed=high {sample}\n"
+                f"00003 {row}id=122 observed=pending packets=n/a bytes=n/a source=unavailable\n"
+                f"00004 {row}id=127 observed=high {sample}\n"
+                f"00005 {row}id=66 observed=private {sample}\n"
+                f"00006 {row}id=66 observed=ambiguous {sample}\n"
+                f"00007 {row}id=70 observed=low packets=0 bytes=0 source=qdma-g2-probe\n"
+            )
+            output = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True)
+            self.assertEqual(
+                output.splitlines(),
+                [
+                    "ppe " + cfg,
+                    f"ppe_slot=00001 path=wired bank=lan family=2 id=65 observed=low {sample}",
+                    f"ppe_slot=00002 path=wired bank=lan family=2 id=126 observed=high {sample}",
+                    "ppe_slot=00003 path=wired bank=lan family=2 id=122 observed=pending source=unavailable",
+                    "ppe_bound=7 qdma_measured=0 unavailable=5 g2_probes=2",
+                ],
+            )
+
     def test_absent_debugfs(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(["sh", SNAPSHOT, tmp], capture_output=True)

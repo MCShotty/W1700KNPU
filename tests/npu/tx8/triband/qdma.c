@@ -10,6 +10,13 @@ typedef uint8_t u8;
 typedef uint32_t u32;
 typedef uint64_t u64;
 #define min(a,b) ((a)<(b)?(a):(b))
+#define static_assert _Static_assert
+#define AIROHA_FOE_ACNT_GRP3 GENMASK(15,9)
+#define AIROHA_FOE_SHAPER_ID GENMASK(23,16)
+#define AIROHA_FOE_ACTDP GENMASK(31,24)
+#define AIROHA_FOE_DPI BIT(7)
+#define AIROHA_FOE_TUNNEL BIT(6)
+#define AIROHA_FOE_TUNNEL_ID GENMASK(5,0)
 #define BIT(n) (1U << (n))
 #define GENMASK(h,l) ((UINT32_MAX << (l)) & (UINT32_MAX >> (31 - (h))))
 #define FIELD_GET(m,x) (((x) & (m)) >> __builtin_ctz(m))
@@ -35,8 +42,8 @@ struct airoha_foe_entry {
         struct {
             u32 ib1;
             union {
-                struct {u32 tuple[3],ib2,translated[3],rsv[2],route,l2[5],meter;} ipv4;
-                struct {u32 tuple[9],route,ib2,l2[4],meter;} ipv6;
+                struct {u32 tuple[3],ib2,translated[3],rsv[2],data; struct {u32 addr[5],meter;} l2;} ipv4;
+                struct {u32 tuple[9],data,ib2,l2[4],meter;} ipv6;
             };
         };
         u8 data[80];
@@ -45,8 +52,8 @@ struct airoha_foe_entry {
 struct airoha_foe_stats64 {u64 bytes,packets;};
 struct airoha_qdma {
     bool regs,blocked,parked,timeout,rollover;
-    u32 cfg,cmd,selects;
-    u64 value[2][2][63];
+    u32 cfg,cmd,selects,fail_at,flip_at;
+    u64 value[3][2][127];
 };
 struct airoha_eth {struct airoha_qdma qdma[2]; bool npu;};
 struct airoha_ppe {struct airoha_eth *eth; struct tx8_accounting *tx8;};
@@ -68,8 +75,8 @@ static u32 airoha_qdma_rr(struct airoha_qdma *q,u32 reg)
 {
     assert(held && q->regs && !q->blocked && !q->parked);
     if (reg==0x800) return q->cfg;
-    if (reg==0x804) return q->timeout ? 0 : BIT(30);
-    u64 *v=&q->value[q->cmd>>17][(q->cmd>>16)&1][q->cmd & 63];
+    if (reg==0x804) return q->timeout || q->selects==q->fail_at ? 0 : BIT(30);
+    u64 *v=&q->value[q->cmd>>17][(q->cmd>>16)&1][q->cmd & 127];
     if (reg==0x808) {
         if (q->rollover) { *v+=5; q->rollover=false; }
         return (u32)*v;
@@ -79,13 +86,16 @@ static u32 airoha_qdma_rr(struct airoha_qdma *q,u32 reg)
 }
 static void airoha_qdma_wr(struct airoha_qdma *q,u32 reg,u32 cmd)
 {
-    assert(held && reg==0x804 && !(cmd & ~(BIT(17)|BIT(16)|63)));
-    assert((cmd&63) && (cmd&63)!=31 && (cmd&63)!=63);
-    assert((q->cfg & BIT(cmd>>17)) && (!(cmd & BIT(17)) || (cmd&63)<31));
+    unsigned family=cmd>>17, id=cmd&127;
+    assert(held && reg==0x804 && !(cmd & ~(BIT(18)|BIT(17)|BIT(16)|127)));
+    assert(family<=2 && id && id<(family==2 ? 127 : family==1 ? 31 : 63));
+    assert((family || id!=31) && (family!=2 || (id!=63 && id!=64)));
+    assert((q->cfg & BIT(31)) && !(q->cfg & BIT(family)));
     q->cmd=cmd; q->selects++;
+    if(q->flip_at==q->selects) q->cfg^=BIT(1);
 }
-#define airoha_qdma_set(q,r,b) do {assert((r)==0x800 && (b)==3);(q)->cfg|=(b);} while(0)
-#define airoha_qdma_clear(q,r,b) do {assert((r)==0x800 && (b)==3);(q)->cfg&=~(b);} while(0)
+#define airoha_qdma_set(q,r,b) do {assert((r)==0x800 && (b)==BIT(31));(q)->cfg|=(b);} while(0)
+#define airoha_qdma_clear(q,r,b) do {assert((r)==0x800 && (b)==BIT(31));(q)->cfg&=~(b);} while(0)
 #define read_poll_timeout_atomic(fn,v,cond,delay,us,sleep,q,r) \
     ({ assert((delay)==1 && (us)==20); (v)=fn(q,r); !(cond); })
 #include "accounting.inc"
@@ -94,9 +104,14 @@ static struct airoha_foe_entry rule(unsigned type,unsigned port)
 {
     struct airoha_foe_entry h={.ib1=BIT(29) | (type<<25)};
     u32 *ib2=tx8_ib2(&h);
-    if (ib2) *ib2=0xA5001205 | (31u<<13) | (port<<5);
+    if (ib2) {
+        *ib2=0xA5001205 | (31u<<13) | (port<<5);
+        if (type<4) h.ipv4.data=0x7f0000;
+        else h.ipv6.data=0x7f0000;
+    }
     return h;
 }
+void check_g2(void);
 int main(void)
 {
     struct airoha_eth eth={.npu=true};
@@ -111,7 +126,8 @@ int main(void)
     lan->regs=wan->regs=true;
     lan->cfg=0x100; wan->cfg=2;
     p.tx8=&ac; tx8_start(&p);
-    assert(ac.enabled[0] && !ac.enabled[1] && lan->cfg==0x103 && wan->cfg==2);
+    assert(ac.enabled[0]==3 && ac.enabled[1]==1);
+    assert(lan->cfg==0x80000100U && wan->cfg==0x80000002U);
     tx8_stop(&p); assert(lan->cfg==0x100 && wan->cfg==2);
     wan->cfg=0; tx8_start(&p);
     assert(ac.enabled[0] && ac.enabled[1]);
@@ -260,7 +276,7 @@ int main(void)
     assert(!tx8_sample(&p,e.hash,&live,NULL,&v,&report) && report.probe);
     /* A hit on the same hash and group cannot transfer attribution to a
      * different tuple, BSS, station, transport or selected bank. */
-    for (unsigned offset=4;offset<64;offset++){
+    for (unsigned offset=4;offset<68;offset++){
         struct airoha_foe_entry other=live;
         other.data[offset]^=1;
         unsigned prev=lan->selects+wan->selects;
@@ -332,9 +348,12 @@ int main(void)
     tx8_claim(&p,&e,&live,e.hash,true);
     assert(e.tx8_group==1 && e.tx8_banks==1);
     spin_unlock_bh(NULL); tx8_stop(&p);
-    printf("{\"per_bank\":91,\"single_bank_bindings\":182,\"wifi_ingress_in_mix\":%u,"
+    check_g2();
+    printf("{\"g2\":{\"per_bank\":62,\"combined_tags\":306,\"tc_excluded\":true,\"policy_controls\":16,\"conflict_retired\":true},"
+           "\"per_bank\":91,\"single_bank_bindings\":182,\"wifi_ingress_in_mix\":%u,"
            "\"probe_quota_enforced\":true,\"paired_probe_bindings\":91,\"partial_claim_rolled_back\":true,"
            "\"ambiguous_retired\":true,\"probe_excluded_from_tc\":true,\"migration_closed\":true,"
            "\"counter_rollover\":true,\"reuse\":true,\"debugfs_preserved_tc_delta\":true,"
            "\"reset_retired\":true,\"timeout_disabled_bank\":true}\n",wifi_in);
 }
+#include "g2_cases.h"
