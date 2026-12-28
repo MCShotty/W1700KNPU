@@ -1,0 +1,60 @@
+{
+  "pair": {
+    "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+    "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+  },
+  "revision": "r6",
+  "host_depth": [
+    1024,
+    1024
+  ],
+  "radio_depth": [
+    512,
+    1024
+  ],
+  "lanes": 2,
+  "lengths": [
+    64,
+    1500,
+    4095,
+    4096,
+    6143,
+    8191
+  ],
+  "accepted": 12,
+  "backpressured": 12,
+  "txfree": {
+    "ready": {
+      "packet_returns": 1,
+      "private_retry_polls": 0,
+      "host_retry_polls": 0
+    },
+    "empty": {
+      "consumed": false
+    },
+    "no-replacement": {
+      "consumed": false
+    },
+    "host-busy": {
+      "packet_returns": 1,
+      "private_retry_polls": 0,
+      "host_retry_polls": 3
+    },
+    "private-busy": {
+      "packet_returns": 1,
+      "private_retry_polls": 3,
+      "host_retry_polls": 0
+    },
+    "both-busy": {
+      "packet_returns": 1,
+      "private_retry_polls": 3,
+      "host_retry_polls": 3
+    },
+    "stay-busy": {
+      "consumed": true,
+      "host_must_retain": true
+    }
+  },
+  "physical": false,
+  "limits": "Separate injected descriptors and TXFREE notifications with modeled GDMA."
+}

@@ -1,5 +1,7 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
+**TX8 r6 correction.** [Factory queue selection](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) uses masks 0x01 and 0x06 for the two active data rings. Thus radio bands 1 and 2 share group 1. The unused register 0xd4430 is rejected by the stock NPU predicate. Treat the July group-0 alias description as a superseded hypothesis.
+
 **December 28 update.** [TX8 r5](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) adds per-session signature reset after first admission and reduces cold setup work. The [initial TX8 experiment](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) covers function 5 SET and first launch. The addresses and hashes below describe TX7. Use the matching TX8 manifest for its linked addresses.
 
 **Reconciled:** 2026-12-07  

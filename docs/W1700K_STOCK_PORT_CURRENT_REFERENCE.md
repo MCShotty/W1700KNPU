@@ -1,5 +1,9 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-28 - TX8 r6 dual-HIF candidate
+
+Use [r6](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) for offline tri-band work. The explicit `--revision r6` selector pairs package `20261124_p4-r6` and mt76 release 8 with CODE `3763c6df…` and DATA `eb8201cd…`. Physical bands 0/1/2 map to host groups 0/1/1. Each group has 1,024 host entries. Radio rings 18/21 use 512/1,024 entries. Prove simultaneous per-band parity against stock on physical clients before promotion. The following r5 entry remains the default TX8 replay.
+
 ## 2026-12-28 - TX8 r5 mailbox timing and live recovery
 
 Use [r5](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) for the current offline candidate. Run `python3 tests/npu/tx8/replay.py` on committed source. Export with `python3 tools/tx8_candidate.py --destination .build/tx8-r5` to a fresh directory. Package `20261124_p4-r5` pairs CODE `267ec68e…` and DATA `55a73940…` with provider `a1edd678…`. The 87,432,446-instruction peak was the second INODE command. One reset per live ID succeeded across all 1,025 IDs with modeled MCU replies. Confirm timing and device behavior on hardware before promotion. TX7 lock `fcc181b2` is unchanged.

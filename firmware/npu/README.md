@@ -1,5 +1,7 @@
 # W1700K NPU Firmware & Provider Components (`firmware/npu/`)
 
+**Opt-in TX8 r6.** [Verified group mapping and ring geometry](../../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) use 1,024 host entries per group and downstream depths of 512/1,024. The dual-HIF startup gate requires the r6 radio queue layout. Never mix r5 and r6 modules or payloads.
+
 **December 28 update.** The [TX8 r5 candidate](../../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) adds the guarded [live RRO path](tx8-rro.c) and [cold setup checks](tx8-guard.h) to the [first-start and PPE work](../../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md). Only TX8 defines `W1700K_TX8`. Export the [matched provider and firmware](../tx8.json) together. The default TX7 pair below is unchanged.
 
 **Reconciled:** 2026-12-07  

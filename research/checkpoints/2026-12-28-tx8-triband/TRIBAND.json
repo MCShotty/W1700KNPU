@@ -1,0 +1,491 @@
+{
+  "paths": {
+    "r5": {
+      "host_depth": [
+        1024,
+        512
+      ],
+      "radio_register_depth_by_host": [
+        1024,
+        512
+      ],
+      "lookups": {
+        "ap-1": {
+          "0": [
+            0,
+            100,
+            12
+          ]
+        },
+        "ap-2": {
+          "1": [
+            1,
+            101,
+            13
+          ]
+        },
+        "ap-3": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "1": [
+            1,
+            101,
+            13
+          ]
+        },
+        "ap-4": {
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "ap-5": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "ap-6": {
+          "1": null,
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "mlo-6": {
+          "1": null,
+          "2": null
+        },
+        "ap-7": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "1": null,
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "mlo-7": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "1": [
+            0,
+            100,
+            12
+          ],
+          "2": [
+            0,
+            100,
+            12
+          ]
+        }
+      }
+    },
+    "r6": {
+      "host_depth": [
+        1024,
+        1024
+      ],
+      "radio_register_depth_by_host": [
+        512,
+        1024
+      ],
+      "lookups": {
+        "ap-1": {
+          "0": [
+            0,
+            100,
+            12
+          ]
+        },
+        "ap-2": {
+          "1": [
+            1,
+            101,
+            13
+          ]
+        },
+        "ap-3": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "1": [
+            1,
+            101,
+            13
+          ]
+        },
+        "ap-4": {
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "ap-5": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "ap-6": {
+          "1": [
+            1,
+            101,
+            13
+          ],
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "mlo-6": {
+          "1": [
+            1,
+            101,
+            13
+          ],
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "ap-7": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "1": [
+            1,
+            101,
+            13
+          ],
+          "2": [
+            1,
+            102,
+            14
+          ]
+        },
+        "mlo-7": {
+          "0": [
+            0,
+            100,
+            12
+          ],
+          "1": [
+            1,
+            101,
+            13
+          ],
+          "2": [
+            1,
+            102,
+            14
+          ]
+        }
+      }
+    }
+  },
+  "rejected": 207,
+  "transition_flushes": 2,
+  "legacy_guard_restorable": true,
+  "factory": {
+    "queues": [
+      {
+        "name": "band0 TXD",
+        "reg": "0xd4420",
+        "depth": 512,
+        "stride": 16,
+        "mask": 1,
+        "ac_mask": 0,
+        "allowed": 1,
+        "pci": 0,
+        "selector": 0,
+        "group": 0
+      },
+      {
+        "name": "band1 TXD",
+        "reg": "0xd4430",
+        "depth": 1024,
+        "stride": 16,
+        "mask": 0,
+        "ac_mask": 0,
+        "allowed": 0,
+        "pci": 255,
+        "selector": 0,
+        "group": 0
+      },
+      {
+        "name": "band2 TXD",
+        "reg": "0xd8450",
+        "depth": 1024,
+        "stride": 16,
+        "mask": 6,
+        "ac_mask": 0,
+        "allowed": 1,
+        "pci": 1,
+        "selector": 2,
+        "group": 1
+      },
+      {
+        "name": "band? TXD (Unused)",
+        "reg": "0xd8460",
+        "depth": 2048,
+        "stride": 16,
+        "mask": 0,
+        "ac_mask": 0,
+        "allowed": 0,
+        "pci": 255,
+        "selector": 0,
+        "group": 0
+      }
+    ],
+    "bands": {
+      "0": {
+        "name": "band0 TXD",
+        "reg": "0xd4420",
+        "depth": 512,
+        "stride": 16,
+        "mask": 1,
+        "ac_mask": 0,
+        "allowed": 1,
+        "pci": 0,
+        "selector": 0,
+        "group": 0
+      },
+      "1": {
+        "name": "band2 TXD",
+        "reg": "0xd8450",
+        "depth": 1024,
+        "stride": 16,
+        "mask": 6,
+        "ac_mask": 0,
+        "allowed": 1,
+        "pci": 1,
+        "selector": 2,
+        "group": 1
+      },
+      "2": {
+        "name": "band2 TXD",
+        "reg": "0xd8450",
+        "depth": 1024,
+        "stride": 16,
+        "mask": 6,
+        "ac_mask": 0,
+        "allowed": 1,
+        "pci": 1,
+        "selector": 2,
+        "group": 1
+      }
+    },
+    "tid_cases": 51,
+    "invalid_cases": 4,
+    "nat_metadata_cases": 18,
+    "factory_image": "33b3f9238ba18c2b7f49a1f174692357e078afa57f96b0c09abf63b3ed052051",
+    "modules": {
+      "mt7990": "502cd4b1ddab60b5a23a0d4d904f49ddae795dfa09154d70b63f933add323f81",
+      "mt7991": "ae97aef1644033f47edc50994dc70f583e0d91abc0d460aa221147c0d8e96222",
+      "mtk_pci": "c71b2073eeb2498c05c5e42bb5ceaf3df664cff42bf0b0740eb6152458e0857b",
+      "mtk_hwifi": "6d82ba02d96d638da9e80592a63e31c09d2f8603620066b604c1702d1171c8f7",
+      "hostadpt": "eef9e68ff3c7ef603ac36506dfdd0db832ad55cd3e17b709f46087ab9deba261",
+      "hw_nat": "894b91053435a85fa44abb62bfe218c50ffc316f2a2252a75c0d1847f527f200",
+      "mt_wifi": "40c8f974ad7317776f602c069c009d1f0d5d939d622ccdee275423fad1e35cb0",
+      "npu": "fecef1a24531765da1243de773ee7e9bb5b20ff47f1ad3b3736e1f09e9db088e"
+    },
+    "option": 5,
+    "hardware": false,
+    "scope": "AArch64 option loops, PCI predicates, TX group conversion and bus walk with modeled queue storage."
+  },
+  "physical": false,
+  "compiled_driver_extracts": true,
+  "kernel_services_modeled": true,
+  "traffic": {
+    "cases": {
+      "ap-1": {
+        "0": 12
+      },
+      "ap-2": {
+        "1": 12
+      },
+      "ap-3": {
+        "0": 12,
+        "1": 12
+      },
+      "ap-4": {
+        "2": 12
+      },
+      "ap-5": {
+        "0": 12,
+        "2": 12
+      },
+      "ap-6": {
+        "1": 12,
+        "2": 12
+      },
+      "mlo-6": {
+        "1": 12,
+        "2": 12
+      },
+      "ap-7": {
+        "0": 12,
+        "1": 12,
+        "2": 12
+      },
+      "mlo-7": {
+        "0": 12,
+        "1": 12,
+        "2": 12
+      }
+    },
+    "pair": {
+      "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+      "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+    },
+    "offered_to_workers": 6338,
+    "handed_to_radio": {
+      "0": 3127,
+      "1": 1606,
+      "2": 1605
+    },
+    "high_water": [
+      1019,
+      1019
+    ],
+    "burst_refusals": 10,
+    "owned_slot_refusals": 3,
+    "batch_sizes": {
+      "1": 4204,
+      "2": 48,
+      "128": 14,
+      "123": 2
+    },
+    "radio_handoffs": [
+      3127,
+      3211
+    ],
+    "gdma_copies": 12676,
+    "max_service_gap_ticks": {
+      "1": {
+        "0": 1,
+        "1": 2,
+        "2": 8
+      },
+      "2": {
+        "0": 1,
+        "2": 2,
+        "1": 8
+      }
+    },
+    "physical": false,
+    "limits": "Compiled host publication and cleanup, injected TXP, serialized RV32 harts, modeled GDMA, offered load and radio credits. No RF or silicon timings."
+  },
+  "baseline": {
+    "cases": {
+      "ap-1": {
+        "0": 12
+      },
+      "ap-2": {
+        "1": 12
+      },
+      "ap-3": {
+        "0": 12,
+        "1": 12
+      },
+      "ap-4": {
+        "2": 12
+      },
+      "ap-5": {
+        "0": 12,
+        "2": 12
+      },
+      "ap-6": {
+        "1": 12,
+        "2": 12
+      },
+      "mlo-6": {
+        "1": 12,
+        "2": 12
+      },
+      "ap-7": {
+        "0": 12,
+        "1": 12,
+        "2": 12
+      },
+      "mlo-7": {
+        "0": 12,
+        "1": 12,
+        "2": 12
+      }
+    },
+    "pair": {
+      "code": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8",
+      "data": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+    },
+    "offered_to_workers": 5826,
+    "handed_to_radio": {
+      "0": 3127,
+      "1": 1350,
+      "2": 1349
+    },
+    "high_water": [
+      1019,
+      507
+    ],
+    "burst_refusals": 522,
+    "owned_slot_refusals": 3,
+    "batch_sizes": {
+      "1": 4204,
+      "2": 48,
+      "128": 10,
+      "123": 2
+    },
+    "radio_handoffs": [
+      3127,
+      2699
+    ],
+    "gdma_copies": 11652,
+    "max_service_gap_ticks": {
+      "1": {
+        "0": 1,
+        "1": 2,
+        "2": 8
+      },
+      "2": {
+        "0": 1,
+        "2": 2,
+        "1": 8
+      }
+    },
+    "physical": false,
+    "limits": "Compiled host publication and cleanup, injected TXP, serialized RV32 harts, modeled GDMA, offered load and radio credits. No RF or silicon timings."
+  }
+}

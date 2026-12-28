@@ -1,5 +1,13 @@
 # Remaining W1700K Work
 
+## December 28, 2026 · TX8 r6 tri-band follow-up
+
+[The r6 experiment](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) supersedes the old group assignment assumption. The recovered secondary mask is 6, which selects bands 1 and 2. Physical PPE installation, runtime queue behavior and simultaneous-client parity remain open.
+
+1. Build the full matched r6 image and verify the radio module tags, provider, firmware, board and rollback path.
+2. On separately authorized hardware, compare factory, r5 and both r6 shared-PPE settings under the [per-band test protocol](../research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md). Correlate WCID, BSS, live queue indices, PPE hits, TXFREE, interrupts and device MCU results. Check each band under simultaneous load.
+3. Characterize MLO lookups at the mac80211 boundary. Log whether a link address reaches the driver. Keep ambiguous multi-link addresses on the host until the chosen link and stale-flow invalidation can be demonstrated. Continue the r5 lifecycle checks below.
+
 ## December 28, 2026 · TX8 r5 development status
 
 The [TX8 r5 replay](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) covers first start, per-command RV32 instruction counts, the 500 ms host timeout model and one live RRO reset per retained session ID. TX7 stays selected. Before promotion, complete the following work.

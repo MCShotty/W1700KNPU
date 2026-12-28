@@ -2,6 +2,20 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
+## TX8 r6 tri-band experiment · December 28, 2026
+
+[Factory replay and r6 results](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) · [Hardware test protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md) · [Matched r6 files](firmware/tx8-r6.json)
+
+The Gemtek option-5 selector assigns 2.4 GHz to group 0 and **both 5 and 6 GHz to group 1**. TX8 r6 restores two 1,024-entry host rings, separates the downstream radio depths and allows simultaneous 5/6 GHz forwarding for validated destinations. Ambiguous MLO destinations use the host fallback. The firmware and compiled driver tests establish offline behavior. Actual throughput still requires the board.
+
+```sh
+# Requires the two pinned Git object stores described in the r6 report.
+python3 tests/npu/tx8/replay.py --revision r6
+python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
+```
+
+The default build stays on TX7. Omitting `--revision` from the TX8 commands selects r5.
+
 ## TX8 r5 development candidate · December 28, 2026
 
 The **opt-in TX8 r5** firmware and Linux driver completed 339 setup exchanges, started all eight workers and recovered one live reorder session for each of 1,025 IDs in emulation. TXDONE setup used 98.2% fewer guest instructions than r4. The driver retains its 500 ms mailbox deadline. Physical timing, radio behavior and client throughput still need a W1700K test. The default build stays on TX7.
@@ -50,7 +64,7 @@ See the [r5 results and hardware checks](research/checkpoints/2026-12-28-tx8-liv
 - `firmware/`: pinned [source-lock.json](firmware/source-lock.json), cumulative [openwrt.patch](firmware/patches/openwrt.patch) & [luci.patch](firmware/patches/luci.patch), tracked OpenWrt overlays (8 Airoha kernel patches, 8 `mt76` patches, W1700K DTS, MLO/LuCI packages), RV32/provider C & assembly under `firmware/npu/`, and `build.config`.
 - `tests/`: Automated host, sanitizer, ELF/source-replay, Unicorn RV32/ARM64 emulation, and Wi-Fi/MLO tests.
 - `tools/`: build preparation, checked firmware assembly (`build_npu_pair.py`, `npu_image.py`), FIT verification (`verify_merged_image.py`, `inspect_w1700k_snapshot.py`, `seal_npu_image.py`), and multi-part artifact restoration (`restore_artifact.py`).
-- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-live-rro`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
+- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-triband`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
 - `releases/`: immutable `Daybreak21-R1` and `V6.87-rollback` release bundles with checksums and verification receipts.
 - `.build/`, `.local/` *(gitignored)*: active local OpenWrt tree (`.build/merged-openwrt`), shared download cache (`.build/openwrt/dl`), reconciled RE/REA runtime (`.local/npu-build-scratch/native-c2/host-tools/`), signing-key archive (`.local/signing-key-archive/`), historical `.itb` archives (`.local/npu-qualified-images/`), and downloaded official snapshots (`.local/openwrt-snapshots/latest`).
 

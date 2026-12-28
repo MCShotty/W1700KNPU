@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - TX8 r6 corrects the legacy option-5 TX interpretation
+
+[Evidence and reproduction](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md). Replayed the verified WXK001-05.00.30.82 chip option writers, PCI predicates and two-transport lookup. The older V6.30 description assigned band 1 to group 0. The installed option-5 data queue masks are 1 and 6. All 51 band/TID selections instead give groups 0, 1, 1. The historical V6.69 measurements describe its experimental mapping and cannot demonstrate current throughput.
+
+Added opt-in r6 with separate host and WFDMA geometry, checked forwarding, MLO fallback, flow cleanup, diagnostics and matched radio module verification. The r5 selectors and TX7 default remain available. No factory payload was installed and no router was contacted.
+
 ## 2026-12-28 - TX8 r5 mailbox and RRO replay
 
 - [Tested source `44c613e` and results](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) retain the Linux 500 ms poll budget, add sequence-aware diagnostics and reduce TXDONE from 4,683,684,274 to 83,305,184 guest instructions. The replay counts 3,415 requests without the prior host RAM scan shortcut.

@@ -1,0 +1,586 @@
+{
+  "pair": {
+    "code": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8",
+    "data": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+  },
+  "physical": false,
+  "driver": "a1edd678f29430206dcbb7a57d498b41bd88da24a2a73ed70cb890e67f435b0e",
+  "revision": "r5",
+  "full_radio": false,
+  "physical_drain": false,
+  "host_kernel_booted": false,
+  "limits": "Modeled MMIO, serialized RV32 harts, host C and AArch64 control clients, modeled hardware setup inputs. No measured throughput.",
+  "deadline_controls": 6,
+  "before_discovery": {
+    "linux_init": {
+      "command": "PPE_HW_NAT_INIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "linux_deinit": {
+      "command": "PPE_DEINIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "register_writes": 101,
+    "refusals": 13
+  },
+  "parked": {
+    "linux_init": {
+      "command": "PPE_HW_NAT_INIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "linux_deinit": {
+      "command": "PPE_DEINIT",
+      "bytes": 28,
+      "flags": "0x2801",
+      "request": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reply": "0x2807",
+      "read_count": 7,
+      "reply_words": [
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "linux_rc": 0
+    },
+    "register_writes": 101,
+    "refusals": 13
+  },
+  "early_resets_deferred": 38,
+  "icv_stores": 1026,
+  "cold-tx-buffer_bad_readback_rejected": true,
+  "cold-txdone_bad_readback_rejected": true,
+  "bad_icv_readback_rejected": true,
+  "txbuf_publications": 53260,
+  "txdone_publications": 25606,
+  "provider_cold_commands": 38,
+  "model_exchanges": 339,
+  "rro_journal_compares": 270,
+  "blocked_start": [
+    "missing_inode",
+    "invalid_rro",
+    "lost_worker",
+    "deferred_irq",
+    "overlap",
+    "mailbox_alias",
+    "wrong_primary_depth",
+    "wrong_depth",
+    "stale_boot"
+  ],
+  "ready": 8,
+  "armed": 1,
+  "released": 1,
+  "admission_closed": 0,
+  "start": 1,
+  "drains": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "worker_continuations": [
+    "0x8400ce20",
+    "0x8400ec82",
+    "0x8400e444",
+    "0x8400d0ee",
+    "0x8400cb42",
+    "0x8400cd42",
+    "0x84001472"
+  ],
+  "refused_resets": [
+    "missing_worker",
+    "unarmed",
+    "wrong_epoch",
+    "closed_admission",
+    "deferred_irq",
+    "stale_boot",
+    "replay",
+    "gap",
+    "identity",
+    "ticket",
+    "generation",
+    "early_mcu_6",
+    "early_mcu_7"
+  ],
+  "sticky_failures": [
+    "wrong_table",
+    "negative_mcu"
+  ],
+  "live_reset_sessions": 1025,
+  "stale_requests_denied": 1025,
+  "live_host_journal_compares": 3075,
+  "closed_epoch": 2,
+  "reset_after_close_refused": true,
+  "mailbox": {
+    "counted_requests": 3415,
+    "worst_command": "cold-17-24",
+    "sequence": 333,
+    "peak_instructions": 87432446,
+    "by_command": {
+      "control-0": {
+        "calls": 1,
+        "max_instructions": 430,
+        "max_sequence": 1
+      },
+      "bootstrap-18": {
+        "calls": 1,
+        "max_instructions": 449,
+        "max_sequence": 0
+      },
+      "bootstrap-32": {
+        "calls": 1,
+        "max_instructions": 490,
+        "max_sequence": 0
+      },
+      "bootstrap-8": {
+        "calls": 1,
+        "max_instructions": 472,
+        "max_sequence": 0
+      },
+      "bootstrap-23": {
+        "calls": 1,
+        "max_instructions": 455,
+        "max_sequence": 0
+      },
+      "bootstrap-7": {
+        "calls": 1,
+        "max_instructions": 472,
+        "max_sequence": 0
+      },
+      "bootstrap-12": {
+        "calls": 1,
+        "max_instructions": 470,
+        "max_sequence": 0
+      },
+      "control-1": {
+        "calls": 1,
+        "max_instructions": 471,
+        "max_sequence": 2
+      },
+      "control-2": {
+        "calls": 1,
+        "max_instructions": 498,
+        "max_sequence": 3
+      },
+      "control-3": {
+        "calls": 1,
+        "max_instructions": 478,
+        "max_sequence": 4
+      },
+      "cold-1f-256": {
+        "calls": 1,
+        "max_instructions": 4594,
+        "max_sequence": 5
+      },
+      "cold-1f-257": {
+        "calls": 1,
+        "max_instructions": 4697,
+        "max_sequence": 6
+      },
+      "status": {
+        "calls": 4,
+        "max_instructions": 478,
+        "max_sequence": 7
+      },
+      "cold-1f-258": {
+        "calls": 1,
+        "max_instructions": 9023,
+        "max_sequence": 8
+      },
+      "cold-1f-259": {
+        "calls": 1,
+        "max_instructions": 9501,
+        "max_sequence": 9
+      },
+      "cold-1f-260": {
+        "calls": 1,
+        "max_instructions": 10133,
+        "max_sequence": 10
+      },
+      "cold-1f-261": {
+        "calls": 1,
+        "max_instructions": 10825,
+        "max_sequence": 11
+      },
+      "cold-1f-262": {
+        "calls": 1,
+        "max_instructions": 11577,
+        "max_sequence": 12
+      },
+      "cold-1f-263": {
+        "calls": 1,
+        "max_instructions": 12389,
+        "max_sequence": 13
+      },
+      "cold-1f-264": {
+        "calls": 1,
+        "max_instructions": 13261,
+        "max_sequence": 14
+      },
+      "cold-1f-265": {
+        "calls": 1,
+        "max_instructions": 14193,
+        "max_sequence": 15
+      },
+      "cold-1f-272": {
+        "calls": 1,
+        "max_instructions": 10245,
+        "max_sequence": 16
+      },
+      "cold-1f-266": {
+        "calls": 1,
+        "max_instructions": 22327,
+        "max_sequence": 19
+      },
+      "cold-1f-267": {
+        "calls": 1,
+        "max_instructions": 23667,
+        "max_sequence": 20
+      },
+      "cold-1f-268": {
+        "calls": 1,
+        "max_instructions": 25079,
+        "max_sequence": 21
+      },
+      "cold-1f-269": {
+        "calls": 1,
+        "max_instructions": 26577,
+        "max_sequence": 22
+      },
+      "cold-1f-270": {
+        "calls": 1,
+        "max_instructions": 28139,
+        "max_sequence": 23
+      },
+      "cold-1f-271": {
+        "calls": 1,
+        "max_instructions": 29771,
+        "max_sequence": 24
+      },
+      "rro-1": {
+        "calls": 1,
+        "max_instructions": 379989,
+        "max_sequence": 26
+      },
+      "rro-2": {
+        "calls": 139,
+        "max_instructions": 364082,
+        "max_sequence": 165
+      },
+      "rro-3": {
+        "calls": 129,
+        "max_instructions": 27646838,
+        "max_sequence": 293
+      },
+      "rro-4": {
+        "calls": 1,
+        "max_instructions": 362463,
+        "max_sequence": 295
+      },
+      "cold-30-10": {
+        "calls": 1,
+        "max_instructions": 380737,
+        "max_sequence": 296
+      },
+      "cold-10-14": {
+        "calls": 1,
+        "max_instructions": 380367,
+        "max_sequence": 297
+      },
+      "cold-10-1": {
+        "calls": 1,
+        "max_instructions": 14801719,
+        "max_sequence": 298
+      },
+      "cold-12-1": {
+        "calls": 1,
+        "max_instructions": 10005821,
+        "max_sequence": 299
+      },
+      "cold-15-0": {
+        "calls": 1,
+        "max_instructions": 380543,
+        "max_sequence": 300
+      },
+      "cold-15-1": {
+        "calls": 1,
+        "max_instructions": 1609854,
+        "max_sequence": 301
+      },
+      "cold-16-0": {
+        "calls": 1,
+        "max_instructions": 380563,
+        "max_sequence": 302
+      },
+      "cold-16-1": {
+        "calls": 1,
+        "max_instructions": 2833279,
+        "max_sequence": 303
+      },
+      "cold-17-0": {
+        "calls": 1,
+        "max_instructions": 380575,
+        "max_sequence": 304
+      },
+      "cold-17-1": {
+        "calls": 1,
+        "max_instructions": 5290390,
+        "max_sequence": 305
+      },
+      "cold-18-0": {
+        "calls": 1,
+        "max_instructions": 380597,
+        "max_sequence": 306
+      },
+      "cold-18-1": {
+        "calls": 1,
+        "max_instructions": 2601828,
+        "max_sequence": 307
+      },
+      "cold-13-19": {
+        "calls": 1,
+        "max_instructions": 380565,
+        "max_sequence": 308
+      },
+      "cold-10-19": {
+        "calls": 1,
+        "max_instructions": 394916,
+        "max_sequence": 309
+      },
+      "cold-12-19": {
+        "calls": 1,
+        "max_instructions": 395020,
+        "max_sequence": 310
+      },
+      "cold-10-33": {
+        "calls": 1,
+        "max_instructions": 385615,
+        "max_sequence": 311
+      },
+      "cold-30-4": {
+        "calls": 1,
+        "max_instructions": 415596,
+        "max_sequence": 312
+      },
+      "cold-32-4": {
+        "calls": 1,
+        "max_instructions": 384585,
+        "max_sequence": 313
+      },
+      "cold-3a-4": {
+        "calls": 1,
+        "max_instructions": 384585,
+        "max_sequence": 314
+      },
+      "cold-3b-4": {
+        "calls": 1,
+        "max_instructions": 384585,
+        "max_sequence": 315
+      },
+      "cold-3c-4": {
+        "calls": 1,
+        "max_instructions": 384585,
+        "max_sequence": 316
+      },
+      "cold-38-4": {
+        "calls": 1,
+        "max_instructions": 384584,
+        "max_sequence": 317
+      },
+      "cold-35-4": {
+        "calls": 1,
+        "max_instructions": 2146431,
+        "max_sequence": 318
+      },
+      "cold-10-21": {
+        "calls": 1,
+        "max_instructions": 1469354,
+        "max_sequence": 319
+      },
+      "cold-15-21": {
+        "calls": 1,
+        "max_instructions": 28985169,
+        "max_sequence": 320
+      },
+      "cold-1a-21": {
+        "calls": 1,
+        "max_instructions": 6651703,
+        "max_sequence": 321
+      },
+      "cold-37-4": {
+        "calls": 1,
+        "max_instructions": 3916427,
+        "max_sequence": 322
+      },
+      "cold-12-21": {
+        "calls": 1,
+        "max_instructions": 3395797,
+        "max_sequence": 323
+      },
+      "cold-17-21": {
+        "calls": 1,
+        "max_instructions": 60565000,
+        "max_sequence": 324
+      },
+      "cold-1c-21": {
+        "calls": 1,
+        "max_instructions": 12085811,
+        "max_sequence": 325
+      },
+      "cold-10-22": {
+        "calls": 1,
+        "max_instructions": 38193799,
+        "max_sequence": 326
+      },
+      "cold-1a-1": {
+        "calls": 1,
+        "max_instructions": 83305184,
+        "max_sequence": 327
+      },
+      "cold-1a-0": {
+        "calls": 1,
+        "max_instructions": 28391210,
+        "max_sequence": 328
+      },
+      "cold-10-0": {
+        "calls": 1,
+        "max_instructions": 32770291,
+        "max_sequence": 329
+      },
+      "cold-12-0": {
+        "calls": 1,
+        "max_instructions": 33383696,
+        "max_sequence": 330
+      },
+      "cold-1f-0": {
+        "calls": 1,
+        "max_instructions": 38920637,
+        "max_sequence": 331
+      },
+      "cold-12-24": {
+        "calls": 1,
+        "max_instructions": 78915015,
+        "max_sequence": 332
+      },
+      "cold-17-24": {
+        "calls": 1,
+        "max_instructions": 87432446,
+        "max_sequence": 333
+      },
+      "rro-5": {
+        "calls": 1025,
+        "max_instructions": 1898920,
+        "max_sequence": 3403
+      },
+      "rro-6": {
+        "calls": 1025,
+        "max_instructions": 373326,
+        "max_sequence": 3407
+      },
+      "rro-7": {
+        "calls": 1025,
+        "max_instructions": 368218,
+        "max_sequence": 3408
+      },
+      "rro-8": {
+        "calls": 1,
+        "max_instructions": 365014,
+        "max_sequence": 3409
+      }
+    },
+    "deadline_us": 500000,
+    "regression_limit": 100000000,
+    "minimum_mips_without_overhead": 174.865,
+    "scenario_ms": {
+      "150": 582.883,
+      "200": 437.162,
+      "250": 349.73,
+      "400": 218.581
+    },
+    "scope": "RV32 instructions in entered blocks. No cycle-accurate silicon, memory or IRQ timing.",
+    "physical_timing_verified": false
+  },
+  "isolated_rx": {
+    "selection": 32,
+    "congested": 16,
+    "copies": 8
+  }
+}

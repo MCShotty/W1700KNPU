@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-28 - TX8 r6 stock tri-band replay
+
+Verified the option-5 band masks from the factory modules using [Ghidra and AArch64 replay](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md). Corrected the earlier group hypothesis. The persistent guest exercise pairs host descriptor publication and acknowledged cleanup with the actual RV32 staging and WFDMA workers. Future hardware work must check forwarding hits, actual MLO destination identity and performance against stock. Kept r5 as the default TX8 selection and shipped no board image.
+
 ## 2026-12-28 - TX8 r5 software qualification
 
 [Replayed the checked RV32 image](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) with the Linux cold and reset functions against modeled transport. TXDONE setup now costs 98.2% fewer guest instructions. The final INODE command has the highest count. Linux logs the sequence and operation for slow replies. A partial setup returns `-EAGAIN` to an early reset without consuming a ticket. Kept the PCIe scan's pinned source intact by staging the word comparison only in the r5 build. Next measure the actual deadline and test live DELBA under load with device-origin MCU acknowledgments. No router was contacted.
