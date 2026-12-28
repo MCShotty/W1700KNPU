@@ -2,12 +2,13 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
 
 --- a/mt7996/mt7996.h
 +++ b/mt7996/mt7996.h
-@@ -337,6 +337,17 @@
+@@ -337,6 +337,18 @@
  	struct mt7996_vif *vif;
  };
  
 +struct mt7996_tx8_edca {
-+	u8 bss;
++	u32 frequency;
++	u8 bss, width;
 +	struct ieee80211_tx_queue_params ac[IEEE80211_NUM_ACS];
 +};
 +
@@ -20,7 +21,7 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
  struct mt7996_vif_link {
  	struct mt76_vif_link mt76; /* must be first */
  
-@@ -347,6 +358,8 @@
+@@ -347,6 +359,8 @@
  	u8 bmc_bssid[ETH_ALEN];
  	bool bmc_sta_added;
  	bool csa_bcn_uploaded;
@@ -29,7 +30,7 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
  };
  
  struct mt7996_vif_link_info {
-@@ -600,6 +613,7 @@
+@@ -600,6 +614,7 @@
  	bool npu_rro_owned;
  
  	bool npu_bypass_5g;
@@ -37,7 +38,7 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
  
  	bool ibf;
  	u8 fw_debug_wm;
-@@ -795,6 +809,8 @@
+@@ -795,6 +810,8 @@
  
  extern bool npu_bypass_5g_with_6g;
  extern bool tx8_shared_ppe;
@@ -236,7 +237,7 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
  
  		if (q->cw_min)
  			e->cw_min = fls(q->cw_min);
-@@ -4672,6 +4669,128 @@
+@@ -4672,6 +4669,142 @@
  
  	return mt76_mcu_skb_send_msg(&dev->mt76, skb,
  				     MCU_WM_UNI_CMD(EDCA_UPDATE), true);
@@ -267,6 +268,7 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
 +		struct mt7996_vif_link *link = mt7996_vif_link(phy->dev, vif, id);
 +
 +		if (!link || mt7996_vif_link_phy(link) != phy ||
++		    link->mt76.band_idx != phy->mt76->band_idx ||
 +		    !info->enable_beacon || !info->qos ||
 +		    !link->tx8_valid || link->tx8_edca.bss != link->mt76.idx ||
 +		    !link->tx8_edca.ac[0].txop)
@@ -275,6 +277,13 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
 +			batch->deferred = true;
 +			continue;
 +		}
++		/* Never replay a former channel's contention or TXOP limits.
++		 * mac80211 will supply the new channel's allowed values.
++		 */
++		if (!phy->mt76->chandef.chan ||
++		    link->tx8_edca.frequency != phy->mt76->chandef.chan->center_freq ||
++		    link->tx8_edca.width != phy->mt76->chandef.width)
++			continue;
 +		if (batch->count < ARRAY_SIZE(batch->records))
 +			batch->records[batch->count] = link->tx8_edca;
 +		batch->count++;
@@ -345,19 +354,25 @@ Subject: [PATCH] mt76: TX8 unique TXFREE queues and opt-in per-radio WMM burst l
 +	struct mt7996_vif_link *link = mt7996_vif_conf_link(dev, vif, link_conf);
 +	struct mt7996_vif *mvif = (struct mt7996_vif *)vif->drv_priv;
 +	struct ieee80211_tx_queue_params *q;
++	struct mt7996_phy *phy;
 +	bool watch, limit;
 +	int ret;
 +
 +	if (!link || link_conf->link_id >= ARRAY_SIZE(mvif->link_info))
 +		return -ENODEV;
 +	q = mvif->link_info[link_conf->link_id].queue_params;
-+	watch = dev->mt76.tx8_dual && tx8_wmm_guard &&
++	phy = mt7996_vif_link_phy(link);
++	watch = dev->mt76.tx8_dual && tx8_wmm_guard && phy &&
++		phy->mt76->chandef.chan && !phy->mt76->offchannel &&
++		phy->mt76->band_idx == link->mt76.band_idx &&
 +		vif->type == NL80211_IFTYPE_AP && link_conf->enable_beacon &&
 +		link_conf->qos && link->mt76.band_idx < ARRAY_SIZE(dev->tx8_wmm);
 +	limit = watch && dev->tx8_wmm[link->mt76.band_idx].limited;
 +	ret = mt7996_tx8_send_edca(dev, link->mt76.idx, q, limit);
 +	link->tx8_valid = watch && !ret;
 +	if (link->tx8_valid) {
++		link->tx8_edca.frequency = phy->mt76->chandef.chan->center_freq;
++		link->tx8_edca.width = phy->mt76->chandef.width;
 +		link->tx8_edca.bss = link->mt76.idx;
 +		memcpy(link->tx8_edca.ac, q, sizeof(link->tx8_edca.ac));
 +	}

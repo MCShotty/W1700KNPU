@@ -44,7 +44,9 @@ struct ieee80211_tx_queue_params { u16 aifs,cw_min,cw_max,txop; };
 struct ieee80211_bss_conf { u8 link_id; bool enable_beacon, qos, csa_active; };
 struct ieee80211_hw {};
 struct mt76_queue { unsigned id; };
-struct mt76_phy { struct mt76_queue *q_tx[5]; u8 band_idx; bool offchannel; unsigned state; };
+struct channel { u32 center_freq; };
+struct mt76_phy { struct { struct channel *chan; u8 width; } chandef;
+    struct mt76_queue *q_tx[5]; u8 band_idx; bool offchannel; unsigned state; };
 struct mt7996_phy { struct mt76_phy *mt76; struct mt7996_dev *dev; };
 struct mt7996_dev {
     struct { bool tx8_dual,closed; struct mt76_phy *phys[3]; } mt76;
@@ -137,6 +139,7 @@ int main(void)
     for (unsigned int q=0;q<256;q++)
         assert(mt7996_tx8_non_be(q)==(q==0 || q==1 || q==3));
     struct mt7996_dev dev={0};
+    struct channel chan[3]={{2412},{5180},{6135}};
     struct mt76_phy m[3]={0};
     struct mt7996_phy phy[3]={0};
     struct mt7996_vif private={0};
@@ -150,6 +153,7 @@ int main(void)
         unsigned id=ids[i];
         dev.mt76.phys[i]=i?&m[i]:&dev.mphy;
         phy[i].mt76=dev.mt76.phys[i]; phy[i].dev=&dev;
+        phy[i].mt76->chandef.chan=&chan[i];
         phy[i].mt76->band_idx=i; phy[i].mt76->state=1;
         info[i]=(struct ieee80211_bss_conf){id,true,true,false};
         links[i].mt76.idx=14+i; links[i].mt76.band_idx=i; links[i].phy=&phy[i];
@@ -192,6 +196,14 @@ int main(void)
     links[1].mt76.idx=15; sample(p,0,1);
     vif.active&=~BIT(2); sample(p,201,0);
     vif.active|=BIT(2); sample(p,0,1);
+    chan[1].center_freq=5260;
+    sample(p,201,0); sample(p,0,0);
+    assert(!mt7996_mcu_set_tx(&dev,&vif,&info[1]));
+    p->mt76->chandef.width=1;
+    sample(p,201,0); sample(p,0,0);
+    assert(!mt7996_mcu_set_tx(&dev,&vif,&info[1]));
+    sample(p,250,1); check_packet(15,0);
+    sample(p,0,1); check_packet(15,31);
     info[1].enable_beacon=false;
     assert(!mt7996_mcu_set_tx(&dev,&vif,&info[1]) && !links[1].tx8_valid);
     sample(p,250,0);
