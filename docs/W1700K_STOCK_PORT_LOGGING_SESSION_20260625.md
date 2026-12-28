@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-28 - TX8 r5 software qualification
+
+[Replayed the checked RV32 image](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) with the Linux cold and reset functions against modeled transport. TXDONE setup now costs 98.2% fewer guest instructions. The final INODE command has the highest count. Linux logs the sequence and operation for slow replies. A partial setup returns `-EAGAIN` to an early reset without consuming a ticket. Kept the PCIe scan's pinned source intact by staging the word comparison only in the r5 build. Next measure the actual deadline and test live DELBA under load with device-origin MCU acknowledgments. No router was contacted.
+
 ## 2026-12-28 - W1700K network processor replay
 
 Reconciled all five topic branches into main, restored the W35 evidence chain, corrected TX version checks, and built [TX8](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) in an isolated workspace. Both Linux PPE setup phases succeeded. The RV32 workers reached native startup with admission open. Physical radio readiness, active DMA service and throughput remain unmeasured. No router was contacted.

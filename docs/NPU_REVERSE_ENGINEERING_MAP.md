@@ -1,6 +1,6 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
-**December 28 update.** The [TX8 development image](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) adds function 5 SET handling and one-time initial packet admission after INODE completion. It retains TX7's hook count and loader ABI. The addresses and payload hashes below describe the TX7 baseline. Use the TX8 manifest for its linked symbol addresses.
+**December 28 update.** [TX8 r5](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) adds per-session signature reset after first admission and reduces cold setup work. The [initial TX8 experiment](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) covers function 5 SET and first launch. The addresses and hashes below describe TX7. Use the matching TX8 manifest for its linked addresses.
 
 **Reconciled:** 2026-12-07  
 **Canonical Workspace:** `/home/captain/W1700KNPU` (`Ubuntu` WSL2 on `D:\WSL\Ubuntu`)  

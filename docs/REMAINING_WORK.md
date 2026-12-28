@@ -1,8 +1,15 @@
 # Remaining W1700K Work
 
-## December 28, 2026 · TX8 development status
+## December 28, 2026 · TX8 r5 development status
 
-The [TX8 replay](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) now reaches the first native run state and accepts the board's hardware NAT setup and shutdown commands. The TX7 default remains intact. Before promotion, qualify the 500 ms mailbox deadline, live reorder-session changes, complete image and hardware gates below. W35's restored digest reconciles its four evidence files. The 908–910 Wi-Fi patches are staged separately. The following December 7 reconstruction plan is historical where superseded by later checkpoints.
+The [TX8 r5 replay](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) covers first start, per-command RV32 instruction counts, the 500 ms host timeout model and one live RRO reset per retained session ID. TX7 stays selected. Before promotion, complete the following work.
+
+1. Build and verify the complete r5 FIT, modules, firmware pair and rollback path. Keep the r5 Linux patch and firmware together.
+2. On an authorized W1700K test, time cold setup through the final INODE reply. Check Linux poll warnings at 400 ms, correlate sequence and operation with firmware progress, and measure the margin to 500 ms under load.
+3. Exercise real DELBA and MCU completions under traffic, including delayed and failed replies. Check unrelated sessions and queue progress. Keep BA ID reuse and warm restart disabled pending physical retirement evidence.
+4. Verify radio startup, host IRQ delivery, DMA progress, PPE installation, teardown and bidirectional performance with real clients.
+
+W35's restored digest reconciles its four evidence files. The 908–910 Wi-Fi patches are staged separately. The following December 7 reconstruction plan is historical where superseded by later checkpoints.
 
 **Reconciled:** 2026-12-07  
 **Shipping Lock:** `r38728-merged-3e2654d3e6-tx7` (`fcc181b2`, Linux `6.18.64`, `mt76` `r7`, checked TX7 pair `3b28d3f2…`/`0d34c8c8…`)  

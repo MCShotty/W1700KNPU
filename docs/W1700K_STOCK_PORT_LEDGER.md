@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-28 - TX8 r5 mailbox and RRO replay
+
+- [Tested source `44c613e` and results](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) retain the Linux 500 ms poll budget, add sequence-aware diagnostics and reduce TXDONE from 4,683,684,274 to 83,305,184 guest instructions. The replay counts 3,415 requests without the prior host RAM scan shortcut.
+- Tracked the 38 accepted cold replies in the host RRO lease. All 38 early resets deferred. All 1,025 active session IDs completed one reset and both modeled MCU phases with 3,075 matching host and firmware journal checks. CLOSE entered epoch 2 with no drain credit.
+- Verified the candidate overlay, staged pair, ARM64 provider object, 25 image groups, 60 loader cases and eight rejected mutants. General discovery ran 716 tests with four retained-object skips. TX7 payloads match their original hashes. Physical timing, BA reuse, a complete FIT and real-client tests remain open.
+
 ## 2026-12-28 - TX8 first start, evidence repair and branch reconciliation
 
 - Fast-forwarded the four outstanding commits through `e036292`. The recovered W35 PAIR digest matches all four linked records. Patches 908–910 applied without fuzz after the locked mt76 series in a scratch tree. They remain experimental. All five branch tips were ancestors of published main before deletion.

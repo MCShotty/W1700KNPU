@@ -1,5 +1,9 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-28 - TX8 r5 mailbox timing and live recovery
+
+Use [r5](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) for the current offline candidate. Run `python3 tests/npu/tx8/replay.py` on committed source. Export with `python3 tools/tx8_candidate.py --destination .build/tx8-r5` to a fresh directory. Package `20261124_p4-r5` pairs CODE `267ec68e…` and DATA `55a73940…` with provider `a1edd678…`. The 87,432,446-instruction peak was the second INODE command. One reset per live ID succeeded across all 1,025 IDs with modeled MCU replies. Confirm timing and device behavior on hardware before promotion. TX7 lock `fcc181b2` is unchanged.
+
 ## 2026-12-28 - TX8 offline activation and hardware NAT
 
 [TX8](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) runs through the 339-exchange model, admission opening, all eight worker acknowledgments, native start, epoch 2 CLOSE and isolated traffic controls. Reproduce with `python3 tests/npu/tx8/replay.py`. Export the isolated development tree with `python3 tools/tx8_candidate.py`. Its pair begins `febf10f1` / `7b42e8d1`, package revision r4. Default TX7 lock `fcc181b2` stays unchanged. Next work covers real mailbox timing, active-session behavior, image qualification, IRQ and DMA lifecycle, and physical clients.

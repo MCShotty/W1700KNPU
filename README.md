@@ -2,19 +2,19 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
-## TX8 development candidate · December 28, 2026
+## TX8 r5 development candidate · December 28, 2026
 
-**Use TX8 to test the hardware NAT and Wi-Fi startup fixes.** The default build remains pinned to TX7. TX8 returned Linux success for PPE initialization and shutdown, completed 339 modeled setup exchanges, and brought all eight NPU cores through startup in RV32 emulation. A complete candidate FIT and physical performance measurements are still outstanding.
+The **opt-in TX8 r5** firmware and Linux driver completed 339 setup exchanges, started all eight workers and recovered one live reorder session for each of 1,025 IDs in emulation. TXDONE setup used 98.2% fewer guest instructions than r4. The driver retains its 500 ms mailbox deadline. Physical timing, radio behavior and client throughput still need a W1700K test. The default build stays on TX7.
 
 ```sh
-# Rebuild twice, run the loader and repeat the offline activation and packet tests
+# Rebuild twice and run the checked loader, mailbox, recovery and traffic tests
 python3 tests/npu/tx8/replay.py
 
-# Export the isolated TX8 source tree for OpenWrt preparation
-python3 tools/tx8_candidate.py
+# Export a matched driver, firmware recipe and lock to a fresh directory
+python3 tools/tx8_candidate.py --destination .build/tx8-r5
 ```
 
-See the [TX8 results, prerequisites and remaining hardware checks](research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) and [candidate pins](firmware/tx8.json). The branch reconciliation restored the W35 evidence digest. The [908–910 eMLSR patch series](firmware/r38877-mlo-npu/mt76-patches) stays experimental and outside the selected driver build. Earlier Daybreak21-R1 hardware results used WLAN NPU support compiled out.
+See the [r5 results and hardware checks](research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md), [first-start experiments](research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) and [candidate pins](firmware/tx8.json). The branch reconciliation restored the W35 evidence digest. The [908–910 eMLSR patch series](firmware/r38877-mlo-npu/mt76-patches) stays experimental and outside the selected driver build. Earlier Daybreak21-R1 hardware results used WLAN NPU support compiled out.
 
 ---
 
@@ -50,7 +50,7 @@ See the [TX8 results, prerequisites and remaining hardware checks](research/chec
 - `firmware/`: pinned [source-lock.json](firmware/source-lock.json), cumulative [openwrt.patch](firmware/patches/openwrt.patch) & [luci.patch](firmware/patches/luci.patch), tracked OpenWrt overlays (8 Airoha kernel patches, 8 `mt76` patches, W1700K DTS, MLO/LuCI packages), RV32/provider C & assembly under `firmware/npu/`, and `build.config`.
 - `tests/`: Automated host, sanitizer, ELF/source-replay, Unicorn RV32/ARM64 emulation, and Wi-Fi/MLO tests.
 - `tools/`: build preparation, checked firmware assembly (`build_npu_pair.py`, `npu_image.py`), FIT verification (`verify_merged_image.py`, `inspect_w1700k_snapshot.py`, `seal_npu_image.py`), and multi-part artifact restoration (`restore_artifact.py`).
-- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-first-start`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
+- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-live-rro`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
 - `releases/`: immutable `Daybreak21-R1` and `V6.87-rollback` release bundles with checksums and verification receipts.
 - `.build/`, `.local/` *(gitignored)*: active local OpenWrt tree (`.build/merged-openwrt`), shared download cache (`.build/openwrt/dl`), reconciled RE/REA runtime (`.local/npu-build-scratch/native-c2/host-tools/`), signing-key archive (`.local/signing-key-archive/`), historical `.itb` archives (`.local/npu-qualified-images/`), and downloaded official snapshots (`.local/openwrt-snapshots/latest`).
 
