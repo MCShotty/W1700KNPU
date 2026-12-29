@@ -45,7 +45,7 @@ def link(kernel, work):
     with obj.open("rb") as f:
         elf = ELFFile(f)
         assert elf["e_machine"] == "EM_AARCH64" and elf.has_dwarf_info()
-        assert b"w1700k_ppe=qdma-v4\0" in elf.get_section_by_name(".modinfo").data()
+        assert b"w1700k_ppe=qdma-v5\0" in elf.get_section_by_name(".modinfo").data()
         imports = sorted(
             {
                 s.name
@@ -84,7 +84,7 @@ def layouts(elf):
             ):
                 continue
             name = die.attributes["DW_AT_name"].value.decode()
-            if not name.startswith(("airoha_", "tx8_")):
+            if not name.startswith(("airoha_", "tx8_", "bucket_table", "flow_cls_offload", "flow_stats", "sk_buff", "net_device_path", "rhashtable")):
                 continue
             fields[name] = {
                 f.attributes["DW_AT_name"].value.decode(): f.attributes[

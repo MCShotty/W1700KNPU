@@ -34,6 +34,24 @@ if [ -r "$root/ppe/bind" ]; then
         $2 == "BND" && length($1)==5 && $1 ~ /^[[:xdigit:]]+$/ {
             total++
             info=""
+            if (NF>=10 && $(NF-6) ~ /^path=(wired-to-wifi|wifi-to-wifi)$/ &&
+                $(NF-5) ~ /^kind=(routed|bridge)$/ && $(NF-4) ~ /^slot=[0-9]+$/ &&
+                substr($(NF-4),6)+0 < 128 && $(NF-3) ~ /^lease=[1-9][0-9]*$/) {
+                slot=substr($(NF-4),6)+0
+                if (slot in seen) next
+                info=" " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
+                if ($NF=="source=npu-cdm4" && $(NF-2) ~ /^packets=[1-9][0-9]*$/ &&
+                    $(NF-1) ~ /^bytes=[1-9][0-9]*$/) {
+                    seen[slot]=1
+                    if ($(NF-6)=="path=wifi-to-wifi") w2w++
+                    else down++
+                    print "ppe_slot=" $1 info, $(NF-2), $(NF-1), $NF
+                } else if ($NF=="source=unavailable" && $(NF-2)=="packets=n/a" && $(NF-1)=="bytes=n/a") {
+                    seen[slot]=1
+                    print "ppe_slot=" $1 info, $NF
+                }
+                next
+            }
             if (NF>=10 && $(NF-6) ~ /^path=(wired|wifi-in|wifi-out)$/ &&
                 $(NF-5) ~ /^bank=(lan|wan|pending)$/ && $(NF-4) ~ /^family=[01]$/ &&
                 $(NF-3) ~ /^id=[0-9]+$/)
@@ -68,7 +86,8 @@ if [ -r "$root/ppe/bind" ]; then
                 print "ppe_slot=" $1 info, $NF
         }
         END {
-            printf "ppe_bound=%d qdma_measured=%d unavailable=%d", total, measured, total-measured-probes-g2
+            printf "ppe_bound=%d qdma_measured=%d unavailable=%d", total, measured, total-measured-probes-g2-down-w2w
+            if (down || w2w) printf " wired_to_wifi=%d wifi_to_wifi=%d", down, w2w
             if (direct) printf " g2_direct=%d", direct
             if (probes) printf " qdma_probes=%d", probes
             if (g2) printf " g2_probes=%d", g2
@@ -78,7 +97,14 @@ if [ -r "$root/ppe/bind" ]; then
     found=1
 fi
 if [ -r "$root/ppe/accounting" ]; then
-    awk '/^qdma=off$/ || /^lan=[01] wan=[01] active=[0-9]+ retired=[0-9]+ full=[0-9]+ errors=[0-9]+ invalid=[0-9]+$/ {
+    awk '
+    /^cdm4=(off|abi|init|stale|active|readback|read|stopped|exhausted|ownership) mode=[012] capacity=128 active=[0-9]+ wifi=[0-9]+ bridge=[0-9]+ full=[0-9]+ errors=[0-9]+ rejects=[0-9]+ retry=[0-9]+$/ {
+        print "ppe", $0
+    }
+    /^cdm4_seen=[0-9]+ invalid=[0-9]+ unmatched=[0-9]+ changed=[0-9]+ failed=[0-9]+$/ {
+        print "ppe", $0
+    }
+    /^qdma=off$/ || /^lan=[01] wan=[01] active=[0-9]+ retired=[0-9]+ full=[0-9]+ errors=[0-9]+ invalid=[0-9]+$/ {
         print "ppe", $0
     }
     /^lan_slots=[0-9]+ wan_slots=[0-9]+ lan_capacity=[0-9]+ wan_capacity=[0-9]+ wifi=[01] wifi_in=[0-9]+ paired=[0-9]+ probe_limit=[0-9]+ probe_full=[0-9]+ ambiguous=[0-9]+ migrated=[01]$/ {

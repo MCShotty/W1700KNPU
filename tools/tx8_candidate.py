@@ -25,13 +25,17 @@ BACKPORTS = '514-w1700k-nstr-link-station.patch'
 HOSTAPD = '928-w1700k-mld-nstr.patch'
 FIREWALL = '002-w1700k-default-flow-offload.patch'
 RELEASES = 'r6-package-releases.patch'
+FLOWSENSE = 'r6-flowsense.patch'
+CDM4 = '9999-w1700k-zzzzz-cdm4-accounting.patch'
+CDM4_ABI = 'airoha_tx8_cdm4.h'
 PPE = '9999-w1700k-zzzz-qdma-accounting.patch'
 RADIO_PATCHES = ((RADIO, 'radio_patch_sha256'), (WMM, 'wmm_patch_sha256'),
                  (COUNTERS, 'counter_patch_sha256'), (MLO, 'mlo_patch_sha256'),
                  (LIFETIME, 'lifetime_patch_sha256'), (AIR_LINK, 'air_patch_sha256'))
 R6_PATCHES = RADIO_PATCHES + ((PPE, 'ppe_patch_sha256'), (FIREWALL, 'fw4_patch_sha256'),
                              (BACKPORTS, 'backports_patch_sha256'), (HOSTAPD, 'hostapd_patch_sha256'),
-                             (PEER_CAP, 'peer_cap_patch_sha256'), (HOST_CAP, 'host_cap_patch_sha256'))
+                             (PEER_CAP, 'peer_cap_patch_sha256'), (HOST_CAP, 'host_cap_patch_sha256'),
+                             (CDM4, 'cdm4_patch_sha256'), (CDM4_ABI, 'cdm4_abi_sha256'))
 
 
 def overlay_path(name):
@@ -41,7 +45,9 @@ def overlay_path(name):
         return 'package/kernel/mac80211/patches/subsys/' + name
     if name in (HOSTAPD, HOST_CAP):
         return 'package/network/services/hostapd/patches/' + name
-    if name == PPE:
+    if name == CDM4_ABI:
+        return 'target/linux/airoha/files-6.18/drivers/net/ethernet/airoha/' + name
+    if name in (PPE, CDM4):
         return 'target/linux/airoha/patches-6.18/' + name
     return 'package/kernel/mt76/patches/' + name
 
@@ -96,6 +102,9 @@ def select(root, revision='r5'):
         releases = (directory / 'tx8' / RELEASES).read_bytes()
         if sha256(releases).hexdigest() != spec['recipe_patch_sha256']:
             raise ValueError('TX8 package release patch differs from the candidate lock')
+        ui = (directory / 'tx8' / FLOWSENSE).read_bytes()
+        if sha256(ui).hexdigest() != spec['flowsense_patch_sha256']:
+            raise ValueError('TX8 FlowSense patch differs from the candidate lock')
         for name, data, digest in patches:
             relative = overlay_path(name)
             output = directory / 'overlay/openwrt' / relative
@@ -107,6 +116,10 @@ def select(root, revision='r5'):
         substitute(directory / 'patches/openwrt.patch', '+PKG_RELEASE:=7\n', '+PKG_RELEASE:=12\n')
         with (directory / 'patches/openwrt.patch').open('ab') as out:
             out.write(releases)
+            out.write(ui)
+        for path, digest in spec['flowsense_files'].items():
+            mode = '0o755' if '/libexec/rpcd/' in path else '0o644'
+            lock['openwrt']['changed_files'].append(dict(path=path, mode=mode, sha256=digest))
         for path, digest in spec['recipes'].items():
             lock['openwrt']['changed_files'].append(dict(path=path, mode='0o644', sha256=digest))
         lock['tx8_revision'] = revision

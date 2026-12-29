@@ -15,6 +15,8 @@ sys.path[:0] = [str(ROOT / "tests/npu"), str(ROOT / "tools"), str(HERE.parent)]
 import admission
 import factory
 import mld_factory
+import cdm4
+import flowsense
 import mlo as mlo_check
 import qdma
 import source
@@ -189,6 +191,7 @@ def main(args):
         result.update(
             factory=stock,
             progress_windows=lib.progress_windows(),
+            flowsense=flowsense.verify(folder, args.carrier_git, spec),
             mld_station_ids=mld_factory.verify(modules),
             mlo=mlo_check.verify(tree, folder, modules["mt_wifi"]),
             wmm_factory=admission.verify(modules["mt_wifi"], profiles),
@@ -203,6 +206,7 @@ def main(args):
 
             result["traffic"] = streams.run(lib, args.pair.resolve(), result["paths"], spec, 6)
             if args.compare_pair:
+                result["cdm4"] = cdm4.verify(args.pair.resolve(), args.compare_pair.resolve())
                 result["baseline"] = streams.run(
                     lib,
                     args.compare_pair.resolve(),

@@ -130,6 +130,42 @@ class SnapshotTests(unittest.TestCase):
                 ],
             )
 
+    def test_cdm4_routed_bridge_and_pending_are_distinct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            radio = Path(tmp) / "ieee80211/phy0/mt76"
+            radio.mkdir(parents=True)
+            (radio / "npu_state").write_text("tx8_air: third_tids=36 prepared=9 client=hidden\n")
+            status = "cdm4=active mode=1 capacity=128 active=3 wifi=2 bridge=1 full=1 errors=0 rejects=2 retry=1"
+            events = "cdm4_seen=14 invalid=0 unmatched=3 changed=1 failed=0"
+            (ppe / "accounting").write_text(status + "\n" + events + "\ncdm4=hidden\n")
+            down = "path=wired-to-wifi kind=routed slot=127 lease=8"
+            relay = "path=wifi-to-wifi kind=bridge slot=0 lease=90"
+            pending = "path=wifi-to-wifi kind=routed slot=7 lease=12"
+            credit = "packets=42 bytes=18446744073709551614 source=npu-cdm4"
+            (ppe / "bind").write_text(
+                f"00001 BND IPv4 5T orig=hidden {down} {credit}\n"
+                f"00002 BND IPv6 5T eth=hidden {relay} {credit}\n"
+                f"00003 BND IPv4 5T eth=hidden {pending} packets=n/a bytes=n/a source=unavailable\n"
+                f"00004 BND IPv4 5T {down.replace('127', '128')} {credit}\n"
+                f"00005 BND IPv4 5T {down} packets=0 bytes=12 source=npu-cdm4\n"
+                f"00006 BND IPv4 5T {relay} packets=22 bytes=90 source=qdma-probe\n"
+                f"00007 BND IPv4 5T {relay.replace('90', '91')} {credit}\n"
+            )
+            self.assertEqual(
+                subprocess.check_output(["sh", SNAPSHOT, tmp], text=True).splitlines(),
+                [
+                    "tx8_air: third_tids=36 prepared=9",
+                    "ppe " + status,
+                    "ppe " + events,
+                    "ppe_slot=00001 " + down + " " + credit,
+                    "ppe_slot=00002 " + relay + " " + credit,
+                    "ppe_slot=00003 " + pending + " source=unavailable",
+                    "ppe_bound=7 qdma_measured=0 unavailable=5 wired_to_wifi=1 wifi_to_wifi=1",
+                ],
+            )
+
     def test_absent_debugfs(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = subprocess.run(["sh", SNAPSHOT, tmp], capture_output=True)

@@ -615,6 +615,14 @@ def exercise_gate(live, result):
         pc = c.reg_read(rv.UC_RISCV_REG_PC)
         assert pc in targets, (i, hex(pc))
         continued.append(hex(pc))
+        if i == 2 and result["revision"] == "r6":
+            from triband.cdm4 import started_worker
+
+            # Exercise the ordinary handoff using the real initialized rings.
+            # Keep the modeled FE input out of the live reset/drain tests.
+            shadow = isolate(c)
+            shadow.context_restore(c.context_save())
+            result["cdm4_startup"] = started_worker(shadow)
     result["worker_continuations"] = continued
     live.hart = 0
     refuse_invalid_resets(live, result)

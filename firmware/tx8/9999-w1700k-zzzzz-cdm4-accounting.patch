@@ -1,0 +1,667 @@
+Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting CDM4 traffic
+
+--- a/drivers/net/ethernet/airoha/airoha_eth.h
++++ b/drivers/net/ethernet/airoha/airoha_eth.h
+@@ -539,7 +539,7 @@
+ 
+ 	struct airoha_foe_stats64 stats;
+ 	u64 tx8_binding;
+-	u32 tx8_generation;
++	u32 tx8_generation, tx8_dl_cookie;
+ 	u8 tx8_port, tx8_group, tx8_banks;
+ 	enum airoha_flow_entry_type type;
+ 	u32 ingress_dev_idx;
+@@ -663,6 +663,7 @@
+ 	u16 *foe_check_time;
+ 
+ 	struct tx8_accounting *tx8;
++	struct tx8_downlink *downlink;
+ 	struct airoha_foe_stats *foe_stats;
+ 	dma_addr_t foe_stats_dma;
+ 
+@@ -798,7 +799,8 @@
+ struct airoha_tx8_report {
+ 	const char *path, *bank, *observed;
+ 	u8 family, id, check;
+-	bool valid, probe;
++	bool valid, probe, cdm4, bridge;
++	u32 cookie;
+ };
+ 
+ void airoha_tx8_migrate(struct airoha_ppe *ppe);
+--- a/drivers/net/ethernet/airoha/airoha_ppe.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+@@ -12,6 +12,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/rhashtable.h>
++#include <linux/regmap.h>
+ #include <net/dst_metadata.h>
+ #include <net/ipv6.h>
+ #include <net/pkt_cls.h>
+@@ -19,6 +20,7 @@
+ 
+ #include "airoha_regs.h"
+ #include "airoha_eth.h"
++#include "airoha_tx8_cdm4.h"
+ 
+ /* Serialize airoha_gdm_dev flags, QDMA pointer and PPE CPU port
+  * configuration.
+@@ -66,7 +68,7 @@
+ static unsigned int tx8_g2_direct;
+ module_param(tx8_g2_direct, uint, 0444);
+ MODULE_PARM_DESC(tx8_g2_direct, "Check direct G2 accounting on wired outputs (1 LAN, 2 WAN, 3 both)");
+-MODULE_INFO(w1700k_ppe, "qdma-v4");
++MODULE_INFO(w1700k_ppe, "qdma-v5");
+ 
+ struct tx8_counter {
+ 	struct airoha_foe_stats64 base, last;
+@@ -1872,6 +1874,422 @@
+ 	return err;
+ }
+ 
++/* CDM4 bypasses the wired egress selector. Observe the point where
++ * hart 2 successfully hands a PPE frame to a radio, without changing
++ * any steering, QoS or accounting bits in the entry.
++ *
++ * All host operations, including stop, are under ppe_lock. The NPU
++ * provider keeps its uncached MMIO mapping until after tx8_dl_stop().
++ */
++static unsigned int tx8_cdm4_accounting = 1;
++module_param(tx8_cdm4_accounting, uint, 0444);
++MODULE_PARM_DESC(tx8_cdm4_accounting,
++		 "W1700K Wi-Fi egress: 0 off, 1 handoff counters, 2 also credit TC after board validation");
++
++struct tx8_dl_owner {
++	u32 cookie, hash, route;
++	bool wifi, bridge, retired;
++	struct airoha_foe_stats64 last, consumed;
++	u32 flags;
++	u8 identity[PPE_ENTRY_SIZE - sizeof(u32)];
++};
++
++struct tx8_downlink {
++	struct regmap *map;
++	struct tx8_dl_owner slot[TX8_DL_SLOTS];
++	u32 serial, active, wifi, bridges, full, faults, rejected, unstable;
++	const char *state;
++};
++
++#define DL_REG(member) (TX8_DL_CONTROL + offsetof(struct tx8_dl_header, member))
++#define DL_SLOT(i, member) (TX8_DL_BASE + (i) * sizeof(struct tx8_dl_slot) + \
++			    offsetof(struct tx8_dl_slot, member))
++
++static bool tx8_dl_match(struct regmap *map, u32 address, u32 expected)
++{
++	u32 value;
++
++	return !regmap_read(map, address, &value) && value == expected;
++}
++
++static bool tx8_dl_write(struct regmap *map, u32 address, u32 value)
++{
++	return !regmap_write(map, address, value) && tx8_dl_match(map, address, value);
++}
++
++static void tx8_dl_stop(struct tx8_downlink *dl, const char *reason)
++{
++	lockdep_assert_held(&ppe_lock);
++	if (!dl || !dl->map)
++		return;
++
++	if (tx8_dl_match(dl->map, DL_REG(magic), TX8_DL_MAGIC) &&
++	    tx8_dl_match(dl->map, DL_REG(enabled), TX8_DL_ON))
++		tx8_dl_write(dl->map, DL_REG(enabled), 0);
++	dl->map = NULL;
++	dl->state = reason;
++}
++
++static void tx8_dl_start(struct airoha_ppe *ppe, struct airoha_npu *npu)
++{
++	struct tx8_downlink *dl = ppe->downlink;
++	struct regmap *map = npu->regmap;
++	unsigned int i;
++
++	if (!dl)
++		return;
++
++	spin_lock_bh(&ppe_lock);
++	/* Never clear or adopt a previous lease. The checked loader copies
++	 * the zero table and matching capability before the first start.
++	 */
++	if (dl->map || dl->serial)
++		goto out;
++	dl->state = "abi";
++	if (!map || !tx8_dl_match(map, DL_REG(magic), TX8_DL_MAGIC) ||
++	    !tx8_dl_match(map, DL_REG(version), TX8_DL_VERSION) ||
++	    !tx8_dl_match(map, DL_REG(base), TX8_DL_BASE) ||
++	    !tx8_dl_match(map, DL_REG(slots), TX8_DL_SLOTS) ||
++	    !tx8_dl_match(map, DL_REG(enabled), 0))
++		goto out;
++
++	/* Loading the Ethernet module twice must never adopt the
++	 * previous instance's owner, including one whose last sample
++	 * has the same cookie as the first allocation on a fresh boot.
++	 */
++	for (i = 0; i < TX8_DL_SLOTS; i++)
++		if (!tx8_dl_match(map, DL_SLOT(i, owner), 0) ||
++		    !tx8_dl_match(map, DL_SLOT(i, seq), 0) ||
++		    !tx8_dl_match(map, DL_SLOT(i, stamp), 0)) {
++			dl->state = "stale";
++			goto out;
++		}
++	if (!tx8_dl_write(map, DL_REG(enabled), TX8_DL_ON)) {
++		dl->state = "readback";
++		goto out;
++	}
++	dl->map = map;
++	dl->state = "active";
++out:
++	spin_unlock_bh(&ppe_lock);
++}
++
++/* The native TXP takes WCID from MSG0[24:14], the physical output group
++ * from MSG0[25] and BSS from MSG2[30:24]. Reject ambiguous or truncated
++ * routing before assigning a measurement slot.
++ */
++static bool tx8_dl_route(struct airoha_foe_entry *hwe, u32 *route)
++{
++	u32 type = FIELD_GET(AIROHA_FOE_IB1_BIND_PACKET_TYPE, hwe->ib1);
++	u32 wdma, data, ib2, wcid, bss;
++
++	switch (type) {
++	case PPE_PKT_TYPE_IPV4_HNAPT:
++	case PPE_PKT_TYPE_IPV4_ROUTE:
++	case PPE_PKT_TYPE_BRIDGE:
++		wdma = hwe->ipv4.l2.common.etype;
++		data = hwe->ipv4.data;
++		ib2 = hwe->ipv4.ib2;
++		break;
++	case PPE_PKT_TYPE_IPV6_ROUTE_3T:
++	case PPE_PKT_TYPE_IPV6_ROUTE_5T:
++		wdma = hwe->ipv6.l2.etype;
++		data = hwe->ipv6.data;
++		ib2 = hwe->ipv6.ib2;
++		break;
++	default:
++		return false;
++	}
++	wcid = FIELD_GET(AIROHA_FOE_MAC_WDMA_WCID, wdma);
++	bss = FIELD_GET(AIROHA_FOE_ACTDP, data);
++	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1) != AIROHA_FOE_STATE_BIND ||
++	    (ib2 & AIROHA_FOE_IB2_MULTICAST) ||
++	    FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, ib2) != FE_PSE_PORT_CDM4 ||
++	    FIELD_GET(AIROHA_FOE_IB2_NBQ, ib2) != FIELD_GET(AIROHA_FOE_MAC_WDMA_BAND, wdma) ||
++	    !wcid || wcid == 0x7ff || bss > 0x7f)
++		return false;
++
++	*route = (wdma & (AIROHA_FOE_MAC_WDMA_WCID | AIROHA_FOE_MAC_WDMA_BAND)) |
++		 (bss << 16);
++	return true;
++}
++
++static bool tx8_dl_same(const struct tx8_dl_owner *s, const struct airoha_foe_entry *hwe)
++{
++	return hwe && (hwe->ib1 & ~AIROHA_FOE_IB1_BIND_TIMESTAMP) == s->flags &&
++	       !memcmp(s->identity, hwe->data + sizeof(u32), sizeof(s->identity));
++}
++
++static struct tx8_dl_owner *tx8_dl_find(struct tx8_downlink *dl, u32 hash)
++{
++	u32 i, first = tx8_dl_bucket(hash);
++
++	for (i = first; i < first + TX8_DL_WAYS; i++) {
++		struct tx8_dl_owner *s = &dl->slot[i];
++
++		if (s->cookie && s->hash == hash)
++			return s;
++	}
++
++	return NULL;
++}
++
++static void tx8_dl_drop(struct tx8_downlink *dl, struct tx8_dl_owner *s)
++{
++	unsigned int i = s - dl->slot;
++
++	if (dl->map &&
++	    (!tx8_dl_match(dl->map, DL_SLOT(i, owner), s->cookie) ||
++	     !tx8_dl_write(dl->map, DL_SLOT(i, owner), 0))) {
++		dl->faults++;
++		tx8_dl_stop(dl, "ownership");
++	}
++	dl->active--;
++	dl->wifi -= s->wifi;
++	dl->bridges -= s->bridge;
++	s->cookie = 0;
++}
++
++/* Even when telemetry has failed, do not invalidate a new binding on
++ * behalf of an older flow or bridge subflow that reused the same hash.
++ */
++static bool tx8_dl_release(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
++			   bool removing)
++{
++	struct tx8_downlink *dl = ppe->downlink;
++	struct tx8_dl_owner *s;
++	u32 cookie = e->tx8_dl_cookie;
++	bool valid = true;
++
++	lockdep_assert_held(&ppe_lock);
++	if (!dl || e->hash == 0xffff)
++		return true;
++	e->tx8_dl_cookie = 0;
++	s = tx8_dl_find(dl, e->hash);
++	if (!s || s->cookie != cookie)
++		return !s && !cookie;
++	if (removing)
++		valid = tx8_dl_same(s, airoha_ppe_foe_get_entry_locked(ppe, e->hash));
++	tx8_dl_drop(dl, s);
++	return valid;
++}
++
++static void tx8_dl_attach(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
++			  struct airoha_foe_entry *bound, bool rx_wlan)
++{
++	struct tx8_downlink *dl = ppe->downlink;
++	struct airoha_foe_entry *live;
++	struct tx8_dl_owner *s;
++	u32 i, first, route, cookie;
++
++	lockdep_assert_held(&ppe_lock);
++	if (!dl || !dl->map || e->hash >= 32768)
++		return;
++	/* Successful replacement invalidates the old claim even if the
++	 * replacement is wired, multicast or opted into a QDMA probe.
++	 */
++	s = tx8_dl_find(dl, e->hash);
++	if (s)
++		tx8_dl_drop(dl, s);
++	if (!dl->map || e->tx8_group || !tx8_dl_route(bound, &route))
++		return;
++
++	live = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
++	if (!live || ((live->ib1 ^ bound->ib1) & ~AIROHA_FOE_IB1_BIND_TIMESTAMP) ||
++	    memcmp(live->data + sizeof(u32), bound->data + sizeof(u32),
++		   PPE_ENTRY_SIZE - sizeof(u32))) {
++		dl->rejected++;
++		return;
++	}
++	first = tx8_dl_bucket(e->hash);
++	for (i = first; i < first + TX8_DL_WAYS; i++)
++		if (!dl->slot[i].cookie && !dl->slot[i].retired)
++			break;
++	if (i == first + TX8_DL_WAYS) {
++		dl->full++;
++		return;
++	}
++	if (dl->serial == U32_MAX) {
++		tx8_dl_stop(dl, "exhausted");
++		return;
++	}
++	cookie = ++dl->serial;
++	s = &dl->slot[i];
++	if (!tx8_dl_match(dl->map, DL_REG(enabled), TX8_DL_ON) ||
++	    !tx8_dl_match(dl->map, DL_SLOT(i, owner), 0) ||
++	    !tx8_dl_write(dl->map, DL_SLOT(i, hash), e->hash) ||
++	    !tx8_dl_write(dl->map, DL_SLOT(i, route), route)) {
++		dl->faults++;
++		tx8_dl_stop(dl, "ownership");
++		return;
++	}
++	wmb();
++	if (!tx8_dl_write(dl->map, DL_SLOT(i, owner), cookie)) {
++		dl->faults++;
++		tx8_dl_stop(dl, "readback");
++		return;
++	}
++
++	*s = (struct tx8_dl_owner) {
++		.cookie = cookie,
++		.hash = e->hash,
++		.route = route,
++		.flags = bound->ib1 & ~AIROHA_FOE_IB1_BIND_TIMESTAMP,
++		.wifi = rx_wlan,
++		.bridge = e->type == FLOW_TYPE_L2_SUBFLOW,
++	};
++	memcpy(s->identity, bound->data + sizeof(u32), sizeof(s->identity));
++	e->tx8_dl_cookie = cookie;
++	dl->active++;
++	dl->wifi += s->wifi;
++	dl->bridges += s->bridge;
++}
++
++static bool tx8_dl_sample(struct airoha_ppe *ppe, u32 hash, struct airoha_foe_entry *hwe,
++			  struct airoha_flow_table_entry *owner,
++			  struct airoha_foe_stats64 *out, struct airoha_tx8_report *report)
++{
++	struct tx8_downlink *dl = ppe->downlink;
++	struct tx8_dl_owner *s;
++	struct regmap *map;
++	u32 i, tries;
++
++	lockdep_assert_held(&ppe_lock);
++	if (!dl || !dl->active || hash >= 32768 || !hwe ||
++	    FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1) != AIROHA_FOE_STATE_BIND)
++		return false;
++	s = tx8_dl_find(dl, hash);
++	if (!s || (owner && owner->tx8_dl_cookie != s->cookie) || !tx8_dl_same(s, hwe))
++		return false;
++	i = s - dl->slot;
++	if (report) {
++		report->path = s->wifi ? "wifi-to-wifi" : "wired-to-wifi";
++		report->cdm4 = true;
++		report->bridge = s->bridge;
++		report->id = i;
++		report->cookie = s->cookie;
++	}
++	map = dl->map;
++	if (!map || s->retired)
++		return false;
++	if (!tx8_dl_match(map, DL_REG(enabled), TX8_DL_ON) ||
++	    !tx8_dl_match(map, DL_SLOT(i, owner), s->cookie) ||
++	    !tx8_dl_match(map, DL_SLOT(i, hash), hash) ||
++	    !tx8_dl_match(map, DL_SLOT(i, route), s->route))
++		goto bad;
++
++	for (tries = 0; tries < 3; tries++) {
++		u32 seq, end, stamp, pl, ph, bl, bh, info;
++		struct airoha_foe_stats64 now;
++
++		if (regmap_read(map, DL_SLOT(i, seq), &seq))
++			goto bad;
++		if (seq & 1)
++			continue;
++		rmb();
++		if (regmap_read(map, DL_SLOT(i, stamp), &stamp) ||
++		    regmap_read(map, DL_SLOT(i, packets_lo), &pl) ||
++		    regmap_read(map, DL_SLOT(i, packets_hi), &ph) ||
++		    regmap_read(map, DL_SLOT(i, bytes_lo), &bl) ||
++		    regmap_read(map, DL_SLOT(i, bytes_hi), &bh) ||
++		    regmap_read(map, DL_SLOT(i, last_info), &info))
++			goto bad;
++		rmb();
++		if (regmap_read(map, DL_SLOT(i, seq), &end))
++			goto bad;
++		if (seq != end)
++			continue;
++		if (stamp != s->cookie)
++			return false;
++		now.packets = ((u64)ph << 32) | pl;
++		now.bytes = ((u64)bh << 32) | bl;
++		if (!info || (info & 0xffff) != hash || !now.packets || !now.bytes ||
++		    tx8_backwards(&now, &s->last))
++			goto bad;
++		s->last = now;
++		*out = now;
++		return true;
++	}
++	dl->unstable++;
++	return false;
++
++bad:
++	s->retired = true;
++	dl->faults++;
++	return false;
++}
++
++/* Debugfs never consumes a TC delta. TC mode is a board-test choice,
++ * not automatic qualification from observing a nonzero counter.
++ */
++static void tx8_dl_delta(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
++			 struct flow_cls_offload *f)
++{
++	struct airoha_foe_stats64 now;
++	struct airoha_foe_entry *live;
++	struct tx8_dl_owner *s;
++
++	if (!e->tx8_dl_cookie || e->hash == 0xffff)
++		return;
++	live = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
++	if (!tx8_dl_sample(ppe, e->hash, live, e, &now, NULL))
++		return;
++	s = tx8_dl_find(ppe->downlink, e->hash);
++	f->stats.pkts += now.packets - s->consumed.packets;
++	f->stats.bytes += now.bytes - s->consumed.bytes;
++	s->consumed = now;
++}
++
++static void tx8_dl_flow_delta(struct airoha_ppe *ppe, struct airoha_flow_table_entry *e,
++			      struct flow_cls_offload *f)
++{
++	struct airoha_flow_table_entry *iter;
++
++	lockdep_assert_held(&ppe_lock);
++	if (tx8_cdm4_accounting != 2)
++		return;
++	if (e->type == FLOW_TYPE_L2) {
++		hlist_for_each_entry(iter, &e->l2_flows, l2_subflow_node)
++			tx8_dl_delta(ppe, iter, f);
++	} else {
++		tx8_dl_delta(ppe, e, f);
++	}
++}
++
++static void tx8_dl_status(struct airoha_ppe *ppe, struct seq_file *m)
++{
++	struct tx8_downlink *dl = ppe->downlink;
++	const char *state = "off";
++	u32 v[5] = {}, active = 0, wifi = 0, bridge = 0, full = 0;
++	u32 errors = 0, rejects = 0, retry = 0;
++	int i;
++
++	if (dl) {
++		spin_lock_bh(&ppe_lock);
++		state = dl->state ?: "init";
++		active = dl->active;
++		wifi = dl->wifi;
++		bridge = dl->bridges;
++		full = dl->full;
++		errors = dl->faults;
++		rejects = dl->rejected;
++		retry = dl->unstable;
++		if (dl->map) {
++			for (i = 0; i < ARRAY_SIZE(v); i++)
++				if (regmap_read(dl->map, DL_REG(seen) + i * 4, &v[i])) {
++					state = "read";
++					break;
++				}
++		}
++		spin_unlock_bh(&ppe_lock);
++	}
++	seq_printf(m, "cdm4=%s mode=%u capacity=%u active=%u wifi=%u bridge=%u full=%u errors=%u rejects=%u retry=%u\n",
++		   state, tx8_cdm4_accounting, TX8_DL_SLOTS, active, wifi,
++		   bridge, full, errors, rejects, retry);
++	seq_printf(m, "cdm4_seen=%u invalid=%u unmatched=%u changed=%u failed=%u\n",
++		   v[0], v[1], v[2], v[3], v[4]);
++}
++
+ /* A command ACK alone does not prove the PPE retained the seven-bit
+  * tag. Check the just-committed entry under the same lock. Keep the
+  * readback only for teardown when the tag alone was rewritten.
+@@ -1921,6 +2339,10 @@
+ 	lockdep_assert_held(&ppe_lock);
+ 
+ 	hlist_del_init(&e->list);
++	if (!tx8_dl_release(ppe, e, true)) {
++		tx8_release(ppe, e, true);
++		e->hash = 0xffff;
++	}
+ 	if (e->hash != 0xffff) {
+ 		int err;
+ 
+@@ -1997,7 +2419,7 @@
+ 	u32 mask = AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
+ 	struct airoha_foe_entry *hwe_p, hwe;
+ 	struct airoha_flow_table_entry *f;
+-	int type;
++	int type, err;
+ 
+ 	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, hash);
+ 	if (!hwe_p)
+@@ -2033,7 +2455,14 @@
+ 	}
+ 
+ 	hwe.bridge.data = e->data.bridge.data;
+-	airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
++	err = airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
++	if (err) {
++		hlist_del_init(&f->l2_subflow_node);
++		kfree(f);
++		return err;
++	}
++	memcpy(&f->data, &hwe, sizeof(hwe));
++	tx8_dl_attach(ppe, f, &hwe, rx_wlan);
+ 
+ 	return 0;
+ }
+@@ -2117,6 +2546,7 @@
+ 		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
+ 			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
+ 			if (state != AIROHA_FOE_STATE_BIND) {
++				tx8_dl_release(ppe, e, false);
+ 				e->hash = 0xffff;
+ 				airoha_ppe_foe_remove_flow(ppe, e);
+ 			}
+@@ -2126,9 +2556,10 @@
+ 		if (!airoha_ppe_foe_compare_entry(e, hwe))
+ 			continue;
+ 
+-		if (ppe->tx8) {
++		if (ppe->tx8 || ppe->downlink) {
+ 			struct airoha_foe_entry copy = e->data;
+ 
++			tx8_dl_release(ppe, e, false);
+ 			tx8_release(ppe, e, true);
+ 			tx8_claim(ppe, e, &copy, hash, rx_wlan);
+ 			if (airoha_ppe_foe_commit_entry(ppe, &copy, hash, rx_wlan)) {
+@@ -2139,6 +2570,7 @@
+ 			e->data.ib1 = copy.ib1;
+ 			e->hash = hash;
+ 			tx8_confirm_tag(ppe, e, &copy);
++			tx8_dl_attach(ppe, e, &copy, rx_wlan);
+ 			goto unlock;
+ 		}
+ 		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
+@@ -2250,7 +2682,9 @@
+ 
+ 		ib1 = READ_ONCE(hwe->ib1);
+ 		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
+-		if (state != AIROHA_FOE_STATE_BIND) {
++		if (state != AIROHA_FOE_STATE_BIND ||
++		    (iter->tx8_dl_cookie && !airoha_ppe_foe_compare_entry(iter, hwe))) {
++			tx8_dl_release(ppe, iter, false);
+ 			iter->hash = 0xffff;
+ 			airoha_ppe_foe_remove_flow(ppe, iter);
+ 			continue;
+@@ -2287,6 +2721,7 @@
+ 
+ 	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
+ 	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
++		tx8_dl_release(ppe, e, false);
+ 		tx8_release(ppe, e, true);
+ 		e->hash = 0xffff;
+ 		goto unlock;
+@@ -2588,10 +3023,12 @@
+ 	entry = airoha_ppe_foe_get_entry_locked(ppe, hash);
+ 	if (entry) {
+ 		*copy = *entry;
+-		report->valid = tx8_sample(ppe, hash, copy, NULL, stats, report);
++		report->valid = tx8_dl_sample(ppe, hash, copy, NULL, stats, report);
++		if (!report->cdm4)
++			report->valid = tx8_sample(ppe, hash, copy, NULL, stats, report);
+ 	}
+ 	spin_unlock_bh(&ppe_lock);
+-	if (entry && !ppe->tx8)
++	if (entry && !ppe->tx8 && !report->cdm4)
+ 		report->valid = airoha_ppe_foe_entry_get_stats(ppe, hash, stats);
+ 	return !!entry;
+ }
+@@ -2603,6 +3040,7 @@
+ 	u32 slots[2] = {}, capacity[2] = {}, probes[2] = {};
+ 	int bank, key;
+ 
++	tx8_dl_status(ppe, m);
+ 	if (!ac) {
+ 		seq_puts(m, "qdma=off\n");
+ 		return;
+@@ -2693,7 +3131,11 @@
+ 	struct airoha_foe_entry *hwe;
+ 
+ 	spin_lock_bh(&ppe_lock);
+-	if (!e->tx8_group || e->tx8_banks == TX8_Q_BOTH || e->hash == 0xffff ||
++	if (ppe->downlink && (e->tx8_dl_cookie || e->type == FLOW_TYPE_L2)) {
++		tx8_dl_flow_delta(ppe, e, f);
++		goto out;
++	}
++	if (!ppe->tx8 || !e->tx8_group || e->tx8_banks == TX8_Q_BOTH || e->hash == 0xffff ||
+ 	    ((e->tx8_group & TX8_G2_KEY) &&
+ 	     !tx8_g2_ready(ppe->tx8, e->tx8_banks == BIT(1))))
+ 		goto out;
+@@ -2722,7 +3164,7 @@
+ 	idle = airoha_ppe_entry_idle_time(eth->ppe, e);
+ 	f->stats.lastused = jiffies - idle * HZ;
+ 
+-	if (eth->ppe->tx8) {
++	if (eth->ppe->tx8 || eth->ppe->downlink) {
+ 		tx8_flow_delta(eth->ppe, e, f);
+ 	} else if (e->hash != 0xffff) {
+ 		struct airoha_foe_stats64 stats = {};
+@@ -2854,6 +3296,7 @@
+ 		goto error_npu_put;
+ 	airoha_ppe_hw_init(ppe);
+ 	tx8_start(ppe);
++	tx8_dl_start(ppe, npu);
+ 	airoha_ppe_foe_flow_stats_reset(ppe, npu);
+ 
+ 	rcu_assign_pointer(eth->npu, npu);
+@@ -3009,6 +3452,13 @@
+ 	ppe->dev.priv = ppe;
+ 	ppe->eth = eth;
+ 	eth->ppe = ppe;
++	if (tx8_cdm4_accounting && tx8_cdm4_accounting <= 2 &&
++	    eth->ppe_dma && airoha_is_7581(eth) &&
++	    !IS_ENABLED(CONFIG_NET_AIROHA_FLOW_STATS)) {
++		ppe->downlink = devm_kzalloc(eth->dev, sizeof(*ppe->downlink), GFP_KERNEL);
++		if (!ppe->downlink)
++			dev_warn(eth->dev, "CDM4 accounting unavailable\n");
++	}
+ 	if (tx8_ppe_counters && eth->ppe_dma && airoha_is_7581(eth) &&
+ 	    !IS_ENABLED(CONFIG_NET_AIROHA_FLOW_STATS)) {
+ 		int bank;
+@@ -3088,6 +3538,9 @@
+ 	mutex_lock(&flow_offload_mutex);
+ 
+ 	clear_bit(DEV_STATE_REGISTERED, &eth->state);
++	spin_lock_bh(&ppe_lock);
++	tx8_dl_stop(eth->ppe->downlink, "stopped");
++	spin_unlock_bh(&ppe_lock);
+ 	tx8_stop(eth->ppe);
+ 	npu = rcu_replace_pointer(eth->npu, NULL,
+ 				  lockdep_is_held(&flow_offload_mutex));
+--- a/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
+@@ -153,7 +153,11 @@
+ 			   l2->vlan1, l2->vlan2, hwe->ib1, ib2);
+ 		if (report.check)
+ 			seq_printf(m, " g2_check=%u", report.check);
+-		if (report.path)
++		if (report.cdm4)
++			seq_printf(m, " path=%s kind=%s slot=%u lease=%u",
++				   report.path, report.bridge ? "bridge" : "routed",
++				   report.id, report.cookie);
++		else if (report.path)
+ 			seq_printf(m, " path=%s bank=%s family=%u id=%u",
+ 				   report.path, report.bank, report.family, report.id);
+ 		if (report.observed)
+@@ -161,7 +165,9 @@
+ 		if (report.valid) {
+ 			const char *source = ppe->tx8 ? "qdma" : "npu";
+ 
+-			if (report.family == 2)
++			if (report.cdm4)
++				source = "npu-cdm4";
++			else if (report.family == 2)
+ 				source = report.probe ? "qdma-g2-probe" : "qdma-g2";
+ 			else if (report.probe)
+ 				source = "qdma-probe";

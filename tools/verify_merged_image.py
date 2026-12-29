@@ -258,7 +258,7 @@ def image_versions(root, build, lock):
     if revision.endswith('-tx8-r6') or 'tx8_revision' in lock:
         import tx8_candidate
         spec = tx8_candidate.read_spec(root, 'r6')
-        for recipe_path, digest in spec['recipes'].items():
+        for recipe_path, digest in (spec['recipes'] | spec['flowsense_files']).items():
             if files.get(recipe_path) != digest or sha(build / recipe_path) != digest:
                 raise ValueError(f'TX8 r6 package recipe mismatch: {recipe_path}')
         for name, key in tx8_candidate.R6_PATCHES:
@@ -333,7 +333,7 @@ def verify_r6_defaults(root):
 def verify_radio_revision(name, info, revision):
     if name == 'airoha-eth.ko':
         tags = [v for v in info if v.startswith('w1700k_ppe=')]
-        if tags != (['w1700k_ppe=qdma-v4'] if revision.endswith('-tx8-r6') else []):
+        if tags != (['w1700k_ppe=qdma-v5'] if revision.endswith('-tx8-r6') else []):
             raise ValueError('Ethernet driver does not match the selected PPE revision')
         return
     if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):

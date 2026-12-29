@@ -161,6 +161,8 @@ def memory_layout(parts, *, original_code_bytes=None, negative_controls=True):
         ('startup', native.STARTUP, native.STARTUP + 64),
         ('bootstrap', native.BOOT, native.BOOT + 80), ('plan', native.PLAN, native.PLAN + 48),
         ('session', boot.SESSION, boot.SESSION + 20), ('loader-identity', boot.LOADER, boot.LOADER + 8))]
+    if 'cdm4' in parts:
+        occupied.append(dict(component='cdm4-sram', start=SRAM + 0x4800, end=SRAM + 0x5c28))
     for i, a in enumerate(occupied):
         for b in occupied[i + 1:]:
             assert a['end'] <= b['start'] or b['end'] <= a['start'], ('composition-overlap', a, b)

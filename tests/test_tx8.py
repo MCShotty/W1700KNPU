@@ -23,7 +23,7 @@ class CandidateTests(unittest.TestCase):
         for name in ('tx8.json', 'tx8-r6.json', *('tx8/' + name for name, _ in tx8_candidate.R6_PATCHES),
                      'source-lock.json', 'overlay/openwrt/version',
                      'patches/openwrt.patch', 'build.config', 'tx8/' + tx8_candidate.PROVIDER,
-                     'tx8/' + tx8_candidate.RELEASES):
+                     'tx8/' + tx8_candidate.RELEASES, 'tx8/' + tx8_candidate.FLOWSENSE):
             target = root / 'firmware' / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / 'firmware' / name, target)
@@ -83,6 +83,10 @@ class CandidateTests(unittest.TestCase):
         root = self.copy_inputs()
         (root / 'firmware/tx8' / tx8_candidate.RELEASES).write_text('wrong')
         with self.assertRaisesRegex(ValueError, 'package release'):
+            tx8_candidate.select(root, 'r6')
+        root = self.copy_inputs()
+        (root / 'firmware/tx8' / tx8_candidate.FLOWSENSE).write_text('wrong')
+        with self.assertRaisesRegex(ValueError, 'FlowSense'):
             tx8_candidate.select(root, 'r6')
         for name in ('mac80211.ko', 'cfg80211.ko'):
             for tag in ([], ['w1700k_mlo=v1'], ['w1700k_mlo=v2'] * 2):
@@ -151,8 +155,8 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        current = ['w1700k_ppe=qdma-v4']
-        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3)]
+        current = ['w1700k_ppe=qdma-v5']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4)]
         verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
         for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):
