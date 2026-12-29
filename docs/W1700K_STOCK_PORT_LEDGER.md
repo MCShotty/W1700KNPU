@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-29 - 512 Wi-Fi counters and firmware station-role continuity
+
+- Merged PR #5 as `2561a6f`. Built the [next offline r6 candidate](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md). Expanded local CDM4 accounting, preserved full counter widths and enabled controlled coverage comparisons through `tx8_cdm4_limit`.
+- Traced stock station replacement and reproduced a bitmap-only skip after primary rejoin. Synchronized host choices with the acknowledged firmware pair. Revoked trial confirmation on power-save entry.
+- [Checked](../research/checkpoints/2026-12-29-tx8-scale/CHECKS.json) all 512 balanced leases, 110 release timings, 384 binding cases and 224 radio handoffs. The two [TX7 rebuilds](../research/checkpoints/2026-12-29-tx8-scale/TX7_REPEAT.json) matched shipping. No router contact.
+
 ## 2026-12-29 - MCU station lifetime, guarded STR and CDM4
 
 - [Traced the unsafe ID](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) through the stock station builder and both transmit descriptors. Preserved the acknowledged pair through link changes and added opt-in third-band requests with per-path MPDU confirmation. Corrected duplicate remapping and rejected invalid progress reads on both queues.

@@ -1,0 +1,995 @@
+{
+  "date": "2026-12-29",
+  "code_commit": "23419cf3c74c9a22a075d0d09f87ef5610dffc61",
+  "production_selected": false,
+  "physical": false,
+  "full_fit_built": false,
+  "radio_mcu_executed": false,
+  "simultaneous_rf_verified": false,
+  "cdm4_msg1_on_silicon_verified": false,
+  "hardware_timing_verified": false,
+  "shipping_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "tx7_repeat": "a81b097d71f2c5e0f9dc9782253218434afd8651b5b9d5b065ec4b26306b361d",
+  "selection": "8ba7d3366b4a6efd7041945c671901814c810761957dce77faf96d0a53dee3bc",
+  "staging": {
+    "export_commit": "23419cf3c74c9a22a075d0d09f87ef5610dffc61",
+    "verified_files": 143,
+    "selected_lock": "544d19bbed8073ca5a209219e1a51877cf13f923c7add2a01b1f1f9d5febb480",
+    "hostapd_patches": 229,
+    "wireless_patches": 171,
+    "reapplied_source_match": true,
+    "native_hostapd_feature": "w1700k-nstr-v2",
+    "libnl_encoder_cases": 12,
+    "ucode": {
+      "enumeration": 25,
+      "membership": 24,
+      "ssid": 90,
+      "transaction": 32,
+      "transaction_assertions": 1195
+    },
+    "busybox_native_ash_awk": "1.38.0",
+    "busybox_source": "34f9ea6ff8636f2c9241153b9114eefa9e65674a45318ae1ef95bb5f31c53bb2",
+    "arm64_objects": {
+      "mac80211.o": {
+        "sha256": "497fec885902e58d9977417f9443f6b42e485aa78489f4876f81fe2f5e95f3a8",
+        "tags": [
+          "w1700k_mlo=v2"
+        ]
+      },
+      "cfg80211.o": {
+        "sha256": "46a2c4ee84226dfae56485e8e4307f26d34f73c8b0cfdba2b1af3d0cf94c0768",
+        "tags": [
+          "w1700k_mlo=v2"
+        ]
+      },
+      "mt76.o": {
+        "sha256": "1efd33d33611f193d0f8bfbb934b288237c61e9af933e4573b35cd4c080b7f53",
+        "tags": [
+          "w1700k_tx8=r6",
+          "w1700k_mlo=v2"
+        ]
+      },
+      "mt76-connac-lib.o": {
+        "sha256": "eb9b8d8e21447e26686bc9d5b2f32d7ff3dd3de03d98ccd27f277f274819917a",
+        "tags": [
+          "w1700k_tx8=r6",
+          "w1700k_mlo=v2"
+        ]
+      },
+      "mt7996e.o": {
+        "sha256": "0ee5c6bbf007f9f485c921b1561a9d84b7124d79b3139ece5abe508b3a243b09",
+        "tags": [
+          "w1700k_tx8=r6",
+          "w1700k_mlo=v2",
+          "w1700k_roles=v1",
+          "w1700k_wmm=guard-v1",
+          "w1700k_counters=v1"
+        ]
+      },
+      "airoha-eth.o": {
+        "sha256": "c6b990df35c78ec70e495ab0d0222de0cf3260f244054b762ea1b3d6e3f466b3",
+        "tags": [
+          "w1700k_ppe=qdma-v6"
+        ]
+      }
+    }
+  },
+  "r5": {
+    "code": {
+      "base": 2214592512,
+      "bytes": 1101308,
+      "sha256": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8"
+    },
+    "data": {
+      "base": 1049624576,
+      "bytes": 25728,
+      "sha256": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+    },
+    "components": 23,
+    "hooks": 173,
+    "image_groups": 26,
+    "matching_pair_rebuilds": 2,
+    "loader_cases": 60,
+    "rejected_mutants": 8,
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "activation": {
+      "model_exchanges": 339,
+      "start": 1,
+      "ready": 8,
+      "armed": 1,
+      "released": 1,
+      "provider_cold_commands": 38,
+      "live_reset_sessions": 1025,
+      "live_host_journal_compares": 3075,
+      "stale_requests_denied": 1025,
+      "rro_journal_compares": 270
+    },
+    "mailbox": {
+      "counted_requests": 3415,
+      "deadline_us": 500000,
+      "peak_instructions": 87432446,
+      "minimum_mips_without_overhead": 174.865,
+      "worst_command": "cold-17-24",
+      "physical_timing_verified": false
+    },
+    "traffic": {
+      "accepted": 12,
+      "backpressured": 12,
+      "host_depth": [
+        1024,
+        512
+      ],
+      "radio_depth": [
+        512,
+        1024
+      ],
+      "lengths": [
+        64,
+        1500,
+        4095,
+        4096,
+        6143,
+        8191
+      ]
+    },
+    "txfree_schedules": [
+      "ready",
+      "empty",
+      "no-replacement",
+      "host-busy",
+      "private-busy",
+      "both-busy",
+      "stay-busy"
+    ],
+    "receipts": {
+      ".local/tx8-pair.json": "dbc3afa30f4ba0b88b38ddef30193c55af55c0d5341311c7cfc9b46b65d23f92",
+      ".local/npu-loader-publish-20261010/tx8-loader/result.json": "9e355151b3ec48179daf364fd402f76f6fe9ff597733674cbe34b1c496a71b0e",
+      "activation.json": "8c0bd92cd9dc568c54171eecffc236193d0d82bb49a8b97b46309f08c8abeb8a",
+      "traffic.json": "2d68e3b745fb8ece1c86edee23caa1445456a1969fa316202b66060ff696e7ea"
+    }
+  },
+  "r6": {
+    "code": {
+      "base": 2214592512,
+      "bytes": 1101308,
+      "sha256": "62f9eca70774f6404e6a15a7bf55e1d1ad343b9b3bf6f54451dcd47149e738b0"
+    },
+    "data": {
+      "base": 1049624576,
+      "bytes": 25728,
+      "sha256": "392c7db6b18cb8913d60087a36c5b40f60e608c8502ef7a55d665fa7c685d893"
+    },
+    "components": 24,
+    "hooks": 174,
+    "image_groups": 26,
+    "matching_pair_rebuilds": 2,
+    "loader_cases": 60,
+    "rejected_mutants": 8,
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ],
+    "activation": {
+      "model_exchanges": 339,
+      "start": 1,
+      "ready": 8,
+      "armed": 1,
+      "released": 1,
+      "provider_cold_commands": 38,
+      "live_reset_sessions": 1025,
+      "live_host_journal_compares": 3075,
+      "stale_requests_denied": 1025,
+      "rro_journal_compares": 270,
+      "cdm4_startup": {
+        "entry": "0x8400ec82",
+        "exit": "0x8400eddc",
+        "handoffs": 3,
+        "bytes": 2704,
+        "rings": [
+          1,
+          2
+        ],
+        "modeled_arrivals": true,
+        "physical": false
+      }
+    },
+    "mailbox": {
+      "counted_requests": 3415,
+      "deadline_us": 500000,
+      "peak_instructions": 87432446,
+      "minimum_mips_without_overhead": 174.865,
+      "worst_command": "cold-17-24",
+      "physical_timing_verified": false
+    },
+    "traffic": {
+      "accepted": 12,
+      "backpressured": 12,
+      "host_depth": [
+        1024,
+        1024
+      ],
+      "radio_depth": [
+        512,
+        1024
+      ],
+      "lengths": [
+        64,
+        1500,
+        4095,
+        4096,
+        6143,
+        8191
+      ]
+    },
+    "txfree_schedules": [
+      "ready",
+      "empty",
+      "no-replacement",
+      "host-busy",
+      "private-busy",
+      "both-busy",
+      "stay-busy"
+    ],
+    "receipts": {
+      ".local/tx8-pair.json": "7a8a306fb996b4ef8b8aea2d52ed8750471ad54d9de8aa97ea48b7d6160b892b",
+      ".local/npu-loader-publish-20261010/tx8-loader/result.json": "4a702c72c4bb45f9647cdd9ffd00a91e7a00405b615c258ad90c2e2b9be137e3",
+      "activation.json": "3348f4e339848b6bafb4e60c59ec8221a1014564ba02275e340f8560f2091e35",
+      "traffic.json": "ab736aa783aa39ce6a028bb75ed26c27cc1c42ac8fe8c36a48bf5fb4b640881f",
+      "triband.json": "67bf614df41e47e1f33f5542de24537eee78ad9bf0964982b2c08b04fac01ca7"
+    },
+    "wireless": {
+      "mld_station_ids": {
+        "setup": 6,
+        "roles": {
+          "promote": 12,
+          "unchanged": 12,
+          "collapse": 12,
+          "paired_descriptors": 288
+        },
+        "fields": {
+          "role_word_copies": 2,
+          "band_roles": [
+            "PRI_MLD_BAND",
+            "SEC_MLD_BAND"
+          ],
+          "str_bitmap_bits": 3,
+          "dispatch_fields": 8,
+          "dispatch_width": 2
+        },
+        "automatic": 48,
+        "fixed": 48,
+        "scope": "Stock ARM64 descriptor generation with modeled peer records, no radio MCU."
+      },
+      "radio_images": {
+        "factory_wm": {
+          "build": "20240726161530",
+          "encrypted_regions": 9,
+          "sha256": "acd45d1b1696be1ef80bf7dae7a58384e626b5b54caa71e221a0c36ac6221c7e"
+        },
+        "factory_wa": {
+          "build": "20240613111802",
+          "encrypted_regions": 3,
+          "sha256": "a91df888ffc8c7c24b6fcd7208f938e2e8d8539c8d8d7d665f8ad727e7bd26da"
+        },
+        "r6_wm": {
+          "build": "20260721003035",
+          "encrypted_regions": 9,
+          "sha256": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592"
+        },
+        "r6_wa": {
+          "build": "20260721002917",
+          "encrypted_regions": 3,
+          "sha256": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448"
+        },
+        "r6_dsp": {
+          "build": "20260721002848",
+          "encrypted_regions": 6,
+          "sha256": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d"
+        }
+      },
+      "mlo": {
+        "stock_eht_mld_records": [
+          "0707071b18",
+          "0506071b18",
+          "0703051b18",
+          "0502051b18",
+          "0307061b18",
+          "0106061b18",
+          "0303041b18",
+          "0102041b18"
+        ],
+        "link_ids": [
+          7,
+          2,
+          12
+        ],
+        "tid_and_power_cases": 8192,
+        "air_preference_cases": 12288,
+        "trial_status_cases": 816,
+        "mcu_pair_changes": 6,
+        "emlsr_bitmaps": 65536,
+        "failed_ack_rollback": true,
+        "emlmr_advertised": false,
+        "radio_hardware": false
+      },
+      "progress_windows": 10496000,
+      "rejected": 229,
+      "cdm4": {
+        "physical": false,
+        "scale": {
+          "slots": 512,
+          "first_max": 117,
+          "steady_min": [
+            107,
+            110,
+            112,
+            114
+          ],
+          "steady_max": [
+            110,
+            113,
+            115,
+            117
+          ],
+          "miss_max": 46,
+          "misses": 128,
+          "unique_hashes": 32768,
+          "boundary_carries": 18,
+          "holes_untouched": true
+        },
+        "disabled_instructions": 4,
+        "steady_instructions": 109,
+        "miss_instructions": 46,
+        "empty_metadata_rejected": true,
+        "max_first_match": 114,
+        "native_equivalence": 55,
+        "wrap_batch": 128,
+        "stale_lease_rejected": true,
+        "failure_excluded": true,
+        "rollover_64": true,
+        "scope": "MSG1 FOE numbers and physical ownership are modeled. Counts are successful NPU handoffs."
+      },
+      "flowsense": {
+        "bound": 516,
+        "detail_rows": 25,
+        "leases": 512,
+        "exact_decimal": true,
+        "terminal_rendered": true
+      },
+      "wmm_radio": {
+        "guard_updates": 12,
+        "injected_errors": 2,
+        "cleanup_before": 6,
+        "cleanup_after": 2,
+        "mib_bands": 3,
+        "wide_per": true,
+        "airtime_rows": 9,
+        "bad_events": 101,
+        "no_station": 4
+      },
+      "baseline": {
+        "offered_to_workers": 5826,
+        "handed_to_radio": {
+          "0": 3127,
+          "1": 1350,
+          "2": 1349
+        },
+        "high_water": [
+          1019,
+          507
+        ],
+        "burst_refusals": 522,
+        "owned_slot_refusals": 3,
+        "gdma_copies": 11652
+      },
+      "traffic": {
+        "offered_to_workers": 6326,
+        "handed_to_radio": {
+          "0": 3115,
+          "1": 1606,
+          "2": 1605
+        },
+        "high_water": [
+          1019,
+          1019
+        ],
+        "burst_refusals": 10,
+        "owned_slot_refusals": 3,
+        "gdma_copies": 12652
+      }
+    }
+  },
+  "compiled_mlo": {
+    "physical": false,
+    "station_setups": {
+      "primary_return": 6,
+      "secondary_return": 6,
+      "lost_reply": 6,
+      "two_to_three": 6,
+      "replace_and_restore": 6,
+      "ps_bitmap": 8,
+      "ps_list": 6
+    },
+    "rv32_handoffs": 224,
+    "three_radio_bursts": 12,
+    "outstanding_per_burst": 8,
+    "stale_progress_controls": 3,
+    "wrap_progress_checks": 8,
+    "without_status_request": 96,
+    "gdma_copies": 448,
+    "cases": 192,
+    "physical_band_requests": {
+      "0": 64,
+      "1": 64,
+      "2": 64
+    },
+    "qualification_packets": 24,
+    "negative_packets": 8,
+    "timeout_kept_blocked": true,
+    "pid_failure_unwound": true,
+    "completion_order": {
+      "txfree_first": 63,
+      "txs_first": 48
+    },
+    "txfree": 224,
+    "unmapped": 225,
+    "status": {
+      "trials": 16,
+      "matched": 24,
+      "confirmed": 12,
+      "failed": 2,
+      "wrong_band": 1,
+      "stale": 1
+    },
+    "forced": 40,
+    "calls": {
+      "__sw_hweight16": 166,
+      "__mt76_mcu_msg_alloc": 18,
+      "skb_put": 54,
+      "memset": 243,
+      "mt76_mcu_skb_send_and_get_msg": 84,
+      "__mt76_connac_mcu_alloc_sta_req": 66,
+      "mt76_connac_mcu_add_nested_tlv": 132,
+      "_raw_spin_lock": 675,
+      "__rcu_read_lock": 1767,
+      "_raw_spin_lock_irqsave": 297,
+      "_raw_spin_unlock_irqrestore": 297,
+      "_raw_spin_unlock": 675,
+      "is_vmalloc_addr": 225,
+      "dma_map_page_attrs": 225,
+      "__dma_sync_single_for_cpu": 225,
+      "_raw_spin_lock_bh": 2840,
+      "idr_alloc": 338,
+      "_raw_spin_unlock_bh": 2840,
+      "memcpy": 224,
+      "__dma_sync_single_for_device": 225,
+      "__rcu_read_unlock": 1767,
+      "regmap_write": 72,
+      "regmap_read": 911,
+      "__wake_up": 522,
+      "idr_remove": 338,
+      "dma_unmap_page_attrs": 225,
+      "ieee80211_tx_status_ext": 225,
+      "radix_tree_tagged": 112,
+      "ieee80211_refresh_tx_agg_session_timer": 111,
+      "skb_pull": 28,
+      "sk_skb_reason_drop": 14,
+      "idr_get_next": 2
+    },
+    "objects": {
+      "mt76": "1efd33d33611f193d0f8bfbb934b288237c61e9af933e4573b35cd4c080b7f53",
+      "mt7996e": "0ee5c6bbf007f9f485c921b1561a9d84b7124d79b3139ece5abe508b3a243b09"
+    }
+  },
+  "compiled_accounting": {
+    "bindings": {
+      "wired-to-wifi_routed": 96,
+      "wifi-to-wifi_routed": 96,
+      "wired-to-wifi_bridge": 96,
+      "wifi-to-wifi_bridge": 96
+    },
+    "capacity": {
+      "simultaneous": 512,
+      "overflow_kept_forwarding": true,
+      "operations": {
+        "regmap_read": 24710,
+        "regmap_write": 3585
+      }
+    },
+    "budget": {
+      "admitted": 128,
+      "excess_forwarded": true,
+      "returned_capacity": true,
+      "invalid_refused": 2
+    },
+    "negative": {
+      "stale_remove": true,
+      "collision": true,
+      "regression_retired": true,
+      "bss_drift": true,
+      "unstable_retried": true,
+      "access_faults": true
+    },
+    "interleaving": {
+      "same_way": 53,
+      "alternate": 57,
+      "cut_points": 110,
+      "full_busy_set_excluded": true
+    },
+    "aggregation": {
+      "directions": 2,
+      "children": 2,
+      "expired_and_reused": true
+    },
+    "admission": {
+      "stale_boot": 5,
+      "invalid_or_disabled": 2,
+      "serial_exhaustion": true
+    },
+    "debugfs": [
+      {
+        "direction": "wired-to-wifi",
+        "kind": "routed",
+        "packets": 32,
+        "bytes": 38400,
+        "mode": 1,
+        "stable_flows": 2,
+        "isolated_match": true,
+        "rf_verified": false
+      },
+      {
+        "direction": "wifi-to-wifi",
+        "kind": "bridge",
+        "packets": 48,
+        "bytes": 43200,
+        "mode": 1,
+        "stable_flows": 2,
+        "isolated_match": true,
+        "rf_verified": false
+      }
+    ],
+    "radio": {
+      "ambiguous": 3,
+      "third": 3,
+      "other_reason": 1,
+      "single": 817,
+      "wired_other_reason": 9,
+      "wired_ingress": 633,
+      "explicit_mld": 449,
+      "wifi_ingress": 637
+    },
+    "previous_firmware_refused": true,
+    "previous_cost": {
+      "slots": 128,
+      "first_max": 122,
+      "steady_min": [
+        111,
+        113,
+        115,
+        117
+      ],
+      "steady_max": [
+        111,
+        113,
+        115,
+        117
+      ],
+      "miss_max": 48,
+      "misses": 32
+    },
+    "physical": false,
+    "scope": "Compiled mt76 and PPE with RV32. Modeled radio setup, wired descriptors, unbound rows, MSG1 hash, register responses and DMA grants.",
+    "ethernet_object_sha256": "c6b990df35c78ec70e495ab0d0222de0cf3260f244054b762ea1b3d6e3f466b3"
+  },
+  "compiled_wired_regression": {
+    "regular": 182,
+    "direct": 252,
+    "simultaneous": 434,
+    "sram_and_dram": true,
+    "stale_unbind_rejected": true,
+    "missing_sram_ack_retired": true,
+    "calls": {
+      "_raw_spin_lock_bh": 1402,
+      "airoha_rr": 28862,
+      "airoha_rmw": 2,
+      "_raw_spin_unlock_bh": 1402,
+      "airoha_wr": 11983,
+      "bcmp": 461,
+      "__rcu_read_lock": 461,
+      "__rcu_read_unlock": 461,
+      "__const_udelay": 10
+    },
+    "mmio": {
+      "airoha_rr": 28862,
+      "airoha_wr": 11983
+    },
+    "object_sha256": "cfb15b26cbbd939fcab9b4dc6c8576341a202a00d2a5f8a8d55847593dff7df8",
+    "alias_rejected": true,
+    "opposite_bank_independent": true,
+    "stripped_reference_recovered": true,
+    "stripped_direct_rejected": true,
+    "physical": false,
+    "registers_modeled": true,
+    "kernel_services_modeled": true
+  },
+  "ghidra": {
+    "version": "12.2",
+    "script": "409f9748e979f6fe9435baca2f96ffb40ba2d78e454dc66ea8966b44d4bad2fd",
+    "read_only": true,
+    "arm64_analysis_text_matches_guests": true,
+    "profiles": {
+      "factory": {
+        "sha256": "40c8f974ad7317776f602c069c009d1f0d5d939d622ccdee275423fad1e35cb0",
+        "decompiled": {
+          "UniCmdStaRecMldSetup": "001aaf80",
+          "UniCmdStaRecEhtMld": "001b11e0",
+          "mtf_txs_handler": "001f8c10",
+          "ParseTxSPacket_v2": "002d0580",
+          "mld_entry_link_select": "00353140",
+          "MacTableLookupForTx": "00353270",
+          "hc_get_peer_mld": "00450fb0",
+          "hc_get_peer_mld_by_tid": "00451064",
+          "pre_cfg_add_peer_mld_sta_info": "00518954",
+          "pre_cfg_add_peer_mld_ap_info": "00518c50"
+        }
+      },
+      "hif": {
+        "sha256": "6d82ba02d96d638da9e80592a63e31c09d2f8603620066b604c1702d1171c8f7",
+        "decompiled": {
+          "bmac_write_mac_txd": "00106140",
+          "bmac_write_hif_txp": "001068c4",
+          "bmac_write_hif_txp_v2": "00106b60",
+          "bmac_write_hif_txp_v3": "00106db4",
+          "FUN_001080f0": "001080f0",
+          "mtk_wsys_update_mld_sta_mld_id": "00108b60",
+          "mtk_wsys_register_mld_sta_entry": "00108b90",
+          "mtk_wsys_unregister_mld_sta_entry": "00108df0",
+          "mtk_ge_tx_data": "0010cc30"
+        }
+      },
+      "mt76": {
+        "sha256": "413361565c65dfede4b91b48ee653780cd0f515543eecc2aed7d2831fcf91dec",
+        "decompiled": {
+          "mt7996_tx8_partner": "00407a08",
+          "mt7996_net_fill_forward_path": "0040be70",
+          "mt7996_mac_sta_change_links": "0040c7bc",
+          "mt7996_mac_sta_links_sync": "0040e0c8",
+          "mt7996_mcu_rx_event": "0040ea14",
+          "mt7996_mcu_set_peer_mld": "00412658",
+          "mt7996_mcu_sta_mld_setup_tlv": "00413ab8",
+          "mt7996_mcu_update_mld_sta": "00413f20",
+          "mt7996_tx8_txq_select": "00419fcc",
+          "mt7996_tx8_air_phy": "0041a434",
+          "mt7996_tx8_air_link": "0041a4f8",
+          "mt7996_get_tx_wcid": "0041a8cc",
+          "mt7996_tx_prepare_skb": "0041af44",
+          "mt7996_rx_check": "0041bb94",
+          "mt7996_mac_tx_free": "0041bc58",
+          "mt7996_mac_add_txs": "0041c1fc",
+          "mt76_dma_tx_cleanup": "0042a190",
+          "mt76_npu_check_ppe": "00438138"
+        }
+      },
+      "ethernet": {
+        "sha256": "8cd1b32c6cfe8fc2b1c7e69943191493cd7a55f4d4a55d9d77f625e427cadd27",
+        "decompiled": {
+          "airoha_qdma_rx_napi_poll": "004046b4",
+          "tx8_dl_sample": "0040c890",
+          "airoha_ppe_check_skb": "0040f6b0",
+          "tx8_dl_stop": "00410f70",
+          "tx8_dl_start": "00411c14",
+          "tx8_dl_release": "00413790",
+          "tx8_dl_drop": "00413cac",
+          "tx8_dl_delta": "004141bc",
+          "tx8_dl_attach": "00414320"
+        }
+      },
+      "rv32": {
+        "sha256": "62f9eca70774f6404e6a15a7bf55e1d1ad343b9b3bf6f54451dcd47149e738b0",
+        "decompiled": {
+          "rx_service": "ram:84009da4",
+          "rx_worker": "ram:8400ec48",
+          "band_forward": "ram:8400f1ea",
+          "w1700k_cdm4_forward": "ram:84055000",
+          "tx8_cdm4_rejected": "ram:84055212"
+        }
+      }
+    },
+    "function_count": 51
+  },
+  "repository_tests": {
+    "ran": 734,
+    "passed": 730,
+    "skipped": [
+      "test_selected_provider_probe_and_allocation_failures",
+      "test_original_checked_provider_stop_routing",
+      "test_selected_idr_allocation_and_neighbor",
+      "test_selected_arm_callees_reproduce_both_receipts"
+    ],
+    "failures": 0
+  },
+  "prior_merge": "2561a6f2bcc9bccdecc5c5a54328bbac94125225",
+  "compiled_mlo_test_commit": "344ebe21fec26e7522002c44b1a2736a349be54e",
+  "old_role_reproduction": {
+    "method": "Promote secondary locally, restore retained association link, call previous ARM64 secondary selector, MLD setup builder and TXQ selection. Triples are primary band, secondary band and selected bands for even/odd TIDs.",
+    "cases": [
+      [
+        0,
+        1,
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        0,
+        2,
+        [
+          2,
+          2
+        ]
+      ],
+      [
+        1,
+        0,
+        [
+          0,
+          1
+        ]
+      ],
+      [
+        1,
+        2,
+        [
+          2,
+          1
+        ]
+      ],
+      [
+        2,
+        0,
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        2,
+        1,
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "comparison": {
+    "physical": false,
+    "scope": "Isolated RV32 hook, sequential hashes, one warmup and one measured packet per flow",
+    "sequential": {
+      "64": {
+        "previous": {
+          "registered": 64,
+          "handed_off": 64,
+          "observer_instructions": 7168,
+          "instructions_per_handoff": 112.0,
+          "histogram": {
+            "111": 32,
+            "113": 32
+          }
+        },
+        "same_budget": {
+          "registered": 64,
+          "handed_off": 64,
+          "observer_instructions": 6928,
+          "instructions_per_handoff": 108.25,
+          "histogram": {
+            "107": 24,
+            "109": 40
+          }
+        },
+        "current": {
+          "registered": 64,
+          "handed_off": 64,
+          "observer_instructions": 6928,
+          "instructions_per_handoff": 108.25,
+          "histogram": {
+            "107": 24,
+            "109": 40
+          }
+        }
+      },
+      "128": {
+        "previous": {
+          "registered": 128,
+          "handed_off": 128,
+          "observer_instructions": 14592,
+          "instructions_per_handoff": 114.0,
+          "histogram": {
+            "111": 32,
+            "113": 32,
+            "115": 32,
+            "117": 32
+          }
+        },
+        "same_budget": {
+          "registered": 128,
+          "handed_off": 128,
+          "observer_instructions": 13964,
+          "instructions_per_handoff": 109.09375,
+          "histogram": {
+            "107": 24,
+            "109": 44,
+            "110": 60
+          }
+        },
+        "current": {
+          "registered": 128,
+          "handed_off": 128,
+          "observer_instructions": 13964,
+          "instructions_per_handoff": 109.09375,
+          "histogram": {
+            "107": 24,
+            "109": 44,
+            "110": 60
+          }
+        }
+      },
+      "256": {
+        "previous": {
+          "registered": 128,
+          "handed_off": 256,
+          "observer_instructions": 20736,
+          "instructions_per_handoff": 81.0,
+          "histogram": {
+            "48": 128,
+            "111": 32,
+            "113": 32,
+            "115": 32,
+            "117": 32
+          }
+        },
+        "same_budget": {
+          "registered": 128,
+          "handed_off": 256,
+          "observer_instructions": 19852,
+          "instructions_per_handoff": 77.546875,
+          "histogram": {
+            "46": 128,
+            "107": 24,
+            "109": 44,
+            "110": 60
+          }
+        },
+        "current": {
+          "registered": 256,
+          "handed_off": 256,
+          "observer_instructions": 28312,
+          "instructions_per_handoff": 110.59375,
+          "histogram": {
+            "107": 24,
+            "109": 44,
+            "110": 84,
+            "112": 44,
+            "113": 60
+          }
+        }
+      },
+      "384": {
+        "previous": {
+          "registered": 128,
+          "handed_off": 384,
+          "observer_instructions": 26880,
+          "instructions_per_handoff": 70.0,
+          "histogram": {
+            "48": 256,
+            "111": 32,
+            "113": 32,
+            "115": 32,
+            "117": 32
+          }
+        },
+        "same_budget": {
+          "registered": 128,
+          "handed_off": 384,
+          "observer_instructions": 25740,
+          "instructions_per_handoff": 67.03125,
+          "histogram": {
+            "46": 256,
+            "107": 24,
+            "109": 44,
+            "110": 60
+          }
+        },
+        "current": {
+          "registered": 384,
+          "handed_off": 384,
+          "observer_instructions": 42916,
+          "instructions_per_handoff": 111.76041666666667,
+          "histogram": {
+            "107": 24,
+            "109": 44,
+            "110": 84,
+            "112": 68,
+            "113": 60,
+            "114": 44,
+            "115": 60
+          }
+        }
+      },
+      "512": {
+        "previous": {
+          "registered": 128,
+          "handed_off": 512,
+          "observer_instructions": 33024,
+          "instructions_per_handoff": 64.5,
+          "histogram": {
+            "48": 384,
+            "111": 32,
+            "113": 32,
+            "115": 32,
+            "117": 32
+          }
+        },
+        "same_budget": {
+          "registered": 128,
+          "handed_off": 512,
+          "observer_instructions": 31628,
+          "instructions_per_handoff": 61.7734375,
+          "histogram": {
+            "46": 384,
+            "107": 24,
+            "109": 44,
+            "110": 60
+          }
+        },
+        "current": {
+          "registered": 512,
+          "handed_off": 512,
+          "observer_instructions": 57776,
+          "instructions_per_handoff": 112.84375,
+          "histogram": {
+            "107": 24,
+            "109": 44,
+            "110": 84,
+            "112": 68,
+            "113": 60,
+            "114": 68,
+            "115": 60,
+            "116": 44,
+            "117": 60
+          }
+        }
+      }
+    },
+    "expected_uniform_without_replacement": {
+      "128": {
+        "previous": 103.44,
+        "current": 127.49
+      },
+      "256": {
+        "previous": 126.24,
+        "current": 246.74
+      },
+      "384": {
+        "previous": 127.92,
+        "current": 343.96
+      },
+      "512": {
+        "previous": 128.0,
+        "current": 413.15
+      },
+      "1024": {
+        "previous": 128.0,
+        "current": 504.95
+      }
+    },
+    "script_sha256": "b2d1695fd9c4d217d49331a0e5a69b3e1c5632341462d13d3e8b2910ff90d84f",
+    "baseline": "CDM4 v1, merged r6"
+  }
+}

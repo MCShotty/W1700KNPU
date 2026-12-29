@@ -1,5 +1,9 @@
 # Remaining W1700K Work
 
+## December 29, 2026 · Measure scaled accounting and station rejoin
+
+Follow the [new r6 checks](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md#reproduction-and-board-checks). Compare observer off, 128 and 512 on the same candidate and identical offered flows. Verify upper SRAM access, attribution at live hash reuse, set exhaustion, packet rate and tail latency. Repeat primary loss, simultaneous replacement, rejoin and sleep while a trial is pending. Preserve the two approved TX IDs. Synchronized RF overlap, on-board DMA behavior and live-client throughput remain open.
+
 ## December 29, 2026 · Prove third-radio use and Wi-Fi handoff attribution
 
 Follow the [board checks](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) on the matched [r6 candidate](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md). Verify the CDM4 MSG1 identifier against controlled wired and Wi-Fi ingress, including bridging, overflow, queue pressure and binding reuse. Compare observer modes 0 and 1 for forwarding cost before considering TC mode 2. Keep direct third-WCID transmission blocked. Use separate baseline and opt-in STR boots. Require clean trial status and synchronized over-the-air evidence for the same client before claiming three simultaneous transmit links.

@@ -1,8 +1,12 @@
 # W1700K Stock-Port Logging Session
 
-## 2026-12-29 - Resume from the r6 STR and accounting checkpoint
+## 2026-12-29 - Resume from the 512-counter candidate
 
-Use the [current report](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) and [hardware protocol](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md). Keep `tx8_third_tids=0` and `tx8_cdm4_accounting=1` for the initial baseline. For an isolated STR experiment, compare the third-radio requests with `tx8_probe0` through `tx8_probe2` and synchronized captures. A status timeout leaves ordinary forwarding available. For accounting, collect two same-boot redacted snapshots after warmup, preserving each flow hash, slot and lease. No board or client was used in this session.
+Read the [current checkpoint](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md) and retain the previous 128-slot export as the comparison. Keep `tx8_cdm4_accounting=1` for observation and `tx8_third_tids=0` in the control. Check `limited` against the requested counter budget, `full` against set pressure and `retry` against handoff races. On the radio, verify link replacement only after a setup reply and requalification after sleep. Report physical results separately.
+
+## 2026-12-29 - Earlier STR and 128-counter checkpoint
+
+Use the [previous report](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) and [hardware protocol](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md). Keep `tx8_third_tids=0` and `tx8_cdm4_accounting=1` for the initial baseline. For an isolated STR experiment, compare the third-radio requests with `tx8_probe0` through `tx8_probe2` and synchronized captures. A status timeout leaves ordinary forwarding available. For accounting, collect two same-boot redacted snapshots after warmup, preserving each flow hash, slot and lease. No board or client was used in this session.
 
 ## 2026-12-29 - Previous MLO stack
 

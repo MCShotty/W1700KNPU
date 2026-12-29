@@ -1,6 +1,10 @@
 ﻿# W1700K Stock-Port Current Reference
 
-## 2026-12-29 - Current r6 radio and Wi-Fi counters
+## 2026-12-29 - Current r6 counter and station-role build
+
+Use a [fresh CDM4 v2 export](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md) with mt76 release 13, mac80211 release 22, hostapd release 12, firewall4 release 2, FlowSense release 7, `w1700k_roles=v1` and `w1700k_ppe=qdma-v6`. The new pair is CODE `62f9eca7…` and DATA `392c7db6…`. Never mix an older r6 package or firmware pair with this selection. The shipping TX7 lock remains unchanged.
+
+## 2026-12-29 - Previous r6 radio and 128 Wi-Fi counters
 
 Regenerate [r6 with the CDM4 observer](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md). Select mt76 release 12, mac80211 release 22, hostapd release 12, firewall4 release 2, FlowSense release 6 and the new CODE `bdb21881…` / DATA `c085f36a…` pair as a unit. Verify `w1700k_mlo=v2`, `w1700k-nstr-v2` and `w1700k_ppe=qdma-v5`. The [board guide](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) covers third-radio trials and counter calibration. TX7 remains the default. The earlier package combinations below describe previous exports.
 
