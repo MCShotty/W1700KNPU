@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check an isolated CDM4 test burst from two saved tx8_counter_snapshot.sh outputs.
+"""Check an isolated burst or a whole CDM4 pool from two tx8_counter_snapshot.sh outputs.
 
 Warm up a bound flow before the first read. Use one boot, quiet queues and
 the exact byte count at the NPU handoff. These samples cannot establish RF
@@ -123,17 +123,14 @@ def parse(text):
     return state, events, rows
 
 
-def check(before, after, index, direction, packets, size):
+def interval(before, after):
     state, events, rows = parse(before)
     end, final, other = parse(after)
-    if index not in rows or rows[index].direction != direction:
-        raise ValueError("The selected hash and direction must be present before the test")
     if rows.keys() != other.keys() or state != end:
         raise ValueError("Binding set, mode or driver diagnostics changed during the test")
     if events[1:] != final[1:] or final[0] < events[0]:
         raise ValueError("A handoff was missed or failed, or the event counters reset or wrapped")
-    if packets <= 0 or size < 14 * packets or size > 4095 * packets:
-        raise ValueError("Expected counts are outside the CDM4 handoff length range")
+    deltas = {}
     for h, old in rows.items():
         new = other[h]
         if (old.place, old.slot, old.lease, old.kind, old.direction) != (
@@ -147,14 +144,49 @@ def check(before, after, index, direction, packets, size):
         delta = new.packets - old.packets, new.size - old.size
         if min(delta) < 0:
             raise ValueError("A packet or byte counter moved backwards")
+        if not 14 * delta[0] <= delta[1] <= 4095 * delta[0]:
+            raise ValueError("Measured bytes are outside the CDM4 handoff length range")
+        deltas[h] = delta
+    if final[0] - events[0] != sum(n for n, _ in deltas.values()):
+        raise ValueError("Total NPU handoffs disagree with the measured packet counts")
+    return state, rows, deltas
+
+
+def check_pool(before, after, expected):
+    """Demand progress on every requested lease and reconcile the overall packet count."""
+    state, rows, deltas = interval(before, after)
+    if not 1 <= expected <= state[1] or len(rows) != expected:
+        raise ValueError(f"Expected {expected} active counters and observed {len(rows)}")
+    if any(n == 0 for n, _ in deltas.values()):
+        raise ValueError("At least one active counter failed to advance")
+    return {
+        "stable_flows": len(rows),
+        "wired_to_wifi": len(rows) - state[3],
+        "wifi_to_wifi": state[3],
+        "bridges": state[4],
+        "alternate": sum(r.place is not None and 0 < r.place < 15 for r in rows.values()),
+        "spill": sum(r.place == 15 for r in rows.values()),
+        "packets": sum(n for n, _ in deltas.values()),
+        "bytes": sum(size for _, size in deltas.values()),
+        "mode": state[0],
+        "all_advanced": True,
+        "rf_verified": False,
+    }
+
+
+def check(before, after, index, direction, packets, size):
+    state, rows, deltas = interval(before, after)
+    if index not in rows or rows[index].direction != direction:
+        raise ValueError("The selected hash and direction must be present before the test")
+    if packets <= 0 or size < 14 * packets or size > 4095 * packets:
+        raise ValueError("Expected counts are outside the CDM4 handoff length range")
+    for h, delta in deltas.items():
         if h != index and delta != (0, 0):
             raise ValueError("Another Wi-Fi egress flow advanced during the isolated burst")
         if h == index and delta != (packets, size):
             raise ValueError(
                 f"Observed {delta[0]} handoffs and {delta[1]} bytes on the selected flow"
             )
-    if final[0] - events[0] != packets:
-        raise ValueError("Total NPU handoffs disagree with the isolated packet count")
     return dict(
         direction=direction,
         kind=rows[index].kind,
@@ -171,24 +203,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
-    parser.add_argument(
-        "--flow", required=True, help="Five-digit ppe_slot from a redacted snapshot"
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--flow", help="Five-digit ppe_slot from a redacted snapshot")
+    mode.add_argument(
+        "--all-active",
+        type=int,
+        metavar="COUNT",
+        help="Require this many stable leases, each with packet and byte progress",
     )
-    parser.add_argument("--direction", choices=DIRECTIONS, required=True)
-    parser.add_argument("--packets", type=int, required=True)
-    parser.add_argument("--bytes", type=int, required=True)
+    parser.add_argument("--direction", choices=DIRECTIONS)
+    parser.add_argument("--packets", type=int)
+    parser.add_argument("--bytes", type=int)
     args = parser.parse_args()
-    if not re.fullmatch(r"[0-9a-fA-F]{5}", args.flow):
-        parser.error("Use the five-digit hexadecimal ppe_slot")
+    burst = (args.direction, args.packets, args.bytes)
+    if args.flow is not None:
+        if not re.fullmatch(r"[0-9a-fA-F]{5}", args.flow) or None in burst:
+            parser.error("Use the five-digit ppe_slot with --direction, --packets and --bytes")
+    elif any(v is not None for v in burst):
+        parser.error("Use the per-flow arguments only with --flow")
     try:
-        result = check(
-            args.before.read_text(),
-            args.after.read_text(),
-            int(args.flow, 16),
-            args.direction,
-            args.packets,
-            args.bytes,
-        )
+        before, after = args.before.read_text(), args.after.read_text()
+        if args.all_active is not None:
+            result = check_pool(before, after, args.all_active)
+        else:
+            result = check(before, after, int(args.flow, 16), *burst)
     except (OSError, ValueError) as error:
         parser.exit(1, f"Unverified interval. {error}\n")
     print(json.dumps(result, indent=2))

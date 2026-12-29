@@ -178,7 +178,9 @@ class Pair(g.Machine):
     def read_file(self, func):
         self.text = []
         self.put(SEQ + self.off("seq_file", "private"), PPE)
-        assert self.call(func, SEQ, 0) == 0
+        # A full debugfs dump walks the fixture, including its empty rows.
+        budget = 16000000 if func == "airoha_ppe_debugfs_foe_bind_show" else 120000
+        assert self.call(func, SEQ, 0, budget=budget) == 0
         return "".join(self.text)
 
     def directory(self, cpu, kind, addr, size, value, data):
@@ -581,6 +583,7 @@ def collision_load(guest):
                 warm_instructions_per_handoff=burst_cost / (32 * spills),
             )
         if name == "concentrated":
+            results[name]["pool_check"] = full_pool_snapshot(d, items)
             saturated_rebind(d, items)
             results[name]["saturated_rebind"] = True
         # Tear down out of insertion order and ensure each shared hint
@@ -598,6 +601,58 @@ def collision_load(guest):
         assert not any(d.rv.index.raw) and not any(d.rv.cpu.mem_read(cdm4.HINT, 128))
         assert not any(d.u.mem_read(DL + d.off("tx8_downlink", "reverse"), 65536))
     return results
+
+
+def churn(guest):
+    """Force the least flexible replacement pattern. Exactly one vacancy
+    remains between a removal and a fresh bind. Never move a live lease.
+    """
+    d = guest(mode=2)
+    d.rv.complete = True
+    keys = random.Random(512).sample(range(32768), 3 * 512)
+    live = []
+    report = []
+    for epoch in range(3):
+        for i in range(512):
+            band = i % 3
+            h = keys[epoch * 512 + i]
+            if epoch:
+                item, previous_slot, previous_lease = live[i]
+                d.remove(item)
+                assert d.info("active") == 511
+            item = d.bind_wifi(h, i, band, i % 2, 5 if i % 4 < 2 else 0)
+            ok, slot, pkts, size, _, _, lease = d.sample(h)
+            assert not ok and not pkts and not size and lease
+            if epoch:
+                assert (slot, lease > previous_lease) == (previous_slot, True)
+                live[i] = item, slot, lease
+            else:
+                live.append((item, slot, lease))
+        assert d.info("active") == len({slot for _, slot, _ in live}) == 512
+        reads = d.rv.index_reads
+        instructions = 0
+        for i, ((h, idx, _), slot, lease) in enumerate(live):
+            amount = 64 + i
+            d.send(h, i % 3, amount)
+            instructions += d.rv.insns
+            assert d.sample(h)[1:4] == (slot, 1, amount)
+            assert d.tc(idx) == (1, amount) and d.tc(idx) == (0, 0)
+        report.append(
+            {
+                "replacements": 512 * epoch,
+                "active": d.info("active"),
+                "alternate": d.info("alternate"),
+                "spill": d.info("spill"),
+                "instructions_per_handoff": instructions / 512,
+                "directory_reads": d.rv.index_reads - reads,
+            }
+        )
+    for item, _, _ in live:
+        d.remove(item)
+    assert not any(d.info(k) for k in ("active", "alternate", "spill", "faults", "full"))
+    assert not any(d.rv.cpu.mem_read(cdm4.HINT, 128)) and not any(d.rv.index.raw)
+    assert d.rv.returned == d.rv.calls == 1536
+    return report
 
 
 def budget(guest):
@@ -996,6 +1051,47 @@ def admission(guest):
     )
 
 
+def snapshot(d, entries):
+    """Exercise both compiled debugfs files and the redaction script."""
+
+    def table_size(cpu, pc, size, data):
+        cpu.reg_write(X[0], entries)
+        cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
+
+    site = d.symbols["airoha_ppe_get_total_num_entries"]
+    handle = d.u.hook_add(g.uc.UC_HOOK_CODE, table_size, begin=site, end=site)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            (ppe / "bind").write_text(d.read_file("airoha_ppe_debugfs_foe_bind_show"))
+            (ppe / "accounting").write_text(d.read_file("airoha_tx8_counters_show"))
+            script = g.ROOT / "tools/tx8_counter_snapshot.sh"
+            output = subprocess.check_output(["sh", script, tmp], text=True)
+            assert "hidden" not in output and "orig=" not in output
+            return output
+    finally:
+        d.u.hook_del(handle)
+
+
+def full_pool_snapshot(d, items):
+    from tx8_wifi_delta import check_pool
+
+    entries = max(h for h, _, _ in items) + 1
+    assert entries < 4096
+    for h in range(entries):
+        d.ram.setdefault(h, bytes(80))
+    before = snapshot(d, entries)
+    for i, (h, _, _) in enumerate(items):
+        d.send(h, i % 3, 64 + i)
+    result = check_pool(before, snapshot(d, entries), 512)
+    assert (result["packets"], result["bytes"]) == (512, sum(range(64, 576)))
+    assert result["wired_to_wifi"] == result["wifi_to_wifi"] == 256
+    for i, (_, idx, _) in enumerate(items):
+        assert d.tc(idx) == (1, 64 + i)
+    return result
+
+
 def debugfs(guest):
     """Use real bind and accounting print sites with a two-row table fixture."""
     from tx8_wifi_delta import check
@@ -1009,36 +1105,18 @@ def debugfs(guest):
     d.send(0, 0, 900)
     d.send(1, 2, 1000)
 
-    def table_size(cpu, pc, size, data):
-        cpu.reg_write(X[0], 2)
-        cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
-
-    site = d.symbols["airoha_ppe_get_total_num_entries"]
-    d.u.hook_add(g.uc.UC_HOOK_CODE, table_size, begin=site, end=site)
-    script = g.ROOT / "tools/tx8_counter_snapshot.sh"
-    with tempfile.TemporaryDirectory() as tmp:
-        ppe = Path(tmp) / "ppe"
-        ppe.mkdir()
-
-        def snapshot():
-            (ppe / "bind").write_text(d.read_file("airoha_ppe_debugfs_foe_bind_show"))
-            (ppe / "accounting").write_text(d.read_file("airoha_tx8_counters_show"))
-            output = subprocess.check_output(["sh", script, tmp], text=True)
-            assert "hidden" not in output and "orig=" not in output
-            return output
-
-        before = snapshot()
-        assert "cdm4_layout=3 alternate=1 spill=1 allow_spill=1" in before
-        assert "ppe_slot=00000 place=15 path=wired-to-wifi" in before
-        assert "ppe_slot=00001 place=1 path=wifi-to-wifi" in before
-        d.send(0, 0, 1200, 32)
-        middle = snapshot()
-        d.send(1, 2, 900, 48)
-        after = snapshot()
-        return [
-            check(before, middle, 0, "wired-to-wifi", 32, 38400),
-            check(middle, after, 1, "wifi-to-wifi", 48, 43200),
-        ]
+    before = snapshot(d, 2)
+    assert "cdm4_layout=3 alternate=1 spill=1 allow_spill=1" in before
+    assert "ppe_slot=00000 place=15 path=wired-to-wifi" in before
+    assert "ppe_slot=00001 place=1 path=wifi-to-wifi" in before
+    d.send(0, 0, 1200, 32)
+    middle = snapshot(d, 2)
+    d.send(1, 2, 900, 48)
+    after = snapshot(d, 2)
+    return [
+        check(before, middle, 0, "wired-to-wifi", 32, 38400),
+        check(middle, after, 1, "wifi-to-wifi", 48, 43200),
+    ]
 
 
 def test(elf, addresses, pair, baseline, radio):
@@ -1060,6 +1138,7 @@ def test(elf, addresses, pair, baseline, radio):
         bindings=matrix(guest),
         capacity=pressure(guest),
         placement=collision_load(guest),
+        turnover=churn(guest),
         budget=budget(guest),
         negative=controls(guest),
         interleaving=races(guest),

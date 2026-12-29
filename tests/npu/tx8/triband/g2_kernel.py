@@ -265,14 +265,14 @@ class Machine:
         cpu.reg_write(X[0], result)
         cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
 
-    def call(self, symbol, *args):
+    def call(self, symbol, *args, budget=120000):
         u = self.u
         u.reg_write(arm.UC_ARM64_REG_SP, STACK)
         u.reg_write(arm.UC_ARM64_REG_LR, STOP)
         for reg, arg in zip(X, args):
             u.reg_write(reg, arg)
         try:
-            u.emu_start(self.symbols[symbol], STOP, count=120000)
+            u.emu_start(self.symbols[symbol], STOP, count=budget)
         except uc.UcError as exc:
             raise AssertionError((symbol, hex(u.reg_read(arm.UC_ARM64_REG_PC)), exc)) from exc
         assert u.reg_read(arm.UC_ARM64_REG_PC) == STOP and u.reg_read(arm.UC_ARM64_REG_SP) == STACK

@@ -9,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from tx8_wifi_delta import check
+from tx8_wifi_delta import check, check_pool
 
 DOWN = "wired-to-wifi"
 RELAY = "wifi-to-wifi"
@@ -27,6 +27,59 @@ def sample(n):
 
 
 class WifiDeltas(unittest.TestCase):
+    def test_full_pool_and_misleading_totals(self):
+        def full(n):
+            lines = [
+                "ppe cdm4=active mode=1 capacity=512 active=512 wifi=256 bridge=128 full=0 errors=0 rejects=0 retry=0",
+                "ppe cdm4_layout=3 alternate=128 spill=128 allow_spill=1",
+                "ppe cdm4_limit=512 limited=0",
+                f"ppe cdm4_seen={512 * (1 + n)} invalid=0 unmatched=0 changed=0 failed=0",
+            ]
+            for slot in range(512):
+                group, way = divmod(slot, 4)
+                if slot < 256:
+                    place, h = 0, (way << 7) | (group ^ (way >> 1))
+                elif slot < 384:
+                    place, h = 1, ((way + 4) << 7) | (group ^ 9)
+                else:
+                    place, h = 15, 0x4000 | slot
+                path = RELAY if slot & 1 else DOWN
+                kind = "routed" if way else "bridge"
+                lines.append(
+                    f"ppe_slot={h:05x} place={place} path={path} kind={kind} "
+                    f"slot={slot} lease={slot + 1} packets={n + 1} bytes={BASE + n * (64 + slot)} source=npu-cdm4"
+                )
+            return "\n".join(lines)
+
+        before, after = full(0), full(3)
+        with tempfile.TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a", Path(tmp) / "b"
+            a.write_text(before)
+            b.write_text(after)
+            result = json.loads(
+                subprocess.check_output(
+                    [sys.executable, ROOT / "tools/tx8_wifi_delta.py", a, b, "--all-active", "512"]
+                )
+            )
+        self.assertTrue(result["all_advanced"])
+        self.assertFalse(result["rf_verified"])
+        self.assertEqual((result["packets"], result["bytes"]), (1536, 3 * sum(range(64, 576))))
+        self.assertEqual((result["alternate"], result["spill"]), (128, 128))
+        self.assertEqual((result["wired_to_wifi"], result["wifi_to_wifi"]), (256, 256))
+        with self.assertRaises(ValueError):
+            check_pool(before, after, 511)
+        for invalid in (
+            after.replace("seen=2048", "seen=2049"),
+            after.replace("lease=512 ", "lease=513 "),
+            after.replace("errors=0", "errors=1"),
+            after.replace(str(BASE + 3 * 64), str(BASE + 41)),
+            after.replace("packets=4", "packets=1", 1)
+            .replace(str(BASE + 3 * 64), str(BASE), 1)
+            .replace("seen=2048", "seen=2045"),
+        ):
+            with self.assertRaises(ValueError):
+                check_pool(before, invalid, 512)
+
     def test_exact_delta(self):
         result = check(sample(0), sample(9), 1, DOWN, 9, 6300)
         self.assertEqual(result["stable_flows"], 2)
