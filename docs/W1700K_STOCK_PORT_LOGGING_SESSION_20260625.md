@@ -1,8 +1,12 @@
 # W1700K Stock-Port Logging Session
 
-## 2026-12-29 - Resume from CDM4 v3
+## 2026-12-29 - Resume from CDM4 v4 and interactive MLO
 
-Start with the [latest r6 report](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md). Collect two quiet, same-boot samples around a controlled burst. Check `alternate`, `spill`, `exclusive` and `index_first` along with `limited`, `full` and `retry`. Use `--all-active 512` to catch a stalled lease. Compare with `tx8_cdm4_spill=0` using identical traffic. A busy or retired cell can still delay enrollment. Keep TC credit disabled until the board confirms attribution.
+Read the [latest r6 report](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md). Collect `tx8_latency`, `tx8_mlo`, radio submissions and TXFREE events alongside the v4 counter snapshots. Use `tx8_latency_tids=0` as a static control and `0xf9` for the adaptive run. Keep third-radio trials and TC credit disabled for the first comparison. Separate host TXQs from fixed PPE destinations and synthetic backlog from client latency.
+
+## 2026-12-29 - Earlier CDM4 v3 notes
+
+See the [v3 report](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md). Collect two quiet, same-boot samples around a controlled burst. Check `alternate`, `spill`, `exclusive` and `index_first` along with `limited`, `full` and `retry`. Use `--all-active 512` to catch a stalled lease. Compare with `tx8_cdm4_spill=0` using identical traffic. A busy or retired cell can still delay enrollment. Keep TC credit disabled until the board confirms attribution.
 
 ## 2026-12-29 - Earlier 512-counter candidate
 

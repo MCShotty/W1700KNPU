@@ -1,0 +1,1033 @@
+{
+  "physical": false,
+  "scope": "Two handoffs per flow in forward and reverse order for guest_instructions and forced_indexed. One per flow per turnover epoch, only unmatched traffic in overflow. No clock or memory latency model.",
+  "guest_instructions": {
+    "sequential": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 444,
+        "whole_rx_service_p95": 443,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 104.90625,
+        "whole_rx_service_per_offered_packet": 438.5703125,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 364,
+        "whole_rx_service_p95": 363,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 91.90625,
+        "whole_rx_service_per_offered_packet": 358.236328125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 18.317,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v2_collision": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 444,
+        "whole_rx_service_p95": 443,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 104.90625,
+        "whole_rx_service_per_offered_packet": 438.5703125,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 364,
+        "whole_rx_service_p95": 363,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 91.90625,
+        "whole_rx_service_per_offered_packet": 358.236328125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 18.317,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v3_collision": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 470,
+        "whole_rx_service_p95": 469,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 130.5,
+        "whole_rx_service_per_offered_packet": 464.1640625,
+        "spill": 0,
+        "alternate": 504
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 364,
+        "whole_rx_service_p95": 363,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 91.90625,
+        "whole_rx_service_per_offered_packet": 358.236328125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 22.821,
+      "identical_native_descriptor_writes": 3072
+    },
+    "random": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 506,
+        "whole_rx_service_p95": 483,
+        "directory_word_reads": 96,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 113.5625,
+        "whole_rx_service_per_offered_packet": 447.2265625,
+        "spill": 30,
+        "alternate": 98
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 443,
+        "whole_rx_service_p95": 403,
+        "directory_word_reads": 46,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 100.4189453125,
+        "whole_rx_service_per_offered_packet": 366.7490234375,
+        "alternate": 108,
+        "third_set": 13,
+        "spill": 15
+      },
+      "reduction_pct": 17.995,
+      "identical_native_descriptor_writes": 3072
+    },
+    "concentrated": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 506,
+        "whole_rx_service_p95": 506,
+        "directory_word_reads": 1504,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 158.65625,
+        "whole_rx_service_per_offered_packet": 492.3203125,
+        "spill": 384,
+        "alternate": 64
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 364,
+        "whole_rx_service_p95": 363,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 91.90625,
+        "whole_rx_service_per_offered_packet": 358.236328125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 27.235,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v4_collision": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 444,
+        "whole_rx_service_p95": 443,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 104.90625,
+        "whole_rx_service_per_offered_packet": 438.5703125,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 428,
+        "whole_rx_service_p95": 404,
+        "directory_word_reads": 12,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 121.724609375,
+        "whole_rx_service_per_offered_packet": 388.0546875,
+        "alternate": 498,
+        "third_set": 22,
+        "spill": 6
+      },
+      "reduction_pct": 11.518,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v4_concentrated": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 444,
+        "whole_rx_service_p95": 443,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 104.90625,
+        "whole_rx_service_per_offered_packet": 438.5703125,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 393,
+        "whole_rx_service_p95": 392,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 117.28125,
+        "whole_rx_service_per_offered_packet": 383.611328125,
+        "alternate": 448,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 12.531,
+      "identical_native_descriptor_writes": 3072
+    },
+    "joint": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 470,
+        "whole_rx_service_p95": 469,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 127.65625,
+        "whole_rx_service_per_offered_packet": 461.3203125,
+        "spill": 0,
+        "alternate": 448
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 393,
+        "whole_rx_service_p95": 392,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 117.28125,
+        "whole_rx_service_per_offered_packet": 383.611328125,
+        "alternate": 448,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 16.845,
+      "identical_native_descriptor_writes": 3072
+    },
+    "skew": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 444,
+        "whole_rx_service_p95": 443,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 104.90625,
+        "whole_rx_service_per_offered_packet": 438.5703125,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 443,
+        "whole_rx_service_p95": 408,
+        "directory_word_reads": 32,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 123.5625,
+        "whole_rx_service_per_offered_packet": 389.892578125,
+        "alternate": 468,
+        "third_set": 16,
+        "spill": 12
+      },
+      "reduction_pct": 11.099,
+      "identical_native_descriptor_writes": 3072
+    },
+    "compact": {
+      "previous": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 506,
+        "whole_rx_service_p95": 480,
+        "directory_word_reads": 84,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 113.20703125,
+        "whole_rx_service_per_offered_packet": 446.87109375,
+        "spill": 29,
+        "alternate": 96
+      },
+      "current": {
+        "active": 512,
+        "counted": 1024,
+        "unmatched": 0,
+        "whole_rx_service_max": 443,
+        "whole_rx_service_p95": 406,
+        "directory_word_reads": 42,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 100.4931640625,
+        "whole_rx_service_per_offered_packet": 366.8232421875,
+        "alternate": 108,
+        "third_set": 17,
+        "spill": 16
+      },
+      "reduction_pct": 17.913,
+      "identical_native_descriptor_writes": 3072
+    }
+  },
+  "forced_indexed": {
+    "previous": {
+      "active": 512,
+      "counted": 1024,
+      "unmatched": 0,
+      "whole_rx_service_max": 479,
+      "whole_rx_service_p95": 479,
+      "directory_word_reads": 2016,
+      "forwarding": 137.333984375,
+      "observer_per_offered_packet": 142.96875,
+      "whole_rx_service_per_offered_packet": 476.6328125,
+      "spill": 512,
+      "alternate": 0
+    },
+    "current": {
+      "active": 512,
+      "counted": 1024,
+      "unmatched": 0,
+      "whole_rx_service_max": 399,
+      "whole_rx_service_p95": 399,
+      "directory_word_reads": 2016,
+      "forwarding": 70.0,
+      "observer_per_offered_packet": 129.953125,
+      "whole_rx_service_per_offered_packet": 396.283203125,
+      "alternate": 0,
+      "third_set": 0,
+      "spill": 512
+    },
+    "reduction_pct": 16.858,
+    "identical_native_descriptor_writes": 3072
+  },
+  "whole_service_by_burst_and_group": {
+    "off": {
+      "1": {
+        "before": [
+          338.0,
+          336.0
+        ],
+        "after": [
+          270.0,
+          269.0
+        ]
+      },
+      "8": {
+        "before": [
+          258.875,
+          255.125
+        ],
+        "after": [
+          190.875,
+          188.125
+        ]
+      },
+      "32": {
+        "before": [
+          252.40625,
+          248.65625
+        ],
+        "after": [
+          184.40625,
+          181.65625
+        ]
+      },
+      "128": {
+        "before": [
+          250.78125,
+          247.03125
+        ],
+        "after": [
+          182.78125,
+          180.03125
+        ]
+      }
+    },
+    "miss": {
+      "1": {
+        "before": [
+          380.0,
+          378.0
+        ],
+        "after": [
+          312.0,
+          311.0
+        ]
+      },
+      "8": {
+        "before": [
+          300.875,
+          297.125
+        ],
+        "after": [
+          232.875,
+          230.125
+        ]
+      },
+      "32": {
+        "before": [
+          294.40625,
+          290.65625
+        ],
+        "after": [
+          226.40625,
+          223.65625
+        ]
+      },
+      "128": {
+        "before": [
+          292.78125,
+          289.03125
+        ],
+        "after": [
+          224.78125,
+          222.03125
+        ]
+      }
+    },
+    "home": {
+      "1": {
+        "before": [
+          434.0,
+          432.0
+        ],
+        "after": [
+          354.0,
+          353.0
+        ]
+      },
+      "8": {
+        "before": [
+          354.875,
+          351.125
+        ],
+        "after": [
+          274.875,
+          272.125
+        ]
+      },
+      "32": {
+        "before": [
+          348.40625,
+          344.65625
+        ],
+        "after": [
+          268.40625,
+          265.65625
+        ]
+      },
+      "128": {
+        "before": [
+          346.78125,
+          343.03125
+        ],
+        "after": [
+          266.78125,
+          264.03125
+        ]
+      }
+    },
+    "alternate": {
+      "1": {
+        "before": [
+          461.0,
+          459.0
+        ],
+        "after": [
+          384.0,
+          383.0
+        ]
+      },
+      "8": {
+        "before": [
+          381.875,
+          378.125
+        ],
+        "after": [
+          304.875,
+          302.125
+        ]
+      },
+      "32": {
+        "before": [
+          375.40625,
+          371.65625
+        ],
+        "after": [
+          298.40625,
+          295.65625
+        ]
+      },
+      "128": {
+        "before": [
+          373.78125,
+          370.03125
+        ],
+        "after": [
+          296.78125,
+          294.03125
+        ]
+      }
+    },
+    "spill": {
+      "1": {
+        "before": [
+          478.4,
+          476.4
+        ],
+        "after": [
+          396.6,
+          395.6
+        ]
+      },
+      "8": {
+        "before": [
+          396.875,
+          393.125
+        ],
+        "after": [
+          314.875,
+          312.125
+        ]
+      },
+      "32": {
+        "before": [
+          390.40625,
+          386.65625
+        ],
+        "after": [
+          308.40625,
+          305.65625
+        ]
+      },
+      "128": {
+        "before": [
+          388.78125,
+          385.03125
+        ],
+        "after": [
+          306.78125,
+          304.03125
+        ]
+      }
+    }
+  },
+  "turnover": [
+    {
+      "replacements": 0,
+      "previous": {
+        "active": 512,
+        "counted": 512,
+        "unmatched": 0,
+        "whole_rx_service_max": 506,
+        "whole_rx_service_p95": 501,
+        "directory_word_reads": 64,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 113.890625,
+        "whole_rx_service_per_offered_packet": 447.5546875,
+        "spill": 32,
+        "alternate": 96
+      },
+      "current": {
+        "active": 512,
+        "counted": 512,
+        "unmatched": 0,
+        "whole_rx_service_max": 445,
+        "whole_rx_service_p95": 409,
+        "directory_word_reads": 38,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 101.869140625,
+        "whole_rx_service_per_offered_packet": 368.19921875,
+        "alternate": 115,
+        "third_set": 16,
+        "spill": 19
+      },
+      "reduction_pct": 17.731,
+      "identical_native_descriptor_writes": 1536
+    },
+    {
+      "replacements": 512,
+      "previous": {
+        "active": 512,
+        "counted": 512,
+        "unmatched": 0,
+        "whole_rx_service_max": 516,
+        "whole_rx_service_p95": 515,
+        "directory_word_reads": 964,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 151.8046875,
+        "whole_rx_service_per_offered_packet": 485.46875,
+        "spill": 482,
+        "alternate": 23
+      },
+      "current": {
+        "active": 512,
+        "counted": 512,
+        "unmatched": 0,
+        "whole_rx_service_max": 455,
+        "whole_rx_service_p95": 437,
+        "directory_word_reads": 956,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 138.6875,
+        "whole_rx_service_per_offered_packet": 405.017578125,
+        "alternate": 32,
+        "third_set": 11,
+        "spill": 478
+      },
+      "reduction_pct": 16.572,
+      "identical_native_descriptor_writes": 1536
+    },
+    {
+      "replacements": 1024,
+      "previous": {
+        "active": 512,
+        "counted": 512,
+        "unmatched": 0,
+        "whole_rx_service_max": 516,
+        "whole_rx_service_p95": 515,
+        "directory_word_reads": 940,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 154.677734375,
+        "whole_rx_service_per_offered_packet": 488.341796875,
+        "spill": 470,
+        "alternate": 38
+      },
+      "current": {
+        "active": 512,
+        "counted": 512,
+        "unmatched": 0,
+        "whole_rx_service_max": 455,
+        "whole_rx_service_p95": 438,
+        "directory_word_reads": 926,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 143.263671875,
+        "whole_rx_service_per_offered_packet": 409.59375,
+        "alternate": 41,
+        "third_set": 10,
+        "spill": 463
+      },
+      "reduction_pct": 16.126,
+      "identical_native_descriptor_writes": 1536
+    }
+  ],
+  "overflow": {
+    "sequential": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 381,
+        "whole_rx_service_p95": 381,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 379.6640625,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 314,
+        "whole_rx_service_p95": 314,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 312.330078125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 17.735,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v2_collision": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 381,
+        "whole_rx_service_p95": 381,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 379.6640625,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 314,
+        "whole_rx_service_p95": 314,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 312.330078125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 17.735,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v3_collision": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 404,
+        "whole_rx_service_p95": 404,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 68.5732421875,
+        "whole_rx_service_per_offered_packet": 402.2373046875,
+        "spill": 0,
+        "alternate": 504
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 314,
+        "whole_rx_service_p95": 314,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 312.330078125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 22.352,
+      "identical_native_descriptor_writes": 3072
+    },
+    "random": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 425,
+        "whole_rx_service_p95": 408,
+        "directory_word_reads": 46,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 62.123046875,
+        "whole_rx_service_per_offered_packet": 395.787109375,
+        "spill": 30,
+        "alternate": 98
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 378,
+        "whole_rx_service_p95": 358,
+        "directory_word_reads": 39,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 66.349609375,
+        "whole_rx_service_per_offered_packet": 332.6796875,
+        "alternate": 108,
+        "third_set": 13,
+        "spill": 15
+      },
+      "reduction_pct": 15.945,
+      "identical_native_descriptor_writes": 3072
+    },
+    "concentrated": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 425,
+        "whole_rx_service_p95": 424,
+        "directory_word_reads": 105,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 50.51171875,
+        "whole_rx_service_per_offered_packet": 384.17578125,
+        "spill": 384,
+        "alternate": 64
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 314,
+        "whole_rx_service_p95": 314,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 312.330078125,
+        "alternate": 0,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 18.701,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v4_collision": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 381,
+        "whole_rx_service_p95": 381,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 379.6640625,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 361,
+        "whole_rx_service_p95": 358,
+        "directory_word_reads": 16,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 76.3359375,
+        "whole_rx_service_per_offered_packet": 342.666015625,
+        "alternate": 498,
+        "third_set": 22,
+        "spill": 6
+      },
+      "reduction_pct": 9.745,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v4_concentrated": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 381,
+        "whole_rx_service_p95": 381,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 379.6640625,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 341,
+        "whole_rx_service_p95": 339,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 48.8212890625,
+        "whole_rx_service_per_offered_packet": 315.1513671875,
+        "alternate": 448,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 16.992,
+      "identical_native_descriptor_writes": 3072
+    },
+    "joint": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 404,
+        "whole_rx_service_p95": 404,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 66.125,
+        "whole_rx_service_per_offered_packet": 399.7890625,
+        "spill": 0,
+        "alternate": 448
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 341,
+        "whole_rx_service_p95": 341,
+        "directory_word_reads": 0,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 69.625,
+        "whole_rx_service_per_offered_packet": 335.955078125,
+        "alternate": 448,
+        "third_set": 0,
+        "spill": 0
+      },
+      "reduction_pct": 15.967,
+      "identical_native_descriptor_writes": 3072
+    },
+    "skew": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 381,
+        "whole_rx_service_p95": 381,
+        "directory_word_reads": 0,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 46.0,
+        "whole_rx_service_per_offered_packet": 379.6640625,
+        "spill": 0,
+        "alternate": 0
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 378,
+        "whole_rx_service_p95": 375,
+        "directory_word_reads": 56,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 56.0341796875,
+        "whole_rx_service_per_offered_packet": 322.3642578125,
+        "alternate": 468,
+        "third_set": 16,
+        "spill": 12
+      },
+      "reduction_pct": 15.092,
+      "identical_native_descriptor_writes": 3072
+    },
+    "compact": {
+      "previous": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 425,
+        "whole_rx_service_p95": 408,
+        "directory_word_reads": 47,
+        "forwarding": 137.333984375,
+        "observer_per_offered_packet": 61.4833984375,
+        "whole_rx_service_per_offered_packet": 395.1474609375,
+        "spill": 29,
+        "alternate": 96
+      },
+      "current": {
+        "active": 512,
+        "counted": 0,
+        "unmatched": 1024,
+        "whole_rx_service_max": 378,
+        "whole_rx_service_p95": 358,
+        "directory_word_reads": 53,
+        "forwarding": 70.0,
+        "observer_per_offered_packet": 65.5283203125,
+        "whole_rx_service_per_offered_packet": 331.8583984375,
+        "alternate": 108,
+        "third_set": 17,
+        "spill": 16
+      },
+      "reduction_pct": 16.017,
+      "identical_native_descriptor_writes": 3072
+    }
+  },
+  "directory_sweep": {
+    "full_tables": 64,
+    "distinct_indices": 32768,
+    "calls": 65536,
+    "cold_directory_word_reads": 65536,
+    "warm_directory_word_reads": 0,
+    "modeled_completions": 65536
+  },
+  "placement_model": {
+    "modeled_tables": 1024,
+    "seed": 7581,
+    "previous_active": 512,
+    "previous_mean_direct": 27.6123046875,
+    "current_active": 512,
+    "mean_direct": 18.49609375,
+    "max_direct": 31
+  },
+  "original_baseline": {
+    "sequential": {
+      "counted_v2": 512,
+      "counted_v4": 512,
+      "v2": 446.5078125,
+      "v3": 438.5703125,
+      "v4": 358.236328125,
+      "v4_reduction_vs_v2_pct": 19.769,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v2_collision": {
+      "counted_v2": 8,
+      "counted_v4": 512,
+      "v2": 380.67578125,
+      "v3": 438.5703125,
+      "v4": 358.236328125,
+      "v4_reduction_vs_v2_pct": 5.895,
+      "identical_native_descriptor_writes": 3072
+    },
+    "v3_collision": {
+      "counted_v2": 512,
+      "counted_v4": 512,
+      "v2": 446.5078125,
+      "v3": 464.1640625,
+      "v4": 358.236328125,
+      "v4_reduction_vs_v2_pct": 19.769,
+      "identical_native_descriptor_writes": 3072
+    },
+    "random": {
+      "counted_v2": 415,
+      "counted_v4": 512,
+      "v2": 433.4296875,
+      "v3": 447.2265625,
+      "v4": 366.7490234375,
+      "v4_reduction_vs_v2_pct": 15.384,
+      "identical_native_descriptor_writes": 3072
+    },
+    "concentrated": {
+      "counted_v2": 128,
+      "counted_v4": 512,
+      "v2": 395.9765625,
+      "v3": 492.3203125,
+      "v4": 358.236328125,
+      "v4_reduction_vs_v2_pct": 9.531,
+      "identical_native_descriptor_writes": 3072
+    }
+  }
+}

@@ -1,6 +1,10 @@
 ﻿# W1700K Stock-Port Current Reference
 
-## 2026-12-29 - Current r6 collision handling
+## 2026-12-29 - Current r6 RX and MLO selection
+
+Use a [fresh v4 export](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md) with `w1700k_ppe=qdma-v8`, mt76 release 14, `w1700k_latency=v1` in mt76 and mt7996e, and the matched [CODE `bd72e29a…` / DATA `833d83cf…` pins](../firmware/tx8-r6.json). Other AP package releases remain unchanged. The shared r6 label alone cannot identify the layout. TX7 remains the shipping selection and r5 the comparison.
+
+## 2026-12-29 - Earlier r6 collision handling
 
 Use a [fresh CDM4 v3 export](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md) with `w1700k_ppe=qdma-v7`, CODE `fb13c3e9…` and DATA `14de5a1a…`. The other package releases and station roles are unchanged from the v2 selection below. Verify the [matched pins](../firmware/tx8-r6.json). A stale r6 export shares the version label. The per-boot claim disallows a new observer after an Ethernet driver reload until a fresh checked boot. Shipping TX7 and the r5 selection remain unchanged.
 

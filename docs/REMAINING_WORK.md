@@ -1,6 +1,10 @@
 # Remaining W1700K Work
 
-## December 29, 2026 · Verify 512 active counters under turnover
+## December 29, 2026 · Compare v4 RX and MLO under load on the board
+
+Follow the [matched board procedure](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md#board-checks). Recheck 512 stable leases, full-table turnover, actual RX throughput, busy-slot recovery and shared-memory visibility against v3. For AP MLO compare a fixed split and steering on the same two awake links. Measure game and call p95/p99 latency, loss, jitter, per-link completions and bulk goodput, including degraded signal, channel changes and sleep. No synchronized three-radio RF result or physical DMA retirement has been established.
+
+## December 29, 2026 · Earlier v3 checks for turnover
 
 Use the [CDM4 v3 procedure](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md#board-checks) with QDMA v7. Verify actual MSG1 identity, cache and directory visibility, upper SRAM, same-hash reuse and the new lookup order. Measure goodput, packet rate, queue loss, CPU and latency on the same offered traffic with the observer off, local-only and fully enabled. Include replacement at full occupancy. Save both redacted samples and require all 512 leases to advance. Continue the MLO and hardware evidence gates below.
 

@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-29 - Faster CDM4 RX and pressure-aware AP MLO
+
+- Reduced the [measured RX instruction count](../research/checkpoints/2026-12-29-tx8-latency/PERFORMANCE.json) on every tested 512-flow workload. A third local set cut the average indexed count from 27.61 to 18.50 in 1,024 modeled full tables. The replacement writer matched 158 native cases, including delayed slots, exhausted budgets, changing inputs and wrap.
+- Added TID-based MLO burst selection across confirmed links, guarded by queue state, peer capability, power save and signal freshness. [Validation](../research/checkpoints/2026-12-29-tx8-latency/CHECKS.json) includes MCU signal decoding, ARM64 dequeue, the RV32 handoff and mixed game, audio and video traffic models.
+- Kept the shipping lock, r5 and the opt-in third-radio policy unchanged. [Board work](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md#board-checks) remains separate.
+
 ## 2026-12-29 - All 512 counters available across colliding hashes
 
 - Added the [v3 allocator and hart 2 lookup](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md). The packet path checks at most two local sets and one fixed directory cell. Every live counter stays in its original slot.
