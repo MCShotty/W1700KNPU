@@ -1,7 +1,6 @@
 """Rebuild the exact radio sources from two pinned local Git object stores."""
 
 from hashlib import sha256
-import json
 from pathlib import Path
 import subprocess
 
@@ -21,27 +20,19 @@ def export(repo, revision, folder, *paths):
 
 
 def build(folder, carrier, mt76, spec):
-    lock = json.loads((ROOT / "firmware/source-lock.json").read_bytes())
-    subdir = "package/kernel/mt76/patches"
-    base = folder / "carrier"
+    # Keep the r5 forward-path control on its own radio version. The
+    # carrier's 0007 patch supplied the concurrent-band bypass and none of
+    # the later TX7 patches changed that function.
+    baseline = folder / "before"
+    export(mt76, spec["baseline_mt76"], baseline, "mt7996")
+    patch = subprocess.check_output(
+        ["git", "-C", carrier, "show", spec["carrier"] + ":" + spec["baseline_bypass"]]
+    )
+    assert sha256(patch).hexdigest() == spec["baseline_bypass_sha256"]
+    subprocess.run(["patch", "-p1", "-s", "--batch", "--fuzz=0"], input=patch, cwd=baseline, check=True)
+    before = (baseline / "mt7996/main.c").read_text()
     radio = folder / "mt76"
-    export(carrier, lock["openwrt"]["base"], base, subdir)
-    export(mt76, lock["mt76"], radio)
-    overlay = ROOT / "firmware/overlay/openwrt" / subdir
-    pins = {row["path"]: row["sha256"] for row in lock["openwrt"]["changed_files"]}
-    patches = list((base / subdir).glob("*.patch"))
-    for path in overlay.glob("*.patch"):
-        assert sha256(path.read_bytes()).hexdigest() == pins[f"{subdir}/{path.name}"]
-        if path.name not in dict(tx8_candidate.RADIO_PATCHES):
-            patches.append(path)
-    assert len(patches) == 17
-    for path in sorted(patches, key=lambda p: p.name):
-        subprocess.run(
-            ["patch", "--batch", "--forward", "--fuzz=2", "-s", "-p1", "-i", path],
-            cwd=radio,
-            check=True,
-        )
-    before = (radio / "mt7996/main.c").read_text()
+    export(mt76, spec["mt76"], radio)
     for name, key in tx8_candidate.RADIO_PATCHES:
         candidate = ROOT / "firmware/tx8" / name
         assert sha256(candidate.read_bytes()).hexdigest() == spec[key]

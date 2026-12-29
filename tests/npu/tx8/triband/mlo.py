@@ -105,7 +105,8 @@ def verify(tree, folder, elf):
     init = (driver / "init.c").read_text()
     assert ".eml_capabilities = IEEE80211_EML_CAP_EMLSR_SUPP," in init
     assert "IEEE80211_EML_CAP_EMLMR_SUPPORT" not in init
-    assert "NL80211_EXT_FEATURE_AP_NEG_TTLM" not in init
+    assert "NL80211_EXT_FEATURE_AP_NEG_TTLM" in init
+    assert "NL80211_EXT_FEATURE_AP_ADV_TTLM" in init
     assert "NL80211_EXT_FEATURE_W1700K_NSTR" in init
     # The scheduler must resolve the station before choosing a queue.
     schedule = function(tx, "mt76_txq_schedule_list")
@@ -133,11 +134,7 @@ def verify(tree, folder, elf):
         function(header, "mt7996_tx8_named"),
         function(header, "mt7996_tx8_air_reset"),
         function(mcu, "mt7996_tx8_pair_result"),
-        mcu[
-            mcu.index("static u64 mt7996_tx8_rssi_sample") : mcu.index(
-                "int mt7996_mcu_get_per_sta_info("
-            )
-        ],
+        function(mcu, "mt7996_tx8_rssi_sample"),
         "\n".join(line[1:] for line in decoder.splitlines()),
         mac[mac.index("static u8\nmt7996_tx8_choose") : mac.index("/* The WLAN_IDX in the TXD")],
         function(mcu, "mt7996_tx8_emlsr_bands"),
@@ -177,13 +174,13 @@ def verify(tree, folder, elf):
     assert dll.exercise() == 8192
     assert dll.exercise_air() == 12288
     assert dll.exercise_trials() == 816
-    assert dll.exercise_latency() == 158
+    assert dll.exercise_latency() == 159
     assert dll.exercise_fade() == 15
     dll.latency_pair.argtypes = [C.c_int, C.c_int, C.c_uint]
     dll.latency_pair.restype = None
     dll.latency_select.argtypes = [C.c_uint32, C.c_uint8, C.c_uint, C.c_uint, C.c_uint]
     return {
-        "latency_guards": 158,
+        "latency_guards": 159,
         "signal_guards": 15,
         "interactive": interactive.verify(dll.latency_pair, dll.latency_select),
         "sensitivity": interactive.sensitivity(dll.latency_pair, dll.latency_select),

@@ -66,6 +66,7 @@ struct mt76_phy { struct { struct channel *chan; u8 width; } chandef;
 struct mt7996_phy { struct mt76_phy *mt76; struct mt7996_dev *dev; struct mt76_mib_stats mib; };
 struct mt76_dev { bool tx8_dual,closed; struct mt76_phy *phys[3]; struct { bool wed; } mmio; };
 struct mt7996_dev {
+    struct { atomic_t missed; u32 seq; } airtime;
     struct mt76_dev mt76;
     struct mt7996_tx8_counters tx8_hw[3];
     atomic64_t tx8_bad_event,tx8_no_station,tx8_poll_errors;

@@ -1,11 +1,11 @@
-Subject: [PATCH] wifi: carry per-link NSTR constraints to the r6 radio before station activation
+Subject: [PATCH] wifi: pass NSTR and link capacity to mt7996 and commit EML changes after ACK
 
 --- a/include/uapi/linux/nl80211.h
 +++ b/include/uapi/linux/nl80211.h
-@@ -3978,6 +3978,10 @@
- 	NL80211_ATTR_AP_REMOVAL_COUNT,
- 	NL80211_ATTR_AP_REMOVAL_TSF,
- 	NL80211_ATTR_AP_REMOVAL_TBTT_BOOTTIME,
+@@ -4306,6 +4306,10 @@
+ 
+ 	NL80211_ATTR_BROADCAST_TWT_DEMAND,
+ 	NL80211_ATTR_RESTRICTED_TWT_DEMAND,
 +
 +	/* Private to the matched W1700K r6 backports and wpad packages.
 +	 * u16 NSTR partner link IDs on ADD_LINK_STA only. */
@@ -13,55 +13,69 @@ Subject: [PATCH] wifi: carry per-link NSTR constraints to the r6 radio before st
  
  	/* add attributes here, update the policy in nl80211.c */
  
-@@ -7546,6 +7550,7 @@
- 	NL80211_EXT_FEATURE_MSCS,
- 	NL80211_EXT_FEATURE_AP_REMOVAL_TIMER_OFFLOAD,
- 	NL80211_EXT_FEATURE_AP_NEG_TTLM,
+@@ -7988,6 +7992,7 @@
+ 	NL80211_EXT_FEATURE_CSA_BEACON_UPDATE,
+ 	NL80211_EXT_FEATURE_MBSSID_AP_REMOVAL,
+ 	NL80211_EXT_FEATURE_DFS_CAC_AFTER_CSA,
 +	NL80211_EXT_FEATURE_W1700K_NSTR,
  
  	/* add new features before the definition below */
  	NUM_NL80211_EXT_FEATURES,
 --- a/include/net/cfg80211.h
 +++ b/include/net/cfg80211.h
-@@ -1812,8 +1812,10 @@
-  * @s1g_capa: S1G capabilities of station
-  * @uhr_capa: UHR capabilities of the station
+@@ -1903,8 +1903,12 @@
   * @uhr_capa_len: the length of the UHR capabilities
+  * @cip_cap_set: If CIP capabilities are present, required for CIP stations
+  * @cip_cap: CIP capabilities of station
++ * @w1700k_peer_cap: MLD capabilities supplied at link add, zero if unknown
 + * @w1700k_nstr: partner link IDs reported by an affiliated non-AP station
   */
  struct link_station_parameters {
 +	u16 w1700k_nstr;
++	u16 w1700k_peer_cap;
  	const u8 *mld_mac;
  	int link_id;
  	const u8 *link_mac;
 --- a/include/net/mac80211.h
 +++ b/include/net/mac80211.h
-@@ -2638,9 +2638,11 @@
+@@ -2659,9 +2659,13 @@
   *	operates on multiple configurations of rx_nss.
   * @txpwr: the station tx power configuration
   *
++ * @w1700k_peer_cap: MLD capabilities supplied at link add, zero if unknown
 + * @w1700k_nstr: NSTR partners in peer link ID space, immutable after add
   */
  struct ieee80211_link_sta {
  	struct ieee80211_sta *sta;
 +	u16 w1700k_nstr;
++	u16 w1700k_peer_cap;
  
  	u8 addr[ETH_ALEN];
  	u8 link_id;
 --- a/net/wireless/nl80211.c
 +++ b/net/wireless/nl80211.c
-@@ -1079,6 +1079,7 @@
+@@ -1100,6 +1100,8 @@
  	[NL80211_ATTR_MLO_SUPPORT] = { .type = NLA_FLAG },
  	[NL80211_ATTR_MAX_NUM_AKM_SUITES] = { .type = NLA_REJECT },
  	[NL80211_ATTR_EML_CAPABILITY] = { .type = NLA_U16 },
 +	[NL80211_ATTR_W1700K_NSTR] = { .type = NLA_U16 },
++	[NL80211_ATTR_MLD_CAPA_AND_OPS] = { .type = NLA_U16 },
  	[NL80211_ATTR_PUNCT_BITMAP] =
  		NLA_POLICY_FULL_RANGE(NLA_U32, &nl80211_punct_bitmap_range),
  
-@@ -19596,6 +19597,17 @@
+@@ -20115,6 +20117,26 @@
  		return -EINVAL;
  
  	params.link_id = nla_get_u8(info->attrs[NL80211_ATTR_MLO_LINK_ID]);
++
++	if (info->attrs[NL80211_ATTR_MLD_CAPA_AND_OPS]) {
++		if (!add || dev->ieee80211_ptr->iftype != NL80211_IFTYPE_AP ||
++		    !wiphy_ext_feature_isset(&rdev->wiphy,
++					     NL80211_EXT_FEATURE_W1700K_NSTR))
++			return -EOPNOTSUPP;
++		params.w1700k_peer_cap =
++			nla_get_u16(info->attrs[NL80211_ATTR_MLD_CAPA_AND_OPS]);
++	}
 +
 +	if (info->attrs[NL80211_ATTR_W1700K_NSTR]) {
 +		if (!add || dev->ieee80211_ptr->iftype != NL80211_IFTYPE_AP ||
@@ -78,13 +92,15 @@ Subject: [PATCH] wifi: carry per-link NSTR constraints to the r6 radio before st
  		params.supported_rates =
 --- a/net/mac80211/cfg.c
 +++ b/net/mac80211/cfg.c
-@@ -2465,6 +2465,9 @@
+@@ -2775,6 +2775,11 @@
  
  	if (!link || !link_sta)
  		return -EINVAL;
 +
-+	if (mode == STA_LINK_MODE_NEW)
++	if (mode == STA_LINK_MODE_NEW) {
 +		link_sta->pub->w1700k_nstr = params->w1700k_nstr;
++		link_sta->pub->w1700k_peer_cap = params->w1700k_peer_cap;
++	}
  
  	/*
  	 * We should not have any changes in NDI station, its capabilities are
@@ -136,15 +152,15 @@ Subject: [PATCH] wifi: carry per-link NSTR constraints to the r6 radio before st
 +		return;
 +	}
  
- 	ieee80211_send_eml_op_mode_notif(sdata, mgmt, opt_len);
- }
+ 	sta->eml = eml_params;
+ 	sta->eml.control &= IEEE80211_EML_CTRL_EMLSR_MODE |
 --- a/net/mac80211/main.c
 +++ b/net/mac80211/main.c
-@@ -1816,4 +1816,5 @@
+@@ -1826,4 +1826,5 @@
  module_exit(ieee80211_exit);
  
  MODULE_DESCRIPTION("IEEE 802.11 subsystem");
-+MODULE_INFO(w1700k_mlo, "v1");
++MODULE_INFO(w1700k_mlo, "v3");
  MODULE_LICENSE("GPL");
 --- a/net/wireless/core.c
 +++ b/net/wireless/core.c
@@ -152,7 +168,7 @@ Subject: [PATCH] wifi: carry per-link NSTR constraints to the r6 radio before st
  #define RADIO_DEBUGFSDIR_MAX_LEN	8
  
  MODULE_AUTHOR("Johannes Berg");
-+MODULE_INFO(w1700k_mlo, "v1");
++MODULE_INFO(w1700k_mlo, "v3");
  MODULE_LICENSE("GPL");
  MODULE_DESCRIPTION("wireless configuration support");
  MODULE_ALIAS_GENL_FAMILY(NL80211_GENL_NAME);

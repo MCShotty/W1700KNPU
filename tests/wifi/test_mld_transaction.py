@@ -36,10 +36,9 @@ def sha(data):
 
 def extract(source, name):
     start = source.index(f'function {name}(')
-    end = re.search(r'^function |^const ', source[start + 1:], re.MULTILINE)
+    end = re.search(r'^}', source[start:], re.MULTILINE)
     assert end, f'No boundary after {name}'
-    text = source[start:start + 1 + end.start()].rstrip()
-    assert text.endswith('}'), name
+    text = source[start:start + end.end()]
     return text + '\n'
 
 
@@ -154,6 +153,15 @@ function iface_reload_config(name, phydev, config, old_config) {
   return current.kind == 'sync';
 }
 function iface_update_supplicant_macaddr(phydev) {}
+function iface_macaddr_sync(phydev, config) {}
+function iface_macaddr_prune(name, config) {}
+function iface_link_reload_cancel(name) {}
+function iface_link_reload_start() { die('Unexpected asynchronous link removal'); }
+function mld_address_transfers() { return {}; }
+function mld_links_release(next, prev) {}
+function mld_sync_ownership(table) {
+  check(table == hostapd.data.mld, 'MAC sync must use the current MLD map');
+}
 function iface_restart(phydev, config, old_config, complete) {
   let pending = { phy: phydev.name, complete, result: current.result };
   check(!hostapd.data.pending_config[phydev.name], 'Overlapping same-phy work');

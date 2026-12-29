@@ -25,7 +25,33 @@ def checkout(url, commit, dest):
     run('git', 'checkout', '--detach', 'FETCH_HEAD', cwd=dest)
 
 
+def import_carrier(dest, source):
+    """Copy only absent, hash-pinned regular files. Never check out the old fork."""
+    commit = source['commit']
+    if len(commit) != 40 or any(c not in '0123456789abcdef' for c in commit):
+        raise ValueError('Invalid board carrier commit')
+    if subprocess.run(['git', 'cat-file', '-e', commit + '^{commit}'], cwd=dest,
+                      stderr=subprocess.DEVNULL).returncode:
+        run('git', 'fetch', '--no-tags', '--no-write-fetch-head', '--depth=1',
+            source['url'], commit, cwd=dest)
+    for entry in source['files']:
+        name = entry['path']
+        path = dest / name
+        if (Path(name).parts[:1] not in (('target',), ('package',)) or '..' in Path(name).parts or
+                path.resolve() != dest.resolve() / name or entry['mode'] not in ('0o644', '0o755')):
+            raise ValueError(f'Invalid board carrier path or mode: {name}')
+        data = subprocess.check_output(['git', 'cat-file', 'blob', f'{commit}:{name}'], cwd=dest)
+        if hashlib.sha256(data).hexdigest() != entry['sha256']:
+            raise ValueError(f'Board carrier source hash mismatch: {name}')
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('xb') as f:
+            f.write(data)
+        path.chmod(int(entry['mode'], 8))
+
+
 def apply(label, dest, lock):
+    if label == 'openwrt' and 'carrier_sources' in lock:
+        import_carrier(dest, lock['carrier_sources'])
     patch = ROOT / 'firmware/patches' / f'{label}.patch'
     run('git', 'apply', '--check', str(patch), cwd=dest)
     run('git', 'apply', str(patch), cwd=dest)
@@ -70,7 +96,15 @@ def main():
         checkout(feed['url'], commit, destination / 'feeds' / name)
     apply('luci', destination / 'feeds/luci', lock)
     run('./scripts/feeds', 'update', '-i', cwd=destination)
-    run('./scripts/feeds', 'install', '-a', cwd=destination)
+    if lock.get('tx8_revision') == 'r6':
+        # The optional Qt 5 and 6 GUI menus in this video feed have
+        # recursive dependencies. Only the following video libraries
+        # are referenced by the non-GUI package indexes for this board.
+        for feed in lock['feeds']:
+            packages = ('libva', 'libmesa', 'libwayland', 'libgraphene') if feed == 'video' else ('-a',)
+            run('./scripts/feeds', 'install', '-p', feed, *packages, cwd=destination)
+    else:
+        run('./scripts/feeds', 'install', '-a', cwd=destination)
     shutil.copy2(ROOT / 'firmware/build.config', destination / '.config')
     run('make', 'defconfig', cwd=destination)
     print(f'Prepared and source-hash-verified: {destination}')

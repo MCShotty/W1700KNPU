@@ -63,7 +63,7 @@ int main(void)
 				client.mld_info.common_info.mld_capa = 0x1002;
 				observed = capacity = 0;
 				rc = hostapd_sta_add(&ap, mac, 1, 0, NULL, 0, 1,
-						     NULL, NULL, NULL, 0, NULL, 0,
+						     NULL, NULL, NULL, 0, NULL, 0, NULL, 0,
 						     NULL, 0, 0, 0, 0, 0, mac, partner,
 						     0x181b, false);
 				if (partner && !feature && i > 0) {

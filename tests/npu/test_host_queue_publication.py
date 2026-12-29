@@ -50,7 +50,7 @@ def function(source, name):
     masked = re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'',
                     lambda m: ' ' * len(m[0]), source, flags=re.S)
     match = re.search(r'(?m)^(?:static\s+(?:inline\s+)?)?'
-                      r'(?:int|void|u32|bool|struct mt76_queue\s*\*)\s*'
+                      r'(?:int|void|u8|u32|u64|bool|struct mt76_queue\s*\*)\s*'
                       + re.escape(name) + r'\s*\([^;{}]*\)\s*\{', masked)
     assert match, name
     end, depth = match.end(), 1

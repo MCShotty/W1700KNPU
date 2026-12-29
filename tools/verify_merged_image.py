@@ -258,6 +258,22 @@ def image_versions(root, build, lock):
     if revision.endswith('-tx8-r6') or 'tx8_revision' in lock:
         import tx8_candidate
         spec = tx8_candidate.read_spec(root, 'r6')
+        inputs = tx8_candidate.mainline_inputs(root, spec)
+        base = json.loads(inputs[tx8_candidate.MAINLINE])
+        if (lock.get('upstream_branch') != 'main' or lock['openwrt']['base'] != base['openwrt'] or
+                lock.get('official_openwrt_integrated') != base['openwrt'] or
+                lock.get('carrier_sources', {}).get('commit') != spec['carrier'] or
+                lock.get('carrier_sources', {}).get('files') != base['carrier_files'] or
+                lock['snapshot'] != spec['snapshot'] or kernel != spec['kernel'] or mt76 != spec['mt76'] or
+                revision != spec['version'] or {k: v['commit'] for k, v in lock['feeds'].items()} != base['feeds']):
+            raise ValueError('TX8 r6 mainline, board, kernel, feed or version mismatch')
+        for name, tree, entries in [('openwrt', build, base['openwrt_files']),
+                                    ('luci', build / 'feeds/luci', base['luci_files'])]:
+            locked = {r['path']: r['sha256'] for r in lock[name]['changed_files']}
+            for row in entries:
+                path, digest = row['path'], row['sha256']
+                if locked.get(path) != digest or sha(tree / path) != digest:
+                    raise ValueError(f'TX8 r6 {name} input mismatch: {path}')
         for recipe_path, digest in (spec['recipes'] | spec['flowsense_files']).items():
             if files.get(recipe_path) != digest or sha(build / recipe_path) != digest:
                 raise ValueError(f'TX8 r6 package recipe mismatch: {recipe_path}')
@@ -278,7 +294,8 @@ def image_versions(root, build, lock):
                for pin in (carrier, upstream)):
         raise ValueError('Invalid pinned carrier or integrated revision')
     snapshot = lock.get('snapshot', '')
-    tag = re.fullmatch(r'ubi2-[0-9]{8}-([0-9a-f]{8})-checked-npu-(tx[0-9]+(?:-r[1-9][0-9]*)?)', snapshot)
+    prefix = 'main' if revision.endswith('-tx8-r6') else 'ubi2'
+    tag = re.fullmatch(prefix + r'-[0-9]{8}-([0-9a-f]{8})-checked-npu-(tx[0-9]+(?:-r[1-9][0-9]*)?)', snapshot)
     suffix = ''
     if tag:
         if 'official_openwrt_integrated' not in lock or tag[1] != upstream[:8]:
@@ -310,6 +327,7 @@ def module(path, kernel):
 
 def verify_r6_defaults(root):
     # The candidate initializes a new config. A sysupgrade may keep a different one.
+    options = ('flow_offloading', 'flow_offloading_hw', 'flow_offloading_bridge')
     sections = []
     current = None
     for raw in (root / 'etc/config/firewall').read_text().splitlines():
@@ -320,25 +338,25 @@ def verify_r6_defaults(root):
                 current = {}
                 sections.append(current)
         elif current is not None and line[:1] == ['option'] and len(line) >= 2:
-            if line[1] in ('flow_offloading', 'flow_offloading_hw'):
+            if line[1] in options:
                 if line[1] in current or len(line) != 3:
                     raise ValueError('Ambiguous firewall offload default')
                 current[line[1]] = line[2]
-    if sections != [{'flow_offloading': '1', 'flow_offloading_hw': '1'}]:
+    if sections != [dict.fromkeys(options, '1')]:
         raise ValueError('Missing r6 hardware flow offload defaults')
-    if b'w1700k-nstr-v2' not in (root / 'usr/sbin/wpad').read_bytes():
+    if b'w1700k-nstr-v3' not in (root / 'usr/sbin/wpad').read_bytes():
         raise ValueError('Missing r6 wpad NSTR support')
 
 
 def verify_radio_revision(name, info, revision):
     if name == 'airoha-eth.ko':
         tags = [v for v in info if v.startswith('w1700k_ppe=')]
-        if tags != (['w1700k_ppe=qdma-v8'] if revision.endswith('-tx8-r6') else []):
+        if tags != (['w1700k_ppe=qdma-v9'] if revision.endswith('-tx8-r6') else []):
             raise ValueError('Ethernet driver does not match the selected PPE revision')
         return
     if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):
         mlo = [v for v in info if v.startswith('w1700k_mlo=')]
-        if mlo != (['w1700k_mlo=v2'] if revision.endswith('-tx8-r6') else []):
+        if mlo != (['w1700k_mlo=v3'] if revision.endswith('-tx8-r6') else []):
             raise ValueError(f'{name} does not match the selected TX8 radio revision (MLO)')
     if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
         return
@@ -349,8 +367,8 @@ def verify_radio_revision(name, info, revision):
     roles = [v for v in info if v.startswith('w1700k_roles=')]
     latency = [v for v in info if v.startswith('w1700k_latency=')]
     if (tags != (['w1700k_tx8=r6'] if r6 else []) or
-            latency != (['w1700k_latency=v1'] if r6 and name in ('mt76.ko', 'mt7996e.ko') else []) or
-            roles != (['w1700k_roles=v1'] if r6 and name == 'mt7996e.ko' else []) or
+            latency != (['w1700k_latency=v2'] if r6 and name in ('mt76.ko', 'mt7996e.ko') else []) or
+            roles != (['w1700k_roles=v2'] if r6 and name == 'mt7996e.ko' else []) or
             counters != (['w1700k_counters=v1'] if r6 and name == 'mt7996e.ko' else []) or
             wmm != (['w1700k_wmm=guard-v1'] if r6 and name == 'mt7996e.ko' else [])):
         raise ValueError(f'{name} does not match the selected TX8 radio revision')
@@ -500,6 +518,11 @@ def main():
                 'w1700k-npu-status', 'luci-app-w1700k-npu', 'luci-app-sqm',
                 'luci-app-w1700k-softether-server', 'luci-app-airoha-flowsense',
                 'luci-app-airoha-npu', 'luci-app-w1700k-fancontrol', 'luci-app-mlo', 'luci-app-wifi7')
+    if revision.endswith('-tx8-r6'):
+        required += ('kmod-airoha-eth', 'kmod-dsa-mt7530', 'kmod-dsa-mt7530-mmio',
+                     'kmod-nf-flow', 'kmod-nft-offload', 'kmod-nft-bridge', 'firewall4', 'wifi-scripts')
+        if packages.get('airoha-en7581-mt7996-npu-firmware') != '20261124_p7-r6':
+            raise ValueError('Unexpected r6 firmware package version')
     assert set(required) <= packages.keys(), sorted(set(required) - packages.keys())
     assert re.split(r'[~-]', packages['kernel'], maxsplit=1)[0] == release
     modules = {}
@@ -513,6 +536,16 @@ def main():
             assert 'mt76_npu_init' in imports
     if revision.endswith('-tx8-r6'):
         verify_r6_defaults(root)
+        # Reject a mixed upgrade containing old switch modules or the
+        # unmodified flowtable implementation without peer cleanup.
+        modules_dir = root / 'lib/modules' / release
+        for name in ('mt7530.ko', 'mt7530-mmio.ko', 'nft_meta_bridge.ko', 'nf_conntrack_bridge.ko',
+                     'nf_flow_table_inet.ko'):
+            if not (modules_dir / name).is_file():
+                raise ValueError(f'Missing r6 network module: {name}')
+        _, definitions, _ = module(modules_dir / 'nf_flow_table.ko', release)
+        if 'nf_flow_table_cleanup_peer' not in definitions:
+            raise ValueError('Missing r6 per-peer flow teardown')
         for name in ('cfg80211.ko', 'mac80211.ko'):
             wireless, _, _ = module(root / 'lib/modules' / release / name, release)
             verify_radio_revision(name, wireless['info'], revision)

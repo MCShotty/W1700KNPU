@@ -2,20 +2,26 @@
 /* Real RX parser, type declarations, mapping and polling. Only kernel services
  * and radio replies are modeled. Link 1 and link 2 share a default station.
  */
-struct ieee80211_sta { u64 tx[8], rx[8]; };
+struct mt7996_sta { u32 airtime_seq; u64 airtime_tx[4],airtime_rx[4]; };
+struct ieee80211_sta { u64 tx[8], rx[8]; struct mt7996_sta drv_priv[1]; };
+struct mt7996_sta_link;
 struct mt76_wcid {
     struct ieee80211_sta *sta;
     unsigned phy_idx, rate;
     struct {u64 tx_bytes, rx_bytes, tx_packets, rx_packets;} stats;
 };
 static struct ieee80211_sta sta;
-static struct mt76_wcid wcids[] = {{.sta=&sta,.phy_idx=1}, {.sta=&sta,.phy_idx=2}, {.phy_idx=1}, {.sta=&sta,.phy_idx=3}};
+struct mt7996_sta_link { struct mt76_wcid wcid; u64 airtime_tx,airtime_rx; };
+static struct mt7996_sta_link links[] = {
+    {.wcid={.sta=&sta,.phy_idx=1}}, {.wcid={.sta=&sta,.phy_idx=2}},
+    {.wcid={.phy_idx=1}}, {.wcid={.sta=&sta,.phy_idx=3}}
+};
 static unsigned requests[UNI_ALL_STA_MAX_NUM];
 static bool failed_pull;
 static struct mt76_wcid *lookup(u16 idx)
 {
     assert(in_rcu);
-    return idx < ARRAY_SIZE(wcids) ? &wcids[idx] : NULL;
+    return idx < ARRAY_SIZE(links) ? &links[idx].wcid : NULL;
 }
 static int mt7996_mcu_get_all_sta_info(struct mt7996_phy *phy, u16 tag)
 {
@@ -32,7 +38,17 @@ static void ieee80211_sta_register_airtime(struct ieee80211_sta *sta,u8 tid,u32 
 #define rcu_read_unlock() do { assert(in_rcu); in_rcu=false; } while (0)
 #define mt76_wcid_ptr(dev,i) lookup(i)
 #define wcid_to_sta(w) ((w) ? (w)->sta : NULL)
-#define mt7996_mcu_update_tx_gi(rate,info) 0
+#define mt7996_mcu_update_tx_rate(dev,w,r) ((void)0)
+#define container_of(p,t,f) ((t *)((char *)(p)-offsetof(t,f)))
+#define div_u64(x,y) ((x)/(y))
+#define U32_MAX UINT32_MAX
+#define atomic_inc_return(p) (++*(p))
+#define atomic_set(p,n) (*(p)=(n))
+#define mt7996_mac_sta_airtime_clear(d) ((d)->airtime.missed=0)
+#define mt7996_mac_sta_poll(d) ((void)0)
+#define MT7996_AIRTIME_MISSED_MAX 4
+#define MT7996_ADM_STAT_PER_EVENT 40
+#define MT7996_ADM_STAT_EXT_PER_EVENT 25
 #define dev_err(...) abort()
 #define mtk_wed_device_active(p) (*(p))
 #define sk_buff rx_packet
@@ -139,16 +155,18 @@ static void check_counters(struct mt7996_phy *phy)
     r->airtime[1].tx[3]=9;
     r->sta_num=2; r->len=size+36-4; RX(head+size+36);
     assert(c->airtime_rows==1 && d->tx8_hw[2].airtime_rows==1);
-    assert(!c->tx_us[0] && c->tx_us[1]==99996 && c->tx_us[2]==200000 && c->tx_us[3]==4);
-    assert(sta.tx[0]==200000 && sta.tx[4]==99996 && sta.tx[1]==4 && sta.tx[6]==9);
+    /* MIB counters tick every 1.024 us, with rounding per AC. */
+    assert(links[0].airtime_tx==307199 && links[1].airtime_tx==9);
+    assert(!c->tx_us[0] && c->tx_us[1]==102395 && c->tx_us[2]==204800 && c->tx_us[3]==4);
+    assert(sta.tx[0]==204800 && sta.tx[4]==102395 && sta.tx[1]==4 && sta.tx[6]==9);
     assert(sta.rx[6]==12 && c->rx_us[0]==12 && d->tx8_hw[2].tx_us[0]==9);
     sample(p,0,1); check_packet(15,0);
-    assert(w->air_limit && w->sample_us==100000);
+    assert(w->air_limit && w->sample_us==102399);
     sample(p,0,1); check_packet(15,31);
     r->sta_num=1; r->len=size-4;
     r->airtime[0].tx[0]=0; r->airtime[0].tx[2]=0; r->airtime[0].rx[3]=300000;
     RX(head+size); sample(p,200,0); assert(!w->sample_us);
-    r->airtime[0].tx[2]=99999; RX(head+size); sample(p,200,0);
+    r->airtime[0].tx[2]=97656; RX(head+size); sample(p,200,0);
     assert(!w->air_limit && w->sample_us==99999);
     r->airtime[0].tx[2]=100000; RX(head+size); jiffies+=HZ+1;
     sample(p,0,0); assert(!w->sample_us);
@@ -166,10 +184,10 @@ static void check_counters(struct mt7996_phy *phy)
     r->msdu_cnt[0].tx_msdu_cnt=301; r->msdu_cnt[0].rx_msdu_cnt=302;
     RX(head+base+12); tx8_mcu_counters=false; RX(head+base+12);
     assert(c->msdu_rows==1 && c->tx_msdu==301 && c->rx_msdu==302);
-    assert(!wcids[0].stats.tx_bytes && !wcids[0].stats.rx_bytes &&
-           !wcids[0].stats.tx_packets && !wcids[0].stats.rx_packets);
+    assert(!links[0].wcid.stats.tx_bytes && !links[0].wcid.stats.rx_bytes &&
+           !links[0].wcid.stats.tx_packets && !links[0].wcid.stats.rx_packets);
     sample(p,0,0);
     d->mt76.tx8_dual=false; RX(head+base+12); d->mt76.tx8_dual=true;
-    assert(wcids[0].stats.tx_packets==301 && wcids[0].stats.rx_packets==302);
+    assert(links[0].wcid.stats.tx_packets==301 && links[0].wcid.stats.rx_packets==302);
 #undef RX
 }

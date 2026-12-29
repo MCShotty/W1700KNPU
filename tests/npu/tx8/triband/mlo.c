@@ -9,6 +9,8 @@
 typedef uint8_t u8;
 typedef uint64_t u64;
 static uint32_t jiffies;
+#define HZ 250
+#define DIV_ROUND_UP(n,d) (((n)+(d)-1)/(d))
 #define min_t(t,a,b) ((t)(a)<(t)(b)?(t)(a):(t)(b))
 #define msecs_to_jiffies(n) (((n)+3U)/4U)
 #define MT7996_NPU_TX_RING_SIZE 1024
@@ -39,6 +41,9 @@ struct mt76_tx_cb { u32 tx8_air, wcid, pktid; };
 #define IEEE80211_TX_CTRL_PS_RESPONSE BIT(5)
 #define IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS 15
 #define MT76_RESET 1
+#define MT_BAND0 0
+#define noinline __attribute__((noinline))
+#define U32_MAX UINT32_MAX
 #define MT76_STATE_RUNNING 0
 #define ETH_HLEN 14
 #define ETH_P_PAE 0x888e
@@ -85,19 +90,21 @@ enum {MT_WCID_FLAG_PS, IEEE80211_MLD_MAX_NUM_LINKS=15,
 struct mt76_wcid { unsigned link_valid,link_id,phy_idx,idx,flags,sta,hw_key_idx; };
 struct mt76_dev { bool tx8_dual; struct {atomic64_t submitted,txfree;} tx8_band[3]; struct mt76_phy *phys[3]; struct mt76_wcid *wcid[128]; };
 #include "txs.inc"
-struct mt7996_dev { struct mt76_dev mt76; atomic64_t tx8_latency_veto,tx8_latency_load,tx8_latency_blocked,tx8_latency_restore,tx8_latency_fade;
+struct mt7996_dev { struct mt76_dev mt76; struct { u64 survey; } tx8_hw[3];
+                    atomic64_t tx8_ppe_preferred,tx8_ppe_alternate; atomic64_t tx8_latency_veto,tx8_latency_load,tx8_latency_blocked,tx8_latency_restore,tx8_latency_fade;
                     struct mt7996_tx8_probe tx8_probe[3]; int tx8_mlo_ps,tx8_mlo_primary,tx8_mlo_secondary;
                     int tx8_emlsr_updates,tx8_emlsr_errors,tx8_third_blocked; };
 struct ieee80211_hw { struct mt7996_dev *dev; };
 struct mt76_vif_link { u8 band_idx; };
 struct mt7996_vif_link { struct mt76_vif_link mt76; };
-struct mt7996_vif { int tx8_changing; struct { struct mt76_vif_link *link[15]; } mt76; };
+struct mt7996_vif { u16 quiet_links,attlm_links,attlm_stop_links; int tx8_changing; struct { struct mt76_vif_link *link[15]; } mt76; };
 struct ieee80211_bss_conf { bool enable_beacon,csa_active; unsigned link_id; };
 struct ieee80211_vif { u16 valid_links,active_links,dormant_links,suspended_links; int type;
                        struct ieee80211_bss_conf *link_conf[15];
                        struct mt7996_vif *drv_priv; struct mt7996_vif_link *link[15]; };
 struct mt7996_sta_link { struct mt76_wcid wcid; struct mt7996_sta *sta; bool connected; u64 tx8_signal; };
-struct mt7996_sta { u64 tx8_burst[8]; u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links,peer_mld_links,tx8_setup_links; u32 tx8_pair,tx8_air_gate;
+struct mt7996_sta { bool tx8_peer_changing,tx8_key_error; u16 tx_released_links; u8 fw_mld_link_id, fw_sec_link_id, eml_bands;
+                    struct { bool valid; u16 downlink[8]; } neg_ttlm; u64 tx8_burst[8]; u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links,peer_mld_links,tx8_setup_links; u32 tx8_pair,tx8_air_gate;
                     struct mt7996_vif *vif; struct mt7996_sta_link *link[15]; };
 struct ieee80211_link_sta { u16 w1700k_nstr,w1700k_peer_cap; u8 link_id; struct ieee80211_sta *sta; };
 struct ieee80211_sta { u16 valid_links,eml_cap; bool mlo,wme; u8 addr[6]; struct mt7996_sta *drv_priv;
@@ -107,6 +114,7 @@ struct ieee80211_eml_params { u8 control,link_id; u16 link_bitmap; };
 struct sta_rec_eht_mld { u8 str_cap[3]; u16 eml_cap; };
 struct mld_link_info { u8 nstr_bitmap_len, nstr_bitmap[2]; };
 static int locks, fail, sent;
+static bool tx8_ppe_mlo=true;
 static u8 tx8_tid_secondary=0xaa,tx8_third_tids,tx8_latency_tids=0xf9;
 static struct mt76_phy phys[3];
 static struct mt76_queue rings[2];
@@ -125,6 +133,7 @@ static int mt7996_mcu_set_emlsr_mode(struct mt7996_dev *d,struct ieee80211_vif *
     assert(locks==1);
     if (bands<0) return bands;
     sent=bands;
+    if (!fail) ((struct mt7996_sta *)s->drv_priv)->eml_bands=bands;
     return fail ? -EIO : 0;
 }
 
@@ -165,6 +174,7 @@ static void setup(void)
         d.mt76.phys[i]=&phys[i]; d.mt76.wcid[100+i]=&sl[i].wcid;
         sta.valid_links|=BIT(n);
     }
+    ms.fw_mld_link_id=id[1]; ms.fw_sec_link_id=id[2];
     ms.tx8_pair=101|(102<<16);
     vif.active_links=vif.valid_links=sta.valid_links;
 }
@@ -208,6 +218,15 @@ int exercise(void)
         }
     }
     assert(d.tx8_mlo_ps==2048);
+    /* Only one confirmed role: both IDs may still name the same
+     * link. Exercise missing and duplicate high halves. */
+    for (int duplicate=0;duplicate<2;duplicate++) {
+        setup();
+        tx8_tid_secondary=0xaa;
+        ms.fw_sec_link_id=ms.fw_mld_link_id;
+        ms.tx8_pair=101|(duplicate ? (101<<16) : 0);
+        for(int tid=0;tid<8;tid++) assert(select_tid(tid)==&sl[1].wcid);
+    }
     setup();
     tx8_tid_secondary=0xaa;
     assert(select_tid(16)==&sl[1].wcid);
@@ -265,8 +284,8 @@ int exercise_air(void)
         if (a==b) continue;
         int c=3-a-b;
         setup();
-        ms.deflink_id=id[a];
-        ms.seclink_id=id[b];
+        ms.deflink_id=ms.fw_mld_link_id=id[a];
+        ms.seclink_id=ms.fw_sec_link_id=id[b];
         ms.peer_mld_links=sta.valid_links;
         u32 pair=(100+a)|((100+b)<<16);
         mt7996_tx8_pair_result(&ms,pair,sta.valid_links,0);
@@ -329,16 +348,18 @@ int exercise_air(void)
         CHECK_NO_AIR(skb.headlen,13);
         CHECK_NO_AIR(skb.data[0],1);
 #undef CHECK_NO_AIR
-        /* Removing b does not program a replacement. A tentative host
-         * successor c must remain ineligible, including on a lost reply. */
+        /* The original peer pair is immutable. Linux's choice of a
+         * successor and a later STA_REC cannot name a third TX WCID. */
         ms.seclink_id=id[c];
+        assert(select_tid(3)==&sl[b].wcid);
+        ms.tx_released_links=BIT(id[b]);
         assert(select_tid(3)==&sl[a].wcid);
         u32 candidate=(100+a)|((100+c)<<16);
         mt7996_tx8_pair_result(&ms,candidate,sta.valid_links,-EIO);
         assert(select_tid(3)==&sl[a].wcid);
         assert(!mt7996_tx8_named(&ms,100+c));
         mt7996_tx8_pair_result(&ms,candidate,sta.valid_links,0);
-        assert(select_tid(3)==&sl[c].wcid);
+        assert(select_tid(3)==&sl[a].wcid);
         mt7996_tx8_pair_result(&ms,0,sta.valid_links,0);
         assert(ms.tx8_pair==candidate);
         mt7996_tx8_pair_result(&ms,(100+b)|((100+a)<<16),sta.valid_links,-EIO);
@@ -426,8 +447,8 @@ void latency_pair(int a, int b, unsigned mask)
     tx8_tid_secondary=0xaa;
     mv.tx8_changing=0;
     sta.eml_cap=0;
-    ms.deflink_id=id[a];
-    ms.seclink_id=id[b];
+    ms.deflink_id=ms.fw_mld_link_id=id[a];
+    ms.seclink_id=ms.fw_sec_link_id=id[b];
     ms.peer_mld_links=sta.valid_links;
     mt7996_tx8_pair_result(&ms,(100+a)|((100+b)<<16),sta.valid_links,0);
     for(int i=0;i<3;i++) {
@@ -510,7 +531,12 @@ int exercise_latency(void)
     KEEP(vif.dormant_links, BIT(id[2]));
     KEEP(vif.active_links, BIT(id[1]));
     KEEP(ms.tx8_setup_links,0);
-    KEEP(mv.tx8_changing,1);
+    mv.tx8_changing=1;
+    assert(!select_tid(6)); count++;
+    mv.tx8_changing=0;
+    ms.tx8_peer_changing=true;
+    assert(!select_tid(6)); count++;
+    ms.tx8_peer_changing=false;
     KEEP(peer[2].w1700k_nstr, BIT(id[1]));
     KEEP(peer[1].w1700k_nstr, BIT(id[2]));
     KEEP(peer[2].w1700k_peer_cap,0);
@@ -560,8 +586,8 @@ int exercise_latency(void)
     unsigned restored=d.tx8_latency_restore;
     assert(select_tid(6)==&sl[1].wcid);
     assert(d.tx8_latency_restore==restored+1);
-    ms.deflink_id=id[2];
-    ms.seclink_id=id[1];
+    ms.deflink_id=ms.fw_mld_link_id=id[2];
+    ms.seclink_id=ms.fw_sec_link_id=id[1];
     ms.tx8_pair=102|(101<<16);
     assert(latency_select(1151,6,0,0,0)==2);
     conf[2].csa_active=true;

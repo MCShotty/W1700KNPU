@@ -10,6 +10,7 @@
 typedef uint8_t u8;
 typedef uint16_t u16;
 typedef uint32_t u32;
+typedef uint64_t u64;
 enum mt76_band_id { MT_BAND0, MT_BAND1, MT_BAND2 };
 enum { MT7996_TXQ_BAND0=18, MT7996_TXQ_BAND1=19, MT7996_TXQ_BAND2=21,
        MT7996_NPU_TX_RING_SIZE=1024, MT7996_WTBL_STA=2047, MT_QFLAG_WED_RING=3,
@@ -86,18 +87,21 @@ struct mt76_queue {
 };
 struct mt76_dev;
 struct mt76_phy { struct mt76_dev *dev; struct mt76_queue *q_tx[1]; };
-struct mt76_wcid { u32 phy_idx,idx,link_id,link_valid,sta,amsdu,flags; };
+struct mt76_wcid { u32 phy_idx,idx,link_id,link_valid,sta,amsdu,flags,hw_key_idx; };
 struct mt7996_sta;
 struct mt7996_sta_link { struct mt76_wcid wcid; struct mt7996_sta *sta; bool connected; };
 struct mt7996_vif_link { struct { int band_idx,idx; } mt76; };
-struct mt7996_sta { u8 deflink_id,seclink_id; u16 tx8_emlsr_links; u32 tx8_pair; u8 conn_state; struct mt7996_sta_link *link[15]; };
-struct mt7996_vif { int tx8_changing; struct mt7996_vif_link *link[15]; };
+struct mt7996_sta { u64 tx8_association, tx8_burst[8]; bool tx8_peer_changing,tx8_key_error; u16 tx_released_links; struct { bool valid; } neg_ttlm; u8 deflink_id,seclink_id,fw_mld_link_id,fw_sec_link_id; u16 tx8_emlsr_links; u32 tx8_pair; u8 conn_state; struct mt7996_sta_link *link[15]; };
+struct mt7996_vif { u16 quiet_links,attlm_links,attlm_stop_links; int tx8_changing; struct mt7996_vif_link *link[15]; };
 struct ieee80211_link_sta { u8 addr[6]; };
 struct ieee80211_sta { struct mt7996_sta *drv_priv; u8 addr[6]; u16 valid_links,eml_cap; bool mlo; struct ieee80211_link_sta *link[15]; };
-struct ieee80211_vif { struct mt7996_vif *drv_priv; u16 valid_links,active_links; };
+struct ieee80211_vif { struct mt7996_vif *drv_priv; int type; u16 valid_links,active_links,dormant_links,suspended_links; };
 struct ieee80211_hw { struct mt7996_dev *dev; };
-struct net_device_path_ctx { void *dev; u8 daddr[6]; };
-struct net_device_path { int type; void *dev; struct { u32 wdma_idx,wcid,queue,bss,amsdu; } mtk_wdma; };
+struct net_device_path_ctx { void *dev; u8 daddr[6]; u8 airoha_up; bool airoha_bind; };
+/* This fixture deliberately uses unhinted paths. mlo.c and ppe_mlo.py
+ * exercise the new bind policy and hardware callbacks, respectively. */
+#define mt7996_tx8_mld_path(...) (__builtin_trap(), -ENODEV)
+struct net_device_path { int type; void *dev; struct { u32 wdma_idx,wcid,queue,bss,amsdu; u64 mld_cookie; } mtk_wdma; };
 struct mtk_wed_device { bool active; };
 #define MT_MCUQ_FWDL 0
 #define spin_lock_bh(l) assert(++*(l)==1)
@@ -126,7 +130,26 @@ struct mt7996_dev { struct mt76_dev mt76; bool npu_bypass_5g; struct mtk_wed_dev
 #define mt7996_sta_link(s,i) ((s)->link[i])
 #define mt7996_vif_link(d,v,i) ((v)->drv_priv->link[i])
 static bool npu_bypass_5g_with_6g=true,tx8_shared_ppe=true;
-static int syncs,flushes;
+static int syncs,flushes,peer_cleanups;
+#define ETH_ALEN 6
+#define NL80211_IFTYPE_AP 3
+#define FLOW_OFFLOAD_DIR_MAX 2
+#define FLOW_OFFLOAD_XMIT_DIRECT 2
+#define ether_addr_copy(d,s) memcpy((d),(s),6)
+#define ether_addr_equal_unaligned(a,b) ether_addr_equal(a,b)
+struct net_device { int ifindex; };
+struct wireless_dev { struct net_device *netdev; };
+struct flow_offload_tuple {
+    int xmit_type, iifidx;
+    struct { int ifidx,hw_ifidx; u8 h_dest[6]; } out;
+};
+struct flow_offload { struct { struct flow_offload_tuple tuple; } tuplehash[2]; };
+static struct net_device apdev={ .ifindex=83 };
+static struct wireless_dev apwdev={ .netdev=&apdev };
+static u64 next_cookie;
+#define get_random_u64() (++next_cookie)
+#define ieee80211_vif_to_wdev(v) (&apwdev)
+static void nf_flow_table_cleanup_peer(struct net_device *dev, const u8 (*addrs)[6],unsigned count);
 #include "driver.inc"
 
 static struct mt7996_dev d;
@@ -196,7 +219,8 @@ int route(unsigned rev, unsigned bands, int mlo, int band, unsigned fault, u32 *
     /* The full three-link fixture uses 5/6 GHz as its only two TX WCIDs. */
     if (mlo && rev==6) {
         ms.deflink_id=ids[1];
-        ms.seclink_id=ids[2];
+        ms.seclink_id=ms.fw_sec_link_id=ids[2];
+        ms.fw_mld_link_id=ids[1];
     }
     memset(m->wcid,0,sizeof(m->wcid));
     for(int i=0;i<3;i++) {
@@ -231,6 +255,9 @@ int route(unsigned rev, unsigned bands, int mlo, int band, unsigned fault, u32 *
     if(fault==19) sta.eml_cap=IEEE80211_EML_CAP_EMLSR_SUPP;
     if(fault==20) ms.tx8_pair=100|(100<<16);
     if(fault==21) ms.conn_state=1;
+    if(fault==23) ms.tx8_peer_changing=true;
+    if(fault==24) ms.tx8_key_error=true;
+    if(fault==25) sl[band].wcid.hw_key_idx=0xff;
     if(fault==22) {
         sl[band].wcid.idx=944;
         m->wcid[944]=&sl[band].wcid;
@@ -247,6 +274,55 @@ int route(unsigned rev, unsigned bands, int mlo, int band, unsigned fault, u32 *
     assert(!ctx.dev && path.dev==&d && path.type==DEV_PATH_MTK_WDMA);
     out[0]=path.mtk_wdma.wdma_idx; out[1]=path.mtk_wdma.wcid; out[2]=path.mtk_wdma.bss;
     return 0;
+}
+
+static void nf_flow_table_cleanup_peer(struct net_device *dev, const u8 (*addrs)[6],unsigned count) {
+    struct nf_flow_peer peer={.dev=dev,.addrs=addrs,.count=count};
+    assert(dev==&apdev && count==4);
+    assert(addrs[0][5]==9 && addrs[1][5]==10 && addrs[2][5]==11 && addrs[3][5]==12);
+    for(int i=0;i<2;i++) {
+        struct flow_offload flow={0};
+        struct flow_offload_tuple *dir=&flow.tuplehash[i].tuple;
+        struct flow_offload_tuple *rev=&flow.tuplehash[!i].tuple;
+        dir->xmit_type=rev->xmit_type=FLOW_OFFLOAD_XMIT_DIRECT;
+        rev->iifidx=dev->ifindex;
+        for(unsigned j=0;j<count;j++) {
+            ether_addr_copy(dir->out.h_dest,addrs[j]);
+            dir->out.hw_ifidx=85;
+            assert(!nf_flow_peer_matches(&flow,&peer)); /* same MAC, other AP */
+            dir->out.hw_ifidx=dev->ifindex;
+            assert(nf_flow_peer_matches(&flow,&peer));
+            dir->out.h_dest[5]=55;
+            assert(!nf_flow_peer_matches(&flow,&peer)); /* other station */
+        }
+        dir->xmit_type=0;
+        assert(nf_flow_peer_matches(&flow,&peer));
+        rev->iifidx=81;
+        assert(!nf_flow_peer_matches(&flow,&peer));
+    }
+    peer_cleanups++;
+}
+
+int peer_transition(void) {
+    struct mt7996_sta ms={.tx8_association=42,.tx8_burst={1,2,3,4,5,6,7,8}};
+    struct ieee80211_sta sta={.drv_priv=&ms,.mlo=true,.addr={2,0,0,0,0,9}};
+    struct ieee80211_vif vif={.type=NL80211_IFTYPE_AP};
+    struct ieee80211_link_sta links[3]={0};
+    for(int i=0;i<3;i++) {
+        links[i].addr[0]=2; links[i].addr[5]=i+10;
+        sta.link[1+i*6]=&links[i];
+    }
+    syncs=flushes=peer_cleanups=0;
+    next_cookie=42;
+    mt7996_tx8_peer_transition(&d,&vif,&sta,true);
+    assert(ms.tx8_peer_changing && ms.tx8_association==43 && syncs==1 && !flushes && peer_cleanups==1);
+    for(int i=0;i<8;i++) assert(!ms.tx8_burst[i]);
+    mt7996_tx8_peer_transition(&d,&vif,&sta,false);
+    assert(!ms.tx8_peer_changing && !flushes && peer_cleanups==2);
+    ms.tx8_association=0;
+    mt7996_tx8_peer_transition(&d,&vif,&sta,true);
+    mt7996_tx8_peer_transition(&d,&vif,&sta,false);
+    return !ms.tx8_association && !ms.tx8_peer_changing && !flushes && peer_cleanups==4;
 }
 
 int transition(void) {

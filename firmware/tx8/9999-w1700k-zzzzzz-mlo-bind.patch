@@ -1,0 +1,644 @@
+Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and preserve bridge hops
+
+--- a/include/linux/netdevice.h
++++ b/include/linux/netdevice.h
+@@ -912,6 +912,8 @@
+ 			u16 wcid;
+ 			u8 bss;
+ 			u8 amsdu;
++			/* Nonzero only for a checked AP MLD resolution. */
++			u64 mld_cookie;
+ 		} mtk_wdma;
+ 	};
+ };
+@@ -935,6 +937,12 @@
+ 	} vlan[NET_DEVICE_PATH_VLAN_MAX];
+ 
+ 	bool			ieee80211;
++	/* Airoha bind query only. Zero leaves ordinary lookups unchanged.
++	 * One-based DSCP or one-based explicit wireless user priority.
++	 */
++	u8			airoha_dscp;
++	u8			airoha_up;
++	bool			airoha_bind;
+ };
+ 
+ enum tc_setup_type {
+--- a/include/net/flow_offload.h
++++ b/include/net/flow_offload.h
+@@ -695,6 +695,7 @@
+ 	struct flow_cls_common_offload common;
+ 	enum flow_cls_command command;
+ 	bool use_act_stats;
++	bool bridge_flowtable;
+ 	unsigned long cookie;
+ 	struct flow_rule *rule;
+ 	struct flow_stats stats;
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -933,6 +933,7 @@
+ 
+ 	nf_flow_offload_init(&cls_flow, proto, priority, cmd,
+ 			     &flow->tuplehash[dir].tuple, &extack);
++	cls_flow.bridge_flowtable = flowtable->type->family == NFPROTO_BRIDGE;
+ 	if (cmd == FLOW_CLS_REPLACE)
+ 		cls_flow.rule = flow_rule->rule;
+ 
+--- a/net/netfilter/nf_flow_table_path.c
++++ b/net/netfilter/nf_flow_table_path.c
+@@ -162,7 +162,7 @@
+ 				info->num_encaps++;
+ 				break;
+ 			case DEV_PATH_BR_VLAN_UNTAG:
+-				if (WARN_ON_ONCE(info->num_encaps == 0))
++				if (info->num_encaps == 0)
+ 					return -1;
+ 
+ 				info->num_encaps--;
+@@ -227,6 +227,10 @@
+ 	struct net_device_path_stack stack;
+ 	struct net_device_path_ctx ctx = {
+ 		.dev	= dst->dev,
++		/* A route walk discovers a wireless device. Resolve its
++		 * concrete station at the driver's actual binding point.
++		 */
++		.ieee80211 = true,
+ 	};
+ 	struct nft_forward_info info = {};
+ 	unsigned char ha[ETH_ALEN] = {};
+@@ -299,7 +303,9 @@
+ 	struct net_device *br_dev;
+ 	struct flowi fl = {};
+ 
+-	if (netif_is_bridge_port(pkt->skb->dev)) {
++	if (ft->data.type->family == NFPROTO_BRIDGE) {
++		if (!netif_is_bridge_port(pkt->skb->dev))
++			return -ENOENT;
+ 		rcu_read_lock();
+ 		br_dev = netdev_master_upper_dev_get_rcu(pkt->skb->dev);
+ 		if (br_dev && netif_is_bridge_master(br_dev)) {
+@@ -318,11 +324,11 @@
+ 		}
+ 		rcu_read_unlock();
+ 
+-		if (this_dst) {
+-			is_bridging = true;
+-			other_dst = this_dst;
+-			dst_hold(this_dst);
+-		}
++		if (!this_dst)
++			return -ENOENT;
++		is_bridging = true;
++		other_dst = this_dst;
++		dst_hold(this_dst);
+ 	}
+ 
+ 	if (this_dst)
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -442,7 +442,8 @@
+ 				    FIELD_PREP(INET_DSCP_MASK,
+ 					       tuplehash->tuple.dscp));
+ 
+-	ip_decrease_ttl(iph);
++	if (flow_table->type->family != NFPROTO_BRIDGE)
++		ip_decrease_ttl(iph);
+ 	skb_clear_tstamp(skb);
+ 
+ 	/* As ip_forward() does for the packets the flow did not take. */
+@@ -745,7 +746,8 @@
+ 				    FIELD_PREP(INET_DSCP_MASK,
+ 					       tuplehash->tuple.dscp));
+ 
+-	ip6h->hop_limit--;
++	if (flow_table->type->family != NFPROTO_BRIDGE)
++		ip6h->hop_limit--;
+ 	skb_clear_tstamp(skb);
+ 
+ 	if (flow->priority)
+--- a/drivers/net/ethernet/airoha/airoha_eth.h
++++ b/drivers/net/ethernet/airoha/airoha_eth.h
+@@ -487,6 +487,16 @@
+ 	u64 packets;
+ };
+ 
++/* Keep a value identity instead of pinning a wireless netdev or STA
++ * pointer over teardown. Re-resolve under RCU only on an unbound hit.
++ */
++struct tx8_mld {
++	u64 cookie;
++	int ifindex;
++	u8 addr[ETH_ALEN];
++	u8 dscp, up;
++};
++
+ struct airoha_flow_data {
+ 	struct ethhdr eth;
+ 
+@@ -517,6 +527,7 @@
+ 		u8 num;
+ 	} pppoe;
+ 	u8 tx8_port;
++	struct tx8_mld mld;
+ };
+ 
+ enum airoha_flow_entry_type {
+@@ -541,6 +552,8 @@
+ 	u64 tx8_binding;
+ 	u32 tx8_generation, tx8_dl_cookie;
+ 	u8 tx8_port, tx8_group, tx8_banks;
++	bool tx8_bridged;
++	struct tx8_mld mld;
+ 	enum airoha_flow_entry_type type;
+ 	u32 ingress_dev_idx;
+ 	unsigned long ingress_stamp;
+@@ -554,6 +567,7 @@
+ };
+ 
+ struct airoha_wdma_info {
++	u64 cookie;
+ 	u8 idx;
+ 	u8 queue;
+ 	u16 wcid;
+@@ -664,6 +678,7 @@
+ 
+ 	struct tx8_accounting *tx8;
+ 	struct tx8_downlink *downlink;
++	u64 mld_binds, mld_stale; /* protected by ppe_lock */
+ 	struct airoha_foe_stats *foe_stats;
+ 	dma_addr_t foe_stats_dma;
+ 
+--- a/drivers/net/ethernet/airoha/airoha_ppe.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+@@ -69,7 +69,7 @@
+ static unsigned int tx8_g2_direct;
+ module_param(tx8_g2_direct, uint, 0444);
+ MODULE_PARM_DESC(tx8_g2_direct, "Check direct G2 accounting on wired outputs (1 LAN, 2 WAN, 3 both)");
+-MODULE_INFO(w1700k_ppe, "qdma-v8");
++MODULE_INFO(w1700k_ppe, "qdma-v9");
+ 
+ struct tx8_counter {
+ 	struct airoha_foe_stats64 base, last;
+@@ -1346,11 +1346,15 @@
+ }
+ 
+ static int airoha_ppe_get_wdma_info(struct net_device *dev, const u8 *addr,
++				    u8 dscp, u8 up, bool bind,
+ 				    struct airoha_wdma_info *info)
+ {
+ 	struct net_device_path_stack stack;
+ 	struct net_device_path_ctx ctx = {
+ 		.dev = dev,
++		.airoha_dscp = dscp,
++		.airoha_up = up,
++		.airoha_bind = bind,
+ 	};
+ 	struct net_device_path *path;
+ 	int err;
+@@ -1366,10 +1370,19 @@
+ 	if (err)
+ 		return err;
+ 
++	if (stack.num_paths < 1 || stack.num_paths > ARRAY_SIZE(stack.path))
++		return -ENODEV;
+ 	path = &stack.path[stack.num_paths - 1];
+ 	if (path->type != DEV_PATH_MTK_WDMA)
+ 		return -EINVAL;
+ 
++	if (path->mtk_wdma.mld_cookie &&
++	    (stack.num_paths != 1 || path->dev != dev ||
++	     !net_eq(dev_net(dev), &init_net) || !dev->ifindex ||
++	     path->mtk_wdma.wdma_idx > 1 || path->mtk_wdma.bss > 0x7f ||
++	     !path->mtk_wdma.wcid || path->mtk_wdma.wcid >= 0x7ff))
++		return -ENODEV;
++	info->cookie = path->mtk_wdma.mld_cookie;
+ 	info->idx = path->mtk_wdma.wdma_idx;
+ 	info->bss = path->mtk_wdma.bss;
+ 	info->wcid = path->mtk_wdma.wcid;
+@@ -1429,7 +1442,13 @@
+ 		struct airoha_wdma_info info = {};
+ 
+ 		if (!airoha_ppe_get_wdma_info(netdev, data->eth.h_dest,
+-					      &info)) {
++					      (dsfield >> 2) + 1, data->mld.up, false, &info)) {
++			if (info.cookie) {
++				data->mld.cookie = info.cookie;
++				data->mld.ifindex = netdev->ifindex;
++				data->mld.dscp = (dsfield >> 2) + 1;
++				ether_addr_copy(data->mld.addr, data->eth.h_dest);
++			}
+ 			val |= FIELD_PREP(AIROHA_FOE_IB2_NBQ, info.idx) |
+ 			       FIELD_PREP(AIROHA_FOE_IB2_PSE_PORT,
+ 					  FE_PSE_PORT_CDM4);
+@@ -1849,20 +1868,19 @@
+ 	struct airoha_npu *npu;
+ 	int err = 0;
+ 
+-	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
+-	wmb();
+-
+-	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
+-	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
+-	hwe->ib1 = e->ib1;
+-
+ 	rcu_read_lock();
+-
+ 	npu = rcu_dereference(eth->npu);
+ 	if (!npu) {
+ 		err = -ENODEV;
+ 		goto unlock;
+ 	}
++
++	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
++	wmb();
++
++	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
++	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
++	hwe->ib1 = e->ib1;
+ 
+ 	if (!rx_wlan)
+ 		airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
+@@ -2270,6 +2288,17 @@
+ 	s->cookie = 0;
+ }
+ 
++/* A full accounting table must not turn an unmetered MLD into an
++ * unconditional invalidation. Match the route as well as the tuple.
++ * The hardware refreshes the timestamp while it forwards.
++ */
++static bool tx8_mld_same(const struct airoha_flow_table_entry *e,
++			 const struct airoha_foe_entry *live)
++{
++	return live && !((live->ib1 ^ e->data.ib1) & ~AIROHA_FOE_IB1_BIND_TIMESTAMP) &&
++	       !memcmp(&live->d, &e->data.d, sizeof(*live) - sizeof(live->ib1));
++}
++
+ /* Even when telemetry has failed, do not invalidate a new binding on
+  * behalf of an older flow or bridge subflow that reused the same hash.
+  */
+@@ -2282,12 +2311,18 @@
+ 	bool valid = true;
+ 
+ 	lockdep_assert_held(&ppe_lock);
+-	if (!dl || e->hash == 0xffff)
++	if (e->hash == 0xffff)
+ 		return true;
+ 	e->tx8_dl_cookie = 0;
+-	s = tx8_dl_find(dl, e->hash);
+-	if (!s || s->cookie != cookie)
+-		return !s && !cookie;
++	s = dl ? tx8_dl_find(dl, e->hash) : NULL;
++	if (!s) {
++		if (cookie)
++			return false;
++		return !removing || !e->mld.cookie ||
++		       tx8_mld_same(e, airoha_ppe_foe_get_entry_locked(ppe, e->hash));
++	}
++	if (s->cookie != cookie)
++		return false;
+ 	if (removing)
+ 		valid = tx8_dl_same(s, airoha_ppe_foe_get_entry_locked(ppe, e->hash));
+ 	tx8_dl_drop(dl, s);
+@@ -2478,7 +2513,7 @@
+ 		.place = place,
+ 		.flags = bound->ib1 & ~AIROHA_FOE_IB1_BIND_TIMESTAMP,
+ 		.wifi = rx_wlan,
+-		.bridge = e->type == FLOW_TYPE_L2_SUBFLOW,
++		.bridge = e->type == FLOW_TYPE_L2_SUBFLOW || e->tx8_bridged,
+ 	};
+ 	memcpy(s->identity, bound->data + sizeof(u32), sizeof(s->identity));
+ 	e->tx8_dl_cookie = cookie;
+@@ -2776,10 +2811,63 @@
+ 	spin_unlock_bh(&ppe_lock);
+ }
+ 
++/* No live FOE rewrite. Apply the complete route to the unpublished copy
++ * only. Once BIND is visible the PPE and NPU forward without ARM work.
++ * On aging, a fresh selection must still name the same association.
++ */
++static bool tx8_mld_resolve(struct airoha_ppe *ppe, const struct tx8_mld *mld,
++			    struct airoha_foe_entry *hwe)
++{
++	struct airoha_wdma_info info;
++	struct net_device *dev;
++	u32 *ib2, *data, route;
++	u16 *wdma;
++	int err = -ENODEV;
++
++	lockdep_assert_held(&ppe_lock);
++	if (!tx8_dl_route(hwe, &route))
++		goto stale;
++
++	rcu_read_lock();
++	dev = dev_get_by_index_rcu(&init_net, mld->ifindex);
++	if (dev && dev->ieee80211_ptr && netif_running(dev))
++		err = airoha_ppe_get_wdma_info(dev, mld->addr, mld->dscp, mld->up, true, &info);
++	rcu_read_unlock();
++	if (err || info.cookie != mld->cookie)
++		goto stale;
++
++	switch (FIELD_GET(AIROHA_FOE_IB1_BIND_PACKET_TYPE, hwe->ib1)) {
++	case PPE_PKT_TYPE_IPV4_HNAPT:
++	case PPE_PKT_TYPE_IPV4_ROUTE:
++		wdma = &hwe->ipv4.l2.common.etype;
++		ib2 = &hwe->ipv4.ib2;
++		data = &hwe->ipv4.data;
++		break;
++	case PPE_PKT_TYPE_IPV6_ROUTE_3T:
++	case PPE_PKT_TYPE_IPV6_ROUTE_5T:
++		wdma = &hwe->ipv6.l2.etype;
++		ib2 = &hwe->ipv6.ib2;
++		data = &hwe->ipv6.data;
++		break;
++	default:
++		goto stale;
++	}
++
++	*wdma = (*wdma & ~(AIROHA_FOE_MAC_WDMA_WCID | AIROHA_FOE_MAC_WDMA_BAND)) |
++		FIELD_PREP(AIROHA_FOE_MAC_WDMA_WCID, info.wcid) |
++		FIELD_PREP(AIROHA_FOE_MAC_WDMA_BAND, info.idx);
++	*ib2 = (*ib2 & ~AIROHA_FOE_IB2_NBQ) | FIELD_PREP(AIROHA_FOE_IB2_NBQ, info.idx);
++	*data = (*data & ~AIROHA_FOE_ACTDP) | FIELD_PREP(AIROHA_FOE_ACTDP, info.bss);
++	return true;
++stale:
++	ppe->mld_stale++;
++	return false;
++}
++
+ static int
+ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe *ppe,
+ 				    struct airoha_flow_table_entry *e,
+-				    u32 hash, bool rx_wlan)
++				    u32 index, u32 hash, bool rx_wlan)
+ {
+ 	u32 mask = AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
+ 	struct airoha_foe_entry *hwe_p, hwe;
+@@ -2820,11 +2908,24 @@
+ 	}
+ 
+ 	hwe.bridge.data = e->data.bridge.data;
+-	err = airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
++	if (e->mld.cookie &&
++	    (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe_p->ib1) != AIROHA_FOE_STATE_UNBIND ||
++	     !tx8_mld_resolve(ppe, &e->mld, &hwe)))
++		err = -ESTALE;
++	else
++		err = airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
+ 	if (err) {
+ 		hlist_del_init(&f->l2_subflow_node);
+ 		kfree(f);
+ 		return err;
++	}
++	if (e->mld.cookie) {
++		ppe->mld_binds++;
++		f->mld = e->mld;
++		/* Also index the child by tuple. A new UNBIND at this
++		 * exact slot supersedes it even when CDM4 is disabled.
++		 */
++		hlist_add_head(&f->list, &ppe->foe_flow[index]);
+ 	}
+ 	memcpy(&f->data, &hwe, sizeof(hwe));
+ 	tx8_dl_attach(ppe, f, &hwe, rx_wlan);
+@@ -2889,10 +2990,9 @@
+ 					struct sk_buff *skb,
+ 					u32 hash, bool rx_wlan)
+ {
+-	struct airoha_flow_table_entry *e;
++	struct airoha_flow_table_entry *e, *match = NULL;
+ 	struct airoha_foe_bridge br = {};
+ 	struct airoha_foe_entry *hwe;
+-	bool commit_done = false;
+ 	struct hlist_node *n;
+ 	u32 index, state, ingress = airoha_ppe_foe_ingress(skb);
+ 
+@@ -2908,21 +3008,33 @@
+ 
+ 	index = airoha_ppe_foe_get_entry_hash(ppe, hwe);
+ 	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
+-		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
+-			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
+-			if (state != AIROHA_FOE_STATE_BIND) {
+-				tx8_dl_release(ppe, e, false);
+-				e->hash = 0xffff;
++		/* All ways in the bucket share a software list. UNBIND
++		 * retires only the exact hardware slot, including on a
++		 * failed re-resolution, never a still-bound neighbor.
++		 */
++		if (e->mld.cookie && e->hash == hash) {
++			tx8_dl_release(ppe, e, false);
++			tx8_release(ppe, e, true);
++			e->hash = 0xffff;
++			if (e->type == FLOW_TYPE_L2_SUBFLOW) {
+ 				airoha_ppe_foe_remove_flow(ppe, e);
++				continue;
+ 			}
+-			continue;
+ 		}
+ 
+-		if (!airoha_ppe_foe_compare_entry(e, hwe))
+-			continue;
+-
+-		if (ppe->tx8 || ppe->downlink) {
++		if (!match && e->type != FLOW_TYPE_L2_SUBFLOW &&
++		    airoha_ppe_foe_compare_entry(e, hwe))
++			match = e;
++	}
++	if (match) {
++		e = match;
++		if (ppe->tx8 || ppe->downlink || e->mld.cookie) {
+ 			struct airoha_foe_entry copy = e->data;
++
++			if (e->mld.cookie &&
++			    (state != AIROHA_FOE_STATE_UNBIND ||
++			     !tx8_mld_resolve(ppe, &e->mld, &copy)))
++				goto unlock;
+ 
+ 			tx8_dl_release(ppe, e, false);
+ 			tx8_release(ppe, e, true);
+@@ -2932,25 +3044,27 @@
+ 				e->hash = 0xffff;
+ 				goto unlock;
+ 			}
+-			e->data.ib1 = copy.ib1;
++			if (e->mld.cookie) {
++				ppe->mld_binds++;
++				memcpy(&e->data, &copy, sizeof(copy));
++			} else {
++				e->data.ib1 = copy.ib1;
++			}
+ 			e->hash = hash;
+ 			tx8_confirm_tag(ppe, e, &copy);
+ 			tx8_dl_attach(ppe, e, &copy, rx_wlan);
+ 			goto unlock;
+ 		}
+ 		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
+-		commit_done = true;
+ 		e->hash = hash;
+-	}
+-
+-	if (commit_done)
+ 		goto unlock;
++	}
+ 
+ 	airoha_ppe_foe_set_bridge_addrs(&br, eth_hdr(skb));
+ 	e = rhashtable_lookup_fast(&ppe->l2_flows, &br,
+ 				   airoha_l2_flow_table_params);
+ 	if (e && !airoha_ppe_foe_l2_claim(ppe, e, ingress))
+-		airoha_ppe_foe_commit_subflow_entry(ppe, e, hash, rx_wlan);
++		airoha_ppe_foe_commit_subflow_entry(ppe, e, index, hash, rx_wlan);
+ unlock:
+ 	spin_unlock_bh(&ppe_lock);
+ }
+@@ -3048,6 +3162,7 @@
+ 		ib1 = READ_ONCE(hwe->ib1);
+ 		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
+ 		if (state != AIROHA_FOE_STATE_BIND ||
++		    (iter->mld.cookie && !tx8_mld_same(iter, hwe)) ||
+ 		    (iter->tx8_dl_cookie && !airoha_ppe_foe_compare_entry(iter, hwe))) {
+ 			tx8_dl_release(ppe, iter, false);
+ 			iter->hash = 0xffff;
+@@ -3085,7 +3200,9 @@
+ 		goto unlock;
+ 
+ 	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
+-	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
++	/* Keep the BIND template intact for a later re-admission. */
++	if ((e->mld.cookie && !tx8_mld_same(e, &hwe)) ||
++	    !airoha_ppe_foe_compare_entry(e, &hwe)) {
+ 		tx8_dl_release(ppe, e, false);
+ 		tx8_release(ppe, e, true);
+ 		e->hash = 0xffff;
+@@ -3192,6 +3309,12 @@
+ 			odev = act->dev;
+ 			break;
+ 		case FLOW_ACTION_PRIORITY:
++			/* The same explicit UP range used by cfg80211. A TC
++			 * classid or an IP priority is not an 802.11 TID.
++			 */
++			if (act->priority >= 256 && act->priority <= 263)
++				data.mld.up = act->priority - 255;
++			break;
+ 		case FLOW_ACTION_CSUM:
+ 			break;
+ 		case FLOW_ACTION_VLAN_PUSH:
+@@ -3295,6 +3418,10 @@
+ 		return -ENOMEM;
+ 
+ 	e->cookie = f->cookie;
++	e->mld = data.mld;
++	e->tx8_bridged = f->bridge_flowtable;
++	if (e->tx8_bridged)
++		hwe.ib1 &= ~AIROHA_FOE_IB1_BIND_TTL;
+ 	e->tx8_port = data.tx8_port;
+ 	if (eth->ppe->tx8)
+ 		e->tx8_generation = READ_ONCE(eth->ppe->tx8->generation);
+@@ -3404,8 +3531,14 @@
+ 	u32 used = 0, retired = 0, wifi_in = 0;
+ 	u32 slots[2] = {}, capacity[2] = {}, probes[2] = {};
+ 	int bank, key;
++	u64 binds, stale;
+ 
+ 	tx8_dl_status(ppe, m);
++	spin_lock_bh(&ppe_lock);
++	binds = ppe->mld_binds;
++	stale = ppe->mld_stale;
++	spin_unlock_bh(&ppe_lock);
++	seq_printf(m, "mlo_binds=%llu mlo_rejected=%llu\n", binds, stale);
+ 	if (!ac) {
+ 		seq_puts(m, "qdma=off\n");
+ 		return;
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -314,6 +314,8 @@
+ void nf_flow_table_gc_cleanup(struct nf_flowtable *flowtable,
+ 			      struct net_device *dev);
+ void nf_flow_table_cleanup(struct net_device *dev);
++void nf_flow_table_cleanup_peer(struct net_device *dev, const u8 (*addrs)[ETH_ALEN],
++				unsigned int count);
+ 
+ int nf_flow_table_init(struct nf_flowtable *flow_table);
+ void nf_flow_table_free(struct nf_flowtable *flow_table);
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -6,6 +6,7 @@
+ #include <linux/rhashtable.h>
+ #include <linux/if_vlan.h>
+ #include <linux/netdevice.h>
++#include <linux/etherdevice.h>
+ #include <net/ip.h>
+ #include <net/ip6_route.h>
+ #include <net/netfilter/nf_flow_table.h>
+@@ -807,6 +808,73 @@
+ }
+ EXPORT_SYMBOL_GPL(nf_flow_table_cleanup);
+ 
++/* A direct flow caches the destination on its hardware output. Remove
++ * both directions of this peer's flows without evicting every station
++ * on the same AP. Non-direct paths lack the L2 identity: retain the
++ * normal device cleanup for those involving this device.
++ */
++struct nf_flow_peer {
++	struct net_device *dev;
++	const u8 (*addrs)[ETH_ALEN];
++	unsigned int count;
++	bool found;
++};
++
++static bool nf_flow_peer_matches(const struct flow_offload *flow,
++				 const struct nf_flow_peer *peer)
++{
++	int dir, ifindex = peer->dev->ifindex;
++
++	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
++		const struct flow_offload_tuple *t = &flow->tuplehash[dir].tuple;
++		unsigned int i;
++
++		if (t->xmit_type != FLOW_OFFLOAD_XMIT_DIRECT) {
++			if (flow->tuplehash[!dir].tuple.iifidx == ifindex)
++				return true;
++			continue;
++		}
++		if (t->out.hw_ifidx != ifindex && t->out.ifidx != ifindex)
++			continue;
++		for (i = 0; i < peer->count; i++)
++			if (ether_addr_equal_unaligned(t->out.h_dest, peer->addrs[i]))
++				return true;
++	}
++
++	return false;
++}
++
++static void nf_flow_table_do_cleanup_peer(struct nf_flowtable *table,
++					  struct flow_offload *flow, void *data)
++{
++	struct nf_flow_peer *peer = data;
++
++	if (net_eq(nf_ct_net(flow->ct), dev_net(peer->dev)) &&
++	    nf_flow_peer_matches(flow, peer)) {
++		peer->found = true;
++		flow_offload_teardown(flow);
++	}
++}
++
++void nf_flow_table_cleanup_peer(struct net_device *dev, const u8 (*addrs)[ETH_ALEN],
++				unsigned int count)
++{
++	struct nf_flow_peer peer = { .dev = dev, .addrs = addrs, .count = count };
++	struct nf_flowtable *table;
++
++	mutex_lock(&flowtable_lock);
++	list_for_each_entry(table, &flowtables, list) {
++		peer.found = false;
++		nf_flow_table_iterate(table, nf_flow_table_do_cleanup_peer, &peer);
++		if (peer.found) {
++			flush_delayed_work(&table->gc_work);
++			nf_flow_table_offload_flush(table);
++		}
++	}
++	mutex_unlock(&flowtable_lock);
++}
++EXPORT_SYMBOL_GPL(nf_flow_table_cleanup_peer);
++
+ void nf_flow_table_free(struct nf_flowtable *flow_table)
+ {
+ 	mutex_lock(&flowtable_lock);

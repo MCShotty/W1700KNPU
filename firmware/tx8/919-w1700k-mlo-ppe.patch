@@ -1,0 +1,588 @@
+Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and peer state
+
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -403,6 +403,8 @@
+ 	u16 peer_mld_links;
+ 	u16 tx8_setup_links; /* last acknowledged membership, zero when uncertain */
+ 	u16 tx8_assoc_secondary;
++	u64 tx8_association; /* never published to hardware */
++	bool tx8_peer_changing, tx8_key_error;
+ 	u32 tx8_air_gate;
+ 	u32 tx8_pair; /* primary and secondary WCIDs last acknowledged by the MCU */
+ 	u16 tx8_emlsr_links;
+@@ -501,6 +503,9 @@
+ 	atomic64_t tx_msdu, rx_msdu;
+ 	atomic64_t airtime_rows, byte_rows, msdu_rows;
+ 	atomic64_t pending_air;
++	u64 survey;
++	u32 last_poll;
++	bool survey_valid;
+ 	/* Already drained by mt7996_mac_update_stats under mt76.mutex. */
+ 	u64 tx_attempts, tx_success, rx_mpdu, rx_ampdu_bytes, fcs_errors;
+ };
+@@ -900,6 +905,7 @@
+ 	atomic64_t tx8_mlo_primary, tx8_mlo_secondary, tx8_mlo_ps;
+ 	atomic64_t tx8_latency_load, tx8_latency_blocked, tx8_latency_veto;
+ 	atomic64_t tx8_latency_restore, tx8_latency_fade;
++	atomic64_t tx8_ppe_preferred, tx8_ppe_alternate;
+ 	struct mt7996_tx8_probe tx8_probe[MT7996_MAX_RADIOS];
+ 	atomic64_t tx8_unconfirmed, tx8_third_prepared, tx8_third_blocked;
+ 	atomic64_t tx8_emlsr_updates, tx8_emlsr_errors, tx8_nstr_records;
+@@ -1146,6 +1152,9 @@
+ 
+ extern bool npu_bypass_5g_with_6g;
+ extern bool tx8_shared_ppe;
++extern bool tx8_ppe_mlo;
++int mt7996_tx8_mld_path(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++			struct ieee80211_sta *sta, u8 up, bool bind);
+ extern u8 tx8_tid_secondary;
+ extern u8 tx8_latency_tids;
+ extern u8 tx8_third_tids;
+--- a/mt7996/mmio.c
++++ b/mt7996/mmio.c
+@@ -53,6 +53,11 @@
+ module_param(tx8_wmm_guard, bool, 0444);
+ MODULE_PARM_DESC(tx8_wmm_guard,
+ 		 "Limit AP BE bursts during non-BE TX traffic on TX8 dual HIF (default off)");
++
++bool tx8_ppe_mlo = true;
++module_param(tx8_ppe_mlo, bool, 0444);
++MODULE_PARM_DESC(tx8_ppe_mlo,
++		 "Allow checked AP MLD destinations on Airoha PPE binds");
+ 
+ bool tx8_shared_ppe = true;
+ module_param(tx8_shared_ppe, bool, 0444);
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -5487,6 +5487,10 @@
+ 					links, ret);
+ 		if (!ret)
+ 			msta->tx8_assoc_secondary = secondary;
++		/* A netdev index, address and both station IDs may all
++		 * recur after reassociation. Never accept the old template.
++		 */
++		WRITE_ONCE(msta->tx8_association, ret ? 0 : get_random_u64());
+ 	}
+ 
+ 	return ret;
+@@ -9989,6 +9993,27 @@
+ 	return 0;
+ }
+ 
++/* Existing GET_MIB_INFO samples include traffic that never touched a
++ * host TXQ. Ignore a reset, an off-channel interval and delayed or
++ * impossible deltas. Publish the percentage and timestamp together.
++ */
++static void mt7996_tx8_survey(struct mt7996_tx8_counters *c, u64 busy, bool reset)
++{
++	u32 now = jiffies, ticks = now - c->last_poll;
++	u64 value = 0;
++
++	if (!reset && c->survey_valid &&
++	    ticks >= msecs_to_jiffies(40) && ticks <= HZ) {
++		u32 us = jiffies_to_usecs(ticks);
++
++		if (busy <= us + us / 10)
++			value = ((u64)now << 32) | (1 + min_t(u32, div_u64(busy * 100, us), 100));
++	}
++	c->last_poll = now;
++	c->survey_valid = !reset;
++	WRITE_ONCE(c->survey, value);
++}
++
+ int mt7996_mcu_get_chan_mib_info(struct mt7996_phy *phy, bool chan_switch)
+ {
+ 	enum {
+@@ -10064,6 +10089,21 @@
+ 			  __res_u64(IDX_NON_WIFI_TIME) -
+ 			  state_ts->cc_busy;
+ out:
++	if (dev->mt76.tx8_dual) {
++		u64 busy = tx_time + __res_u64(IDX_RX_TIME) + __res_u64(IDX_OBSS_AIRTIME) +
++			   __res_u64(IDX_NON_WIFI_TIME);
++		u8 band = phy->mt76->band_idx;
++		bool invalid = chan_switch || phy->mt76->offchannel ||
++			       __res_u64(IDX_TX_TIME) < state_ts->cc_tx ||
++			       __res_u64(IDX_RX_TIME) < state_ts->cc_bss_rx ||
++			       busy < state_ts->cc_busy ||
++			       test_bit(MT76_RESET, &phy->mt76->state);
++
++		for (i = 0; i < IDX_NUM; i++)
++			if (le32_to_cpu(res[i].offs) != offs[i])
++				invalid = true;
++		mt7996_tx8_survey(&dev->tx8_hw[band], busy - state_ts->cc_busy, invalid);
++	}
+ 	state_ts->cc_tx = tx_time;
+ 	state_ts->cc_bss_rx = __res_u64(IDX_RX_TIME);
+ 	state_ts->cc_rx = __res_u64(IDX_RX_TIME) + __res_u64(IDX_OBSS_AIRTIME);
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -1073,7 +1073,7 @@
+ static noinline int
+ mt7996_tx8_move(struct mt7996_dev *dev, struct ieee80211_sta *sta,
+ 		struct mt7996_sta_link *src, struct mt7996_sta_link *dst,
+-		u32 now, u8 ac, bool away, bool fresh)
++		u32 now, u8 ac, bool away, bool fresh, bool ppe)
+ {
+ 	struct mt7996_sta *msta = src->sta;
+ 	struct mt76_dev *mdev = &dev->mt76;
+@@ -1110,6 +1110,25 @@
+ 		margin = ac == IEEE80211_AC_VI || ac == IEEE80211_AC_VO ? 8 : 32;
+ 		if (dst->wcid.phy_idx == MT_BAND0)
+ 			margin += 24;
++		if (ppe) {
++			u64 sa = READ_ONCE(dev->tx8_hw[src->wcid.phy_idx].survey);
++			u64 sb = READ_ONCE(dev->tx8_hw[dst->wcid.phy_idx].survey);
++
++			/* A 24-point difference in recent channel occupancy
++			 * is meaningful even when host TXQs are empty. A lone
++			 * measurement says nothing about the other link.
++			 */
++			if ((u32)sa && (u32)sb &&
++			    now - (u32)(sa >> 32) <= msecs_to_jiffies(300) &&
++			    now - (u32)(sb >> 32) <= msecs_to_jiffies(300)) {
++				if ((u32)sb >= (u32)sa + 24)
++					return 0;
++				if ((u32)sa >= (u32)sb + 24 && next_load <= 8 &&
++				    current_load >= next_load &&
++				    (dst->wcid.phy_idx || (u32)sa >= (u32)sb + 48))
++					current_load += margin;
++			}
++		}
+ 		if (current_load < next_load + margin) {
+ 			if (next_load > current_load)
+ 				return 0;
+@@ -1233,11 +1252,12 @@
+ 	if (!vif || vif->type != NL80211_IFTYPE_AP || tid >= 8 ||
+ 	    READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE)
+ 		return wcid;
+-	if (msta->vif != (void *)vif->drv_priv ||
++	if (msta->vif != (void *)vif->drv_priv || READ_ONCE(msta->tx8_peer_changing) ||
+ 	    atomic_read(&msta->vif->tx8_changing))
+ 		return NULL;
+ 	emlsr = READ_ONCE(msta->tx8_emlsr_links);
+-	adaptive = !emlsr && (tx8_latency_tids & ~tx8_third_tids & BIT(tid));
++	adaptive = !emlsr && (tx8_latency_tids & ~tx8_third_tids & BIT(tid)) &&
++		   !READ_ONCE(msta->tx8_key_error);
+ 	if (adaptive)
+ 		now = mt7996_tx8_tick();
+ 
+@@ -1305,7 +1325,7 @@
+ 	    !test_bit(MT_WCID_FLAG_PS, &b->wcid.flags)) {
+ 		int move;
+ 
+-		move = mt7996_tx8_move(dev, sta, a, b, jiffies, ac, pick != preferred, fresh);
++		move = mt7996_tx8_move(dev, sta, a, b, jiffies, ac, pick != preferred, fresh, false);
+ 		if (move < 0)
+ 			goto reset;
+ 		if (move) {
+@@ -1347,6 +1367,92 @@
+ chosen:
+ 	atomic64_inc(pick ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
+ 	return &a->wcid;
++}
++
++/* The QoS map is applied in mac80211. Use the resulting UP only as a
++ * preference for placing a new hardware flow. Never set a fixed-link TXD,
++ * a third WCID or a firmware TID map here.
++ */
++int mt7996_tx8_mld_path(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++			struct ieee80211_sta *sta, u8 up, bool bind)
++{
++	static const u8 classes[] = {
++		IEEE80211_AC_BE, IEEE80211_AC_BK, IEEE80211_AC_BK, IEEE80211_AC_BE,
++		IEEE80211_AC_VI, IEEE80211_AC_VI, IEEE80211_AC_VO, IEEE80211_AC_VO,
++	};
++	struct mt7996_sta *msta = (void *)sta->drv_priv;
++	struct mt7996_vif *mvif = (void *)vif->drv_priv;
++	struct mt7996_sta_link *a, *b, *src, *dst;
++	struct mt76_dev *mdev = &dev->mt76;
++	struct mt76_queue *q;
++	u32 pair = READ_ONCE(msta->tx8_pair);
++	u16 valid = READ_ONCE(sta->valid_links), links, permitted = valid;
++	u8 p = READ_ONCE(msta->fw_mld_link_id);
++	u8 s = READ_ONCE(msta->fw_sec_link_id);
++	u8 ac, key, tid = up - 1;
++	bool second;
++	int move = 0;
++
++	if (!tx8_ppe_mlo || tid >= ARRAY_SIZE(classes) || !sta->wme ||
++	    READ_ONCE(msta->tx8_peer_changing) || READ_ONCE(msta->tx8_key_error) ||
++	    vif->type != NL80211_IFTYPE_AP || msta->vif != mvif || !sta->mlo ||
++	    !READ_ONCE(msta->peer_mld_links) || p == s ||
++	    READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE ||
++	    READ_ONCE(msta->tx8_setup_links) != valid ||
++	    READ_ONCE(mvif->attlm_links) ||
++	    READ_ONCE(msta->tx8_emlsr_links) ||
++	    (READ_ONCE(sta->eml_cap) & (IEEE80211_EML_CAP_EMLSR_SUPP |
++					IEEE80211_EML_CAP_EMLMR_SUPPORT)))
++		return -ENODEV;
++
++	links = mt7996_tx8_links(vif, msta, valid);
++	a = mt7996_tx8_live(mdev, vif, msta, links, p, pair);
++	b = mt7996_tx8_live(mdev, vif, msta, links, s, pair >> 16);
++	if (!a || !b || a->wcid.phy_idx == b->wcid.phy_idx || !mt7996_tx8_str(sta, p, s))
++		return -ENODEV;
++	key = READ_ONCE(a->wcid.hw_key_idx);
++	if (key == 0xff || key != READ_ONCE(b->wcid.hw_key_idx))
++		return -ENODEV;
++
++	/* A flow can carry more than one TID. An acknowledged uniform
++	 * downlink map is safe for a fixed hardware destination. Never
++	 * infer permission for a different TID from the first DSCP.
++	 */
++	if (READ_ONCE(msta->neg_ttlm.valid)) {
++		int i;
++
++		permitted &= READ_ONCE(msta->neg_ttlm.downlink[0]);
++		for (i = 1; i < ARRAY_SIZE(msta->neg_ttlm.downlink); i++)
++			if ((READ_ONCE(msta->neg_ttlm.downlink[i]) & valid) != permitted)
++				return -ENODEV;
++		if (!(permitted & (BIT(p) | BIT(s))))
++			return -ENODEV;
++	}
++
++	ac = classes[tid];
++	second = !!(tx8_tid_secondary & BIT(tid));
++	src = second ? b : a;
++	dst = second ? a : b;
++	if (!(permitted & BIT(src->wcid.link_id)) ||
++	    test_bit(MT_WCID_FLAG_PS, &src->wcid.flags))
++		move = 1;
++	else if (bind && (tx8_latency_tids & BIT(tid)) &&
++		 (permitted & BIT(dst->wcid.link_id)) &&
++		 !test_bit(MT_WCID_FLAG_PS, &dst->wcid.flags))
++		move = mt7996_tx8_move(dev, sta, src, dst, jiffies, ac, false, false, true);
++	if (move < 0)
++		return -ENODEV;
++	if (move)
++		src = dst;
++	q = mt7996_tx8_queue(mdev, src->wcid.phy_idx, ac);
++	if (!(permitted & BIT(src->wcid.link_id)) || !q || (bind && mt7996_tx8_blocked(q)) ||
++	    test_bit(MT_WCID_FLAG_PS, &src->wcid.flags) ||
++	    pair != READ_ONCE(msta->tx8_pair))
++		return -ENODEV;
++
++	if (bind)
++		atomic64_inc(move ? &dev->tx8_ppe_alternate : &dev->tx8_ppe_preferred);
++	return src->wcid.link_id;
+ }
+ 
+ static u32 mt7996_tx8_air_begin(struct mt7996_sta *msta, u8 anchor, u8 band)
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -1156,11 +1156,16 @@
+ 	return ret;
+ }
+ 
++static void mt7996_tx8_peer_transition(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++				       struct ieee80211_sta *sta, bool begin);
++
+ static int mt7996_set_key(struct ieee80211_hw *hw, enum set_key_cmd cmd,
+ 			  struct ieee80211_vif *vif, struct ieee80211_sta *sta,
+ 			  struct ieee80211_key_conf *key)
+ {
+ 	struct mt7996_dev *dev = mt7996_hw_dev(hw);
++	struct mt7996_sta *msta = sta ? (void *)sta->drv_priv : NULL;
++	bool pairwise, rekey;
+ 	unsigned int link_id;
+ 	unsigned long links;
+ 	int err = 0;
+@@ -1197,6 +1202,11 @@
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	pairwise = dev->mt76.tx8_dual && vif->type == NL80211_IFTYPE_AP &&
++		   sta && sta->mlo && (key->flags & IEEE80211_KEY_FLAG_PAIRWISE);
++	rekey = pairwise && READ_ONCE(msta->conn_state) == CONN_STATE_PORT_SECURE;
++	if (rekey)
++		mt7996_tx8_peer_transition(dev, vif, sta, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+ 	if (key->link_id >= 0)
+@@ -1211,11 +1221,8 @@
+ 	/* the links of a station share one RX PN state, seeded before the
+ 	 * key reaches any of them
+ 	 */
+-	if (sta && cmd == SET_KEY) {
+-		struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+-
++	if (sta && cmd == SET_KEY)
+ 		mt76_wcid_key_setup(&dev->mt76, &msta->deflink.wcid, key);
+-	}
+ 
+ 	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
+ 		struct mt7996_vif_link *link = mt7996_vif_link(dev, vif, link_id);
+@@ -1228,7 +1235,11 @@
+ 		if (err)
+ 			break;
+ 	}
++	if (pairwise && (err || cmd == SET_KEY))
++		WRITE_ONCE(msta->tx8_key_error, !!err);
+ 	mutex_unlock(&dev->mt76.mutex);
++	if (rekey)
++		mt7996_tx8_peer_transition(dev, vif, sta, false);
+ 
+ 	return err;
+ }
+@@ -2287,6 +2298,54 @@
+ 		atomic_dec(&mvif->tx8_changing);
+ }
+ 
++/* mac80211 serializes these callbacks under the wiphy lock. Close
++ * this station's admission first. Keep the driver mutex out of the
++ * netfilter walk and its asynchronous destroy callbacks.
++ */
++static void mt7996_tx8_peer_transition(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++				       struct ieee80211_sta *sta, bool begin)
++{
++	struct mt7996_sta *msta = (void *)sta->drv_priv;
++	struct wireless_dev *wdev;
++	u8 addrs[1 + IEEE80211_MLD_MAX_NUM_LINKS][ETH_ALEN];
++	int i, count = 1;
++
++	if (!dev->mt76.tx8_dual)
++		return;
++	if (!sta->mlo || vif->type != NL80211_IFTYPE_AP) {
++		mt7996_tx8_transition(dev, vif, begin);
++		return;
++	}
++
++	if (begin) {
++		WRITE_ONCE(msta->tx8_peer_changing, true);
++		synchronize_net();
++		for (i = 0; i < ARRAY_SIZE(msta->tx8_burst); i++)
++			WRITE_ONCE(msta->tx8_burst[i], 0);
++		/* Invalidate pending templates as well as installed flows.
++		 * Never create an association without a PEER_MLD ack.
++		 */
++		if (READ_ONCE(msta->tx8_association))
++			WRITE_ONCE(msta->tx8_association, get_random_u64());
++	}
++
++	wdev = ieee80211_vif_to_wdev(vif);
++	if (IS_ENABLED(CONFIG_NF_FLOW_TABLE) && wdev && wdev->netdev) {
++		ether_addr_copy(addrs[0], sta->addr);
++		rcu_read_lock();
++		for (i = 0; i < IEEE80211_MLD_MAX_NUM_LINKS; i++) {
++			struct ieee80211_link_sta *link = rcu_dereference(sta->link[i]);
++
++			if (link)
++				ether_addr_copy(addrs[count++], link->addr);
++		}
++		rcu_read_unlock();
++		nf_flow_table_cleanup_peer(wdev->netdev, addrs, count);
++	}
++	if (!begin)
++		WRITE_ONCE(msta->tx8_peer_changing, false);
++}
++
+ static void mt7996_npu_bypass_check(struct mt7996_dev *dev)
+ {
+ 	struct mt76_phy *phy5, *phy6;
+@@ -2338,6 +2397,7 @@
+ 	WRITE_ONCE(msta->tx8_pair, 0);
+ 	WRITE_ONCE(msta->tx8_setup_links, 0);
+ 	msta->tx8_assoc_secondary = 0;
++	WRITE_ONCE(msta->tx8_association, 0);
+ 	mt7996_tx8_air_reset(msta, false);
+ 	msta->tx8_last_link = IEEE80211_LINK_UNSPECIFIED;
+ 	msta->tx8_emlsr_links = 0;
+@@ -2872,6 +2932,7 @@
+ 		WRITE_ONCE(msta->tx8_pair, 0);
+ 		WRITE_ONCE(msta->tx8_setup_links, 0);
+ 		msta->tx8_assoc_secondary = 0;
++		WRITE_ONCE(msta->tx8_association, 0);
+ 		mt7996_tx8_air_reset(msta, false);
+ 		WRITE_ONCE(msta->tx8_emlsr_links, 0);
+ 		WRITE_ONCE(msta->tx8_last_link, IEEE80211_LINK_UNSPECIFIED);
+@@ -3184,15 +3245,16 @@
+ 	unsigned long rem = old_links & ~new_links;
+ 	int ret;
+ 
+-	mt7996_tx8_transition(dev, vif, true);
++	mt7996_tx8_peer_transition(dev, vif, sta, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+ 	mt7996_mac_sta_links_stats_reset(dev, sta, rem);
+ 	/* Even a retained link with an unchanged PEER_MLD bitmap must
+ 	 * requalify after leaving. Reject a delayed pre-change TXS.
+ 	 */
+-	if (dev->mt76.tx8_dual && sta->mlo && (add || rem))
++	if (dev->mt76.tx8_dual && sta->mlo && (add || rem)) {
+ 		mt7996_tx8_air_reset(msta, false);
++	}
+ 
+ 	if (rem) {
+ 		u16 eml = msta->tx8_emlsr_links & ~rem;
+@@ -3220,7 +3282,7 @@
+ 	mt7996_sta_scs_sync(dev, sta);
+ 	mt7996_sta_epcs_sync(dev, (struct mt7996_sta *)sta->drv_priv);
+ 	mutex_unlock(&dev->mt76.mutex);
+-	mt7996_tx8_transition(dev, vif, false);
++	mt7996_tx8_peer_transition(dev, vif, sta, false);
+ 	if (dev->mt76.tx8_dual)
+ 		mt7996_npu_bypass_check(dev);
+ 
+@@ -3235,7 +3297,7 @@
+ 	struct mt7996_sta_link *msta_link = &msta->deflink;
+ 	int i;
+ 
+-	mt7996_tx8_transition(dev, vif, true);
++	mt7996_tx8_peer_transition(dev, vif, sta, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+ 	/* the firmware can still hold an agreement whose delete failed, so
+@@ -3252,7 +3314,7 @@
+ 		mt7996_mac_sta_remove_link(dev, sta, i, true);
+ 	mt7996_sta_scs_free(dev, msta);
+ 	mutex_unlock(&dev->mt76.mutex);
+-	mt7996_tx8_transition(dev, vif, false);
++	mt7996_tx8_peer_transition(dev, vif, sta, false);
+ 
+ 	mt7996_npu_bypass_check(dev);
+ }
+@@ -3319,10 +3381,14 @@
+ 	    new_state == IEEE80211_STA_ASSOC) {
+ 		struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+ 
++		if (sta->mlo)
++			mt7996_tx8_peer_transition(dev, vif, sta, true);
+ 		mutex_lock(&dev->mt76.mutex);
+-		msta->conn_state = CONN_STATE_CONNECT;
++		WRITE_ONCE(msta->conn_state, CONN_STATE_CONNECT);
+ 		mt7996_sta_scs_sync(dev, sta);
+ 		mutex_unlock(&dev->mt76.mutex);
++		if (sta->mlo)
++			mt7996_tx8_peer_transition(dev, vif, sta, false);
+ 
+ 		return 0;
+ 	}
+@@ -4779,12 +4845,22 @@
+ 	struct mt7996_vif_link *vl;
+ 	struct mt76_queue *q;
+ 	unsigned int band, group, wcid;
++	u64 association = 0;
+ 	int id;
+ 
+-	if (atomic_read(&mvif->tx8_changing) || !mt76_npu_device_active(mdev) ||
++	if (atomic_read(&mvif->tx8_changing) || READ_ONCE(msta->tx8_peer_changing) ||
++	    READ_ONCE(msta->tx8_key_error) || !mt76_npu_device_active(mdev) ||
+ 	    !mt76_ppe_device_active(mdev) || mt76_npu_io_admit(mdev))
+ 		goto unavailable;
+-	id = mt7996_tx8_link_id(vif, sta, ctx->daddr, READ_ONCE(msta->deflink_id));
++	if (sta->mlo && hweight16(READ_ONCE(sta->valid_links)) > 1 &&
++	    ether_addr_equal(ctx->daddr, sta->addr)) {
++		association = READ_ONCE(msta->tx8_association);
++		if (!ctx->airoha_up || !association)
++			return -ENODEV;
++		id = mt7996_tx8_mld_path(dev, vif, sta, ctx->airoha_up, ctx->airoha_bind);
++	} else {
++		id = mt7996_tx8_link_id(vif, sta, ctx->daddr, READ_ONCE(msta->deflink_id));
++	}
+ 	if (id < 0 || id >= IEEE80211_MLD_MAX_NUM_LINKS) {
+ 		atomic64_inc(&mdev->tx8_ambiguous);
+ 		return -ENODEV;
+@@ -4797,8 +4873,12 @@
+ 	    ((hweight16(READ_ONCE(sta->valid_links)) > 1 &&
+ 	      (READ_ONCE(sta->eml_cap) & IEEE80211_EML_CAP_EMLSR_SUPP)) ||
+ 	     READ_ONCE(msta->tx8_emlsr_links) ||
+-	     (id != READ_ONCE(msta->deflink_id) &&
+-	      id != READ_ONCE(msta->seclink_id))))
++	     (id != READ_ONCE(msta->fw_mld_link_id) &&
++	      id != READ_ONCE(msta->fw_sec_link_id)) ||
++	     (!association && READ_ONCE(msta->neg_ttlm.valid)) || READ_ONCE(mvif->attlm_links) ||
++	     (BIT(id) & (READ_ONCE(msta->tx_released_links) |
++			 READ_ONCE(mvif->quiet_links) | READ_ONCE(mvif->attlm_stop_links) |
++			 READ_ONCE(vif->suspended_links) | READ_ONCE(vif->dormant_links)))))
+ 		goto unavailable;
+ 	sl = mt7996_sta_link(msta, id);
+ 	vl = mt7996_vif_link(dev, vif, id);
+@@ -4811,7 +4891,8 @@
+ 
+ 	band = sl->wcid.phy_idx;
+ 	wcid = sl->wcid.idx;
+-	if (sta->mlo && (READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE ||
++	if (sta->mlo && (READ_ONCE(sl->wcid.hw_key_idx) == 0xff ||
++			 READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE ||
+ 			 !mt7996_tx8_named(msta, wcid)))
+ 		goto unavailable;
+ 	if (band > MT_BAND2 || vl->mt76.band_idx != band ||
+@@ -4826,8 +4907,13 @@
+ 	    FIELD_GET(MT_QFLAG_WED_RING, q->flags) != group ||
+ 	    q->wed_regs != 0x30d0a0 + 16 * group ||
+ 	    q->regs != mdev->mmio.regs + (group ? 0xd8450 : 0xd4420) ||
+-	    atomic_read(&mvif->tx8_changing))
++	    atomic_read(&mvif->tx8_changing) || READ_ONCE(msta->tx8_peer_changing))
+ 		goto unavailable;
++
++	if (association &&
++	    (vl->mt76.idx > 0x7f || wcid == 0x7ff || !wcid ||
++	     association != READ_ONCE(msta->tx8_association)))
++		goto stale;
+ 
+ 	/* Optional A/B control keeps the original concurrent-band guard. */
+ 	if (band == MT_BAND1 && !tx8_shared_ppe &&
+@@ -4838,6 +4924,7 @@
+ 
+ 	path->type = DEV_PATH_MTK_WDMA;
+ 	path->dev = ctx->dev;
++	path->mtk_wdma.mld_cookie = association;
+ 	path->mtk_wdma.wdma_idx = group;
+ 	path->mtk_wdma.bss = vl->mt76.idx;
+ 	path->mtk_wdma.queue = 0;
+@@ -5103,9 +5190,13 @@
+ 	struct mt7996_dev *dev = mt7996_hw_dev(hw);
+ 	int ret;
+ 
++	if (ieee80211_vif_is_mld(vif))
++		mt7996_tx8_transition(dev, vif, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 	ret = mt7996_mcu_mld_adv_ttlm(dev, vif, params);
+ 	mutex_unlock(&dev->mt76.mutex);
++	if (ieee80211_vif_is_mld(vif))
++		mt7996_tx8_transition(dev, vif, false);
+ 
+ 	return ret;
+ }
+@@ -5153,6 +5244,8 @@
+ 	if (!mt7996_sta_ttlm_links_uniform(sta, ttlm))
+ 		return -EOPNOTSUPP;
+ 
++	if (sta->mlo)
++		mt7996_tx8_peer_transition(dev, vif, sta, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 	ret = mt7996_mcu_peer_mld_ttlm_req(dev, vif, sta, ttlm);
+ 	if (ret)
+@@ -5167,6 +5260,8 @@
+ 
+ out:
+ 	mutex_unlock(&dev->mt76.mutex);
++	if (sta->mlo)
++		mt7996_tx8_peer_transition(dev, vif, sta, false);
+ 
+ 	return ret;
+ }
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1385,6 +1385,9 @@
+ 			   atomic64_read(&dev->tx8_emlsr_updates),
+ 			   atomic64_read(&dev->tx8_emlsr_errors),
+ 			   atomic64_read(&dev->tx8_nstr_records));
++		seq_printf(file, "tx8_ppe_mlo: enabled=%u preferred=%lld alternate=%lld\n",
++			   tx8_ppe_mlo, atomic64_read(&dev->tx8_ppe_preferred),
++			   atomic64_read(&dev->tx8_ppe_alternate));
+ 		seq_printf(file, "tx8_latency: tids=%u load_moves=%lld blocked_moves=%lld signal_veto=%lld restored=%lld fade_moves=%lld\n",
+ 			   tx8_latency_tids, atomic64_read(&dev->tx8_latency_load),
+ 			   atomic64_read(&dev->tx8_latency_blocked),
+@@ -1420,6 +1423,9 @@
+ 				   atomic64_read(&mdev->tx8_band[i].busy),
+ 				   atomic64_read(&mdev->tx8_band[i].failed),
+ 				   atomic64_read(&mdev->tx8_band[i].txfree));
++			if (c->survey)
++				seq_printf(file, "tx8_survey%d: busy_pct=%u age_ticks=%u\n",
++					   i, (u32)c->survey - 1, (u32)jiffies - (u32)(c->survey >> 32));
+ 			seq_printf(file, "tx8_probe%d: trials=%lld confirmed=%lld matched=%lld wrong_band=%lld failed=%lld stale=%lld\n",
+ 				   i, atomic64_read(&p->trials), atomic64_read(&p->confirmed),
+ 				   atomic64_read(&p->matched), atomic64_read(&p->wrong_band),

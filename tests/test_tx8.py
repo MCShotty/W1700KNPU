@@ -21,12 +21,13 @@ class CandidateTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
         for name in ('tx8.json', 'tx8-r6.json', *('tx8/' + name for name, _ in tx8_candidate.R6_PATCHES),
-                     'source-lock.json', 'overlay/openwrt/version',
+                     'source-lock.json',
                      'patches/openwrt.patch', 'build.config', 'tx8/' + tx8_candidate.PROVIDER,
-                     'tx8/' + tx8_candidate.RELEASES, 'tx8/' + tx8_candidate.FLOWSENSE):
+                     *('tx8/' + name for name, _ in tx8_candidate.R6_INPUTS)):
             target = root / 'firmware' / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / 'firmware' / name, target)
+        shutil.copytree(ROOT / 'firmware/overlay', root / 'firmware/overlay')
         return root
 
     def test_selects_consistent_revision_and_firmware(self):
@@ -72,12 +73,64 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(files[tx8_candidate.RECIPE], r6['recipe_sha256'])
         patch = (root / 'firmware/patches/openwrt.patch').read_text()
         self.assertIn('$(PKG_RELEASE)-r6', patch)
-        self.assertIn('+PKG_RELEASE:=14\n', patch)
+        self.assertIn('+PKG_RELEASE:=15\n', patch)
+        self.assertEqual(lock['upstream_branch'], 'main')
+        self.assertEqual((lock['kernel'], lock['mt76']), (r6['kernel'], r6['mt76']))
+        self.assertEqual(lock['openwrt']['base'], lock['official_openwrt_integrated'])
+        self.assertEqual(lock['carrier_sources']['commit'], r6['carrier'])
+        self.assertNotEqual(lock['openwrt']['base'], r6['carrier'])
+        self.assertIn('CONFIG_PACKAGE_kmod-nft-bridge=y', (root / 'firmware/build.config').read_text())
+        self.assertEqual(len(files), len(lock['openwrt']['changed_files']))
+        overlay = root / 'firmware/overlay/openwrt'
+        for item in json.loads((root / 'firmware/tx8' / tx8_candidate.MAINLINE).read_bytes())['replace_overlay']:
+            self.assertNotIn(item, files)
+            self.assertFalse((overlay / item).exists())
         del lock['tx8_revision']
         with self.assertRaisesRegex(ValueError, 'revision'):
             tx8_candidate.selected_revision(lock)
         with self.assertRaisesRegex(ValueError, 'Unknown'):
             tx8_candidate.read_spec(root, 'r99')
+
+    def test_mainline_inputs_and_parent_overlay_are_bound(self):
+        for name in (tx8_candidate.CONFIG, tx8_candidate.OPENWRT, tx8_candidate.LUCI, tx8_candidate.MAINLINE):
+            root = self.copy_inputs()
+            (root / 'firmware/tx8' / name).write_text('stale')
+            with self.assertRaisesRegex(ValueError, 'candidate lock'):
+                tx8_candidate.select(root, 'r6')
+        root = self.copy_inputs()
+        old = next((root / 'firmware/overlay/openwrt/package/kernel/mt76/patches').glob('900-*'))
+        old.write_text('local edit')
+        with self.assertRaisesRegex(ValueError, 'TX7 overlay'):
+            tx8_candidate.select(root, 'r6')
+        self.assertEqual(old.read_text(), 'local edit')
+
+    def test_carrier_import_cannot_overwrite_or_escape(self):
+        import prepare_build
+        root = self.copy_inputs()
+        subprocess.run(['git', 'init', '-q', root], check=True)
+        path = root / 'package/board'
+        path.parent.mkdir()
+        path.write_bytes(b'original')
+        subprocess.run(['git', 'add', 'package/board'], cwd=root, check=True)
+        subprocess.run(['git', '-c', 'user.email=test@example.invalid', '-c', 'user.name=Fixture',
+                        '-c', 'commit.gpgsign=false', 'commit', '-qm', 'fixture'], cwd=root, check=True)
+        commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=root, text=True).strip()
+        entry = dict(path='package/board', mode='0o644', sha256=hashlib.sha256(b'original').hexdigest())
+        source = dict(commit=commit, files=[entry])
+        path.write_bytes(b'existing')
+        with self.assertRaises(FileExistsError):
+            prepare_build.import_carrier(root, source)
+        self.assertEqual(path.read_bytes(), b'existing')
+        path.unlink()
+        with self.assertRaisesRegex(ValueError, 'hash mismatch'):
+            prepare_build.import_carrier(root, source | dict(files=[entry | dict(sha256='0' * 64)]))
+        self.assertFalse(path.exists())
+        for bad in ('package/../board', 'package/../../board', '.git/config', '/package/board'):
+            with self.assertRaisesRegex(ValueError, 'path or mode'):
+                prepare_build.import_carrier(root, source | dict(files=[entry | dict(path=bad)]))
+        prepare_build.import_carrier(root, source)
+        self.assertEqual(path.read_bytes(), b'original')
+        self.assertEqual(path.stat().st_mode & 0o777, 0o644)
 
     def test_r6_package_versions_and_wireless_modules(self):
         root = self.copy_inputs()
@@ -89,10 +142,10 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'FlowSense'):
             tx8_candidate.select(root, 'r6')
         for name in ('mac80211.ko', 'cfg80211.ko'):
-            for tag in ([], ['w1700k_mlo=v1'], ['w1700k_mlo=v2'] * 2):
+            for tag in ([], ['w1700k_mlo=v1'], ['w1700k_mlo=v2'], ['w1700k_mlo=v3'] * 2):
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
-            verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v2'], 'abc-tx8-r6')
+            verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v3'], 'abc-tx8-r6')
 
     @unittest.skipUnless(shutil.which('clang'), 'requires clang for an ARM64 ELF fixture')
     def test_verifier_reads_mlo_tag_from_modinfo(self):
@@ -100,16 +153,16 @@ class CandidateTests(unittest.TestCase):
         # Exercise the on-disk metadata filter before the revision check.
         src = b'''__attribute__((section(".modinfo"), used))
 const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
-                        "w1700k_mlo=v2\\0w1700k_tx8=r6\\0"
-                        "w1700k_roles=v1\\0w1700k_latency=v1\\0w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
+                        "w1700k_mlo=v3\\0w1700k_tx8=r6\\0"
+                        "w1700k_roles=v2\\0w1700k_latency=v2\\0w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
         fixture = root / 'mt7996e.ko'
         subprocess.run(['clang', '--target=aarch64-linux-gnu', '-x', 'c', '-c', '-', '-o', fixture],
                        input=src, check=True)
         with mock.patch.object(verify_merged_image, 'ROOT', root):
             mod, _, _ = verify_merged_image.module(fixture, '6.18.64')
-        self.assertIn('w1700k_mlo=v2', mod['info'])
-        self.assertIn('w1700k_roles=v1', mod['info'])
-        self.assertIn('w1700k_latency=v1', mod['info'])
+        self.assertIn('w1700k_mlo=v3', mod['info'])
+        self.assertIn('w1700k_roles=v2', mod['info'])
+        self.assertIn('w1700k_latency=v2', mod['info'])
         verify_merged_image.verify_radio_revision(fixture.name, mod['info'], 'test-tx8-r6')
 
     def test_r6_firewall_defaults_and_wpad_binding(self):
@@ -117,7 +170,7 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
         (root / 'etc/config').mkdir(parents=True)
         (root / 'usr/sbin').mkdir(parents=True)
         wpad = root / 'usr/sbin/wpad'
-        wpad.write_bytes(b'w1700k-nstr-v2')
+        wpad.write_bytes(b'w1700k-nstr-v3')
         config = root / 'etc/config/firewall'
         base = ('config defaults\n\toption syn_flood\t1\n\toption input\t\tREJECT\n'
                 '\toption output\t\tACCEPT\n\toption forward\t\tREJECT\n')
@@ -126,7 +179,8 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
         subprocess.run(['patch', '-s', '-p2', '--fuzz=0', '-i', patch], cwd=root, check=True)
         valid = config.read_text()
         verify_merged_image.verify_r6_defaults(root)
-        for bad in (base, valid.replace('offloading_hw\t1', 'offloading_hw\t0'),
+        for bad in (base, valid.replace('offloading_bridge\t1', 'offloading_bridge\t0'),
+                    valid.replace('offloading_hw\t1', 'offloading_hw\t0'),
                     valid.replace('offloading\t1', 'offloading\t0'),
                     valid + ' option flow_offloading 0\n', valid.replace('defaults', 'zone')):
             config.write_text(bad)
@@ -206,14 +260,14 @@ int main(void)
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        current = ['w1700k_ppe=qdma-v8']
-        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4, 5, 6, 7)]
+        current = ['w1700k_ppe=qdma-v9']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in range(1, 9)]
         verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
         for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):
                 verify_merged_image.verify_radio_revision('airoha-eth.ko', tag, 'abc-tx8-r6')
         for name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
-            tag = ['w1700k_tx8=r6', 'w1700k_mlo=v2']
+            tag = ['w1700k_tx8=r6', 'w1700k_mlo=v3']
             if name == 'mt7996e.ko':
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
@@ -223,11 +277,11 @@ int main(void)
                 tag.append('w1700k_counters=v1')
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
-                tag.append('w1700k_roles=v1')
+                tag.append('w1700k_roles=v2')
             if name != 'mt76-connac-lib.ko':
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
-                tag.append('w1700k_latency=v1')
+                tag.append('w1700k_latency=v2')
             verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
             verify_merged_image.verify_radio_revision(name, [], 'abc-tx8-r5')
             for info, version in ((tag, 'abc-tx7'), (tag, 'abc-tx8-r5'),

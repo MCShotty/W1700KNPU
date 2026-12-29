@@ -1,0 +1,547 @@
+"""Linked Airoha + mac80211/cfg80211 + mt76 + RV32 PPE bind replay.
+
+Run with Kbuild objects from a matched r6 export. The kernel's netdev
+lookup and memory allocation, radio measurements, direct routes, unbound rows,
+register replies and DMA are fixtures. The netfilter rule/TC cases run real
+Kbuild rule construction and driver registration. Other cases inject TC
+templates to vary the hardware inputs. Wireless path ops, the DSCP map,
+association setup, route packing, revalidation, bind, hardware accounting
+lease and worker handoff execute guest code. No RF or physical timing.
+"""
+
+import argparse
+import json
+import shutil
+import struct
+import subprocess
+import tempfile
+from collections import Counter
+from itertools import permutations
+from pathlib import Path
+
+import air_kernel
+import cdm4_kernel as c
+import g2_kernel as g
+
+NETDEV = 0x16F1000
+IFINDEX = 11
+MASK = 0xF9
+# EF, AF41, unmarked best effort, AF21, CS5, CS1 and CS6.
+CLASSES = ((46, 6), (34, 4), (0, 0), (18, 3), (40, 5), (8, 1), (48, 7))
+
+
+class MultiLink(c.Pair):
+    def __init__(self, elf, imports, pair, radio, **kwargs):
+        super().__init__(elf, imports, pair, radio, **kwargs)
+        self.lookups = 0
+        self.rule_allocations = []
+        self.present = True
+        for name, value, width in (
+            ("ifindex", IFINDEX, 4),
+            ("nd_net", imports["init_net"], 8),
+            ("ieee80211_ptr", NETDEV + 0x1000, 8),
+            ("state", 1, 8),
+        ):
+            self.put(NETDEV + self.off("net_device", name), value, width)
+
+    def service(self, cpu, pc, size, data):
+        name = self.services[pc]
+        a, b, size = [cpu.reg_read(reg) for reg in g.X[:3]]
+        if name in ("down_read", "up_read"):
+            ret = 0
+        elif name == "dev_get_by_index":
+            assert a == self.symbols["init_net"] and b == IFINDEX
+            ret = NETDEV
+        elif name.startswith("__kmalloc") and not self.held:
+            amount = size if "cache" in name else a
+            assert 0 < amount < 0x4000 and len(self.rule_allocations) < 3, (name, amount)
+            ret = 0x10B0000 + 0x4000 * len(self.rule_allocations)
+            self.rule_allocations.append((ret, amount))
+            self.u.mem_write(ret, bytes(amount))
+        elif name == "memset" and size > 256:
+            assert size <= 0x4000
+            self.u.mem_write(a, bytes([b & 255]) * size)
+            ret = a
+        elif name not in ("dev_fill_forward_path", "dev_get_by_index_rcu"):
+            return super().service(cpu, pc, size, data)
+        elif name == "dev_get_by_index_rcu":
+            assert self.in_rcu and self.held and a == self.symbols["init_net"] and b == IFINDEX
+            self.lookups += 1
+            ret = NETDEV if self.present else 0
+        else:
+            assert self.in_rcu and self.get(a) == NETDEV
+            ctx = bytes(cpu.mem_read(a, self.off("net_device_path_ctx", "size")))
+            assert bool(ctx[self.off("net_device_path_ctx", "airoha_bind")]) == bool(self.held)
+            path = self.radio.mld_path(ctx)
+            ret = 0 if path else -1
+            if path:
+                self.put(b, 1, 4)
+                self.u.mem_write(b + self.off("net_device_path_stack", "path"), path)
+        cpu.reg_write(g.X[0], ret & ((1 << 64) - 1))
+        cpu.reg_write(g.arm.UC_ARM64_REG_PC, cpu.reg_read(g.arm.UC_ARM64_REG_LR))
+
+    def register(self, ipv6, bridge, direction, dscp, priority, protocol, encap):
+        # Give the driver's real rhashtable_insert_fast() four empty
+        # buckets. Every case starts with a fresh table and TC block.
+        table = g.ETH + self.off("airoha_eth", "flow_table")
+        self.put(table, c.TABLE_L4)
+        self.put(c.TABLE_L4, 4, 4)
+        self.put(table + self.off("rhashtable", "max_elems"), 32, 4)
+        self.u.mem_write(
+            table + self.off("rhashtable", "p"),
+            bytes(
+                self.u.mem_read(
+                    self.symbols["airoha_flow_table_params"], self.off("rhashtable_params", "size")
+                )
+            ),
+        )
+        rc = self.call(
+            "test_route", g.PPE, ipv6, bridge, direction, dscp, priority, protocol, encap
+        )
+        assert rc == 1 and len(self.rule_allocations) == 3, (
+            rc,
+            self.rule_allocations,
+            ipv6,
+            bridge,
+            direction,
+            dscp,
+            protocol,
+            encap,
+            self.radio.hints,
+        )
+        idx, amount = self.rule_allocations[-1]
+        assert amount == self.entry_off("size")
+        assert self.get(idx + self.entry_off("mld")) == self.radio.association
+        assert self.get(idx + self.entry_off("tx8_bridged"), 1) == bridge
+        assert not self.mutex
+        return idx
+
+    def install(self, h, n, kind, bridge, dscp, priority=None):
+        """Give the TC template its real prepared entry and association identity."""
+        idx = g.ENTRIES + n * 256
+        self.u.mem_write(idx, bytes(256))
+        self.u.mem_write(c.FLOW, c.DST + c.SRC + bytes(244))
+        meta = c.FLOW + self.off("airoha_flow_data", "mld")
+        if priority is not None:
+            self.put(meta + self.off("tx8_mld", "up"), priority + 1, 1)
+        assert not self.call(
+            "airoha_ppe_foe_entry_prepare",
+            g.ETH,
+            c.OUTPUT,
+            NETDEV,
+            2 if bridge else kind,
+            c.FLOW,
+            17,
+            dscp << 2,
+        )
+        assert self.get(meta) == self.radio.association
+        assert self.get(meta + self.off("tx8_mld", "ifindex"), 4) == IFINDEX
+        raw = bytes(self.u.mem_read(meta, self.off("tx8_mld", "size")))
+        self.u.mem_write(idx + self.entry_off("mld"), raw)
+        row = bytearray(self.u.mem_read(c.OUTPUT, 80))
+        if bridge:
+            self.put(idx + self.entry_off("type"), 1, 4)
+            self.lookup(g.PPE + self.off("airoha_ppe", "l2_flows"), c.TABLE_L2, idx)
+        else:
+            struct.pack_into("<II", row, 4, h + 1, 0xCA123456)
+            struct.pack_into("<I", row, 12 if kind < 2 else 36, (0x1900 + h) | (443 << 16))
+        self.u.mem_write(idx + self.entry_off("data"), bytes(row))
+        if not bridge:
+            assert not self.call("airoha_ppe_foe_flow_commit_entry", g.PPE, idx)
+        return idx
+
+    def hit(self, h, wifi):
+        self.sources[h] = 7 if wifi else 2
+        self.ticks += 1000
+        self.put(self.symbols["jiffies"], self.ticks)
+        if wifi:
+            self.u.mem_write(g.SKB, bytes(self.off("sk_buff", "size")))
+            self.put(g.SKB + self.off("sk_buff", "head"), c.RX)
+            self.put(g.SKB + self.off("sk_buff", "data"), c.RX)
+            header = bytes(self.u.mem_read(g.SKB, self.off("sk_buff", "size")))
+            new, args = self.radio.receive(header, (7 << 21) | (15 << 16) | h)
+            self.u.mem_write(g.SKB, new)
+            self.call("airoha_ppe_check_skb", *args)
+        else:
+            self.receive_lan(h)
+
+    def admit(self, idx, h, wifi, kind, bridge=False, reject=False, routed_bridge=False):
+        if bridge:
+            raw = bytearray(80)
+            struct.pack_into("<I", raw, 0, (kind << 25) | (1 << 30))
+        else:
+            raw = bytearray(self.u.mem_read(idx + self.entry_off("data"), 80))
+        raw[3] = raw[3] & ~0x30 | 0x10
+        self.set_row(h, raw)
+        before = self.lookups
+        self.hit(h, wifi)
+        assert self.lookups == before + 1
+        row = self.entry(h)
+        if reject:
+            assert row == raw
+            return
+        assert row[3] & 0x30 == 0x20, (h, kind, wifi, bridge, self.lookups, self.radio.hints[-2:])
+        assert bool(row[3] & 1) != bool(bridge or routed_bridge)
+        # The two high bands share output group one, with distinct
+        # WCID and BSS. The lower band uses group zero.
+        wdma = struct.unpack_from("<H", row, 50 if kind >= 4 else 46)[0]
+        ib2 = struct.unpack_from("<I", row, 44 if kind >= 4 else 16)[0]
+        band = (wdma & 2047) - 100
+        assert band in (0, 1, 2), row.hex()
+        assert (ib2 >> 5) & 15 == 7
+        assert (ib2 & 31) == (wdma >> 11 & 1) == int(band != 0)
+        assert row[43] == 12 + band
+        return band
+
+    def counter(self, name):
+        return self.get(g.PPE + self.off("airoha_ppe", name))
+
+
+def rules(guest, radio):
+    """Real netfilter match, actions and TC registration for direct routes."""
+    result = Counter()
+    for ipv6 in (0, 1):
+        for bridge in (0, 1):
+            for direction in (0, 1):
+                for protocol in (6, 17):
+                    for dscp, prio, up, encap in (
+                        (46, 0, 6, 0),
+                        (34, 0, 4, 1),
+                        (0, 0, 0, 0),
+                        (46, 259, 3, 0),
+                        (46, 42, 6, 0),
+                        (8, 0, 1, 0),
+                        (18, 0, 3, 2),
+                        (40, 0, 5, 3),
+                        (46, 0, 6, 4),
+                    ):
+                        if (encap >= 2 and bridge) or (encap >= 3 and ipv6):
+                            continue
+                        d = guest(mode=2)
+                        radio.setup_mld()
+                        idx = d.register(ipv6, bridge, direction, dscp, prio, protocol, encap)
+                        assert radio.hints == [(0, up + 1)], (radio.hints, dscp, prio)
+                        preferred = 1 + (up & 1)
+                        radio.queues((0, 88, 0) if preferred == 1 else (0, 0, 88))
+                        band = d.admit(
+                            idx, 531, bool(direction), 5 if ipv6 else 0, routed_bridge=bridge
+                        )
+                        row = d.entry(531)
+                        assert row[2] & 15 == int(encap == 1)
+                        assert bool(row[2] & 0x40) == (encap == 2)
+                        if encap == 1:
+                            assert struct.unpack_from("<H", row, 48 if ipv6 else 44)[0] == 24
+                        if encap in (3, 4):
+                            src, dst = 0xC0000201, 0xC6336402
+                            private = (src, dst, 443, 45000)
+                            public = (
+                                (0xCB007163, dst, 443, 56789)
+                                if encap == 3
+                                else (src, 0xCB007163, 56789, 45000)
+                            )
+                            if direction:
+                                private, public = [
+                                    (b, a, sp, dp) for a, b, dp, sp in (public, private)
+                                ]
+                            assert struct.unpack_from("<IIHH", row, 4) == private
+                            assert struct.unpack_from("<IIHH", row, 20) == public
+                        assert band == (3 - preferred if MASK & (1 << up) else preferred)
+                        assert radio.hints[-1] == (1, up + 1)
+                        d.send(531, band, 128)
+                        assert d.sample(531)[2:4] == (1, 128) and d.sample(531)[5] == bridge
+                        d.remove((531, idx, 0))
+                        result["ipv6" if ipv6 else "ipv4"] += 1
+                        result["bridged" if bridge else "routed"] += 1
+                        result["vlan"] += int(encap == 1)
+                        result["pppoe"] += int(encap == 2)
+                        result["ipv4_nat"] += int(encap in (3, 4))
+                        result["tcp" if protocol == 6 else "udp"] += 1
+                        result["reply" if direction else "original"] += 1
+    return dict(result)
+
+
+def test(guest, radio):
+    result = Counter()
+    d = guest(mode=2)
+    # Deliberately change the load between the TC request and the
+    # hardware unbound hit. Reuse the original rule after natural aging.
+    radio.setup_mld()
+    idx = d.install(355, 0, 0, False, 46)
+    assert radio.hints == [(0, 7)]
+    radio.queues((0, 80, 0))
+    assert d.admit(idx, 355, False, 0) == 2
+    assert radio.hints[-1] == (1, 7)
+    d.send(355, 2, 218, 3)
+    assert d.sample(355)[2:4] == (3, 654)
+    assert d.tc(idx) == (3, 654)
+    old = d.entry(355), d.sample(355)
+    radio.queues((0, 0, 80))
+    d.hit(355, False)
+    assert d.lookups == 1 and (d.entry(355), d.sample(355)) == old
+    assert d.admit(idx, 355, False, 0) == 1
+    assert d.info("active") == 1 and old[1][-1] != d.sample(355)[-1]
+    d.send(355, 2, 1200)  # late packet of the previous route
+    assert not d.sample(355)[0]
+    d.send(355, 1, 180)
+    assert d.tc(idx) == (1, 180) and d.tc(idx) == (0, 0)
+    d.remove((355, idx, 0))
+    assert not d.info("active")
+    result["aged_rebind"] += 1
+
+    for p, s in permutations(range(3), 2):
+        radio.setup_mld(p, s)
+        for bridge in (False, True):
+            for wifi in (False, True):
+                for kind in (0, 1, 4, 5):
+                    for dscp, tid in CLASSES:
+                        h = (kind & 3) * 8192 + 462
+                        preferred = s if tid & 1 else p
+                        alt = p if tid & 1 else s
+                        pending = [0, 0, 0]
+                        pending[preferred] = 120
+                        radio.queues(pending)
+                        idx = d.install(h, 0, kind, bridge, dscp)
+                        band = d.admit(idx, h, wifi, kind, bridge)
+                        assert radio.hints[-2:] == [(0, tid + 1), (1, tid + 1)]
+                        assert band == (alt if MASK & (1 << tid) else preferred)
+                        assert d.info("active") == 1
+                        size = (128, 218, 1200)[tid % 3]
+                        d.send(h, band, size)
+                        assert d.sample(h)[2:4] == (1, size)
+                        assert d.tc(idx) == (1, size)
+                        d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, idx)
+                        assert not d.info("active")
+                        result["bridged" if bridge else "routed"] += 1
+                        result["wifi_in" if wifi else "wired_in"] += 1
+                        result["band_" + str(band)] += 1
+    assert d.counter("mld_binds") == 2 + 6 * 4 * 4 * len(CLASSES)
+
+    # These faults arrive *after* an admissible template, at the last
+    # opportunity before hardware ownership. No stale cookie may bind.
+    radio.setup_mld()
+    d = guest()
+    for fault in (
+        "reused",
+        "partial",
+        "setup",
+        "port",
+        "released",
+        "ttlm",
+        "transition",
+        "ttlm_third",
+        "ttlm_narrow",
+        "ttlm_sleep",
+        "quiet",
+        "advertised",
+        "emlsr",
+        "emlmr",
+        "dormant",
+        "unknown",
+        "nstr",
+        "both_asleep",
+        "key",
+        "csa",
+        "reset",
+        "disabled",
+        "netdev_gone",
+        "peer_transition",
+        "key_error",
+    ):
+        for bridge in (False, True):
+            radio.reset_radio()
+            idx = d.install(177, 0, 0, bridge, 0)
+            d.present = fault != "netdev_gone"
+            radio.reset_radio(fault)
+            d.admit(idx, 177, bridge, 0, bridge, reject=True)
+            assert not d.info("active") and not d.counter("mld_binds"), fault
+            d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, idx)
+            result["stale_or_ineligible"] += 1
+            d.present = True
+    assert d.counter("mld_stale") == result["stale_or_ineligible"]
+
+    for control, priority, expected, chosen in (
+        ("fixed", None, 6, 1),
+        ("qos_map", None, 5, 2),
+        ("qos_map", 3, 3, 2),
+        ("asleep", None, 6, 2),
+        ("weak_target", None, 6, 1),
+        ("ttlm_primary", None, 6, 1),
+        ("ttlm_secondary", None, 6, 2),
+        ("ttlm_both", None, 6, 2),
+        ("ttlm_primary", 3, 3, 1),
+    ):
+        radio.reset_radio(control)
+        radio.queues(
+            (0, 0 if control == "qos_map" else 80, 0),
+            strength=(55, 55, 85 if control == "weak_target" else 55),
+        )
+        idx = d.install(176, 0, 5, False, 46, priority)
+        assert d.admit(idx, 176, True, 5) == chosen
+        assert radio.hints[-1] == (1, expected + 1)
+        d.remove((176, idx, 0))
+        result["policy_controls"] += 1
+
+    radio.setup_mld()
+    radio.queues((0, 0, 0))
+    for i, busy in ((1, 82), (2, 12)):
+        assert radio.survey(i, 1975, (0, 0, 0, 0)) is None
+        assert radio.survey(i, 2000, (5000, 3000, busy * 1000 - 9000, 1000)) == busy
+    for tick, expected in ((2000, 2), (2075, 2), (2078, 1)):
+        radio.queues((0, 0, 0), at=tick)
+        idx = d.install(108, 0, 0, False, 46)
+        assert d.admit(idx, 108, True, 0) == expected
+        d.remove((108, idx, 0))
+        result["channel_pressure"] += 1
+    assert radio.survey(1, 2100, (0, 0, 0, 0), switch=True) is None
+    assert radio.survey(2, 2100, (0, 0, 0, 0), wrong_tag=True) is None
+    assert radio.survey(2, 2125, (0, 0, 0, 0)) is None
+    assert radio.survey(2, 2150, (2000000, 0, 0, 0)) is None
+    assert radio.survey(2, 2175, (0, 0, 0, 0)) is None
+
+    # Aging must revoke the old observer even if revalidation fails.
+    # A subsequent statistics poll must not turn the bind template
+    # into an UNBIND, or a later successful lookup cannot re-admit it.
+    for bridge in (False, True):
+        for h in (205, 17411):
+            d = guest(mode=2)
+            radio.setup_mld()
+            idx = d.install(h, 0, 0, bridge, 46)
+            assert d.admit(idx, h, True, 0, bridge) == 1
+            d.send(h, 1, 218)
+            old = d.sample(h)
+            assert old[0] and d.info("active") == 1
+            radio.reset_radio("key")
+            d.admit(idx, h, True, 0, bridge, reject=True)
+            assert not d.info("active") and d.tc(idx) == (0, 0)
+            radio.reset_radio()
+            assert d.admit(idx, h, True, 0, bridge) == 1
+            d.send(h, 1, 218)
+            assert d.sample(h)[-1] != old[-1] and d.info("active") == 1
+            d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, idx)
+            assert not d.info("active")
+            result["failed_readmission"] += 1
+
+    # Exact ownership also matters without a spare observer. Accept
+    # timestamp refreshes, but never erase another WCID at that slot.
+    for mode in (0, 1):
+        for bridge in (False, True):
+            for h in (214, 16481):
+                d = guest(mode=mode, limit=1)
+                radio.setup_mld()
+                if mode:
+                    first = d.install(390, 1, 5, False, 0)
+                    d.admit(first, 390, True, 5)
+                idx = d.install(h, 0, 0, bridge, 46)
+                d.admit(idx, h, False, 0, bridge)
+                assert d.info("active") == mode
+                if mode:
+                    assert d.info("limited") == 1 and not d.info("full")
+                new = bytearray(d.entry(h))
+                new[46] ^= 1
+                d.set_row(h, new)
+                d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, idx)
+                assert d.entry(h) == new
+                if mode:
+                    d.remove((390, first, 0))
+                result["unmetered_stale_remove"] += 1
+
+    # With the same tuple and no observer, a stale callback cannot
+    # distinguish a new rule by the row bytes alone.
+    for bridge in (False, True):
+        d = guest(mode=0)
+        radio.setup_mld()
+        old = d.install(413, 0, 0, bridge, 0)
+        d.admit(old, 413, False, 0, bridge)
+        current = d.install(413, 1, 0, bridge, 0)
+        d.admit(current, 413, False, 0, bridge)
+        bound = d.entry(413)
+        d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, old)
+        assert d.entry(413) == bound
+        d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, current)
+        assert d.entry(413)[3] & 0x30 == 0
+        result["identical_replacement"] += 1
+
+    # Spread 512 active MLD leases across both ingress classes, SRAM
+    # banks and DRAM. A 513th flow must still reach BIND.
+    d = guest()
+    radio.setup_mld()
+    rows = []
+    for n in range(513):
+        h = (n * 3253 + 347) & 32767
+        wifi = bool(n & 1)
+        kind = 5 if n & 2 else 0
+        dscp, tid = CLASSES[n % len(CLASSES)]
+        radio.queues((0, 0, 100) if n & 4 else (0, 100, 0), at=4000 + n)
+        idx = d.install(h, n, kind, False, dscp)
+        band = d.admit(idx, h, wifi, kind)
+        expected = (1 if n & 4 else 2) if MASK & (1 << tid) else (1 + (tid & 1))
+        assert band == expected
+        rows.append((h, idx, band))
+    assert d.counter("mld_binds") == d.lookups == 513
+    assert d.info("active") == 512 and d.info("full") == 1
+    slots = set()
+    for i, (h, idx, band) in enumerate(rows):
+        d.send(h, band, 218)
+        valid, slot, packets, size, path, bridge, cookie = d.sample(h)
+        if i < 512:
+            assert valid and cookie and not bridge and (packets, size) == (1, 218)
+            assert path == ("wifi-to-wifi" if i & 1 else "wired-to-wifi")
+            slots.add(slot)
+        else:
+            assert not valid and d.entry(h)[3] & 0x30 == 0x20
+        d.remove((h, idx, 0))
+    assert len(slots) == 512 and not d.info("active") and d.lookups == 513
+    result["simultaneous_mld_leases"] = len(slots)
+    result["overflow_forwarded"] = 1
+    return dict(result, physical=False, scope=__doc__)
+
+
+def build_rules(root, kernel):
+    # Use the kernel's own flags, struct layout and inline definitions.
+    src = Path(__file__).with_name("flowtable.c")
+    shutil.copyfile(src, root / src.name)
+    (root / "Makefile").write_text("obj-m := flowtable.o\nccflags-y += -I$(srctree)\n")
+    subprocess.run(
+        ["make", "-s", "-C", kernel, "ARCH=arm64", "LLVM=1", f"M={root}", "flowtable.o"],
+        stdout=subprocess.DEVNULL,
+        check=True,
+    )
+    return root / "flowtable.o"
+
+
+def run(kernel, mt76, wireless, pair):
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        tc = build_rules(root, kernel)
+        elf, addresses, digest = g.link(kernel, root, ethernet=True, flowtable=tc)
+        air_kernel.link(root, mt76, wireless=wireless, kernel=kernel)
+        air_kernel.layout(root)
+        radio = air_kernel.run(root, None, ppe_callback=(g.PPE, g.SKB))
+
+        def guest(**kw):
+            return MultiLink(elf, addresses, pair, radio, **kw)
+
+        report = test(guest, radio)
+        report["netfilter_tc"] = rules(guest, radio)
+        report["kernel"] = json.loads((root / "platform.json").read_bytes())
+        report["objects"] = {
+            p.name: g.digest(p)
+            for p in (
+                tc,
+                mt76 / "mt76.o",
+                mt76 / "mt7996/mt7996e.o",
+                wireless / "net/mac80211/iface.o",
+                wireless / "net/wireless/util.o",
+            )
+        }
+        report["objects"]["airoha-eth.o"] = digest
+        return report
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Assertions required")
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in ("kernel", "mt76", "wireless", "pair"):
+        parser.add_argument("--" + arg, type=Path, required=True)
+    print(json.dumps(run(**vars(parser.parse_args())), indent=2))

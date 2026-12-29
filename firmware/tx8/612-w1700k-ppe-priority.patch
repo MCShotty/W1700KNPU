@@ -1,0 +1,21 @@
+Subject: [PATCH] mac80211: resolve Airoha AP bind hints through the active QoS map
+
+--- a/net/mac80211/iface.c
++++ b/net/mac80211/iface.c
+@@ -1071,6 +1071,16 @@
+ 	if (!sta)
+ 		goto out;
+ 
++	/* Use the same AP QoS map as a host TXQ. Only Airoha asks for a
++	 * class at bind. Do not change the skb or the on-wire priority.
++	 */
++	if (ctx->airoha_dscp && !ctx->airoha_up) {
++		struct mac80211_qos_map *map = rcu_dereference(sdata->qos_map);
++
++		ctx->airoha_up = 1 + cfg80211_dscp_to_up(ctx->airoha_dscp - 1,
++							map ? &map->qos_map : NULL);
++	}
++
+ 	ret = drv_net_fill_forward_path(local, sdata, &sta->sta, ctx, path);
+ out:
+ 	rcu_read_unlock();

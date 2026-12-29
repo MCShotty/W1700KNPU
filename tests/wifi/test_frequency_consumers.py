@@ -257,6 +257,12 @@ class FrequencyConsumers(unittest.TestCase):
         for tree, paths in SELECTED.items():
             patch = (ROOT / f"firmware/patches/{tree}.patch").read_text()
             checked = set()
+            for path in paths:
+                overlay = ROOT / "firmware/overlay" / tree / path
+                if overlay.is_file():
+                    actual = (OPENWRT if tree == "openwrt" else LUCI) / path
+                    self.assertEqual(actual.read_bytes(), overlay.read_bytes())
+                    checked.add(path)
             for section in re.split(r"(?=^diff --git )", patch, flags=re.M):
                 header = re.match(r"diff --git a/(.*?) b/(.*?)\n", section)
                 if not header or header[2] not in paths:

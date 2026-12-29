@@ -17,7 +17,7 @@ JS = "htdocs/luci-static/resources/view/airoha_flowsense/status.js"
 
 def verify(folder, carrier, spec):
     tree = folder / "flowsense"
-    pin = json.loads((ROOT / "firmware/source-lock.json").read_bytes())["openwrt"]["base"]
+    pin = spec["carrier"]
     source.export(carrier, pin, tree, PKG)
     patch = ROOT / "firmware/tx8" / tx8_candidate.FLOWSENSE
     assert sha256(patch.read_bytes()).hexdigest() == spec["flowsense_patch_sha256"]

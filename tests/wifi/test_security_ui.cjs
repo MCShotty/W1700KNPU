@@ -61,7 +61,9 @@ window.restoreFixture();
 
 (async () => {
   fs.mkdirSync(output, { recursive: true });
-  const browser = await chromium.launch({ channel: 'msedge', headless: true });
+  const browser = await chromium.launch(process.env.W1700K_TEST_CHROMIUM
+    ? { executablePath: process.env.W1700K_TEST_CHROMIUM, headless: true }
+    : { channel: 'msedge', headless: true });
   const results = [];
   try {
     for (const version of ['before', 'current']) {
@@ -117,7 +119,7 @@ window.restoreFixture();
     }
   } finally { await browser.close(); }
   const report = { scope: 'Actual option definitions and both LuCI default handlers; synthetic UCI/form/DOM adapters. Not authenticated LuCI save/apply.',
-    browser_path: 'Browser plugin not available; existing Playwright with Microsoft Edge',
+    browser_path: process.env.W1700K_TEST_CHROMIUM ? 'Playwright with Chromium' : 'Playwright with Microsoft Edge',
     source_sha256: fixture.source_sha256, form_sha256: fixture.form_sha256, results };
   fs.writeFileSync(path.join(output, 'browser.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));

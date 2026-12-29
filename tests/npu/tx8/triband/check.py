@@ -31,8 +31,12 @@ def compile_driver(folder, tree, before):
     radio = (tree / "mt7996/npu.c").read_text()
     npu = (tree / "npu.c").read_text()
     name = "mt7996_net_fill_forward_path"
-    assert main.count("mt7996_tx8_transition(dev, vif, true);") == 3
-    assert main.count("mt7996_tx8_transition(dev, vif, false);") == 3
+    for state in ("true", "false"):
+        assert main.count(f"mt7996_tx8_transition(dev, vif, {state});") == 2
+        assert main.count(f"mt7996_tx8_peer_transition(dev, vif, sta, {state});") == 5
+    patch = (ROOT / "firmware/tx8" / tx8_candidate.PPE_BIND).read_text()
+    kernel = "\n".join(line[1:] for line in patch.splitlines() if line.startswith("+"))
+    cleanup = kernel[kernel.index("struct nf_flow_peer {"):kernel.index("static void nf_flow_table_do_cleanup_peer")]
     for path, snippets in {
         "mt7996/pci.c": [
             'of_machine_is_compatible("gemtek,w1700k-ubi")',
@@ -66,13 +70,14 @@ def compile_driver(folder, tree, before):
     ]
     bodies = [
         layout,
+        cleanup,
         limit,
         function(header, "mt7996_tx8_named"),
         function(before, name).replace(name, "baseline_forward"),
     ]
     bodies += [
         function(main, k)
-        for k in ("mt7996_tx8_transition", "mt7996_tx8_link_id", "mt7996_tx8_forward", name)
+        for k in ("mt7996_tx8_transition", "mt7996_tx8_peer_transition", "mt7996_tx8_link_id", "mt7996_tx8_forward", name)
     ]
     bodies += [
         function(dma, "mt76_dma_sync_idx"),
@@ -139,7 +144,7 @@ def routes(lib, ref):
                             100 + band,
                             12 + band,
                         ]
-                        for fault in ([1, 2, 12, 16, 17, 18, 19, 20, 21] if mlo else []) + [
+                        for fault in ([1, 2, 12, 16, 17, 18, 19, 20, 21, 23, 24, 25] if mlo else []) + [
                             3,
                             4,
                             5,
@@ -169,11 +174,13 @@ def routes(lib, ref):
             "lookups": rows,
         }
     assert lib.transition() == 1
+    assert lib.peer_transition() == 1
     assert lib.route(6, 7, 0, 1, 8, (C.c_uint * 3)()) == -errno.ENODEV
     return {
         "paths": paths,
         "rejected": negative,
         "transition_flushes": 2,
+        "peer_cleanup": {"walks": 4, "directions": 2, "addresses": 4, "global_flushes": 0},
         "legacy_guard_restorable": True,
     }
 

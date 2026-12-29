@@ -108,7 +108,12 @@ class Pair(g.Machine):
 
         # A single completed wired descriptor on the LAN QDMA. Match the
         # prepared ARM64 kernel's virtual page metadata for this buffer.
-        page = (0xFFFFC1FFC0000000 + (((RX + (1 << 52)) >> 12) << 6)) & ((1 << 64) - 1)
+        bits, size = self.platform["va_bits"], self.off("page", "size")
+        assert bits in (39, 48, 52) and size > 0
+        # For a 4 KiB kernel VMEMMAP_END is -1 GiB and VA_BITS_MIN
+        # is capped at 48 even on the 52-bit comparison kernel.
+        page_end = -(1 << (min(bits, 48) - 1))
+        page = (-(1 << 30) + ((RX - page_end) >> 12) * size) & ((1 << 64) - 1)
         self.u.mem_map(page & ~4095, 4096)
         self.put(ETH + self.off("airoha_eth", "dev"), DEV)
         self.put(ETH + self.off("airoha_eth", "soc"), self.symbols["en7581_soc_data"])
@@ -291,7 +296,7 @@ class Pair(g.Machine):
         elif name == "dsa_port_from_netdev":
             val = -19
         elif name == "dev_fill_forward_path":
-            assert self.rcu
+            assert self.in_rcu
             self.put(b, 1, 4)
             base = b + self.off("net_device_path_stack", "path")
             route = self.radio.forward(bytes(cpu.mem_read(a, 32)), self.band, self.explicit_mld)
@@ -1201,7 +1206,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
         elf, addresses, digest = g.link(a.kernel, Path(tmp), ethernet=True)
         root = Path(tmp) / "radio"
-        air_kernel.link(root, a.mt76)
+        air_kernel.link(root, a.mt76, kernel=a.kernel)
         air_kernel.layout(root)
         radio = air_kernel.run(root, None, ppe_callback=(PPE, SKB))
         report = test(elf, addresses, a.pair, a.baseline, radio)

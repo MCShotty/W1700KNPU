@@ -46,8 +46,11 @@ def run(repo, revision="r5", carrier_git=None, mt76_git=None):
             raise SystemExit("Install GNU patch for the radio replay.")
         carrier_git = (carrier_git or repo / ".build/audit-openwrt").resolve()
         mt76_git = (mt76_git or repo / ".build/audit-mt76").resolve()
-        lock = json.loads((repo / "firmware/source-lock.json").read_bytes())
-        for directory, pin in ((carrier_git, lock["openwrt"]["base"]), (mt76_git, lock["mt76"])):
+        spec = json.loads(subprocess.check_output(
+            ["git", "-C", repo, "show", commit + ":firmware/tx8-r6.json"]
+        ))
+        for directory, pin in ((carrier_git, spec["carrier"]), (mt76_git, spec["mt76"]),
+                               (mt76_git, spec["baseline_mt76"])):
             if (
                 not directory.is_dir()
                 or subprocess.run(
