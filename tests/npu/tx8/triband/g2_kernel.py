@@ -94,6 +94,7 @@ def layouts(elf):
                     "sk_buff",
                     "net_device_path",
                     "rhashtable",
+                    "seq_file",
                 )
             ):
                 continue

@@ -10,6 +10,8 @@ import argparse
 import json
 from pathlib import Path
 import struct
+import re
+import subprocess
 import tempfile
 from collections import Counter
 
@@ -22,6 +24,7 @@ DL = 0x1690000
 RX, TABLE_L2, TABLE_L4, TC, ALLOC, FLOW, OUTPUT = [
     0x16A0000 + i * 0x1000 for i in (0, 1, 2, 3, 32, 5, 6)
 ]
+SEQ = 0x16AF000
 MAP = 0x16B0000
 DEV, PORT, GDM, POOL, ENTRY, DESC = [MAP + i * 4096 for i in (1, 3, 6, 9, 10, 11)]
 DST = bytes.fromhex("020304050607")
@@ -91,11 +94,53 @@ class Pair(g.Machine):
         assert self.gro == before + 1
         self.radio.counts["wired_ingress" if reason == 15 else "wired_other_reason"] += 1
 
+    def print_seq(self, cpu, fmt, length=None):
+        def string(ptr):
+            return bytes(cpu.mem_read(ptr, 256)).split(b"\0", 1)[0].decode()
+
+        if length is not None:
+            self.text.append(bytes(cpu.mem_read(fmt, length)).decode())
+            return
+
+        # Model seq_printf only for formats emitted by these two files.
+        # Kernel address formatters get redacted stand-ins.
+        args = iter(
+            [cpu.reg_read(x) for x in X[2:8]]
+            + [self.get(cpu.reg_read(arm.UC_ARM64_REG_SP) + 8 * n) for n in range(4)]
+        )
+
+        def render(token):
+            value = next(args)
+            spec = token[0]
+            if spec.startswith("%p"):
+                return "hidden"
+            if spec.endswith("s"):
+                return spec % string(value)
+            if spec.endswith("llu"):
+                return str(value)
+            # AArch64 variadic int arguments occupy eight-byte slots, but
+            # only the low four bytes belong to the value.
+            value &= 0xFFFFFFFF
+            if spec.endswith("d") and value & (1 << 31):
+                value -= 1 << 32
+            return spec % value
+
+        self.text.append(re.sub(r"%p(?:I4h|I6|M)|%[0-9]*(?:llu|[uxds])", render, string(fmt)))
+
+    def read_file(self, func):
+        self.text = []
+        self.put(SEQ + self.off("seq_file", "private"), PPE)
+        assert self.call(func, SEQ, 0) == 0
+        return "".join(self.text)
+
     def service(self, cpu, pc, size, data):
         name = self.services[pc]
         a, b, c, d = [cpu.reg_read(reg) for reg in X[:4]]
         val = 0
-        if name == "__dma_sync_single_for_cpu":
+        if name in ("seq_write", "seq_printf"):
+            assert a == SEQ
+            self.print_seq(cpu, b, c if name == "seq_write" else None)
+        elif name == "__dma_sync_single_for_cpu":
             assert a == DEV and b == 0x86000000 and c == 1500
         elif name == "napi_build_skb":
             assert a == RX - 64 and b == 2048
@@ -488,6 +533,45 @@ def admission(guest):
     return dict(stale_boot=5, invalid_or_disabled=2, serial_exhaustion=True)
 
 
+def debugfs(guest):
+    """Use real bind and accounting print sites with a two-row table fixture."""
+    from tx8_wifi_delta import check
+
+    d = guest()
+    d.bind_wifi(0, 0, 0, False)
+    d.bind_wifi(1, 1, 2, True, 5, bridge=True)
+    d.send(0, 0, 900)
+    d.send(1, 2, 1000)
+
+    def table_size(cpu, pc, size, data):
+        cpu.reg_write(X[0], 2)
+        cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
+
+    site = d.symbols["airoha_ppe_get_total_num_entries"]
+    d.u.hook_add(g.uc.UC_HOOK_CODE, table_size, begin=site, end=site)
+    script = g.ROOT / "tools/tx8_counter_snapshot.sh"
+    with tempfile.TemporaryDirectory() as tmp:
+        ppe = Path(tmp) / "ppe"
+        ppe.mkdir()
+
+        def snapshot():
+            (ppe / "bind").write_text(d.read_file("airoha_ppe_debugfs_foe_bind_show"))
+            (ppe / "accounting").write_text(d.read_file("airoha_tx8_counters_show"))
+            output = subprocess.check_output(["sh", script, tmp], text=True)
+            assert "hidden" not in output and "orig=" not in output
+            return output
+
+        before = snapshot()
+        d.send(0, 0, 1200, 32)
+        middle = snapshot()
+        d.send(1, 2, 900, 48)
+        after = snapshot()
+        return [
+            check(before, middle, 0, "wired-to-wifi", 32, 38400),
+            check(middle, after, 1, "wifi-to-wifi", 48, 43200),
+        ]
+
+
 def test(elf, addresses, pair, baseline, radio):
     for band in range(3):
         for why in ("ambiguous", "third"):
@@ -506,6 +590,7 @@ def test(elf, addresses, pair, baseline, radio):
         negative=controls(guest),
         aggregation=bridge_aggregate(guest),
         admission=admission(guest),
+        debugfs=debugfs(guest),
         radio=dict(radio.counts),
         previous_firmware_refused=bool(baseline),
         physical=False,
