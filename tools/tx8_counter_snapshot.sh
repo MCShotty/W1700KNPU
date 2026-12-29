@@ -36,7 +36,7 @@ if [ -r "$root/ppe/bind" ]; then
             info=""
             if (NF>=10 && $(NF-6) ~ /^path=(wired-to-wifi|wifi-to-wifi)$/ &&
                 $(NF-5) ~ /^kind=(routed|bridge)$/ && $(NF-4) ~ /^slot=[0-9]+$/ &&
-                substr($(NF-4),6)+0 < 128 && $(NF-3) ~ /^lease=[1-9][0-9]*$/) {
+                substr($(NF-4),6)+0 < 512 && $(NF-3) ~ /^lease=[1-9][0-9]*$/) {
                 slot=substr($(NF-4),6)+0
                 if (slot in seen) next
                 info=" " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
@@ -98,7 +98,7 @@ if [ -r "$root/ppe/bind" ]; then
 fi
 if [ -r "$root/ppe/accounting" ]; then
     awk '
-    /^cdm4=(off|abi|init|stale|active|readback|read|stopped|exhausted|ownership) mode=[012] capacity=128 active=[0-9]+ wifi=[0-9]+ bridge=[0-9]+ full=[0-9]+ errors=[0-9]+ rejects=[0-9]+ retry=[0-9]+$/ {
+    /^cdm4=(off|abi|init|stale|active|readback|read|stopped|exhausted|ownership) mode=[012] capacity=(128|512) active=[0-9]+ wifi=[0-9]+ bridge=[0-9]+ full=[0-9]+ errors=[0-9]+ rejects=[0-9]+ retry=[0-9]+$/ {
         print "ppe", $0
     }
     /^cdm4_seen=[0-9]+ invalid=[0-9]+ unmatched=[0-9]+ changed=[0-9]+ failed=[0-9]+$/ {

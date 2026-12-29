@@ -31,8 +31,8 @@ import npu_image as img
 X = [getattr(rv, f"UC_RISCV_REG_X{i}") for i in range(32)]
 PC = rv.UC_RISCV_REG_PC
 RAM, GP = img.SRAM, img.SRAM + 0x13A8
-SLOTS, CTL = RAM + 0x4800, RAM + 0x5C00
-GATE = 0x43444D34
+SLOTS, CTL, SEQ = RAM + 0x5000, RAM + 0x4780, RAM + 0x4E00
+GATE = 2
 SRC, TAB, STACK, END = 0x46000000, 0x46200000, 0x46400000, 0x46510000
 OUT = (0x46600000, 0x46610000)
 TXWI = (0x46800000, 0x46900000)
@@ -45,7 +45,21 @@ RX, POP, FORWARD = 0x84009DA4, 0x84004C16, 0x8400F1EA
 
 
 def bucket(h):
-    return ((h ^ h >> 5 ^ h >> 10) & 31) * 4
+    return ((h ^ (h >> 7)) & 127) * 4
+
+
+def counter(i):
+    assert 0 <= i < 512
+    if i < 96:
+        return RAM + 0x4800 + 16 * i
+    if i < 272:
+        return RAM + 0x6500 + 16 * (i - 96)
+    return RAM + 0x7100 + 16 * (i - 272)
+
+
+def key(h, target):
+    assert 0 <= h < 32768
+    return 0x100 | (h >> 7) | ((target >> 16) << 9) | ((target & 4095) << 16)
 
 
 def route(wcid, group, bss):
@@ -57,6 +71,7 @@ class Worker:
         u = self.cpu = Uc(UC_ARCH_RISCV, UC_MODE_RISCV32)
         code, data = [(pair / n).read_bytes() for n in ("CODE.bin", "DATA.bin")]
         img.validate(code, data, json.loads((pair / "manifest.json").read_text()))
+        self.v1 = (img.sha(code), img.sha(data)) == img.CDM4_V1_PAIR
         self.active_hook = "cdm4" in json.loads((pair / "manifest.json").read_text())["components"]
         u.mem_map(img.CODE, (len(code) + 4095) & ~4095, UC_PROT_READ | UC_PROT_EXEC)
         u.mem_write(img.CODE, code)
@@ -131,7 +146,7 @@ class Worker:
                 UC_HOOK_MEM_WRITE | UC_HOOK_MEM_READ, self.dma, begin=base, end=base + 0x3FFF
             )
         self.observed = []
-        u.hook_add(UC_HOOK_MEM_WRITE, self.written, begin=SLOTS, end=CTL + 39)
+        u.hook_add(UC_HOOK_MEM_WRITE, self.written, begin=CTL, end=RAM + 0x7FFF)
 
     def read(self, a, n=4):
         return int.from_bytes(self.cpu.mem_read(a, n), "little")
@@ -160,20 +175,29 @@ class Worker:
 
     def written(self, cpu, kind, addr, size, v, data):
         assert size == 4 and addr % 4 == 0
-        if addr < CTL:
-            assert (addr - SLOTS) % 40 >= 12
-        else:
-            assert addr >= CTL + 20
+        if self.v1:
+            assert RAM + 0x4800 <= addr < RAM + 0x5C28
+            return
+        assert (
+            CTL + 20 <= addr < CTL + 40
+            or RAM + 0x4800 <= addr < SLOTS
+            or RAM + 0x6500 <= addr < RAM + 0x7000
+            or RAM + 0x7100 <= addr < RAM + 0x8000
+        ), hex(addr)
         self.observed.append((addr, v & 0xFFFFFFFF))
 
     def record(self, slot):
-        return struct.unpack("<10I", self.cpu.mem_read(SLOTS + slot * 40, 40))
+        return self.read(SLOTS + 8 * slot), *struct.unpack(
+            "<4I", self.cpu.mem_read(counter(slot), 16)
+        )
 
     def claim(self, slot, h, target, token):
-        p = SLOTS + slot * 40
+        assert slot // 4 == bucket(h) // 4
+        p = SLOTS + 8 * slot
         self.put(p, 0)
-        self.put(p + 4, h)
-        self.put(p + 8, target)
+        assert not self.read(SEQ + (slot // 4) * 4) & 1
+        self.cpu.mem_write(counter(slot), bytes(16))
+        self.put(p + 4, key(h, target))
         self.put(p, token)
 
     def send(self, h, wcid, group, bss, length, ring=0, count=1, source=2):
@@ -239,7 +263,7 @@ def verify(pair, baseline):
             for band in range(3):
                 g = int(band != 0)
                 idx = bucket(h) + band
-                slot = SLOTS + idx * 40
+                slot = SLOTS + idx * 8
                 wcid = 100 + band
                 who = 1 + len(crosses)
                 p.claim(idx, h, route(wcid, g, 12 + band), who)
@@ -249,8 +273,8 @@ def verify(pair, baseline):
                 crosses.append(p.send(*arg))
                 old.send(*arg)
                 rec = p.record(idx)
-                assert rec[4:9] == (who, 1, 0, amt, 0), rec
-                seq = [v for a, v in p.observed[before:] if a == slot + 12]
+                assert rec == (who, 1, 0, amt, 0), rec
+                seq = [v for a, v in p.observed[before:] if a == SEQ + idx // 4 * 4]
                 assert len(seq) == 2 and seq[0] % 2 and not seq[1] % 2
                 # Linux retires the claim before assigning a new way. Its
                 # old hash may remain in an earlier (now empty) slot.
@@ -261,28 +285,28 @@ def verify(pair, baseline):
         (TAB, 0x1000),
         (TXWI[0], 0x20000),
         (TXWI[1], 0x20000),
-        (RAM, 0x4800),
+        (RAM, 0x4780),
         (REG[0], 8192),
         (RXREG & ~4095, 4096),
     ]:
         assert p.cpu.mem_read(addr, n) == old.cpu.mem_read(addr, n), hex(addr)
     p.claim(3, 0, route(44, 1, 5), 99)
     p.send(0, 44, 1, 5, 100, source=0)
-    assert p.record(3)[4] == 0
+    assert p.record(3)[1] == 0
     p.send(0, 44, 1, 5, 100)
-    assert p.record(3)[4:9] == (99, 1, 0, 100, 0)
-    p.put(SLOTS + 3 * 40, 0)
+    assert p.record(3) == (99, 1, 0, 100, 0)
+    p.put(SLOTS + 3 * 8, 0)
     miss = p.send(555, 44, 1, 5, 1000)
     h = 711
     idx = bucket(h)
-    slot = SLOTS + 40 * idx
+    slot = counter(idx)
     target = route(810, 1, 47)
     p.claim(idx, h, target, 12345)
     args = h, 810, 1, 47, 1500
     p.send(*args)
     steady = p.send(*args)
-    assert p.record(idx)[4:9] == (12345, 2, 0, 3000, 0)
-    before = p.record(idx)[3:]
+    assert p.record(idx) == (12345, 2, 0, 3000, 0)
+    before = p.record(idx)
     for wrong in [
         (h ^ 1, *args[1:]),
         (h, 809, *args[2:]),
@@ -295,31 +319,32 @@ def verify(pair, baseline):
         (h | 0x8000, *args[1:]),
     ]:
         p.send(*wrong)
-        assert p.record(idx)[3:] == before
+        assert p.record(idx) == before
     p.hart = 3
     p.send(*args)
     p.hart = 2
-    assert p.record(idx)[3:] == before
+    assert p.record(idx) == before
     p.interrupt = lambda: p.claim(idx, h, target, 12346)
     p.send(*args)
     p.interrupt = None
-    assert p.record(idx)[3:] == before and p.read(CTL + 32) == 1
+    assert p.record(idx) == (12346, 0, 0, 0, 0) and p.read(CTL + 32) == 1
     p.send(*args)
-    assert p.record(idx)[4:9] == (12346, 1, 0, 1500, 0)
-    p.put(slot + 20, 0xFFFFFFFF)
-    p.put(slot + 28, 0xFFFFFFF0)
+    assert p.record(idx) == (12346, 1, 0, 1500, 0)
+    p.put(slot, 0xFFFFFFFF)
+    p.put(slot + 8, 0xFFFFFFF0)
     p.send(*args)
-    assert p.record(idx)[4:9] == (12346, 0, 1, 1484, 1)
+    assert p.record(idx) == (12346, 0, 1, 1484, 1)
     p.claim(idx, h, target, 12347)
     p.put(GP + 0x3D4 + 4, 1003)
     p.put(CURS[1], 1001, 2)
     p.send(*args, ring=1, count=128)
-    assert p.record(idx)[4:9] == (12347, 128, 0, 192000, 0)
+    assert p.record(idx) == (12347, 128, 0, 192000, 0)
     p.busy = True
     p.send(*args)
-    assert p.record(idx)[4:9] == (12347, 128, 0, 192000, 0) and p.read(CTL + 36) == 1
+    assert p.record(idx) == (12347, 128, 0, 192000, 0) and p.read(CTL + 36) == 1
     return dict(
         physical=False,
+        scale=scale(pair),
         disabled_instructions=disabled,
         steady_instructions=steady,
         miss_instructions=miss,
@@ -349,7 +374,7 @@ def started_worker(cpu):
 
     assert cpu.reg_read(PC) == 0x8400EC82 and cpu.reg_read(X[3]) == GP
     assert rd(RAM + 0x4708) == 1 and rd(CTL) == 0x31445741 and not rd(CTL + 16)
-    assert cpu.mem_read(SLOTS, 128 * 40) == bytes(128 * 40)
+    assert cpu.mem_read(SEQ, 0x1200) == bytes(0x1200)
     assert bytes(cpu.mem_read(RAM + 0x46F9, 2)) == bytes([3, 1])
     # Pin the five call parameters to the native handoff. Use nonzero
     # reason and source fields so the radio and hash bits stay independent.
@@ -357,10 +382,10 @@ def started_worker(cpu):
     ring_counts = [0, 0]
     observed = []
     for group, num, bss, wcid, length in cards:
-        h = 33 + num
-        slot = SLOTS + 40 * bucket(h)
-        put(slot + 4, h)
-        put(slot + 8, route(wcid, group, bss))
+        h = (1, 40, 127)[num]
+        slot = SLOTS + 8 * bucket(h)
+        cpu.mem_write(counter(bucket(h)), bytes(16))
+        put(slot + 4, key(h, route(wcid, group, bss)))
         put(slot, 1 + num)
         desc = rd(RAM + 0x1F28 + 4 * group) + 32 * ring_counts[group]
         assert rd(desc + 4) == 0x800 and rd(desc + 8) != 0
@@ -404,11 +429,15 @@ def started_worker(cpu):
     cpu.hook_add(UC_HOOK_CODE, dispatch, begin=img.CDM4_ENTRY, end=img.CDM4_ENTRY)
     cpu.emu_start(0x8400EC82, 0x8400EDDC, count=250000)
     assert cpu.reg_read(PC) == 0x8400EDDC, hex(cpu.reg_read(PC))
-    assert observed == [(34, 700), (35, 1492), (33, 512)], observed
+    assert observed == [(40, 700), (127, 1492), (1, 512)], observed
     assert rd(CTL + 20) == 3 and not any(cpu.mem_read(CTL + 24, 16))
     for group, num, bss, wcid, length in cards:
-        slot = SLOTS + 40 * bucket(33 + num)
-        assert rd(slot + 16) == num + 1 and rd(slot + 20) == 1 and rd(slot + 28) == length
+        idx = bucket((1, 40, 127)[num])
+        assert (
+            rd(SLOTS + 8 * idx) == num + 1
+            and rd(counter(idx)) == 1
+            and rd(counter(idx) + 8) == length
+        )
         assert rd(GP + 0x3D4 + group * 4) == ring_counts[group]
         radio = rd(RAM + (0x4700, 0x46FC)[group])
         assert rd(radio + 8) == ring_counts[group]
@@ -423,3 +452,79 @@ def started_worker(cpu):
         modeled_arrivals=True,
         physical=False,
     )
+
+
+def sweep(p, previous=False):
+    """Exercise every way on every set and send a fifth tag to a full set."""
+    n = 128 if previous else 512
+    base = RAM + 0x5C00 if previous else CTL
+    gate = 0x43444D34 if previous else GATE
+    assert p.read(base + 12) == n
+    p.put(base + 16, gate)
+    ways = [[] for _ in range(4)]
+    first = []
+    misses = []
+    rows = []
+    for i in range(n):
+        way = i % 4
+        shift = 5 if previous else 7
+        h = (way << shift) | ((i // 4) ^ way)
+        band = int(i % 3 != 0)
+        target = route(i + 1, band, i % 128)
+        if previous:
+            addr = RAM + 0x4800 + 40 * i
+            p.put(addr + 4, h)
+            p.put(addr + 8, target)
+            p.put(addr, i + 1)
+        else:
+            assert bucket(h) + way == i
+            p.claim(i, h, target, i + 1)
+        rows.append((h, i + 1, band, i % 128, 64 + i))
+    for i, args in enumerate(rows):
+        first.append(p.send(*args))
+        ways[i % 4].append(p.send(*args))
+        if i % 4 == 3:
+            # Next tag collides in the same set, with a matching route.
+            miss = (4 << shift) | ((i // 4) ^ 4)
+            misses.append(p.send(miss, *args[1:]))
+    for i, args in enumerate(rows):
+        addr = RAM + 0x4800 + 40 * i + 20 if previous else counter(i)
+        assert struct.unpack("<QQ", p.cpu.mem_read(addr, 16)) == (2, args[-1] * 2)
+    assert p.read(base + 28) == n // 4
+    assert p.read(base + 20) == 2 * n + n // 4
+    return dict(
+        slots=n,
+        first_max=max(first),
+        steady_min=[min(w) for w in ways],
+        steady_max=[max(w) for w in ways],
+        miss_max=max(misses),
+        misses=len(misses),
+    )
+
+
+def scale(pair):
+    p = Worker(pair)
+    assert len({(bucket(h), key(h, route(1, 0, 0))) for h in range(32768)}) == 32768
+    # These regions must survive writes to both neighboring counters.
+    holes = [(RAM + 0x6000, 0x500), (RAM + 0x7000, 0x100)]
+    for addr, size in holes:
+        p.cpu.mem_write(addr, bytes([0x5A]) * size)
+    result = sweep(p)
+    for addr, size in holes:
+        assert p.cpu.mem_read(addr, size) == bytes([0x5A]) * size
+    assert result["miss_max"] <= 48
+    assert all(x <= 111 + way * 2 for way, x in enumerate(result["steady_max"]))
+    # In addition to both carries together, handle either carry alone
+    # and wrap the sequence counter while using the last slot in SRAM.
+    for i in (0, 95, 96, 271, 272, 511):
+        h = ((i // 4) ^ (i % 4)) | ((i % 4) << 7)
+        for pl, bl in [(0xFFFFFFFF, 0), (20, 0xFFFFFFF0), (0xFFFFFFFF, 0xFFFFFFF0)]:
+            p.cpu.mem_write(counter(i), struct.pack("<4I", pl, 3, bl, 2))
+            p.put(SEQ + (i // 4) * 4, 0xFFFFFFFE)
+            p.send(h, i + 1, int(i % 3 != 0), i % 128, 1400)
+            assert p.read(SEQ + (i // 4) * 4) == 0
+            assert struct.unpack("<2Q", p.cpu.mem_read(counter(i), 16)) == (
+                (3 << 32) + pl + 1,
+                (2 << 32) + bl + 1400,
+            )
+    return dict(**result, unique_hashes=32768, boundary_carries=18, holes_untouched=True)

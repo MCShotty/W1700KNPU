@@ -7,7 +7,7 @@ Subject: [PATCH] luci-app-airoha-flowsense: report r6 Wi-Fi handoffs from the ex
  
  PKG_VERSION:=1.1.9
 -PKG_RELEASE:=5
-+PKG_RELEASE:=6
++PKG_RELEASE:=7
  PKG_LICENSE:=Apache-2.0
  
  LUCI_TITLE:=LuCI Airoha FlowSense — Offload & PPE Monitor
@@ -30,8 +30,8 @@ Subject: [PATCH] luci-app-airoha-flowsense: report r6 Wi-Fi handoffs from the ex
 +			if (state=="BND" && NF>=10 && length($1)==5 &&
 +			    $(NF-6) ~ /^path=(wired-to-wifi|wifi-to-wifi)$/ &&
 +			    $(NF-5) ~ /^kind=(bridge|routed)$/ &&
-+			    $(NF-4) ~ /^slot=[0-9]+$/ && substr($(NF-4),6)+0<128 &&
-+			    $(NF-3) ~ /^lease=[1-9][0-9]*$/ && count<128) {
++			    $(NF-4) ~ /^slot=[0-9]+$/ && substr($(NF-4),6)+0<512 &&
++			    $(NF-3) ~ /^lease=[1-9][0-9]*$/ && count<512) {
 +				credit=""
 +				if ($NF=="source=npu-cdm4" && $(NF-2) ~ /^packets=[1-9][0-9]*$/ &&
 +				    $(NF-1) ~ /^bytes=[1-9][0-9]*$/)

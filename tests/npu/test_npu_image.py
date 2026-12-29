@@ -179,21 +179,24 @@ class ImageTests(unittest.TestCase):
     def test_cdm4_contract(self):
         if 'cdm4' not in self.components:
             self.assertFalse(any(h['site'] == image.CDM4_SITE for h in self.manifest['hooks']))
-            self.assertEqual(self.raw_data[0x4800:0x5c28], bytes(0x1428))
+            self.assertEqual(self.raw_data[0x4780:0x6000], bytes(0x1880))
             return
         args = self.arguments()
         self.assertEqual(self.code[0x9eb6:0x9eba], image.jal(image.CDM4_SITE, image.CODE + 0xf1ea, 1))
-        self.assertEqual(self.raw_data[0x4800:0x5c00], bytes(0x1400))
-        self.assertEqual(self.raw_data[0x5c00:0x5c10], image.CDM4_BYTES)
-        self.assertEqual(self.raw_data[0x5c10:0x5c28], bytes(24))
+        self.assertEqual(self.raw_data[0x4800:0x6000], bytes(0x1800))
+        self.assertEqual(self.raw_data[0x4780:0x4790], image.CDM4_BYTES)
+        self.assertEqual(self.raw_data[0x4790:0x47a8], bytes(24))
         self.rejected('wrong-cdm4-header', initializers=args['initializers'][:1])
+        stale = deepcopy(args['initializers'])
+        stale[1].update(address=image.CDM4_V1_HEADER[0], bytes=image.CDM4_V1_HEADER[1].hex())
+        self.rejected('wrong-cdm4-header', initializers=stale)
         hooks = args['patches']
         self.rejected('incomplete-hook-set', patches=[h for h in hooks if h['site'] != image.CDM4_SITE])
         next(h for h in hooks if h['site'] == image.CDM4_SITE)['target'] += 2
         self.rejected('wrong-cdm4-hook', patches=hooks)
         m = deepcopy(self.manifest)
         payload = bytearray(self.raw_data)
-        payload[0x5c10] = 1
+        payload[0x4790] = 1
         m['data']['sha256'] = image.sha(payload)
         with self.assertRaisesRegex(ValueError, 'unaccounted-data'):
             image.validate(self.raw_code, bytes(payload), m)

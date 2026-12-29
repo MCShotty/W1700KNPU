@@ -45,7 +45,7 @@ def link(kernel, work, *, ethernet=False):
     with obj.open("rb") as f:
         elf = ELFFile(f)
         assert elf["e_machine"] == "EM_AARCH64" and elf.has_dwarf_info()
-        assert b"w1700k_ppe=qdma-v5\0" in elf.get_section_by_name(".modinfo").data()
+        assert b"w1700k_ppe=qdma-v6\0" in elf.get_section_by_name(".modinfo").data()
         imports = sorted(
             {
                 s.name
@@ -315,7 +315,7 @@ class Machine:
         assert self.call("airoha_tx8_snapshot", PPE, h, COPY, STATS, REPORT) == 1
 
         def field(name):
-            return self.get(REPORT + self.off("airoha_tx8_report", name), 1)
+            return self.get(REPORT + self.off("airoha_tx8_report", name), 2 if name == "id" else 1)
 
         return (
             field("valid"),

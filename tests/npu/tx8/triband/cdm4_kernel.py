@@ -20,7 +20,7 @@ import air_kernel
 import g2_kernel as g
 from g2_kernel import PPE, ETH, TASK, SKB, TABLE, ENTRIES, REPORT, X, arm
 
-DL = 0x1690000
+DL = 0x1680000
 RX, TABLE_L2, TABLE_L4, TC, ALLOC, FLOW, OUTPUT = [
     0x16A0000 + i * 0x1000 for i in (0, 1, 2, 3, 32, 5, 6)
 ]
@@ -52,7 +52,7 @@ class Pair(g.Machine):
         if not qdma:
             self.put(PPE + self.off("airoha_ppe", "tx8"), 0)
             self.put(self.symbols["tx8_ppe_counters"], 0, 1)
-        assert self.off("tx8_downlink", "size") < 65536
+        assert DL + self.off("tx8_downlink", "size") < RX - 64
         assert self.off("airoha_flow_table_entry", "size") <= 256
         self.put(PPE + self.off("airoha_ppe", "downlink"), DL if mode in (1, 2) else 0)
         self.put(TASK + self.off("airoha_npu", "regmap"), MAP)
@@ -161,10 +161,16 @@ class Pair(g.Machine):
         elif name == "page_pool_alloc_frag":
             assert a == POOL
         elif name in ("regmap_read", "regmap_write"):
-            assert self.held and a == MAP and 0x4800 <= b < 0x5C28 and not b % 4, (name, a, b)
+            assert self.held and a == MAP and 0x4780 <= b < 0x8000 and not b % 4, (name, a, b)
             self.ops[name] += 1
             if name == "regmap_write":
-                assert b == 0x5C10 or (b < 0x5C00 and (b - 0x4800) % 40 < 12)
+                assert (
+                    b == 0x4790
+                    or 0x5000 <= b < 0x6000
+                    or 0x4800 <= b < 0x4E00
+                    or 0x6500 <= b < 0x7000
+                    or 0x7100 <= b < 0x8000
+                ), hex(b)
                 if b == self.write_fail:
                     val = -5
                 else:
@@ -388,16 +394,19 @@ def matrix(guest):
 def pressure(guest):
     d = guest(mode=2)
     items = []
-    for h in range(128):
+    for h in range(512):
         band = h % 3
         item = d.bind_wifi(h, h, band, bool(h % 2), 5 if h % 4 < 2 else 0)
         items.append(item)
         d.send(h, band, 1000 + h)
-    assert d.info("active") == 128 and d.info("wifi") == 64 and d.info("full") == 0
-    extra = d.bind_wifi(128, 128, 2, True)
-    assert d.info("full") == 1 and not d.sample(128)[0]
-    assert d.entry(128)[3] & 0x30 == 0x20
+    assert d.info("active") == 512 and d.info("wifi") == 256 and d.info("full") == 0
+    extra = d.bind_wifi(512, 512, 2, True)
+    assert d.info("full") == 1 and not d.sample(512)[0]
+    assert d.entry(512)[3] & 0x30 == 0x20
+    d.send(512, 2, 800)
+    assert not d.sample(512)[0]
     d.remove(extra)
+    assert sorted(d.sample(h)[1] for h, _, _ in items) == list(range(512))
     for h, idx, tag in items:
         assert d.sample(h)[2:4] == (1, 1000 + h)
         assert d.tc(idx) == (1, 1000 + h)
@@ -405,7 +414,79 @@ def pressure(guest):
     for item in reversed(items):
         d.remove(item)
     assert not d.info("active")
-    return dict(simultaneous=128, overflow_kept_forwarding=True, operations=dict(d.ops))
+    return dict(simultaneous=512, overflow_kept_forwarding=True, operations=dict(d.ops))
+
+
+def races(guest):
+    """Interleave real driver release/rebind with the single RV32 writer.
+    A replacement may be observable only after a successful enrollment.
+    """
+    d = guest(mode=2)
+    old_hash, new_hash = 127, 127 ^ 129
+    assert cdm4.bucket(old_hash) == cdm4.bucket(new_hash)
+    seq = cdm4.SEQ + cdm4.bucket(old_hash)
+    old = d.bind_wifi(old_hash, 0, 2, False)
+    d.send(old_hash, 2, 100)
+    assert d.sample(old_hash)[2:4] == (1, 100)
+    # Reference path length. Cut before every instruction of a successful
+    # hit, including the interval after publishing odd but before commit.
+    steps = d.rv.insns
+    events = Counter()
+    d.remove(old)
+    for step in range(1, steps + 1):
+        old = d.bind_wifi(old_hash, 0, 2, False)
+        cur = []
+
+        def swap(cpu, pc, size, data):
+            if d.rv.insns != step or cur:
+                return
+            busy = d.rv.read(seq) & 1
+            d.remove(old)
+            new = d.bind_wifi(new_hash, 1, 2, True)
+            assert d.info("active") == 1
+            assert d.sample(new_hash)[1] == cdm4.bucket(old_hash) + int(bool(busy))
+            events["alternate" if busy else "same_way"] += 1
+            cur.append(new)
+
+        handle = d.rv.cpu.hook_add(
+            g.uc.UC_HOOK_CODE, swap, begin=cdm4.img.CDM4_ENTRY, end=cdm4.img.CDM4_ENTRY + 4095
+        )
+        d.send(old_hash, 2, 700)
+        d.rv.cpu.hook_del(handle)
+        assert len(cur) == 1 and not d.rv.read(seq) & 1
+        assert not d.sample(new_hash)[0] and d.tc(cur[0][1]) == (0, 0)
+        if d.info("active"):
+            d.send(new_hash, 2, 311)
+            assert d.tc(cur[0][1]) == (1, 311)
+        d.remove(cur[0])
+    assert events["alternate"] and events["same_way"] and not d.info("faults")
+    # If every other way belongs to a live flow, leave the in-flight
+    # counter intact. A later bind can reuse it once the writer finishes.
+    old = d.bind_wifi(old_hash, 0, 2, False)
+    occupied = [d.bind_wifi(old_hash ^ (129 * k), k, 2, True) for k in (2, 3, 4)]
+    cut = []
+
+    def full(cpu, pc, size, data):
+        if cut or not d.rv.read(seq) & 1:
+            return
+        d.remove(old)
+        blocked = d.bind_wifi(new_hash, 1, 2, True)
+        assert d.info("active") == 3 and d.entry(new_hash)[3] & 0x30 == 0x20
+        cut.append(blocked)
+
+    handle = d.rv.cpu.hook_add(
+        g.uc.UC_HOOK_CODE, full, begin=cdm4.img.CDM4_ENTRY, end=cdm4.img.CDM4_ENTRY + 4095
+    )
+    d.send(old_hash, 2, 700)
+    d.rv.cpu.hook_del(handle)
+    assert len(cut) == 1 and not d.sample(new_hash)[0]
+    d.remove(cut[0])
+    new = d.bind_wifi(new_hash, 1, 2, True)
+    d.send(new_hash, 2, 700)
+    assert d.tc(new[1]) == (1, 700)
+    for item in [new, *occupied]:
+        d.remove(item)
+    return dict(events, cut_points=steps, full_busy_set_excluded=True)
 
 
 def controls(guest):
@@ -415,8 +496,7 @@ def controls(guest):
     snapshot = d.sample(512)
     assert snapshot[2:4] == (2, 1400)
     slot = snapshot[1]
-    cell = 0x4800 + slot * 40
-    d.torn = cell + 12
+    d.torn = 0x4E00 + slot // 4 * 4
     assert not d.sample(512)[0] and d.tc(old[1]) == (0, 0)
     d.torn = None
     assert d.sample(512) == snapshot and d.tc(old[1]) == (2, 1400)
@@ -443,7 +523,7 @@ def controls(guest):
     d.send(512, 1, 300, 3)
     assert d.tc(replacement[1]) == (4, 1924)
     # Regression must retire the slot, not issue a huge unsigned TC delta.
-    d.rv.put(cdm4.RAM + cell + 20, 2)
+    d.rv.put(cdm4.counter(slot), 2)
     assert not d.sample(512)[0] and d.tc(replacement[1]) == (0, 0)
     assert d.info("faults") == 1
     d.remove(replacement)
@@ -455,7 +535,7 @@ def controls(guest):
 
     d = guest(mode=2)
     h = 350
-    d.write_fail = 0x4800 + 40 * cdm4.bucket(h)
+    d.write_fail = 0x5000 + 8 * cdm4.bucket(h)
     failed = d.bind_wifi(h, 0, 2, True)
     assert d.info("faults") == 1 and not d.rv.read(cdm4.CTL + 16)
     assert d.entry(h)[3] & 0x30 == 0x20 and not d.sample(h)[0]
@@ -465,7 +545,7 @@ def controls(guest):
     u = d.bind_wifi(51, 0, 1, False)
     d.send(51, 1, 641, 1)
     assert d.sample(51)[0]
-    d.read_fail = 0x4800 + 40 * d.sample(51)[1] + 16
+    d.read_fail = cdm4.counter(d.sample(51)[1]) - cdm4.RAM
     assert not d.sample(51)[0] and d.tc(u[1]) == (0, 0)
     assert d.info("faults") == 1
     d.read_fail = None
@@ -514,7 +594,7 @@ def bridge_aggregate(guest):
 
 
 def admission(guest):
-    for stale in (0x5C04, 0x5C10, 0x4800, 0x4800 + 127 * 40 + 12, 0x4800 + 64 * 40 + 16):
+    for stale in (0x4784, 0x4790, 0x5000, 0x4FFC, 0x5FF8):
         d = guest(stale=stale)
         assert not d.ops["regmap_write"]
         assert not d.get(DL + d.off("tx8_downlink", "map"))
@@ -581,18 +661,23 @@ def test(elf, addresses, pair, baseline, radio):
     def guest(**kwargs):
         return Pair(elf, addresses, pair, radio, **kwargs)
 
+    reference = None
     if baseline:
         old = Pair(elf, addresses, baseline, radio, mode=1)
         assert not old.rv.read(cdm4.CTL + 16) and not old.ops["regmap_write"]
+        if old.rv.v1:
+            reference = cdm4.sweep(old.rv, previous=True)
     return dict(
         bindings=matrix(guest),
         capacity=pressure(guest),
         negative=controls(guest),
+        interleaving=races(guest),
         aggregation=bridge_aggregate(guest),
         admission=admission(guest),
         debugfs=debugfs(guest),
         radio=dict(radio.counts),
         previous_firmware_refused=bool(baseline),
+        previous_cost=reference,
         physical=False,
         scope="Compiled mt76 and PPE with RV32. Modeled radio setup, wired descriptors, unbound rows, MSG1 hash, register responses and DMA grants.",
     )

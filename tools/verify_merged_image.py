@@ -333,7 +333,7 @@ def verify_r6_defaults(root):
 def verify_radio_revision(name, info, revision):
     if name == 'airoha-eth.ko':
         tags = [v for v in info if v.startswith('w1700k_ppe=')]
-        if tags != (['w1700k_ppe=qdma-v5'] if revision.endswith('-tx8-r6') else []):
+        if tags != (['w1700k_ppe=qdma-v6'] if revision.endswith('-tx8-r6') else []):
             raise ValueError('Ethernet driver does not match the selected PPE revision')
         return
     if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):

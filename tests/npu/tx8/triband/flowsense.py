@@ -42,7 +42,7 @@ def verify(folder, carrier, spec):
     assert read("")["bnd"]["total"] == 0
     prefix = " BND IPv4 5T orig=192.0.2.10:10 eth=00:00:00:00:00:01 "
     rows = []
-    for i in range(128):
+    for i in range(512):
         way = "wifi-to-wifi" if i & 1 else "wired-to-wifi"
         size = 18446744073709551614 if i == 0 else 700
         kind = "bridge" if i % 3 == 0 else "routed"
@@ -54,7 +54,7 @@ def verify(folder, carrier, spec):
         rows.append(f"{i:05x}{prefix}path={way} kind={kind} slot={i} lease={i + 1} {stats}\n")
     rows.insert(
         1,
-        f"00100{prefix}path=wifi-to-wifi kind=bridge slot=128 lease=9 packets=1 bytes=2 source=npu-cdm4\n",
+        f"00100{prefix}path=wifi-to-wifi kind=bridge slot=512 lease=9 packets=1 bytes=2 source=npu-cdm4\n",
     )
     rows.insert(
         2,
@@ -71,8 +71,8 @@ def verify(folder, carrier, spec):
     sample = read("".join(rows))
     bnd = sample["bnd"]
     counts = bnd["handoffs"]
-    assert bnd["total"] == 132 and len(bnd["entries"]) == 25 and sample["unb"]["total"] == 1
-    assert len(counts) == 128 and counts[-1]["lease"] == "128" and "bytes" not in counts[1]
+    assert bnd["total"] == 516 and len(bnd["entries"]) == 25 and sample["unb"]["total"] == 1
+    assert len(counts) == 512 and counts[-1]["lease"] == "512" and "bytes" not in counts[1]
     assert counts[0]["bytes"] == "18446744073709551614"
     node = shutil.which("node")
     if node:
@@ -90,12 +90,12 @@ def verify(folder, carrier, spec):
             input=json.dumps(sample),
             text=True,
         )
-        assert "64/64 flows" in output and "63/64 flows" in output
-        assert f"{18446744073709551614 + 63 * 700} bytes" in output and "44100 bytes" in output
+        assert "256/256 flows" in output and "255/256 flows" in output
+        assert f"{18446744073709551614 + 255 * 700} bytes" in output and "178500 bytes" in output
         assert "Wi-Fi → Wi-Fi (routed)   unavailable" in output
         assert "Wired → Wi-Fi (bridge)   2 packets" in output
     return dict(
-        bound=132,
+        bound=516,
         detail_rows=25,
         leases=len(counts),
         exact_decimal=True,

@@ -6,8 +6,8 @@
   "recipe_sha256": "ff21ef18512193ade880f84511708bb5ef8680892c55bf58648804b44b08aba1",
   "config_sha256": "4dd582fa9edad75db1133337dd9389d7957a4ca4bb25f40ab8d34a6cda523e5b",
   "checked_npu_pair": {
-    "code": "bdb2188198f739d57fd0b669207a1d146184dee408469f92134319ca371aeca6",
-    "data": "c085f36a3c8203d08dd17a4d25930fdbf97564adc13c277c03628e7e9cae5614"
+    "code": "62f9eca70774f6404e6a15a7bf55e1d1ad343b9b3bf6f54451dcd47149e738b0",
+    "data": "392c7db6b18cb8913d60087a36c5b40f60e608c8502ef7a55d665fa7c685d893"
   },
   "physical": false,
   "production_selected": false,
@@ -38,11 +38,11 @@
   "wmm_patch_sha256": "ff46415a4b004a06ac711b66387a7857c978d10ddeefc03e2bd9fbfa1efb066c",
   "counter_patch_sha256": "5dde726b2a964f78fd717fefe8a0ff78ab29d870b1843e9e1a26c33442371a4d",
   "ppe_sources": {
-    "airoha_eth.h": "0bd922d6981c559c5f22d6ff5a2b736b3f717c35aff19558be766bf677bf20e8",
+    "airoha_eth.h": "cf8ceee8621886192307e7b98803331fa33256640412cf009909795d7f4bbc53",
     "airoha_eth.c": "c4272e5b14942f1edafbe42b3ff66187bf5fa59cf24cf3ee78a62d02428ca5f3",
-    "airoha_ppe.c": "2c6978bb5138c8d136d0b2329fc5b56ddec5a514252899ee4abb3471e1f4ced7",
+    "airoha_ppe.c": "99fd994855373bbadd30e500a070465978269a04bb1079eae0947ce4e5c8a2f1",
     "airoha_ppe_debugfs.c": "f4952ab7e7c72a65bdd49938d1adc761b295ca1e3079a941ce9b95c8dd083754",
-    "airoha_tx8_cdm4.h": "36e0e9ace82e53e80f16737cb0b02f3bead6f1f8db8479dc2646e7e2653c2477"
+    "airoha_tx8_cdm4.h": "a8f7d66be8605d4a13ab0c639cbed5b790aa394f29684000a9e2d5cf58c5dde3"
   },
   "ppe_patch_sha256": "4b262bec1efc275fbb610c250f8a01c06f4be41f83c5eceef4bf9eb241c94570",
   "fw4_patch_sha256": "61846af6b027dd0afff87e8672a2f199788321a36c89dafaeb2ebe68693525d6",
@@ -59,12 +59,12 @@
   "air_patch_sha256": "3296ae4cd106d3b690311f42cb4e07d371518d30a1c594064b4eaf1831588659",
   "peer_cap_patch_sha256": "ad134ac7e8a40e5c21804c35638c4b7db4992d6549b4cc9a9dff325ba4fabe30",
   "host_cap_patch_sha256": "0fbbae14cedfd703e0fd600fa11ed9316346d7f647b1af0190489ac0a44bd1a4",
-  "cdm4_patch_sha256": "e1b1256f2a6f0f43d2376a773d396a7da33a69028033d17f67aa4bfb9886c814",
-  "cdm4_abi_sha256": "36e0e9ace82e53e80f16737cb0b02f3bead6f1f8db8479dc2646e7e2653c2477",
-  "flowsense_patch_sha256": "aa2a1fa87dc5707e72410facf1acd4592a2296bc3681890dbd53434369f0df19",
+  "cdm4_patch_sha256": "99ccf4f47291936dfdc3db92bca794754ebaa0ba16015b09acaee2112a291a2f",
+  "cdm4_abi_sha256": "a8f7d66be8605d4a13ab0c639cbed5b790aa394f29684000a9e2d5cf58c5dde3",
+  "flowsense_patch_sha256": "4d2b3eebed0a067b9a1db4579d81fa639b38cb8a413f9a52945cbecb7a267eda",
   "flowsense_files": {
-    "package/luci-app-airoha-flowsense/Makefile": "4c42e56db8c8ee331e9dbcf6b88daebaf39c81e11956e2cd924955a6bddc16af",
-    "package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense": "9b901c011b87b0c83e6fc7dacc9fd7e4950717e3e696cc23e487971839dc457d",
+    "package/luci-app-airoha-flowsense/Makefile": "18068c8da6853ce9651919a14b2a4f58c9b592f6df56ec76bd108b20730138a7",
+    "package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense": "893ba7758a85332d3c903adaa8d20272d8879baa4660682406b2f530a3d4aee4",
     "package/luci-app-airoha-flowsense/htdocs/luci-static/resources/view/airoha_flowsense/status.js": "090ee4eb29015e961d91eed7aafc491b72fbeba45a28b634994d6efd91c58cdb"
   }
 }

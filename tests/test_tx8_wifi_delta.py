@@ -33,6 +33,21 @@ class WifiDeltas(unittest.TestCase):
         self.assertTrue(result["isolated_match"])
         self.assertFalse(result["rf_verified"])
 
+    def test_top_way_and_cross_version_rejection(self):
+        def expanded(n):
+            return (
+                sample(n)
+                .replace("capacity=128", "capacity=512")
+                .replace("ppe_slot=00001", "ppe_slot=0007f")
+                .replace("slot=4 ", "slot=511 ")
+            )
+
+        self.assertTrue(check(expanded(0), expanded(9), 127, DOWN, 9, 6300)["isolated_match"])
+        with self.assertRaises(ValueError):
+            check(expanded(0), expanded(9).replace("slot=511", "slot=512"), 127, DOWN, 9, 6300)
+        with self.assertRaises(ValueError):
+            check(sample(0), sample(9).replace("capacity=128", "capacity=512"), 1, DOWN, 9, 6300)
+
     def test_refuses_changed_or_unreliable_measurements(self):
         for old, new in (
             ("lease=10", "lease=12"),

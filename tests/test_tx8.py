@@ -155,8 +155,8 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        current = ['w1700k_ppe=qdma-v5']
-        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4)]
+        current = ['w1700k_ppe=qdma-v6']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4, 5)]
         verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
         for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):

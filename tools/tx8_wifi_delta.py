@@ -19,7 +19,7 @@ ROW = re.compile(
     r"packets=([1-9][0-9]{0,19}) bytes=([1-9][0-9]{0,19}) source=npu-cdm4"
 )
 STATE = re.compile(
-    r"ppe cdm4=active mode=([12]) capacity=128 active=([0-9]+) wifi=([0-9]+) "
+    r"ppe cdm4=active mode=([12]) capacity=(128|512) active=([0-9]+) wifi=([0-9]+) "
     r"bridge=([0-9]+) full=([0-9]+) errors=([0-9]+) rejects=([0-9]+) retry=([0-9]+)"
 )
 EVENTS = re.compile(
@@ -47,6 +47,7 @@ def one(pattern, lines):
 def parse(text):
     lines = text.splitlines()
     state = one(STATE, lines)
+    capacity = state[1]
     events = one(EVENTS, lines)
     rows = {}
     slots, leases = set(), set()
@@ -59,7 +60,7 @@ def parse(text):
         index, path, kind, *numbers = match.groups()
         h = int(index, 16)
         row = Reading(path, kind, *map(int, numbers))
-        bucket = (h ^ (h >> 5) ^ (h >> 10)) & 31
+        bucket = (h ^ (h >> 5) ^ (h >> 10)) & 31 if capacity == 128 else (h ^ (h >> 7)) & 127
         if (
             h >= 32768
             or row.slot // 4 != bucket
@@ -72,7 +73,7 @@ def parse(text):
         rows[h] = row
         slots.add(row.slot)
         leases.add(row.lease)
-    if state[1:4] != (
+    if state[2:5] != (
         len(rows),
         sum(r.direction == "wifi-to-wifi" for r in rows.values()),
         sum(r.kind == "bridge" for r in rows.values()),
