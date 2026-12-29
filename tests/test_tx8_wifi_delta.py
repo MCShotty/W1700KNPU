@@ -48,6 +48,18 @@ class WifiDeltas(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(sample(0), sample(9).replace("capacity=128", "capacity=512"), 1, DOWN, 9, 6300)
 
+    def test_budget_must_be_stable(self):
+        before = (
+            sample(0).replace("capacity=128", "capacity=512") + "ppe cdm4_limit=128 limited=3\n"
+        )
+        after = (
+            sample(9).replace("capacity=128", "capacity=512") + "ppe cdm4_limit=128 limited=3\n"
+        )
+        self.assertTrue(check(before, after, 1, DOWN, 9, 6300)["isolated_match"])
+        for changed in ("limit=512 limited=3", "limit=128 limited=4", "limit=1 limited=3"):
+            with self.assertRaises(ValueError):
+                check(before, after.replace("limit=128 limited=3", changed), 1, DOWN, 9, 6300)
+
     def test_refuses_changed_or_unreliable_measurements(self):
         for old, new in (
             ("lease=10", "lease=12"),

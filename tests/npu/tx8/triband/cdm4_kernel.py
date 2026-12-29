@@ -32,7 +32,7 @@ SRC = bytes.fromhex("021001020304")
 
 
 class Pair(g.Machine):
-    def __init__(self, elf, addresses, pair, radio, *, mode=1, qdma=False, stale=None):
+    def __init__(self, elf, addresses, pair, radio, *, mode=1, qdma=False, stale=None, limit=512):
         self.radio = radio
         self.rv = cdm4.Worker(pair)
         if stale is not None:
@@ -49,6 +49,8 @@ class Pair(g.Machine):
         super().__init__(elf, addresses, mask=0)
         assert self.get(self.symbols["tx8_cdm4_accounting"], 4) == 1
         self.put(self.symbols["tx8_cdm4_accounting"], mode, 4)
+        assert self.get(self.symbols["tx8_cdm4_limit"], 4) == 512
+        self.put(self.symbols["tx8_cdm4_limit"], limit, 4)
         if not qdma:
             self.put(PPE + self.off("airoha_ppe", "tx8"), 0)
             self.put(self.symbols["tx8_ppe_counters"], 0, 1)
@@ -417,6 +419,28 @@ def pressure(guest):
     return dict(simultaneous=512, overflow_kept_forwarding=True, operations=dict(d.ops))
 
 
+def budget(guest):
+    for invalid in (0, 513):
+        d = guest(limit=invalid)
+        assert not d.rv.read(cdm4.CTL + 16) and not d.ops["regmap_write"]
+    d = guest(limit=128, mode=2)
+    bound = []
+    for h in range(129):
+        bound.append(d.bind_wifi(h, h, h % 3, bool(h % 2)))
+        d.send(h, h % 3, 768)
+    assert d.info("active") == 128 and d.info("limited") == 1 and d.info("full") == 0
+    assert d.entry(128)[3] & 0x30 == 0x20 and not d.sample(128)[0]
+    assert d.tc(bound[-1][1]) == (0, 0)
+    d.remove(bound[0])
+    replacement = d.bind_wifi(129, 129, 0, False)
+    d.send(129, 0, 700)
+    assert d.info("active") == 128 and d.tc(replacement[1]) == (1, 700)
+    assert "cdm4_limit=128 limited=1" in d.read_file("airoha_tx8_counters_show")
+    for item in [replacement, *bound[1:]]:
+        d.remove(item)
+    return dict(admitted=128, excess_forwarded=True, returned_capacity=True, invalid_refused=2)
+
+
 def races(guest):
     """Interleave real driver release/rebind with the single RV32 writer.
     A replacement may be observable only after a successful enrollment.
@@ -670,6 +694,7 @@ def test(elf, addresses, pair, baseline, radio):
     return dict(
         bindings=matrix(guest),
         capacity=pressure(guest),
+        budget=budget(guest),
         negative=controls(guest),
         interleaving=races(guest),
         aggregation=bridge_aggregate(guest),

@@ -141,8 +141,9 @@ class SnapshotTests(unittest.TestCase):
             radio.mkdir(parents=True)
             (radio / "npu_state").write_text("tx8_air: third_tids=36 prepared=9 client=hidden\n")
             status = "cdm4=active mode=1 capacity=512 active=3 wifi=2 bridge=1 full=1 errors=0 rejects=2 retry=1"
+            budget = "cdm4_limit=128 limited=3"
             events = "cdm4_seen=14 invalid=0 unmatched=3 changed=1 failed=0"
-            (ppe / "accounting").write_text(status + "\n" + events + "\ncdm4=hidden\n")
+            (ppe / "accounting").write_text(status + "\n" + budget + "\n" + events + "\ncdm4=hidden\n")
             down = "path=wired-to-wifi kind=routed slot=511 lease=8"
             relay = "path=wifi-to-wifi kind=bridge slot=0 lease=90"
             pending = "path=wifi-to-wifi kind=routed slot=7 lease=12"
@@ -161,6 +162,7 @@ class SnapshotTests(unittest.TestCase):
                 [
                     "tx8_air: third_tids=36 prepared=9",
                     "ppe " + status,
+                    "ppe " + budget,
                     "ppe " + events,
                     "ppe_slot=00001 " + down + " " + credit,
                     "ppe_slot=00002 " + relay + " " + credit,

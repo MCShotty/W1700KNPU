@@ -98,9 +98,10 @@ if [ -r "$root/ppe/bind" ]; then
 fi
 if [ -r "$root/ppe/accounting" ]; then
     awk '
-    /^cdm4=(off|abi|init|stale|active|readback|read|stopped|exhausted|ownership) mode=[012] capacity=(128|512) active=[0-9]+ wifi=[0-9]+ bridge=[0-9]+ full=[0-9]+ errors=[0-9]+ rejects=[0-9]+ retry=[0-9]+$/ {
+    /^cdm4=(off|abi|init|stale|limit|active|readback|read|stopped|exhausted|ownership) mode=[012] capacity=(128|512) active=[0-9]+ wifi=[0-9]+ bridge=[0-9]+ full=[0-9]+ errors=[0-9]+ rejects=[0-9]+ retry=[0-9]+$/ {
         print "ppe", $0
     }
+    /^cdm4_limit=[0-9]+ limited=[0-9]+$/ { print "ppe", $0 }
     /^cdm4_seen=[0-9]+ invalid=[0-9]+ unmatched=[0-9]+ changed=[0-9]+ failed=[0-9]+$/ {
         print "ppe", $0
     }

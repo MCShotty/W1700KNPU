@@ -59,7 +59,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  
  struct tx8_counter {
  	struct airoha_foe_stats64 base, last;
-@@ -1872,6 +1874,466 @@
+@@ -1872,6 +1874,483 @@
  	return err;
  }
  
@@ -75,6 +75,13 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +MODULE_PARM_DESC(tx8_cdm4_accounting,
 +		 "W1700K Wi-Fi egress: 0 off, 1 handoff counters, 2 also credit TC after board validation");
 +
++/* Limit enrollment, never forwarding. Keep the same worker image for
++ * A/B comparisons under heavy load, including the previous 128 budget.
++ */
++static unsigned int tx8_cdm4_limit = TX8_DL_SLOTS;
++module_param(tx8_cdm4_limit, uint, 0444);
++MODULE_PARM_DESC(tx8_cdm4_limit, "Maximum active Wi-Fi egress counters (1-512)");
++
 +struct tx8_dl_owner {
 +	u32 cookie, hash, route, pending;
 +	bool wifi, bridge, retired;
@@ -86,7 +93,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +struct tx8_downlink {
 +	struct regmap *map;
 +	struct tx8_dl_owner slot[TX8_DL_SLOTS];
-+	u32 serial, active, wifi, bridges, full, faults, rejected, unstable;
++	u32 serial, active, wifi, bridges, full, faults, rejected, unstable, limited;
 +	const char *state;
 +};
 +
@@ -142,6 +149,10 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	 */
 +	if (dl->map || dl->serial)
 +		goto out;
++	if (!tx8_cdm4_limit || tx8_cdm4_limit > TX8_DL_SLOTS) {
++		dl->state = "limit";
++		goto out;
++	}
 +	dl->state = "abi";
 +	if (!map || !tx8_dl_match(map, DL_REG(magic), TX8_DL_MAGIC) ||
 +	    !tx8_dl_match(map, DL_REG(version), TX8_DL_VERSION) ||
@@ -305,6 +316,10 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		tx8_dl_drop(dl, s);
 +	if (!dl->map || e->tx8_group || !tx8_dl_route(bound, &route))
 +		return;
++	if (dl->active >= tx8_cdm4_limit && tx8_cdm4_limit < TX8_DL_SLOTS) {
++		dl->limited++;
++		return;
++	}
 +
 +	live = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
 +	if (!live || ((live->ib1 ^ bound->ib1) & ~AIROHA_FOE_IB1_BIND_TIMESTAMP) ||
@@ -494,7 +509,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	struct tx8_downlink *dl = ppe->downlink;
 +	const char *state = "off";
 +	u32 v[5] = {}, active = 0, wifi = 0, bridge = 0, full = 0;
-+	u32 errors = 0, rejects = 0, retry = 0;
++	u32 errors = 0, rejects = 0, retry = 0, limited = 0;
 +	int i;
 +
 +	if (dl) {
@@ -504,6 +519,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		wifi = dl->wifi;
 +		bridge = dl->bridges;
 +		full = dl->full;
++		limited = dl->limited;
 +		errors = dl->faults;
 +		rejects = dl->rejected;
 +		retry = dl->unstable;
@@ -519,6 +535,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	seq_printf(m, "cdm4=%s mode=%u capacity=%u active=%u wifi=%u bridge=%u full=%u errors=%u rejects=%u retry=%u\n",
 +		   state, tx8_cdm4_accounting, TX8_DL_SLOTS, active, wifi,
 +		   bridge, full, errors, rejects, retry);
++	seq_printf(m, "cdm4_limit=%u limited=%u\n", tx8_cdm4_limit, limited);
 +	seq_printf(m, "cdm4_seen=%u invalid=%u unmatched=%u changed=%u failed=%u\n",
 +		   v[0], v[1], v[2], v[3], v[4]);
 +}
@@ -526,7 +543,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  /* A command ACK alone does not prove the PPE retained the seven-bit
   * tag. Check the just-committed entry under the same lock. Keep the
   * readback only for teardown when the tag alone was rewritten.
-@@ -1921,6 +2383,10 @@
+@@ -1921,6 +2400,10 @@
  	lockdep_assert_held(&ppe_lock);
  
  	hlist_del_init(&e->list);
@@ -537,7 +554,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	if (e->hash != 0xffff) {
  		int err;
  
-@@ -1997,7 +2463,7 @@
+@@ -1997,7 +2480,7 @@
  	u32 mask = AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
  	struct airoha_foe_entry *hwe_p, hwe;
  	struct airoha_flow_table_entry *f;
@@ -546,7 +563,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  
  	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, hash);
  	if (!hwe_p)
-@@ -2033,7 +2499,14 @@
+@@ -2033,7 +2516,14 @@
  	}
  
  	hwe.bridge.data = e->data.bridge.data;
@@ -562,7 +579,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  
  	return 0;
  }
-@@ -2117,6 +2590,7 @@
+@@ -2117,6 +2607,7 @@
  		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
  			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
  			if (state != AIROHA_FOE_STATE_BIND) {
@@ -570,7 +587,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  				e->hash = 0xffff;
  				airoha_ppe_foe_remove_flow(ppe, e);
  			}
-@@ -2126,9 +2600,10 @@
+@@ -2126,9 +2617,10 @@
  		if (!airoha_ppe_foe_compare_entry(e, hwe))
  			continue;
  
@@ -582,7 +599,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  			tx8_release(ppe, e, true);
  			tx8_claim(ppe, e, &copy, hash, rx_wlan);
  			if (airoha_ppe_foe_commit_entry(ppe, &copy, hash, rx_wlan)) {
-@@ -2139,6 +2614,7 @@
+@@ -2139,6 +2631,7 @@
  			e->data.ib1 = copy.ib1;
  			e->hash = hash;
  			tx8_confirm_tag(ppe, e, &copy);
@@ -590,7 +607,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  			goto unlock;
  		}
  		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
-@@ -2250,7 +2726,9 @@
+@@ -2250,7 +2743,9 @@
  
  		ib1 = READ_ONCE(hwe->ib1);
  		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
@@ -601,7 +618,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  			iter->hash = 0xffff;
  			airoha_ppe_foe_remove_flow(ppe, iter);
  			continue;
-@@ -2287,6 +2765,7 @@
+@@ -2287,6 +2782,7 @@
  
  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
  	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
@@ -609,7 +626,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  		tx8_release(ppe, e, true);
  		e->hash = 0xffff;
  		goto unlock;
-@@ -2588,10 +3067,12 @@
+@@ -2588,10 +3084,12 @@
  	entry = airoha_ppe_foe_get_entry_locked(ppe, hash);
  	if (entry) {
  		*copy = *entry;
@@ -624,7 +641,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  		report->valid = airoha_ppe_foe_entry_get_stats(ppe, hash, stats);
  	return !!entry;
  }
-@@ -2603,6 +3084,7 @@
+@@ -2603,6 +3101,7 @@
  	u32 slots[2] = {}, capacity[2] = {}, probes[2] = {};
  	int bank, key;
  
@@ -632,7 +649,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	if (!ac) {
  		seq_puts(m, "qdma=off\n");
  		return;
-@@ -2693,7 +3175,11 @@
+@@ -2693,7 +3192,11 @@
  	struct airoha_foe_entry *hwe;
  
  	spin_lock_bh(&ppe_lock);
@@ -645,7 +662,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	    ((e->tx8_group & TX8_G2_KEY) &&
  	     !tx8_g2_ready(ppe->tx8, e->tx8_banks == BIT(1))))
  		goto out;
-@@ -2722,7 +3208,7 @@
+@@ -2722,7 +3225,7 @@
  	idle = airoha_ppe_entry_idle_time(eth->ppe, e);
  	f->stats.lastused = jiffies - idle * HZ;
  
@@ -654,7 +671,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  		tx8_flow_delta(eth->ppe, e, f);
  	} else if (e->hash != 0xffff) {
  		struct airoha_foe_stats64 stats = {};
-@@ -2854,6 +3340,7 @@
+@@ -2854,6 +3357,7 @@
  		goto error_npu_put;
  	airoha_ppe_hw_init(ppe);
  	tx8_start(ppe);
@@ -662,7 +679,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	airoha_ppe_foe_flow_stats_reset(ppe, npu);
  
  	rcu_assign_pointer(eth->npu, npu);
-@@ -3009,6 +3496,16 @@
+@@ -3009,6 +3513,16 @@
  	ppe->dev.priv = ppe;
  	ppe->eth = eth;
  	eth->ppe = ppe;
@@ -679,7 +696,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	if (tx8_ppe_counters && eth->ppe_dma && airoha_is_7581(eth) &&
  	    !IS_ENABLED(CONFIG_NET_AIROHA_FLOW_STATS)) {
  		int bank;
-@@ -3088,6 +3585,9 @@
+@@ -3088,6 +3602,9 @@
  	mutex_lock(&flow_offload_mutex);
  
  	clear_bit(DEV_STATE_REGISTERED, &eth->state);

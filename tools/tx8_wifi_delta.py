@@ -22,6 +22,7 @@ STATE = re.compile(
     r"ppe cdm4=active mode=([12]) capacity=(128|512) active=([0-9]+) wifi=([0-9]+) "
     r"bridge=([0-9]+) full=([0-9]+) errors=([0-9]+) rejects=([0-9]+) retry=([0-9]+)"
 )
+LIMIT = re.compile(r"ppe cdm4_limit=([0-9]+) limited=([0-9]+)")
 EVENTS = re.compile(
     r"ppe cdm4_seen=([0-9]+) invalid=([0-9]+) unmatched=([0-9]+) changed=([0-9]+) failed=([0-9]+)"
 )
@@ -48,6 +49,11 @@ def parse(text):
     lines = text.splitlines()
     state = one(STATE, lines)
     capacity = state[1]
+    if any(line.startswith("ppe cdm4_limit=") for line in lines):
+        limit, limited = one(LIMIT, lines)
+        if limit > capacity or not limit or state[2] > limit:
+            raise ValueError("Inconsistent CDM4 enrollment budget")
+        state += (limit, limited)
     events = one(EVENTS, lines)
     rows = {}
     slots, leases = set(), set()

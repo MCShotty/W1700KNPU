@@ -40,7 +40,7 @@
   "ppe_sources": {
     "airoha_eth.h": "cf8ceee8621886192307e7b98803331fa33256640412cf009909795d7f4bbc53",
     "airoha_eth.c": "c4272e5b14942f1edafbe42b3ff66187bf5fa59cf24cf3ee78a62d02428ca5f3",
-    "airoha_ppe.c": "99fd994855373bbadd30e500a070465978269a04bb1079eae0947ce4e5c8a2f1",
+    "airoha_ppe.c": "7da6e3fc837e8d22b724e3a3151d26ddb9cd40372b880c2a1a37814f7ee17368",
     "airoha_ppe_debugfs.c": "f4952ab7e7c72a65bdd49938d1adc761b295ca1e3079a941ce9b95c8dd083754",
     "airoha_tx8_cdm4.h": "a8f7d66be8605d4a13ab0c639cbed5b790aa394f29684000a9e2d5cf58c5dde3"
   },
@@ -59,7 +59,7 @@
   "air_patch_sha256": "3296ae4cd106d3b690311f42cb4e07d371518d30a1c594064b4eaf1831588659",
   "peer_cap_patch_sha256": "ad134ac7e8a40e5c21804c35638c4b7db4992d6549b4cc9a9dff325ba4fabe30",
   "host_cap_patch_sha256": "0fbbae14cedfd703e0fd600fa11ed9316346d7f647b1af0190489ac0a44bd1a4",
-  "cdm4_patch_sha256": "99ccf4f47291936dfdc3db92bca794754ebaa0ba16015b09acaee2112a291a2f",
+  "cdm4_patch_sha256": "4a698abb8f9ec701a68c28fa93bf4ac1b077a406e66121f24c436a949ca8d2ef",
   "cdm4_abi_sha256": "a8f7d66be8605d4a13ab0c639cbed5b790aa394f29684000a9e2d5cf58c5dde3",
   "flowsense_patch_sha256": "4d2b3eebed0a067b9a1db4579d81fa639b38cb8a413f9a52945cbecb7a267eda",
   "flowsense_files": {
