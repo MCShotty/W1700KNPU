@@ -1,0 +1,469 @@
+Subject: [PATCH] mt76: bind checked TX8 host queues to the W1700K option-5 layout
+
+--- a/util.c
++++ b/util.c
+@@ -140,4 +140,5 @@
+ EXPORT_SYMBOL_GPL(__mt76_worker_fn);
+ 
+ MODULE_DESCRIPTION("MediaTek MT76x helpers");
++MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_LICENSE("Dual BSD/GPL");
+--- a/mt76_connac_mcu.c
++++ b/mt76_connac_mcu.c
+@@ -3620,4 +3620,5 @@
+ 
+ MODULE_AUTHOR("Lorenzo Bianconi <lorenzo@kernel.org>");
+ MODULE_DESCRIPTION("MediaTek MT76x connac layer helpers");
++MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_LICENSE("Dual BSD/GPL");
+--- a/mt76.h
++++ b/mt76.h
+@@ -1126,6 +1126,14 @@
+ 	atomic_t bus_hung;
+ 	struct mt76_napi_lifetime napi_lifetime;
+ 	struct mt76_npu_dma_lifetime npu_dma;
++	/* Immutable after PCI probe. Counters count paths and host events,
++	 * not RF completion or hardware hits on a PPE entry.
++	 */
++	bool tx8_dual;
++	struct {
++		atomic64_t paths, submitted, busy, failed, txfree;
++	} tx8_band[3];
++	atomic64_t tx8_ambiguous, tx8_stale, tx8_unavailable, tx8_bypass;
+ };
+ 
+ /* per-phy stats.  */
+--- a/mt7996/pci.c
++++ b/mt7996/pci.c
+@@ -6,6 +6,7 @@
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/pci.h>
++#include <linux/of.h>
+ 
+ #include "mt7996.h"
+ #include "mac.h"
+@@ -282,6 +283,9 @@
+ 			    pci_domain_nr(pdev->bus) ? 3 : 2);
+ 	if (mdev->npu_dma.hold) {
+ 		mt7996_pci_keep_dma(dev, pdev, hif2_dev);
++		if (!ret && of_machine_is_compatible("gemtek,w1700k-ubi") &&
++		    is_mt7996(mdev) && hif2_dev && mt76_npu_device_active(mdev))
++			mdev->tx8_dual = true;
+ 		if (ret)
+ 			goto free_device;
+ 	} else {
+--- a/mt7996/dma.c
++++ b/mt7996/dma.c
+@@ -130,7 +130,18 @@
+ 
+ 	/* data tx queue */
+ 	if (is_mt7996(&dev->mt76)) {
+-		if (mt76_npu_device_active(&dev->mt76)) {
++		if (dev->mt76.tx8_dual) {
++			/* Host group 0 owns primary ring 18. Group 1 serves
++			 * both upper bands on HIF2 ring 21. Leave 19 unused.
++			 */
++			TXQ_CONFIG(0, WFDMA0, MT_INT_TX_DONE_BAND0,
++				   MT7996_TXQ_BAND0);
++			TXQ_CONFIG(1, WFDMA0, MT_INT_TX_DONE_BAND2,
++				   MT7996_TXQ_BAND2);
++			/* Prefetch still indexes the third entry. */
++			TXQ_CONFIG(2, WFDMA0, MT_INT_TX_DONE_BAND1,
++				   MT7996_TXQ_BAND1);
++		} else if (mt76_npu_device_active(&dev->mt76)) {
+ 			TXQ_CONFIG(0, WFDMA0, MT_INT_TX_DONE_BAND2,
+ 				   MT7996_TXQ_BAND2);
+ 			TXQ_CONFIG(1, WFDMA0, MT_INT_TX_DONE_BAND0,
+@@ -700,7 +711,8 @@
+ 	if (is_mt7996(&dev->mt76) && mt76_npu_device_active(&dev->mt76))
+ 		ret = mt7996_init_tx_queues(&dev->phy, MT_TXQ_ID(0),
+ 					    MT7996_NPU_TX_RING_SIZE,
+-					    MT_TXQ_RING_BASE(0) + hif1_ofs,
++					    MT_TXQ_RING_BASE(0) +
++					    (dev->mt76.tx8_dual ? 0 : hif1_ofs),
+ 					    wed);
+ 	else
+ 		ret = mt7996_init_tx_queues(&dev->phy,
+--- a/mt7996/init.c
++++ b/mt7996/init.c
+@@ -777,18 +777,29 @@
+ 	/* init wiphy according to mphy and phy */
+ 	mt7996_init_wiphy_band(mphy->hw, phy);
+ 
++	if (dev->mt76.tx8_dual && band == MT_BAND1)
++		hif1_ofs = MT_WFDMA0_PCIE1(0) - MT_WFDMA0(0);
++
+ 	if (is_mt7996(&dev->mt76) &&
+ 	    ((band == MT_BAND1 && !dev->hif2 &&
+ 	      !mt76_npu_device_active(&dev->mt76)) ||
+ 	     (band == MT_BAND2 && mt76_npu_device_active(&dev->mt76)))) {
+ 		int i;
+ 
++		if (dev->mt76.tx8_dual &&
++		    (!dev->mt76.phys[band - 1] || !dev->mt76.phys[band - 1]->q_tx[0])) {
++			ret = -ENODEV;
++			goto error;
++		}
+ 		for (i = 0; i <= MT_TXQ_PSD; i++)
+ 			mphy->q_tx[i] = dev->mt76.phys[band - 1]->q_tx[0];
+ 	} else {
+ 		int size = is_mt7996(&dev->mt76) &&
+ 			   mt76_npu_device_active(&dev->mt76)
+ 			   ? MT7996_NPU_TX_RING_SIZE / 2 : MT7996_TX_RING_SIZE;
++
++		if (dev->mt76.tx8_dual)
++			size = MT7996_NPU_TX_RING_SIZE;
+ 
+ 		ret = mt7996_init_tx_queues(mphy->priv, MT_TXQ_ID(band), size,
+ 					    MT_TXQ_RING_BASE(band) + hif1_ofs,
+--- a/mt7996/npu.c
++++ b/mt7996/npu.c
+@@ -365,6 +365,20 @@
+ 
+ 		phy_id = is_mt7996(&dev->mt76) ? band == MT_BAND0 ? 1 : 0
+ 					       : band;
++		if (dev->mt76.tx8_dual) {
++			struct mt76_queue *q;
++			u32 offset = band ? 0xd8450 : 0xd4420;
++
++			phy_id = band == MT_BAND0 ? MT_BAND0 : MT_BAND1;
++			if (!dev->mt76.phys[phy_id])
++				return -ENODEV;
++			q = dev->mt76.phys[phy_id]->q_tx[0];
++			if (!q || q->regs != dev->mt76.mmio.regs + offset ||
++			    q->ndesc != MT7996_NPU_TX_RING_SIZE ||
++			    q->flags != MT_NPU_Q_TX(phy_id) ||
++			    q->wed_regs != 0x30d0a0 + 16 * phy_id)
++				return -EPROTO;
++		}
+ 		writel(val, &dev->mt76.phys[phy_id]->q_tx[0]->regs->desc_base);
+ 
+ 		err = mt76_npu_send_msg(npu, band,
+--- a/dma.c
++++ b/dma.c
+@@ -208,7 +208,14 @@
+ 		Q_WRITE(q, ring_size, q->ndesc);
+ 
+ 	if (mt76_queue_is_npu_tx(q)) {
+-		writel(q->ndesc, &q->regs->ring_size);
++		/* Q_WRITE above targets host-adapter RAM (208-byte entries).
++		 * The radio has a separate 16-byte descriptor ring.
++		 */
++		u32 depth = q->ndesc;
++
++		if (dev->tx8_dual && q->hw_idx == 18)
++			depth = 512;
++		writel(depth, &q->regs->ring_size);
+ 		writel(q->desc_dma, &q->regs->desc_base);
+ 	}
+ 
+@@ -869,6 +876,16 @@
+ 	 */
+ 	rcu_read_lock();
+ 	ret = __mt76_dma_tx_queue_skb(phy, q, qid, skb, wcid, sta);
++	if (phy->dev->tx8_dual && phy->band_idx < ARRAY_SIZE(phy->dev->tx8_band)) {
++		typeof(phy->dev->tx8_band[0]) *s = &phy->dev->tx8_band[phy->band_idx];
++
++		if (ret >= 0)
++			atomic64_inc(&s->submitted);
++		else if (ret == -ENOSPC)
++			atomic64_inc(&s->busy);
++		else
++			atomic64_inc(&s->failed);
++	}
+ 	rcu_read_unlock();
+ 
+ 	return ret;
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -1478,6 +1478,10 @@
+ 			if (!txwi)
+ 				continue;
+ 
++			if (mdev->tx8_dual && txwi->npu_dma_len &&
++			    txwi->phy_idx < ARRAY_SIZE(mdev->tx8_band))
++				atomic64_inc(&mdev->tx8_band[txwi->phy_idx].txfree);
++
+ 			mt7996_txwi_free(dev, txwi, link_sta, wcid,
+ 					 &free_list);
+ 		}
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -355,6 +355,7 @@
+ 
+ struct mt7996_vif {
+ 	struct mt7996_vif_link deflink; /* must be first */
++	atomic_t tx8_changing;
+ 	struct mt76_vif_data mt76;
+ 
+ 	struct mt7996_vif_link_info link_info[IEEE80211_MLD_MAX_NUM_LINKS];
+@@ -793,6 +794,7 @@
+ 		if (((phy) = (dev)->radio_phy[__i]) != NULL)
+ 
+ extern bool npu_bypass_5g_with_6g;
++extern bool tx8_shared_ppe;
+ 
+ extern const struct ieee80211_ops mt7996_ops;
+ extern struct pci_driver mt7996_pci_driver;
+--- a/mt7996/mmio.c
++++ b/mt7996/mmio.c
+@@ -16,6 +16,12 @@
+ 
+ static bool wed_enable;
+ module_param(wed_enable, bool, 0644);
++
++MODULE_INFO(w1700k_tx8, "r6");
++bool tx8_shared_ppe = true;
++module_param(tx8_shared_ppe, bool, 0444);
++MODULE_PARM_DESC(tx8_shared_ppe,
++		 "Allow checked W1700K 5/6 GHz sharing (N keeps the carrier PPE bypass)");
+ 
+ bool npu_bypass_5g_with_6g = true;
+ module_param(npu_bypass_5g_with_6g, bool, 0644);
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1068,6 +1068,34 @@
+ 	seq_printf(file, "hwrro_mode: %u\n", mdev->hwrro_mode);
+ 	seq_printf(file, "rx_token_size: %u\n", mdev->rx_token_size);
+ 	seq_printf(file, "npu_type: %d\n", mdev->mmio.npu_type);
++	seq_printf(file, "tx8_dual: %u\n", mdev->tx8_dual);
++	if (mdev->tx8_dual) {
++		int i;
++
++		seq_printf(file, "tx8_shared_ppe: %u\n", tx8_shared_ppe);
++		seq_printf(file, "tx8_fallback: ambiguous=%lld stale=%lld unavailable=%lld bypass=%lld\n",
++			   atomic64_read(&mdev->tx8_ambiguous),
++			   atomic64_read(&mdev->tx8_stale),
++			   atomic64_read(&mdev->tx8_unavailable),
++			   atomic64_read(&mdev->tx8_bypass));
++		mutex_lock(&mdev->mutex);
++		for (i = 0; i <= MT_BAND2; i++) {
++			struct mt76_phy *phy = mdev->phys[i];
++			struct mt76_queue *q = phy ? phy->q_tx[0] : NULL;
++
++			if (!q)
++				continue;
++			seq_printf(file, "tx8_band%d: group=%lu ring=%u queued=%u depth=%u paths=%lld submitted=%lld busy=%lld failed=%lld txfree=%lld\n",
++				   i, FIELD_GET(MT_QFLAG_WED_RING, q->flags),
++				   q->hw_idx, READ_ONCE(q->queued), q->ndesc,
++				   atomic64_read(&mdev->tx8_band[i].paths),
++				   atomic64_read(&mdev->tx8_band[i].submitted),
++				   atomic64_read(&mdev->tx8_band[i].busy),
++				   atomic64_read(&mdev->tx8_band[i].failed),
++				   atomic64_read(&mdev->tx8_band[i].txfree));
++		}
++		mutex_unlock(&mdev->mutex);
++	}
+ #else
+ 	seq_puts(file, "provider_attached: 0\nppe_attached: 0\n");
+ #endif
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -693,6 +693,7 @@
+ 	}
+ 
+ 	mt76_vif_init(vif, &mvif->mt76);
++	atomic_set(&mvif->tx8_changing, 0);
+ 
+ 	vif->offload_flags |= IEEE80211_OFFLOAD_ENCAP_4ADDR;
+ 	mvif->mt76.deflink_id = IEEE80211_LINK_UNSPECIFIED;
+@@ -1609,6 +1610,26 @@
+ 		nf_flow_table_cleanup(wdev->netdev);
+ }
+ 
++/* Quiesce forwarding lookups while link identity changes. Flush outside
++ * the driver mutex, including failed transitions with partial rollback.
++ */
++static void mt7996_tx8_transition(struct mt7996_dev *dev,
++				  struct ieee80211_vif *vif, bool begin)
++{
++	struct mt7996_vif *mvif = (struct mt7996_vif *)vif->drv_priv;
++
++	if (!dev->mt76.tx8_dual)
++		return;
++	if (begin) {
++		atomic_inc(&mvif->tx8_changing);
++		synchronize_net();
++	}
++	if (IS_ENABLED(CONFIG_NF_FLOW_TABLE))
++		mt7996_npu_bypass_flow_cleanup(NULL, NULL, vif);
++	if (!begin)
++		atomic_dec(&mvif->tx8_changing);
++}
++
+ static void mt7996_npu_bypass_check(struct mt7996_dev *dev)
+ {
+ 	struct mt76_phy *phy5, *phy6;
+@@ -2072,6 +2093,7 @@
+ 	unsigned long rem = old_links & ~new_links;
+ 	int ret;
+ 
++	mt7996_tx8_transition(dev, vif, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+ 	mt7996_mac_sta_links_reset(dev, vif, sta, rem);
+@@ -2090,6 +2112,9 @@
+ 
+ out:
+ 	mutex_unlock(&dev->mt76.mutex);
++	mt7996_tx8_transition(dev, vif, false);
++	if (dev->mt76.tx8_dual)
++		mt7996_npu_bypass_check(dev);
+ 
+ 	return ret;
+ }
+@@ -2101,10 +2126,12 @@
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+ 	int i;
+ 
++	mt7996_tx8_transition(dev, vif, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 	for (i = 0; i < ARRAY_SIZE(msta->link); i++)
+ 		mt7996_mac_sta_remove_link(dev, sta, i, true);
+ 	mutex_unlock(&dev->mt76.mutex);
++	mt7996_tx8_transition(dev, vif, false);
+ 
+ 	mt7996_npu_bypass_check(dev);
+ }
+@@ -3340,6 +3367,114 @@
+ 	return idle;
+ }
+ 
++/* A forwarding entry pins a station, BSS and physical output. A multi-link
++ * address by itself does not tell us which link will carry this flow.
++ */
++static int
++mt7996_tx8_link_id(struct ieee80211_vif *vif, struct ieee80211_sta *sta,
++		   const u8 *addr, u8 deflink)
++{
++	u16 links = READ_ONCE(sta->valid_links);
++	int i, found = -1;
++
++	if (!links)
++		return ether_addr_equal(addr, sta->addr) ? deflink : -ENODEV;
++
++	links &= READ_ONCE(vif->valid_links) & READ_ONCE(vif->active_links);
++	if (!links)
++		return -ENODEV;
++	if (ether_addr_equal(addr, sta->addr))
++		return hweight16(links) == 1 ? __ffs(links) : -ENODEV;
++
++	for (i = 0; i < IEEE80211_MLD_MAX_NUM_LINKS; i++) {
++		struct ieee80211_link_sta *peer;
++
++		if (!(links & BIT(i)))
++			continue;
++		peer = rcu_dereference(sta->link[i]);
++		if (!peer || !ether_addr_equal(peer->addr, addr))
++			continue;
++		if (found >= 0)
++			return -ENODEV;
++		found = i;
++	}
++
++	return found;
++}
++
++static int
++mt7996_tx8_forward(struct mt7996_dev *dev, struct ieee80211_vif *vif,
++		   struct ieee80211_sta *sta, struct net_device_path_ctx *ctx,
++		   struct net_device_path *path)
++{
++	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
++	struct mt7996_vif *mvif = (struct mt7996_vif *)vif->drv_priv;
++	struct mt76_dev *mdev = &dev->mt76;
++	struct mt7996_sta_link *sl;
++	struct mt7996_vif_link *vl;
++	struct mt76_queue *q;
++	unsigned int band, group, wcid;
++	int id;
++
++	if (atomic_read(&mvif->tx8_changing) || !mt76_npu_device_active(mdev) ||
++	    !mt76_ppe_device_active(mdev) || mt76_npu_io_admit(mdev))
++		goto unavailable;
++	id = mt7996_tx8_link_id(vif, sta, ctx->daddr, READ_ONCE(msta->deflink_id));
++	if (id < 0 || id >= IEEE80211_MLD_MAX_NUM_LINKS) {
++		atomic64_inc(&mdev->tx8_ambiguous);
++		return -ENODEV;
++	}
++
++	sl = mt7996_sta_link(msta, id);
++	vl = mt7996_vif_link(dev, vif, id);
++	if (!sl || !vl || sl->sta != msta || !sl->wcid.sta ||
++	    !READ_ONCE(sl->connected) || sl->wcid.link_id != id ||
++	    (sta->valid_links && !sl->wcid.link_valid))
++		goto stale;
++
++	band = sl->wcid.phy_idx;
++	wcid = sl->wcid.idx;
++	if (band > MT_BAND2 || vl->mt76.band_idx != band ||
++	    !mdev->phys[band] || wcid > MT7996_WTBL_STA || wcid > 0x7ff ||
++	    rcu_dereference(mdev->wcid[wcid]) != &sl->wcid)
++		goto stale;
++
++	group = band != MT_BAND0;
++	q = mdev->phys[band]->q_tx[0];
++	if (!q || !mt76_queue_is_npu_tx(q) || q->ndesc != MT7996_NPU_TX_RING_SIZE ||
++	    q->hw_idx != (group ? MT7996_TXQ_BAND2 : MT7996_TXQ_BAND0) ||
++	    FIELD_GET(MT_QFLAG_WED_RING, q->flags) != group ||
++	    q->wed_regs != 0x30d0a0 + 16 * group ||
++	    q->regs != mdev->mmio.regs + (group ? 0xd8450 : 0xd4420) ||
++	    atomic_read(&mvif->tx8_changing))
++		goto unavailable;
++
++	/* Optional A/B control keeps the original concurrent-band guard. */
++	if (band == MT_BAND1 && !tx8_shared_ppe &&
++	    npu_bypass_5g_with_6g && READ_ONCE(dev->npu_bypass_5g)) {
++		atomic64_inc(&mdev->tx8_bypass);
++		return -ENODEV;
++	}
++
++	path->type = DEV_PATH_MTK_WDMA;
++	path->dev = ctx->dev;
++	path->mtk_wdma.wdma_idx = group;
++	path->mtk_wdma.bss = vl->mt76.idx;
++	path->mtk_wdma.queue = 0;
++	path->mtk_wdma.wcid = wcid;
++	path->mtk_wdma.amsdu = 0;
++	ctx->dev = NULL;
++	atomic64_inc(&mdev->tx8_band[band].paths);
++	return 0;
++
++stale:
++	atomic64_inc(&mdev->tx8_stale);
++	return -ENODEV;
++unavailable:
++	atomic64_inc(&mdev->tx8_unavailable);
++	return -ENODEV;
++}
++
+ static int
+ mt7996_net_fill_forward_path(struct ieee80211_hw *hw,
+ 			     struct ieee80211_vif *vif,
+@@ -3352,6 +3487,9 @@
+ 	struct mt7996_sta_link *msta_link;
+ 	struct mt7996_vif_link *link;
+ 	struct mtk_wed_device *wed;
++
++	if (dev->mt76.tx8_dual)
++		return mt7996_tx8_forward(dev, vif, sta, ctx, path);
+ 
+ 	link = mt7996_vif_link(dev, vif, msta->deflink_id);
+ 	if (!link)
+@@ -3455,6 +3593,7 @@
+ 	if (sta_links_destroy)
+ 		mt7996_vif_link_roc_abort(dev, vif);
+ 
++	mt7996_tx8_transition(dev, vif, true);
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+ 	if (!old_links) {
+@@ -3493,6 +3632,7 @@
+ 
+ out:
+ 	mutex_unlock(&dev->mt76.mutex);
++	mt7996_tx8_transition(dev, vif, false);
+ 
+ 	return ret;
+ }

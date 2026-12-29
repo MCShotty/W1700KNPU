@@ -1,4 +1,7 @@
 #include "cold-inode.h"
+#ifdef W1700K_TX8
+#include "tx8-guard.h"
+#endif
 
 _Static_assert(sizeof(struct npu_cold_inode_plan) == 188, "INODE plan changed");
 _Static_assert(sizeof(struct npu_cold_inode_state) == 4372, "INODE owner changed");
@@ -31,6 +34,11 @@ static void copy(void *destination, const void *source, uint32_t bytes)
 
 static int equal(const void *a, const void *b, uint32_t bytes)
 {
+#ifdef W1700K_TX8
+    /* RAM snapshots only, never MMIO. Leave unaligned byte views alone. */
+    if (!(((uintptr_t)a | (uintptr_t)b | bytes) & 3u))
+        return tx8_equal(a, b, bytes);
+#endif
     const volatile unsigned char *x = a, *y = b;
     uint32_t i = 0;
 

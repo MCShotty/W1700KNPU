@@ -1,0 +1,122 @@
+{
+  "tested_commit": "44c613ec4bfdfde7b98a577db20965ed02d0ab7f",
+  "baseline_commit": "3dfce5de63d7ed13cc5c9fcaa90034abd6b63404",
+  "production_selected": false,
+  "physical": false,
+  "physical_timing_verified": false,
+  "complete_fit": false,
+  "replay": {
+    "activation_sha256": "4ec8306fab5490c6277a30c7a6f9f94ecb50dbde60942e68dfc8d8179ff8c635",
+    "traffic_sha256": "257f2a72808931c5d20d187284bafbd8d8f3f94826b88d33e2ecf216e6eb9e71",
+    "python": "3.12.14",
+    "unicorn": "2.1.4",
+    "clang_lld": "21.1.8"
+  },
+  "instrumented_setup": {
+    "unit": "RV32 instructions in entered blocks",
+    "r4_host_scan_begins_at": 328,
+    "r4_sequence_327_observations": [
+      4683684280,
+      4683684274
+    ],
+    "comparisons": [
+      {
+        "sequence": 320,
+        "r4": 148171387,
+        "r5": 28985169,
+        "reduction_percent": 80.44
+      },
+      {
+        "sequence": 324,
+        "r4": 299059510,
+        "r5": 60565000,
+        "reduction_percent": 79.75
+      },
+      {
+        "sequence": 327,
+        "r4": 4683684274,
+        "r5": 83305184,
+        "reduction_percent": 98.22
+      }
+    ]
+  },
+  "tx8": {
+    "version": "r38728-merged-3e2654d3e6-tx8-r5",
+    "package": "20261124_p4-r5",
+    "exported_lock_sha256": "e3828062f0e84d378e4d3312c7e1dbb0bcedcda459b497f645a9cc88d3716200",
+    "carrier": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+    "openwrt_changed_files_verified": 122,
+    "staged_payloads_matched": true,
+    "code": {
+      "base": 2214592512,
+      "bytes": 1101308,
+      "sha256": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8"
+    },
+    "data": {
+      "base": 1049624576,
+      "bytes": 25728,
+      "sha256": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+    },
+    "hooks": 173,
+    "tx_buffer_patch_sha256": "b5731f63fa8a95f7a1c0445bf5e9aed120813267bc041d397c530e7305020aab",
+    "provider_patch_sha256": "bfa3e11cb1b40e1b4767cd3b5476d63cef05180f995471725fa0383a17078414"
+  },
+  "image_checks": {
+    "passed": true,
+    "test_groups": 25,
+    "repeat_build": true,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0
+  },
+  "checked_loader": {
+    "passed": true,
+    "cases": 60,
+    "rejected_mutants": [
+      "omit-code-digest",
+      "omit-data-digest",
+      "allow-seeded-session",
+      "fixed-runtime-identity",
+      "omit-plan-writes",
+      "approve-plan-readback",
+      "omit-exposure-latch",
+      "allow-second-load"
+    ],
+    "sanitizers": [
+      "address",
+      "undefined",
+      "leak"
+    ]
+  },
+  "provider": {
+    "kernel": "6.18.64",
+    "arch": "arm64",
+    "source_archive_sha256": "020d45510c539972e6f14c5c71566878d3b7ef56fb082b3e09134f2ebaade562",
+    "driver_sha256": "a1edd678f29430206dcbb7a57d498b41bd88da24a2a73ed70cb890e67f435b0e",
+    "header_sha256": "1519f3555d56931c733d2d092c01dfce3fbaf3c82eb486ededaf0c39d44006ab",
+    "config_sha256": "48fd0334e76ffa1121c01375fb3e3bcf1976d0186d1171c4c46ac6a98ed27034",
+    "composite_object_members": 9,
+    "airoha_npu_o_sha256": "2268e76f787166b0f14c39beb04ab24760c40b44afc2b9abd8a390a32d30b812",
+    "linked_module": false,
+    "booted": false
+  },
+  "tx7_control": {
+    "lock_sha256": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+    "rebuilt_payloads": {
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf"
+    }
+  },
+  "general_discovery": {
+    "tests": 716,
+    "passed": 712,
+    "errors": 0,
+    "failed": 0,
+    "skipped": [
+      "test_selected_provider_probe_and_allocation_failures (test_npu_hw_start.EndpointTests.test_selected_provider_probe_and_allocation_failures)",
+      "test_original_checked_provider_stop_routing (test_npu_pcie_tail_evidence.TailEvidenceTests.test_original_checked_provider_stop_routing)",
+      "test_selected_idr_allocation_and_neighbor (test_npu_pcie_tail_evidence.TailEvidenceTests.test_selected_idr_allocation_and_neighbor)",
+      "test_selected_arm_callees_reproduce_both_receipts (test_tx6p3_rro_credits.CheckedRroCredits.test_selected_arm_callees_reproduce_both_receipts)"
+    ]
+  }
+}

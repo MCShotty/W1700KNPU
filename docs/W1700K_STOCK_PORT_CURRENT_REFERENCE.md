@@ -1,5 +1,41 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-29 - Current r6 radio and Wi-Fi counters
+
+Regenerate [r6 with the CDM4 observer](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md). Select mt76 release 12, mac80211 release 22, hostapd release 12, firewall4 release 2, FlowSense release 6 and the new CODE `bdb21881…` / DATA `c085f36a…` pair as a unit. Verify `w1700k_mlo=v2`, `w1700k-nstr-v2` and `w1700k_ppe=qdma-v5`. The [board guide](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) covers third-radio trials and counter calibration. TX7 remains the default. The earlier package combinations below describe previous exports.
+
+## 2026-12-29 - Earlier r6 Wi-Fi and firewall packages
+
+Build a fresh export of [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md). The older r6 exports lack a matched station-link ABI. The image verifier now requires `w1700k_mlo=v1` in all five wireless modules, `w1700k-nstr-v1` in wpad and both switches in the packaged firewall defaults. Preserve QDMA v4 and the unchanged TX7 and r6 firmware pairs. Offline checks only.
+
+## 2026-12-28 - Current r6 Ethernet revision
+
+Re-export [r6 with QDMA v4](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md). The verifier requires `w1700k_ppe=qdma-v4`. The firmware pair and mt76 release 10 remain unchanged. `tx8_g2_direct` selects wired banks for verification with the live G0/G1 counters. Direct accounting and legacy paired probes are mutually exclusive and off by default. A failed bank remains on the ordinary path if the controller is usable.
+
+## 2026-12-28 - Earlier QDMA v3 revision
+
+The [QDMA v3 build](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) used `w1700k_ppe=qdma-v3`, mt76 release 10 and the existing r6 pair. The previous version misread the drop policy as counter enables. Use the current snapshot tool. G2 defaults to zero probes. A controller that already has a running counter engine or CPU RX policy is skipped. The stock profile stays unchanged.
+
+## 2026-12-28 - Earlier QDMA v2 revision
+
+The [r6 build with QDMA v2](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) required `w1700k_ppe=qdma-v2` in airoha-eth. Keep mt76 release 10 and the same checked NPU pair. Enable QDMA, routed Wi-Fi ingress and paired diagnostic slots separately. Use the current [snapshot script](../tools/tx8_counter_snapshot.sh) for attribution tests.
+
+## 2026-12-28 - Earlier r6 host release 10 with QDMA v1
+
+The [earlier r6 counter revision](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) paired mt76 release 10 and the first Ethernet overlay. It required `w1700k_counters=v1` and `w1700k_ppe=qdma-v1` alongside the earlier radio tags. The NPU pair remains unchanged. Review the per-radio MIB and airtime output before enabling the WMM experiment. The extra MCU requests and the QDMA group allocator are separate load options. Earlier release 8 and 9 entries document the sequence of changes.
+
+## 2026-12-28 - WMM admission and r6 release 9
+
+[The previous r6 radio revision](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) uses mt76 release 9 with `w1700k_wmm=guard-v1` on mt7996e. The r6 NPU payloads remain unchanged. Re-export the matched set for a new build. Both factory ACM settings were zero for all categories on 2.4, 5 and 6 GHz. TXFREE now skips redundant visits on the verified alias layout. Traffic-based best-effort limiting is experimental and opt-in. The following release 8 entry describes the prior revision.
+
+## 2026-12-28 - TX8 r6 dual-HIF candidate
+
+Use [r6](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) for offline tri-band work. The explicit `--revision r6` selector pairs package `20261124_p4-r6` and mt76 release 8 with CODE `3763c6df…` and DATA `eb8201cd…`. Physical bands 0/1/2 map to host groups 0/1/1. Each group has 1,024 host entries. Radio rings 18/21 use 512/1,024 entries. Prove simultaneous per-band parity against stock on physical clients before promotion. The following r5 entry remains the default TX8 replay.
+
+## 2026-12-28 - TX8 r5 mailbox timing and live recovery
+
+Use [r5](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) for the current offline candidate. Run `python3 tests/npu/tx8/replay.py` on committed source. Export with `python3 tools/tx8_candidate.py --destination .build/tx8-r5` to a fresh directory. Package `20261124_p4-r5` pairs CODE `267ec68e…` and DATA `55a73940…` with provider `a1edd678…`. The 87,432,446-instruction peak was the second INODE command. One reset per live ID succeeded across all 1,025 IDs with modeled MCU replies. Confirm timing and device behavior on hardware before promotion. TX7 lock `fcc181b2` is unchanged.
+
 ## 2026-12-28 - TX8 offline activation and hardware NAT
 
 [TX8](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) runs through the 339-exchange model, admission opening, all eight worker acknowledgments, native start, epoch 2 CLOSE and isolated traffic controls. Reproduce with `python3 tests/npu/tx8/replay.py`. Export the isolated development tree with `python3 tools/tx8_candidate.py`. Its pair begins `febf10f1` / `7b42e8d1`, package revision r4. Default TX7 lock `fcc181b2` stays unchanged. Next work covers real mailbox timing, active-session behavior, image qualification, IRQ and DMA lifecycle, and physical clients.

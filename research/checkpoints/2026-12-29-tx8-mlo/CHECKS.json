@@ -1,0 +1,674 @@
+{
+  "physical": false,
+  "production_selected": false,
+  "full_image_verified": false,
+  "tx7": {
+    "unchanged_parent_sha256": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+    "reproduced": {
+      "code": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "data": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf"
+    }
+  },
+  "r6_export_sha256": "1e5344efa76052fff51e8fbbbb509eee4ebdabe3a8f8b80b18dda537c9351d59",
+  "matched_inputs": 133,
+  "package_releases": {
+    "mac80211": 21,
+    "mt76": 11,
+    "hostapd": 11,
+    "firewall4": 2
+  },
+  "component_sha256": {
+    "mt7996e": "79f82485c8fdc089ed70c0e13eb43b9fa5c336f67d35afdc5b1345335c7e8551",
+    "mt76": "f0dbe1390b69a7cf95b763f5249da55b17c3717296f78cfed48a24eb96af6d2b",
+    "mt76-connac-lib": "e3f0f853ab7a69ad323cee8bde42715da06fa88091d8a066f3319e8691b25e07",
+    "mac80211": "c696e4353626b6a0ae2c59b0421cfafcc323f217eb508d92e96f8c49b436ed2e",
+    "cfg80211": "b75e059a2f8d56caea5ac4b1ba7141b7eebb94e01351932d418597affd7eb156",
+    "airoha_ppe": "3ced7b7af860963298a9cb658b5730142806c0b4a2d57a58993320f332032972",
+    "nf_flow_table_path": "6441a1c32af08a985562fc0265439a1e2097e3142007bd2d84897b9f33e31bf7",
+    "hostapd": "1b4d8c9d25a0754b8ae77b2bd46b786426e22adc8763711d9d37fb8851cbb0f3"
+  },
+  "native_hostapd_feature_probe": true,
+  "nl80211": {
+    "attr": 383,
+    "ext_feature": 84,
+    "add_station_encoding_cases": 12,
+    "private_to_matched_build": true
+  },
+  "model_limits": "Injected stations, radio descriptors, netlink and MCU boundaries, modeled MMIO and kernel services. No physical packets or sustained rates.",
+  "suite": {
+    "run": 728,
+    "passed": 724,
+    "skipped": [
+      "test_selected_provider_probe_and_allocation_failures",
+      "test_original_checked_provider_stop_routing",
+      "test_selected_idr_allocation_and_neighbor",
+      "test_selected_arm_callees_reproduce_both_receipts"
+    ]
+  },
+  "hostapd_ucode": {
+    "enumeration": 25,
+    "radio_membership": 24,
+    "ssid": 90,
+    "transaction": 32
+  },
+  "fw4": {
+    "final-fw": {
+      "defaults": {
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "ports": [
+          "lan2",
+          "phy0-ap0",
+          "phy0-ap0.sta*",
+          "phy1-ap0",
+          "phy1-ap0.sta*",
+          "phy2-ap0",
+          "phy2-ap0.sta*",
+          "wan"
+        ],
+        "bridge": [
+          "lan2",
+          "phy0-ap0",
+          "phy1-ap0",
+          "phy2-ap0"
+        ],
+        "hardware": true,
+        "fallback": null
+      },
+      "rejected": {
+        "switches": [
+          true,
+          true,
+          false
+        ],
+        "ports": [
+          "lan2",
+          "phy0-ap0",
+          "phy0-ap0.sta*",
+          "phy1-ap0",
+          "phy1-ap0.sta*",
+          "phy2-ap0",
+          "phy2-ap0.sta*",
+          "wan"
+        ],
+        "bridge": [
+          "lan2",
+          "phy0-ap0",
+          "phy1-ap0",
+          "phy2-ap0"
+        ],
+        "hardware": false,
+        "fallback": "Hardware flow offloading unavailable, falling back to software offloading"
+      },
+      "switches": "flow_offloading, flow_offloading_hw, modeled nft acceptance"
+    },
+    "final-fw-ml": {
+      "defaults": {
+        "switches": [
+          true,
+          true,
+          true
+        ],
+        "ports": [
+          "ap-mld0",
+          "ap-mld0.sta*",
+          "lan2",
+          "wan"
+        ],
+        "bridge": [
+          "ap-mld0",
+          "lan2"
+        ],
+        "hardware": true,
+        "fallback": null
+      },
+      "rejected": {
+        "switches": [
+          true,
+          true,
+          false
+        ],
+        "ports": [
+          "ap-mld0",
+          "ap-mld0.sta*",
+          "lan2",
+          "wan"
+        ],
+        "bridge": [
+          "ap-mld0",
+          "lan2"
+        ],
+        "hardware": false,
+        "fallback": "Hardware flow offloading unavailable, falling back to software offloading"
+      },
+      "switches": "flow_offloading, flow_offloading_hw, modeled nft acceptance"
+    }
+  },
+  "arm64_queues": {
+    "arm64_scheduler_cases": 576,
+    "link_ids": [
+      7,
+      2,
+      12
+    ],
+    "primary": 288,
+    "secondary": 288,
+    "ps": 144
+  },
+  "arm64_commands": {
+    "arm64_records_matched": 32,
+    "invalid_masks_suppressed": 5
+  },
+  "arm64_forwarding": {
+    "default": {
+      "bands": {
+        "0": {
+          "frequency": 2412,
+          "tx_group": 0,
+          "tx_ring": 18,
+          "wcid": 100,
+          "bss": 12
+        },
+        "1": {
+          "frequency": 5180,
+          "tx_group": 1,
+          "tx_ring": 21,
+          "wcid": 101,
+          "bss": 13
+        },
+        "2": {
+          "frequency": 6135,
+          "tx_group": 1,
+          "tx_ring": 21,
+          "wcid": 102,
+          "bss": 14
+        }
+      },
+      "protocols": [
+        "TCP",
+        "UDP"
+      ],
+      "wired_accounting": false,
+      "positive_bindings": 96,
+      "readbacks": 96,
+      "removals": 96,
+      "originated_from_radio": 48,
+      "ignored_non_bind_reason": 48,
+      "invalid_rx_band_drops": 6,
+      "radio_lookups": 48,
+      "ordering": "All entries retained concurrently, read back, and removed in reverse order."
+    },
+    "wired_accounting_enabled": {
+      "bands": {
+        "0": {
+          "frequency": 2412,
+          "tx_group": 0,
+          "tx_ring": 18,
+          "wcid": 100,
+          "bss": 12
+        },
+        "1": {
+          "frequency": 5180,
+          "tx_group": 1,
+          "tx_ring": 21,
+          "wcid": 101,
+          "bss": 13
+        },
+        "2": {
+          "frequency": 6135,
+          "tx_group": 1,
+          "tx_ring": 21,
+          "wcid": 102,
+          "bss": 14
+        }
+      },
+      "protocols": [
+        "TCP",
+        "UDP"
+      ],
+      "wired_accounting": true,
+      "positive_bindings": 96,
+      "readbacks": 96,
+      "removals": 96,
+      "originated_from_radio": 48,
+      "ignored_non_bind_reason": 48,
+      "invalid_rx_band_drops": 6,
+      "radio_lookups": 48,
+      "ordering": "All entries retained concurrently, read back, and removed in reverse order."
+    },
+    "negative": {
+      "legacy_bypass": [
+        true,
+        false,
+        true
+      ],
+      "provider_missing": [
+        false,
+        false,
+        false
+      ],
+      "ppe_missing": [
+        false,
+        false,
+        false
+      ],
+      "quiesced": [
+        false,
+        false,
+        false
+      ],
+      "shared_ring_detached": [
+        true,
+        false,
+        false
+      ],
+      "5ghz_sta_disconnected": [
+        true,
+        false,
+        true
+      ],
+      "6ghz_stale_wcid": [
+        true,
+        true,
+        false
+      ]
+    },
+    "mlo": {
+      "multi_active_mld_address": "declined",
+      "explicit_station_link_addresses": [
+        "declined",
+        [
+          1,
+          0,
+          101,
+          13,
+          0
+        ],
+        [
+          1,
+          0,
+          102,
+          14,
+          0
+        ]
+      ],
+      "only_5g_active_mld_address": [
+        1,
+        0,
+        101,
+        13,
+        0
+      ],
+      "inactive_6g_declined": true,
+      "mac80211_station_resolution": "injected, not proven"
+    }
+  },
+  "r5": {
+    "revision": "r5",
+    "ready": 8,
+    "start": 1,
+    "physical": false,
+    "host_kernel_booted": false,
+    "full_radio": false,
+    "physical_drain": false,
+    "live_reset_sessions": 1025,
+    "isolated_rx": {
+      "selection": 32,
+      "congested": 16,
+      "copies": 8
+    },
+    "pair": {
+      "code": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8",
+      "data": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+    },
+    "limits": "Modeled MMIO, serialized RV32 harts, host C and AArch64 control clients, modeled hardware setup inputs. No measured throughput.",
+    "source_commit": "0291f0aefc943fad6b420e72ed9c36221135743a",
+    "traffic": {
+      "pair": {
+        "code": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8",
+        "data": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+      },
+      "revision": "r5",
+      "host_depth": [
+        1024,
+        512
+      ],
+      "radio_depth": [
+        512,
+        1024
+      ],
+      "lanes": 2,
+      "lengths": [
+        64,
+        1500,
+        4095,
+        4096,
+        6143,
+        8191
+      ],
+      "accepted": 12,
+      "backpressured": 12,
+      "txfree": {
+        "ready": {
+          "packet_returns": 1,
+          "private_retry_polls": 0,
+          "host_retry_polls": 0
+        },
+        "empty": {
+          "consumed": false
+        },
+        "no-replacement": {
+          "consumed": false
+        },
+        "host-busy": {
+          "packet_returns": 1,
+          "private_retry_polls": 0,
+          "host_retry_polls": 3
+        },
+        "private-busy": {
+          "packet_returns": 1,
+          "private_retry_polls": 3,
+          "host_retry_polls": 0
+        },
+        "both-busy": {
+          "packet_returns": 1,
+          "private_retry_polls": 3,
+          "host_retry_polls": 3
+        },
+        "stay-busy": {
+          "consumed": true,
+          "host_must_retain": true
+        }
+      },
+      "physical": false,
+      "limits": "Separate injected descriptors and TXFREE notifications with modeled GDMA."
+    }
+  },
+  "r6": {
+    "revision": "r6",
+    "ready": 8,
+    "start": 1,
+    "physical": false,
+    "host_kernel_booted": false,
+    "full_radio": false,
+    "physical_drain": false,
+    "live_reset_sessions": 1025,
+    "isolated_rx": {
+      "selection": 32,
+      "congested": 16,
+      "copies": 8
+    },
+    "pair": {
+      "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+      "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+    },
+    "limits": "Modeled MMIO, serialized RV32 harts, host C and AArch64 control clients, modeled hardware setup inputs. No measured throughput.",
+    "source_commit": "f058a193707d5e4b9b40fcde62c746ee358e486b",
+    "traffic": {
+      "pair": {
+        "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+        "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+      },
+      "revision": "r6",
+      "host_depth": [
+        1024,
+        1024
+      ],
+      "radio_depth": [
+        512,
+        1024
+      ],
+      "lanes": 2,
+      "lengths": [
+        64,
+        1500,
+        4095,
+        4096,
+        6143,
+        8191
+      ],
+      "accepted": 12,
+      "backpressured": 12,
+      "txfree": {
+        "ready": {
+          "packet_returns": 1,
+          "private_retry_polls": 0,
+          "host_retry_polls": 0
+        },
+        "empty": {
+          "consumed": false
+        },
+        "no-replacement": {
+          "consumed": false
+        },
+        "host-busy": {
+          "packet_returns": 1,
+          "private_retry_polls": 0,
+          "host_retry_polls": 3
+        },
+        "private-busy": {
+          "packet_returns": 1,
+          "private_retry_polls": 3,
+          "host_retry_polls": 0
+        },
+        "both-busy": {
+          "packet_returns": 1,
+          "private_retry_polls": 3,
+          "host_retry_polls": 3
+        },
+        "stay-busy": {
+          "consumed": true,
+          "host_must_retain": true
+        }
+      },
+      "physical": false,
+      "limits": "Separate injected descriptors and TXFREE notifications with modeled GDMA."
+    },
+    "multi_link": {
+      "stock_eht_mld_records": [
+        "0707071b18",
+        "0506071b18",
+        "0703051b18",
+        "0502051b18",
+        "0307061b18",
+        "0106061b18",
+        "0303041b18",
+        "0102041b18"
+      ],
+      "link_ids": [
+        7,
+        2,
+        12
+      ],
+      "tid_and_power_cases": 8192,
+      "emlsr_bitmaps": 65536,
+      "failed_ack_rollback": true,
+      "emlmr_advertised": false,
+      "radio_hardware": false
+    },
+    "negative_lookups": 205,
+    "paths": {
+      "ap-1": {
+        "0": [
+          0,
+          100,
+          12
+        ]
+      },
+      "ap-2": {
+        "1": [
+          1,
+          101,
+          13
+        ]
+      },
+      "ap-3": {
+        "0": [
+          0,
+          100,
+          12
+        ],
+        "1": [
+          1,
+          101,
+          13
+        ]
+      },
+      "ap-4": {
+        "2": [
+          1,
+          102,
+          14
+        ]
+      },
+      "ap-5": {
+        "0": [
+          0,
+          100,
+          12
+        ],
+        "2": [
+          1,
+          102,
+          14
+        ]
+      },
+      "ap-6": {
+        "1": [
+          1,
+          101,
+          13
+        ],
+        "2": [
+          1,
+          102,
+          14
+        ]
+      },
+      "mlo-6": {
+        "1": [
+          1,
+          101,
+          13
+        ],
+        "2": [
+          1,
+          102,
+          14
+        ]
+      },
+      "ap-7": {
+        "0": [
+          0,
+          100,
+          12
+        ],
+        "1": [
+          1,
+          101,
+          13
+        ],
+        "2": [
+          1,
+          102,
+          14
+        ]
+      },
+      "mlo-7": {
+        "0": null,
+        "1": [
+          1,
+          101,
+          13
+        ],
+        "2": [
+          1,
+          102,
+          14
+        ]
+      }
+    },
+    "rv32": {
+      "cases": {
+        "ap-1": {
+          "0": 12
+        },
+        "ap-2": {
+          "1": 12
+        },
+        "ap-3": {
+          "0": 12,
+          "1": 12
+        },
+        "ap-4": {
+          "2": 12
+        },
+        "ap-5": {
+          "0": 12,
+          "2": 12
+        },
+        "ap-6": {
+          "1": 12,
+          "2": 12
+        },
+        "mlo-6": {
+          "1": 12,
+          "2": 12
+        },
+        "ap-7": {
+          "0": 12,
+          "1": 12,
+          "2": 12
+        },
+        "mlo-7": {
+          "1": 12,
+          "2": 12
+        }
+      },
+      "pair": {
+        "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+        "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+      },
+      "offered_to_workers": 6326,
+      "handed_to_radio": {
+        "0": 3115,
+        "1": 1606,
+        "2": 1605
+      },
+      "high_water": [
+        1019,
+        1019
+      ],
+      "burst_refusals": 10,
+      "owned_slot_refusals": 3,
+      "batch_sizes": {
+        "1": 4192,
+        "2": 48,
+        "128": 14,
+        "123": 2
+      },
+      "radio_handoffs": [
+        3115,
+        3211
+      ],
+      "gdma_copies": 12652,
+      "max_service_gap_ticks": {
+        "1": {
+          "0": 1,
+          "1": 2,
+          "2": 8
+        },
+        "2": {
+          "0": 1,
+          "2": 2,
+          "1": 8
+        }
+      },
+      "physical": false,
+      "limits": "Compiled host publication and cleanup, injected TXP, serialized RV32 harts, modeled GDMA, offered load and radio credits. No RF or silicon timings."
+    }
+  }
+}

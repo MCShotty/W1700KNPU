@@ -1,0 +1,140 @@
+{
+  "tested_commit": "40ad401de247eb52998d3ca00c1cdb46d2376bd6",
+  "physical": false,
+  "production_selected": false,
+  "complete_fit": false,
+  "throughput_measured": false,
+  "r5": {
+    "pair": {
+      "code": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8",
+      "data": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+    },
+    "image_groups": 25,
+    "two_builds": true,
+    "activation_sha256": "8c0bd92cd9dc568c54171eecffc236193d0d82bb49a8b97b46309f08c8abeb8a",
+    "traffic_sha256": "2d68e3b745fb8ece1c86edee23caa1445456a1969fa316202b66060ff696e7ea",
+    "loader_cases": 60,
+    "rejected_mutants": 8,
+    "ppe_refusals_each_stage": 14,
+    "workers": 8,
+    "initial_exchanges": 339,
+    "rro_resets": 1025,
+    "journal_checks": 3075,
+    "refused_early": 38,
+    "mailbox_calls": 3415,
+    "peak_rv32_instructions": 87432446,
+    "rx": {
+      "selection": 32,
+      "congested": 16,
+      "copies": 8
+    },
+    "tx_accepted": 12,
+    "tx_busy": 12,
+    "txfree_schedules": 7
+  },
+  "r6": {
+    "pair": {
+      "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+      "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+    },
+    "image_groups": 25,
+    "two_builds": true,
+    "activation_sha256": "116c52ce24da631ab81eff9e4b72ba035422eee73a64b5bf55899a029a6fcd02",
+    "traffic_sha256": "a86eceea0ff907fbcae7af26965f742ea55de574991d922a159c5df5bced00b5",
+    "loader_cases": 60,
+    "rejected_mutants": 8,
+    "ppe_refusals_each_stage": 14,
+    "workers": 8,
+    "initial_exchanges": 339,
+    "rro_resets": 1025,
+    "journal_checks": 3075,
+    "refused_early": 38,
+    "mailbox_calls": 3415,
+    "peak_rv32_instructions": 87432446,
+    "rx": {
+      "selection": 32,
+      "congested": 16,
+      "copies": 8
+    },
+    "tx_accepted": 12,
+    "tx_busy": 12,
+    "txfree_schedules": 7
+  },
+  "triband": {
+    "report_sha256": "c16539c08b484ff8f7c6ef4570670b47aed2c28ba9212414a48eb04625a97840",
+    "matches_previous_workload": true,
+    "routed": {
+      "0": 3127,
+      "1": 1606,
+      "2": 1605
+    },
+    "rejected": 207,
+    "lookup_tests": 51,
+    "mode": "Original NPU pair with modeled GDMA and radio credits. WMM controls run in a separate driver harness."
+  },
+  "tx7_rebuild_matched": true,
+  "tx7_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "mt76_release": 10,
+  "export_sha256": "e5d7cbe7be376d0ebd89d6cdf5e7b156b174d419b4599f2460cd8e21697ce239",
+  "verified_overlay": 126,
+  "verified_radio_files": 15,
+  "counter_patch": "5dde726b2a964f78fd717fefe8a0ff78ab29d870b1843e9e1a26c33442371a4d",
+  "ppe_patch": "c001e953b8a0298aa4a49106563c29fea8ca98653053e71ce06dd2ebe045062b",
+  "driver_marker": "w1700k_ppe=qdma-v3",
+  "arm64": {
+    "kernel": "6.18.64",
+    "llvm": "21.1.8",
+    "backports": "7.2",
+    "checked_objects": {
+      "mt76": "3e85e8af47898e923af869d5603194e5a99954aba3c0ee5a0a1f5092c7e1b256",
+      "mt76-connac-lib": "5311cb2bc6268a7910f5c584c57b28d9feffaa3b515548074ea40da3c27bd777",
+      "mt7996e": "364f4f95c515a97bdd2a027b7920f092da569fca7a853066a0dcf8555513764b",
+      "airoha_npu": "9c2f85c2cbf2d1a01b945c809adeb8602afc99dbc36686195e2bafead78fc938",
+      "airoha_eth": "a922122f42e45b568361b6d4a65ca1ad7f1b950c0a96dc78100cad43832dd666",
+      "airoha_ppe": "f99b2006a2729d1f742ec1934ea82fe15790144ab23a52847ed2b5e503a591c2",
+      "airoha_ppe_debugfs": "d41d4924035cd285f8fc24f0d37f3b803a2cefcc14a9ffea906878c5297c3154",
+      "airoha-eth": "f067911007a1dc7eb413a58230ac67b3de21d4494f818825a912d4c561239e05"
+    },
+    "packaged_modules": false,
+    "config_sha256": "1b411a0955ab5cea4607980a16c86126da64b8b46683fdbb4c946b190cc4274b",
+    "reapplied_kernel_patchset": true,
+    "net_airoha_flow_stats": false
+  },
+  "counter_report": "c1e8786ecbee446adf673e363460c9b2ee670b30f0a09a5245fdd04e26ef8fef",
+  "hostapd_matches_prior": "3382e1a65d27836dd5f54fe4665a84c96baeade58c61e14a06931007abbdf1ed",
+  "discovery": {
+    "commit": "40ad401de247eb52998d3ca00c1cdb46d2376bd6",
+    "tests": 723,
+    "passed": 719,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [
+      "test_selected_provider_probe_and_allocation_failures (test_npu_hw_start.EndpointTests.test_selected_provider_probe_and_allocation_failures)",
+      "test_original_checked_provider_stop_routing (test_npu_pcie_tail_evidence.TailEvidenceTests.test_original_checked_provider_stop_routing)",
+      "test_selected_idr_allocation_and_neighbor (test_npu_pcie_tail_evidence.TailEvidenceTests.test_selected_idr_allocation_and_neighbor)",
+      "test_selected_arm_callees_reproduce_both_receipts (test_tx6p3_rro_credits.CheckedRroCredits.test_selected_arm_callees_reproduce_both_receipts)"
+    ]
+  },
+  "tx7_rebuild_commit": "40ad401de247eb52998d3ca00c1cdb46d2376bd6",
+  "original_mixed_check": [
+    "ppe lan=1 wan=1 active=181 retired=0 full=2 errors=0 invalid=0",
+    "ppe lan_slots=91 wan_slots=91 lan_capacity=91 wan_capacity=91 wifi=1 wifi_in=180 paired=1 probe_limit=1 probe_full=1 ambiguous=0 migrated=0",
+    "ppe g2_limit=0 g2_first=0 g2_lan=0 g2_wan=0 g2_lan_capacity=0 g2_wan_capacity=0 g2_ambiguous=0 policy_changes=0"
+  ],
+  "g2_mixed_check": {
+    "snapshot": [
+      "ppe lan=1 wan=1 active=1 retired=0 full=0 errors=0 invalid=0",
+      "ppe lan_slots=1 wan_slots=0 lan_capacity=91 wan_capacity=91 wifi=0 wifi_in=0 paired=0 probe_limit=0 probe_full=0 ambiguous=0 migrated=0",
+      "ppe g2_limit=4 g2_first=1 g2_lan=4 g2_wan=0 g2_lan_capacity=4 g2_wan_capacity=0 g2_ambiguous=1 policy_changes=0",
+      "ppe_slot=00001 path=wired bank=lan family=2 id=65 observed=low packets=1 bytes=100 source=qdma-g2-probe",
+      "ppe_slot=00002 path=wired bank=lan family=2 id=66 observed=high packets=2 bytes=200 source=qdma-g2-probe",
+      "ppe_slot=00003 path=wired bank=lan family=2 id=67 observed=ambiguous source=unavailable",
+      "ppe_slot=00004 path=wired bank=lan family=2 id=68 observed=pending source=unavailable",
+      "ppe_slot=00005 path=wired bank=lan family=0 id=1 packets=4 bytes=400 source=qdma",
+      "ppe_bound=5 qdma_measured=1 unavailable=2 g2_probes=2"
+    ],
+    "tc_packets": 4,
+    "tc_bytes": 400,
+    "registers_modeled": true
+  }
+}

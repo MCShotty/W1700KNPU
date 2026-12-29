@@ -1,5 +1,8 @@
 /* Original API21 stores under retained software ownership, not physical drains. */
 #include "cold-setup.h"
+#ifdef W1700K_TX8
+#include "tx8-guard.h"
+#endif
 
 extern struct npu_bootstrap npu_emulation_bootstrap_state;
 extern struct npu_admission npu_emulation_admission_state;
@@ -209,12 +212,29 @@ static int read_metadata(void)
     return 1;
 }
 
+/* The entire descriptor tree is validated at command entry, lock
+ * acquisition, completion and unlock. Within this lock the plan and
+ * published records are still checked by the exact reserve/publish pair. */
+static int record_owned(void)
+{
+#ifdef W1700K_TX8
+    return lock_owned && tx8_exclusive() && phase < NPU_COLD_TXBUF_STEPS &&
+           SETUP->txbuf_steps == phase && SETUP->command.api == 21 &&
+           SETUP->command.value == plan.host[phase] &&
+           SETUP->command.header == (0x10u | npu_cold_txbuf_selector(phase)) &&
+           word(0x3e9030fcu) == plan.arena &&
+           word(0x3e902ab8u) == plan.boot.region[NPU_BOOT_TXPKT].base;
+#else
+    return owned();
+#endif
+}
+
 uint32_t npu_emulation_txbuf_reserve(uint32_t address, uint32_t data, uint32_t width)
 {
     struct npu_cold_txbuf_store store;
     uint32_t band = phase / 3, i;
 
-    if (!owned() || OWNER->next != phase || OWNER->committed < OWNER->from ||
+    if (!record_owned() || OWNER->next != phase || OWNER->committed < OWNER->from ||
         npu_cold_txbuf_recipe(&plan, phase, OWNER->committed - OWNER->from, &store) ||
         address != store.address || width != store.bytes || data != store.value)
         return fail();
@@ -225,7 +245,7 @@ uint32_t npu_emulation_txbuf_reserve(uint32_t address, uint32_t data, uint32_t w
         if (i == 2 || !neighbor_live(band, i, 0))
             return fail();
     }
-    if (npu_cold_txbuf_reserve(OWNER, &plan, 1, address, width, data, value(address, width)) || !owned())
+    if (npu_cold_txbuf_reserve(OWNER, &plan, 1, address, width, data, value(address, width)) || !record_owned())
         return fail();
     return 1;
 }
@@ -235,7 +255,7 @@ uint32_t npu_emulation_txbuf_publish(uint32_t address, uint32_t width)
     struct npu_cold_txbuf_store store;
     uint32_t band = phase / 3, i;
 
-    if (!owned() || OWNER->next != phase || OWNER->published < OWNER->from ||
+    if (!record_owned() || OWNER->next != phase || OWNER->published < OWNER->from ||
         npu_cold_txbuf_recipe(&plan, phase, OWNER->published - OWNER->from, &store) ||
         address != store.address || width != store.bytes ||
         npu_cold_txbuf_publish(OWNER, &plan, 1, address, width, value(address, width)))
@@ -247,7 +267,7 @@ uint32_t npu_emulation_txbuf_publish(uint32_t address, uint32_t width)
         if (i == 2 || !neighbor_live(band, i, 1))
             return fail();
     }
-    return owned() ? 1 : fail();
+    return record_owned() ? 1 : fail();
 }
 
 uint32_t npu_emulation_txbuf_callback(struct npu_bootstrap_packet *packet)

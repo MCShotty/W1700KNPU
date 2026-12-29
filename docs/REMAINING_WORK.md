@@ -1,8 +1,51 @@
 # Remaining W1700K Work
 
-## December 28, 2026 · TX8 development status
+## December 29, 2026 · Prove third-radio use and Wi-Fi handoff attribution
 
-The [TX8 replay](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) now reaches the first native run state and accepts the board's hardware NAT setup and shutdown commands. The TX7 default remains intact. Before promotion, qualify the 500 ms mailbox deadline, live reorder-session changes, complete image and hardware gates below. W35's restored digest reconciles its four evidence files. The 908–910 Wi-Fi patches are staged separately. The following December 7 reconstruction plan is historical where superseded by later checkpoints.
+Follow the [board checks](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) on the matched [r6 candidate](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md). Verify the CDM4 MSG1 identifier against controlled wired and Wi-Fi ingress, including bridging, overflow, queue pressure and binding reuse. Compare observer modes 0 and 1 for forwarding cost before considering TC mode 2. Keep direct third-WCID transmission blocked. Use separate baseline and opt-in STR boots. Require clean trial status and synchronized over-the-air evidence for the same client before claiming three simultaneous transmit links.
+
+## December 29, 2026 · Earlier hardware offload and MLO checks
+
+Retain the [previous MLO checks](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) with the current package set above. Verify a clean configuration and a preserved upgrade separately. Confirm the nft hardware flag, real PPE hits and sustained per-client progress under simultaneous load. Check peer pair restrictions and eMLSR transitions with radio captures and test sleep, wake, link removal and rejoin. A third transmit WCID can stall the radio. Keep ambiguous MLD flows on the host. Negotiated TID maps, aligned multi-link TWT and eMLMR still need firmware support and on-air validation.
+
+## December 28, 2026 · Direct G2 acceptance
+
+[Validate QDMA v4 on the W1700K](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation). Keep G2 off in the baseline. Test LAN and WAN independently. Compare the five reference tags and live counts around 63/64 to external captures. Verify rebinds, drops, meter isolation, CPU overhead and throughput. The offline ARM64 test covers 434 simultaneous directional assignments under modeled MMIO. No physical attribution or performance result is available.
+
+## December 28, 2026 · Paired G2 diagnostics
+
+For the separate paired mode, use the [QDMA v3 checks](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) with a fresh r6 export. Start with both experimental probe budgets at zero. Verify G0/G1 movement and dropped-packet exclusion first. For G2, isolate one wired flow and determine whether the low or high ID alone follows the measured packets on each bank. Check meter isolation, reuse, contention and unrelated traffic. Paired probes never feed TC or WMM.
+
+## December 28, 2026 · Wi-Fi PPE accounting
+
+Retain the [Wi-Fi test cases from QDMA v2](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md). Independently verify Wi-Fi ingress on each wired output and the two accounting families using controlled traffic. Start direct downlink experiments with a single paired probe. A silent or ambiguous pair supplies no packet count. Check group reuse and compare throughput with accounting disabled. The 91 slots per bank limit measurement coverage only.
+
+## December 28, 2026 · TX8 r6 counter validation
+
+Retain the [radio counter checks](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) for r6 exports. Verify airtime units, interval resets, link attribution, class ordering and MCU reporting on the NPU path. Correlate each QDMA bank with controlled wired traffic, including binding reuse. Compare guard off, host-only and combined inputs under mixed traffic. Keep optional counters and the guard off in the baseline. Hardware throughput and a verified full FIT are outstanding.
+
+## December 28, 2026 · TX8 r6 admission and queue checks
+
+[The focused Ghidra and ARM64 checks](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) resolved both earlier profile analysis sites and verified equivalent WMM access-category bytes on all three bands. Compare the default-off `tx8_wmm_guard` on and off under mixed traffic on real clients. Measure the traffic missing from host-only TXFREE samples, verify negotiated limits through channel changes and confirm queue reclamation progresses during a sustained burst. Keep the existing rollback and hardware gates.
+
+## December 28, 2026 · TX8 r6 tri-band follow-up
+
+[The r6 experiment](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) supersedes the old group assignment assumption. The recovered secondary mask is 6, which selects bands 1 and 2. Physical PPE installation, runtime queue behavior and simultaneous-client parity remain open.
+
+1. Build the full matched r6 image and verify the radio module tags, provider, firmware, board and rollback path.
+2. On separately authorized hardware, compare factory, r5 and both r6 shared-PPE settings under the [per-band test protocol](../research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md). Correlate WCID, BSS, live queue indices, PPE hits, TXFREE, interrupts and device MCU results. Check each band under simultaneous load.
+3. Characterize MLO lookups at the mac80211 boundary. Log whether a link address reaches the driver. Keep ambiguous multi-link addresses on the host until the chosen link and stale-flow invalidation can be demonstrated. Continue the r5 lifecycle checks below.
+
+## December 28, 2026 · TX8 r5 development status
+
+The [TX8 r5 replay](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) covers first start, per-command RV32 instruction counts, the 500 ms host timeout model and one live RRO reset per retained session ID. TX7 stays selected. Before promotion, complete the following work.
+
+1. Build and verify the complete r5 FIT, modules, firmware pair and rollback path. Keep the r5 Linux patch and firmware together.
+2. On an authorized W1700K test, time cold setup through the final INODE reply. Check Linux poll warnings at 400 ms, correlate sequence and operation with firmware progress, and measure the margin to 500 ms under load.
+3. Exercise real DELBA and MCU completions under traffic, including delayed and failed replies. Check unrelated sessions and queue progress. Keep BA ID reuse and warm restart disabled pending physical retirement evidence.
+4. Verify radio startup, host IRQ delivery, DMA progress, PPE installation, teardown and bidirectional performance with real clients.
+
+W35's restored digest reconciles its four evidence files. The 908–910 Wi-Fi patches are staged separately. The following December 7 reconstruction plan is historical where superseded by later checkpoints.
 
 **Reconciled:** 2026-12-07  
 **Shipping Lock:** `r38728-merged-3e2654d3e6-tx7` (`fcc181b2`, Linux `6.18.64`, `mt76` `r7`, checked TX7 pair `3b28d3f2…`/`0d34c8c8…`)  

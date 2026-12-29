@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -19,8 +20,10 @@ class CandidateTests(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         root = Path(tmp.name)
-        for name in ('tx8.json', 'source-lock.json', 'overlay/openwrt/version',
-                     'patches/openwrt.patch', 'build.config'):
+        for name in ('tx8.json', 'tx8-r6.json', *('tx8/' + name for name, _ in tx8_candidate.R6_PATCHES),
+                     'source-lock.json', 'overlay/openwrt/version',
+                     'patches/openwrt.patch', 'build.config', 'tx8/' + tx8_candidate.PROVIDER,
+                     'tx8/' + tx8_candidate.RELEASES, 'tx8/' + tx8_candidate.FLOWSENSE):
             target = root / 'firmware' / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / 'firmware' / name, target)
@@ -37,7 +40,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(lock['checked_npu_pair'], spec['checked_npu_pair'])
         self.assertNotEqual(lock['checked_npu_pair'], json.loads(parent)['checked_npu_pair'])
         self.assertEqual(lock['checked_npu_first_start'], 'tx8')
-        self.assertIn('$(PKG_RELEASE)-r4', (root / 'firmware/patches/openwrt.patch').read_text())
+        self.assertIn('$(PKG_RELEASE)-r5', (root / 'firmware/patches/openwrt.patch').read_text())
         self.assertIn(f'CONFIG_VERSION_CODE="{spec["version"]}"',
                       (root / 'firmware/build.config').read_text())
         recipe = root / 'package/kernel/mt76/Makefile'
@@ -47,6 +50,137 @@ class CandidateTests(unittest.TestCase):
         files['package/kernel/mt76/Makefile']['sha256'] = verify_merged_image.sha(recipe)
         self.assertEqual(verify_merged_image.image_versions(root, root, lock)[1], spec['version'])
         with self.assertRaisesRegex(ValueError, 'parent'):
+            tx8_candidate.select(root)
+
+    def test_r6_is_separate_and_cannot_select_r5(self):
+        root = self.copy_inputs()
+        r5 = tx8_candidate.candidate(root)
+        r6 = tx8_candidate.candidate(root, 'r6')
+        self.assertNotEqual(r5['checked_npu_pair'], r6['checked_npu_pair'])
+        tx8_candidate.select(root, 'r6')
+        lock = json.loads((root / 'firmware/source-lock.json').read_bytes())
+        self.assertEqual(tx8_candidate.selected_revision(lock), 'r6')
+        self.assertEqual(lock['checked_npu_pair'], r6['checked_npu_pair'])
+        self.assertFalse(lock['production_selected'] or lock['physical'])
+        files = {r['path']: r['sha256'] for r in lock['openwrt']['changed_files']}
+        for name, key in tx8_candidate.R6_PATCHES:
+            relative = tx8_candidate.overlay_path(name)
+            self.assertEqual(files[relative], r6[key])
+            data = (root / 'firmware/overlay/openwrt' / relative).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(), r6[key])
+        self.assertEqual(files[tx8_candidate.MT76], r6['mt76_recipe_sha256'])
+        self.assertEqual(files[tx8_candidate.RECIPE], r6['recipe_sha256'])
+        patch = (root / 'firmware/patches/openwrt.patch').read_text()
+        self.assertIn('$(PKG_RELEASE)-r6', patch)
+        self.assertIn('+PKG_RELEASE:=12\n', patch)
+        del lock['tx8_revision']
+        with self.assertRaisesRegex(ValueError, 'revision'):
+            tx8_candidate.selected_revision(lock)
+        with self.assertRaisesRegex(ValueError, 'Unknown'):
+            tx8_candidate.read_spec(root, 'r99')
+
+    def test_r6_package_versions_and_wireless_modules(self):
+        root = self.copy_inputs()
+        (root / 'firmware/tx8' / tx8_candidate.RELEASES).write_text('wrong')
+        with self.assertRaisesRegex(ValueError, 'package release'):
+            tx8_candidate.select(root, 'r6')
+        root = self.copy_inputs()
+        (root / 'firmware/tx8' / tx8_candidate.FLOWSENSE).write_text('wrong')
+        with self.assertRaisesRegex(ValueError, 'FlowSense'):
+            tx8_candidate.select(root, 'r6')
+        for name in ('mac80211.ko', 'cfg80211.ko'):
+            for tag in ([], ['w1700k_mlo=v1'], ['w1700k_mlo=v2'] * 2):
+                with self.assertRaisesRegex(ValueError, 'radio revision'):
+                    verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
+            verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v2'], 'abc-tx8-r6')
+
+    @unittest.skipUnless(shutil.which('clang'), 'requires clang for an ARM64 ELF fixture')
+    def test_verifier_reads_mlo_tag_from_modinfo(self):
+        root = self.copy_inputs()
+        # Exercise the on-disk metadata filter before the revision check.
+        src = b'''__attribute__((section(".modinfo"), used))
+const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
+                        "w1700k_mlo=v2\\0w1700k_tx8=r6\\0"
+                        "w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
+        fixture = root / 'mt7996e.ko'
+        subprocess.run(['clang', '--target=aarch64-linux-gnu', '-x', 'c', '-c', '-', '-o', fixture],
+                       input=src, check=True)
+        with mock.patch.object(verify_merged_image, 'ROOT', root):
+            mod, _, _ = verify_merged_image.module(fixture, '6.18.64')
+        self.assertIn('w1700k_mlo=v2', mod['info'])
+        verify_merged_image.verify_radio_revision(fixture.name, mod['info'], 'test-tx8-r6')
+
+    def test_r6_firewall_defaults_and_wpad_binding(self):
+        root = self.copy_inputs()
+        (root / 'etc/config').mkdir(parents=True)
+        (root / 'usr/sbin').mkdir(parents=True)
+        wpad = root / 'usr/sbin/wpad'
+        wpad.write_bytes(b'w1700k-nstr-v2')
+        config = root / 'etc/config/firewall'
+        base = ('config defaults\n\toption syn_flood\t1\n\toption input\t\tREJECT\n'
+                '\toption output\t\tACCEPT\n\toption forward\t\tREJECT\n')
+        config.write_text(base)
+        patch = root / 'firmware/tx8' / tx8_candidate.FIREWALL
+        subprocess.run(['patch', '-s', '-p2', '--fuzz=0', '-i', patch], cwd=root, check=True)
+        valid = config.read_text()
+        verify_merged_image.verify_r6_defaults(root)
+        for bad in (base, valid.replace('offloading_hw\t1', 'offloading_hw\t0'),
+                    valid.replace('offloading\t1', 'offloading\t0'),
+                    valid + ' option flow_offloading 0\n', valid.replace('defaults', 'zone')):
+            config.write_text(bad)
+            with self.assertRaisesRegex(ValueError, 'offload'):
+                verify_merged_image.verify_r6_defaults(root)
+        config.write_text(valid)
+        wpad.write_bytes(b'previous wpad')
+        with self.assertRaisesRegex(ValueError, 'wpad'):
+            verify_merged_image.verify_r6_defaults(root)
+
+    def test_g2_allocation_qualification_and_legacy_controls(self):
+        tool = ROOT / 'tests/npu/tx8/triband/counter_driver.py'
+        result = json.loads(subprocess.check_output([sys.executable, tool]))
+        checks = result['g2_direct']
+        self.assertEqual(checks['usable_per_bank'], 126)
+        self.assertEqual(checks['release_and_reuse'], 252)
+        self.assertEqual(checks['simultaneous'], 182 + 252)
+        self.assertEqual(checks['reference_tags'], [1, 66, 63, 64, 126])
+        for flag in ('alias_faults_rejected', 'stale_owner_rejected',
+                     'stop_requires_requalification'):
+            self.assertTrue(checks[flag])
+        self.assertTrue(result['g2']['tc_excluded'])
+        self.assertTrue(result['probe_excluded_from_tc'])
+
+    def test_mixed_modules_and_changed_radio_patch_are_rejected(self):
+        for name, _ in tx8_candidate.R6_PATCHES:
+            root = self.copy_inputs()
+            (root / 'firmware/tx8' / name).write_text('stale')
+            with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
+                tx8_candidate.select(root, 'r6')
+        current = ['w1700k_ppe=qdma-v5']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4)]
+        verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
+        for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
+            with self.assertRaisesRegex(ValueError, 'PPE revision'):
+                verify_merged_image.verify_radio_revision('airoha-eth.ko', tag, 'abc-tx8-r6')
+        for name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
+            tag = ['w1700k_tx8=r6', 'w1700k_mlo=v2']
+            if name == 'mt7996e.ko':
+                with self.assertRaisesRegex(ValueError, 'radio revision'):
+                    verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
+                tag.append('w1700k_wmm=guard-v1')
+                with self.assertRaisesRegex(ValueError, 'radio revision'):
+                    verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
+                tag.append('w1700k_counters=v1')
+            verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
+            verify_merged_image.verify_radio_revision(name, [], 'abc-tx8-r5')
+            for info, version in ((tag, 'abc-tx7'), (tag, 'abc-tx8-r5'),
+                                  ([], 'abc-tx8-r6'), (tag * 2, 'abc-tx8-r6')):
+                with self.assertRaisesRegex(ValueError, 'radio revision'):
+                    verify_merged_image.verify_radio_revision(name, info, version)
+
+    def test_provider_cannot_drift(self):
+        root = self.copy_inputs()
+        (root / 'firmware/tx8' / tx8_candidate.PROVIDER).write_text('wrong')
+        with self.assertRaisesRegex(ValueError, 'provider patch'):
             tx8_candidate.select(root)
 
     def test_wrong_parent_and_changed_config_are_refused(self):
@@ -62,6 +196,26 @@ class CandidateTests(unittest.TestCase):
 
 
 class MailboxTests(unittest.TestCase):
+    def test_meter_counts_mixed_width_instructions_on_repeat_entry(self):
+        import unicorn
+        from unicorn import riscv_const as rv
+        from npu.tx8.meter import Meter
+
+        cpu = unicorn.Uc(unicorn.UC_ARCH_RISCV, unicorn.UC_MODE_RISCV32)
+        base = 0x84000000
+        cpu.mem_map(base, 4096)
+        # c.nop, addi t0,zero,1, c.nop, ret
+        cpu.mem_write(base, bytes.fromhex('0100 93021000 0100 67800000'))
+        cpu.reg_write(rv.UC_RISCV_REG_RA, base + 0x100)
+        with tempfile.TemporaryDirectory() as tmp:
+            meter = Meter(cpu, Path(tmp))
+            try:
+                for expected in (4, 8):
+                    cpu.emu_start(base, base + 0x100)
+                    self.assertEqual(meter.read(), expected)
+            finally:
+                meter.close()
+
     def test_exact_length_flag_address_and_payload(self):
         program = r"""
 #include <assert.h>

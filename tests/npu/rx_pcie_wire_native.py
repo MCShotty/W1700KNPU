@@ -12,11 +12,11 @@ SITES = {0x8400fdc4: 'npu_emulation_rx_pcie_callback',
 EXTRA_START, EXTRA_BYTES = 0x840e4000, 0x4000
 
 
-def build(destination, parts, descriptor_path, rx_event_path, packet_path):
+def build(destination, parts, descriptor_path, rx_event_path, packet_path, *, tx8=False):
     path = destination / 'native-rx-pcie.elf'
     symbols = {**composition.symbols(descriptor_path), **composition.symbols(rx_event_path),
                **composition.symbols(packet_path)}
-    command = ['clang', '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+    command = ['clang', *(['-DW1700K_TX8'] if tx8 else []), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
         '-std=c11', '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-fno-builtin',
         '-fno-stack-protector', '-nostdlib', '-I' + str(CORE), CORE / 'cold-rx-pcie.c',
         TESTS / 'cold-rx-pcie-native-emulation.c', TESTS / 'cold-rx-pcie-native-emulation.S',
@@ -28,7 +28,7 @@ def build(destination, parts, descriptor_path, rx_event_path, packet_path):
                  'npu_emulation_desc10_read', 'npu_emulation_rx_event_state',
                  'npu_emulation_packet_state', 'npu_cold_txdone_plan_copy',
                  'npu_cold_txdone_plan_equal', 'npu_cold_txdone_plan_valid',
-                 'npu_cold_txdone_memory_live'):
+                 'npu_cold_txdone_memory_live', *(['npu_cold_txdone_live'] if tx8 else [])):
         command.append('-Wl,--defsym=' + name + '=' + hex(symbols[name]))
     command += ['-o', path]
     done = subprocess.run(list(map(str, command)), capture_output=True, text=True, timeout=180)

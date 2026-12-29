@@ -21,10 +21,10 @@ CONTINUATIONS = [0xb534, 0xb540, 0xb4ba, 0xb4c0, 0xb4c4, 0xb4d2, 0xb4da,
                  0x4b64, 0xb54e, 0xb55c, 0x4a3e, 0xb54a, 0xb462, 0xb46e]
 
 
-def build(destination, parts, packet_path, rx_event_path):
+def build(destination, parts, packet_path, rx_event_path, *, tx8=False):
     path = destination / 'native-txdone.elf'
     symbols = {**composition.symbols(packet_path), **composition.symbols(rx_event_path)}
-    command = ['clang', '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+    command = ['clang', *(['-DW1700K_TX8'] if tx8 else []), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
         '-std=c11', '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-fno-builtin',
         '-fno-stack-protector', '-nostdlib', '-I' + str(CORE), CORE / 'cold-txdone.c',
         TESTS / 'cold-txdone-native-emulation.c', TESTS / 'cold-txdone-native-emulation.S',

@@ -1,0 +1,158 @@
+Subject: [PATCH] wifi: carry per-link NSTR constraints to the r6 radio before station activation
+
+--- a/include/uapi/linux/nl80211.h
++++ b/include/uapi/linux/nl80211.h
+@@ -3978,6 +3978,10 @@
+ 	NL80211_ATTR_AP_REMOVAL_COUNT,
+ 	NL80211_ATTR_AP_REMOVAL_TSF,
+ 	NL80211_ATTR_AP_REMOVAL_TBTT_BOOTTIME,
++
++	/* Private to the matched W1700K r6 backports and wpad packages.
++	 * u16 NSTR partner link IDs on ADD_LINK_STA only. */
++	NL80211_ATTR_W1700K_NSTR,
+ 
+ 	/* add attributes here, update the policy in nl80211.c */
+ 
+@@ -7546,6 +7550,7 @@
+ 	NL80211_EXT_FEATURE_MSCS,
+ 	NL80211_EXT_FEATURE_AP_REMOVAL_TIMER_OFFLOAD,
+ 	NL80211_EXT_FEATURE_AP_NEG_TTLM,
++	NL80211_EXT_FEATURE_W1700K_NSTR,
+ 
+ 	/* add new features before the definition below */
+ 	NUM_NL80211_EXT_FEATURES,
+--- a/include/net/cfg80211.h
++++ b/include/net/cfg80211.h
+@@ -1812,8 +1812,10 @@
+  * @s1g_capa: S1G capabilities of station
+  * @uhr_capa: UHR capabilities of the station
+  * @uhr_capa_len: the length of the UHR capabilities
++ * @w1700k_nstr: partner link IDs reported by an affiliated non-AP station
+  */
+ struct link_station_parameters {
++	u16 w1700k_nstr;
+ 	const u8 *mld_mac;
+ 	int link_id;
+ 	const u8 *link_mac;
+--- a/include/net/mac80211.h
++++ b/include/net/mac80211.h
+@@ -2638,9 +2638,11 @@
+  *	operates on multiple configurations of rx_nss.
+  * @txpwr: the station tx power configuration
+  *
++ * @w1700k_nstr: NSTR partners in peer link ID space, immutable after add
+  */
+ struct ieee80211_link_sta {
+ 	struct ieee80211_sta *sta;
++	u16 w1700k_nstr;
+ 
+ 	u8 addr[ETH_ALEN];
+ 	u8 link_id;
+--- a/net/wireless/nl80211.c
++++ b/net/wireless/nl80211.c
+@@ -1079,6 +1079,7 @@
+ 	[NL80211_ATTR_MLO_SUPPORT] = { .type = NLA_FLAG },
+ 	[NL80211_ATTR_MAX_NUM_AKM_SUITES] = { .type = NLA_REJECT },
+ 	[NL80211_ATTR_EML_CAPABILITY] = { .type = NLA_U16 },
++	[NL80211_ATTR_W1700K_NSTR] = { .type = NLA_U16 },
+ 	[NL80211_ATTR_PUNCT_BITMAP] =
+ 		NLA_POLICY_FULL_RANGE(NLA_U32, &nl80211_punct_bitmap_range),
+ 
+@@ -19596,6 +19597,17 @@
+ 		return -EINVAL;
+ 
+ 	params.link_id = nla_get_u8(info->attrs[NL80211_ATTR_MLO_LINK_ID]);
++
++	if (info->attrs[NL80211_ATTR_W1700K_NSTR]) {
++		if (!add || dev->ieee80211_ptr->iftype != NL80211_IFTYPE_AP ||
++		    !wiphy_ext_feature_isset(&rdev->wiphy,
++					     NL80211_EXT_FEATURE_W1700K_NSTR))
++			return -EOPNOTSUPP;
++		params.w1700k_nstr = nla_get_u16(info->attrs[NL80211_ATTR_W1700K_NSTR]);
++		if (params.link_id >= IEEE80211_MLD_MAX_NUM_LINKS ||
++		    params.w1700k_nstr & (BIT(15) | BIT(params.link_id)))
++			return -EINVAL;
++	}
+ 
+ 	if (info->attrs[NL80211_ATTR_STA_SUPPORTED_RATES]) {
+ 		params.supported_rates =
+--- a/net/mac80211/cfg.c
++++ b/net/mac80211/cfg.c
+@@ -2465,6 +2465,9 @@
+ 
+ 	if (!link || !link_sta)
+ 		return -EINVAL;
++
++	if (mode == STA_LINK_MODE_NEW)
++		link_sta->pub->w1700k_nstr = params->w1700k_nstr;
+ 
+ 	/*
+ 	 * We should not have any changes in NDI station, its capabilities are
+--- a/net/mac80211/ap.c
++++ b/net/mac80211/ap.c
+@@ -65,6 +65,7 @@
+ 	};
+ 	struct sta_info *sta;
+ 	int opt_len = 0;
++	u16 old_cap, new_cap;
+ 
+ 	if (!ieee80211_vif_is_mld(&sdata->vif))
+ 		return;
+@@ -89,6 +90,7 @@
+ 	if (!sta)
+ 		return;
+ 
++	old_cap = new_cap = sta->sta.eml_cap;
+ 	if (control & IEEE80211_EML_CTRL_EMLSR_MODE) {
+ 		u8 emlsr_param_update_len;
+ 
+@@ -123,12 +125,12 @@
+ 				return;
+ 
+ 			/* Update sta padding and transition delay */
+-			sta->sta.eml_cap =
+-				u8_replace_bits(sta->sta.eml_cap,
++			new_cap =
++				u16_replace_bits(new_cap,
+ 						pad_delay,
+ 						IEEE80211_EML_CAP_EML_PADDING_DELAY);
+-			sta->sta.eml_cap =
+-				u8_replace_bits(sta->sta.eml_cap,
++			new_cap =
++				u16_replace_bits(new_cap,
+ 						trans_delay,
+ 						IEEE80211_EML_CAP_EML_TRANSITION_DELAY);
+ 		}
+@@ -181,8 +183,12 @@
+ 			return;
+ 	}
+ 
+-	if (drv_set_eml_op_mode(sdata, &sta->sta, &eml_params))
+-		return;
++	/* Preserve all 16 bits and only retain the change after driver ACK. */
++	sta->sta.eml_cap = new_cap;
++	if (drv_set_eml_op_mode(sdata, &sta->sta, &eml_params)) {
++		sta->sta.eml_cap = old_cap;
++		return;
++	}
+ 
+ 	ieee80211_send_eml_op_mode_notif(sdata, mgmt, opt_len);
+ }
+--- a/net/mac80211/main.c
++++ b/net/mac80211/main.c
+@@ -1816,4 +1816,5 @@
+ module_exit(ieee80211_exit);
+ 
+ MODULE_DESCRIPTION("IEEE 802.11 subsystem");
++MODULE_INFO(w1700k_mlo, "v1");
+ MODULE_LICENSE("GPL");
+--- a/net/wireless/core.c
++++ b/net/wireless/core.c
+@@ -38,6 +38,7 @@
+ #define RADIO_DEBUGFSDIR_MAX_LEN	8
+ 
+ MODULE_AUTHOR("Johannes Berg");
++MODULE_INFO(w1700k_mlo, "v1");
+ MODULE_LICENSE("GPL");
+ MODULE_DESCRIPTION("wireless configuration support");
+ MODULE_ALIAS_GENL_FAMILY(NL80211_GENL_NAME);

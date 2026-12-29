@@ -40,9 +40,17 @@ uint32_t npu_cold_rx_pcie_value(const struct npu_cold_rx_pcie_plan *p)
 static int prior_live(const struct npu_cold_rx_pcie_plan *p, uint32_t epoch,
                       const struct npu_cold_rx_pcie_context *c)
 {
+#ifdef W1700K_TX8
+    /* The TX8 adapter verifies every retained RAM word on both sides of
+     * the locked callback. Continue checking the journal on each step. */
+    return c && npu_cold_rx_pcie_plan_valid(p) &&
+           npu_cold_txdone_live(c->done, &p->prior, epoch, c->rx,
+               c->rx_readback, c->packets, c->ready);
+#else
     return c && npu_cold_rx_pcie_plan_valid(p) &&
            npu_cold_txdone_memory_live(c->done, &p->prior, epoch, c->rx,
                c->rx_readback, c->packets, c->ready, c->read, c->opaque);
+#endif
 }
 
 static int context(const struct npu_cold_rx_pcie_state *s,

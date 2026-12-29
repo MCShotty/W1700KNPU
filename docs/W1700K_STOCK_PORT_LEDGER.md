@@ -1,5 +1,59 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-29 - MCU station lifetime, guarded STR and CDM4
+
+- [Traced the unsafe ID](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) through the stock station builder and both transmit descriptors. Preserved the acknowledged pair through link changes and added opt-in third-band requests with per-path MPDU confirmation. Corrected duplicate remapping and rejected invalid progress reads on both queues.
+- Counted bound wired and Wi-Fi traffic at the successful RV32 radio handoff. Added FlowSense totals and a [redacted interval check](../tools/tx8_wifi_delta.py). Observations default on for r6. TC deltas remain opt-in.
+- [Offline results](../research/checkpoints/2026-12-29-tx8-air-cdm4/CHECKS.json) include 223 compiled-path handoffs, 384 accounting cases and both r5/r6 recovery replays. The changed image checker reproduced the [shipping TX7 bytes twice](../research/checkpoints/2026-12-29-tx8-air-cdm4/TX7_REPEAT.json). Physical timing, RF overlap and on-board key attribution remain unverified.
+
+## 2026-12-29 - TX8 r6 flow defaults and MLO
+
+- Added [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) with hardware flow offload requested on clean installs. Firmware and existing user configurations remain untouched.
+- Recovered the factory EHT station record and compared all eight STR pair combinations. Passed the client NSTR bitmap through a paired extension, preserved eMLSR state on failed updates, selected the TX queue before submission and guarded sleeping and third transmit IDs.
+- Compiled the wireless drivers for ARM64 and hostapd natively. Emulation includes three-client bindings, power-save steering, radio command bytes and safe fallback. No new flashable image or physical results.
+
+## 2026-12-28 - Direct G2 accounting for TX8 r6
+
+- The [QDMA v4 driver](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) searches both bitmap words, uses explicit per-bank qualification and preserves the full ID for tags, reads and retirement. ID 0 stays reserved and 127 disables counting.
+- The ARM64 Ethernet object replay filled 217 bindings per bank, handled lost acknowledgments and rejected a stale unbind. Hardware MMIO and kernel services were modeled. No stock artifact was edited.
+- Keep the direct and diagnostic modes separate. No board access, firmware flash or production selection occurred.
+
+## 2026-12-28 - G2 investigation and QDMA v3
+
+- [Factory ARM64 replay](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) exposed a lower-word allocation scan, an inactive G2 mode, and a mismatch between the encoded and queried ID. The vendor's decision history remains unknown.
+- Corrected the counter enable and preserved the separate dropped-packet policy. Added independent opt-in G2 pairs for eligible wired bindings only. The 182 regular slots stay separate from up to 124 diagnostic probes.
+- Kept the wireless firmware, TX7 selection and existing WMM inputs unchanged. Real traffic attribution, timing and a complete FIT remain unverified.
+
+## 2026-12-28 - TX8 r6 Wi-Fi PPE and QDMA v2
+
+- [Factory kernel and driver replay](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) recovered the active six- and five-bit accounting families and the Wi-Fi destination branch. The third allocator is disabled by the factory profile.
+- Replaced 61 globally shared slots with 91 per bank. Routed Wi-Fi ingress uses the known wired output. Paired downlink probes use two slots and never update TC. Default probe budget is zero.
+- Rechecked rollover, ownership, exhaustion, address-free diagnostics and bank migration. The firmware pair and TX7 selection remain unchanged. Physical Wi-Fi counter movement still needs the board.
+
+## 2026-12-28 - TX8 r6 airtime and hardware counters
+
+- [Release 10](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) fixes the missing airtime record size, checks batch lengths and attributes radio replies to link PHYs. The guard accepts a fresh independent TX airtime trigger. MIB totals reuse the original register reads.
+- Verified the missing wireless statistics setup and both factory QDMA command paths. The separate opt-in wired accounting backend exposes per-binding packets and bytes. Generic flow statistics remain disabled.
+- Matched the exported Ethernet and radio sources to the ARM64 build. Retained the shipping TX7 lock and both TX8 payloads. Physical packet attribution, latency, goodput and firmware reporting remain open.
+
+## 2026-12-28 - Factory WMM analysis and TX8 r6 radio update
+
+- [Focused Ghidra analysis and replay](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) verified 11 profile call sites, including the two previous symbolic-space errors. Reached the original ARM64 key lookup and debug call with independent logging controls. The factory's 12 configured BSSs and the selected OpenWrt encoder agree on all four advertised access categories.
+- Bound the additional WMM patch to the r6 manifest, radio build and image verifier. Module release 9 retains the earlier r6 group arrangement. Two queue cleanup calls cover the exact alias layout. The optional burst guard counts non-BE host completions per radio and restores negotiated limits only for the matching BSS and channel.
+- Hardware latency, payload throughput, MCU programming and complete image validation remain open. TX7 and r5 selection are unchanged. No router access or flash occurred.
+
+## 2026-12-28 - TX8 r6 corrects the legacy option-5 TX interpretation
+
+[Evidence and reproduction](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md). Replayed the verified WXK001-05.00.30.82 chip option writers, PCI predicates and two-transport lookup. The older V6.30 description assigned band 1 to group 0. The installed option-5 data queue masks are 1 and 6. All 51 band/TID selections instead give groups 0, 1, 1. The historical V6.69 measurements describe its experimental mapping and cannot demonstrate current throughput.
+
+Added opt-in r6 with separate host and WFDMA geometry, checked forwarding, MLO fallback, flow cleanup, diagnostics and matched radio module verification. The r5 selectors and TX7 default remain available. No factory payload was installed and no router was contacted.
+
+## 2026-12-28 - TX8 r5 mailbox and RRO replay
+
+- [Tested source `44c613e` and results](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) retain the Linux 500 ms poll budget, add sequence-aware diagnostics and reduce TXDONE from 4,683,684,274 to 83,305,184 guest instructions. The replay counts 3,415 requests without the prior host RAM scan shortcut.
+- Tracked the 38 accepted cold replies in the host RRO lease. All 38 early resets deferred. All 1,025 active session IDs completed one reset and both modeled MCU phases with 3,075 matching host and firmware journal checks. CLOSE entered epoch 2 with no drain credit.
+- Verified the candidate overlay, staged pair, ARM64 provider object, 25 image groups, 60 loader cases and eight rejected mutants. General discovery ran 716 tests with four retained-object skips. TX7 payloads match their original hashes. Physical timing, BA reuse, a complete FIT and real-client tests remain open.
+
 ## 2026-12-28 - TX8 first start, evidence repair and branch reconciliation
 
 - Fast-forwarded the four outstanding commits through `e036292`. The recovered W35 PAIR digest matches all four linked records. Patches 908–910 applied without fuzz after the locked mt76 series in a scratch tree. They remain experimental. All five branch tips were ancestors of published main before deletion.

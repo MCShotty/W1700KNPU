@@ -255,6 +255,21 @@ def image_versions(root, build, lock):
     if len(dates) != 1 or re.findall(r'^PKG_SOURCE_VERSION:=(.+)$', makefile, re.M) != [mt76]:
         raise ValueError('Prepared mt76 recipe differs from its pin')
     revision = (root / 'firmware/overlay/openwrt/version').read_text().strip()
+    if revision.endswith('-tx8-r6') or 'tx8_revision' in lock:
+        import tx8_candidate
+        spec = tx8_candidate.read_spec(root, 'r6')
+        for recipe_path, digest in (spec['recipes'] | spec['flowsense_files']).items():
+            if files.get(recipe_path) != digest or sha(build / recipe_path) != digest:
+                raise ValueError(f'TX8 r6 package recipe mismatch: {recipe_path}')
+        for name, key in tx8_candidate.R6_PATCHES:
+            patch = tx8_candidate.overlay_path(name)
+            if files.get(patch) != spec[key] or sha(build / patch) != spec[key]:
+                raise ValueError(f'TX8 r6 host patch mismatch: {name}')
+        if (tx8_candidate.selected_revision(lock) != 'r6' or
+                lock.get('checked_npu_first_start') != 'tx8' or
+                lock.get('checked_npu_pair') != spec['checked_npu_pair'] or
+                files[recipe] != spec['mt76_recipe_sha256']):
+            raise ValueError('TX8 r6 radio, pair or version mismatch')
     # The merge label identifies the integrated upstream tree. The carrier
     # checkout is a different commit. Bind the TX iteration to the snapshot.
     carrier = lock['openwrt']['base']
@@ -263,7 +278,7 @@ def image_versions(root, build, lock):
                for pin in (carrier, upstream)):
         raise ValueError('Invalid pinned carrier or integrated revision')
     snapshot = lock.get('snapshot', '')
-    tag = re.fullmatch(r'ubi2-[0-9]{8}-([0-9a-f]{8})-checked-npu-(tx[0-9]+)', snapshot)
+    tag = re.fullmatch(r'ubi2-[0-9]{8}-([0-9a-f]{8})-checked-npu-(tx[0-9]+(?:-r[1-9][0-9]*)?)', snapshot)
     suffix = ''
     if tag:
         if 'official_openwrt_integrated' not in lock or tag[1] != upstream[:8]:
@@ -287,9 +302,54 @@ def module(path, kernel):
     defined = {s.name for s in table.iter_symbols() if s['st_shndx'] != 'SHN_UNDEF'}
     imports = {s.name for s in table.iter_symbols() if s['st_shndx'] == 'SHN_UNDEF'}
     return dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
-                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends='))],
+                info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8=', b'w1700k_wmm=',
+                                                              b'w1700k_counters=', b'w1700k_ppe=', b'w1700k_mlo='))],
                 npu_definitions=sorted(s for s in defined if 'npu' in s),
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
+
+
+def verify_r6_defaults(root):
+    # The candidate initializes a new config. A sysupgrade may keep a different one.
+    sections = []
+    current = None
+    for raw in (root / 'etc/config/firewall').read_text().splitlines():
+        line = raw.split('#', 1)[0].split()
+        if line[:1] == ['config']:
+            current = None
+            if line[1:2] == ['defaults']:
+                current = {}
+                sections.append(current)
+        elif current is not None and line[:1] == ['option'] and len(line) >= 2:
+            if line[1] in ('flow_offloading', 'flow_offloading_hw'):
+                if line[1] in current or len(line) != 3:
+                    raise ValueError('Ambiguous firewall offload default')
+                current[line[1]] = line[2]
+    if sections != [{'flow_offloading': '1', 'flow_offloading_hw': '1'}]:
+        raise ValueError('Missing r6 hardware flow offload defaults')
+    if b'w1700k-nstr-v2' not in (root / 'usr/sbin/wpad').read_bytes():
+        raise ValueError('Missing r6 wpad NSTR support')
+
+
+def verify_radio_revision(name, info, revision):
+    if name == 'airoha-eth.ko':
+        tags = [v for v in info if v.startswith('w1700k_ppe=')]
+        if tags != (['w1700k_ppe=qdma-v5'] if revision.endswith('-tx8-r6') else []):
+            raise ValueError('Ethernet driver does not match the selected PPE revision')
+        return
+    if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):
+        mlo = [v for v in info if v.startswith('w1700k_mlo=')]
+        if mlo != (['w1700k_mlo=v2'] if revision.endswith('-tx8-r6') else []):
+            raise ValueError(f'{name} does not match the selected TX8 radio revision (MLO)')
+    if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
+        return
+    tags = [v for v in info if v.startswith('w1700k_tx8=')]
+    wmm = [v for v in info if v.startswith('w1700k_wmm=')]
+    counters = [v for v in info if v.startswith('w1700k_counters=')]
+    r6 = revision.endswith('-tx8-r6')
+    if (tags != (['w1700k_tx8=r6'] if r6 else []) or
+            counters != (['w1700k_counters=v1'] if r6 and name == 'mt7996e.ko' else []) or
+            wmm != (['w1700k_wmm=guard-v1'] if r6 and name == 'mt7996e.ko' else [])):
+        raise ValueError(f'{name} does not match the selected TX8 radio revision')
 
 
 def verify_control_ownership(name, defined, imports):
@@ -443,9 +503,17 @@ def main():
         path = root / 'lib/modules' / release / name
         row, defined, imports = module(path, release)
         modules[name] = row
+        verify_radio_revision(name, row["info"], revision)
         verify_control_ownership(name, defined, imports)
         if name == 'mt7996e.ko':
             assert 'mt76_npu_init' in imports
+    if revision.endswith('-tx8-r6'):
+        verify_r6_defaults(root)
+        for name in ('cfg80211.ko', 'mac80211.ko'):
+            wireless, _, _ = module(root / 'lib/modules' / release / name, release)
+            verify_radio_revision(name, wireless['info'], revision)
+        eth, _, _ = module(root / 'lib/modules' / release / 'airoha-eth.ko', release)
+        verify_radio_revision('airoha-eth.ko', eth['info'], revision)
     binding = None
     if linked is not None:
         binding = compare_packaged_modules(producer_root, BUILD, linked, {n: m['sha256'] for n, m in modules.items()}, OUT)

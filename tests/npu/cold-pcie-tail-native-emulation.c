@@ -1,5 +1,8 @@
 /* Original PCIe0/2/15 effects; physical DMA/cache/drain authority stays external. */
 #include "cold-setup.h"
+#ifdef W1700K_TX8
+#include "tx8-guard.h"
+#endif
 
 extern struct npu_cold_setup npu_emulation_cold_setup_state;
 extern struct npu_admission npu_emulation_admission_state;
@@ -51,7 +54,9 @@ static int tail_read_for(void *opaque, uint32_t address, uint32_t bytes, uint32_
                          uint32_t inode)
 {
     static const uint32_t metadata[] = {0x3e90395c, 0x3e902a80, 0x3e904630, 0x3e902a9c, 0x3e902a90};
+#ifndef W1700K_TX8
     struct npu_cold_pcie_tail_store store;
+#endif
     uint32_t i, status;
 
     __asm__ volatile ("csrr %0, mstatus" : "=r"(status));
@@ -70,11 +75,26 @@ static int tail_read_for(void *opaque, uint32_t address, uint32_t bytes, uint32_
             *value = word(address);
             return 1;
         }
+#ifdef W1700K_TX8
+    /* Geometry was validated at entry. Enumerate exactly the nine possible
+     * destinations without rebuilding the entire plan for each comparison. */
+    if (address == 0x3e902cf0u || address == 0x3e903904u ||
+        address == plan.tx.host0 + 0x168u || address == plan.tx.host2 + 0x118u ||
+        address == plan.tx.endpoint_base + 0xd45a8u ||
+        address == plan.tx.endpoint_base + 0xd45b8u ||
+        address == plan.tx.endpoint_base + 0xd45c8u ||
+        address == plan.tx.endpoint_base + 0xa048u ||
+        address == plan.tx.endpoint_base + 0xd4598u) {
+        *value = word(address);
+        return 1;
+    }
+#else
     for (i = 0; i < NPU_COLD_PCIE_TAIL_STORES; i++)
         if (!npu_cold_pcie_tail_recipe(&plan, i, &store) && address == store.address) {
             *value = word(address);
             return 1;
         }
+#endif
     return 0;
 }
 
@@ -115,7 +135,11 @@ static int context(void)
         SETUP->command.value != npu_cold_pcie_tail_value(&plan, phase) ||
         SETUP->tx2_register != plan.tx.host2 || SETUP->prior_tx2_register != plan.tx.host2 ||
         word(0x3e900178u) != 0x8400fdc4u ||
+#ifdef W1700K_TX8
+        (lock_owned ? !tx8_exclusive() : !npu_emulation_rx_pcie_prior_live_tail(&plan.prior)))
+#else
         !npu_emulation_rx_pcie_prior_live_tail(&plan.prior))
+#endif
         return 0;
     for (i = 0; i < sizeof(held_setup) / 4; i++)
         if (current[i] != held_setup[i])

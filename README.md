@@ -2,19 +2,47 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
-## TX8 development candidate · December 28, 2026
+## TX8 r6 tri-band experiment · December 29, 2026
 
-**Use TX8 to test the hardware NAT and Wi-Fi startup fixes.** The default build remains pinned to TX7. TX8 returned Linux success for PPE initialization and shutdown, completed 339 modeled setup exchanges, and brought all eight NPU cores through startup in RV32 emulation. A complete candidate FIT and physical performance measurements are still outstanding.
+[Third-radio trial and egress accounting](research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) · [Board checks](research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) · [Emulation results](research/checkpoints/2026-12-29-tx8-air-cdm4/CHECKS.json)
+
+**Three radio requests can be outstanding for one MLO client in emulation.** A third station ID can stall the MT7996 in power save. The r6 driver keeps two firmware-approved IDs. Optional `tx8_third_tids` steering requires a matching radio acknowledgment for each new path. It defaults to zero. Simultaneous transmission on air still needs a W1700K and a capable client.
+
+**Wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi** now have packet and byte counters for eligible routed and bridged PPE flows. The r6 NPU counts successful radio handoffs in up to 128 shared slots. Observation is on by default. FlowSense shows active counts. Use the [snapshot comparison tool](tools/tx8_wifi_delta.py) for isolated bursts. Verify CDM4 flow numbers on hardware before enabling TC deltas.
+
+[Hardware flow defaults and Wi-Fi 7 multi-link changes](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) · [Test results](research/checkpoints/2026-12-29-tx8-mlo/CHECKS.json)
+
+Fresh r6 configurations enable both OpenWrt flow-offload settings. A preserved firewall configuration can override those defaults. Hardware offload can bypass SQM/CAKE. The new AP path passes client restrictions to the radio, handles eMLSR mode updates and selects an awake link before choosing a transmit ring. Use the matched r6 packages together. Physical radio timing, negotiated TID-to-link mapping and eMLMR remain open.
+
+[Direct G2 and QDMA v4](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) · [Factory G2 investigation](research/checkpoints/2026-12-28-tx8-g2/REPORT.md) · [Wi-Fi flow accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) · [Radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md) · [Wi-Fi admission and burst results](research/checkpoints/2026-12-28-tx8-admission/REPORT.md) · [Factory replay and r6 results](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) · [Hardware test protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md) · [Matched r6 files](firmware/tx8-r6.json)
+
+The Gemtek option-5 selector assigns 2.4 GHz to group 0 and **both 5 and 6 GHz to group 1**. TX8 r6 restores two 1,024-entry host rings, separates the downstream radio depths and allows simultaneous 5/6 GHz forwarding for validated destinations. Ambiguous MLO destinations use the host fallback. The firmware and compiled driver tests establish offline behavior. Actual throughput still requires the board.
 
 ```sh
-# Rebuild twice, run the loader and repeat the offline activation and packet tests
-python3 tests/npu/tx8/replay.py
-
-# Export the isolated TX8 source tree for OpenWrt preparation
-python3 tools/tx8_candidate.py
+# Requires the two pinned Git object stores described in the r6 report.
+python3 tests/npu/tx8/replay.py --revision r6
+python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 ```
 
-See the [TX8 results, prerequisites and remaining hardware checks](research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) and [candidate pins](firmware/tx8.json). The branch reconciliation restored the W35 evidence digest. The [908–910 eMLSR patch series](firmware/r38877-mlo-npu/mt76-patches) stays experimental and outside the selected driver build. Earlier Daybreak21-R1 hardware results used WLAN NPU support compiled out.
+Use a fresh r6 export with **mt76 release 12, mac80211 release 22, hostapd release 12, QDMA v5 and FlowSense release 6**. The checked r6 firmware pair has changed. Its optional WMM guard uses radio airtime and host completions. G0/G1 provide 91 flow counters per bank and can include routed Wi-Fi ingress. The opt-in direct G2 mode checks each bank against ordinary counters before permitting up to 126 additional unmetered wired entries. The ARM64 simulation held 434 directional bindings with both banks qualified. Physical attribution and throughput still need a board test.
+
+The [read-only snapshot tool](tools/tx8_counter_snapshot.sh) reports each bank's progress without client addresses. The older QDMA downlink probes remain separate from the new NPU counters. G2 accounting defaults to off. See the [hardware checks](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation) before selecting a mode.
+
+The default build stays on TX7. Omitting `--revision` from the TX8 commands selects r5.
+
+## TX8 r5 development candidate · December 28, 2026
+
+The **opt-in TX8 r5** firmware and Linux driver completed 339 setup exchanges, started all eight workers and recovered one live reorder session for each of 1,025 IDs in emulation. TXDONE setup used 98.2% fewer guest instructions than r4. The driver retains its 500 ms mailbox deadline. Physical timing, radio behavior and client throughput still need a W1700K test. The default build stays on TX7.
+
+```sh
+# Rebuild twice and run the checked loader, mailbox, recovery and traffic tests
+python3 tests/npu/tx8/replay.py
+
+# Export a matched driver, firmware recipe and lock to a fresh directory
+python3 tools/tx8_candidate.py --destination .build/tx8-r5
+```
+
+See the [r5 results and hardware checks](research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md), [first-start experiments](research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) and [candidate pins](firmware/tx8.json). The branch reconciliation restored the W35 evidence digest. The [908–910 eMLSR patch series](firmware/r38877-mlo-npu/mt76-patches) stays experimental and outside the selected driver build. Earlier Daybreak21-R1 hardware results used WLAN NPU support compiled out.
 
 ---
 
@@ -50,7 +78,7 @@ See the [TX8 results, prerequisites and remaining hardware checks](research/chec
 - `firmware/`: pinned [source-lock.json](firmware/source-lock.json), cumulative [openwrt.patch](firmware/patches/openwrt.patch) & [luci.patch](firmware/patches/luci.patch), tracked OpenWrt overlays (8 Airoha kernel patches, 8 `mt76` patches, W1700K DTS, MLO/LuCI packages), RV32/provider C & assembly under `firmware/npu/`, and `build.config`.
 - `tests/`: Automated host, sanitizer, ELF/source-replay, Unicorn RV32/ARM64 emulation, and Wi-Fi/MLO tests.
 - `tools/`: build preparation, checked firmware assembly (`build_npu_pair.py`, `npu_image.py`), FIT verification (`verify_merged_image.py`, `inspect_w1700k_snapshot.py`, `seal_npu_image.py`), and multi-part artifact restoration (`restore_artifact.py`).
-- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-first-start`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
+- `research/`: Dated checkpoint directories through `research/checkpoints/2026-12-28-tx8-g2-direct`, stock split inputs (`research/stock/`), and checksummed historical archives. Archived experiments are provenance, not active build inputs.
 - `releases/`: immutable `Daybreak21-R1` and `V6.87-rollback` release bundles with checksums and verification receipts.
 - `.build/`, `.local/` *(gitignored)*: active local OpenWrt tree (`.build/merged-openwrt`), shared download cache (`.build/openwrt/dl`), reconciled RE/REA runtime (`.local/npu-build-scratch/native-c2/host-tools/`), signing-key archive (`.local/signing-key-archive/`), historical `.itb` archives (`.local/npu-qualified-images/`), and downloaded official snapshots (`.local/openwrt-snapshots/latest`).
 

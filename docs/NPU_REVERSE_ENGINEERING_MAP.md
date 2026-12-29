@@ -1,6 +1,20 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
-**December 28 update.** The [TX8 development image](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) adds function 5 SET handling and one-time initial packet admission after INODE completion. It retains TX7's hook count and loader ABI. The addresses and payload hashes below describe the TX7 baseline. Use the TX8 manifest for its linked symbol addresses.
+**TX8 r6 · Three radio requests and CDM4.** The [December 29 checkpoint](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) separates the two MCU-approved transmit WCIDs from the three physical links. The optional STR path serializes trials and validates the target band through TXS. Ordinary hart 2 service at `0x84009da4` now calls `0x84055000` from `0x84009eb6`. The wrapper preserves `0x8400f1ea` and accounts successful calls in `[0x3e904800, 0x3e905c28)`. The recovery walk and host-copy path bypass this hook. A clean r6 image has 24 components and 174 hooks. Shipping TX7 and the clean-room reconstruction totals are unchanged.
+
+**TX8 r6 · December 29.** The [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) update carries the client’s NSTR partner IDs from hostapd into the MT7996 EHT station record. Factory `UniCmdStaRecEhtMld` at module offset `0xb11c0` builds a physical-band STR matrix in bytes 7–9 and copies EML capabilities into bytes 10–11. The r6 AP now selects a transmit station before locking the queue. The firmware accepts the primary and secondary link WCIDs for each client, independently of the number of radios.
+
+**TX8 r6 QDMA v4.** [Direct G2 accounting](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) uses two allocation words per bank and preserves bits 0–6 of each ID from the PPE entry to the QDMA selector. The replacement driver verifies five tags on each requested bank before standalone accounting. The v3 paired diagnostics remain available in a separate mode.
+
+**TX8 r6 QDMA v3.** [The G2 trace](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) supersedes the earlier interpretation of the register at offset `0x800`. Bit 31 enables counting, bit 3 selects CPU RX and bits 0–2 include drops. The stock frame engine initializes G2 to mode 5. A forced table lookup sets bit 6 of the tag while the counter reader requests the original index. The v3 driver paired the two candidates for diagnostics only.
+
+**TX8 r6 statistics.** The [wireless selector-4 callback and QDMA accounting](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) use separate interfaces. The wireless firmware callback at `0x84005df2` leaves the statistics address empty. Factory HIR 0xe code packs two group IDs into IB2 bits 23 through 13. The [r6 QDMA v2 driver](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) uses both fields, with independent LAN and WAN pools. The factory kernel initializes `TCSUPPORT_DP_MVAL` to `0x4665a361` with its second word zero, disabling the separate seven-bit allocation branch. Per-class TX airtime comes from the MT7996 station event.
+
+**Factory profile update.** [Focused admission analysis](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) recovers `BSSACM` at 0x00283f40 and the diagnostic call at 0x00283f8c in the ARM64 Wi-Fi module. WMM admission, AP queue timing and the RV32 worker admission gate have distinct roles.
+
+**TX8 r6 correction.** [Factory queue selection](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) uses masks 0x01 and 0x06 for the two active data rings. Thus radio bands 1 and 2 share group 1. The unused register 0xd4430 is rejected by the stock NPU predicate. Treat the July group-0 alias description as a superseded hypothesis.
+
+**December 28 update.** [TX8 r5](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) adds per-session signature reset after first admission and reduces cold setup work. The [initial TX8 experiment](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) covers function 5 SET and first launch. The addresses and hashes below describe TX7. Use the matching TX8 manifest for its linked addresses.
 
 **Reconciled:** 2026-12-07  
 **Canonical Workspace:** `/home/captain/W1700KNPU` (`Ubuntu` WSL2 on `D:\WSL\Ubuntu`)  

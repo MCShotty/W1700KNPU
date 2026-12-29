@@ -15,12 +15,12 @@ EXTRA_START, EXTRA_BYTES = 0x840e8000, 0x8000
 MODEL_BAR_PAGES = (0x2000a000, 0x200d4000, 0x200d8000)
 
 
-def build(destination, parts, rx_pcie_path, desc10_path, rx_event_path, packet_path, tx_path):
+def build(destination, parts, rx_pcie_path, desc10_path, rx_event_path, packet_path, tx_path, *, tx8=False):
     path = destination / 'native-pcie-tail.elf'
     symbols = {}
     for component in (rx_pcie_path, desc10_path, rx_event_path, packet_path, tx_path):
         symbols.update(composition.symbols(component))
-    command = ['clang', '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+    command = ['clang', *(['-DW1700K_TX8'] if tx8 else []), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
         '-std=c11', '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-fno-builtin',
         '-fno-stack-protector', '-nostdlib', '-I' + str(CORE), CORE / 'cold-pcie-tail.c',
         TESTS / 'cold-pcie-tail-native-emulation.c', TESTS / 'cold-pcie-tail-native-stores.S',

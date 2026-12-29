@@ -1,0 +1,70 @@
+{
+  "parent": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "snapshot": "ubi2-20261228-3e2654d3-checked-npu-tx8-r6",
+  "build_directory": ".build/openwrt-ubi2-20261228-3e26-tx8-r6",
+  "version": "r38728-merged-3e2654d3e6-tx8-r6",
+  "recipe_sha256": "ff21ef18512193ade880f84511708bb5ef8680892c55bf58648804b44b08aba1",
+  "config_sha256": "4dd582fa9edad75db1133337dd9389d7957a4ca4bb25f40ab8d34a6cda523e5b",
+  "checked_npu_pair": {
+    "code": "bdb2188198f739d57fd0b669207a1d146184dee408469f92134319ca371aeca6",
+    "data": "c085f36a3c8203d08dd17a4d25930fdbf97564adc13c277c03628e7e9cae5614"
+  },
+  "physical": false,
+  "production_selected": false,
+  "provider_patch_sha256": "bfa3e11cb1b40e1b4767cd3b5476d63cef05180f995471725fa0383a17078414",
+  "driver_sha256": "a1edd678f29430206dcbb7a57d498b41bd88da24a2a73ed70cb890e67f435b0e",
+  "header_sha256": "1519f3555d56931c733d2d092c01dfce3fbaf3c82eb486ededaf0c39d44006ab",
+  "mt76_recipe_sha256": "f55863d2f4eff3a109fbd52bafab33f6ff47684353eebef037b71d653d0b723c",
+  "radio_patch_sha256": "8b55f61206ecc18b3abd060f352a0689e76a944c658d1971bfa7a47c736ca6a2",
+  "radio_files": {
+    "util.c": "7ca5b2e31fcc869de7ee9f310834d53922a8d4cde9160b69603af4f800154f61",
+    "mt76_connac_mcu.c": "5819852c0fc578e0842f0fe8e0db894fdb87b2d0ad98a1dc5af7aed582e67acf",
+    "mt76.h": "168fe5d3780558053eb37a7d2bf596b55d8b15f4baa6f24ce2015d3110f7df2b",
+    "dma.c": "92476ce1d1cebf884d09e8e7960c4acd4aa462fc95a474c29119bb9f82e0e481",
+    "npu.c": "30041ac9e4acd95fd8f34417df7ff62069f87ea4791513b10cf73c7ade7953cf",
+    "mt7996/pci.c": "ae334f7648677c82873b3bf25c8b93ee1f3261d4e9595bbf91f9a1e581ede67f",
+    "mt7996/dma.c": "4b415efdfa38cb546e52f4ca71ba75ab3330ab13971ad6688ded51266a0536e3",
+    "mt7996/init.c": "45ff23f16fadcc54c6adc74bf5b8eadbfad09591859d4c95dd27ab994834b3dc",
+    "mt7996/mac.c": "e16abe299b6dfe98c797d6f2aff00bbf29cf4004027b43e5d5a480d218799dd0",
+    "mt7996/main.c": "2d81f9a5912c6ca092f1a0b3d760234cfa949c3c0388798b3c8aef125b1717b0",
+    "mt7996/npu.c": "f702ab07c5812a742cdaa7f55b51408ece17402c12844888293dd4c085aa8300",
+    "mt7996/mt7996.h": "72bfc789d10c1317fbdcb35e104e9b12af67d19f1142419c2686b20cca21a400",
+    "mt7996/mmio.c": "b1c2e884917d9e53b02d4cd7053a087ec2eb191a0f82c220063a94cfafdadc3c",
+    "mt7996/debugfs.c": "d2599951f4fa1d1b8ff691680af798a615356ed41445c0893784385794cbfd55",
+    "mt7996/mcu.c": "1de8016f76f4fb4df9c56e866d968b9b764206ae2d4723a0ebda66590e4aee3d",
+    "tx.c": "20cbbda8b2463f5d868d9f7f7a87e51dc3f45412ee54bae78f73d8c15095752c",
+    "mac80211.c": "84e1a046d0da83ea025b59fb49e7831560c8152cd41721de8eb115b86adb04f0"
+  },
+  "wmm_patch_sha256": "ff46415a4b004a06ac711b66387a7857c978d10ddeefc03e2bd9fbfa1efb066c",
+  "counter_patch_sha256": "5dde726b2a964f78fd717fefe8a0ff78ab29d870b1843e9e1a26c33442371a4d",
+  "ppe_sources": {
+    "airoha_eth.h": "0bd922d6981c559c5f22d6ff5a2b736b3f717c35aff19558be766bf677bf20e8",
+    "airoha_eth.c": "c4272e5b14942f1edafbe42b3ff66187bf5fa59cf24cf3ee78a62d02428ca5f3",
+    "airoha_ppe.c": "2c6978bb5138c8d136d0b2329fc5b56ddec5a514252899ee4abb3471e1f4ced7",
+    "airoha_ppe_debugfs.c": "f4952ab7e7c72a65bdd49938d1adc761b295ca1e3079a941ce9b95c8dd083754",
+    "airoha_tx8_cdm4.h": "36e0e9ace82e53e80f16737cb0b02f3bead6f1f8db8479dc2646e7e2653c2477"
+  },
+  "ppe_patch_sha256": "4b262bec1efc275fbb610c250f8a01c06f4be41f83c5eceef4bf9eb241c94570",
+  "fw4_patch_sha256": "61846af6b027dd0afff87e8672a2f199788321a36c89dafaeb2ebe68693525d6",
+  "backports_patch_sha256": "50372f87a2178ab32de004c53cab41520adfe5d8a790cdfa3b61b0567b9339da",
+  "hostapd_patch_sha256": "cdfd4f923ee3c4b122bf5834e015bec2d81d6a9ba2efeda30f4b3dc62bf1508d",
+  "mlo_patch_sha256": "ac94d05260708a5062884c00adc7a3364e6fffde27b09bde6a16762f0c7cb8e0",
+  "recipes": {
+    "package/kernel/mac80211/Makefile": "b998bba67106d1a9e19aa7459e0f6c0bb1bf1b165c3703068f72f5cf5c7db472",
+    "package/network/config/firewall4/Makefile": "6a93a4f43db49c863a9a7d90f96a1fd84db8a86615b620944d37aa70c7ccba2a",
+    "package/network/services/hostapd/Makefile": "1662d5dc1b6f6afc03f0aca598cc366ead758fb72d89285f1500bc883e1baeb9"
+  },
+  "recipe_patch_sha256": "90451c90d0b5fee7ac622038246b238a3fd604728e1bb2aacb999d34d60968ae",
+  "lifetime_patch_sha256": "9ba0c4b7093af07846b3a79d3af50283380e07c998fdd9172628b55f91344cd1",
+  "air_patch_sha256": "3296ae4cd106d3b690311f42cb4e07d371518d30a1c594064b4eaf1831588659",
+  "peer_cap_patch_sha256": "ad134ac7e8a40e5c21804c35638c4b7db4992d6549b4cc9a9dff325ba4fabe30",
+  "host_cap_patch_sha256": "0fbbae14cedfd703e0fd600fa11ed9316346d7f647b1af0190489ac0a44bd1a4",
+  "cdm4_patch_sha256": "e1b1256f2a6f0f43d2376a773d396a7da33a69028033d17f67aa4bfb9886c814",
+  "cdm4_abi_sha256": "36e0e9ace82e53e80f16737cb0b02f3bead6f1f8db8479dc2646e7e2653c2477",
+  "flowsense_patch_sha256": "aa2a1fa87dc5707e72410facf1acd4592a2296bc3681890dbd53434369f0df19",
+  "flowsense_files": {
+    "package/luci-app-airoha-flowsense/Makefile": "4c42e56db8c8ee331e9dbcf6b88daebaf39c81e11956e2cd924955a6bddc16af",
+    "package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense": "9b901c011b87b0c83e6fc7dacc9fd7e4950717e3e696cc23e487971839dc457d",
+    "package/luci-app-airoha-flowsense/htdocs/luci-static/resources/view/airoha_flowsense/status.js": "090ee4eb29015e961d91eed7aafc491b72fbeba45a28b634994d6efd91c58cdb"
+  }
+}

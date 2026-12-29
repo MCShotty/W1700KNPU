@@ -8,11 +8,71 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 RECIPE = 'package/firmware/linux-firmware/airoha.mk'
+PROVIDER = '9999-w1700k-zzz-live-rro.patch'
 
 
-def candidate(root):
+MT76 = 'package/kernel/mt76/Makefile'
+REVISIONS = ('r5', 'r6')
+RADIO = '911-w1700k-tx8-r6-triband.patch'
+WMM = '912-w1700k-tx8-r6-wmm.patch'
+COUNTERS = '913-w1700k-tx8-r6-counters.patch'
+MLO = '914-w1700k-tx8-r6-mlo.patch'
+LIFETIME = '915-w1700k-mt76-link-lifetime.patch'
+AIR_LINK = '916-w1700k-tx8-air-link.patch'
+PEER_CAP = '515-w1700k-peer-capacity.patch'
+HOST_CAP = '929-w1700k-peer-capacity.patch'
+BACKPORTS = '514-w1700k-nstr-link-station.patch'
+HOSTAPD = '928-w1700k-mld-nstr.patch'
+FIREWALL = '002-w1700k-default-flow-offload.patch'
+RELEASES = 'r6-package-releases.patch'
+FLOWSENSE = 'r6-flowsense.patch'
+CDM4 = '9999-w1700k-zzzzz-cdm4-accounting.patch'
+CDM4_ABI = 'airoha_tx8_cdm4.h'
+PPE = '9999-w1700k-zzzz-qdma-accounting.patch'
+RADIO_PATCHES = ((RADIO, 'radio_patch_sha256'), (WMM, 'wmm_patch_sha256'),
+                 (COUNTERS, 'counter_patch_sha256'), (MLO, 'mlo_patch_sha256'),
+                 (LIFETIME, 'lifetime_patch_sha256'), (AIR_LINK, 'air_patch_sha256'))
+R6_PATCHES = RADIO_PATCHES + ((PPE, 'ppe_patch_sha256'), (FIREWALL, 'fw4_patch_sha256'),
+                             (BACKPORTS, 'backports_patch_sha256'), (HOSTAPD, 'hostapd_patch_sha256'),
+                             (PEER_CAP, 'peer_cap_patch_sha256'), (HOST_CAP, 'host_cap_patch_sha256'),
+                             (CDM4, 'cdm4_patch_sha256'), (CDM4_ABI, 'cdm4_abi_sha256'))
+
+
+def overlay_path(name):
+    if name == FIREWALL:
+        return 'package/network/config/firewall4/patches/' + name
+    if name in (BACKPORTS, PEER_CAP):
+        return 'package/kernel/mac80211/patches/subsys/' + name
+    if name in (HOSTAPD, HOST_CAP):
+        return 'package/network/services/hostapd/patches/' + name
+    if name == CDM4_ABI:
+        return 'target/linux/airoha/files-6.18/drivers/net/ethernet/airoha/' + name
+    if name in (PPE, CDM4):
+        return 'target/linux/airoha/patches-6.18/' + name
+    return 'package/kernel/mt76/patches/' + name
+
+
+def read_spec(root, revision):
+    if revision not in REVISIONS:
+        raise ValueError('Unknown TX8 revision')
+    name = 'tx8.json' if revision == 'r5' else 'tx8-r6.json'
+    spec = json.loads((root / 'firmware' / name).read_bytes())
+    if not all(spec[k].endswith('-tx8-' + revision) for k in ('version', 'snapshot', 'build_directory')):
+        raise ValueError('Inconsistent TX8 revision')
+    return spec
+
+
+def selected_revision(lock):
+    rev = lock.get('tx8_revision', 'r5')
+    if rev not in REVISIONS or (lock.get('checked_npu_first_start') == 'tx8' and
+                                not lock['snapshot'].endswith('-tx8-' + rev)):
+        raise ValueError('TX8 revision differs from lock')
+    return rev
+
+
+def candidate(root, revision='r5'):
     lock = (root / 'firmware/source-lock.json').read_bytes()
-    spec = json.loads((root / 'firmware/tx8.json').read_bytes())
+    spec = read_spec(root, revision)
     if (spec['parent'] != sha256(lock).hexdigest() or
             spec['production_selected'] is not False or spec['physical'] is not False):
         raise ValueError('Expected the pinned TX7 parent and an offline TX8 candidate')
@@ -26,21 +86,62 @@ def substitute(path, old, new):
     path.write_text(text.replace(old, new))
 
 
-def select(root):
-    spec = candidate(root)
+def select(root, revision='r5'):
+    spec = candidate(root, revision)
     directory = root / 'firmware'
     pin = directory / 'source-lock.json'
     lock = json.loads(pin.read_bytes())
+    patch = (directory / 'tx8' / PROVIDER).read_bytes()
+    if sha256(patch).hexdigest() != spec['provider_patch_sha256']:
+        raise ValueError('TX8 provider patch differs from the candidate lock')
+    if revision == 'r6':
+        patches = [(name, (directory / 'tx8' / name).read_bytes(), spec[key])
+                   for name, key in R6_PATCHES]
+        if any(sha256(data).hexdigest() != pin for _, data, pin in patches):
+            raise ValueError('TX8 radio or PPE patch differs from the candidate lock')
+        releases = (directory / 'tx8' / RELEASES).read_bytes()
+        if sha256(releases).hexdigest() != spec['recipe_patch_sha256']:
+            raise ValueError('TX8 package release patch differs from the candidate lock')
+        ui = (directory / 'tx8' / FLOWSENSE).read_bytes()
+        if sha256(ui).hexdigest() != spec['flowsense_patch_sha256']:
+            raise ValueError('TX8 FlowSense patch differs from the candidate lock')
+        for name, data, digest in patches:
+            relative = overlay_path(name)
+            output = directory / 'overlay/openwrt' / relative
+            output.parent.mkdir(parents=True, exist_ok=True)
+            with output.open('xb') as f:
+                f.write(data)
+            lock['openwrt']['changed_files'].append(
+                dict(path=relative, mode='0o644', sha256=digest))
+        substitute(directory / 'patches/openwrt.patch', '+PKG_RELEASE:=7\n', '+PKG_RELEASE:=12\n')
+        with (directory / 'patches/openwrt.patch').open('ab') as out:
+            out.write(releases)
+            out.write(ui)
+        for path, digest in spec['flowsense_files'].items():
+            mode = '0o755' if '/libexec/rpcd/' in path else '0o644'
+            lock['openwrt']['changed_files'].append(dict(path=path, mode=mode, sha256=digest))
+        for path, digest in spec['recipes'].items():
+            lock['openwrt']['changed_files'].append(dict(path=path, mode='0o644', sha256=digest))
+        lock['tx8_revision'] = revision
     version = directory / 'overlay/openwrt/version'
     cfg = directory / 'build.config'
     substitute(cfg, version.read_text().strip(), spec['version'])
     if sha256(cfg.read_bytes()).hexdigest() != spec['config_sha256']:
         raise ValueError('Unexpected TX8 config')
     version.write_text(spec['version'] + '\n')
-    substitute(directory / 'patches/openwrt.patch', '$(PKG_RELEASE)-r3', '$(PKG_RELEASE)-r4')
+    substitute(directory / 'patches/openwrt.patch', '$(PKG_RELEASE)-r3', '$(PKG_RELEASE)-' + revision)
+    relative = 'target/linux/airoha/patches-6.18/' + PROVIDER
+    output = directory / 'overlay/openwrt' / relative
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open('xb') as f:
+        f.write(patch)
+    lock['openwrt']['changed_files'].append(dict(path=relative, mode='0o644',
+                                           sha256=spec['provider_patch_sha256']))
     changed = {row['path']: row for row in lock['openwrt']['changed_files']}
     changed['version']['sha256'] = sha256(version.read_bytes()).hexdigest()
     changed[RECIPE]['sha256'] = spec['recipe_sha256']
+    if revision == 'r6':
+        changed[MT76]['sha256'] = spec['mt76_recipe_sha256']
     for key in ('snapshot', 'build_directory', 'checked_npu_pair'):
         lock[key] = spec[key]
     lock.update(checked_npu_first_start='tx8', parent_source_lock=spec['parent'],
@@ -51,7 +152,9 @@ def select(root):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--destination', type=Path, default=ROOT / '.build/tx8-candidate')
-    out = parser.parse_args().destination.resolve()
+    parser.add_argument('--revision', choices=REVISIONS, default='r5')
+    args = parser.parse_args()
+    out = args.destination.resolve()
     if not out.is_relative_to(ROOT / '.build') or out == ROOT / '.build':
         parser.error('Use a fresh subdirectory under .build')
     rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
@@ -64,7 +167,7 @@ def main():
         subprocess.run(['tar', '-x', '-C', out], stdin=archive.stdout, check=True)
         if archive.wait():
             raise RuntimeError('Incomplete source export')
-    select(out)
+    select(out, args.revision)
     print(f'TX8 candidate exported from {rev} to {out}')
 
 

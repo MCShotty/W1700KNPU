@@ -1,0 +1,112 @@
+{
+  "tested_commit": "f6c1c2a20103c5a11e6b6c2f14a7348f53ec9d9e",
+  "physical": false,
+  "production_selected": false,
+  "complete_fit": false,
+  "throughput_measured": false,
+  "r5": {
+    "pair": {
+      "code": "267ec68e8e1dbb4dfee358a1d42c43d0130af5cd2e7612954c7e751d86e32dd8",
+      "data": "55a73940ea0a6289e2f6d220920b30fdb9f93034f1fbadaac9291d0aa84292e9"
+    },
+    "image_groups": 25,
+    "two_builds": true,
+    "activation_sha256": "527e93e10d206442fb7080c1201f50d622e5eb4eb5d838120eb05924ab0bbcf0",
+    "traffic_sha256": "2d68e3b745fb8ece1c86edee23caa1445456a1969fa316202b66060ff696e7ea",
+    "loader_cases": 60,
+    "rejected_mutants": 8,
+    "workers": 8,
+    "initial_exchanges": 339,
+    "rro_resets": 1025,
+    "journal_checks": 3075,
+    "refused_early": 38,
+    "mailbox_calls": 3415,
+    "peak_rv32_instructions": 87432446,
+    "rx": {
+      "selection": 32,
+      "congested": 16,
+      "copies": 8
+    },
+    "tx_accepted": 12,
+    "tx_busy": 12,
+    "txfree_schedules": 7
+  },
+  "r6": {
+    "pair": {
+      "code": "3763c6df00844ab9fa9187414f635fcba4602cd0269a1138a9ee69f0590583dd",
+      "data": "eb8201cdf08a31475879772dd1929a63a14984ce6582abc4199ab5084a2c53e0"
+    },
+    "image_groups": 25,
+    "two_builds": true,
+    "activation_sha256": "fc41c77f8719c94957e5f60236f4d13d5e69ab2971320b8d673ba2a84098da14",
+    "traffic_sha256": "a86eceea0ff907fbcae7af26965f742ea55de574991d922a159c5df5bced00b5",
+    "loader_cases": 60,
+    "rejected_mutants": 8,
+    "workers": 8,
+    "initial_exchanges": 339,
+    "rro_resets": 1025,
+    "journal_checks": 3075,
+    "refused_early": 38,
+    "mailbox_calls": 3415,
+    "peak_rv32_instructions": 87432446,
+    "rx": {
+      "selection": 32,
+      "congested": 16,
+      "copies": 8
+    },
+    "tx_accepted": 12,
+    "tx_busy": 12,
+    "txfree_schedules": 7
+  },
+  "triband": {
+    "report_sha256": "710c6f31cbc22934428160dccf76c08a51cb66455e1b447497d8dffc339a3cf5",
+    "matches_previous_workload": true,
+    "routed": {
+      "0": 3127,
+      "1": 1606,
+      "2": 1605
+    },
+    "rejected": 207,
+    "lookup_tests": 51,
+    "mode": "Original NPU pair with modeled GDMA and radio credits. WMM controls run in a separate driver harness."
+  },
+  "tx7_rebuild_matched": true,
+  "tx7_lock": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "mt76_release": 9,
+  "export_sha256": "3053463d6cb0391b6b8a30dc2c7d108f506524de6ece3ffc07a2b98c17e549ac",
+  "verified_overlay": 124,
+  "verified_radio_files": 15,
+  "wmm_patch": "ff46415a4b004a06ac711b66387a7857c978d10ddeefc03e2bd9fbfa1efb066c",
+  "arm64": {
+    "kernel": "6.18.64",
+    "llvm": "21.1.8",
+    "backports": "7.2",
+    "checked_objects": {
+      "mt76": "3e85e8af47898e923af869d5603194e5a99954aba3c0ee5a0a1f5092c7e1b256",
+      "mt76-connac-lib": "5311cb2bc6268a7910f5c584c57b28d9feffaa3b515548074ea40da3c27bd777",
+      "mt7996e": "3d1afbf862bf3ef6d983506cbf97eb29cd907641e303a94fcfb2f53eb336096f",
+      "airoha_npu": "6c05e04c67fae2f154f521c0e8489dcda407f250a7bc8c57baf96e824ade1151",
+      "airoha_ppe": "d30e6fd9069cc45c4a11eb34fc8bca138d3a8faec695d0a2e1315fa2b6edaac3"
+    },
+    "packaged_modules": false
+  },
+  "ghidra_receipt": "31253b322bc86dca713319cb15a8476483dbffd2533fb597506805420589989e",
+  "userspace": {
+    "hostapd_archive": "d1b9ca0e6aaaba928fc5d5b02c0084083e745a38ae1214d0e2dc5d1ea6d50393",
+    "hostapd_patches": 227,
+    "ucode_archive": "149deff35eca0d0aad2ff308023355def8453e71338cba3033483a13de63733f",
+    "openwrt_sha256": "3382e1a65d27836dd5f54fe4665a84c96baeade58c61e14a06931007abbdf1ed"
+  },
+  "discovery": {
+    "tests": 719,
+    "passed": 715,
+    "failures": 0,
+    "errors": 0,
+    "skipped": [
+      "test_selected_provider_probe_and_allocation_failures (test_npu_hw_start.EndpointTests.test_selected_provider_probe_and_allocation_failures)",
+      "test_original_checked_provider_stop_routing (test_npu_pcie_tail_evidence.TailEvidenceTests.test_original_checked_provider_stop_routing)",
+      "test_selected_idr_allocation_and_neighbor (test_npu_pcie_tail_evidence.TailEvidenceTests.test_selected_idr_allocation_and_neighbor)",
+      "test_selected_arm_callees_reproduce_both_receipts (test_tx6p3_rro_credits.CheckedRroCredits.test_selected_arm_callees_reproduce_both_receipts)"
+    ]
+  }
+}

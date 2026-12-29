@@ -38,6 +38,7 @@ headers, egress = packets.headers, packets.egress
 txdone, order, layout = headers.txdone, headers.order, headers.layout
 sha, execute = boot.sha, boot.execute
 COMMANDS = []
+TX8_TXBUF_PATCH = ROOT / 'firmware/tx8/tx-buffer-plan.patch'
 
 
 def run(command):
@@ -84,6 +85,15 @@ def build(*, destination=BUILD, negative_controls=True, rro_wire=False, tx8=Fals
     run([*common, '-std=c11', *sources, target, *host, '-shared', '-fPIC', '-o', paths[0]])
     run([*common, '-std=c11', *host, '--target=aarch64-none-elf', '-mgeneral-regs-only', '-nostdlib',
          f'--ld-path={lld}', f'-Wl,-T,{control.v1.LINKER}', '-o', paths[1]])
+    if tx8:
+        # The historical PCIe differential replay pins cold-tx-buffer.c in
+        # full. Apply the TX8 change only to this RV32 build's private copy.
+        original = BASE / 'cold-tx-buffer.c'
+        staged = target.with_name(original.name)
+        shutil.copyfile(original, staged)
+        subprocess.run(['git', 'apply', '--no-index', TX8_TXBUF_PATCH],
+                       cwd=staged.parent, check=True)
+        sources[sources.index(original)] = staged
     run([*common, *rv, *sources, target, BASE / 'startup.c', BASE / 'gdma.c',
          '-DNPU_EMULATION_BOOTSTRAP', '-DNPU_GDMA_POLL_LIMIT=65536',
          *(['-DNPU_EMULATION_RRO_WIRE'] if rro_wire else []), boot.PLATFORM,
@@ -120,7 +130,7 @@ def build(*, destination=BUILD, negative_controls=True, rro_wire=False, tx8=Fals
     parts['packets'] = component('packets', [packets.SOURCE, packets.ASM], packets.LINKER, parts['egress'])
     if rro_wire:
         parts['rro-wire'] = component('rro-wire',
-            [*[BASE / name for name in ('rro-lifetime.c', 'rro-native.c', 'rro-wire.c', 'rro-session.c')],
+            [*[BASE / name for name in ('rro-lifetime.c', 'rro-native.c', 'rro-wire.c', 'tx8-rro.c' if tx8 else 'rro-session.c')],
              TESTS / 'rro-wire-native-platform.c', TESTS / 'rro-wire-native-veneers.S'],
             TESTS / 'rro-wire-native-emulation.ld', paths[2])
     if negative_controls:
@@ -151,6 +161,8 @@ def memory_layout(parts, *, original_code_bytes=None, negative_controls=True):
         ('startup', native.STARTUP, native.STARTUP + 64),
         ('bootstrap', native.BOOT, native.BOOT + 80), ('plan', native.PLAN, native.PLAN + 48),
         ('session', boot.SESSION, boot.SESSION + 20), ('loader-identity', boot.LOADER, boot.LOADER + 8))]
+    if 'cdm4' in parts:
+        occupied.append(dict(component='cdm4-sram', start=SRAM + 0x4800, end=SRAM + 0x5c28))
     for i, a in enumerate(occupied):
         for b in occupied[i + 1:]:
             assert a['end'] <= b['start'] or b['end'] <= a['start'], ('composition-overlap', a, b)

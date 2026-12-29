@@ -21,6 +21,10 @@ TX6_PAIR = ('49ba6adb156d115dc0aaebae8a9b16632b0eeba5cb65cf090baa32a5817109b4',
             'e73c5866451df708806c18c8a7511f8626754ab348d57fce7ba4a8581732ee13')
 RX_PUBLISH_SITE, RX_PUBLISH_ENTRY = CODE + 0xf5fe, CODE + 0x5402c
 RX_PUBLISH_SYMBOL, RX_PUBLISH_BEFORE = 'w1700k_rx_publish_owner', 'a2471cc0'
+CDM4_SITE, CDM4_ENTRY = CODE + 0x9eb6, CODE + 0x55000
+CDM4_SYMBOL, CDM4_BEFORE = 'w1700k_cdm4_forward', 'ef504033'
+CDM4_HEADER = SRAM + 0x5c00
+CDM4_BYTES = struct.pack('<4I', 0x31445741, 1, 0x4800, 128)
 RX_PUBLISH_PROFILE = 'mt7996-native-cold-v3'
 COMPONENTS = frozenset(('base', 'bridge', 'reset', 'allocator', 'txdone', 'order', 'headers',
                         'egress', 'packets', 'cold-pages', 'rx-stats', 'cold-packets', 'cold-tx', 'cold-descriptor', 'cold-tx-buffer', 'cold-rx-event', 'cold-txdone', 'cold-rx-pcie', 'cold-pcie-tail', 'cold-inode', 'rro-wire'))
@@ -135,13 +139,16 @@ def descriptor(code, payload):
     return struct.pack('<16I', *fields) + hashlib.sha256(code).digest() + hashlib.sha256(payload).digest()
 
 
-def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=False, rx_publish=False):
+def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=False, rx_publish=False, cdm4=False):
     sites = HOOK_SITES - {CODE + off for off in TXDONE_RETURN} if previous else HOOK_SITES
     if cold_rings:
         sites = sites | {COLD_RING_CALL}
     if rx_publish:
         require(cold_rings and not previous, 'rx-publish-requires-cold-rings')
         sites = sites | {RX_PUBLISH_SITE}
+    if cdm4:
+        require(rx_publish, 'cdm4-requires-ordered-rx')
+        sites = sites | {CDM4_SITE}
     require(len(hooks) == len(sites) and {p['site'] for p in hooks} == sites, 'incomplete-hook-set')
     for patch in hooks:
         return_hook = TXDONE_RETURN.get(patch['site'] - CODE)
@@ -149,17 +156,25 @@ def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=Fal
             require(patch.get('component') == 'txdone' and (patch.get('symbol'), patch.get('before')) == return_hook,
                     'wrong-txdone-return-hook')
         require(len(bytes.fromhex(patch['before'])) == HOOK_WIDTHS.get(patch['site'], 4), 'hook-width')
-        require(patch.get('rd', 0) == int(patch['site'] in (CODE + 0x52ca, COLD_RING_CALL)), 'hook-link-register')
+        require(patch.get('rd', 0) == int(patch['site'] in (CODE + 0x52ca, COLD_RING_CALL, CDM4_SITE)), 'hook-link-register')
         if patch['site'] == COLD_RING_CALL:
             require((patch['before'],patch.get('component'),patch.get('symbol'),patch['target']) ==
                     ('ef10804b','cold-rings','w1700k_cold_ring_gate',COLD_RING_ENTRY), 'wrong-cold-ring-hook')
+        if patch['site'] == CDM4_SITE or patch.get('component') == 'cdm4':
+            require((patch['site'], patch['before'], patch.get('component'), patch.get('symbol'), patch['target']) ==
+                    (CDM4_SITE, CDM4_BEFORE, 'cdm4', CDM4_SYMBOL, CDM4_ENTRY), 'wrong-cdm4-hook')
         if patch['site'] == RX_PUBLISH_SITE or patch.get('component') == 'rx-publish':
             require((patch['site'], patch['before'], patch.get('component'), patch.get('symbol'), patch['target']) ==
                     (RX_PUBLISH_SITE, RX_PUBLISH_BEFORE, 'rx-publish', RX_PUBLISH_SYMBOL, RX_PUBLISH_ENTRY),
                     'wrong-rx-publish-hook')
     require(len(edits) == 1 and all(edits[0].get(k) == v for k, v in BRIDGE_EDIT.items()), 'wrong-data-edit')
-    require(len(initializers) == 1 and initializers[0]['address'] == STARTUP_ADDRESS and
+    require(initializers and initializers[0]['address'] == STARTUP_ADDRESS and
             bytes.fromhex(initializers[0]['bytes']) == STARTUP_BYTES, 'wrong-startup-initializer')
+    if cdm4:
+        require(len(initializers) == 2 and initializers[1]['address'] == CDM4_HEADER and
+                bytes.fromhex(initializers[1]['bytes']) == CDM4_BYTES, 'wrong-cdm4-header')
+    else:
+        require(len(initializers) == 1, 'wrong-startup-initializer')
     require(len(slots) == 3 and {s['address']: s['bytes'] for s in slots} == LOADER_SLOTS, 'wrong-loader-slots')
 
 
@@ -184,15 +199,19 @@ def assemble(code, data, components, patches, edits=(), initializers=(), loader_
     require(sha(code) == CODE_SHA and sha(data) == DATA_SHA, 'wrong-original-pair')
     cold_rings = 'cold-rings' in components
     rx_publish = 'rx-publish' in components
-    profile(patches, edits, initializers, loader_slots, cold_rings=cold_rings, rx_publish=rx_publish)
+    cdm4 = 'cdm4' in components
+    profile(patches, edits, initializers, loader_slots, cold_rings=cold_rings, rx_publish=rx_publish, cdm4=cdm4)
     require(set(components) == COMPONENTS | ({'cold-rings'} if cold_rings else set()) |
-            ({'rx-publish'} if rx_publish else set()), 'incomplete-components')
+            ({'rx-publish'} if rx_publish else set()) | ({'cdm4'} if cdm4 else set()), 'incomplete-components')
     sections, occupied, tables, sizes = [], [], {}, {}
     provenance = {}
     for name, path in components.items():
         binary = elf(path)
         tables[name] = {s.name: s['st_value'] for s in binary.get_section_by_name('.symtab').iter_symbols() if s.name}
         sizes[name] = {s.name: s['st_size'] for s in binary.get_section_by_name('.symtab').iter_symbols() if s.name}
+        if name == 'cdm4':
+            require(binary['e_entry'] == tables[name].get(CDM4_SYMBOL) == CDM4_ENTRY and
+                    tables[name].get('w1700k_native_band_forward') == CODE + 0xf1ea, 'wrong-cdm4-entry')
         if name == 'rx-publish':
             check_rx_publish_elf(binary)
         provenance[name] = dict(path=str(path), sha256=sha(Path(path).read_bytes()))
@@ -331,7 +350,11 @@ def validate(code, data, manifest):
     previous = not cold_rings and not any(p['site']-CODE in TXDONE_RETURN for p in hooks) and not any(
         r['section'] == '.txdone_return_state' for r in manifest['sections'])
     components = COMPONENTS | ({'cold-rings'} if cold_rings else set()) | ({'rx-publish'} if rx_publish else set())
-    profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings, rx_publish=rx_publish)
+    cdm4 = ('cdm4' in manifest['components'] or
+            code[CDM4_SITE-CODE:CDM4_SITE-CODE+4] == jal(CDM4_SITE, CDM4_ENTRY, 1))
+    if cdm4:
+        components = components | {'cdm4'}
+    profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings, rx_publish=rx_publish, cdm4=cdm4)
     original = bytearray(code[:ORIGINAL_CODE_BYTES])
     for patch in hooks:
         site, before = patch['site'], bytes.fromhex(patch['before'])
@@ -370,6 +393,11 @@ def validate(code, data, manifest):
         require(any(s['component'] == 'order' and s['section'] == '.text' and s['flags'] == 6 and s['end'] == entry
                     for s in manifest['sections']), 'wrong-rx-publish-placement')
         require(code[entry-CODE:entry-CODE+16] == rx_publish_body(), 'rx-publish-readback')
+    if cdm4:
+        rows = [r for r in manifest['sections'] if r['component'] == 'cdm4']
+        require(len(rows) == 1 and rows[0]['section'] == '.cdm4' and rows[0]['flags'] == 6 and
+                rows[0]['start'] == CDM4_ENTRY and rows[0]['end'] <= CDM4_ENTRY + 4096 and
+                rows[0]['zero_fill'] is False, 'wrong-cdm4-section')
     page = CODE + 0x53000
     state = [row for row in manifest['sections'] if overlaps((row['start'], row['end']), (page, page + 4096))]
     if not previous:
@@ -396,6 +424,8 @@ def validate(code, data, manifest):
     expected_data = bytearray(DESCRIPTOR_OFFSET)
     expected_data[:ORIGINAL_DATA_BYTES] = data[:ORIGINAL_DATA_BYTES]
     expected_data[STARTUP_ADDRESS - SRAM:STARTUP_ADDRESS - SRAM + len(STARTUP_BYTES)] = STARTUP_BYTES
+    if cdm4:
+        expected_data[CDM4_HEADER - SRAM:CDM4_HEADER - SRAM + len(CDM4_BYTES)] = CDM4_BYTES
     for slot in slots:
         offset = slot['address'] - SRAM
         require(data[offset:offset + slot['bytes']] == bytes(slot['bytes']), 'provisioned-loader-slot')

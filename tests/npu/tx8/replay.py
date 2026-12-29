@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild and exercise the committed TX8 candidate in an isolated local directory."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -20,7 +21,7 @@ def verify(file, pin):
         raise ValueError(f"Digest mismatch for {file}")
 
 
-def run(repo):
+def run(repo, revision="r5", carrier_git=None, mt76_git=None):
     commit = subprocess.check_output(
         ["git", "-C", str(repo), "rev-parse", "HEAD"], text=True
     ).strip()
@@ -40,6 +41,24 @@ def run(repo):
         if not shutil.which(tool):
             raise SystemExit(f"Missing {tool}. See the replay instructions.")
     paths = ["firmware", "tools", "tests", "research/checkpoints", "releases/Daybreak21-R1"]
+    if revision == "r6":
+        if not shutil.which("patch"):
+            raise SystemExit("Install GNU patch for the radio replay.")
+        carrier_git = (carrier_git or repo / ".build/audit-openwrt").resolve()
+        mt76_git = (mt76_git or repo / ".build/audit-mt76").resolve()
+        lock = json.loads((repo / "firmware/source-lock.json").read_bytes())
+        for directory, pin in ((carrier_git, lock["openwrt"]["base"]), (mt76_git, lock["mt76"])):
+            if (
+                not directory.is_dir()
+                or subprocess.run(
+                    ["git", "-C", directory, "cat-file", "-e", pin + "^{commit}"]
+                ).returncode
+            ):
+                raise SystemExit(
+                    f"Missing {pin} in {directory}. Supply --carrier-git and --mt76-git (see r6 report)."
+                )
+        paths.append("research/stock/WXK001-05.00.30.82.bin.parts")
+        paths.append("research/stock/WXK001-05.00.30.82.bin.parts.json")
     repo = repo.resolve()
     if not (repo / "firmware/source-lock.json").is_file():
         raise SystemExit("Specify the W1700KNPU checkout.")
@@ -65,9 +84,9 @@ def run(repo):
     (job / "tmp").mkdir()
     os.environ["TMPDIR"] = str(job / "tmp")
     sys.path.insert(0, str(job / "tools"))
-    from tx8_candidate import select
+    from tx8_candidate import read_spec, select
 
-    select(job)
+    spec = read_spec(job, revision)
     import verify_merged_image as fit
     import npu_image as image
 
@@ -103,6 +122,18 @@ def run(repo):
         (vendor / name).write_bytes(data)
         verify(vendor / name, pin)
 
+    if revision == "r6":
+        # Build the comparison pair while the unmodified TX7 parent lock is
+        # still selected. An r6 export cannot be asked to stage r5 binaries.
+        call(
+            sys.executable,
+            "tools/build_npu_pair.py",
+            "--revision",
+            "r5",
+            "--output",
+            job / ".local/r5-control",
+        )
+    select(job, revision)
     dtb = Path(".local/npu-bootmem/candidate/an7581-w1700k-ubi.dtb")
     dtb.parent.mkdir(parents=True)
     call(
@@ -130,8 +161,8 @@ def run(repo):
     for patch in sorted(patches.glob("999*.patch")):
         if any(f"+++ b/{p}\n" in patch.read_text() for p in (KERNEL_C, KERNEL_H)):
             call("git", "apply", "--include=" + KERNEL_C, "--include=" + KERNEL_H, patch, cwd=k)
-    verify(k / KERNEL_C, "e3b8356f852e232a3384d043a0ddca41c66631431a15a0770beff0561a6d5211")
-    verify(k / KERNEL_H, "50d94c3b480b836d5fc59b2d256fcb0e20cd8ba62d511b0ad30d5e0e86cc10e0")
+    verify(k / KERNEL_C, spec["driver_sha256"])
+    verify(k / KERNEL_H, spec["header_sha256"])
     for name in ("npu-pair", "npu-repeat"):
         call(sys.executable, "tools/build_npu_pair.py", "--output", job / ".local" / name)
     call(
@@ -176,6 +207,21 @@ def run(repo):
         "--report",
         job / "traffic.json",
     )
+    if revision == "r6":
+        call(
+            sys.executable,
+            bundle / "triband/check.py",
+            "--pair",
+            job / ".local/npu-pair",
+            "--compare-pair",
+            job / ".local/r5-control",
+            "--carrier-git",
+            carrier_git,
+            "--mt76-git",
+            mt76_git,
+            "--report",
+            job / "triband.json",
+        )
     result = json.loads((job / "activation.json").read_text())
     print(
         json.dumps(
@@ -193,4 +239,13 @@ def run(repo):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Run with Python assertions enabled")
-    run(ROOT)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", choices=("r5", "r6"), default="r5")
+    parser.add_argument(
+        "--carrier-git", type=Path, help="Local Git checkout containing the pinned OpenWrt carrier"
+    )
+    parser.add_argument(
+        "--mt76-git", type=Path, help="Local Git checkout containing the pinned mt76 commit"
+    )
+    args = parser.parse_args()
+    run(ROOT, args.revision, args.carrier_git, args.mt76_git)

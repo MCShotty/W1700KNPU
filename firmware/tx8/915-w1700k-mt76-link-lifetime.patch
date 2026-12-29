@@ -1,0 +1,731 @@
+Subject: [PATCH] mt76: keep the negotiated peer pair through removal and rejoin
+
+Adapt the link lifetime, queue locking, PS sync and per-link statistics
+fixes from Felix Fietkau and other OpenWrt mt76 contributors to 0936617d
+with the checked DMA, recovery and TX8 r6 queue patches already applied.
+Preserve the local recovery barriers. Detach TWT list nodes before link
+destruction. Keep the firmware setup WCID in later MLD records.
+
+Upstream: https://github.com/openwrt/mt76
+commit 9571590bea6f6ea02cd5d38247e8d940291b9512 Felix Fietkau <nbd@nbd.name>
+commit 331cd72f152021b5cf987bf8c6cfb97d3b5905f8 Felix Fietkau <nbd@nbd.name>
+commit 1e9bb71de507b3cc86c9c6b38dda4ef8c122f33f Felix Fietkau <nbd@nbd.name>
+commit 2b4a2a162a1b6ed3cf1e38af57dbdeaeec3a8630 Felix Fietkau <nbd@nbd.name>
+commit 8c5c04e07ae2722aea0a58e5a8b15d469b8d2961 Felix Fietkau <nbd@nbd.name>
+commit ad7f25333da9277555f6e8dea92edf3b24e680d9 Felix Fietkau <nbd@nbd.name>
+commit bd734e614694d5b485124f6aa07f3eb21dda59da Felix Fietkau <nbd@nbd.name>
+commit e3cc87292ff97a0352be3748fe9624f790812c51 Felix Fietkau <nbd@nbd.name>
+commit 4bbb6457ff86f1aa7ae76368dc148b9fc9176811 Felix Fietkau <nbd@nbd.name>
+commit 742a17ccb29e7fd0d0ef950ca5264ef78dd4d1aa Felix Fietkau <nbd@nbd.name>
+commit 7b0f303b127196ea2c3ef1e8c065906ccebb0e06 Felix Fietkau <nbd@nbd.name>
+commit 5d85015105da7932a8639efd4befaac67e07f229 Felix Fietkau <nbd@nbd.name>
+commit 2ca4d4280cdd9e0bb88c8843b56b4f870f7a5fc8 Eason Lai <eason.lai@mediatek.com>
+
+--- a/mac80211.c
++++ b/mac80211.c
+@@ -430,7 +430,6 @@
+ 	struct wiphy *wiphy = hw->wiphy;
+ 
+ 	INIT_LIST_HEAD(&phy->tx_list);
+-	spin_lock_init(&phy->tx_lock);
+ 	INIT_DELAYED_WORK(&phy->roc_work, mt76_roc_complete_work);
+ 	INIT_DELAYED_WORK(&phy->scan_work, mt76_scan_work);
+ 
+@@ -710,6 +709,7 @@
+ 	spin_lock_init(&dev->cc_lock);
+ 	spin_lock_init(&dev->status_lock);
+ 	spin_lock_init(&dev->wed_lock);
++	spin_lock_init(&dev->tx_lock);
+ 	mutex_init(&dev->mutex);
+ 	mutex_init(&dev->napi_lifetime.mutex);
+ 	mutex_init(&dev->npu_dma.lock);
+@@ -1904,7 +1904,6 @@
+ 
+ void mt76_wcid_cleanup(struct mt76_dev *dev, struct mt76_wcid *wcid)
+ {
+-	struct mt76_phy *phy = mt76_dev_phy(dev, wcid->phy_idx);
+ 	struct ieee80211_hw *hw;
+ 	struct sk_buff_head list;
+ 	struct sk_buff *skb;
+@@ -1924,7 +1923,7 @@
+ 		list_del_init(&wcid->poll_list);
+ 	spin_unlock_bh(&dev->sta_poll_lock);
+ 
+-	spin_lock_bh(&phy->tx_lock);
++	spin_lock_bh(&dev->tx_lock);
+ 
+ 	if (!list_empty(&wcid->tx_list))
+ 		list_del_init(&wcid->tx_list);
+@@ -1937,7 +1936,7 @@
+ 	skb_queue_splice_tail_init(&wcid->tx_offchannel, &list);
+ 	spin_unlock(&wcid->tx_offchannel.lock);
+ 
+-	spin_unlock_bh(&phy->tx_lock);
++	spin_unlock_bh(&dev->tx_lock);
+ 
+ 	while ((skb = __skb_dequeue(&list)) != NULL) {
+ 		hw = mt76_tx_status_get_hw(dev, skb);
+@@ -1952,7 +1951,8 @@
+ 		return;
+ 
+ 	spin_lock_bh(&dev->sta_poll_lock);
+-	if (list_empty(&wcid->poll_list))
++	if (rcu_access_pointer(dev->wcid[wcid->idx]) == wcid &&
++	    list_empty(&wcid->poll_list))
+ 		list_add_tail(&wcid->poll_list, &dev->sta_poll_list);
+ 	spin_unlock_bh(&dev->sta_poll_lock);
+ }
+--- a/mt76.h
++++ b/mt76.h
+@@ -925,7 +925,6 @@
+ 	unsigned int num_sta;
+ 	u8 band_idx;
+ 
+-	spinlock_t tx_lock;
+ 	struct list_head tx_list;
+ 	struct mt76_queue *q_tx[__MT_TXQ_MAX];
+ 
+@@ -1057,6 +1056,8 @@
+ 
+ 	struct mt76_worker tx_worker;
+ 	struct napi_struct tx_napi;
++	/* protects the tx_list of every phy */
++	spinlock_t tx_lock;
+ 
+ 	spinlock_t token_lock;
+ 	struct idr token;
+--- a/mt7996/init.c
++++ b/mt7996/init.c
+@@ -1418,7 +1418,7 @@
+ 		return ret;
+ 
+ 	/* Beacon and mgmt frames should occupy wcid 0 */
+-	idx = mt76_wcid_alloc(dev->mt76.wcid_mask, MT7996_WTBL_STA);
++	idx = mt76_wcid_alloc(dev->mt76.wcid_mask, mt7996_wtbl_sta_limit(dev));
+ 	if (idx)
+ 		return -ENOSPC;
+ 
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -2613,6 +2613,24 @@
+ }
+ 
+ static void
++mt7996_mac_reset_sta_ps(struct mt7996_dev *dev)
++{
++	int i;
++
++	rcu_read_lock();
++	for (i = 0; i < ARRAY_SIZE(dev->mt76.wcid); i++) {
++		struct mt76_wcid *wcid = mt76_wcid_ptr(dev, i);
++
++		if (!wcid_to_sta(wcid) ||
++		    !test_bit(MT_WCID_FLAG_PS, &wcid->flags))
++			continue;
++
++		mt76_sta_ps_transition(&dev->mt76, wcid, false);
++	}
++	rcu_read_unlock();
++}
++
++static void
+ mt7996_mac_reset_vif_iter(void *data, u8 *mac, struct ieee80211_vif *vif)
+ {
+ 	struct mt76_vif_link *mlink = (struct mt76_vif_link *)vif->drv_priv;
+@@ -2638,6 +2656,7 @@
+ mt7996_mac_full_reset(struct mt7996_dev *dev)
+ {
+ 	struct ieee80211_hw *hw = mt76_hw(dev);
++	struct mt7996_twt_flow *flow, *tmp;
+ 	struct mt7996_phy *phy;
+ 	LIST_HEAD(list);
+ 	int i, ret;
+@@ -2683,6 +2702,16 @@
+ 	dev->mld_idx_mask = 0;
+ 	dev->mld_remap_idx_mask = 0;
+ 
++	/* Detach the agreement nodes before the station links are released. */
++	list_for_each_entry_safe(flow, tmp, &dev->twt_list, list) {
++		struct mt7996_sta_link *link;
++
++		link = container_of(flow, struct mt7996_sta_link, twt.flow[flow->id]);
++		WRITE_ONCE(link->twt.flowid_mask, link->twt.flowid_mask & ~BIT(flow->id));
++		list_del_init(&flow->list);
++	}
++	dev->twt.table_mask = 0;
++	dev->twt.n_agrt = 0;
+ 	ieee80211_iterate_stations_atomic(hw, mt7996_mac_reset_sta_iter, dev);
+ 	mt76_reset_device(&dev->mt76);
+ 	ieee80211_iterate_active_interfaces_atomic(hw,
+@@ -2690,7 +2719,6 @@
+ 						   mt7996_mac_reset_vif_iter, dev);
+ 
+ 	INIT_LIST_HEAD(&dev->sta_rc_list);
+-	INIT_LIST_HEAD(&dev->twt_list);
+ 
+ 	spin_lock_bh(&dev->wed_rro.lock);
+ 	list_splice_init(&dev->wed_rro.poll_list, &list);
+@@ -2705,7 +2733,7 @@
+ 		kfree(e);
+ 	}
+ 
+-	i = mt76_wcid_alloc(dev->mt76.wcid_mask, MT7996_WTBL_STA);
++	i = mt76_wcid_alloc(dev->mt76.wcid_mask, mt7996_wtbl_sta_limit(dev));
+ 	dev->mt76.global_wcid.idx = i;
+ 	dev->recovery.hw_full_reset = false;
+ 
+@@ -2839,6 +2867,7 @@
+ 	if (ret)
+ 		goto npu_recovery_failed;
+ 
++	mt7996_mac_reset_sta_ps(dev);
+ 	/* enable DMA Rx/Tx and interrupt */
+ 	mt7996_dma_start(dev, false, false);
+ 
+@@ -3601,15 +3630,18 @@
+ 	}
+ 	flow->tsf = le64_to_cpu(twt_agrt->twt);
+ 
++	WRITE_ONCE(msta_link->twt.flowid_mask,
++		   msta_link->twt.flowid_mask | BIT(flowid));
+ 	if (mt7996_mcu_twt_agrt_update(dev, &msta->vif->deflink, flow,
+ 				       MCU_TWT_AGRT_ADD)) {
++		WRITE_ONCE(msta_link->twt.flowid_mask,
++			   msta_link->twt.flowid_mask & ~BIT(flowid));
+ 		list_del(&flow->list);
+ 		goto unlock;
+ 	}
+ 
+ 	setup_cmd = TWT_SETUP_CMD_ACCEPT;
+ 	dev->twt.table_mask |= BIT(table_id);
+-	msta_link->twt.flowid_mask |= BIT(flowid);
+ 	dev->twt.n_agrt++;
+ 
+ unlock:
+@@ -3641,7 +3673,8 @@
+ 		return;
+ 
+ 	list_del_init(&flow->list);
+-	msta_link->twt.flowid_mask &= ~BIT(flowid);
++	WRITE_ONCE(msta_link->twt.flowid_mask,
++		   msta_link->twt.flowid_mask & ~BIT(flowid));
+ 	dev->twt.table_mask &= ~BIT(flow->table_id);
+ 	dev->twt.n_agrt--;
+ }
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -1327,6 +1327,8 @@
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+ 
+ 	msta->deflink_id = link_id;
++	if (msta->seclink_id == IEEE80211_LINK_UNSPECIFIED)
++		msta->seclink_id = link_id;
+ 	mt7996_sta_init_txq_wcid(sta, idx);
+ }
+ 
+@@ -1363,6 +1365,9 @@
+ 
+ 	if (msta->deflink_id != link_id)
+ 		return;
++
++	if (msta->seclink_id == link_id)
++		msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
+ 
+ 	msta->deflink_id = IEEE80211_LINK_UNSPECIFIED;
+ 	if (msta->seclink_id == link_id)
+@@ -1376,8 +1381,7 @@
+ 				       msta_seclink->wcid.idx);
+ }
+ 
+-static u8
+-mt7996_sta_seclink_get(struct mt7996_dev *dev, struct mt7996_sta *msta)
++u8 mt7996_sta_seclink_get(struct mt7996_dev *dev, struct mt7996_sta *msta)
+ {
+ 	struct mt7996_sta_link *msta_link;
+ 	unsigned int link_id;
+@@ -1416,7 +1420,7 @@
+ 	if (!phy)
+ 		return -EINVAL;
+ 
+-	idx = mt76_wcid_alloc(dev->mt76.wcid_mask, MT7996_WTBL_STA);
++	idx = mt76_wcid_alloc(dev->mt76.wcid_mask, mt7996_wtbl_sta_limit(dev));
+ 	if (idx < 0)
+ 		return -ENOSPC;
+ 
+@@ -1443,6 +1447,7 @@
+ 	msta_link->wcid.link_id = link_id;
+ 	msta_link->wcid.link_valid = !!sta->valid_links;
+ 	msta_link->wcid.def_wcid = &msta->deflink.wcid;
++	clear_bit(MT_WCID_FLAG_PS, &msta_link->wcid.flags);
+ 
+ 	if (link_sta->sta->tdls)
+ 		set_bit(MT_WCID_FLAG_TDLS_PEER, &msta_link->wcid.flags);
+@@ -1453,7 +1458,6 @@
+ 	ewma_signal_init(&msta_link->wcid.rssi);
+ 
+ 	rcu_assign_pointer(msta->link[link_id], msta_link);
+-	msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
+ 
+ 	mt7996_mac_wtbl_update(dev, idx, MT_WTBL_UPDATE_ADM_COUNT_CLEAR);
+ 
+@@ -1473,6 +1477,9 @@
+ 	msta_link = mt76_dereference(msta->link[link_id], &dev->mt76);
+ 	if (!msta_link)
+ 		return;
++
++	if (flush)
++		rcu_assign_pointer(dev->mt76.wcid[msta_link->wcid.idx], NULL);
+ 
+ 	spin_lock_bh(&dev->mt76.sta_poll_lock);
+ 	if (!list_empty(&msta_link->wcid.poll_list))
+@@ -1489,7 +1496,9 @@
+ 
+ 		mt7996_sta_deflink_release(dev, sta, link_id);
+ 		msta_link->wcid.link_valid = false;
+-		msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
++		/* the firmware keeps the link pair of its last MLD setup */
++		if (msta->seclink_id == link_id)
++			msta->seclink_id = msta->deflink_id;
+ 	}
+ 
+ 	if (flush) {
+@@ -1500,7 +1509,6 @@
+ 			phy->mt76->num_sta--;
+ 
+ 		rcu_assign_pointer(msta->link[link_id], NULL);
+-		rcu_assign_pointer(dev->mt76.wcid[msta_link->wcid.idx], NULL);
+ 		mt76_wcid_mask_clear(dev->mt76.wcid_mask, msta_link->wcid.idx);
+ 		if (msta_link != &msta->deflink)
+ 			kfree_rcu(msta_link, rcu_head);
+@@ -1570,7 +1578,6 @@
+ 			if (msta->deflink_id == IEEE80211_LINK_UNSPECIFIED)
+ 				mt7996_sta_deflink_set(sta, link_id,
+ 						       msta_link->wcid.idx);
+-			msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
+ 			returned |= BIT(link_id);
+ 			continue;
+ 		}
+@@ -1676,8 +1683,11 @@
+ {
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+ 	struct mt7996_vif *mvif = (struct mt7996_vif *)vif->drv_priv;
+-	unsigned long links = sta->valid_links ? sta->valid_links : BIT(0);
++	unsigned long links = BIT(0);
+ 	int err;
++
++	if (sta->valid_links)
++		links = sta->valid_links & vif->active_links;
+ 
+ 	mutex_lock(&dev->mt76.mutex);
+ 
+@@ -1691,6 +1701,8 @@
+ 	msta->ba_rx_mask = 0;
+ 	msta->vif = mvif;
+ 	err = mt7996_mac_sta_add_links(dev, vif, sta, links);
++	if (!err)
++		msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
+ 
+ 	mutex_unlock(&dev->mt76.mutex);
+ 
+@@ -1965,8 +1977,10 @@
+ 	unsigned int link_id;
+ 	int err;
+ 
+-	if (msta->conn_state == CONN_STATE_DISCONNECT)
++	if (msta->conn_state == CONN_STATE_DISCONNECT) {
++		msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
+ 		return 0;
++	}
+ 
+ 	links &= mt7996_mac_sta_links(dev, vif, sta);
+ 	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
+@@ -2039,6 +2053,9 @@
+ 			return err;
+ 	}
+ 
++	if (joined)
++		msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
++
+ 	return mt7996_mac_sta_links_ba_add(dev, vif, sta, new_links | resumed);
+ }
+ 
+@@ -2149,10 +2166,18 @@
+ 		      struct ieee80211_sta *sta)
+ {
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
++	struct mt7996_sta_link *link = &msta->deflink;
+ 	int i;
+ 
+ 	mt7996_tx8_transition(dev, vif, true);
+ 	mutex_lock(&dev->mt76.mutex);
++	/* A failed TWT deletion can leave the entry live in firmware.
++	 * Retain the table reservation until reset, unlink its host node.
++	 */
++	for (i = 0; i < ARRAY_SIZE(link->twt.flow); i++)
++		if (link->twt.flowid_mask & BIT(i))
++			list_del_init(&link->twt.flow[i].list);
++	WRITE_ONCE(link->twt.flowid_mask, 0);
+ 	for (i = 0; i < ARRAY_SIZE(msta->link); i++)
+ 		mt7996_mac_sta_remove_link(dev, sta, i, true);
+ 	mutex_unlock(&dev->mt76.mutex);
+@@ -2650,10 +2675,13 @@
+ 				  struct ieee80211_sta *sta,
+ 				  struct station_info *sinfo)
+ {
++	u32 tx_packets = 0, rx_packets = 0, tx_failed = 0, tx_retries = 0;
+ 	struct mt7996_dev *dev = mt7996_hw_dev(hw);
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+ 	struct mt7996_sta_link *msta_link;
++	u64 tx_bytes = 0, rx_bytes = 0;
+ 	struct rate_info *txrate;
++	unsigned int link_id;
+ 
+ 	rcu_read_lock();
+ 
+@@ -2678,10 +2706,24 @@
+ 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_BITRATE);
+ 	}
+ 
+-	sinfo->tx_failed = msta_link->wcid.stats.tx_failed;
++	for (link_id = 0; link_id < ARRAY_SIZE(msta->link); link_id++) {
++		struct mt7996_sta_link *iter = mt7996_sta_link(msta, link_id);
++
++		if (!iter)
++			continue;
++
++		tx_failed += iter->wcid.stats.tx_failed;
++		tx_retries += iter->wcid.stats.tx_retries;
++		tx_bytes += iter->wcid.stats.tx_bytes;
++		rx_bytes += iter->wcid.stats.rx_bytes;
++		tx_packets += iter->wcid.stats.tx_packets;
++		rx_packets += iter->wcid.stats.rx_packets;
++	}
++
++	sinfo->tx_failed = tx_failed;
+ 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_FAILED);
+ 
+-	sinfo->tx_retries = msta_link->wcid.stats.tx_retries;
++	sinfo->tx_retries = tx_retries;
+ 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_RETRIES);
+ 
+ 	sinfo->ack_signal = (s8)msta_link->ack_signal;
+@@ -2692,16 +2734,16 @@
+ 	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_ACK_SIGNAL_AVG);
+ 
+ 	if (mtk_wed_device_active(&dev->mt76.mmio.wed)) {
+-		sinfo->tx_bytes = msta_link->wcid.stats.tx_bytes;
++		sinfo->tx_bytes = tx_bytes;
+ 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_BYTES64);
+ 
+-		sinfo->rx_bytes = msta_link->wcid.stats.rx_bytes;
++		sinfo->rx_bytes = rx_bytes;
+ 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_RX_BYTES64);
+ 
+-		sinfo->tx_packets = msta_link->wcid.stats.tx_packets;
++		sinfo->tx_packets = tx_packets;
+ 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_TX_PACKETS);
+ 
+-		sinfo->rx_packets = msta_link->wcid.stats.rx_packets;
++		sinfo->rx_packets = rx_packets;
+ 		sinfo->filled |= BIT_ULL(NL80211_STA_INFO_RX_PACKETS);
+ 	}
+ 
+@@ -3087,15 +3129,16 @@
+ 	struct mt76_ethtool_worker_info *wi = wi_data;
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+ 	struct mt7996_sta_link *msta_link;
++	unsigned int link_id;
+ 
+ 	if (msta->vif->deflink.mt76.idx != wi->idx)
+ 		return;
+ 
+-	msta_link = mt7996_sta_link(msta, msta->deflink_id);
+-	if (!msta_link)
+-		return;
+-
+-	mt76_ethtool_worker(wi, &msta_link->wcid.stats, true);
++	for (link_id = 0; link_id < ARRAY_SIZE(msta->link); link_id++) {
++		msta_link = mt7996_sta_link(msta, link_id);
++		if (msta_link)
++			mt76_ethtool_worker(wi, &msta_link->wcid.stats, true);
++	}
+ }
+ 
+ static
+@@ -3536,7 +3579,8 @@
+ 	if (!msta_link)
+ 		return -EIO;
+ 
+-	if (!msta_link->wcid.sta || msta_link->wcid.idx > MT7996_WTBL_STA)
++	if (!msta_link->wcid.sta ||
++	    msta_link->wcid.idx >= mt7996_wtbl_sta_limit(dev))
+ 		return -EIO;
+ 
+ 	wed = mt7996_sta_wed(dev, msta_link);
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -1330,10 +1330,15 @@
+ static void
+ mt7996_mcu_ps_transition(struct mt7996_dev *dev, u16 wcid_idx, bool ps)
+ {
++	struct mt7996_sta_link *msta_link;
+ 	struct mt76_wcid *wcid;
+ 
+ 	wcid = mt76_wcid_ptr(dev, wcid_idx);
+ 	if (!wcid || !wcid_to_sta(wcid))
++		return;
++
++	msta_link = container_of(wcid, struct mt7996_sta_link, wcid);
++	if (ps && READ_ONCE(msta_link->twt.flowid_mask))
+ 		return;
+ 
+ 	mt76_sta_ps_transition(&dev->mt76, wcid, ps);
+@@ -1366,12 +1371,12 @@
+ 		case UNI_PS_CLIENT_INFO: {
+ 			struct mt7996_mcu_ps_client_info *info = (void *)tlv;
+ 
+-			if (tag_len < sizeof(*info))
++			if (tag_len < sizeof(*info) || !info->ps_bit)
+ 				break;
+ 
+ 			mt7996_mcu_ps_transition(dev,
+ 						 le16_to_cpu(info->wlan_idx),
+-						 info->ps_bit);
++						 false);
+ 			break;
+ 		}
+ 		case UNI_PS_MULTI_CLIENT_INFO: {
+@@ -1398,9 +1403,19 @@
+ 			int bitmap_len = tag_len - sizeof(*tlv);
+ 			int i;
+ 
+-			for (i = 0; i < bitmap_len * 8; i++)
+-				mt7996_mcu_ps_transition(dev, i,
+-					!!(bitmap[i / 8] & BIT(i % 8)));
++			for (i = 0; i < bitmap_len * 8; i++) {
++				struct ieee80211_sta *sta;
++				struct mt76_wcid *wcid;
++				bool ps;
++
++				wcid = mt76_wcid_ptr(dev, i);
++				sta = wcid_to_sta(wcid);
++				if (!sta || !sta->mlo)
++					continue;
++
++				ps = bitmap[i / 8] & BIT(i % 8);
++				mt76_sta_ps_transition(&dev->mt76, wcid, ps);
++			}
+ 			break;
+ 		}
+ 		}
+@@ -3510,18 +3525,45 @@
+ 				     MCU_WMWA_UNI_CMD(BSS_INFO_UPDATE), true);
+ }
+ 
++static unsigned long
++mt7996_mcu_sta_mld_setup_links(struct mt7996_dev *dev,
++			       struct ieee80211_vif *vif,
++			       struct ieee80211_sta *sta)
++{
++	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
++	unsigned long links = mt7996_mac_sta_links(dev, vif, sta);
++	unsigned int link_id;
++
++	if (!msta->peer_mld_links)
++		return links;
++
++	for (link_id = 0; link_id < ARRAY_SIZE(msta->link); link_id++) {
++		struct mt7996_sta_link *msta_link;
++
++		msta_link = mt7996_sta_link_protected(dev, msta, link_id);
++		if (!msta_link || msta_link->wcid.idx != msta->fw_mld_idx)
++			continue;
++
++		if (mt7996_vif_link(dev, vif, link_id))
++			links |= BIT(link_id);
++		break;
++	}
++
++	return links;
++}
++
+ static void
+ mt7996_mcu_sta_mld_setup_tlv(struct mt7996_dev *dev, struct sk_buff *skb,
+ 			     struct ieee80211_vif *vif,
+ 			     struct ieee80211_sta *sta)
+ {
++	unsigned long links = mt7996_mcu_sta_mld_setup_links(dev, vif, sta);
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+-	unsigned long links = mt7996_mac_sta_links(dev, vif, sta);
++	u8 seclink_id = mt7996_sta_seclink_get(dev, msta);
+ 	unsigned int nlinks = hweight16(links);
+ 	struct mld_setup_link *mld_setup_link;
+ 	struct sta_rec_mld_setup *mld_setup;
+ 	struct mt7996_sta_link *msta_link;
+-	u8 seclink_id = msta->deflink_id;
+ 	unsigned int link_id;
+ 	struct tlv *tlv;
+ 
+@@ -3542,8 +3584,8 @@
+ 		mld_setup->setup_wcid = cpu_to_le16(msta->fw_mld_idx);
+ 	mld_setup->primary_id = mld_setup->setup_wcid;
+ 
+-	if (links & BIT(msta->seclink_id))
+-		seclink_id = msta->seclink_id;
++	if (!(links & BIT(seclink_id)))
++		seclink_id = msta->deflink_id;
+ 	msta_link = mt7996_sta_link_protected(dev, msta, seclink_id);
+ 	mld_setup->seconed_id = cpu_to_le16(msta_link->wcid.idx);
+ 	mld_setup->link_num = nlinks;
+@@ -6940,7 +6982,6 @@
+ 
+ int mt7996_mcu_set_dup_wtbl(struct mt7996_dev *dev)
+ {
+-#define DUP_WTBL_NUM	80
+ 	struct {
+ 		u8 _rsv[4];
+ 
+@@ -6952,8 +6993,8 @@
+ 	} __packed req = {
+ 		.tag = cpu_to_le16(UNI_CHIP_CONFIG_DUP_WTBL),
+ 		.len = cpu_to_le16(sizeof(req) - 4),
+-		.base = cpu_to_le16(MT7996_WTBL_STA - DUP_WTBL_NUM + 1),
+-		.num = cpu_to_le16(DUP_WTBL_NUM),
++		.base = cpu_to_le16(mt7996_dup_wtbl_base(dev)),
++		.num = cpu_to_le16(MT7996_DUP_WTBL_NUM),
+ 	};
+ 
+ 	return mt76_mcu_send_msg(&dev->mt76, MCU_WM_UNI_CMD(CHIP_CONFIG), &req,
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -18,6 +18,8 @@
+ #define MT7996_WTBL_RESERVED		(mt7996_wtbl_size(dev) - 1)
+ #define MT7996_WTBL_STA			(MT7996_WTBL_RESERVED - \
+ 					 mt7996_max_interface_num(dev))
++
++#define MT7996_DUP_WTBL_NUM		80
+ 
+ #define MT7996_WATCHDOG_TIME		(HZ / 10)
+ #define MT7996_TOKEN_SKB_TIMEOUT	(5 * HZ)
+@@ -1019,6 +1021,19 @@
+ 	return (dev->wtbl_size_group << 8) + MT7996_WTBL_BMC_SIZE;
+ }
+ 
++static inline u16 mt7996_dup_wtbl_base(struct mt7996_dev *dev)
++{
++	return min_t(u16, MT7996_WTBL_STA + 1, 0x400) - MT7996_DUP_WTBL_NUM;
++}
++
++static inline u16 mt7996_wtbl_sta_limit(struct mt7996_dev *dev)
++{
++	if (is_mt7990(&dev->mt76))
++		return MT7996_WTBL_STA;
++
++	return mt7996_dup_wtbl_base(dev);
++}
++
+ void mt7996_dual_hif_set_irq_mask(struct mt7996_dev *dev, bool write_reg,
+ 				  u32 clear, u32 set);
+ 
+@@ -1095,6 +1110,7 @@
+ 				unsigned int link_id, bool flush);
+ u16 mt7996_mac_sta_links(struct mt7996_dev *dev, struct ieee80211_vif *vif,
+ 			 struct ieee80211_sta *sta);
++u8 mt7996_sta_seclink_get(struct mt7996_dev *dev, struct mt7996_sta *msta);
+ void mt7996_mac_add_twt_setup(struct ieee80211_hw *hw,
+ 			      struct ieee80211_sta *sta,
+ 			      struct ieee80211_twt_setup *twt);
+--- a/tx.c
++++ b/tx.c
+@@ -367,9 +367,10 @@
+ {
+ 	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
+ 	struct ieee80211_hdr *hdr = (void *)skb->data;
++	struct mt76_dev *dev = phy->dev;
+ 	struct sk_buff_head *head;
+ 
+-	if (mt76_testmode_enabled(phy)) {
++	if (WARN_ON_ONCE(!wcid) || mt76_testmode_enabled(phy)) {
+ 		ieee80211_free_txskb(phy->hw, skb);
+ 		return;
+ 	}
+@@ -377,7 +378,7 @@
+ 	if (WARN_ON(skb_get_queue_mapping(skb) >= MT_TXQ_PSD))
+ 		skb_set_queue_mapping(skb, MT_TXQ_BE);
+ 
+-	if (wcid && !(wcid->tx_info & MT_WCID_TX_INFO_SET))
++	if (!(wcid->tx_info & MT_WCID_TX_INFO_SET))
+ 		ieee80211_get_tx_rates(info->control.vif, sta, skb,
+ 				       info->control.rates, 1);
+ 
+@@ -390,16 +391,23 @@
+ 	else
+ 		head = &wcid->tx_pending;
+ 
+-	spin_lock_bh(&head->lock);
++	spin_lock_bh(&dev->tx_lock);
++	if (wcid != &dev->global_wcid &&
++	    rcu_access_pointer(dev->wcid[wcid->idx]) != wcid) {
++		spin_unlock_bh(&dev->tx_lock);
++		ieee80211_free_txskb(phy->hw, skb);
++		return;
++	}
++
++	spin_lock(&head->lock);
+ 	__skb_queue_tail(head, skb);
+-	spin_unlock_bh(&head->lock);
+-
+-	spin_lock_bh(&phy->tx_lock);
++	spin_unlock(&head->lock);
++
+ 	if (list_empty(&wcid->tx_list))
+ 		list_add_tail(&wcid->tx_list, &phy->tx_list);
+-	spin_unlock_bh(&phy->tx_lock);
+-
+-	mt76_worker_schedule(&phy->dev->tx_worker);
++	spin_unlock_bh(&dev->tx_lock);
++
++	mt76_worker_schedule(&dev->tx_worker);
+ }
+ EXPORT_SYMBOL_GPL(mt76_tx);
+ 
+@@ -753,6 +761,7 @@
+ 
+ void mt76_txq_schedule_pending(struct mt76_phy *phy)
+ {
++	struct mt76_dev *dev = phy->dev;
+ 	LIST_HEAD(tx_list);
+ 	int ret = 0;
+ 
+@@ -762,7 +771,7 @@
+ 	local_bh_disable();
+ 	rcu_read_lock();
+ 
+-	spin_lock(&phy->tx_lock);
++	spin_lock(&dev->tx_lock);
+ 	list_splice_init(&phy->tx_list, &tx_list);
+ 	while (!list_empty(&tx_list)) {
+ 		struct mt76_wcid *wcid;
+@@ -770,19 +779,19 @@
+ 		wcid = list_first_entry(&tx_list, struct mt76_wcid, tx_list);
+ 		list_del_init(&wcid->tx_list);
+ 
+-		spin_unlock(&phy->tx_lock);
++		spin_unlock(&dev->tx_lock);
+ 		if (ret >= 0)
+ 			ret = mt76_txq_schedule_pending_wcid(phy, wcid, &wcid->tx_offchannel);
+ 		if (ret >= 0 && !phy->offchannel)
+ 			ret = mt76_txq_schedule_pending_wcid(phy, wcid, &wcid->tx_pending);
+-		spin_lock(&phy->tx_lock);
++		spin_lock(&dev->tx_lock);
+ 
+ 		if ((!skb_queue_empty(&wcid->tx_pending) ||
+ 		     !skb_queue_empty(&wcid->tx_offchannel)) &&
+ 		    list_empty(&wcid->tx_list))
+ 			list_add_tail(&wcid->tx_list, &phy->tx_list);
+ 	}
+-	spin_unlock(&phy->tx_lock);
++	spin_unlock(&dev->tx_lock);
+ 
+ 	rcu_read_unlock();
+ 	local_bh_enable();

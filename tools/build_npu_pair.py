@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(ROOT / 'tests/npu'))
 import npu_image as image
+import tx8_candidate
 import test_bootstrap_v2_composition as composition
 import test_cold_page_native as pages
 import test_rx_stats as stats
@@ -29,9 +30,14 @@ from test_barrier_workers import SITES as WORKER_SITES
 from test_barrier_core5 import SITES as CORE5_SITES
 
 
-def source_inputs(*, rx_publish=False):
+def source_inputs(*, rx_publish=False, tx8=False, cdm4=False):
     sources = {Path(__file__), ROOT / 'tools/npu_image.py',
                ROOT / 'tests/npu/rro-wire-native-abi.h'}
+    if tx8:
+        sources.add(composition.TX8_TXBUF_PATCH)
+    if cdm4:
+        sources.update(ROOT / 'firmware/npu/cdm4' / n for n in ('entry.S', 'handoff.c', 'entry.ld'))
+        sources.add(ROOT / 'firmware/tx8/airoha_tx8_cdm4.h')
     if rx_publish:
         sources.update(ROOT / 'firmware/npu' / f for f in ('rx-publish.S', 'rx-publish.ld'))
     for directory, patterns in ((ROOT / 'firmware/npu', ('*.c', '*.h')),
@@ -62,6 +68,8 @@ def hook_plan(code, components):
     put(0x840053a6, 'base', 'npu_emulation_gdma_copy', '93174500')
     if 'cold-rings' in components:
         put(image.COLD_RING_CALL, 'cold-rings', 'w1700k_cold_ring_gate', 'ef10804b', rd=1)
+    if 'cdm4' in components:
+        put(image.CDM4_SITE, 'cdm4', image.CDM4_SYMBOL, image.CDM4_BEFORE, rd=1)
     if 'rx-publish' in components:
         put(image.RX_PUBLISH_SITE, 'rx-publish', image.RX_PUBLISH_SYMBOL, image.RX_PUBLISH_BEFORE)
     reset, allocator = composition.reset, composition.allocator
@@ -102,13 +110,14 @@ def hook_plan(code, components):
     return sorted(hooks.values(), key=lambda row: row['site'])
 
 
-def build_cold_rings(destination, base, *, tx8=False):
+def build_cold_rings(destination, base, *, tx8=False, revision='r5'):
     path = destination / 'cold-ring-gate.elf'
     lld = shutil.which('ld.lld') or ROOT / '.local/npu-barrier/lld/usr/lib/llvm-21/bin/ld.lld'
     composition.run([shutil.which('clang'), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
                      '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-builtin',
                      '-fno-stack-protector', '-nostdlib', f'--ld-path={lld}', '-I', ROOT / 'firmware/npu',
                      *(['-DW1700K_TX8'] if tx8 else []),
+                     *(['-DW1700K_TX8_R6'] if revision == 'r6' else []),
                      ROOT / 'firmware/npu/cold-ring-gate.c', f'-Wl,--just-symbols={base}', '-Wl,--no-relax',
                      '-Wl,-T,'+str(ROOT / 'tests/npu/cold-ring-gate.ld'), '-o', path])
     return path
@@ -124,6 +133,18 @@ def build_rx_publish(destination):
     return path
 
 
+def build_cdm4(destination):
+    path = destination / 'cdm4.elf'
+    source = ROOT / 'firmware/npu/cdm4'
+    lld = shutil.which('ld.lld') or ROOT / '.local/npu-barrier/lld/usr/lib/llvm-21/bin/ld.lld'
+    composition.run([shutil.which('clang'), '--target=riscv32', '-march=rv32imac_zicsr', '-mabi=ilp32',
+                     '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-builtin',
+                     '-fno-stack-protector', '-nostdlib', f'--ld-path={lld}', '-I', ROOT / 'firmware/tx8',
+                     '-Wl,--no-relax,--build-id=none', '-Wl,-T,' + str(source / 'entry.ld'),
+                     source / 'entry.S', source / 'handoff.c', '-o', path])
+    return path
+
+
 def selected_cold_rings(lock):
     startup = lock.get('checked_npu_startup', 'native-ring-wait')
     image.require(startup in ('native-ring-wait', 'park-before-rings-v1'), 'unknown-checked-startup')
@@ -136,10 +157,14 @@ def selected_rx_publish(lock):
     return mode == 'owner-fences-v1'
 
 
-def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publish=None, tx8=False):
+def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publish=None, tx8=False, revision=None):
     lock = json.loads((ROOT / 'firmware/source-lock.json').read_bytes())
     if lock.get('checked_npu_first_start') == 'tx8':
-        tx8 = True
+        selected = tx8_candidate.selected_revision(lock)
+        image.require(revision in (None, selected), 'tx8-revision-mismatch')
+        revision = selected
+    tx8 = tx8 or revision is not None
+    revision = revision or 'r5'
     if cold_ring_gate is None or rx_publish is None:
         if cold_ring_gate is None:
             cold_ring_gate = selected_cold_rings(lock)
@@ -158,7 +183,8 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     image.require((image.sha(original_code), image.sha(original_data)) == (image.CODE_SHA, image.DATA_SHA),
                   'wrong-original-pair')
     destination.mkdir(parents=True)
-    inputs = source_inputs(rx_publish=rx_publish)
+    selection = dict(rx_publish=rx_publish, tx8=tx8, cdm4=tx8 and revision == 'r6')
+    inputs = source_inputs(**selection)
     paths, parts = composition.build(destination=destination / 'components', negative_controls=False,
                                      rro_wire=True, tx8=tx8)
     page_dir, rx_dir, packet_dir, tx_dir, descriptor_dir = [destination / name for name in ('page', 'rx', 'packet', 'tx', 'descriptor')]
@@ -171,19 +197,19 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     descriptor_path = descriptor.build(descriptor_dir, parts, page_path, packet_path, tx_path)
     txbuf_dir = destination / 'tx-buffer'
     txbuf_dir.mkdir()
-    txbuf_path = txbuf.build(txbuf_dir, parts, descriptor_path)
+    txbuf_path = txbuf.build(txbuf_dir, parts, descriptor_path, tx8=tx8)
     rx_event_dir = destination / 'rx-event'
     rx_event_dir.mkdir()
     rx_event_path = rx_event.build(rx_event_dir, parts, txbuf_path)
     desc10_dir = destination / 'desc10'
     desc10_dir.mkdir()
-    desc10_path = desc10.build(desc10_dir, parts, packet_path, rx_event_path)
+    desc10_path = desc10.build(desc10_dir, parts, packet_path, rx_event_path, tx8=tx8)
     rx_pcie_dir = destination / 'rx-pcie'
     rx_pcie_dir.mkdir()
-    rx_pcie_path = rx_pcie.build(rx_pcie_dir, parts, desc10_path, rx_event_path, packet_path)
+    rx_pcie_path = rx_pcie.build(rx_pcie_dir, parts, desc10_path, rx_event_path, packet_path, tx8=tx8)
     tail_dir = destination / 'pcie-tail'
     tail_dir.mkdir()
-    tail_path = pcie_tail.build(tail_dir, parts, rx_pcie_path, desc10_path, rx_event_path, packet_path, tx_path)
+    tail_path = pcie_tail.build(tail_dir, parts, rx_pcie_path, desc10_path, rx_event_path, packet_path, tx_path, tx8=tx8)
     inode_dir = destination / 'inode'
     inode_dir.mkdir()
     inode_path = inode.build(inode_dir, parts, tail_path, rx_pcie_path, tx_path,
@@ -193,20 +219,25 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
                           'cold-rx-event': rx_event_path, 'cold-txdone': desc10_path,
                           'cold-rx-pcie': rx_pcie_path, 'cold-pcie-tail': tail_path, 'cold-inode': inode_path}
     if cold_ring_gate:
-        components['cold-rings'] = build_cold_rings(destination, parts['rro-wire' if tx8 else 'base'], tx8=tx8)
+        components['cold-rings'] = build_cold_rings(destination, parts['rro-wire' if tx8 else 'base'], tx8=tx8, revision=revision)
     if rx_publish:
         components['rx-publish'] = build_rx_publish(destination)
+    if tx8 and revision == 'r6':
+        components['cdm4'] = build_cdm4(destination)
     layout = composition.memory_layout(components, original_code_bytes=len(original_code), negative_controls=False)
     hooks = hook_plan(original_code, components)
     edits = [dict(site=0x8401b230, before=struct.pack('<I', 58879).hex(),
                   after=struct.pack('<I', composition.layout.LAYOUT_HYPOTHESIS).hex(), purpose='checked bridge extent')]
     initializers = [dict(address=startup.STARTUP, bytes=struct.pack('<16I', startup.MAGIC, 1, 64, *([0] * 13)).hex(),
                          purpose='fresh startup descriptor')]
+    if 'cdm4' in components:
+        initializers.append(dict(address=image.CDM4_HEADER, bytes=image.CDM4_BYTES.hex(),
+                                 purpose='CDM4 handoff capability, host gate initially closed'))
     slots = [dict(address=composition.native.PLAN, bytes=48, purpose='validated real loader memory/request plan'),
              dict(address=composition.boot.SESSION, bytes=20, purpose='fresh V2 session storage'),
              dict(address=composition.boot.LOADER, bytes=8, purpose='fresh per-boot identity')]
     code, data, manifest = image.assemble(original_code, original_data, components, hooks, edits, initializers, slots)
-    image.require(source_inputs(rx_publish=rx_publish) == inputs, 'sources-changed-during-build')
+    image.require(source_inputs(**selection) == inputs, 'sources-changed-during-build')
     manifest['inputs'] = inputs | {str(code_input.relative_to(ROOT)): image.sha(original_code),
                                   str(data_input.relative_to(ROOT)): image.sha(original_data)}
     manifest['memory_layout'] = layout
@@ -214,7 +245,15 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     manifest['symbol_files'] = {name: str(path.relative_to(ROOT)) for name, path in components.items()}
     manifest['host_files'] = [str(path.relative_to(ROOT)) for path in paths[:2]]
     if tx8:
-        spec = json.loads((ROOT / 'firmware/tx8.json').read_bytes())
+        spec = tx8_candidate.read_spec(ROOT, revision)
+        if revision == 'r6':
+            package_patch = (tx8_candidate.RELEASES, 'recipe_patch_sha256')
+            ui_patch = (tx8_candidate.FLOWSENSE, 'flowsense_patch_sha256')
+            for name, key in (*tx8_candidate.R6_PATCHES, package_patch, ui_patch):
+                patch = 'firmware/tx8/' + name
+                digest = image.sha((ROOT / patch).read_bytes())
+                image.require(digest == spec[key], 'tx8-host-patch-pin-mismatch')
+                manifest['inputs'][patch] = digest
         pins = dict(code=image.sha(code), data=image.sha(data))
         image.require(spec['checked_npu_pair'] == pins, 'tx8-pair-pin-mismatch')
         if lock.get('checked_npu_first_start') == 'tx8':
@@ -233,11 +272,12 @@ def main():
     parser.add_argument('--rx-publish', action=argparse.BooleanOptionalAction, default=None,
                         help='qualify an explicit RX ordering profile before selecting its source lock')
     parser.add_argument('--tx8', action='store_true', help='Build the PPE and first-start candidate')
+    parser.add_argument('--revision', choices=tx8_candidate.REVISIONS, help='Select a TX8 revision')
     parser.add_argument('--firmware-directory', type=Path,
                         help='Pinned original MT7996 pair directory inside the workspace')
     args = parser.parse_args()
     path, manifest = build(args.output, firmware_directory=args.firmware_directory,
-                           cold_ring_gate=args.cold_ring_gate, rx_publish=args.rx_publish, tx8=args.tx8)
+                           cold_ring_gate=args.cold_ring_gate, rx_publish=args.rx_publish, tx8=args.tx8, revision=args.revision)
     print(json.dumps(dict(output=str(path), code=manifest['code'], data=manifest['data'], hooks=len(manifest['hooks']),
                           loader_provisioned=False)))
 

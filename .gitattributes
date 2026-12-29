@@ -7,3 +7,4 @@ firmware/r38877-mlo-npu/mt76-patches/*.patch whitespace=-space-before-tab,-blank
 # The cumulative diff also contains diffs of upstream patches, including blank context markers.
 firmware/patches/openwrt.patch whitespace=-space-before-tab,-blank-at-eol
 tests/npu/tx8/fixtures/provider-base.patch whitespace=-space-before-tab,-blank-at-eol
+firmware/tx8/*.patch whitespace=-space-before-tab,-blank-at-eol

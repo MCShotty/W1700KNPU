@@ -1,5 +1,41 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-29 - Resume from the r6 STR and accounting checkpoint
+
+Use the [current report](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) and [hardware protocol](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md). Keep `tx8_third_tids=0` and `tx8_cdm4_accounting=1` for the initial baseline. For an isolated STR experiment, compare the third-radio requests with `tx8_probe0` through `tx8_probe2` and synchronized captures. A status timeout leaves ordinary forwarding available. For accounting, collect two same-boot redacted snapshots after warmup, preserving each flow hash, slot and lease. No board or client was used in this session.
+
+## 2026-12-29 - Previous MLO stack
+
+Read [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) before testing. Regenerate the r6 export and verify the installed wireless modules, wpad and firewall. The local TID mask is a scheduling preference. Keep protocol negotiation disabled until the firmware can enforce the agreement for every packet. Confirm actual link use, TSF timing and hardware forwarding separately with clients. Shipping selection remains TX7.
+
+## 2026-12-28 - Seven-bit G2 controls
+
+[Replaced the three software failure modes in the r6 driver](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md), exercised the allocation boundary and tested bank-specific qualification. The new ARM64 replay executes the compiled driver with modeled QDMA registers and SRAM/DRAM tables. The original stock tests still reproduce the vendor behavior. External captures remain required for physical attribution.
+
+## 2026-12-28 - G2 controls and register semantics
+
+[Linked the Gemtek frame engine and PPE in ARM64 emulation](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md), exercised both QDMA allocator bitmaps and compared the profile with public Airoha sources. Tested paired reads, ambiguous motion, counter resets, dropped-packet policy changes and TC isolation. No router access or flash occurred.
+
+## 2026-12-28 - Wi-Fi accounting and capacity
+
+[Recovered the kernel flags and QDMA resource paths](../research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) from the pinned factory image. Executed original ARM64 code with modeled flow records, hardware ID and register responses. Added per-bank allocation, gated Wi-Fi ingress and separately budgeted CDM4 probes. No router was accessed.
+
+## 2026-12-28 - Radio and wired PPE counter replay
+
+[Traced the airtime parser and flow accounting](../research/checkpoints/2026-12-28-tx8-counters/REPORT.md). Executed the selected RV32 statistics stub and the factory ARM64 counter getters. Exercised malformed MCU reports, clock and counter rollover, link ownership, WMM changes, pool exhaustion and TC/debugfs reads in the driver harnesses. Added a read-only target snapshot tool. Preserve the disabled generic AN7581 statistics option and the hardware acceptance gates.
+
+## 2026-12-28 - Focused WMM and EDCA verification
+
+[Rechecked stock admission](../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) using independent symbolic propagation windows and original ARM64 profile code. Tested the hostapd encoder, ucode defaults, dynamic priority-5 burst requests, r6 queue aliases and guarded EDCA changes. Preserve the current opt-in policy until physical clients establish the cost and benefit of the host-only trigger.
+
+## 2026-12-28 - TX8 r6 stock tri-band replay
+
+Verified the option-5 band masks from the factory modules using [Ghidra and AArch64 replay](../research/checkpoints/2026-12-28-tx8-triband/REPORT.md). Corrected the earlier group hypothesis. The persistent guest exercise pairs host descriptor publication and acknowledged cleanup with the actual RV32 staging and WFDMA workers. Future hardware work must check forwarding hits, actual MLO destination identity and performance against stock. Kept r5 as the default TX8 selection and shipped no board image.
+
+## 2026-12-28 - TX8 r5 software qualification
+
+[Replayed the checked RV32 image](../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) with the Linux cold and reset functions against modeled transport. TXDONE setup now costs 98.2% fewer guest instructions. The final INODE command has the highest count. Linux logs the sequence and operation for slow replies. A partial setup returns `-EAGAIN` to an early reset without consuming a ticket. Kept the PCIe scan's pinned source intact by staging the word comparison only in the r5 build. Next measure the actual deadline and test live DELBA under load with device-origin MCU acknowledgments. No router was contacted.
+
 ## 2026-12-28 - W1700K network processor replay
 
 Reconciled all five topic branches into main, restored the W35 evidence chain, corrected TX version checks, and built [TX8](../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) in an isolated workspace. Both Linux PPE setup phases succeeded. The RV32 workers reached native startup with admission open. Physical radio readiness, active DMA service and throughput remain unmeasured. No router was contacted.

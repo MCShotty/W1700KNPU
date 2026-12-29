@@ -1,6 +1,12 @@
 # W1700K NPU Firmware & Provider Components (`firmware/npu/`)
 
-**December 28 update.** See the [TX8 development candidate](../../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md) for the checked PPE command receiver, fresh-boot ring activation, ICV clear validation and replay. Only the TX8 build defines `W1700K_TX8`. The default remains the byte-identical TX7 baseline documented below.
+**R6 counter update.** Use the [QDMA v4 Ethernet overlay](../../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) and [release 10 radio patches](../../research/checkpoints/2026-12-28-tx8-counters/REPORT.md) with the unchanged r6 RV32 pair. The checked dispatcher still refuses PPE selector 4. The optional wired and Wi-Fi accounting backend uses two regular QDMA families. The driver can independently check direct G2 IDs per wired bank, or run paired diagnostics. Both G2 modes default to off. The WMM guard uses radio TX airtime alongside host completions. Read [the matched inputs](../tx8-r6.json) before preparing the candidate.
+
+**R6 radio update.** [WMM replay and performance controls](../../research/checkpoints/2026-12-28-tx8-admission/REPORT.md) cover the mt76 release 9 companion patch. The radio revision changes TXFREE cleanup and adds an opt-in best-effort burst limit. R6 CODE and DATA retain their previous hashes. Use the updated manifest and matching modules.
+
+**Opt-in TX8 r6.** [Verified group mapping and ring geometry](../../research/checkpoints/2026-12-28-tx8-triband/REPORT.md) use 1,024 host entries per group and downstream depths of 512/1,024. The dual-HIF startup gate requires the r6 radio queue layout. Never mix r5 and r6 modules or payloads.
+
+**December 28 update.** The [TX8 r5 candidate](../../research/checkpoints/2026-12-28-tx8-live-rro/REPORT.md) adds the guarded [live RRO path](tx8-rro.c) and [cold setup checks](tx8-guard.h) to the [first-start and PPE work](../../research/checkpoints/2026-12-28-tx8-first-start/REPORT.md). Only TX8 defines `W1700K_TX8`. Export the [matched provider and firmware](../tx8.json) together. The default TX7 pair below is unchanged.
 
 **Reconciled:** 2026-12-07  
 **Shipping Lock:** `r38728-merged-3e2654d3e6-tx7` (`fcc181b2`, profile `mt7996-native-cold-v3`, loader ABI `2`)  

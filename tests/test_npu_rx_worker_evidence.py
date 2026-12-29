@@ -21,12 +21,26 @@ class RxWorkerEvidence(unittest.TestCase):
         self.assertEqual(m['raw'],previous['raw'])
         self.assertEqual((m['groups'],m['skips'],m['elfs']),(25,0,23))
         self.assertEqual(m['selected_lock'],sha(ROOT/'firmware/source-lock.json'))
-        self.assertEqual(m['test_sha256'],sha(ROOT/'tests/npu/test_npu_image.py'))
+        # The original 25-group receipt describes the December 4 verifier.
+        # Keep that independent of its new CDM4-aware, 26-group successor.
+        self.assertEqual(sha(D/'SELECTED_MATRIX.json'),
+                         '1a28219caf83b91e7560c8738684fdc6e847283cc273a4b356ed7fef6f154a47')
         old=m['historical_comparison'];self.assertTrue(old['raw_equal']);self.assertFalse(old['manifest_equal'])
         self.assertEqual(old['changed_inputs'],['tools/npu_image.py'])
         self.assertNotEqual(old['old_image_tool'],old['selected_image_tool'])
-        self.assertEqual(old['selected_image_tool'],sha(ROOT/'tools/npu_image.py'))
         self.assertFalse(m['physical'] or m['production_changed'])
+
+        repeat = get(D.with_name('2026-12-29-tx8-air-cdm4') / 'TX7_REPEAT.json')
+        self.assertTrue(repeat['passed'] and repeat['repeat_build'])
+        self.assertEqual((repeat['test_groups'], repeat['skipped'],
+                          repeat['failures'], repeat['errors']), (26, 0, 0, 0))
+        self.assertEqual(repeat['source_inputs'], {
+            name: sha(ROOT / name) for name in ('tests/npu/test_npu_image.py', 'tools/npu_image.py')
+        })
+        self.assertEqual(len(repeat['pairs']), 2)
+        for pair in repeat['pairs'].values():
+            for name in ('CODE.bin', 'DATA.bin'):
+                self.assertEqual(pair[name], m['raw'][name])
 
     def test_all_deliveries_and_failed_attempts_are_accounted_for(self):
         i=get(D/'WORKERS.json');self.assertEqual((i['endpoint'],i['model'],i['reasoning_effort']),

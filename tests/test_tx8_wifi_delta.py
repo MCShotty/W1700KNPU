@@ -1,0 +1,109 @@
+"""Check actual redacted sample pairs without connecting to a router."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from tx8_wifi_delta import check
+
+DOWN = "wired-to-wifi"
+RELAY = "wifi-to-wifi"
+BASE = 2**63 + 1
+
+
+def sample(n):
+    return (
+        "ppe cdm4=active mode=1 capacity=128 active=2 wifi=1 bridge=1 full=0 errors=0 rejects=0 retry=0\n"
+        f"ppe cdm4_seen={100 + n} invalid=0 unmatched=2 changed=0 failed=0\n"
+        f"ppe_slot=00001 path={DOWN} kind=routed slot=4 lease=10 packets={90 + n} bytes={BASE + 700 * n} source=npu-cdm4\n"
+        f"ppe_slot=00002 path={RELAY} kind=bridge slot=8 lease=11 packets=8 bytes=640 source=npu-cdm4\n"
+        "ppe_slot=00003 path=wifi-out bank=pending family=0 id=2 packets=77 bytes=77 source=qdma-probe\n"
+    )
+
+
+class WifiDeltas(unittest.TestCase):
+    def test_exact_delta(self):
+        result = check(sample(0), sample(9), 1, DOWN, 9, 6300)
+        self.assertEqual(result["stable_flows"], 2)
+        self.assertTrue(result["isolated_match"])
+        self.assertFalse(result["rf_verified"])
+
+    def test_refuses_changed_or_unreliable_measurements(self):
+        for old, new in (
+            ("lease=10", "lease=12"),
+            ("slot=4", "slot=5"),
+            ("slot=4", "slot=8"),
+            ("packets=99", "packets=20"),
+            ("packets=8 ", "packets=9 "),
+            ("source=npu-cdm4", "source=unavailable"),
+            ("mode=1", "mode=2"),
+            ("seen=109", "seen=110"),
+            ("unmatched=2", "unmatched=3"),
+            ("errors=0", "errors=1"),
+            ("active=2", "active=3"),
+            ("cdm4=active", "cdm4=abi"),
+            ("failed=0", "failed=1"),
+            ("lease=11", "lease=10"),
+            (str(BASE + 6300), str(2**64)),
+            ("packets=99", "packets=98"),
+        ):
+            with self.subTest(old=old, new=new), self.assertRaises(ValueError):
+                check(sample(0), sample(9).replace(old, new), 1, DOWN, 9, 6300)
+
+    def test_bridge_cli_from_actual_snapshot_script(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ppe = root / "ppe"
+            ppe.mkdir()
+            files = []
+            for n in (0, 9):
+                lines = sample(n).splitlines()
+                (ppe / "accounting").write_text("\n".join(row[4:] for row in lines[:2]) + "\n")
+                raw = (
+                    lines[2]
+                    .replace("ppe_slot=", "")
+                    .replace(" path=", " BND IPv4 5T eth=hidden path=")
+                )
+                relay = (
+                    lines[3]
+                    .replace("ppe_slot=", "")
+                    .replace(" path=", " BND IPv6 5T eth=hidden path=")
+                )
+                (ppe / "bind").write_text(
+                    raw.replace(f"packets={90 + n}", "packets=90").replace(
+                        str(BASE + 700 * n), str(BASE)
+                    )
+                    + "\n"
+                    + relay.replace("packets=8", f"packets={8 + n}").replace(
+                        "bytes=640", f"bytes={640 + n * 800}"
+                    )
+                    + "\n"
+                )
+                out = root / f"{n}.txt"
+                out.write_bytes(
+                    subprocess.check_output(["sh", ROOT / "tools/tx8_counter_snapshot.sh", root])
+                )
+                files.append(out)
+            result = json.loads(
+                subprocess.check_output(
+                    [
+                        sys.executable,
+                        ROOT / "tools/tx8_wifi_delta.py",
+                        *files,
+                        "--flow",
+                        "00002",
+                        "--direction",
+                        RELAY,
+                        "--packets",
+                        "9",
+                        "--bytes",
+                        "7200",
+                    ]
+                )
+            )
+            self.assertEqual((result["kind"], result["bytes"]), ("bridge", 7200))

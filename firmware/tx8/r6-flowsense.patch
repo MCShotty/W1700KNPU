@@ -1,0 +1,158 @@
+Subject: [PATCH] luci-app-airoha-flowsense: report r6 Wi-Fi handoffs from the existing bind scan
+
+--- a/package/luci-app-airoha-flowsense/Makefile
++++ b/package/luci-app-airoha-flowsense/Makefile
+@@ -3,7 +3,7 @@
+ include $(TOPDIR)/rules.mk
+ 
+ PKG_VERSION:=1.1.9
+-PKG_RELEASE:=5
++PKG_RELEASE:=6
+ PKG_LICENSE:=Apache-2.0
+ 
+ LUCI_TITLE:=LuCI Airoha FlowSense — Offload & PPE Monitor
+--- a/package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense
++++ b/package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense
+@@ -115,12 +115,33 @@
+ 		local file="$1" state_filter="$2" limit="$3"
+ 		awk -v state_filter="$state_filter" -v limit="$limit" '
+ 		BEGIN { total=0; shown=0; n4=0; n6=0 }
++		# Support the legacy count-only file in the same read.
++		NF == 1 && $1 ~ /^[0-9]+$/ && state_filter == "" { direct=$1+0; next }
+ 		/^[0-9a-fA-F]+ / {
+ 			state = $2
+ 			if (state_filter != "" && state != state_filter) next
+ 			total++
+ 			if ($3 == "IPv4") n4++
+ 			if ($3 == "IPv6") n6++
++			# Count every active lease, including those beyond the 25-row
++			# detail limit. Decimal strings survive both awk and JSON.
++			if (state=="BND" && NF>=10 && length($1)==5 &&
++			    $(NF-6) ~ /^path=(wired-to-wifi|wifi-to-wifi)$/ &&
++			    $(NF-5) ~ /^kind=(bridge|routed)$/ &&
++			    $(NF-4) ~ /^slot=[0-9]+$/ && substr($(NF-4),6)+0<128 &&
++			    $(NF-3) ~ /^lease=[1-9][0-9]*$/ && count<128) {
++				credit=""
++				if ($NF=="source=npu-cdm4" && $(NF-2) ~ /^packets=[1-9][0-9]*$/ &&
++				    $(NF-1) ~ /^bytes=[1-9][0-9]*$/)
++					credit=sprintf(",\"packets\":\"%s\",\"bytes\":\"%s\"",substr($(NF-2),9),substr($(NF-1),7))
++				# A slot can be reused while a long debugfs read runs.
++				slot=substr($(NF-4),6)+0
++				if (!(slot in seen) && (credit!="" || ($NF=="source=unavailable" &&
++				    $(NF-2)=="packets=n/a" && $(NF-1)=="bytes=n/a"))) {
++					seen[slot]=1
++					air[++count]=sprintf("{\"index\":\"%s\",\"path\":\"%s\",\"kind\":\"%s\",\"lease\":\"%s\"%s}",$1,substr($(NF-6),6),substr($(NF-5),6),substr($(NF-3),7),credit)
++				}
++			}
+ 			if (shown >= limit) next
+ 			shown++
+ 			if ($3 == "IPv4" || $3 == "IPv6") { type=$3; subtype=$4 }
+@@ -132,8 +153,10 @@
+ 			entry[shown]=sprintf("{\"index\":\"%s\",\"state\":\"%s\",\"type\":\"%s\",\"proto\":\"%s\",\"orig\":\"%s\",\"new_flow\":\"%s\",\"eth\":\"%s\"}",$1,state,type,subtype,orig,new_flow,eth)
+ 		}
+ 		END {
+-			printf "{\"total\":%d,\"ipv4\":%d,\"ipv6\":%d,\"entries\":[",total,n4,n6
++			printf "{\"total\":%d,\"ipv4\":%d,\"ipv6\":%d,\"entries\":[", (total ? total : direct+0),n4,n6
+ 			for(i=1;i<=shown;i++){if(i>1)printf ","; printf "%s",entry[i]}
++			printf "],\"handoffs\":["
++			for(i=1;i<=count;i++){if(i>1)printf ","; printf "%s",air[i]}
+ 			printf "]}"
+ 		}
+ 		' "$file" 2>/dev/null || echo '{"total":0,"ipv4":0,"ipv6":0,"entries":[]}'
+@@ -142,23 +165,7 @@
+ 	local bnd_json unb_json
+ 
+ 	if [ -f "$bind_file" ]; then
+-		local _bnd_parsed=$(parse_ppe "$bind_file" "" 25)
+-
+-		# The bind file may be a plain-text count ("946\n" or "946" no newline)
+-		# OR a line-per-entry table. Try both and take the larger value.
+-		# Only override parse_ppe's total when we have something bigger.
+-		local _cnt_direct=$(tr -d '[:space:]' < "$bind_file" 2>/dev/null)
+-		case "$_cnt_direct" in ''|*[!0-9]*) _cnt_direct=0 ;; esac
+-		local _cnt_wc=$(wc -l < "$bind_file" 2>/dev/null | tr -d '[:space:]')
+-		case "$_cnt_wc" in ''|*[!0-9]*) _cnt_wc=0 ;; esac
+-		local _bnd_total=$(( _cnt_direct > _cnt_wc ? _cnt_direct : _cnt_wc ))
+-
+-		if [ "$_bnd_total" -gt 0 ] 2>/dev/null; then
+-			bnd_json=$(printf '%s' "$_bnd_parsed" | sed 's/^{"total":[0-9]*/{"total":'"$_bnd_total"'/')
+-		else
+-			# Both external methods gave 0 — trust parse_ppe's own count
+-			bnd_json="$_bnd_parsed"
+-		fi
++		bnd_json=$(parse_ppe "$bind_file" "" 25)
+ 	else
+ 		bnd_json='{"total":0,"ipv4":0,"ipv6":0,"entries":[]}'
+ 	fi
+--- a/package/luci-app-airoha-flowsense/htdocs/luci-static/resources/view/airoha_flowsense/status.js
++++ b/package/luci-app-airoha-flowsense/htdocs/luci-static/resources/view/airoha_flowsense/status.js
+@@ -495,6 +495,50 @@
+ 		) + '\n';
+ 	}
+ 
++	// Active lease totals can fall when a flow expires. Never accumulate
++	// polling snapshots, or mix in the diagnostic QDMA bank probes.
++	var handoffs = Array.isArray(bnd.handoffs) ? bnd.handoffs : [];
++	var byIndex = Object.create(null);
++	var paths = ['wired-to-wifi', 'wifi-to-wifi'];
++	var labels = ['Wired → Wi-Fi', 'Wi-Fi → Wi-Fi'];
++	function decimalSum(a, b) {
++		var carry = 0, out = '', i = a.length, j = b.length;
++		while (i || j || carry) {
++			if (i) carry += Number(a[--i]);
++			if (j) carry += Number(b[--j]);
++			out = String(carry % 10) + out;
++			carry = Math.floor(carry / 10);
++		}
++		return out;
++	}
++	function handoffRows() {
++		var body = '';
++		paths.forEach(function(path, side) {
++			var total = 0, measured = 0, packets = '0', bytes = '0';
++			handoffs.forEach(function(row) {
++				if (row.path !== path || !/^[0-9a-f]{5}$/i.test(row.index)) return;
++				total++;
++				var detail = labels[side] + (row.kind === 'bridge' ? ' (bridge)' : ' (routed)');
++				if (/^[1-9][0-9]{0,19}$/.test(row.packets) && /^[1-9][0-9]{0,19}$/.test(row.bytes)) {
++					measured++;
++					packets = decimalSum(packets, String(row.packets));
++					bytes = decimalSum(bytes, String(row.bytes));
++					detail += '   ' + row.packets + ' packets   ' + row.bytes + ' bytes';
++				} else {
++					detail += '   unavailable';
++				}
++				byIndex[row.index] = detail;
++			});
++			if (total) {
++				body += sp(wht, pad(labels[side], 17)) + sp(grey, measured + '/' + total + ' flows') +
++					sp(cyn, measured ? '   ' + packets + ' packets   ' + bytes + ' bytes' : '   unavailable') + '\n';
++			}
++		});
++		if (!body) return '';
++		return sp(cyn, '■ WI-FI EGRESS') + sp(grey, '  NPU handoffs for active flows') + '\n' +
++			sp(sep, divLine) + '\n' + body + '\n';
++	}
++
+ 	function entryRow(e, origCol) {
+ 		var typeStr = (e.type||'') + (e.proto ? ' '+e.proto : '');
+ 		var isV6 = (e.type||'').indexOf('IPv6') >= 0;
+@@ -505,7 +549,8 @@
+ 		       sp(ipCol,   pad(typeStr,          W.type))   + '  ' +
+ 		       sp(origCol, pad(e.orig||'',       W.orig))   + '  ' +
+ 		       sp(mute,    pad(e.new_flow||'-',  W.flow))   + '  ' +
+-		       sp(grey,    esc(e.eth||'-')) + '\n';
++		       sp(grey,    esc(e.eth||'-')) + '\n' +
++		       (e.state === 'BND' && byIndex[e.index] ? sp(grey, '        ' + esc(byIndex[e.index])) + '\n' : '');
+ 	}
+ 
+ 	var s = '';
+@@ -544,6 +589,8 @@
+ 		});
+ 	}
+ 	s += '\n';
++
++	s += handoffRows();
+ 
+ 	// BND section
+ 	s += sp(cyn,'■ BND') + '  ' + sp(wht, bndTot+' flows');

@@ -1,0 +1,26 @@
+Subject: [PATCH] tx8: compare aligned TX buffer RAM plans by word
+
+--- a/cold-tx-buffer.c
++++ b/cold-tx-buffer.c
+@@ -1,4 +1,5 @@
+ #include "cold-tx-buffer.h"
++#include "tx8-guard.h"
+ 
+ _Static_assert(sizeof(struct npu_cold_txbuf_plan) == 116, "TX buffer plan changed");
+ _Static_assert(sizeof(struct npu_cold_txbuf_state) == 213200, "TX buffer owner changed");
+@@ -201,13 +202,8 @@
+ int npu_cold_txbuf_plan_equal(const struct npu_cold_txbuf_plan *left,
+                              const struct npu_cold_txbuf_plan *right)
+ {
+-    const unsigned char *a = (const void *)left, *b = (const void *)right;
+-    uint32_t i;
+-
+-    for (i = 0; i < sizeof(*left); i++)
+-        if (a[i] != b[i])
+-            return 0;
+-    return 1;
++    /* Compare all 116 bytes of the aligned plan on both sides of each store. */
++    return tx8_equal(left, right, sizeof(*left));
+ }
+ 
+ static uint32_t valid(struct npu_cold_txbuf_state *s, const struct npu_cold_txbuf_plan *p,

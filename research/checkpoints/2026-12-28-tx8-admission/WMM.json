@@ -1,0 +1,261 @@
+{
+  "wmm_factory": {
+    "module_sha256": "40c8f974ad7317776f602c069c009d1f0d5d939d622ccdee275423fad1e35cb0",
+    "profiles": {
+      "2g": {
+        "ap": {
+          "Aifsn": [
+            3,
+            7,
+            1,
+            1
+          ],
+          "Cwmin": [
+            4,
+            4,
+            3,
+            2
+          ],
+          "Cwmax": [
+            6,
+            10,
+            4,
+            3
+          ],
+          "Txop": [
+            0,
+            0,
+            94,
+            47
+          ],
+          "ACM": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bss": {
+          "Aifsn": [
+            3,
+            7,
+            2,
+            2
+          ],
+          "Cwmin": [
+            4,
+            4,
+            3,
+            2
+          ],
+          "Cwmax": [
+            10,
+            10,
+            4,
+            3
+          ],
+          "Txop": [
+            0,
+            0,
+            94,
+            47
+          ],
+          "ACM": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+        "key_reads": 4,
+        "debug_calls": 0,
+        "profile_sha256": "6b83d8ac3271a59b1e143757555b09af961cac46cf1a85ad844d6be90526b3ef",
+        "debug_calls_enabled": 4
+      },
+      "5g": {
+        "ap": {
+          "Aifsn": [
+            3,
+            7,
+            1,
+            1
+          ],
+          "Cwmin": [
+            4,
+            4,
+            3,
+            2
+          ],
+          "Cwmax": [
+            6,
+            10,
+            4,
+            3
+          ],
+          "Txop": [
+            0,
+            0,
+            94,
+            47
+          ],
+          "ACM": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bss": {
+          "Aifsn": [
+            3,
+            7,
+            2,
+            2
+          ],
+          "Cwmin": [
+            4,
+            4,
+            3,
+            2
+          ],
+          "Cwmax": [
+            10,
+            10,
+            4,
+            3
+          ],
+          "Txop": [
+            0,
+            0,
+            94,
+            47
+          ],
+          "ACM": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+        "key_reads": 4,
+        "debug_calls": 0,
+        "profile_sha256": "b77d8fc3a32ca7855afec5aec24e8986c560c4f7f3e9664c64e0ca086932fb35",
+        "debug_calls_enabled": 4
+      },
+      "6g": {
+        "ap": {
+          "Aifsn": [
+            3,
+            7,
+            1,
+            1
+          ],
+          "Cwmin": [
+            4,
+            4,
+            3,
+            2
+          ],
+          "Cwmax": [
+            6,
+            10,
+            4,
+            3
+          ],
+          "Txop": [
+            0,
+            0,
+            94,
+            47
+          ],
+          "ACM": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "bss": {
+          "Aifsn": [
+            3,
+            7,
+            2,
+            2
+          ],
+          "Cwmin": [
+            4,
+            4,
+            3,
+            2
+          ],
+          "Cwmax": [
+            10,
+            10,
+            4,
+            3
+          ],
+          "Txop": [
+            0,
+            0,
+            94,
+            47
+          ],
+          "ACM": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+        "key_reads": 4,
+        "debug_calls": 0,
+        "profile_sha256": "54f456dcb13cd4ca802397ef6cb1b886d7bf2dc169227d59e666f997b79971d7",
+        "debug_calls_enabled": 4
+      }
+    },
+    "access_categories": [
+      "BE",
+      "BK",
+      "VI",
+      "VO"
+    ],
+    "one_hot_cases": 8,
+    "burst": {
+      "threshold": 200,
+      "priority_inputs_counted": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "txop_level": 0,
+      "priority": 5,
+      "burst_requests": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "scope": "Modeled HIF type 2 and chip capabilities. Stops at HW_SET_TX_BURST."
+    },
+    "physical": false,
+    "scope": "ARM64 profile lookup, tokenization, writes, IE and EDCA payload. Modeled allocation, strings, numeric conversion, logging and device records. No MCU execution."
+  },
+  "wmm_radio": {
+    "guard_updates": 10,
+    "injected_errors": 2,
+    "cleanup_before": 6,
+    "cleanup_after": 2
+  },
+  "physical": false,
+  "compiled_driver_extracts": true,
+  "kernel_services_modeled": true
+}
