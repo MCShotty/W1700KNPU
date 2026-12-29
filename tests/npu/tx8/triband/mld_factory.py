@@ -6,6 +6,7 @@ driver peer table and DMA mapping are not emulated by these three routines.
 
 import struct
 from itertools import permutations
+from hashlib import sha256
 
 import factory
 from unicorn import (
@@ -174,6 +175,35 @@ def descriptors(elf):
                 assert g.get(OUT + 0x24, 1) == BSS[selected]
                 cases[fixed] += 1
     return cases
+
+
+def radio_images(tree, module):
+    """Report public download metadata only, for the matched, normal images."""
+    images = {}
+
+    def record(name, blob, count):
+        # mt76_connac2_fw_trailer and mt76_connac2_fw_region, both packed.
+        # Region data can be followed by padding and other metadata.
+        assert blob[-34] == count
+        start = len(blob) - 36 - 40 * count
+        date = blob[-19:-4].rstrip(b"\0").decode("ascii")
+        assert len(date) == 14 and date.isnumeric()
+        regions = [struct.unpack_from("<IB", blob, start + 40 * i + 20) for i in range(count)]
+        assert all(size for size, _ in regions) and sum(n for n, _ in regions) <= start
+        assert all(flags & 1 for _, flags in regions)  # FW_FEATURE_SET_ENCRYPT
+        images[name] = dict(build=date, encrypted_regions=count, sha256=sha256(blob).hexdigest())
+
+    for role, symbol, count in (
+        ("wm", "mt7990_FirmwareImage_1_1", 9),
+        ("wa", "mt7990_WA_FirmwareImage_1_1", 3),
+    ):
+        (s,) = module.get_section_by_name(".symtab").get_symbol_by_name(symbol)
+        start = s["st_value"]
+        rodata = module.get_section(s["st_shndx"]).data()
+        record("factory_" + role, rodata[start : start + s["st_size"]], count)
+    for role, count in (("wm", 9), ("wa", 3), ("dsp", 6)):
+        record("r6_" + role, (tree / "firmware/mt7996" / f"mt7996_{role}.bin").read_bytes(), count)
+    return images
 
 
 def verify(modules):

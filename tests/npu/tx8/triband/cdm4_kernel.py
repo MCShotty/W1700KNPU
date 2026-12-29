@@ -1,6 +1,7 @@
 """Exercise a Kbuild ARM64 PPE object against the actual checked RV32 CDM4 worker.
 
-Synthetic unbound rows are the frame engine's input. Kernel services and regmap
+The mt76 lookup and Wi-Fi ingress callback run against synthetic peer records.
+The frame engine supplies synthetic unbound rows. Kernel services and regmap
 are modeled, with each Linux SRAM operation applied to the same RV32 guest.
 No board is used. Build the r6 kernel objects with DWARF before running.
 """
@@ -13,6 +14,7 @@ import tempfile
 from collections import Counter
 
 import cdm4
+import air_kernel
 import g2_kernel as g
 from g2_kernel import PPE, ETH, TASK, SKB, TABLE, ENTRIES, REPORT, X, arm
 
@@ -21,12 +23,14 @@ RX, TABLE_L2, TABLE_L4, TC, ALLOC, FLOW, OUTPUT = [
     0x16A0000 + i * 0x1000 for i in (0, 1, 2, 3, 32, 5, 6)
 ]
 MAP = 0x16B0000
+DEV, PORT, GDM, POOL, ENTRY, DESC = [MAP + i * 4096 for i in (1, 3, 6, 9, 10, 11)]
 DST = bytes.fromhex("020304050607")
 SRC = bytes.fromhex("021001020304")
 
 
 class Pair(g.Machine):
-    def __init__(self, elf, addresses, pair, *, mode=1, qdma=False, stale=None):
+    def __init__(self, elf, addresses, pair, radio, *, mode=1, qdma=False, stale=None):
+        self.radio = radio
         self.rv = cdm4.Worker(pair)
         if stale is not None:
             self.rv.put(cdm4.RAM + stale, 0xDEADBEEF)
@@ -51,14 +55,67 @@ class Pair(g.Machine):
         self.put(TASK + self.off("airoha_npu", "regmap"), MAP)
         self.put(ETH + self.off("airoha_eth", "state"), 2)
         self.put(SKB + self.off("sk_buff", "head"), RX)
+        self.put(SKB + self.off("sk_buff", "data"), RX)
         self.u.mem_write(RX, DST + SRC + b"\x08\x00")
         self.call("tx8_dl_start", PPE, TASK)
+
+        # A single completed wired descriptor on the LAN QDMA. Match the
+        # prepared ARM64 kernel's virtual page metadata for this buffer.
+        page = (0xFFFFC1FFC0000000 + (((RX + (1 << 52)) >> 12) << 6)) & ((1 << 64) - 1)
+        self.u.mem_map(page & ~4095, 4096)
+        self.put(ETH + self.off("airoha_eth", "dev"), DEV)
+        self.put(ETH + self.off("airoha_eth", "soc"), self.symbols["en7581_soc_data"])
+        self.put(ETH + self.off("airoha_eth", "ports") + 8, PORT)
+        self.put(PORT + self.off("airoha_gdm_port", "devs"), GDM)
+        qdma = ETH + self.off("airoha_eth", "qdma")
+        self.put(qdma + self.off("airoha_qdma", "eth"), ETH)
+        self.lan = qdma + self.off("airoha_qdma", "q_rx")
+        for name, addr in (("qdma", qdma), ("desc", DESC), ("entry", ENTRY), ("page_pool", POOL)):
+            self.put(self.lan + self.off("airoha_queue", name), addr)
+        for name, val in (("ndesc", 2), ("buf_size", 2048)):
+            self.put(self.lan + self.off("airoha_queue", name), val, 4)
+        self.put(ENTRY, RX)
+        self.put(ENTRY + self.off("airoha_queue_entry", "dma_addr"), 0x86000000)
+        self.put(ENTRY + self.off("airoha_queue_entry", "dma_len"), 1500, 2)
+        self.gro = 0
+
+    def receive_lan(self, h, reason=15):
+        self.put(self.lan + self.off("airoha_queue", "tail"), 0, 2)
+        self.put(self.lan + self.off("airoha_queue", "head"), 1, 2)
+        self.put(self.lan + self.off("airoha_queue", "queued"), 1, 4)
+        self.put(DESC + self.off("airoha_qdma_desc", "ctrl"), (1 << 31) | 192, 4)
+        self.put(DESC + self.off("airoha_qdma_desc", "msg1"), 2 << 21 | reason << 16 | h, 4)
+        napi = self.lan + self.off("airoha_queue", "napi")
+        before = self.gro
+        assert self.call("airoha_qdma_rx_napi_poll", napi, 1) == 1
+        assert self.gro == before + 1
+        self.radio.counts["wired_ingress" if reason == 15 else "wired_other_reason"] += 1
 
     def service(self, cpu, pc, size, data):
         name = self.services[pc]
         a, b, c, d = [cpu.reg_read(reg) for reg in X[:4]]
         val = 0
-        if name in ("regmap_read", "regmap_write"):
+        if name == "__dma_sync_single_for_cpu":
+            assert a == DEV and b == 0x86000000 and c == 1500
+        elif name == "napi_build_skb":
+            assert a == RX - 64 and b == 2048
+            self.u.mem_write(SKB, bytes(self.off("sk_buff", "size")))
+            self.put(SKB + self.off("sk_buff", "head"), a)
+            self.put(SKB + self.off("sk_buff", "data"), a)
+            self.put(SKB + self.off("sk_buff", "end"), b, 4)
+            val = SKB
+        elif name == "eth_type_trans":
+            assert a == SKB and self.get(a + self.off("sk_buff", "data")) == RX
+            self.put(a + self.radio.mac_header, 64, 2)
+            self.put(a + self.off("sk_buff", "data"), RX + 14)
+            self.put(a + self.off("sk_buff", "len"), 178, 4)
+            val = 8
+        elif name == "gro_receive_skb":
+            assert b == SKB
+            self.gro += 1
+        elif name == "page_pool_alloc_frag":
+            assert a == POOL
+        elif name in ("regmap_read", "regmap_write"):
             assert self.held and a == MAP and 0x4800 <= b < 0x5C28 and not b % 4, (name, a, b)
             self.ops[name] += 1
             if name == "regmap_write":
@@ -104,11 +161,9 @@ class Pair(g.Machine):
             assert self.rcu
             self.put(b, 1, 4)
             base = b + self.off("net_device_path_stack", "path")
-            self.put(base, 5, 4)
-            self.u.mem_write(
-                base + 16,
-                struct.pack("<BBHBB", int(self.band != 0), 0, 100 + self.band, 12 + self.band, 0),
-            )
+            route = self.radio.forward(bytes(cpu.mem_read(a, 32)), self.band, self.explicit_mld)
+            assert route[8:16] == bytes(cpu.mem_read(a, 8))
+            self.u.mem_write(base, route)
         else:
             return super().service(cpu, pc, size, data)
         cpu.reg_write(X[0], val & ((1 << 64) - 1))
@@ -168,6 +223,7 @@ class Pair(g.Machine):
 
     def bind_wifi(self, h, index, band, wifi, kind=0, *, bridge=False, existing=False):
         self.sources[h] = 7 if wifi else 2
+        self.explicit_mld = bool(kind & 1)
         idx = ENTRIES + index * 256
         if not existing:
             self.u.mem_write(idx, bytes(256))
@@ -188,7 +244,19 @@ class Pair(g.Machine):
         self.set_row(h, row)
         self.ticks += 1000
         self.put(self.symbols["jiffies"], self.ticks)
-        self.call("airoha_ppe_check_skb", PPE, SKB, h, int(wifi))
+        if wifi:
+            self.u.mem_write(SKB, bytes(self.off("sk_buff", "size")))
+            self.put(SKB + self.off("sk_buff", "head"), RX)
+            self.put(SKB + self.off("sk_buff", "data"), RX)
+            header = bytes(self.u.mem_read(SKB, self.off("sk_buff", "size")))
+            new, args = self.radio.receive(header, 7 << 21 | 15 << 16 | h)
+            self.u.mem_write(SKB, new)
+            self.call("airoha_ppe_check_skb", *args)
+        else:
+            if not self.gro:
+                self.receive_lan(h, reason=14)
+                assert self.entry(h)[3] & 0x30 == 0x10
+            self.receive_lan(h)
         assert self.entry(h)[3] & 0x30 == 0x20, (h, index, kind, bridge)
         owner = self.allocated[-1] if bridge else idx
         assert self.get(owner + self.entry_off("hash"), 4) == h
@@ -420,12 +488,17 @@ def admission(guest):
     return dict(stale_boot=5, invalid_or_disabled=2, serial_exhaustion=True)
 
 
-def test(elf, addresses, pair, baseline):
+def test(elf, addresses, pair, baseline, radio):
+    for band in range(3):
+        for why in ("ambiguous", "third"):
+            radio.forward(struct.pack("<Q6s18x", RX + 0x100, DST), band, True, why)
+    radio.receive(bytes(radio.skb_size), 7 << 21 | 14 << 16 | 666)
+
     def guest(**kwargs):
-        return Pair(elf, addresses, pair, **kwargs)
+        return Pair(elf, addresses, pair, radio, **kwargs)
 
     if baseline:
-        old = Pair(elf, addresses, baseline, mode=1)
+        old = Pair(elf, addresses, baseline, radio, mode=1)
         assert not old.rv.read(cdm4.CTL + 16) and not old.ops["regmap_write"]
     return dict(
         bindings=matrix(guest),
@@ -433,9 +506,10 @@ def test(elf, addresses, pair, baseline):
         negative=controls(guest),
         aggregation=bridge_aggregate(guest),
         admission=admission(guest),
+        radio=dict(radio.counts),
         previous_firmware_refused=bool(baseline),
         physical=False,
-        scope="ARM64 driver and RV32 handoffs. Injected WDMA route, PPE rows, MSG1 hash, register responses and DMA grants.",
+        scope="Compiled mt76 and PPE with RV32. Modeled radio setup, wired descriptors, unbound rows, MSG1 hash, register responses and DMA grants.",
     )
 
 
@@ -444,11 +518,16 @@ if __name__ == "__main__":
         raise SystemExit("Assertions required")
     p = argparse.ArgumentParser()
     p.add_argument("--kernel", type=Path, required=True)
+    p.add_argument("--mt76", type=Path, required=True)
     p.add_argument("--pair", type=Path, required=True)
     p.add_argument("--baseline", type=Path)
     a = p.parse_args()
     with tempfile.TemporaryDirectory() as tmp:
-        elf, addresses, digest = g.link(a.kernel, Path(tmp))
-        report = test(elf, addresses, a.pair, a.baseline)
-        report["ppe_object_sha256"] = digest
+        elf, addresses, digest = g.link(a.kernel, Path(tmp), ethernet=True)
+        root = Path(tmp) / "radio"
+        air_kernel.link(root, a.mt76)
+        air_kernel.layout(root)
+        radio = air_kernel.run(root, None, ppe_callback=(PPE, SKB))
+        report = test(elf, addresses, a.pair, a.baseline, radio)
+        report["ethernet_object_sha256"] = digest
         print(json.dumps(report, indent=2))

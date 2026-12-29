@@ -16,6 +16,8 @@ class SnapshotTests(unittest.TestCase):
             (radio / "npu_state").write_text(
                 "other: private\ntx8_dual: 1\ntx8_mib1: tx_success=9000000001\n"
                 "tx8_ac1: mac_ac=2 tx_us=400 address=192.0.2.1\n"
+                "tx8_probe2: trials=3 confirmed=2 matched=9 wrong_band=1 failed=0 stale=0 addr=hidden\n"
+                "tx8_probe3: trials=4\n"
             )
             ppe = Path(tmp) / "ppe"
             ppe.mkdir()
@@ -35,6 +37,7 @@ class SnapshotTests(unittest.TestCase):
                     "tx8_dual: 1",
                     "tx8_mib1: tx_success=9000000001",
                     "tx8_ac1: mac_ac=2 tx_us=400",
+                    "tx8_probe2: trials=3 confirmed=2 matched=9 wrong_band=1 failed=0 stale=0",
                     "ppe lan=1 wan=0 active=1 retired=0 full=0 errors=0 invalid=0",
                     "ppe_slot=000ab packets=0 bytes=18446744073709551614 source=qdma",
                     "ppe_bound=3 qdma_measured=1 unavailable=2",

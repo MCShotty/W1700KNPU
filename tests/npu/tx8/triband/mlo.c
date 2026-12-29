@@ -8,6 +8,14 @@
 #include <string.h>
 typedef uint8_t u8;
 typedef uint32_t u32;
+typedef uint32_t __le32;
+typedef uint64_t atomic64_t;
+#define GENMASK(h,l) ((~0U<<(l))&(~0U>>(31-(h))))
+#define cmpxchg(a,o,n) __sync_val_compare_and_swap(a,o,n)
+#define le32_to_cpu(a) (a)
+#define le32_get_bits(a,b) FIELD_GET(b,a)
+#define mt76_tx_skb_cb(s) (&(s)->cb)
+struct mt76_tx_cb { u32 tx8_air, wcid, pktid; };
 #define rcu_access_pointer(x) (x)
 #define atomic_read(x) (*(x))
 #define IEEE80211_EML_CAP_EMLMR_SUPPORT 128
@@ -25,14 +33,14 @@ typedef uint32_t u32;
 #define ETH_HLEN 14
 #define ETH_P_PAE 0x888e
 #define cpu_to_be16(x) (x)
-#define FIELD_GET(x,y) ((x)&(y))
+#define FIELD_GET(x,y) (((x)&(y))>>__builtin_ctz(x))
 #define skb_headlen(s) ((s)->headlen)
 #define ether_addr_equal(a,b) (!memcmp(a,b,6))
 #define IEEE80211_SKB_CB(s) (&(s)->info)
 struct ieee80211_key_conf { int link_id,keyidx,flags; };
 struct ieee80211_tx_info { struct { struct ieee80211_vif *vif; struct ieee80211_key_conf *hw_key;
                                    unsigned flags; } control; unsigned flags; };
-struct sk_buff { unsigned priority,protocol,headlen; unsigned char data[14]; struct ieee80211_tx_info info; };
+struct sk_buff { unsigned priority,protocol,headlen; unsigned char data[14]; struct ieee80211_tx_info info; struct mt76_tx_cb cb; };
 struct mt76_phy { bool offchannel; unsigned state; };
 typedef uint16_t u16;
 #define BIT(x) (1u<<(x))
@@ -64,7 +72,9 @@ enum {MT_WCID_FLAG_PS, IEEE80211_MLD_MAX_NUM_LINKS=15,
       NL80211_IFTYPE_AP=3, CONN_STATE_PORT_SECURE=2};
 struct mt76_wcid { unsigned link_valid,link_id,phy_idx,idx,flags,sta,hw_key_idx; };
 struct mt76_dev { bool tx8_dual; struct mt76_phy *phys[3]; struct mt76_wcid *wcid[128]; };
-struct mt7996_dev { struct mt76_dev mt76; int tx8_mlo_ps,tx8_mlo_primary,tx8_mlo_secondary;
+#include "txs.inc"
+struct mt7996_dev { struct mt76_dev mt76;
+                    struct mt7996_tx8_probe tx8_probe[3]; int tx8_mlo_ps,tx8_mlo_primary,tx8_mlo_secondary;
                     int tx8_emlsr_updates,tx8_emlsr_errors,tx8_third_blocked; };
 struct ieee80211_hw { struct mt7996_dev *dev; };
 struct mt76_vif_link { u8 band_idx; };
@@ -75,7 +85,7 @@ struct ieee80211_vif { u16 valid_links,active_links,dormant_links,suspended_link
                        struct ieee80211_bss_conf *link_conf[15];
                        struct mt7996_vif *drv_priv; struct mt7996_vif_link *link[15]; };
 struct mt7996_sta_link { struct mt76_wcid wcid; struct mt7996_sta *sta; bool connected; };
-struct mt7996_sta { u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links,peer_mld_links; u32 tx8_pair;
+struct mt7996_sta { u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links,peer_mld_links; u32 tx8_pair,tx8_air_gate;
                     struct mt7996_vif *vif; struct mt7996_sta_link *link[15]; };
 struct ieee80211_link_sta { u16 w1700k_nstr,w1700k_peer_cap; u8 link_id; struct ieee80211_sta *sta; };
 struct ieee80211_sta { u16 valid_links,eml_cap; bool mlo; u8 addr[6]; struct mt7996_sta *drv_priv;
@@ -89,6 +99,11 @@ static u8 tx8_tid_secondary=0xaa,tx8_third_tids;
 static struct mt76_phy phys[3];
 static int mt7996_mcu_set_emlsr_mode(struct mt7996_dev *,struct ieee80211_vif *,
                                      struct ieee80211_sta *,struct ieee80211_eml_params *);
+static struct ieee80211_sta sta;
+static struct ieee80211_sta *wcid_to_sta(struct mt76_wcid *w)
+{
+    return w->sta ? &sta : NULL;
+}
 #include "mlo.inc"
 static int mt7996_mcu_set_emlsr_mode(struct mt7996_dev *d,struct ieee80211_vif *v,
                                      struct ieee80211_sta *s,struct ieee80211_eml_params *e)
@@ -107,7 +122,6 @@ static struct mt7996_vif mv;
 static struct ieee80211_bss_conf conf[3];
 static struct ieee80211_vif vif;
 static struct mt7996_sta ms;
-static struct ieee80211_sta sta;
 static struct mt7996_sta_link sl[3];
 static struct mt7996_vif_link vl[3];
 static struct ieee80211_link_sta peer[3];
@@ -280,6 +294,8 @@ int exercise_air(void)
         CHECK_NO_AIR(sta.eml_cap,IEEE80211_EML_CAP_EMLMR_SUPPORT);
         CHECK_NO_AIR(ms.tx8_emlsr_links,sta.valid_links);
         CHECK_NO_AIR(ms.tx8_pair,0);
+        CHECK_NO_AIR(ms.tx8_air_gate,MT7996_AIR_WAIT);
+        CHECK_NO_AIR(ms.tx8_air_gate,MT7996_AIR_STOP);
         CHECK_NO_AIR(ms.peer_mld_links,0);
         CHECK_NO_AIR(ms.conn_state,1);
         CHECK_NO_AIR(mv.tx8_changing,1);
@@ -308,5 +324,72 @@ int exercise_air(void)
         mt7996_tx8_pair_result(&ms,(100+b)|((100+a)<<16),-EIO);
         assert(!select_tid(3));
     }
+    return cases;
+}
+
+/* One test per ordered radio pair, TID and kind of status. A timeout
+ * never gets a synthetic TXS. The old generation may also respond late.
+ */
+int exercise_trials(void)
+{
+    int cases=0;
+    for (int anchor=0;anchor<3;anchor++)
+    for (int target=0;target<3;target++) {
+        if (anchor==target) continue;
+        int other=3-anchor-target;
+        for (u32 tid=0;tid<8;tid++)
+        for (int fault=0;fault<17;fault++) {
+            setup();
+            struct mt76_wcid *w=&sl[anchor].wcid;
+            struct sk_buff skb={.priority=tid};
+            struct mt7996_tx8_probe *p=&d.tx8_probe[target];
+            *p=(struct mt7996_tx8_probe){};
+            u32 pair=w->idx|((100+other)<<16);
+            mt7996_tx8_pair_result(&ms,pair,0);
+            u32 tag=mt7996_tx8_air_begin(&ms,anchor,target);
+            assert(tag & MT7996_AIR_WAIT);
+            assert(!mt7996_tx8_air_begin(&ms,anchor,target));
+            assert(!mt7996_tx8_air_begin(&ms,other,target));
+            skb.cb=(struct mt76_tx_cb){.tx8_air=tag,.wcid=w->idx,.pktid=20};
+            u32 txs[12]={[0]=(tid<<26)|BIT(15),[2]=target<<28,[5]=BIT(25)};
+            if (fault==1) txs[2]=anchor<<28;
+            if (fault==2) txs[2]=3u<<28;
+            if (fault==3) txs[0]^=BIT(26);
+            if (fault==4) txs[0]&=~BIT(15);
+            if (fault==5) txs[5]=0;
+            if (fault>=6 && fault<=12) txs[0]|=BIT(fault+10);
+            if (fault==13) skb.cb.pktid++;
+            if (fault==14) skb.cb.wcid++;
+            if (fault==15) mt7996_tx8_pair_result(&ms,pair,0);
+            if (fault!=16) mt7996_tx8_air_status(&d,w,&skb,20,txs);
+            if (!fault) {
+                assert(p->matched==1 && p->confirmed==1);
+                u32 allowed=mt7996_tx8_air_begin(&ms,anchor,target);
+                assert(allowed && !(allowed&MT7996_AIR_WAIT));
+                assert(mt7996_tx8_air_begin(&ms,other,target)&MT7996_AIR_WAIT);
+                /* A later contradiction closes both experimental paths. */
+                skb.cb.tx8_air=allowed;
+                txs[2]=other<<28;
+                mt7996_tx8_air_status(&d,w,&skb,20,txs);
+                assert(p->wrong_band==1 && (ms.tx8_air_gate&MT7996_AIR_STOP));
+            } else if (fault<=12) {
+                assert(!p->matched && !p->confirmed && p->wrong_band+p->failed==1);
+                assert(ms.tx8_air_gate&MT7996_AIR_STOP);
+            } else if (fault==15) {
+                assert(p->stale==1 && !(ms.tx8_air_gate&~MT7996_AIR_EPOCH));
+            } else {
+                assert(ms.tx8_air_gate&MT7996_AIR_WAIT);
+                assert(!p->matched && !p->confirmed && p->stale==(fault!=16));
+            }
+            if (fault!=15) assert(!mt7996_tx8_air_begin(&ms,anchor,target));
+            mt7996_tx8_pair_result(&ms,pair,0);
+            assert(mt7996_tx8_air_begin(&ms,anchor,target)&MT7996_AIR_WAIT);
+            assert(!mt7996_tx8_air_finish(&ms,tag,true));
+            cases++;
+        }
+    }
+    ms.tx8_air_gate=MT7996_AIR_EPOCH;
+    mt7996_tx8_air_reset(&ms);
+    assert(!mt7996_tx8_air_begin(&ms,0,1));
     return cases;
 }

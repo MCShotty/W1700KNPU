@@ -193,6 +193,7 @@ def main(args):
             progress_windows=lib.progress_windows(),
             flowsense=flowsense.verify(folder, args.carrier_git, spec),
             mld_station_ids=mld_factory.verify(modules),
+            radio_images=mld_factory.radio_images(tree, modules["mt7990"]),
             mlo=mlo_check.verify(tree, folder, modules["mt_wifi"]),
             wmm_factory=admission.verify(modules["mt_wifi"], profiles),
             wmm_radio=wmm.verify(tree, folder),

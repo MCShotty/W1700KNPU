@@ -36,12 +36,12 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def link(kernel, work):
+def link(kernel, work, *, ethernet=False):
     src = kernel / "drivers/net/ethernet/airoha"
     spec = json.loads((ROOT / "firmware/tx8-r6.json").read_text())
     for name, pin in spec["ppe_sources"].items():
         assert digest(src / name) == pin, name
-    obj = src / "airoha_ppe.o"
+    obj = src / ("airoha-eth.o" if ethernet else "airoha_ppe.o")
     with obj.open("rb") as f:
         elf = ELFFile(f)
         assert elf["e_machine"] == "EM_AARCH64" and elf.has_dwarf_info()
@@ -84,7 +84,18 @@ def layouts(elf):
             ):
                 continue
             name = die.attributes["DW_AT_name"].value.decode()
-            if not name.startswith(("airoha_", "tx8_", "bucket_table", "flow_cls_offload", "flow_stats", "sk_buff", "net_device_path", "rhashtable")):
+            if not name.startswith(
+                (
+                    "airoha_",
+                    "tx8_",
+                    "bucket_table",
+                    "flow_cls_offload",
+                    "flow_stats",
+                    "sk_buff",
+                    "net_device_path",
+                    "rhashtable",
+                )
+            ):
                 continue
             fields[name] = {
                 f.attributes["DW_AT_name"].value.decode(): f.attributes[
@@ -115,6 +126,13 @@ class Machine:
                 s.name: s["st_value"] for s in elf.get_section_by_name(".symtab").iter_symbols()
             }
         self.services = {a: n for n, a in addresses.items()}
+        # In the full Ethernet object the MMIO accessors are local.
+        # Use the same register model as the standalone PPE replay.
+        for name in ("airoha_rr", "airoha_wr", "airoha_rmw"):
+            if name not in addresses:
+                pc = self.symbols[name]
+                self.services[pc] = name
+                u.hook_add(uc.UC_HOOK_CODE, self.service, begin=pc, end=pc)
         self.held = False
         self.rcu = 0
         self.mmio = Counter()
@@ -269,7 +287,9 @@ class Machine:
         self.u.mem_write(idx, bytes(256))
         struct.pack_into("<IIII", row, 0, (kind << 25) | (2 << 28), h + 1, 0xCA123456, 0x0700AABB)
         struct.pack_into("<I", row, 0x28, 0x7F0000 | 0x800)
-        struct.pack_into("<I", row, 0x10 if kind < 2 else 0x2C, (31 << 13) | ((b + 1) << 5) | 0x200)
+        struct.pack_into(
+            "<I", row, 0x10 if kind < 2 else 0x2C, (31 << 13) | ((b + 1) << 5) | 0x200
+        )
         self.u.mem_write(idx + self.off("airoha_flow_table_entry", "data"), bytes(row))
         self.put(idx + self.off("airoha_flow_table_entry", "tx8_port"), 1 + b, 1)
         assert self.call("airoha_ppe_foe_flow_commit_entry", PPE, idx) == 0

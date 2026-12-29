@@ -2,7 +2,15 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
 
 --- a/mt76.h
 +++ b/mt76.h
-@@ -605,6 +605,9 @@
+@@ -546,6 +546,7 @@
+ 	u16 wcid;
+ 	u8 pktid;
+ 	u8 flags;
++	u32 tx8_air; /* r6 path and generation, zero unless a fixed TXS is tracked */
+ };
+ 
+ enum {
+@@ -605,6 +606,9 @@
  	struct mt76_wcid *(*txq_select_wcid)(struct mt76_dev *dev,
  					      struct ieee80211_txq *txq,
  					      struct mt76_wcid *wcid);
@@ -162,15 +170,16 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  MODULE_LICENSE("Dual BSD/GPL");
 --- a/mt7996/mt7996.h
 +++ b/mt7996/mt7996.h
-@@ -326,6 +326,7 @@
+@@ -326,6 +326,8 @@
  	u8 seclink_id;
  	u8 conn_state;
  	u16 peer_mld_links;
++	u32 tx8_air_gate;
 +	u32 tx8_pair; /* primary and secondary WCIDs last acknowledged by the MCU */
  	u16 tx8_emlsr_links;
  	u8 tx8_last_link;
  	u16 fw_mld_idx;
-@@ -340,6 +341,16 @@
+@@ -340,6 +342,38 @@
  
  	struct mt7996_vif *vif;
  };
@@ -184,18 +193,41 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
 +
 +	return wcid && (wcid == (u16)pair || wcid == (pair >> 16));
 +}
++
++/* One trial at a time per MLD. Each ordered pair (station band, air
++ * band) needs its own positive TXS. An absent report leaves the peer
++ * on the two ordinary paths. A new MCU setup starts a fresh epoch.
++ */
++#define MT7996_AIR_PATHS	GENMASK(8, 0)
++#define MT7996_AIR_WAIT		BIT(9)
++#define MT7996_AIR_STOP		BIT(10)
++#define MT7996_AIR_EPOCH	GENMASK(31, 11)
++
++struct mt7996_tx8_probe {
++	atomic64_t trials, confirmed, matched, wrong_band, failed, stale;
++};
++
++static inline void mt7996_tx8_air_reset(struct mt7996_sta *msta)
++{
++	u32 epoch = READ_ONCE(msta->tx8_air_gate) & MT7996_AIR_EPOCH;
++
++	/* Serialized by the station mutex. Never recycle a generation. */
++	WRITE_ONCE(msta->tx8_air_gate, epoch == MT7996_AIR_EPOCH ?
++		   epoch | MT7996_AIR_STOP : epoch + BIT(11));
++}
  
  struct mt7996_tx8_edca {
  	u32 frequency;
-@@ -634,6 +645,7 @@
+@@ -634,6 +668,8 @@
  	struct mt7996_tx8_counters tx8_hw[MT7996_MAX_RADIOS];
  	atomic64_t tx8_bad_event, tx8_no_station, tx8_poll_errors;
  	atomic64_t tx8_mlo_primary, tx8_mlo_secondary, tx8_mlo_ps;
++	struct mt7996_tx8_probe tx8_probe[MT7996_MAX_RADIOS];
 +	atomic64_t tx8_unconfirmed, tx8_third_prepared, tx8_third_blocked;
  	atomic64_t tx8_emlsr_updates, tx8_emlsr_errors, tx8_nstr_records;
  
  	bool ibf;
-@@ -831,6 +843,9 @@
+@@ -831,6 +867,9 @@
  extern bool npu_bypass_5g_with_6g;
  extern bool tx8_shared_ppe;
  extern u8 tx8_tid_secondary;
@@ -207,23 +239,25 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  				       struct mt76_wcid *wcid);
 --- a/mt7996/main.c
 +++ b/mt7996/main.c
-@@ -1695,6 +1695,7 @@
+@@ -1695,6 +1695,8 @@
  	msta->seclink_id = IEEE80211_LINK_UNSPECIFIED;
  	msta->conn_state = CONN_STATE_DISCONNECT;
  	msta->peer_mld_links = 0;
 +	WRITE_ONCE(msta->tx8_pair, 0);
++	mt7996_tx8_air_reset(msta);
  	msta->tx8_last_link = IEEE80211_LINK_UNSPECIFIED;
  	msta->tx8_emlsr_links = 0;
  	msta->ba_tx_mask = 0;
-@@ -1841,6 +1842,7 @@
+@@ -1841,6 +1843,8 @@
  	case MT76_STA_EVENT_DISASSOC:
  		msta->conn_state = CONN_STATE_DISCONNECT;
  		msta->peer_mld_links = 0;
 +		WRITE_ONCE(msta->tx8_pair, 0);
++		mt7996_tx8_air_reset(msta);
  		WRITE_ONCE(msta->tx8_emlsr_links, 0);
  		WRITE_ONCE(msta->tx8_last_link, IEEE80211_LINK_UNSPECIFIED);
  		mt7996_mac_sta_clear_connected(dev, msta);
-@@ -3514,8 +3516,11 @@
+@@ -3514,8 +3518,11 @@
  
  	band = sl->wcid.phy_idx;
  	wcid = sl->wcid.idx;
@@ -256,7 +290,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  
  	msta_link = mt7996_sta_link_protected(dev, msta, msta->deflink_id);
  
-@@ -3604,6 +3604,30 @@
+@@ -3604,6 +3604,31 @@
  		mld_setup_link->bss_idx = link->mt76.idx;
  		mld_setup_link++;
  	}
@@ -284,10 +318,11 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
 +		pair = mt7996_tx8_named(msta, primary) ? primary : 0;
 +	}
 +	WRITE_ONCE(msta->tx8_pair, pair);
++	mt7996_tx8_air_reset(msta);
  }
  
  static u32 mt7996_mcu_peer_mld_amsdu_len(u16 max_amsdu_len)
-@@ -3636,7 +3660,7 @@
+@@ -3636,7 +3661,7 @@
  	unsigned int link_id;
  	struct sk_buff *skb;
  	struct tlv *tlv;
@@ -296,7 +331,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  	int len, ret;
  
  	if (!(links & BIT(msta->deflink_id)))
-@@ -3666,7 +3690,8 @@
+@@ -3666,7 +3691,8 @@
  	if (links & BIT(msta->seclink_id))
  		seclink_id = msta->seclink_id;
  	msta_link = mt7996_sta_link_protected(dev, msta, seclink_id);
@@ -306,7 +341,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  
  	link_info = info->link_info;
  	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
-@@ -3700,6 +3725,8 @@
+@@ -3700,6 +3726,8 @@
  
  	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
  				    MCU_WMWA_UNI_CMD(PEER_MLD), true);
@@ -315,7 +350,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  	if (!ret) {
  		msta->peer_mld_links = links;
  		msta->fw_mld_idx = fw_mld_idx;
-@@ -3781,6 +3808,7 @@
+@@ -3781,6 +3809,7 @@
  	struct ieee80211_sta *sta = link_sta ? link_sta->sta : NULL;
  	u16 weight = IEEE80211_DEFAULT_AIRTIME_WEIGHT;
  	struct sk_buff *skb;
@@ -323,7 +358,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  	int ret;
  
  	if (sta)
-@@ -3835,8 +3863,8 @@
+@@ -3835,8 +3864,8 @@
  		mt7996_mcu_sta_muru_tlv(dev, skb, link_conf, link_sta);
  
  		if (sta->mlo) {
@@ -334,7 +369,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  			mt7996_mcu_sta_eht_mld_tlv(dev, skb, sta);
  		}
  	}
-@@ -3844,6 +3872,8 @@
+@@ -3844,6 +3873,8 @@
  out:
  	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
  				    MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
@@ -343,7 +378,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  	if (ret || conn_state == CONN_STATE_DISCONNECT)
  		return ret;
  
-@@ -3877,6 +3907,8 @@
+@@ -3877,6 +3908,8 @@
  			      struct mt7996_sta_link *msta_link)
  {
  	struct sk_buff *skb;
@@ -352,7 +387,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  
  	skb = __mt76_connac_mcu_alloc_sta_req(&dev->mt76, &link->mt76,
  					      &msta_link->wcid,
-@@ -3884,11 +3916,14 @@
+@@ -3884,11 +3917,14 @@
  	if (IS_ERR(skb))
  		return PTR_ERR(skb);
  
@@ -381,10 +416,100 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  		eligible |= BIT(id);
  		if (test_bit(MT_WCID_FLAG_PS, &sl[i]->wcid.flags))
  			asleep |= BIT(id);
-@@ -942,6 +944,117 @@
+@@ -942,6 +944,208 @@
  	atomic64_inc(i ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
  
  	return &sl[i]->wcid;
++}
++
++static u32 mt7996_tx8_air_begin(struct mt7996_sta *msta, u8 anchor, u8 band)
++{
++	u32 old = READ_ONCE(msta->tx8_air_gate);
++	u32 path, tag;
++
++	if (anchor >= MT7996_MAX_RADIOS || band >= MT7996_MAX_RADIOS ||
++	    anchor == band || (old & (MT7996_AIR_STOP | MT7996_AIR_WAIT)))
++		return 0;
++	path = BIT(anchor * MT7996_MAX_RADIOS + band);
++	tag = (old & MT7996_AIR_EPOCH) | path;
++	if (old & path)
++		return tag;
++	if (cmpxchg(&msta->tx8_air_gate, old, old | MT7996_AIR_WAIT) != old)
++		return 0;
++	return tag | MT7996_AIR_WAIT;
++}
++
++/* A reply from before a station update can never authorize the next
++ * mapping. Any contradictory report closes the experiment for this peer.
++ */
++static bool mt7996_tx8_air_finish(struct mt7996_sta *msta, u32 tag, bool ok)
++{
++	u32 old, next;
++
++	do {
++		old = READ_ONCE(msta->tx8_air_gate);
++		if (((old ^ tag) & MT7996_AIR_EPOCH) || (old & MT7996_AIR_STOP))
++			return false;
++		if (tag & MT7996_AIR_WAIT) {
++			if (!(old & MT7996_AIR_WAIT))
++				return false;
++			next = (old & ~MT7996_AIR_WAIT) | (tag & MT7996_AIR_PATHS);
++		} else {
++			if (!(old & tag & MT7996_AIR_PATHS))
++				return false;
++			next = old;
++		}
++		if (!ok)
++			next = (old & MT7996_AIR_EPOCH) | MT7996_AIR_STOP;
++	} while (cmpxchg(&msta->tx8_air_gate, old, next) != old);
++	return true;
++}
++
++static void mt7996_tx8_air_status(struct mt7996_dev *dev, struct mt76_wcid *wcid,
++				  struct sk_buff *skb, int pid, const __le32 *txs)
++{
++	struct mt76_tx_cb *cb = mt76_tx_skb_cb(skb);
++	u32 tag = READ_ONCE(cb->tx8_air);
++	struct mt7996_tx8_probe *c;
++	struct ieee80211_sta *sta;
++	struct mt7996_sta *msta;
++	u32 path, band, actual, status;
++	bool ok;
++
++	/* Called only for MPDU TXS after a successful WCID/PID lookup.
++	 * A TXFREE or a software-generated timeout ACK cannot open the gate.
++	 */
++	if (!(tag & MT7996_AIR_PATHS))
++		return;
++	path = __ffs(tag & MT7996_AIR_PATHS);
++	band = path % MT7996_MAX_RADIOS;
++	c = &dev->tx8_probe[band];
++	sta = wcid_to_sta(wcid);
++	if (!sta || !sta->mlo || cb->wcid != wcid->idx || cb->pktid != pid ||
++	    wcid->phy_idx != path / MT7996_MAX_RADIOS) {
++		atomic64_inc(&c->stale);
++		return;
++	}
++	msta = (void *)sta->drv_priv;
++	actual = le32_get_bits(txs[2], MT_TXS2_BAND);
++	status = le32_to_cpu(txs[0]);
++	ok = actual == band && mt7996_tx8_named(msta, wcid->idx) &&
++	     (status & MT_TXS0_TX_STATUS_HOST) &&
++	     le32_get_bits(txs[5], MT_TXS5_F0_TX_COUNT) &&
++	     FIELD_GET(MT_TXS0_TID, status) == (skb->priority & IEEE80211_QOS_CTL_TID_MASK) &&
++	     !(status & (MT_TXS0_ACK_ERROR_MASK | MT_TXS0_BA_ERROR | MT_TXS0_PS_FLAG |
++			 MT_TXS0_TXOP_TIMEOUT | MT_TXS0_BIP_ERROR));
++	if (!mt7996_tx8_air_finish(msta, tag, ok)) {
++		atomic64_inc(&c->stale);
++	} else if (ok) {
++		atomic64_inc(&c->matched);
++		if (tag & MT7996_AIR_WAIT)
++			atomic64_inc(&c->confirmed);
++	} else if (actual != band) {
++		atomic64_inc(&c->wrong_band);
++	} else {
++		atomic64_inc(&c->failed);
++	}
 +}
 +
 +/* W1700K: select an air link independently of the firmware's limited
@@ -411,6 +536,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
 +	if (!mdev->tx8_dual || !tx8_third_tids || tid >= 8 ||
 +	    !(tx8_third_tids & BIT(tid)) || !vif || vif->type != NL80211_IFTYPE_AP ||
 +	    !sta->mlo || info->control.vif != vif ||
++	    (READ_ONCE(msta->tx8_air_gate) & (MT7996_AIR_STOP | MT7996_AIR_WAIT)) ||
 +	    !(info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP) ||
 +	    (info->flags & (IEEE80211_TX_CTL_TX_OFFCHAN | IEEE80211_TX_CTL_INJECTED |
 +			    IEEE80211_TX_CTL_NO_ACK)) ||
@@ -499,17 +625,18 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  }
  
  /* The WLAN_IDX in the TXD and TXP must belong to the primary or secondary
-@@ -1141,7 +1254,8 @@
+@@ -1141,7 +1345,9 @@
  	bool is_8023 = info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP;
  	__le32 *ptr = (__le32 *)txwi_ptr;
  	u8 *txwi = (u8 *)txwi_ptr;
 -	bool host_txd;
 +	struct mt76_wcid *wire_wcid;
 +	bool host_txd, fixed_air = false;
++	u32 air_tag = 0;
  	u8 link_id;
  
  	if (unlikely(tx_info->skb->len <= ETH_HLEN))
-@@ -1149,6 +1263,7 @@
+@@ -1149,6 +1355,7 @@
  
  	if (!wcid)
  		wcid = &dev->mt76.global_wcid;
@@ -517,7 +644,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  
  	if ((is_8023 || ieee80211_is_data_qos(hdr->frame_control)) && sta && sta->mlo &&
  	    likely(tx_info->skb->protocol != cpu_to_be16(ETH_P_PAE))) {
-@@ -1164,6 +1279,19 @@
+@@ -1164,6 +1371,19 @@
  			    mt7996_get_tx_wcid(wcid) != wcid)
  				return -ENODEV;
  			link_id = wcid->link_id;
@@ -537,7 +664,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  		} else {
  			link_id = (tid % 2) ? msta->seclink_id : msta->deflink_id;
  		}
-@@ -1180,7 +1308,7 @@
+@@ -1180,7 +1400,7 @@
  	    wcid != &dev->mt76.global_wcid)
  		link_id = wcid->link_id;
  
@@ -546,7 +673,7 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  		if (msta) {
  			struct mt7996_sta_link *msta_link =
  				mt7996_sta_link(msta, link_id);
-@@ -1194,7 +1322,14 @@
+@@ -1194,16 +1414,35 @@
  		}
  	}
  
@@ -562,7 +689,29 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  	/* The single-buffer MAC-TXP is only needed for small AddBA requests. */
  	if (t->npu_dma_len > FIELD_MAX(MT_TXP_BUF_LEN) && !is_8023 &&
  	    !is_mt7990(mdev) && mt7996_tx_is_addba_req(tx_info->skb))
-@@ -1240,10 +1375,10 @@
+ 		return -EMSGSIZE;
++	if (fixed_air) {
++		air_tag = mt7996_tx8_air_begin(msta, wire_wcid->phy_idx, t->phy_idx);
++		if (!air_tag) {
++			atomic64_inc(&dev->tx8_third_blocked);
++			return -EAGAIN;
++		}
++		if (air_tag & MT7996_AIR_WAIT)
++			info->flags |= IEEE80211_TX_CTL_REQ_TX_STATUS;
++	}
+ 	t->skb = tx_info->skb;
+ 
+ 	id = mt76_token_consume(mdev, &t);
+-	if (id < 0)
++	if (id < 0) {
++		if (air_tag & MT7996_AIR_WAIT)
++			mt7996_tx8_air_finish(msta, air_tag, false);
+ 		return id;
++	}
+ 
+ 	/* Since the rules of HW MLD address translation are not fully
+ 	 * compatible with 802.11 EAPOL frame, we do the translation by
+@@ -1240,20 +1479,41 @@
  					   tx_info->buf[1].len, DMA_TO_DEVICE);
  	}
  
@@ -575,7 +724,23 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  		   (info->control.flags & (IEEE80211_TX_CTRL_STREAM_CLASSIFIED |
  					   IEEE80211_TX_CTRL_EXPLICIT_UP));
  
-@@ -1254,6 +1389,14 @@
+ 	pid = mt76_tx_status_skb_add(mdev, wcid, tx_info->skb);
++	if (fixed_air) {
++		struct mt76_tx_cb *cb = mt76_tx_skb_cb(tx_info->skb);
++
++		if ((air_tag & MT7996_AIR_WAIT) && pid < MT_PACKET_ID_FIRST) {
++			mt7996_tx8_air_finish(msta, air_tag, false);
++			atomic64_inc(&dev->tx8_probe[t->phy_idx].failed);
++			goto error_release_token;
++		}
++		if (pid >= MT_PACKET_ID_FIRST)
++			WRITE_ONCE(cb->tx8_air, air_tag);
++		if (air_tag & MT7996_AIR_WAIT)
++			atomic64_inc(&dev->tx8_probe[t->phy_idx].trials);
++	}
+ 	memset(txwi_ptr, 0, MT_TXD_SIZE);
+ 	/* Transmit non qos data by 802.11 header and need to fill txd by host*/
+ 	host_txd |= pid >= MT_PACKET_ID_FIRST;
  	if (host_txd)
  		mt7996_mac_write_txwi(dev, txwi_ptr, tx_info->skb, wcid, key,
  				      pid, qid, 0, link_id);
@@ -590,6 +755,15 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  
  	/* MT7996 and MT7992 require driver to provide the MAC TXP for AddBA
  	 * req
+@@ -1662,6 +1922,8 @@
+ 	if (le32_get_bits(txs_data[0], MT_TXS0_TXS_FORMAT) == 0) {
+ 		skb = mt76_tx_status_skb_get(mdev, wcid, pid, &list);
+ 		if (skb) {
++			if (dev->mt76.tx8_dual && tx8_third_tids)
++				mt7996_tx8_air_status(dev, wcid, skb, pid, txs_data);
+ 			info = IEEE80211_SKB_CB(skb);
+ 			if (!(txs & MT_TXS0_ACK_ERROR_MASK))
+ 				info->flags |= IEEE80211_TX_STAT_ACK;
 --- a/mt7996/mmio.c
 +++ b/mt7996/mmio.c
 @@ -18,9 +18,14 @@
@@ -629,3 +803,22 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  		seq_printf(file, "tx8_wmm_guard: %u\n", tx8_wmm_guard);
  		seq_printf(file, "tx8_mcu: extra=%u threshold_us=%u bad=%lld no_sta=%lld poll_err=%lld\n",
  			   tx8_mcu_counters, tx8_airtime_us,
+@@ -1128,6 +1132,7 @@
+ 		for (i = 0; i <= MT_BAND2; i++) {
+ 			struct mt7996_tx8_wmm *s = &dev->tx8_wmm[i];
+ 			struct mt7996_tx8_counters *c = &dev->tx8_hw[i];
++			struct mt7996_tx8_probe *p = &dev->tx8_probe[i];
+ 			int ac;
+ 			struct mt76_phy *phy = mdev->phys[i];
+ 			struct mt76_queue *q = phy ? phy->q_tx[0] : NULL;
+@@ -1142,6 +1147,10 @@
+ 				   atomic64_read(&mdev->tx8_band[i].busy),
+ 				   atomic64_read(&mdev->tx8_band[i].failed),
+ 				   atomic64_read(&mdev->tx8_band[i].txfree));
++			seq_printf(file, "tx8_probe%d: trials=%lld confirmed=%lld matched=%lld wrong_band=%lld failed=%lld stale=%lld\n",
++				   i, atomic64_read(&p->trials), atomic64_read(&p->confirmed),
++				   atomic64_read(&p->matched), atomic64_read(&p->wrong_band),
++				   atomic64_read(&p->failed), atomic64_read(&p->stale));
+ 			seq_printf(file, "tx8_wmm%d: other=%u limit=%u retry=%u updates=%u errors=%u\n",
+ 				   i, s->sample, s->limited, s->retry, s->updates, s->errors);
+ 			seq_printf(file, "tx8_mib%d: tx_attempts=%llu tx_success=%llu rx_mpdu=%llu rx_ampdu_bytes=%llu fcs_errors=%llu\n",
