@@ -10,15 +10,15 @@
     "tools/npu_image.py": "432bd0dc9b7f783fa40d70c22046bd7e4f086294f2a03d3e71a0a406797219b5"
   },
   "pairs": {
-    ".local/tx8-placement/tx7": {
+    ".local/tx8-placement/confirm/tx7": {
       "CODE.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
       "DATA.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
-      "manifest.json": "2247bd932a149ea3645888081448a92463951f566dddeb8f8303a4f89948a1af"
+      "manifest.json": "8eb6eacb44d004338fef883c4608a5e59f14fff9fa129c9bfb1244391f9da5cd"
     },
-    ".local/tx8-placement/tx7-repeat": {
+    ".local/tx8-placement/confirm/tx7-repeat": {
       "CODE.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
       "DATA.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
-      "manifest.json": "99f8445d7ac9b4d43a542e75bda673d98f39e670cf65fc381911503966543636"
+      "manifest.json": "2523ffc474f35ae318f184ff9d76c389b99fda26b000679211aeef743a8cf42e"
     }
   }
 }

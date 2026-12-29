@@ -1,8 +1,12 @@
 # Remaining W1700K Work
 
+## December 29, 2026 · Verify 512 active counters under turnover
+
+Use the [CDM4 v3 procedure](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md#board-checks) with QDMA v7. Verify actual MSG1 identity, cache and directory visibility, upper SRAM, same-hash reuse and the new lookup order. Measure goodput, packet rate, queue loss, CPU and latency on the same offered traffic with the observer off, local-only and fully enabled. Include replacement at full occupancy. Save both redacted samples and require all 512 leases to advance. Continue the MLO and hardware evidence gates below.
+
 ## December 29, 2026 · Measure scaled accounting and station rejoin
 
-Follow the [new r6 checks](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md#reproduction-and-board-checks). Compare observer off, 128 and 512 on the same candidate and identical offered flows. Verify upper SRAM access, attribution at live hash reuse, set exhaustion, packet rate and tail latency. Repeat primary loss, simultaneous replacement, rejoin and sleep while a trial is pending. Preserve the two approved TX IDs. Synchronized RF overlap, on-board DMA behavior and live-client throughput remain open.
+For the previous layout, follow the [v2 checks](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md#reproduction-and-board-checks). Compare observer off, 128 and 512 on the same candidate and identical offered flows. Verify upper SRAM access, attribution at live hash reuse, set exhaustion, packet rate and tail latency. Repeat primary loss, simultaneous replacement, rejoin and sleep while a trial is pending. Preserve the two approved TX IDs. Synchronized RF overlap, on-board DMA behavior and live-client throughput remain open.
 
 ## December 29, 2026 · Prove third-radio use and Wi-Fi handoff attribution
 

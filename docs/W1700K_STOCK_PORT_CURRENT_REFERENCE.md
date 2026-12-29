@@ -1,6 +1,10 @@
 ﻿# W1700K Stock-Port Current Reference
 
-## 2026-12-29 - Current r6 counter and station-role build
+## 2026-12-29 - Current r6 collision handling
+
+Use a [fresh CDM4 v3 export](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md) with `w1700k_ppe=qdma-v7`, CODE `fb13c3e9…` and DATA `14de5a1a…`. The other package releases and station roles are unchanged from the v2 selection below. Verify the [matched pins](../firmware/tx8-r6.json). A stale r6 export shares the version label. The per-boot claim disallows a new observer after an Ethernet driver reload until a fresh checked boot. Shipping TX7 and the r5 selection remain unchanged.
+
+## 2026-12-29 - Earlier r6 counter and station-role build
 
 Use a [fresh CDM4 v2 export](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md) with mt76 release 13, mac80211 release 22, hostapd release 12, firewall4 release 2, FlowSense release 7, `w1700k_roles=v1` and `w1700k_ppe=qdma-v6`. The new pair is CODE `62f9eca7…` and DATA `392c7db6…`. Never mix an older r6 package or firmware pair with this selection. The shipping TX7 lock remains unchanged.
 

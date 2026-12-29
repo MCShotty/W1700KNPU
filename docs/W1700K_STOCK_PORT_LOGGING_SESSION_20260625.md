@@ -1,8 +1,12 @@
 # W1700K Stock-Port Logging Session
 
-## 2026-12-29 - Resume from the 512-counter candidate
+## 2026-12-29 - Resume from CDM4 v3
 
-Read the [current checkpoint](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md) and retain the previous 128-slot export as the comparison. Keep `tx8_cdm4_accounting=1` for observation and `tx8_third_tids=0` in the control. Check `limited` against the requested counter budget, `full` against set pressure and `retry` against handoff races. On the radio, verify link replacement only after a setup reply and requalification after sleep. Report physical results separately.
+Start with the [latest r6 report](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md). Collect two quiet, same-boot samples around a controlled burst. Check `alternate`, `spill`, `exclusive` and `index_first` along with `limited`, `full` and `retry`. Use `--all-active 512` to catch a stalled lease. Compare with `tx8_cdm4_spill=0` using identical traffic. A busy or retired cell can still delay enrollment. Keep TC credit disabled until the board confirms attribution.
+
+## 2026-12-29 - Earlier 512-counter candidate
+
+Read the [v2 checkpoint](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md) and retain the previous 128-slot export as the comparison. Keep `tx8_cdm4_accounting=1` for observation and `tx8_third_tids=0` in the control. Check `limited` against the requested counter budget, `full` against set pressure and `retry` against handoff races. On the radio, verify link replacement only after a setup reply and requalification after sleep. Report physical results separately.
 
 ## 2026-12-29 - Earlier STR and 128-counter checkpoint
 

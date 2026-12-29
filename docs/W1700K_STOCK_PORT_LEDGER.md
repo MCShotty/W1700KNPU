@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-29 - All 512 counters available across colliding hashes
+
+- Added the [v3 allocator and hart 2 lookup](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md). The packet path checks at most two local sets and one fixed directory cell. Every live counter stays in its original slot.
+- [Exercised](../research/checkpoints/2026-12-29-tx8-placement/CHECKS.json) all 32,768 valid FOE indices, two complete rounds of replacement at capacity, stale leases and 512 simultaneous snapshot deltas. Both r5 and r6 replays passed. Shipping TX7 reproduced twice.
+- [Compared instruction counts](../research/checkpoints/2026-12-29-tx8-placement/PERFORMANCE.json). The extra work depends on contention and turnover. No board contact or measured line rate.
+
 ## 2026-12-29 - 512 Wi-Fi counters and firmware station-role continuity
 
 - Merged PR #5 as `2561a6f`. Built the [next offline r6 candidate](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md). Expanded local CDM4 accounting, preserved full counter widths and enabled controlled coverage comparisons through `tx8_cdm4_limit`.

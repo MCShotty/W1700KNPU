@@ -4,9 +4,11 @@ Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + 
 
 ## TX8 r6 tri-band experiment · December 29, 2026
 
-[512-counter layout and MLO station roles](research/checkpoints/2026-12-29-tx8-scale/REPORT.md) · [Replay evidence](research/checkpoints/2026-12-29-tx8-scale/CHECKS.json) · [Board procedure](research/checkpoints/2026-12-29-tx8-scale/REPORT.md#reproduction-and-board-checks)
+[Counter placement and board checks](research/checkpoints/2026-12-29-tx8-placement/REPORT.md) · [Emulation evidence](research/checkpoints/2026-12-29-tx8-placement/CHECKS.json) · [Performance comparison](research/checkpoints/2026-12-29-tx8-placement/PERFORMANCE.json) · [MLO station roles](research/checkpoints/2026-12-29-tx8-scale/REPORT.md)
 
-**Wi-Fi egress accounting** supports up to 512 shared slots for wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi, including routed and bridged PPE flows. Each set has four slots, so collisions can limit coverage earlier. The counters measure successful NPU handoffs. The new observer used fewer RV32 instructions at equal coverage. Counting more packets takes additional work. Compare `tx8_cdm4_limit=128` with the new default of 512 on hardware. Keep TC deltas off until [isolated bursts](tools/tx8_wifi_delta.py) confirm the flow index and byte count.
+**Wi-Fi egress accounting** has 512 shared directional counters for eligible routed and bridged wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi flows. A collision can use a second local set or any free counter through a checked index. The counters measure successful NPU handoffs. In the random 512-flow replay, coverage rose from 415 to 512 and the RX service executed 3.2% more guest instructions. Balanced traffic took 1.8% fewer. Hardware throughput and memory latency remain unmeasured.
+
+The default observer uses `tx8_cdm4_accounting=1`, `tx8_cdm4_limit=512` and `tx8_cdm4_spill=1`. Disabling spill keeps only the two local lookups. On a board, [check isolated bursts](tools/tx8_wifi_delta.py) before using TC mode 2. Use `python3 tools/tx8_wifi_delta.py before.txt after.txt --all-active 512` to verify progress on every lease.
 
 **MLO** keeps two acknowledged transmit IDs and reconciles their roles when links leave, return or change. A former third station can become a named replacement. The optional third-radio trial (`tx8_third_tids`) requires a fresh confirmation after sleep. It defaults to zero. Three radio requests can be outstanding in emulation. Simultaneous RF transmission still needs synchronized captures from a W1700K.
 
@@ -24,7 +26,7 @@ python3 tests/npu/tx8/replay.py --revision r6
 python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 ```
 
-Use a fresh r6 export with **mt76 release 13, mac80211 release 22, hostapd release 12, QDMA v6 and FlowSense release 7**. The checked r6 firmware pair has changed. Its optional WMM guard uses radio airtime and host completions. G0/G1 provide 91 flow counters per bank and can include routed Wi-Fi ingress. The opt-in direct G2 mode checks each bank against ordinary counters before permitting up to 126 additional unmetered wired entries. The ARM64 simulation held 434 directional bindings with both banks qualified. Physical attribution and throughput still need a board test.
+Use a fresh r6 export with **mt76 release 13, mac80211 release 22, hostapd release 12, QDMA v7 and FlowSense release 7**. The checked r6 firmware pair has changed. Its optional WMM guard uses radio airtime and host completions. G0/G1 provide 91 flow counters per bank and can include routed Wi-Fi ingress. The opt-in direct G2 mode checks each bank against ordinary counters before permitting up to 126 additional unmetered wired entries. The ARM64 simulation held 434 directional bindings with both banks qualified. Physical attribution and throughput still need a board test.
 
 The [read-only snapshot tool](tools/tx8_counter_snapshot.sh) reports each bank's progress without client addresses. The older QDMA downlink probes remain separate from the new NPU counters. G2 accounting defaults to off. See the [hardware checks](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation) before selecting a mode.
 
