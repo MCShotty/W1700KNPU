@@ -47,7 +47,7 @@ def link(kernel, work, *, ethernet=False):
     with obj.open("rb") as f:
         elf = ELFFile(f)
         assert elf["e_machine"] == "EM_AARCH64" and elf.has_dwarf_info()
-        assert b"w1700k_ppe=qdma-v7\0" in elf.get_section_by_name(".modinfo").data()
+        assert b"w1700k_ppe=qdma-v8\0" in elf.get_section_by_name(".modinfo").data()
         imports = sorted(
             {
                 s.name

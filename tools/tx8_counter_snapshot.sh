@@ -15,7 +15,7 @@ for radio in "$root"/ieee80211/phy*/mt76/npu_state; do
     # block separate and never add readings from different debugfs paths.
     awk '
         /^(provider_attached|ppe_attached|tx8_dual|tx8_shared_ppe|tx8_wmm_guard): [01]$/ { print; next }
-        /^tx8_(mcu|mlo|air|fallback|(band|mib|air|ac|wmm|probe)[012]): / {
+        /^tx8_(mcu|mlo|latency|air|fallback|(band|mib|air|ac|wmm|probe)[012]): / {
             printf "%s", $1
             for (i=2; i<=NF; i++)
                 if ($i ~ /^[a-z_]+=[0-9]+$/) printf " %s", $i
@@ -106,7 +106,7 @@ if [ -r "$root/ppe/accounting" ]; then
         print "ppe", $0
     }
     /^cdm4_limit=[0-9]+ limited=[0-9]+$/ { print "ppe", $0 }
-    /^cdm4_layout=3 alternate=[0-9]+ spill=[0-9]+ allow_spill=[01] exclusive=[0-9]+ index_first=[01]$/ { print "ppe", $0 }
+    /^cdm4_layout=[34] alternate=[0-9]+ spill=[0-9]+ allow_spill=[01] exclusive=[0-9]+ index_first=[01]$/ { print "ppe", $0 }
     /^cdm4_seen=[0-9]+ invalid=[0-9]+ unmatched=[0-9]+ changed=[0-9]+ failed=[0-9]+$/ {
         print "ppe", $0
     }

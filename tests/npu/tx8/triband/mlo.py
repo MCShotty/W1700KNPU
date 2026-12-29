@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import factory
+import interactive
 import tx8_candidate
 from test_host_queue_publication import function
 from unicorn import UC_ARCH_ARM64, UC_HOOK_CODE, UC_MODE_ARM, Uc
@@ -132,6 +133,11 @@ def verify(tree, folder, elf):
         function(header, "mt7996_tx8_named"),
         function(header, "mt7996_tx8_air_reset"),
         function(mcu, "mt7996_tx8_pair_result"),
+        mcu[
+            mcu.index("static u64 mt7996_tx8_rssi_sample") : mcu.index(
+                "int mt7996_mcu_get_per_sta_info("
+            )
+        ],
         "\n".join(line[1:] for line in decoder.splitlines()),
         mac[mac.index("static u8\nmt7996_tx8_choose") : mac.index("/* The WLAN_IDX in the TXD")],
         function(mcu, "mt7996_tx8_emlsr_bands"),
@@ -171,7 +177,16 @@ def verify(tree, folder, elf):
     assert dll.exercise() == 8192
     assert dll.exercise_air() == 12288
     assert dll.exercise_trials() == 816
+    assert dll.exercise_latency() == 158
+    assert dll.exercise_fade() == 15
+    dll.latency_pair.argtypes = [C.c_int, C.c_int, C.c_uint]
+    dll.latency_pair.restype = None
+    dll.latency_select.argtypes = [C.c_uint32, C.c_uint8, C.c_uint, C.c_uint, C.c_uint]
     return {
+        "latency_guards": 158,
+        "signal_guards": 15,
+        "interactive": interactive.verify(dll.latency_pair, dll.latency_select),
+        "sensitivity": interactive.sensitivity(dll.latency_pair, dll.latency_select),
         "stock_eht_mld_records": [r.hex() for r in records],
         "link_ids": IDS,
         "tid_and_power_cases": 8192,

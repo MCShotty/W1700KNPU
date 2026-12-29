@@ -24,7 +24,7 @@ STATE = re.compile(
 )
 LIMIT = re.compile(r"ppe cdm4_limit=([0-9]+) limited=([0-9]+)")
 LAYOUT = re.compile(
-    r"ppe cdm4_layout=(3) alternate=([0-9]+) spill=([0-9]+) allow_spill=([01]) "
+    r"ppe cdm4_layout=([34]) alternate=([0-9]+) spill=([0-9]+) allow_spill=([01]) "
     r"exclusive=([0-9]+) index_first=([01])"
 )
 EVENTS = re.compile(
@@ -87,7 +87,7 @@ def parse(text):
             home = (h ^ (h >> 5) ^ (h >> 10)) & 31 if capacity == 128 else (h ^ (h >> 7)) & 127
             valid_place = row.slot // 4 == home
         else:
-            home = (h ^ (h >> 8)) & 127
+            home = (h ^ (h >> 8)) & 127 if layout[0] == 3 else (h ^ (h >> 4) ^ (h >> 7)) & 127
             if place == 0:
                 valid_place = row.slot // 4 == home
             elif place == 15:
@@ -95,9 +95,16 @@ def parse(text):
                 # ID and lease must be stable across both snapshots.
                 valid_place = True
             else:
+                last_set = layout[0] == 4 and place > 11
+                if last_set:
+                    group = h ^ (9 * (place - 11))
+                elif layout[0] == 4:
+                    group = h ^ (h >> 8) ^ (13 * place)
+                else:
+                    group = h ^ (9 * place)
                 valid_place = (
-                    row.slot // 4 == ((h ^ (9 * place)) & 127)
-                    and selectors.setdefault(h & 127, place) == place
+                    row.slot // 4 == group & 127
+                    and selectors.setdefault((h & 127, last_set), place) == place
                 )
         if (
             h >= 32768

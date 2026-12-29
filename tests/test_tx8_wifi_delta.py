@@ -132,7 +132,7 @@ class WifiDeltas(unittest.TestCase):
         self.assertTrue(check(first, last, 1, DOWN, 9, 6300)["isolated_match"])
         for old, new in (
             ("alternate=1", "alternate=2"),
-            ("layout=3", "layout=4"),
+            ("layout=3", "layout=5"),
             ("allow_spill=1", "allow_spill=0"),
             ("exclusive=1", "exclusive=2"),
             ("index_first=0", "index_first=1"),
@@ -150,6 +150,53 @@ class WifiDeltas(unittest.TestCase):
                 check(first.replace(old, new), last.replace(old, new), 1, DOWN, 9, 6300)
         with self.assertRaises(ValueError):
             check(first, last.replace("slot=511", "slot=510"), 1, DOWN, 9, 6300)
+
+    def test_v4_primary_and_alternate_require_the_high_bits(self):
+        def inputs(n):
+            # h=0x1265 maps to a different home and secondary set in v3.
+            h = 0x1265
+            home = 4 * ((h ^ (h >> 4) ^ (h >> 7)) & 127)
+            second = 4 * (((h + 1) ^ ((h + 1) >> 8) ^ 13) & 127)
+            return (
+                sample(n)
+                .replace("capacity=128", "capacity=512")
+                .replace("00001 path=", "01265 place=0 path=")
+                .replace("slot=4 ", f"slot={home} ")
+                .replace("00002 path=", "01266 place=1 path=")
+                .replace("slot=8 ", f"slot={second} ")
+                + "ppe cdm4_limit=512 limited=0\n"
+                + "ppe cdm4_layout=4 alternate=1 spill=0 allow_spill=1 exclusive=0 index_first=0\n"
+            )
+
+        self.assertTrue(check(inputs(0), inputs(2), 0x1265, DOWN, 2, 1400)["isolated_match"])
+        for a, b in [("layout=4", "layout=3"), ("place=1", "place=2"), ("01265 ", "01264 ")]:
+            with self.assertRaises(ValueError):
+                check(inputs(0).replace(a, b), inputs(2).replace(a, b), 0x1265, DOWN, 2, 1400)
+
+    def test_v4_independent_fallback_sets_for_one_residue(self):
+        def pair(n, a, b):
+            def group(h, selector):
+                if selector > 11:
+                    return (h ^ (9 * (selector - 11))) & 127
+                return (h ^ (h >> 8) ^ (13 * selector)) & 127
+
+            return (
+                sample(n)
+                .replace("capacity=128", "capacity=512")
+                .replace("00001 path=", f"00001 place={a} path=")
+                .replace("slot=4 ", f"slot={4 * group(1, a)} ")
+                .replace("00002 path=", f"00081 place={b} path=")
+                .replace("slot=8 ", f"slot={4 * group(129, b) + 1} ")
+                + "ppe cdm4_limit=512 limited=0\n"
+                + "ppe cdm4_layout=4 alternate=2 spill=0 allow_spill=1 exclusive=0 index_first=0\n"
+            )
+
+        for a, b in ((1, 12), (14, 11), (13, 13)):
+            result = check(pair(0, a, b), pair(7, a, b), 1, DOWN, 7, 4900)
+            self.assertTrue(result["isolated_match"])
+        for a, b in ((1, 11), (12, 14)):
+            with self.assertRaises(ValueError):
+                check(pair(0, a, b), pair(7, a, b), 1, DOWN, 7, 4900)
 
     def test_dynamic_selectors_are_shared_per_residue(self):
         def shared(n):

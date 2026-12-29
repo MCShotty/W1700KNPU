@@ -535,12 +535,12 @@ def collision_load(guest):
         assert d.info("wifi") == 256 and not d.info("full") and not d.info("faults")
         spills = d.info("spill")
         assert spills == sum(row[-1] == 15 for row in by_slot.values())
-        if name == "v2_collision":
+        if name in ("v2_collision", "v3_collision", "concentrated"):
             assert not spills and not d.info("alternate")
-        if name == "v3_collision":
-            assert d.info("alternate") == 504 and not spills
-        if name == "concentrated":
-            assert spills >= 384
+        if name == "v4_collision":
+            assert d.info("alternate") + spills == 504
+        if name == "v4_concentrated":
+            assert d.info("alternate") == 448 and not spills
         # Identical route fields across many different hashes, plus
         # distinct byte totals. Exercise all rows again in reverse order.
         costs = Counter()
@@ -558,6 +558,7 @@ def collision_load(guest):
         results[name] = dict(
             measured=len(items),
             alternate=d.info("alternate"),
+            third_set=sum(12 <= row[-1] < 15 for row in by_slot.values()),
             spill=spills,
             directory_reads=d.rv.index_reads,
             calls=sum(costs.values()),
@@ -585,7 +586,8 @@ def collision_load(guest):
                 warm_directory_reads=0,
                 warm_instructions_per_handoff=burst_cost / (32 * spills),
             )
-        if name == "concentrated":
+        if name == "compact":
+            assert spills and d.info("alternate")
             results[name]["pool_check"] = full_pool_snapshot(d, items)
             saturated_rebind(d, items)
             results[name]["saturated_rebind"] = True
@@ -713,7 +715,7 @@ def races(guest):
     A replacement may be observable only after a successful enrollment.
     """
     d = guest(mode=2)
-    old_hash, new_hash = 127, 127 ^ 257
+    old_hash, new_hash = (cdm4.hash_for(127, q) for q in (0, 1))
     assert cdm4.bucket(old_hash) == cdm4.bucket(new_hash)
     seq = cdm4.SEQ + cdm4.bucket(old_hash)
     old = d.bind_wifi(old_hash, 0, 2, False)
@@ -721,7 +723,7 @@ def races(guest):
     assert d.sample(old_hash)[2:4] == (1, 100)
     # Reference path length. Cut before every instruction of a successful
     # hit, including the interval after publishing odd but before commit.
-    steps = d.rv.insns
+    steps = d.rv.insns + d.rv.forward_insns
     events = Counter()
     d.remove(old)
     for step in range(1, steps + 1):
@@ -729,7 +731,7 @@ def races(guest):
         cur = []
 
         def swap(cpu, pc, size, data):
-            if d.rv.insns != step or cur:
+            if d.rv.insns + d.rv.forward_insns != step or cur:
                 return
             busy = d.rv.read(seq) & 1
             d.remove(old)
@@ -757,7 +759,7 @@ def races(guest):
     # Even a full home set with one pending writer can use a remote
     # counter immediately. The old way stays untouched until retirement.
     old = d.bind_wifi(old_hash, 0, 2, False)
-    occupied = [d.bind_wifi(old_hash ^ (257 * k), k, 2, True) for k in (2, 3, 4)]
+    occupied = [d.bind_wifi(cdm4.hash_for(127, k), k, 2, True) for k in (2, 3, 4)]
     cut = []
 
     def full(cpu, pc, size, data):
@@ -820,33 +822,44 @@ def saturated_rebind(d, items):
     assert not d.sample(h)[0] and d.tc(idx) == (0, 0)
 
 
-def blocked_home(guest, spill, *, mode=2, allow_spill=True):
-    """Two hashes with the same residue use a secondary set or the index."""
+def blocked_home(guest, spill, *, mode=2, allow_spill=True, third=False):
+    """Force the secondary set, the last local set or the index."""
     d = guest(mode=mode, allow_spill=allow_spill)
     d.blockers = []
-    for group in (0, 1):
-        for q in (2, 3, 4, 5):
-            h = (q << 8) | (q ^ group)
-            d.blockers.append(d.bind_wifi(h, 10 + group * 4 + q, 1, False))
-    if spill:
-        # Pin residue zero's selector, then occupy its remaining three ways.
+    for i, group in enumerate((0, 1, cdm4.bucket(256) // 4)):
+        for q in range(8, 12):
+            h = cdm4.hash_for(group, q)
+            d.blockers.append(d.bind_wifi(h, 4 + i * 4 + q, 1, False))
+    if spill or third:
+        # Pin residue zero's selector with a different high byte.
+        # Fill the alternate locations of both test hashes separately.
         d.blockers.append(d.bind_wifi(256, 30, 0, True))
         assert d.info("alternate") == 1 and d.rv.read(cdm4.HINT, 1) == 1
-        for q in (1, 2, 3):
-            d.blockers.append(d.bind_wifi((q << 8) | (q ^ 9), 30 + q, 2, False))
+        for i, h in enumerate((0, 16384)):
+            group = cdm4.alternate(h, 1) // 4
+            for q in range(1, 5):
+                d.blockers.append(d.bind_wifi(cdm4.hash_for(group, q), 30 + 4 * i + q, 2, False))
+    if spill:
+        # The second candidate for the last set, 18, is already full.
+        assert cdm4.alternate(0, 13) == cdm4.bucket(256)
+        for i, place in enumerate((12, 14)):
+            group = cdm4.alternate(0, place) // 4
+            for q in range(12, 16):
+                d.blockers.append(d.bind_wifi(cdm4.hash_for(group, q), 30 + 4 * i + q, 2, False))
     return d
 
 
 def displaced_races(guest):
     """Release one counter and reuse its slot or residue at every PC."""
     out = {}
-    for route in ("alternate", "cold", "cached", "stale"):
-        spill = route != "alternate"
-        d = blocked_home(guest, spill)
+    for route in ("alternate", "third_set", "cold", "cached", "stale"):
+        spill = route not in ("alternate", "third_set")
+        third = route == "third_set"
+        d = blocked_home(guest, spill, third=third)
         initial = d.info("active")
         old = d.bind_wifi(0, 0, 1, False)
         slot = d.sample(0)[1]
-        assert d.get(d.slot(slot, "place"), 1) == (15 if spill else 1)
+        assert d.get(d.slot(slot, "place"), 1) == (15 if spill else 12 if third else 1)
         seq = cdm4.SEQ + (slot // 4) * 4
 
         def prepare():
@@ -860,7 +873,7 @@ def displaced_races(guest):
         prepare()
         d.send(0, 1, 890)
         assert d.sample(0)[2] == (2 if route in ("cached", "stale") else 1)
-        steps = d.rv.insns
+        steps = d.rv.insns + d.rv.forward_insns
         d.remove(old)
         busy = 0
         for step in range(1, steps + 1):
@@ -869,15 +882,24 @@ def displaced_races(guest):
             prepare()
             cut = []
 
+            replacement = 16384 if spill or third else 25186
+            # Target the very same free slot with another FOE ID.
+            # The third-set and spill cases also reuse the hint byte.
+            if third:
+                assert cdm4.alternate(replacement, 12) == cdm4.alternate(0, 12)
+            if not spill and not third:
+                assert cdm4.bucket(replacement) == cdm4.bucket(0)
+                assert cdm4.alternate(replacement, 1) == cdm4.alternate(0, 1)
+
             def swap(cpu, pc, size, data):
-                if cut or d.rv.insns != step:
+                if cut or d.rv.insns + d.rv.forward_insns != step:
                     return
                 pending = d.rv.read(seq) & 1
                 d.remove(old)
-                new = d.bind_wifi(128, 1, 1, True)
+                new = d.bind_wifi(replacement, 1, 1, True)
                 cut.append((pending, new))
                 assert d.info("active") == initial + 1
-                assert (d.sample(128)[1] != slot) == bool(pending)
+                assert (d.sample(replacement)[1] != slot) == bool(pending)
 
             handle = d.rv.cpu.hook_add(
                 g.uc.UC_HOOK_CODE, swap, begin=cdm4.img.CDM4_ENTRY, end=cdm4.img.CDM4_ENTRY + 4095
@@ -887,8 +909,8 @@ def displaced_races(guest):
             assert len(cut) == 1 and not d.rv.read(seq) & 1
             pending, new = cut[0]
             busy += pending
-            assert not d.sample(128)[0] and d.tc(new[1]) == (0, 0)
-            d.send(128, 1, 1200)
+            assert not d.sample(replacement)[0] and d.tc(new[1]) == (0, 0)
+            d.send(replacement, 1, 1200)
             assert d.tc(new[1]) == (1, 1200)
             d.remove(new)
         assert 0 < busy < steps and not d.info("faults")
@@ -1118,9 +1140,9 @@ def debugfs(guest):
     d.send(1, 2, 1000)
 
     before = snapshot(d, 2)
-    assert "cdm4_layout=3 alternate=1 spill=1 allow_spill=1" in before
+    assert "cdm4_layout=4 alternate=1 spill=1 allow_spill=1" in before
     assert "ppe_slot=00000 place=15 path=wired-to-wifi" in before
-    assert "ppe_slot=00001 place=1 path=wifi-to-wifi" in before
+    assert "ppe_slot=00001 place=3 path=wifi-to-wifi" in before
     d.send(0, 0, 1200, 32)
     middle = snapshot(d, 2)
     d.send(1, 2, 900, 48)
@@ -1144,7 +1166,7 @@ def test(elf, addresses, pair, baseline, radio):
     if baseline:
         old = Pair(elf, addresses, baseline, radio, mode=1)
         assert not old.rv.read(cdm4.CTL + 16) and not old.ops["regmap_write"]
-        if old.rv.v1 or old.rv.v2:
+        if old.rv.v1 or old.rv.v2 or old.rv.v3:
             reference = cdm4.sweep(old.rv, previous=old.rv.v1)
     return dict(
         bindings=matrix(guest),

@@ -303,7 +303,7 @@ def module(path, kernel):
     imports = {s.name for s in table.iter_symbols() if s['st_shndx'] == 'SHN_UNDEF'}
     return dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
                 info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8=', b'w1700k_wmm=',
-                                                              b'w1700k_counters=', b'w1700k_ppe=', b'w1700k_mlo=', b'w1700k_roles='))],
+                                                              b'w1700k_counters=', b'w1700k_ppe=', b'w1700k_mlo=', b'w1700k_roles=', b'w1700k_latency='))],
                 npu_definitions=sorted(s for s in defined if 'npu' in s),
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
 
@@ -333,7 +333,7 @@ def verify_r6_defaults(root):
 def verify_radio_revision(name, info, revision):
     if name == 'airoha-eth.ko':
         tags = [v for v in info if v.startswith('w1700k_ppe=')]
-        if tags != (['w1700k_ppe=qdma-v7'] if revision.endswith('-tx8-r6') else []):
+        if tags != (['w1700k_ppe=qdma-v8'] if revision.endswith('-tx8-r6') else []):
             raise ValueError('Ethernet driver does not match the selected PPE revision')
         return
     if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):
@@ -347,7 +347,9 @@ def verify_radio_revision(name, info, revision):
     counters = [v for v in info if v.startswith('w1700k_counters=')]
     r6 = revision.endswith('-tx8-r6')
     roles = [v for v in info if v.startswith('w1700k_roles=')]
+    latency = [v for v in info if v.startswith('w1700k_latency=')]
     if (tags != (['w1700k_tx8=r6'] if r6 else []) or
+            latency != (['w1700k_latency=v1'] if r6 and name in ('mt76.ko', 'mt7996e.ko') else []) or
             roles != (['w1700k_roles=v1'] if r6 and name == 'mt7996e.ko' else []) or
             counters != (['w1700k_counters=v1'] if r6 and name == 'mt7996e.ko' else []) or
             wmm != (['w1700k_wmm=guard-v1'] if r6 and name == 'mt7996e.ko' else [])):

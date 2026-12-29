@@ -36,7 +36,7 @@ def source_inputs(*, rx_publish=False, tx8=False, cdm4=False):
     if tx8:
         sources.add(composition.TX8_TXBUF_PATCH)
     if cdm4:
-        sources.update(ROOT / 'firmware/npu/cdm4' / n for n in ('entry.S', 'handoff.c', 'entry.ld'))
+        sources.update(ROOT / 'firmware/npu/cdm4' / n for n in ('entry.S', 'submit.S', 'handoff.c', 'entry.ld'))
         sources.add(ROOT / 'firmware/tx8/airoha_tx8_cdm4.h')
     if rx_publish:
         sources.update(ROOT / 'firmware/npu' / f for f in ('rx-publish.S', 'rx-publish.ld'))
@@ -141,7 +141,7 @@ def build_cdm4(destination):
                      '-O2', '-g', '-Wall', '-Wextra', '-Werror', '-ffreestanding', '-fno-builtin',
                      '-fno-stack-protector', '-nostdlib', f'--ld-path={lld}', '-I', ROOT / 'firmware/tx8',
                      '-Wl,--no-relax,--build-id=none', '-Wl,-T,' + str(source / 'entry.ld'),
-                     source / 'entry.S', source / 'handoff.c', '-o', path])
+                     source / 'entry.S', source / 'submit.S', source / 'handoff.c', '-o', path])
     return path
 
 

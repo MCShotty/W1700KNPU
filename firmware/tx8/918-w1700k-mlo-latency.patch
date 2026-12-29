@@ -1,0 +1,418 @@
+Subject: [PATCH] mt7996: steer interactive MLO bursts on qualified links using host queue pressure
+
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -299,6 +299,7 @@
+ 	struct list_head rc_list;
+ 
+ 	int ack_signal;
++	u64 tx8_signal; /* Weak ticks [63:40], jiffies [39:8], ACK signal magnitude [7:0] */
+ 	struct ewma_avg_signal avg_ack_signal;
+ 
+ 	unsigned long changed;
+@@ -332,6 +333,7 @@
+ 	u32 tx8_pair; /* primary and secondary WCIDs last acknowledged by the MCU */
+ 	u16 tx8_emlsr_links;
+ 	u8 tx8_last_link;
++	u64 tx8_burst[8]; /* Ordered WCIDs and burst timing for each TID */
+ 	u16 fw_mld_idx;
+ 
+ 	unsigned long wcid_flags;
+@@ -682,6 +684,8 @@
+ 	struct mt7996_tx8_counters tx8_hw[MT7996_MAX_RADIOS];
+ 	atomic64_t tx8_bad_event, tx8_no_station, tx8_poll_errors;
+ 	atomic64_t tx8_mlo_primary, tx8_mlo_secondary, tx8_mlo_ps;
++	atomic64_t tx8_latency_load, tx8_latency_blocked, tx8_latency_veto;
++	atomic64_t tx8_latency_restore, tx8_latency_fade;
+ 	struct mt7996_tx8_probe tx8_probe[MT7996_MAX_RADIOS];
+ 	atomic64_t tx8_unconfirmed, tx8_third_prepared, tx8_third_blocked;
+ 	atomic64_t tx8_emlsr_updates, tx8_emlsr_errors, tx8_nstr_records;
+@@ -881,6 +885,7 @@
+ extern bool npu_bypass_5g_with_6g;
+ extern bool tx8_shared_ppe;
+ extern u8 tx8_tid_secondary;
++extern u8 tx8_latency_tids;
+ extern u8 tx8_third_tids;
+ struct mt76_phy *mt7996_tx8_air_phy(struct mt76_dev *mdev, struct ieee80211_txq *txq,
+ 				   struct mt76_wcid *wcid, struct sk_buff *skb);
+--- a/mt7996/mmio.c
++++ b/mt7996/mmio.c
+@@ -20,12 +20,19 @@
+ MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_INFO(w1700k_mlo, "v2");
+ MODULE_INFO(w1700k_roles, "v1");
++MODULE_INFO(w1700k_latency, "v1");
+ 
+ /* Host TX preferences, not a negotiated TID-to-link agreement. */
+ u8 tx8_third_tids;
+ module_param(tx8_third_tids, byte, 0444);
+ MODULE_PARM_DESC(tx8_third_tids,
+ 		 "W1700K: opt-in TID mask for fixed third-radio steering on eligible STR peers");
++
++/* Voice/video and best effort. Background TIDs retain the fixed split. */
++u8 tx8_latency_tids = 0xf9;
++module_param(tx8_latency_tids, byte, 0444);
++MODULE_PARM_DESC(tx8_latency_tids,
++		 "W1700K AP TIDs eligible for queue-aware MLO burst selection (0 disables)");
+ 
+ u8 tx8_tid_secondary = 0xaa;
+ module_param(tx8_tid_secondary, byte, 0444);
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -887,6 +887,196 @@
+ 	return __ffs(candidates);
+ }
+ 
++/* The two high bands can share q_tx. Queue depth then says nothing about
++ * which radio has more work. Use only the per-band host TX/TXFREE gap
++ * when the queues alias. These are advisory counters, never DMA credits.
++ */
++static bool
++mt7996_tx8_pressure(struct mt76_dev *mdev, struct mt76_queue *q, u8 band,
++		    bool shared, u32 *load)
++{
++	typeof(mdev->tx8_band[0]) *c = &mdev->tx8_band[band];
++	u64 done = atomic64_read(&c->txfree);
++	u64 submitted = atomic64_read(&c->submitted);
++	int queued = READ_ONCE(q->queued);
++
++	if (queued < 0 || queued > MT7996_NPU_TX_RING_SIZE ||
++	    done > submitted || submitted - done > MT7996_TOKEN_SIZE)
++		return false;
++	*load = submitted - done;
++	if (!shared && queued > *load)
++		*load = queued;
++	return true;
++}
++
++/* One packed sample from the existing per-station MCU poll. Return
++ * attenuation in dB (a smaller value is stronger), or zero if unknown.
++ */
++static u8 mt7996_tx8_signal(struct mt7996_sta_link *sl, u32 now, bool *weak)
++{
++	u64 sample = READ_ONCE(sl->tx8_signal);
++
++	if (now - (u32)(sample >> 8) > msecs_to_jiffies(3000))
++		sample = 0;
++	if (weak)
++		*weak = (sample >> 40) >= msecs_to_jiffies(500);
++	return (u8)sample;
++}
++
++/* Called under RCU, before dequeuing an AP TXQ. Preserve the configured
++ * TID split when evidence is missing. Never alternate individual packets
++ * within a burst. A blocked independent ring may be bypassed immediately.
++ */
++static int
++mt7996_tx8_latency(struct mt7996_dev *dev, struct ieee80211_txq *txq,
++		   struct mt7996_sta_link **sl, int preferred)
++{
++	struct mt76_dev *mdev = &dev->mt76;
++	struct mt7996_sta *msta = sl[0]->sta;
++	struct ieee80211_sta *sta = txq->sta;
++	struct mt76_queue *q[2];
++	u8 tid = txq->tid, ac = txq->ac;
++	bool blocked[2], reports = false, restore = false, keep = false;
++	bool weak, fade = false;
++	bool media = ac == IEEE80211_AC_VI || ac == IEEE80211_AC_VO;
++	u32 now = (u32)jiffies, load[2], margin;
++	u64 state = READ_ONCE(msta->tx8_burst[tid]);
++	u32 pair = (u32)sl[preferred]->wcid.idx << 16 | sl[!preferred]->wcid.idx;
++	u32 gap = (now - (u32)state) & GENMASK(20, 0);
++	u32 hold = 0;
++	u8 signal, target;
++	int i, from, to;
++
++	if (!sta->wme || sl[0]->wcid.phy_idx == sl[1]->wcid.phy_idx ||
++	    READ_ONCE(sl[0]->wcid.hw_key_idx) == 0xff ||
++	    ac >= IEEE80211_NUM_ACS || atomic_read(&msta->vif->tx8_changing) ||
++	    READ_ONCE(sta->valid_links) != READ_ONCE(msta->tx8_setup_links) ||
++	    (READ_ONCE(sta->eml_cap) & (IEEE80211_EML_CAP_EMLSR_SUPP |
++					IEEE80211_EML_CAP_EMLMR_SUPPORT)) ||
++	    READ_ONCE(sl[0]->wcid.hw_key_idx) != READ_ONCE(sl[1]->wcid.hw_key_idx))
++		goto reset;
++
++	/* Keep the ordered pair and decision in a single snapshot. A
++	 * rejoin can retain one WCID in the opposite role. The low word
++	 * holds the last opportunity (21 bits), remaining hold (10 bits)
++	 * and alternate flag. A tick wrap can extend a hold, never grant
++	 * a new link. These are preferences, not ownership state.
++	 */
++	from = preferred;
++	if ((state >> 32) == pair && gap < msecs_to_jiffies(1000)) {
++		from ^= (state >> 31) & 1;
++		hold = ((u32)state >> 21) & 1023;
++		hold = gap < hold ? hold - gap : 0;
++		/* Leave a quiet tick at HZ=250. Waiting for two quiet
++		 * ticks would pin a 128 Hz game indefinitely. The hold
++		 * still limits how often this TID can change links.
++		 */
++		keep = gap <= msecs_to_jiffies(4) || hold;
++	}
++	to = 1 - from;
++	for (i = 0; i < 2; i++) {
++		int n = i ? to : from;
++		u8 id = sl[n]->wcid.link_id, band = sl[n]->wcid.phy_idx;
++		struct mt76_phy *phy = READ_ONCE(mdev->phys[band]);
++		struct ieee80211_link_sta *peer;
++
++		if (!phy)
++			goto reset;
++		q[n] = READ_ONCE(phy->q_tx[ac]);
++		if (!q[n] || q[n]->dev != mdev || !mt76_queue_is_npu_tx(q[n]) ||
++		    q[n]->ndesc != MT7996_NPU_TX_RING_SIZE)
++			goto reset;
++		blocked[n] = READ_ONCE(q[n]->blocked) || READ_ONCE(q[n]->stopped) ||
++			     READ_ONCE(q[n]->queued) >= q[n]->ndesc - MT_TXQ_FREE_THR;
++
++		/* A continuing burst already on its normal WCID cannot
++		 * move unless this queue is blocked. Never shortcut the
++		 * checks for a non-default link.
++		 */
++		if (!i && keep && from == preferred && !blocked[n]) {
++			if (!gap)
++				return preferred;
++			goto save;
++		}
++
++		peer = rcu_dereference(sta->link[id]);
++		if (!peer || peer->sta != sta || peer->link_id != id ||
++		    (peer->w1700k_nstr & BIT(sl[1 - n]->wcid.link_id)))
++			goto reset;
++		if (peer->w1700k_peer_cap) {
++			if (!FIELD_GET(IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS,
++				       peer->w1700k_peer_cap))
++				goto reset;
++			reports = true;
++		}
++	}
++	if (!reports || (blocked[0] && blocked[1]))
++		goto reset;
++	if (keep && !blocked[from])
++		goto save;
++	if (blocked[to])
++		goto save;
++
++	if (!blocked[from]) {
++		for (i = 0; i < 2; i++)
++			if (!mt7996_tx8_pressure(mdev, q[i], sl[i]->wcid.phy_idx,
++						q[0] == q[1], &load[i]))
++				goto save;
++		margin = media ? 8 : 32;
++		if (!sl[to]->wcid.phy_idx)
++			margin += 24;
++		if (load[from] < load[to] + margin) {
++			/* Even a nearly idle link can be unusable after a
++			 * client moves. Require a sustained fade before leaving
++			 * the configured link on signal alone. A stale alternate
++			 * may return to an equally clear preferred link.
++			 */
++			if (load[to] > load[from])
++				goto save;
++			if (from == preferred) {
++				if (load[to] > 8)
++					goto save;
++				fade = true;
++			} else {
++				restore = true;
++			}
++		}
++	}
++
++	signal = mt7996_tx8_signal(sl[from], now, &weak);
++	if ((fade && !weak) || (restore && signal && signal <= 78))
++		goto save;
++
++	/* No extra MCU requests. Avoid choosing a weak, unknown or stale
++	 * destination merely because its local queue is shorter.
++	 */
++	target = mt7996_tx8_signal(sl[to], now, NULL);
++	if (!target || target > 75 || (signal && target > signal + 12) ||
++	    (fade && (target > 67 || target + 12 > signal))) {
++		atomic64_inc(&dev->tx8_latency_veto);
++		goto save;
++	}
++
++	if (restore)
++		atomic64_inc(&dev->tx8_latency_restore);
++	else if (fade)
++		atomic64_inc(&dev->tx8_latency_fade);
++	else if (blocked[from])
++		atomic64_inc(&dev->tx8_latency_blocked);
++	else
++		atomic64_inc(&dev->tx8_latency_load);
++	from = to;
++	hold = msecs_to_jiffies(250);
++save:
++	WRITE_ONCE(msta->tx8_burst[tid], ((u64)pair << 32) | ((u32)(from != preferred) << 31) |
++		   (hold << 21) | (now & GENMASK(20, 0)));
++	return from;
++reset:
++	if (state)
++		WRITE_ONCE(msta->tx8_burst[tid], 0);
++	return preferred;
++}
++
+ struct mt76_wcid *
+ mt7996_tx8_txq_select(struct mt76_dev *mdev, struct ieee80211_txq *txq,
+ 		      struct mt76_wcid *wcid)
+@@ -911,9 +1101,12 @@
+ 	ids[0] = READ_ONCE(msta->deflink_id);
+ 	ids[1] = READ_ONCE(msta->seclink_id);
+ 	links = READ_ONCE(sta->valid_links) & READ_ONCE(vif->active_links) &
+-		READ_ONCE(vif->valid_links);
++		READ_ONCE(vif->valid_links) &
++		~(READ_ONCE(vif->dormant_links) | READ_ONCE(vif->suspended_links));
+ 	for (i = 0; i < 2; i++) {
+ 		struct mt76_vif_link *vl;
++		struct mt76_phy *phy;
++		struct ieee80211_bss_conf *conf;
+ 		u8 id = ids[i];
+ 
+ 		if (id >= IEEE80211_MLD_MAX_NUM_LINKS || !(links & BIT(id)))
+@@ -925,7 +1118,14 @@
+ 		    sl[i]->wcid.phy_idx != vl->band_idx ||
+ 		    __mt76_wcid_ptr(mdev, sl[i]->wcid.idx) != &sl[i]->wcid)
+ 			continue;
+-		if (!mt7996_tx8_named(msta, sl[i]->wcid.idx))
++		if (vl->band_idx >= MT7996_MAX_RADIOS || !mt7996_tx8_named(msta, sl[i]->wcid.idx))
++			continue;
++		phy = READ_ONCE(mdev->phys[vl->band_idx]);
++		conf = rcu_dereference(vif->link_conf[id]);
++		if (!conf || conf->link_id != id || !READ_ONCE(conf->enable_beacon) ||
++		    READ_ONCE(conf->csa_active) || !phy || phy->band_idx != vl->band_idx ||
++		    READ_ONCE(phy->offchannel) ||
++		    test_bit(MT76_RESET, &phy->state) || !test_bit(MT76_STATE_RUNNING, &phy->state))
+ 			continue;
+ 		eligible |= BIT(id);
+ 		if (test_bit(MT_WCID_FLAG_PS, &sl[i]->wcid.flags))
+@@ -949,6 +1149,13 @@
+ 	if (asleep && selected != mt7996_tx8_choose(ids[0], ids[1], eligible, 0,
+ 						  emlsr, last, txq->tid, preference))
+ 		atomic64_inc(&dev->tx8_mlo_ps);
++	if (tx8_latency_tids & BIT(txq->tid)) {
++		if (!asleep && !emlsr && (eligible & (eligible - 1)) &&
++		    !(tx8_third_tids & BIT(txq->tid)))
++			i = mt7996_tx8_latency(dev, txq, sl, i);
++		else
++			WRITE_ONCE(msta->tx8_burst[txq->tid], 0);
++	}
+ 	atomic64_inc((i ^ swapped) ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
+ 
+ 	return &sl[i]->wcid;
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -3647,6 +3647,8 @@
+ 
+ 		pair = mt7996_tx8_named(msta, primary) ? primary : 0;
+ 	}
++	for (int i = 0; i < ARRAY_SIZE(msta->tx8_burst); i++)
++		WRITE_ONCE(msta->tx8_burst[i], 0);
+ 	WRITE_ONCE(msta->tx8_setup_links, error ? 0 : links);
+ 	WRITE_ONCE(msta->tx8_pair, pair);
+ 	mt7996_tx8_air_reset(msta, false);
+@@ -6715,6 +6717,23 @@
+ 				 &req, sizeof(req), false);
+ }
+ 
++/* Different PHY watchdogs can poll the same WCID in one tick. Count
++ * elapsed time, not replies. A gap longer than two normal poll periods
++ * breaks the weak-signal streak. Publish all three fields atomically.
++ */
++static u64 mt7996_tx8_rssi_sample(struct mt7996_sta_link *sl, int signal)
++{
++	u64 prev = READ_ONCE(sl->tx8_signal);
++	u32 now = (u32)jiffies, gap = now - (u32)(prev >> 8);
++	u32 weak = 0;
++
++	if (signal >= 0 || signal < -110)
++		return 0;
++	if (signal < -78 && (u8)prev > 78 && gap <= msecs_to_jiffies(1000))
++		weak = min_t(u32, (prev >> 40) + gap, msecs_to_jiffies(500));
++	return ((u64)weak << 40) | ((u64)now << 8) | -signal;
++}
++
+ int mt7996_mcu_get_per_sta_info(struct mt7996_phy *phy, u16 tag)
+ {
+ 	struct mt7996_dev *dev = phy->dev;
+@@ -6765,6 +6784,10 @@
+ 			return ret;
+ 
+ 		res = (struct mt7996_mcu_per_sta_info_event *)skb->data;
++		if (skb->len < sizeof(*res)) {
++			dev_kfree_skb(skb);
++			return -EINVAL;
++		}
+ 
+ 		resp_sta_num = le16_to_cpu(res->sta_num);
+ 		if (resp_sta_num > sta_num ||
+@@ -6802,10 +6825,20 @@
+ 				mlink = rcu_dereference(mvif->link[wcid->link_id]);
+ 				if (mlink) {
+ 					mphy = mt76_vif_link_phy(mlink);
+-					if (mphy)
+-						msta_link->ack_signal =
+-							mt76_rx_signal(mphy->antenna_mask,
+-								       rssi);
++					if (mphy) {
++						int signal = mt76_rx_signal(mphy->antenna_mask, rssi);
++
++						msta_link->ack_signal = signal;
++						if (dev->mt76.tx8_dual) {
++							u64 sample = 0;
++
++							if (mphy->band_idx == wcid->phy_idx &&
++							    le16_to_cpu(res->tag) == tag)
++								sample = mt7996_tx8_rssi_sample(msta_link,
++											  signal);
++							WRITE_ONCE(msta_link->tx8_signal, sample);
++						}
++					}
+ 				}
+ 
+ 				ewma_avg_signal_add(&msta_link->avg_ack_signal,
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -1501,6 +1501,7 @@
+ 
+ 	mt7996_sta_link_hdr_trans_set(msta, msta_link);
+ 
++	WRITE_ONCE(msta_link->tx8_signal, 0);
+ 	ewma_avg_signal_init(&msta_link->avg_ack_signal);
+ 	ewma_signal_init(&msta_link->wcid.rssi);
+ 
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1118,6 +1118,12 @@
+ 			   atomic64_read(&dev->tx8_emlsr_updates),
+ 			   atomic64_read(&dev->tx8_emlsr_errors),
+ 			   atomic64_read(&dev->tx8_nstr_records));
++		seq_printf(file, "tx8_latency: tids=%u load_moves=%lld blocked_moves=%lld signal_veto=%lld restored=%lld fade_moves=%lld\n",
++			   tx8_latency_tids, atomic64_read(&dev->tx8_latency_load),
++			   atomic64_read(&dev->tx8_latency_blocked),
++			   atomic64_read(&dev->tx8_latency_veto),
++			   atomic64_read(&dev->tx8_latency_restore),
++			   atomic64_read(&dev->tx8_latency_fade));
+ 		seq_printf(file, "tx8_air: third_tids=%u prepared=%lld blocked=%lld unconfirmed=%lld\n",
+ 			   tx8_third_tids, atomic64_read(&dev->tx8_third_prepared),
+ 			   atomic64_read(&dev->tx8_third_blocked),
+--- a/tx.c
++++ b/tx.c
+@@ -4,6 +4,8 @@
+  */
+ 
+ #include "mt76.h"
++
++MODULE_INFO(w1700k_latency, "v1");
+ 
+ static int
+ mt76_txq_get_qid(struct ieee80211_txq *txq)
+@@ -423,6 +425,8 @@
+ 		return NULL;
+ 
+ 	info = IEEE80211_SKB_CB(skb);
++	if (phy->dev->tx8_dual && txq->sta && txq->sta->mlo)
++		info->hw_queue &= ~MT_TX_HW_QUEUE_PHY;
+ 	info->hw_queue |= FIELD_PREP(MT_TX_HW_QUEUE_PHY, phy->band_idx);
+ 
+ 	return skb;

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* W1700K CDM4 ABI v3. Only the spill index lives outside local SRAM.
+/* W1700K CDM4 ABI v4. Only the spill index lives outside local SRAM.
  * The checked loader initializes the directory, gate, keys, hints and
  * sequence words. Linux resets each counter before publishing its owner.
  */
@@ -16,7 +16,7 @@
 #define TX8_DL_WAYS       4
 #define TX8_DL_STRIDE     8
 #define TX8_DL_MAGIC      0x31445741
-#define TX8_DL_VERSION    3
+#define TX8_DL_VERSION    4
 #define TX8_DL_ON         2
 #define TX8_DL_INDEX_FIRST 258
 #define TX8_DL_GATE       (TX8_DL_CONTROL + 16)
@@ -34,6 +34,7 @@
 #define TX8_DL_CACHE      0x6480
 #define TX8_DL_CACHE_SIZE 16
 #define TX8_DL_HOME       0
+#define TX8_DL_SECONDARY  11
 #define TX8_DL_SPILL      15
 
 #ifndef __ASSEMBLER__
@@ -54,18 +55,27 @@ struct tx8_dl_header {
 	unsigned int matched, invalid, unmatched, changed, failed;
 };
 
-/* Given the quotient, either local bucket and its selector recover
+/* Given the quotient, any local bucket and its selector recover
  * every hash bit. The selector is part of the verified key. A stale
  * selector cannot turn a hit for another hash into a valid match.
  */
 static inline unsigned int tx8_dl_bucket(unsigned int hash)
 {
-	return ((hash ^ (hash >> 8)) & 127) * TX8_DL_WAYS;
+	/* Spread both nibbles of a cluster. For a fixed quotient,
+	 * x ^ (x >> 4) is self-inverse on the seven remaining bits.
+	 */
+	return ((hash ^ (hash >> 4) ^ (hash >> 7)) & 127) * TX8_DL_WAYS;
 }
 
 static inline unsigned int tx8_dl_alternate(unsigned int hash, unsigned int selector)
 {
-	return ((hash ^ (9 * selector)) & 127) * TX8_DL_WAYS;
+	/* Selectors 1..11 distribute members with different high bytes.
+	 * When this choice is pinned and full, 12..14 allow the same
+	 * residue to use one more local set before going to DRAM.
+	 */
+	if (selector > TX8_DL_SECONDARY)
+		return ((hash ^ (9 * (selector - TX8_DL_SECONDARY))) & 127) * TX8_DL_WAYS;
+	return ((hash ^ (hash >> 8) ^ (13 * selector)) & 127) * TX8_DL_WAYS;
 }
 
 static inline unsigned int tx8_dl_key(unsigned int hash, unsigned int route, unsigned int place)

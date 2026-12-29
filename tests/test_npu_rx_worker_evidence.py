@@ -30,7 +30,7 @@ class RxWorkerEvidence(unittest.TestCase):
         self.assertNotEqual(old['old_image_tool'],old['selected_image_tool'])
         self.assertFalse(m['physical'] or m['production_changed'])
 
-        repeat = get(D.with_name('2026-12-29-tx8-placement') / 'TX7_REPEAT.json')
+        repeat = get(D.with_name('2026-12-29-tx8-latency') / 'TX7_REPEAT.json')
         self.assertTrue(repeat['passed'] and repeat['repeat_build'])
         self.assertEqual((repeat['test_groups'], repeat['skipped'],
                           repeat['failures'], repeat['errors']), (26, 0, 0, 0))

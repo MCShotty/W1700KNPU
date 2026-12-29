@@ -42,6 +42,7 @@ def link(A, m):
             elf = ELFFile(f)
             assert elf.has_dwarf_info() and elf["e_machine"] == "EM_AARCH64"
             assert b"w1700k_mlo=v2\0" in elf.get_section_by_name(".modinfo").data()
+            assert b"w1700k_latency=v1\0" in elf.get_section_by_name(".modinfo").data()
             if obj.name == "mt7996e.o":
                 assert b"w1700k_roles=v1\0" in elf.get_section_by_name(".modinfo").data()
             for s in elf.get_section_by_name(".symtab").iter_symbols():
@@ -114,6 +115,13 @@ def layout(A):
                         else:
                             key = field.attributes["DW_AT_name"].value.decode()
                             vals[key] = off
+                            if name == "mt76_dev" and key == "tx8_band":
+                                band = field.get_DIE_from_attribute(
+                                    "DW_AT_type"
+                                ).get_DIE_from_attribute("DW_AT_type")
+                                b = {"size": band.attributes["DW_AT_byte_size"].value}
+                                walk(band, 0, b)
+                                fields["tx8_band"] = b
                             if "DW_AT_bit_size" in field.attributes:
                                 vals[key + "@"] = [
                                     field.attributes["DW_AT_data_bit_offset"].value + 8 * offset,
@@ -189,6 +197,8 @@ def run(A, pair, *, ppe_callback=None):
 
     u.reg_write(arm.UC_ARM64_REG_SP_EL0, TASK)
     pending = set()
+    dma_lengths = {}
+    dequeued = []
     credits = [0, 0]
     index_error = False
     kicks = [0, 0]
@@ -278,9 +288,13 @@ def run(A, pair, *, ppe_callback=None):
             "sk_skb_reason_drop",
         ):
             assert mcu_skb in (a, b)
+        elif name == "ieee80211_tx_dequeue":
+            assert b == TXQ
+            ret = dequeued.pop(0) if dequeued else 0
         elif name == "dma_map_page_attrs":
-            assert d == 1200
+            assert d in (128, 144, 218, 1200)
             ret = 0x86000000 + 4096 * calls[name]
+            dma_lengths[ret] = d
         elif name == "memset":
             assert c < 2048
             u.mem_write(a, bytes([b]) * c)
@@ -290,7 +304,7 @@ def run(A, pair, *, ppe_callback=None):
             u.mem_write(a, bytes(u.mem_read(b, c)))
             ret = a
         elif name == "dma_unmap_page_attrs":
-            assert a == BUS + 0x800 and c == 1200 and b not in unmapped
+            assert a == BUS + 0x800 and b not in unmapped and c == dma_lengths.pop(b)
             unmapped.add(b)
         elif name == "ieee80211_tx_status_ext":
             skb = get(b + o("ieee80211_tx_status", "skb"))
@@ -339,6 +353,13 @@ def run(A, pair, *, ppe_callback=None):
     def track(cpu, pc, size, data):
         a, b, c = [u.reg_read(x) for x in X[:3]]
         assert a == M and c == SKB + len(status) * 0x400
+        if len(status) >= 224 and not deny_pid:
+            # Confirm that dequeue cleared the old PHY bits before the
+            # packet was registered with this WCID for TX status.
+            bit, width = o("ieee80211_tx_info", "hw_queue@")
+            cb = c + o("sk_buff", "cb")
+            hwq = (get(cb + bit // 8, 2) >> (bit % 8)) & ((1 << width) - 1)
+            assert hwq >> 2 == wcid.index(b)
         status.append(b)
 
     add = sym["mt76_tx_status_skb_add"]
@@ -363,6 +384,7 @@ def run(A, pair, *, ppe_callback=None):
     field(DRV, "mt76_driver_ops", "txwi_size", 76, 2)
     field(DRV, "mt76_driver_ops", "txq_air_phy", sym["mt7996_tx8_air_phy"])
     field(DRV, "mt76_driver_ops", "tx_prepare_skb", sym["mt7996_tx_prepare_skb"])
+    field(OPS, "mt76_queue_ops", "kick", sym["mt76_dma_kick_queue"])
     field(OPS, "mt76_queue_ops", "tx_queue_skb", sym["mt76_dma_tx_queue_skb"])
     field(OPS, "mt76_queue_ops", "tx_cleanup", sym["mt76_dma_tx_cleanup"])
     mv = VIF + o("ieee80211_vif", "drv_priv")
@@ -481,9 +503,7 @@ def run(A, pair, *, ppe_callback=None):
                 )
                 for i in range(3):
                     partner = M + 0x50000 + i * 0x1000
-                    address = (
-                        dest if i == band else bytes.fromhex("0203040506") + bytes([0xA0 + i])
-                    )
+                    address = dest if i == band else bytes.fromhex("0203040506") + bytes([0xA0 + i])
                     u.mem_write(partner + o("ieee80211_link_sta", "addr"), address)
                 rc = call("mt7996_net_fill_forward_path", M + 0xD1000, VIF, STA, ctx, out)
                 if reject:
@@ -686,7 +706,7 @@ def run(A, pair, *, ppe_callback=None):
             + o("mt7996_tx8_probe", name)
         )
 
-    def frame(p, s, tid, mask, request=False, fallback=False):
+    def frame(p, s, tid, mask, request=False, fallback=False, *, expected=None, length=1200):
         third = 3 - p - s
         field(ms, "mt7996_sta", "deflink_id", IDS[p], 1)
         field(ms, "mt7996_sta", "seclink_id", IDS[s], 1)
@@ -700,8 +720,8 @@ def run(A, pair, *, ppe_callback=None):
         field(skb, "sk_buff", "data", DATA)
         field(skb, "sk_buff", "head", DATA)
         field(skb, "sk_buff", "end", 2048, 4)
-        field(skb, "sk_buff", "tail", 1200, 4)
-        field(skb, "sk_buff", "len", 1200, 4)
+        field(skb, "sk_buff", "tail", length, 4)
+        field(skb, "sk_buff", "len", length, 4)
         field(skb, "sk_buff", "protocol", 8, 2)
         field(skb, "sk_buff", "priority", tid, 4)
         cb = skb + o("sk_buff", "cb")
@@ -712,21 +732,40 @@ def run(A, pair, *, ppe_callback=None):
         u.mem_write(TI, bytes(128))
         anchor = s if tid & 1 else p
         chosen = call("mt7996_tx8_txq_select", M, TXQ, wcid[p])
-        assert chosen == wcid[anchor], (hex(chosen), anchor)
-        bf(cb, "ieee80211_tx_info", "hw_queue", anchor << 2)
-        if deny_pid:
-            radio_for_skb[skb] = third
-        result = call(
-            "mt76_txq_submit",
-            PHYS[anchor],
-            Q + int(anchor != 0) * 0x1000,
-            2,
-            TXQ,
-            wcid[anchor],
-            skb,
-            TI,
-            TI + 8,
-        )
+        if expected is not None:
+            anchor = expected
+        assert chosen == wcid[anchor], (hex(chosen), anchor, p, s, tid)
+        if expected is not None:
+            # Requeued frames can carry old PHY bits. Route one through
+            # the real dequeue, queue lock, descriptor builder and kick.
+            bf(cb, "ieee80211_tx_info", "hw_queue", (3 << 2) | interactive.CLASSES[tid])
+            field(chosen, "mt76_wcid", "tx_info", 1 << 31, 4)
+            dequeued.append(skb)
+            sent = call(
+                "mt76_txq_send_burst",
+                PHYS[anchor],
+                Q + int(anchor != 0) * 0x1000,
+                TXQ + o("ieee80211_txq", "drv_priv"),
+                chosen,
+            )
+            assert sent == 1 and not dequeued
+            assert get(cache + o("mt76_txwi_cache", "qid"), 1) == interactive.CLASSES[tid]
+            result = credits[int(anchor != 0)]
+        else:
+            bf(cb, "ieee80211_tx_info", "hw_queue", anchor << 2)
+            if deny_pid:
+                radio_for_skb[skb] = third
+            result = call(
+                "mt76_txq_submit",
+                PHYS[anchor],
+                Q + int(anchor != 0) * 0x1000,
+                2,
+                TXQ,
+                wcid[anchor],
+                skb,
+                TI,
+                TI + 8,
+            )
         assert not pending
         if deny_pid:
             assert result & (1 << 31) and get(gate, 4) & (1 << 10)
@@ -739,7 +778,7 @@ def run(A, pair, *, ppe_callback=None):
         slot = (rv.moves[group] + len(rv.pending[group])) % 1024
         assert result == slot, (result, slot)
         row = bytes(u.mem_read(DESC + group * STRIDE + slot * SIZE, SIZE))
-        assert struct.unpack_from("<I", row)[0] == (1 | (76 << 1) | (1200 << 18)), (
+        assert struct.unpack_from("<I", row)[0] == (1 | (76 << 1) | (length << 18)), (
             p,
             s,
             tid,
@@ -788,7 +827,7 @@ def run(A, pair, *, ppe_callback=None):
         # before letting either serialized firmware worker consume a group.
         rv.u.mem_write(RINGS[group] + slot * SIZE, row)
         rv.pending[group].append(
-            (slot, radio, tx, struct.unpack_from("<I", row, 4)[0], 1200, token)
+            (slot, radio, tx, struct.unpack_from("<I", row, 4)[0], length, token)
         )
         return radio
 
@@ -957,11 +996,147 @@ def run(A, pair, *, ppe_callback=None):
     assert len(rv.completed) == 224 and rv.copies == 448
     assert sum(counts.values()) == 192 and get(M + o("mt7996_dev", "tx8_third_prepared")) == 40
     assert len(completed) == len(unmapped) == len(rv.completed)
+    # Exercise the regular MCU per-station RSSI decoder. Only the
+    # transport reply and channel contexts are supplied by this fixture.
+    import interactive
+
+    assert get(sym["tx8_latency_tids"], 1) == interactive.MASK
+    assert o("mt7996_mcu_per_sta_info_event", "sta_num") == 10
+    hw = M + o("mt7996_dev", "phy")
+    field(hw, "mt7996_phy", "dev", M)
+    field(hw, "mt7996_phy", "mt76", PHYS[0])
+    field(M, "mt7996_dev", "wtbl_size_group", 1, 1)
+    for i in range(3):
+        channel = M + 0xA0000 + i * 0x1000
+        field(mv + i * 0x2000, "mt76_vif_link", "ctx", channel)
+        field(channel + o("ieee80211_chanctx_conf", "drv_priv"), "mt76_chanctx", "phy", PHYS[i])
+        field(PHYS[i], "mt76_phy", "antenna_mask", 1, 1)
+
+    def rssi_reply(cpu, pc, size, data):
+        a, _, req, n, wait, output = (cpu.reg_read(x) for x in X[:6])
+        assert a == M and n == 192 and wait and output
+        assert get(req + 4, 2) == 0 and get(req + 8, 2) == 3
+        assert struct.unpack("<3H", u.mem_read(req + 12, 6)) == (100, 101, 102)
+        msg = bytearray(16)
+        struct.pack_into("<HH", msg, 4, 0, 36)
+        struct.pack_into("<H", msg, 10, 3)
+        for i, attenuation in enumerate(rssi):
+            msg.extend(struct.pack("<H2x4B", 100 + i, *([220 - 2 * attenuation] * 4)))
+        u.mem_write(mcu_buffer, bytes(msg))
+        field(mcu_skb, "sk_buff", "data", mcu_buffer)
+        field(mcu_skb, "sk_buff", "len", len(msg), 4)
+        put(output, mcu_skb)
+        cpu.reg_write(X[0], 0)
+        cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
+
+    transport = sym["mt76_mcu_send_and_get_msg"]
+    handle = u.hook_add(UC_HOOK_CODE, rssi_reply, begin=transport, end=transport)
+    for at, rssi in [(900, (52, 63, 83)), (1000, (55, 55, 55))]:
+        put(sym["jiffies"], at)
+        assert not call("mt7996_mcu_get_per_sta_info", hw, 0)
+        for b, magnitude in enumerate(rssi):
+            assert get(wcid[b] + o("mt7996_sta_link", "tx8_signal")) == (at << 8) | magnitude
+    u.hook_del(handle)
+
+    def init_latency(p, s, mask):
+        field(ms, "mt7996_sta", "deflink_id", IDS[p], 1)
+        field(ms, "mt7996_sta", "seclink_id", IDS[s], 1)
+        field(ms, "mt7996_sta", "tx8_pair", (100 + p) | ((100 + s) << 16), 4)
+        field(ms, "mt7996_sta", "tx8_setup_links", links, 2)
+        u.mem_write(ms + o("mt7996_sta", "tx8_burst"), bytes(64))
+        put(sym["tx8_third_tids"], 0, 1)
+        put(sym["tx8_latency_tids"], mask, 1)
+
+    def background(at, tid, loads, *, populate_signal=True):
+        put(sym["jiffies"], at)
+        field(TXQ, "ieee80211_txq", "tid", tid, 1)
+        field(TXQ, "ieee80211_txq", "ac", interactive.CLASSES[tid], 1)
+        for band, n in enumerate(loads):
+            ptr = M + o("mt76_dev", "tx8_band") + band * o("tx8_band", "size")
+            done = ptr + o("tx8_band", "txfree")
+            sub = ptr + o("tx8_band", "submitted")
+            base = max(get(done), get(sub))
+            put(done, base)
+            put(sub, base + n)
+            if populate_signal:
+                field(wcid[band], "mt7996_sta_link", "tx8_signal", (at << 8) | 55)
+
+    # An otherwise quiet audio stream. Exercise the signal poller,
+    # burst decision and full handoff with the same WCIDs. A duplicate
+    # watchdog poll cannot turn a transient drop into a sustained fade.
+    init_latency(1, 2, interactive.MASK)
+    path = []
+    handle = u.hook_add(UC_HOOK_CODE, rssi_reply, begin=transport, end=transport)
+    for at, rssi, expected in (
+        (1200, (60, 83, 55), 1),
+        (1200, (60, 83, 55), 1),
+        (1320, (60, 83, 55), 1),
+        (1325, (60, 83, 55), 2),
+        (1330, (60, 58, 83), 2),
+        (1400, (60, 58, 83), 1),
+    ):
+        background(at, 6, [0, 0, 0], populate_signal=False)
+        assert not call("mt7996_mcu_get_per_sta_info", hw, 0)
+        assert frame(1, 2, 6, 0, True, expected=expected, length=218) == expected
+        path.append(expected)
+        drain()
+    u.hook_del(handle)
+    assert get(M + o("mt7996_dev", "tx8_latency_fade")) == 1
+    assert get(M + o("mt7996_dev", "tx8_latency_restore")) == 1
+
+    # Meter only the on-CPU TXQ decision and its linked helpers. Keep
+    # this cost separate from packet forwarding on the RV32 workers.
+    decision_cost = Counter()
+    decision_count = Counter()
+    measured = 0
+
+    def instruction(*_args):
+        nonlocal measured
+        measured += 1
+
+    def selection(at, tid, *loads):
+        background(at, tid, loads)
+        mode = "adaptive" if get(sym["tx8_latency_tids"], 1) else "static"
+        start = measured
+        result = wcid.index(call("mt7996_tx8_txq_select", M, TXQ, wcid[1]))
+        decision_cost[mode] += measured - start
+        decision_count[mode] += 1
+        return result
+
+    handle = u.hook_add(UC_HOOK_CODE, instruction, begin=TEXT, end=TEXT + 0xFFFFF)
+    try:
+        decisions = interactive.verify(init_latency, selection)
+    finally:
+        u.hook_del(handle)
+    assert decision_count["static"] == decision_count["adaptive"] > 0
+    decisions["arm64_per_burst"] = {
+        k: round(n / decision_count[k], 3) for k, n in decision_cost.items()
+    }
+    decisions["decisions_per_mode"] = decision_count["static"]
+    moved = Counter()
+    for p, s in permutations(range(3), 2):
+        init_latency(p, s, interactive.MASK)
+        for tid, length in ((0, 128), (4, 144), (5, 1200), (6, 218)):
+            preferred = s if tid & 1 else p
+            target = p if tid & 1 else s
+            backlog = [0, 0, 0]
+            backlog[preferred] = 140
+            background(3000 + tid, tid, backlog)
+            assert frame(p, s, tid, 0, True, expected=target, length=length) == target
+            assert queued(int(target != 0)) == 1
+            assert kicks[int(target != 0)] == (credits[int(target != 0)] + 1) % 1024
+            drain()
+            moved[tid] += 1
+    assert len(rv.completed) == 254 and rv.copies == 508
+    assert not any(dma_lengths) and not dequeued
+    assert len(completed) == len(unmapped) == len(rv.completed)
+
+    init_latency(0, 1, interactive.MASK)
     put(gate, 12 << 11, 4)
     deny_pid = True
     frame(0, 1, 2, 0x24)
     deny_pid = False
-    assert len(completed) == len(unmapped) == 225 and not idr
+    assert len(completed) == len(unmapped) == 255 and not idr
     # A successful zero index after wrap means something different from
     # a failed read. Test both with five outstanding descriptors on each ring.
     for g in (0, 1):
@@ -994,6 +1169,14 @@ def run(A, pair, *, ppe_callback=None):
     return {
         "physical": False,
         "station_setups": dict(setup_runs),
+        "interactive": dict(
+            **decisions,
+            frame_tids=dict(moved),
+            mcu_rssi_reports=2 + len(path),
+            fade_bands=path,
+            full_bursts=sum(moved.values()) + len(path),
+            matched_dequeue_phy=True,
+        ),
         "rv32_handoffs": len(rv.completed),
         "three_radio_bursts": coexisting,
         "outstanding_per_burst": 8,

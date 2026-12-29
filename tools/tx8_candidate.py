@@ -20,6 +20,7 @@ MLO = '914-w1700k-tx8-r6-mlo.patch'
 LIFETIME = '915-w1700k-mt76-link-lifetime.patch'
 AIR_LINK = '916-w1700k-tx8-air-link.patch'
 ROLES = '917-w1700k-mld-station-roles.patch'
+LATENCY = '918-w1700k-mlo-latency.patch'
 PEER_CAP = '515-w1700k-peer-capacity.patch'
 HOST_CAP = '929-w1700k-peer-capacity.patch'
 BACKPORTS = '514-w1700k-nstr-link-station.patch'
@@ -33,7 +34,7 @@ PPE = '9999-w1700k-zzzz-qdma-accounting.patch'
 RADIO_PATCHES = ((RADIO, 'radio_patch_sha256'), (WMM, 'wmm_patch_sha256'),
                  (COUNTERS, 'counter_patch_sha256'), (MLO, 'mlo_patch_sha256'),
                  (LIFETIME, 'lifetime_patch_sha256'), (AIR_LINK, 'air_patch_sha256'),
-                 (ROLES, 'roles_patch_sha256'))
+                 (ROLES, 'roles_patch_sha256'), (LATENCY, 'latency_patch_sha256'))
 R6_PATCHES = RADIO_PATCHES + ((PPE, 'ppe_patch_sha256'), (FIREWALL, 'fw4_patch_sha256'),
                              (BACKPORTS, 'backports_patch_sha256'), (HOSTAPD, 'hostapd_patch_sha256'),
                              (PEER_CAP, 'peer_cap_patch_sha256'), (HOST_CAP, 'host_cap_patch_sha256'),
@@ -115,7 +116,7 @@ def select(root, revision='r5'):
                 f.write(data)
             lock['openwrt']['changed_files'].append(
                 dict(path=relative, mode='0o644', sha256=digest))
-        substitute(directory / 'patches/openwrt.patch', '+PKG_RELEASE:=7\n', '+PKG_RELEASE:=13\n')
+        substitute(directory / 'patches/openwrt.patch', '+PKG_RELEASE:=7\n', '+PKG_RELEASE:=14\n')
         with (directory / 'patches/openwrt.patch').open('ab') as out:
             out.write(releases)
             out.write(ui)

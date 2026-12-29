@@ -72,7 +72,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(files[tx8_candidate.RECIPE], r6['recipe_sha256'])
         patch = (root / 'firmware/patches/openwrt.patch').read_text()
         self.assertIn('$(PKG_RELEASE)-r6', patch)
-        self.assertIn('+PKG_RELEASE:=13\n', patch)
+        self.assertIn('+PKG_RELEASE:=14\n', patch)
         del lock['tx8_revision']
         with self.assertRaisesRegex(ValueError, 'revision'):
             tx8_candidate.selected_revision(lock)
@@ -101,7 +101,7 @@ class CandidateTests(unittest.TestCase):
         src = b'''__attribute__((section(".modinfo"), used))
 const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
                         "w1700k_mlo=v2\\0w1700k_tx8=r6\\0"
-                        "w1700k_roles=v1\\0w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
+                        "w1700k_roles=v1\\0w1700k_latency=v1\\0w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
         fixture = root / 'mt7996e.ko'
         subprocess.run(['clang', '--target=aarch64-linux-gnu', '-x', 'c', '-c', '-', '-o', fixture],
                        input=src, check=True)
@@ -109,6 +109,7 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
             mod, _, _ = verify_merged_image.module(fixture, '6.18.64')
         self.assertIn('w1700k_mlo=v2', mod['info'])
         self.assertIn('w1700k_roles=v1', mod['info'])
+        self.assertIn('w1700k_latency=v1', mod['info'])
         verify_merged_image.verify_radio_revision(fixture.name, mod['info'], 'test-tx8-r6')
 
     def test_r6_firewall_defaults_and_wpad_binding(self):
@@ -168,8 +169,14 @@ int main(void)
             unsigned int key = tx8_dl_key(hash, route, place);
             unsigned int quotient = key & 255;
             unsigned int selector = (key >> 8) & 15;
-            unsigned int mix = selector ? 9 * selector : quotient >> 1;
-            unsigned int low = (first / TX8_DL_WAYS) ^ mix;
+            unsigned int mix = selector ? (13 * selector) ^ (quotient >> 1)
+                                        : quotient ^ (quotient << 3);
+            if (selector > TX8_DL_SECONDARY)
+                mix = 9 * (selector - TX8_DL_SECONDARY);
+            unsigned int low = ((first / TX8_DL_WAYS) ^ mix) & 127;
+
+            if (!selector)
+                low ^= low >> 4;
 
             assert(first % 4 == 0 && first + 4 <= TX8_DL_SLOTS);
             assert(selector == place && key >> 24 == 127 && ((key >> 12) & 4095) == 0xffe);
@@ -199,8 +206,8 @@ int main(void)
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        current = ['w1700k_ppe=qdma-v7']
-        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4, 5, 6)]
+        current = ['w1700k_ppe=qdma-v8']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4, 5, 6, 7)]
         verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
         for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):
@@ -217,6 +224,10 @@ int main(void)
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
                 tag.append('w1700k_roles=v1')
+            if name != 'mt76-connac-lib.ko':
+                with self.assertRaisesRegex(ValueError, 'radio revision'):
+                    verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
+                tag.append('w1700k_latency=v1')
             verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
             verify_merged_image.verify_radio_revision(name, [], 'abc-tx8-r5')
             for info, version in ((tag, 'abc-tx7'), (tag, 'abc-tx8-r5'),

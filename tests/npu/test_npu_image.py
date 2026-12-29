@@ -191,9 +191,25 @@ class ImageTests(unittest.TestCase):
         self.assertEqual(self.raw_data[0x4768:0x4800], bytes(0x98))
         self.rejected('wrong-cdm4-header', initializers=args['initializers'][:1])
         stale = deepcopy(args['initializers'])
-        for address, header in (image.CDM4_V1_HEADER, image.CDM4_V2_HEADER):
+        for address, header in (image.CDM4_V1_HEADER, image.CDM4_V2_HEADER, image.CDM4_V3_HEADER):
             stale[1].update(address=address, bytes=header.hex())
             self.rejected('wrong-cdm4-header', initializers=stale)
+        submit = next(s for s in self.manifest['sections'] if s['section'] == '.cdm4_submit')
+        self.assertEqual(submit['start'], image.CDM4_SUBMIT)
+        mutant = deepcopy(self.manifest)
+        next(s for s in mutant['sections'] if s['section'] == '.cdm4_submit')['flags'] = 3
+        with self.assertRaisesRegex(ValueError, '^wrong-cdm4-submit$'):
+            image.validate(self.raw_code, self.raw_data, mutant)
+        for site, rd in image.CDM4_SUBMIT_CALLS:
+            mutant = deepcopy(self.manifest)
+            body = next(row for row in mutant['sections'] if row['section'] == '.cdm4')
+            code = bytearray(self.raw_code)
+            offset = site - image.CODE
+            code[offset:offset+4] = image.jal(site, image.CDM4_SUBMIT, 1-rd)
+            body['sha256'] = image.sha(code[body['start']-image.CODE:body['end']-image.CODE])
+            mutant['code']['sha256'] = image.sha(code)
+            with self.assertRaisesRegex(ValueError, '^wrong-cdm4-submit-call$'):
+                image.validate(bytes(code), self.raw_data, mutant)
         for field, value in (('flags', 7), ('zero_fill', False), ('section', '.bss')):
             mutant = deepcopy(self.manifest)
             index = next(s for s in mutant['sections'] if s['section'] == '.cdm4_index')

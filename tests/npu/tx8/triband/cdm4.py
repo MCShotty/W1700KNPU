@@ -48,11 +48,27 @@ RX, POP, FORWARD = 0x84009DA4, 0x84004C16, 0x8400F1EA
 
 
 def bucket(h):
+    return ((h ^ (h >> 4) ^ (h >> 7)) & 127) * 4
+
+
+def hash_for(group, quotient):
+    """Invert the low seven bits with x ^ (x >> 4) in GF(2)."""
+    low = group ^ ((quotient ^ (quotient << 3)) & 127)
+    return (quotient << 7) | low ^ (low >> 4)
+
+
+def v3_bucket(h):
     return ((h ^ (h >> 8)) & 127) * 4
 
 
 def alternate(h, place):
     assert 1 <= place <= 14
+    if place > 11:
+        return ((h ^ (9 * (place - 11))) & 127) * 4
+    return ((h ^ (h >> 8) ^ (13 * place)) & 127) * 4
+
+
+def v3_alternate(h, place):
     return ((h ^ (9 * place)) & 127) * 4
 
 
@@ -65,9 +81,16 @@ def workloads():
     hashes = range(32768)
     return {
         "v2_collision": [h for h in hashes if v2_bucket(h) < 8],
-        "v3_collision": [h for h in hashes if bucket(h) < 8],
+        "v3_collision": [h for h in hashes if v3_bucket(h) < 8],
         "random": random.Random(7581).sample(hashes, 512),
-        "concentrated": [h for h in hashes if bucket(h) < 64 and h & 127 < 16],
+        "concentrated": [h for h in hashes if v3_bucket(h) < 64 and h & 127 < 16],
+        "v4_collision": [h for h in hashes if bucket(h) < 8],
+        "v4_concentrated": [h for h in hashes if bucket(h) < 64 and h & 127 < 16],
+        "joint": [h for h in hashes if bucket(h) < 64 and v3_bucket(h) < 64],
+        "skew": [
+            h for h in hashes if bucket(h) // 4 in (0, 1, 2, 3, 64, 65, 66, 67) and (h & 127) < 32
+        ],
+        "compact": random.Random(17581).sample(range(4096), 512),
     }
 
 
@@ -97,6 +120,9 @@ class Worker:
         pins = img.sha(code), img.sha(data)
         self.v1 = pins == img.CDM4_V1_PAIR
         self.v2 = pins == img.CDM4_V2_PAIR
+        self.v3 = pins == img.CDM4_V3_PAIR
+        self.home = v3_bucket if self.v3 else bucket
+        self.alternate = v3_alternate if self.v3 else alternate
         self.active_hook = "cdm4" in json.loads((pair / "manifest.json").read_text())["components"]
         u.mem_map(img.CODE, (len(code) + 4095) & ~4095, UC_PROT_READ | UC_PROT_EXEC)
         u.mem_write(img.CODE, code)
@@ -133,7 +159,7 @@ class Worker:
         self.hart = 2
         self.interrupt = None
         self.busy = False
-        self.insns = 0
+        self.insns = self.forward_insns = 0
         self.calls = 0
         self.complete = False
         self.returned = 0
@@ -179,8 +205,20 @@ class Worker:
                     self.csrs[pc] = (insn >> 7) & 31
                     u.hook_add(UC_HOOK_CODE, self.csr, begin=pc, end=pc)
         assert (len(self.csrs) == 3) == self.active_hook
-        u.hook_add(UC_HOOK_CODE, self.native, begin=FORWARD, end=FORWARD)
-        u.hook_add(UC_HOOK_CODE, self.meter, begin=img.CDM4_ENTRY, end=img.CDM4_ENTRY + 4095)
+        self.submit = (
+            img.CDM4_SUBMIT if self.active_hook and not (self.v1 or self.v2 or self.v3) else FORWARD
+        )
+        u.hook_add(UC_HOOK_CODE, self.native, begin=self.submit, end=self.submit)
+        # Split the observer and the actual radio publication, including
+        # in v4 where they share a page. The whole-service benchmark
+        # independently counts all instructions from RX through return.
+        u.hook_add(UC_HOOK_CODE, self.meter, begin=img.CDM4_ENTRY, end=img.CDM4_SUBMIT - 1)
+        u.hook_add(
+            UC_HOOK_CODE,
+            self.submitted,
+            begin=self.submit,
+            end=img.CDM4_ENTRY + 4095 if self.submit != FORWARD else 0x8400F527,
+        )
         self.history = []
         for base in OUT:
             u.hook_add(
@@ -201,7 +239,9 @@ class Worker:
     def index_read(self, cpu, kind, addr, size, v, data):
         assert size == 4 and addr % 4 == 0
         assert img.CDM4_ENTRY <= cpu.reg_read(PC) < img.CDM4_ENTRY + 4096
-        h = self.read(cpu.reg_read(X[13]) + 4) & 0xFFFF
+        # The entry contract pins s10 + 16 == a3. Once the raw words
+        # have been read, v4 reuses a3 as the local slot base.
+        h = self.read(cpu.reg_read(X[26]) + 20) & 0xFFFF
         assert h < 32768 and (addr - INDEX) // 8 == h
         self.index_reads += 1
 
@@ -213,6 +253,9 @@ class Worker:
         self.calls += 1
         if self.interrupt:
             self.interrupt()
+
+    def submitted(self, cpu, pc, size, data):
+        self.forward_insns += 1
 
     def meter(self, cpu, pc, size, data):
         if pc == img.CDM4_ENTRY:
@@ -256,13 +299,16 @@ class Worker:
             hint = HINT + (h & 127)
             prev = self.read(hint, 1)
             if not place:
-                assert slot // 4 == bucket(h) // 4
+                assert slot // 4 == self.home(h) // 4
             elif place == 15:
                 self.put(INDEX + h * 8, (h << 16) | 0x8000 | slot)
                 self.put(INDEX + h * 8 + 4, token)
-                self.put(hint, prev | (16 << ((h >> 7) & 3)), 1)
+                self.put(hint, prev | (16 << ((h >> 7) & (3 if self.v3 else 1))), 1)
+            elif not self.v3 and place > 11:
+                assert slot // 4 == alternate(h, place) // 4 and prev >> 6 in (0, place - 11)
+                self.put(hint, prev | ((place - 11) << 6), 1)
             else:
-                assert slot // 4 == alternate(h, place) // 4 and prev & 15 in (0, place)
+                assert slot // 4 == self.alternate(h, place) // 4 and prev & 15 in (0, place)
                 self.put(hint, prev | place, 1)
         p = SLOTS + 8 * slot
         self.put(p, 0)
@@ -326,7 +372,7 @@ class Worker:
         u.reg_write(X[11], count)
         saved = [u.reg_read(X[n]) for n in (2, 3, 4, 8, 9, *range(18, 28))]
         before = self.calls
-        self.insns = 0
+        self.insns = self.forward_insns = 0
         u.emu_start(RX, END, count=2000000)
         assert u.reg_read(PC) == END, hex(u.reg_read(PC))
         assert saved == [u.reg_read(X[n]) for n in (2, 3, 4, 8, 9, *range(18, 28))]
@@ -439,8 +485,11 @@ def verify(pair, baseline):
     p.busy = True
     p.send(*args)
     assert p.record(idx) == (12347, 128, 0, 192000, 0) and p.read(CTL + 36) == 1
+    import cdm4_handoff
+
     return dict(
         physical=False,
+        handoff=cdm4_handoff.verify(pair),
         scale=scale(pair),
         directory=directory_controls(pair, baseline),
         disabled_instructions=disabled,
@@ -480,6 +529,21 @@ def directory_controls(pair, baseline):
         assert p.record(slot) == (100 + place, 1, 0, 700, 0)
         p.put(SLOTS + 8 * slot, 0)
     assert not p.index_reads
+
+    # Reject a low nibble that encodes a third-set selector. Otherwise
+    # a corrupted hint could confuse two different local permutations.
+    for selector in range(12, 15):
+        h = 65
+        fake = h ^ (13 * selector & 127) ^ (9 * (selector - 11))
+        slot = alternate(fake, selector)
+        assert fake != h and fake >> 7 == h >> 7
+        p.claim(slot, fake, target, 200 + selector, selector)
+        p.put(HINT + h, selector, 1)
+        send(h)
+        assert p.record(slot)[1] == 0
+        p.put(SLOTS + 8 * slot, 0)
+        p.put(HINT + fake, 0, 1)
+    p.put(HINT + h, 0, 1)
 
     # A nonzero quotient is not required, and the last cell cannot
     # address anything above the checked window. Only two loads per hit.
@@ -573,6 +637,7 @@ def directory_controls(pair, baseline):
         cached_directory_reads=0,
         protected_cache_refills=3,
         alternate_selectors=len(costs),
+        malformed_selectors_refused=3,
         native_equivalence=p.calls,
         maximum_alternate=max(costs),
         malformed_directory=len(mutations),
@@ -610,7 +675,7 @@ def started_worker(cpu):
     cpu.mem_map(INDEX, img.CDM4_INDEX_BYTES, UC_PROT_READ)
     cpu.mem_write(INDEX, bytes(cpu.mem_read(img.CDM4_INDEX, img.CDM4_INDEX_BYTES)))
     cpu.mem_write(CACHE, bytes(128))
-    selected = [(bucket(1), 0), (alternate(40, 14) + 1, 14), (303, 15)]
+    selected = [(bucket(1), 0), (alternate(40, 9) + 1, 9), (303, 15)]
     ring_counts = [0, 0]
     observed = []
     for group, num, bss, wcid, length in cards:
@@ -708,7 +773,9 @@ def sweep(p, previous=False):
     for i in range(n):
         way = i % 4
         shift = 5 if previous else 7
-        h = (way << shift) | ((i // 4) ^ (way if previous or p.v2 else way >> 1))
+        h = hash_for(i // 4, way)
+        if previous or p.v2 or p.v3:
+            h = (way << shift) | ((i // 4) ^ (way if previous or p.v2 else way >> 1))
         band = int(i % 3 != 0)
         target = route(i + 1, band, i % 128)
         if previous:
@@ -717,7 +784,7 @@ def sweep(p, previous=False):
             p.put(addr + 8, target)
             p.put(addr, i + 1)
         else:
-            assert (v2_bucket(h) if p.v2 else bucket(h)) + way == i
+            assert (v2_bucket(h) if p.v2 else p.home(h)) + way == i
             p.claim(i, h, target, i + 1)
         rows.append((h, i + 1, band, i % 128, 64 + i))
     for i, args in enumerate(rows):
@@ -725,7 +792,9 @@ def sweep(p, previous=False):
         ways[i % 4].append(p.send(*args))
         if i % 4 == 3:
             # Next tag collides in the same set, with a matching route.
-            miss = (4 << shift) | ((i // 4) ^ (4 if previous or p.v2 else 2))
+            miss = hash_for(i // 4, 4)
+            if previous or p.v2 or p.v3:
+                miss = (4 << shift) | ((i // 4) ^ (4 if previous or p.v2 else 2))
             misses.append(p.send(miss, *args[1:]))
     for i, args in enumerate(rows):
         addr = RAM + 0x4800 + 40 * i + 20 if previous else counter(i)
@@ -753,11 +822,11 @@ def scale(pair):
     for addr, size in holes:
         assert p.cpu.mem_read(addr, size) == bytes([0x5A]) * size
     assert result["miss_max"] <= 46 and p.index_reads == 0 and not any(p.cpu.mem_read(CACHE, 128))
-    assert all(n <= limit for n, limit in zip(result["steady_max"], [102, 105, 107, 109]))
+    assert all(n <= limit for n, limit in zip(result["steady_max"], [89, 92, 94, 96]))
     # In addition to both carries together, handle either carry alone
     # and wrap the sequence counter while using the last slot in SRAM.
     for i in (0, 95, 96, 271, 272, 511):
-        h = ((i // 4) ^ ((i % 4) >> 1)) | ((i % 4) << 7)
+        h = hash_for(i // 4, i % 4)
         for pl, bl in [(0xFFFFFFFF, 0), (20, 0xFFFFFFF0), (0xFFFFFFFF, 0xFFFFFFF0)]:
             p.cpu.mem_write(counter(i), struct.pack("<4I", pl, 3, bl, 2))
             p.put(SEQ + (i // 4) * 4, 0xFFFFFFFE)
