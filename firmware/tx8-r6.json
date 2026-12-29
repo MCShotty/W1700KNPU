@@ -14,7 +14,7 @@
   "provider_patch_sha256": "bfa3e11cb1b40e1b4767cd3b5476d63cef05180f995471725fa0383a17078414",
   "driver_sha256": "a1edd678f29430206dcbb7a57d498b41bd88da24a2a73ed70cb890e67f435b0e",
   "header_sha256": "1519f3555d56931c733d2d092c01dfce3fbaf3c82eb486ededaf0c39d44006ab",
-  "mt76_recipe_sha256": "f55863d2f4eff3a109fbd52bafab33f6ff47684353eebef037b71d653d0b723c",
+  "mt76_recipe_sha256": "fd563d531e3690977b5f4726619a5d6b9a7115dc562e97e13ce3060810868904",
   "radio_patch_sha256": "8b55f61206ecc18b3abd060f352a0689e76a944c658d1971bfa7a47c736ca6a2",
   "radio_files": {
     "util.c": "7ca5b2e31fcc869de7ee9f310834d53922a8d4cde9160b69603af4f800154f61",
@@ -25,13 +25,13 @@
     "mt7996/pci.c": "ae334f7648677c82873b3bf25c8b93ee1f3261d4e9595bbf91f9a1e581ede67f",
     "mt7996/dma.c": "4b415efdfa38cb546e52f4ca71ba75ab3330ab13971ad6688ded51266a0536e3",
     "mt7996/init.c": "45ff23f16fadcc54c6adc74bf5b8eadbfad09591859d4c95dd27ab994834b3dc",
-    "mt7996/mac.c": "e16abe299b6dfe98c797d6f2aff00bbf29cf4004027b43e5d5a480d218799dd0",
-    "mt7996/main.c": "2d81f9a5912c6ca092f1a0b3d760234cfa949c3c0388798b3c8aef125b1717b0",
+    "mt7996/mac.c": "65c96ba858c3ac807f2751571006ff9e2dac9c93e87aaa49b62ce1cc85f65103",
+    "mt7996/main.c": "fc29b2391756d186227986f903056572fd092e28fc5888d136515f30646fcece",
     "mt7996/npu.c": "f702ab07c5812a742cdaa7f55b51408ece17402c12844888293dd4c085aa8300",
-    "mt7996/mt7996.h": "72bfc789d10c1317fbdcb35e104e9b12af67d19f1142419c2686b20cca21a400",
-    "mt7996/mmio.c": "b1c2e884917d9e53b02d4cd7053a087ec2eb191a0f82c220063a94cfafdadc3c",
+    "mt7996/mt7996.h": "9c96a3b341a0c8584763d2d24e7984acd25b1256fa677f4990038c2f1e5d79df",
+    "mt7996/mmio.c": "1fbd0e94695def299998244556f14b1f8a7a40067dfd20f79566d2dd5d99a7f5",
     "mt7996/debugfs.c": "d2599951f4fa1d1b8ff691680af798a615356ed41445c0893784385794cbfd55",
-    "mt7996/mcu.c": "1de8016f76f4fb4df9c56e866d968b9b764206ae2d4723a0ebda66590e4aee3d",
+    "mt7996/mcu.c": "ecf472a5f5765ad7fb1b5687f89e6998cf34a5e60b4137a71ee448d0bceef05e",
     "tx.c": "20cbbda8b2463f5d868d9f7f7a87e51dc3f45412ee54bae78f73d8c15095752c",
     "mac80211.c": "84e1a046d0da83ea025b59fb49e7831560c8152cd41721de8eb115b86adb04f0"
   },
@@ -66,5 +66,6 @@
     "package/luci-app-airoha-flowsense/Makefile": "18068c8da6853ce9651919a14b2a4f58c9b592f6df56ec76bd108b20730138a7",
     "package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense": "893ba7758a85332d3c903adaa8d20272d8879baa4660682406b2f530a3d4aee4",
     "package/luci-app-airoha-flowsense/htdocs/luci-static/resources/view/airoha_flowsense/status.js": "090ee4eb29015e961d91eed7aafc491b72fbeba45a28b634994d6efd91c58cdb"
-  }
+  },
+  "roles_patch_sha256": "bd65639d802742549e0a2dd6dbd59c1632ea386aae14adcbc556e1b7f5187e95"
 }

@@ -85,7 +85,7 @@ struct ieee80211_vif { u16 valid_links,active_links,dormant_links,suspended_link
                        struct ieee80211_bss_conf *link_conf[15];
                        struct mt7996_vif *drv_priv; struct mt7996_vif_link *link[15]; };
 struct mt7996_sta_link { struct mt76_wcid wcid; struct mt7996_sta *sta; bool connected; };
-struct mt7996_sta { u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links,peer_mld_links; u32 tx8_pair,tx8_air_gate;
+struct mt7996_sta { u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links,peer_mld_links,tx8_setup_links; u32 tx8_pair,tx8_air_gate;
                     struct mt7996_vif *vif; struct mt7996_sta_link *link[15]; };
 struct ieee80211_link_sta { u16 w1700k_nstr,w1700k_peer_cap; u8 link_id; struct ieee80211_sta *sta; };
 struct ieee80211_sta { u16 valid_links,eml_cap; bool mlo; u8 addr[6]; struct mt7996_sta *drv_priv;
@@ -249,7 +249,7 @@ int exercise_air(void)
         ms.seclink_id=id[b];
         ms.peer_mld_links=sta.valid_links;
         u32 pair=(100+a)|((100+b)<<16);
-        mt7996_tx8_pair_result(&ms,pair,0);
+        mt7996_tx8_pair_result(&ms,pair,sta.valid_links,0);
         sta.eml_cap=0;
         memcpy(sta.addr,skb.data,6);
         for(int i=0;i<3;i++) {
@@ -296,7 +296,7 @@ int exercise_air(void)
         CHECK_NO_AIR(ms.tx8_pair,0);
         CHECK_NO_AIR(ms.tx8_air_gate,MT7996_AIR_WAIT);
         CHECK_NO_AIR(ms.tx8_air_gate,MT7996_AIR_STOP);
-        CHECK_NO_AIR(ms.peer_mld_links,0);
+        CHECK_NO_AIR(ms.tx8_setup_links,0);
         CHECK_NO_AIR(ms.conn_state,1);
         CHECK_NO_AIR(mv.tx8_changing,1);
         CHECK_NO_AIR(skb.info.control.hw_key,NULL);
@@ -314,14 +314,14 @@ int exercise_air(void)
         ms.seclink_id=id[c];
         assert(select_tid(3)==&sl[a].wcid);
         u32 candidate=(100+a)|((100+c)<<16);
-        mt7996_tx8_pair_result(&ms,candidate,-EIO);
+        mt7996_tx8_pair_result(&ms,candidate,sta.valid_links,-EIO);
         assert(select_tid(3)==&sl[a].wcid);
         assert(!mt7996_tx8_named(&ms,100+c));
-        mt7996_tx8_pair_result(&ms,candidate,0);
+        mt7996_tx8_pair_result(&ms,candidate,sta.valid_links,0);
         assert(select_tid(3)==&sl[c].wcid);
-        mt7996_tx8_pair_result(&ms,0,0);
+        mt7996_tx8_pair_result(&ms,0,sta.valid_links,0);
         assert(ms.tx8_pair==candidate);
-        mt7996_tx8_pair_result(&ms,(100+b)|((100+a)<<16),-EIO);
+        mt7996_tx8_pair_result(&ms,(100+b)|((100+a)<<16),sta.valid_links,-EIO);
         assert(!select_tid(3));
     }
     return cases;
@@ -345,7 +345,7 @@ int exercise_trials(void)
             struct mt7996_tx8_probe *p=&d.tx8_probe[target];
             *p=(struct mt7996_tx8_probe){};
             u32 pair=w->idx|((100+other)<<16);
-            mt7996_tx8_pair_result(&ms,pair,0);
+            mt7996_tx8_pair_result(&ms,pair,sta.valid_links,0);
             u32 tag=mt7996_tx8_air_begin(&ms,anchor,target);
             assert(tag & MT7996_AIR_WAIT);
             assert(!mt7996_tx8_air_begin(&ms,anchor,target));
@@ -360,7 +360,7 @@ int exercise_trials(void)
             if (fault>=6 && fault<=12) txs[0]|=BIT(fault+10);
             if (fault==13) skb.cb.pktid++;
             if (fault==14) skb.cb.wcid++;
-            if (fault==15) mt7996_tx8_pair_result(&ms,pair,0);
+            if (fault==15) mt7996_tx8_pair_result(&ms,pair,sta.valid_links,0);
             if (fault!=16) mt7996_tx8_air_status(&d,w,&skb,20,txs);
             if (!fault) {
                 assert(p->matched==1 && p->confirmed==1);
@@ -382,14 +382,14 @@ int exercise_trials(void)
                 assert(!p->matched && !p->confirmed && p->stale==(fault!=16));
             }
             if (fault!=15) assert(!mt7996_tx8_air_begin(&ms,anchor,target));
-            mt7996_tx8_pair_result(&ms,pair,0);
+            mt7996_tx8_pair_result(&ms,pair,sta.valid_links,0);
             assert(mt7996_tx8_air_begin(&ms,anchor,target)&MT7996_AIR_WAIT);
             assert(!mt7996_tx8_air_finish(&ms,tag,true));
             cases++;
         }
     }
     ms.tx8_air_gate=MT7996_AIR_EPOCH;
-    mt7996_tx8_air_reset(&ms);
+    mt7996_tx8_air_reset(&ms,false);
     assert(!mt7996_tx8_air_begin(&ms,0,1));
     return cases;
 }

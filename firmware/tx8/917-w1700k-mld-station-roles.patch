@@ -1,0 +1,374 @@
+Subject: [PATCH] mt7996: reconcile MCU and host station roles on link rejoin
+
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -326,6 +326,8 @@
+ 	u8 seclink_id;
+ 	u8 conn_state;
+ 	u16 peer_mld_links;
++	u16 tx8_setup_links; /* last acknowledged membership, zero when uncertain */
++	u16 tx8_assoc_secondary;
+ 	u32 tx8_air_gate;
+ 	u32 tx8_pair; /* primary and secondary WCIDs last acknowledged by the MCU */
+ 	u16 tx8_emlsr_links;
+@@ -366,13 +368,25 @@
+ 	atomic64_t trials, confirmed, matched, wrong_band, failed, stale;
+ };
+ 
+-static inline void mt7996_tx8_air_reset(struct mt7996_sta *msta)
+-{
+-	u32 epoch = READ_ONCE(msta->tx8_air_gate) & MT7996_AIR_EPOCH;
+-
+-	/* Serialized by the station mutex. Never recycle a generation. */
+-	WRITE_ONCE(msta->tx8_air_gate, epoch == MT7996_AIR_EPOCH ?
+-		   epoch | MT7996_AIR_STOP : epoch + BIT(11));
++/* The MCU's PS events can race an acknowledged setup or a TXS. A
++ * transition to sleep revokes verified paths and rejects a pending trial
++ * until the next setup. Waking by itself never clears a failure.
++ */
++static inline void mt7996_tx8_air_reset(struct mt7996_sta *msta, bool sleep)
++{
++	u32 old, epoch, next;
++
++	do {
++		old = READ_ONCE(msta->tx8_air_gate);
++		if (sleep && (!(old & (MT7996_AIR_PATHS | MT7996_AIR_WAIT)) ||
++			      (old & MT7996_AIR_STOP)))
++			return;
++		epoch = old & MT7996_AIR_EPOCH;
++		next = epoch == MT7996_AIR_EPOCH ?
++			epoch | MT7996_AIR_STOP : epoch + BIT(11);
++		if (sleep && (old & MT7996_AIR_WAIT))
++			next |= MT7996_AIR_STOP;
++	} while (cmpxchg(&msta->tx8_air_gate, old, next) != old);
+ }
+ 
+ struct mt7996_tx8_edca {
+@@ -1149,6 +1163,8 @@
+ 				unsigned int link_id, bool flush);
+ u16 mt7996_mac_sta_links(struct mt7996_dev *dev, struct ieee80211_vif *vif,
+ 			 struct ieee80211_sta *sta);
++u8 mt7996_tx8_partner(struct mt7996_dev *dev, struct mt7996_sta *msta,
++		      unsigned long links, bool command);
+ u8 mt7996_sta_seclink_get(struct mt7996_dev *dev, struct mt7996_sta *msta);
+ void mt7996_mac_add_twt_setup(struct ieee80211_hw *hw,
+ 			      struct ieee80211_sta *sta,
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -1381,6 +1381,53 @@
+ 				       msta_seclink->wcid.idx);
+ }
+ 
++/* The firmware setup WCID stays with the association. Linux can promote
++ * its secondary while that setup link is away. Do not accidentally name
++ * the same setup WCID twice, or promote an unrelated third WCID merely
++ * because it has a lower numeric link ID.
++ *
++ * For a new command we may propose a live partner. After the reply, only
++ * expose a partner the firmware actually knows. Called under mt76.mutex.
++ */
++u8 mt7996_tx8_partner(struct mt7996_dev *dev, struct mt7996_sta *msta,
++		      unsigned long links, bool command)
++{
++	struct mt7996_sta_link *local, *sl;
++	u8 def = msta->deflink_id;
++	u16 primary = msta->fw_mld_idx;
++	u16 secondary = READ_ONCE(msta->tx8_pair) >> 16;
++	unsigned int id;
++	u8 fallback = def;
++
++	if (!dev->mt76.tx8_dual || !msta->peer_mld_links)
++		return mt7996_sta_seclink_get(dev, msta);
++
++	if (def >= IEEE80211_MLD_MAX_NUM_LINKS || !(links & BIT(def)))
++		return def;
++	local = mt7996_sta_link_protected(dev, msta, def);
++	if (!local)
++		return def;
++
++	/* Keep the original primary in the wire record, even if inactive.
++	 * When the local default is different it needs the other TX role.
++	 */
++	if (command && local->wcid.idx != primary)
++		return def;
++	for_each_set_bit(id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
++		if (id == def)
++			continue;
++		sl = mt7996_sta_link_protected(dev, msta, id);
++		if (!sl || !sl->wcid.link_valid)
++			continue;
++		if (sl->wcid.idx == (local->wcid.idx == primary ? secondary : primary) &&
++		    mt7996_tx8_named(msta, sl->wcid.idx))
++			return id;
++		if (command && (fallback == def || id == msta->seclink_id))
++			fallback = id;
++	}
++	return fallback;
++}
++
+ u8 mt7996_sta_seclink_get(struct mt7996_dev *dev, struct mt7996_sta *msta)
+ {
+ 	struct mt7996_sta_link *msta_link;
+@@ -1696,7 +1743,9 @@
+ 	msta->conn_state = CONN_STATE_DISCONNECT;
+ 	msta->peer_mld_links = 0;
+ 	WRITE_ONCE(msta->tx8_pair, 0);
+-	mt7996_tx8_air_reset(msta);
++	WRITE_ONCE(msta->tx8_setup_links, 0);
++	msta->tx8_assoc_secondary = 0;
++	mt7996_tx8_air_reset(msta, false);
+ 	msta->tx8_last_link = IEEE80211_LINK_UNSPECIFIED;
+ 	msta->tx8_emlsr_links = 0;
+ 	msta->ba_tx_mask = 0;
+@@ -1844,7 +1893,9 @@
+ 		msta->conn_state = CONN_STATE_DISCONNECT;
+ 		msta->peer_mld_links = 0;
+ 		WRITE_ONCE(msta->tx8_pair, 0);
+-		mt7996_tx8_air_reset(msta);
++		WRITE_ONCE(msta->tx8_setup_links, 0);
++		msta->tx8_assoc_secondary = 0;
++		mt7996_tx8_air_reset(msta, false);
+ 		WRITE_ONCE(msta->tx8_emlsr_links, 0);
+ 		WRITE_ONCE(msta->tx8_last_link, IEEE80211_LINK_UNSPECIFIED);
+ 		mt7996_mac_sta_clear_connected(dev, msta);
+@@ -2058,7 +2109,7 @@
+ 	}
+ 
+ 	if (joined)
+-		msta->seclink_id = mt7996_sta_seclink_get(dev, msta);
++		msta->seclink_id = mt7996_tx8_partner(dev, msta, links, false);
+ 
+ 	return mt7996_mac_sta_links_ba_add(dev, vif, sta, new_links | resumed);
+ }
+@@ -2134,6 +2185,12 @@
+ 
+ 	mt7996_tx8_transition(dev, vif, true);
+ 	mutex_lock(&dev->mt76.mutex);
++
++	/* Even a retained link with an unchanged PEER_MLD bitmap must
++	 * requalify after leaving. Reject a delayed pre-change TXS.
++	 */
++	if (dev->mt76.tx8_dual && sta->mlo && (add || rem))
++		mt7996_tx8_air_reset((void *)sta->drv_priv, false);
+ 
+ 	if (rem) {
+ 		struct mt7996_sta *msta = (void *)sta->drv_priv;
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -1328,6 +1328,18 @@
+ }
+ 
+ static void
++mt7996_tx8_ps_update(struct mt7996_dev *dev, struct mt76_wcid *wcid, bool ps)
++{
++	mt76_sta_ps_transition(&dev->mt76, wcid, ps);
++	if (ps && tx8_third_tids && dev->mt76.tx8_dual) {
++		struct ieee80211_sta *sta = wcid_to_sta(wcid);
++
++		if (sta && sta->mlo)
++			mt7996_tx8_air_reset((void *)sta->drv_priv, true);
++	}
++}
++
++static void
+ mt7996_mcu_ps_transition(struct mt7996_dev *dev, u16 wcid_idx, bool ps)
+ {
+ 	struct mt7996_sta_link *msta_link;
+@@ -1341,7 +1353,7 @@
+ 	if (ps && READ_ONCE(msta_link->twt.flowid_mask))
+ 		return;
+ 
+-	mt76_sta_ps_transition(&dev->mt76, wcid, ps);
++	mt7996_tx8_ps_update(dev, wcid, ps);
+ }
+ 
+ static void
+@@ -1414,7 +1426,7 @@
+ 					continue;
+ 
+ 				ps = bitmap[i / 8] & BIT(i % 8);
+-				mt76_sta_ps_transition(&dev->mt76, wcid, ps);
++				mt7996_tx8_ps_update(dev, wcid, ps);
+ 			}
+ 			break;
+ 		}
+@@ -3555,11 +3567,11 @@
+ static u32
+ mt7996_mcu_sta_mld_setup_tlv(struct mt7996_dev *dev, struct sk_buff *skb,
+ 			     struct ieee80211_vif *vif,
+-			     struct ieee80211_sta *sta)
++			     struct ieee80211_sta *sta, u16 *setup_links)
+ {
+ 	unsigned long links = mt7996_mcu_sta_mld_setup_links(dev, vif, sta);
+ 	struct mt7996_sta *msta = (struct mt7996_sta *)sta->drv_priv;
+-	u8 seclink_id = mt7996_sta_seclink_get(dev, msta);
++	u8 seclink_id = mt7996_tx8_partner(dev, msta, links, true);
+ 	unsigned int nlinks = hweight16(links);
+ 	struct mld_setup_link *mld_setup_link;
+ 	struct sta_rec_mld_setup *mld_setup;
+@@ -3589,9 +3601,17 @@
+ 	msta_link = mt7996_sta_link_protected(dev, msta, seclink_id);
+ 	mld_setup->seconed_id = cpu_to_le16(msta_link->wcid.idx);
+ 	mld_setup->link_num = nlinks;
+-	/* PEER_MLD_INFO holds only the links of the association */
+-	if (links == msta->peer_mld_links)
++	/* A bitmap alone cannot establish that PEER_MLD and the last
++	 * acknowledged setup agree. A skipped TLV changes no station role.
++	 */
++	if (links == msta->peer_mld_links &&
++	    (!dev->mt76.tx8_dual ||
++	     (links == READ_ONCE(msta->tx8_setup_links) &&
++	      msta_link->wcid.idx == msta->tx8_assoc_secondary &&
++	      READ_ONCE(msta->tx8_pair) ==
++	      (msta->fw_mld_idx | ((u32)msta_link->wcid.idx << 16)))))
+ 		mld_setup->extra_info = EXTRA_INFO_MLD_SKIP;
++	*setup_links = links;
+ 
+ 	mld_setup_link = (struct mld_setup_link *)mld_setup->link_info;
+ 	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
+@@ -3614,7 +3634,7 @@
+ 	       ((u32)le16_to_cpu(mld_setup->seconed_id) << 16);
+ }
+ 
+-static void mt7996_tx8_pair_result(struct mt7996_sta *msta, u32 pair, int error)
++static void mt7996_tx8_pair_result(struct mt7996_sta *msta, u32 pair, u16 links, int error)
+ {
+ 	if (!pair)
+ 		return;
+@@ -3627,8 +3647,9 @@
+ 
+ 		pair = mt7996_tx8_named(msta, primary) ? primary : 0;
+ 	}
++	WRITE_ONCE(msta->tx8_setup_links, error ? 0 : links);
+ 	WRITE_ONCE(msta->tx8_pair, pair);
+-	mt7996_tx8_air_reset(msta);
++	mt7996_tx8_air_reset(msta, false);
+ }
+ 
+ static u32 mt7996_mcu_peer_mld_amsdu_len(u16 max_amsdu_len)
+@@ -3726,8 +3747,12 @@
+ 
+ 	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
+ 				    MCU_WMWA_UNI_CMD(PEER_MLD), true);
+-	if (dev->mt76.tx8_dual)
+-		mt7996_tx8_pair_result(msta, fw_mld_idx | ((u32)secondary << 16), ret);
++	if (dev->mt76.tx8_dual) {
++		mt7996_tx8_pair_result(msta, fw_mld_idx | ((u32)secondary << 16),
++					links, ret);
++		if (!ret)
++			msta->tx8_assoc_secondary = secondary;
++	}
+ 	if (!ret) {
+ 		msta->peer_mld_links = links;
+ 		msta->fw_mld_idx = fw_mld_idx;
+@@ -3809,6 +3834,7 @@
+ 	struct ieee80211_sta *sta = link_sta ? link_sta->sta : NULL;
+ 	u16 weight = IEEE80211_DEFAULT_AIRTIME_WEIGHT;
+ 	struct sk_buff *skb;
++	u16 setup_links = 0;
+ 	u32 pair = 0;
+ 	int ret;
+ 
+@@ -3865,7 +3891,8 @@
+ 
+ 		if (sta->mlo) {
+ 			pair = mt7996_mcu_sta_mld_setup_tlv(dev, skb,
+-							    link_conf->vif, sta);
++							    link_conf->vif, sta,
++							    &setup_links);
+ 			mt7996_mcu_sta_eht_mld_tlv(dev, skb, sta);
+ 		}
+ 	}
+@@ -3874,7 +3901,7 @@
+ 	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
+ 				    MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
+ 	if (dev->mt76.tx8_dual && pair)
+-		mt7996_tx8_pair_result(msta_link->sta, pair, ret);
++		mt7996_tx8_pair_result(msta_link->sta, pair, setup_links, ret);
+ 	if (ret || conn_state == CONN_STATE_DISCONNECT)
+ 		return ret;
+ 
+@@ -3908,6 +3935,7 @@
+ 			      struct mt7996_sta_link *msta_link)
+ {
+ 	struct sk_buff *skb;
++	u16 setup_links = 0;
+ 	u32 pair;
+ 	int ret;
+ 
+@@ -3917,13 +3945,13 @@
+ 	if (IS_ERR(skb))
+ 		return PTR_ERR(skb);
+ 
+-	pair = mt7996_mcu_sta_mld_setup_tlv(dev, skb, vif, sta);
++	pair = mt7996_mcu_sta_mld_setup_tlv(dev, skb, vif, sta, &setup_links);
+ 	mt7996_mcu_sta_eht_mld_tlv(dev, skb, sta);
+ 
+ 	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
+ 				    MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
+ 	if (dev->mt76.tx8_dual)
+-		mt7996_tx8_pair_result(msta_link->sta, pair, ret);
++		mt7996_tx8_pair_result(msta_link->sta, pair, setup_links, ret);
+ 	return ret;
+ }
+ 
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -897,7 +897,8 @@
+ 	struct mt7996_sta *msta = (void *)sta->drv_priv;
+ 	struct mt7996_sta_link *sl[2];
+ 	u16 links, eligible = 0, asleep = 0;
+-	u8 ids[2], selected, last;
++	u8 ids[2], selected, last, preference = tx8_tid_secondary;
++	bool swapped;
+ 	u16 emlsr;
+ 	int i;
+ 
+@@ -930,18 +931,25 @@
+ 		if (test_bit(MT_WCID_FLAG_PS, &sl[i]->wcid.flags))
+ 			asleep |= BIT(id);
+ 	}
++	/* Keep TID ownership in firmware order if Linux promoted the
++	 * secondary during a temporary loss of the association link.
++	 */
++	swapped = (eligible & (eligible - 1)) &&
++		  sl[0]->wcid.idx != (u16)READ_ONCE(msta->tx8_pair);
++	if (swapped)
++		preference = ~preference;
+ 	emlsr = READ_ONCE(msta->tx8_emlsr_links);
+ 	last = READ_ONCE(msta->tx8_last_link);
+ 	selected = mt7996_tx8_choose(ids[0], ids[1], eligible, asleep,
+-				    emlsr, last, txq->tid, tx8_tid_secondary);
++				    emlsr, last, txq->tid, preference);
+ 	if (selected == IEEE80211_LINK_UNSPECIFIED)
+ 		return NULL;
+ 	i = selected != ids[0];
+ 	/* Count only selections actually changed by power save. */
+ 	if (asleep && selected != mt7996_tx8_choose(ids[0], ids[1], eligible, 0,
+-						  emlsr, last, txq->tid, tx8_tid_secondary))
++						  emlsr, last, txq->tid, preference))
+ 		atomic64_inc(&dev->tx8_mlo_ps);
+-	atomic64_inc(i ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
++	atomic64_inc((i ^ swapped) ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
+ 
+ 	return &sl[i]->wcid;
+ }
+@@ -1079,7 +1087,7 @@
+ 	    READ_ONCE(msta->tx8_emlsr_links) ||
+ 	    (READ_ONCE(sta->eml_cap) & (IEEE80211_EML_CAP_EMLSR_SUPP |
+ 					 IEEE80211_EML_CAP_EMLMR_SUPPORT)) ||
+-	    hweight16(links) != 3 || links != READ_ONCE(msta->peer_mld_links) ||
++	    hweight16(links) != 3 || links != READ_ONCE(msta->tx8_setup_links) ||
+ 	    (links & (READ_ONCE(vif->dormant_links) | READ_ONCE(vif->suspended_links))) ||
+ 	    links & ~(READ_ONCE(vif->valid_links) & READ_ONCE(vif->active_links)) ||
+ 	    !mt7996_tx8_named(msta, wcid->idx))
+--- a/mt7996/mmio.c
++++ b/mt7996/mmio.c
+@@ -19,6 +19,7 @@
+ 
+ MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_INFO(w1700k_mlo, "v2");
++MODULE_INFO(w1700k_roles, "v1");
+ 
+ /* Host TX preferences, not a negotiated TID-to-link agreement. */
+ u8 tx8_third_tids;

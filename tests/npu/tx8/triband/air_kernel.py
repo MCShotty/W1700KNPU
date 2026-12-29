@@ -42,6 +42,8 @@ def link(A, m):
             elf = ELFFile(f)
             assert elf.has_dwarf_info() and elf["e_machine"] == "EM_AARCH64"
             assert b"w1700k_mlo=v2\0" in elf.get_section_by_name(".modinfo").data()
+            if obj.name == "mt7996e.o":
+                assert b"w1700k_roles=v1\0" in elf.get_section_by_name(".modinfo").data()
             for s in elf.get_section_by_name(".symtab").iter_symbols():
                 if not s.name or s["st_info"]["bind"] == "STB_LOCAL":
                     continue
@@ -190,6 +192,10 @@ def run(A, pair, *, ppe_callback=None):
     credits = [0, 0]
     index_error = False
     kicks = [0, 0]
+    reply = 0
+    mcu_buffer = M + 0x60000
+    mcu_skb = mcu_buffer + 0x800
+    tlv_len = 0
     status = []
     notifications = []
     idr = {}
@@ -204,7 +210,7 @@ def run(A, pair, *, ppe_callback=None):
     calls = Counter()
 
     def service(cpu, pc, size, data):
-        nonlocal tokens
+        nonlocal tokens, tlv_len
         a, b, c, d = [u.reg_read(x) for x in X[:4]]
         name = svc[pc]
         calls[name] += 1
@@ -240,6 +246,38 @@ def run(A, pair, *, ppe_callback=None):
             pass
         elif name == "airoha_ppe_check_skb":
             notifications.append((a, b, c, d))
+        elif name in ("__mt76_mcu_msg_alloc", "__mt76_connac_mcu_alloc_sta_req"):
+            tlv_len = 0
+            u.mem_write(mcu_buffer, bytes(2048))
+            field(mcu_skb, "sk_buff", "data", mcu_buffer)
+            ret = mcu_skb
+        elif name in ("skb_put", "mt76_connac_mcu_add_nested_tlv"):
+            assert a == mcu_skb
+            ret = mcu_buffer + tlv_len
+            if name == "skb_put":
+                tlv_len += b
+            else:
+                assert d == mcu_buffer
+                u.mem_write(ret, struct.pack("<HH", b, c))
+                tlv_len += c
+            assert tlv_len < 2048
+        elif name == "mt76_mcu_skb_send_and_get_msg":
+            assert b == mcu_skb and d == 1 and tlv_len > 0
+            ret = reply
+        elif name == "skb_pull":
+            assert a == mcu_skb
+            prior = get(a + o("sk_buff", "len"), 4)
+            assert b <= prior
+            ret = get(a + o("sk_buff", "data")) + b
+            field(a, "sk_buff", "len", prior - b, 4)
+            field(a, "sk_buff", "data", ret)
+        elif name in (
+            "consume_skb",
+            "__dev_kfree_skb_any",
+            "kfree_skb_reason",
+            "sk_skb_reason_drop",
+        ):
+            assert mcu_skb in (a, b)
         elif name == "dma_map_page_attrs":
             assert d == 1200
             ret = 0x86000000 + 4096 * calls[name]
@@ -294,6 +332,10 @@ def run(A, pair, *, ppe_callback=None):
 
     u.hook_add(UC_HOOK_CODE, service, begin=IMPORTS, end=STOP - 1)
 
+    for name in ("__mt76_mcu_msg_alloc", "mt76_mcu_skb_send_and_get_msg"):
+        svc[sym[name]] = name
+        u.hook_add(UC_HOOK_CODE, service, begin=sym[name], end=sym[name])
+
     def track(cpu, pc, size, data):
         a, b, c = [u.reg_read(x) for x in X[:3]]
         assert a == M and c == SKB + len(status) * 0x400
@@ -333,6 +375,7 @@ def run(A, pair, *, ppe_callback=None):
     field(STA, "ieee80211_sta", "valid_links", links, 2)
     field(STA, "ieee80211_sta", "wme", 1, 1)
     field(ms, "mt7996_sta", "peer_mld_links", links, 2)
+    field(ms, "mt7996_sta", "tx8_setup_links", links, 2)
     field(ms, "mt7996_sta", "vif", mv)
     field(ms, "mt7996_sta", "conn_state", 2, 1)
     for k in ("active_links", "valid_links"):
@@ -472,6 +515,102 @@ def run(A, pair, *, ppe_callback=None):
                 return bytes(u.mem_read(pkt, len(header))), notifications[0]
 
         return Paths()
+
+    # Exercise the real PEER_MLD and STA_REC_UPDATE command builders and
+    # return paths. The modeled transport archives each TLV and supplies
+    # the MCU status only. No firmware success is inferred from encoding.
+    setup_runs = Counter()
+    for primary, secondary in permutations(range(3), 2):
+        spare = 3 - primary - secondary
+        p, s = 100 + primary, 100 + secondary
+        expected = p | (s << 16)
+
+        def local(deflink, sec):
+            field(ms, "mt7996_sta", "deflink_id", IDS[deflink], 1)
+            field(ms, "mt7996_sta", "seclink_id", IDS[sec], 1)
+
+        def active(bitmap):
+            field(STA, "ieee80211_sta", "valid_links", bitmap, 2)
+            for n, sl in zip(IDS, wcid):
+                field(sl, "mt76_wcid", "link_valid", int(bool(bitmap & (1 << n))), 1)
+            assert call("mt7996_mac_sta_links", M, VIF, STA) == bitmap
+
+        def current_pair():
+            return get(ms + o("mt7996_sta", "tx8_pair"), 4)
+
+        def select():
+            out = []
+            for tid in (0, 1):
+                field(TXQ, "ieee80211_txq", "tid", tid, 1)
+                selected = call("mt7996_tx8_txq_select", M, TXQ, wcid[secondary])
+                out.append(wcid.index(selected) if selected else None)
+            return out
+
+        def associate(bitmap):
+            active(bitmap)
+            local(primary, secondary)
+            assert not call("mt7996_mcu_set_peer_mld", M, VIF, STA)
+            assert get(mcu_buffer + 8, 2) == p and get(mcu_buffer + 17, 1) == bitmap.bit_count()
+            assert struct.unpack("<3H", u.mem_read(mcu_buffer + 20, 6)) == (p, s, p)
+            assert current_pair() == expected
+
+        def rejoin(fail=False):
+            nonlocal reply
+            reply = -110 if fail else 0
+            rc = call(
+                "mt7996_mcu_update_mld_sta", M, VIF, STA, mv + secondary * 0x2000, wcid[secondary]
+            )
+            assert rc & 0xFFFFFFFF == reply & 0xFFFFFFFF
+            reply = 0
+            fields = struct.unpack("<3HBB", u.mem_read(mcu_buffer + 10, 8))
+            assert fields[:4] == (p, s, p, 3), fields
+            return bool(fields[4] & 4)
+
+        associate(links)
+        # Linux promoted S when P left. P returns with the original WCID.
+        local(secondary, secondary)
+        active(links & ~(1 << IDS[primary]))
+        assert select() == [secondary, secondary]
+        assert call("mt7996_tx8_partner", M, ms, links & ~(1 << IDS[primary]), 0) == IDS[secondary]
+        active(links)
+        assert rejoin()  # the acknowledged complete record really is identical
+        partner = call("mt7996_tx8_partner", M, ms, links, 0)
+        assert partner == IDS[primary]
+        field(ms, "mt7996_sta", "seclink_id", partner, 1)
+        assert select() == [primary, secondary]
+        setup_runs["primary_return"] += 1
+        local(primary, primary)
+        active(links & ~(1 << IDS[secondary]))
+        assert select() == [primary, primary]
+        active(links)
+        assert rejoin()
+        partner = call("mt7996_tx8_partner", M, ms, links, 0)
+        assert partner == IDS[secondary]
+        field(ms, "mt7996_sta", "seclink_id", partner, 1)
+        assert select() == [primary, secondary]
+        setup_runs["secondary_return"] += 1
+
+        # Same membership but an uncertain setup. Never skip the retry.
+        field(ms, "mt7996_sta", "tx8_setup_links", 0, 2)
+        assert not rejoin(True) and current_pair() == p
+        assert select() == [primary, primary]
+        assert not rejoin() and current_pair() == expected
+        assert select() == [primary, secondary]
+        assert rejoin()
+        setup_runs["lost_reply"] += 1
+
+        # Incremental activation must name all three before the trial.
+        two = links & ~(1 << IDS[spare])
+        associate(two)
+        active(links)
+        assert get(ms + o("mt7996_sta", "tx8_setup_links"), 2) == two
+        assert not rejoin()
+        assert get(ms + o("mt7996_sta", "tx8_setup_links"), 2) == links
+        assert get(ms + o("mt7996_sta", "peer_mld_links"), 2) == two
+        assert current_pair() == expected
+        setup_runs["two_to_three"] += 1
+    field(ms, "mt7996_sta", "peer_mld_links", links, 2)
+    field(TXQ, "ieee80211_txq", "tid", 0, 1)
 
     class Cleanup:
         def cleanup(self, g, i, ctrl):
@@ -636,6 +775,28 @@ def run(A, pair, *, ppe_callback=None):
         if token not in reports:
             assert skb in completed
 
+    def power_event(radio, asleep, bitmap):
+        # Inject a real UNI_PS event into mt7996_mcu_rx_event. Firmware
+        # event production is modeled. The driver walks the actual TLV.
+        entry = 100 + radio
+        if bitmap:
+            bits = bytearray(13)
+            if asleep:
+                bits[entry // 8] = 1 << (entry % 8)
+            tlv = struct.pack("<HH", 2, 4 + len(bits)) + bits
+        else:
+            tlv = struct.pack("<4H", 1, 8, 1, entry | (int(asleep) << 15))
+        event = bytearray(48)
+        event[o("mt7996_mcu_rxd", "eid")] = 13
+        event[o("mt7996_mcu_rxd", "option")] = 4
+        event.extend(tlv)
+        u.mem_write(mcu_buffer, bytes(event))
+        field(mcu_skb, "sk_buff", "data", mcu_buffer)
+        field(mcu_skb, "sk_buff", "len", len(event), 4)
+        call("mt7996_mcu_rx_event", M, mcu_skb)
+        assert bool(get(wcid[radio] + o("mt76_wcid", "flags")) & 2) == asleep
+        setup_runs["ps_bitmap" if bitmap else "ps_list"] += 1
+
     def drain(fault=None):
         while any(rv.pending):
             for g in (0, 1):
@@ -668,7 +829,9 @@ def run(A, pair, *, ppe_callback=None):
             assert token in rv.completed
             actual = (radio + 1) % 3 if fault == "wrong_band" else radio
             if fault == "stale":
-                put(gate, get(gate, 4) + (1 << 11), 4)
+                power_event(radio, True, True)
+                power_event(radio, False, True)
+                assert get(gate, 4) & (1 << 10)
             payload = [0] * 12
             payload[0] = (tid << 26) | (1 << 15) | (13 << 6) | 5
             if fault == "failed":
@@ -727,6 +890,10 @@ def run(A, pair, *, ppe_callback=None):
                     credits[1] = old
                     index_error = False
             drain()
+        assert get(gate, 4) & 511
+        power_event(third, True, bool(epoch % 2))
+        power_event(third, False, bool(epoch % 2))
+        assert not get(gate, 4) & 2047
     assert coexisting == 12
     assert sum(probe(i, "confirmed") for i in range(3)) == 12
     assert sum(probe(i, "matched") for i in range(3)) == 24
@@ -736,11 +903,10 @@ def run(A, pair, *, ppe_callback=None):
         kick()
         drain(fault)
         assert probe(2, fault) == 1
-        if fault != "stale":
-            assert get(gate, 4) & (1 << 10)
-            assert frame(0, 1, 2, 0x24, fallback=True) == 0
-            kick()
-            drain()
+        assert get(gate, 4) & (1 << 10)
+        assert frame(0, 1, 2, 0x24, fallback=True) == 0
+        kick()
+        drain()
     put(gate, 11 << 11, 4)
     assert frame(0, 1, 2, 0x24) == 2
     kick()
@@ -748,14 +914,14 @@ def run(A, pair, *, ppe_callback=None):
     assert frame(0, 1, 2, 0x24, fallback=True) == 0
     kick()
     drain()
-    assert len(rv.completed) == 223 and rv.copies == 446
+    assert len(rv.completed) == 224 and rv.copies == 448
     assert sum(counts.values()) == 192 and get(M + o("mt7996_dev", "tx8_third_prepared")) == 40
     assert len(completed) == len(unmapped) == len(rv.completed)
     put(gate, 12 << 11, 4)
     deny_pid = True
     frame(0, 1, 2, 0x24)
     deny_pid = False
-    assert len(completed) == len(unmapped) == 224 and not idr
+    assert len(completed) == len(unmapped) == 225 and not idr
     # A successful zero index after wrap means something different from
     # a failed read. Test both with five outstanding descriptors on each ring.
     for g in (0, 1):
@@ -787,6 +953,7 @@ def run(A, pair, *, ppe_callback=None):
             )
     return {
         "physical": False,
+        "station_setups": dict(setup_runs),
         "rv32_handoffs": len(rv.completed),
         "three_radio_bursts": coexisting,
         "outstanding_per_burst": 8,
@@ -797,7 +964,7 @@ def run(A, pair, *, ppe_callback=None):
         "cases": sum(counts.values()),
         "physical_band_requests": dict(counts),
         "qualification_packets": 24,
-        "negative_packets": 7,
+        "negative_packets": 8,
         "timeout_kept_blocked": True,
         "pid_failure_unwound": True,
         "completion_order": dict(order),
