@@ -150,14 +150,57 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
         self.assertTrue(result['g2']['tc_excluded'])
         self.assertTrue(result['probe_excluded_from_tc'])
 
+    def test_cdm4_location_and_key_recover_every_valid_hash(self):
+        # Compile the actual host ABI. For each possible local selector, the
+        # physical set, selector and key must recover one unique FOE number.
+        source = r"""
+#include <assert.h>
+#include "airoha_tx8_cdm4.h"
+
+int main(void)
+{
+    unsigned int hash, place;
+    const unsigned int route = (127u << 16) | 0xffe;
+
+    for (hash = 0; hash < TX8_DL_HASHES; hash++) {
+        for (place = 0; place < TX8_DL_SPILL; place++) {
+            unsigned int first = place ? tx8_dl_alternate(hash, place) : tx8_dl_bucket(hash);
+            unsigned int key = tx8_dl_key(hash, route, place);
+            unsigned int quotient = key & 255;
+            unsigned int selector = (key >> 8) & 15;
+            unsigned int mix = selector ? 9 * selector : quotient >> 1;
+            unsigned int low = (first / TX8_DL_WAYS) ^ mix;
+
+            assert(first % 4 == 0 && first + 4 <= TX8_DL_SLOTS);
+            assert(selector == place && key >> 24 == 127 && ((key >> 12) & 4095) == 0xffe);
+            assert(((quotient << 7) | low) == hash);
+        }
+
+        for (unsigned int slot = 0; slot < TX8_DL_SLOTS; slot++) {
+            unsigned int tag = tx8_dl_entry(hash, slot);
+            unsigned int prefix = (hash << 16) | 0x8000;
+
+            assert((tag ^ prefix) == slot);
+            assert((tag ^ prefix ^ 0x10000) >= TX8_DL_SLOTS);
+        }
+    }
+    return 0;
+}
+"""
+        with tempfile.TemporaryDirectory() as directory:
+            exe = Path(directory) / 'check'
+            subprocess.run(['cc', '-std=c11', '-Wall', '-Werror', '-I', ROOT / 'firmware/tx8',
+                            '-x', 'c', '-', '-o', exe], input=source, text=True, check=True)
+            subprocess.run([exe], check=True)
+
     def test_mixed_modules_and_changed_radio_patch_are_rejected(self):
         for name, _ in tx8_candidate.R6_PATCHES:
             root = self.copy_inputs()
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        current = ['w1700k_ppe=qdma-v6']
-        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4, 5)]
+        current = ['w1700k_ppe=qdma-v7']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in (1, 2, 3, 4, 5, 6)]
         verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
         for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):

@@ -39,7 +39,11 @@ if [ -r "$root/ppe/bind" ]; then
                 substr($(NF-4),6)+0 < 512 && $(NF-3) ~ /^lease=[1-9][0-9]*$/) {
                 slot=substr($(NF-4),6)+0
                 if (slot in seen) next
-                info=" " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
+                if (NF>=11 && $(NF-7) ~ /^place=/) {
+                    if ($(NF-7) !~ /^place=([0-9]|1[0-5])$/) next
+                    info=" " $(NF-7)
+                }
+                info=info " " $(NF-6) " " $(NF-5) " " $(NF-4) " " $(NF-3)
                 if ($NF=="source=npu-cdm4" && $(NF-2) ~ /^packets=[1-9][0-9]*$/ &&
                     $(NF-1) ~ /^bytes=[1-9][0-9]*$/) {
                     seen[slot]=1
@@ -102,6 +106,7 @@ if [ -r "$root/ppe/accounting" ]; then
         print "ppe", $0
     }
     /^cdm4_limit=[0-9]+ limited=[0-9]+$/ { print "ppe", $0 }
+    /^cdm4_layout=3 alternate=[0-9]+ spill=[0-9]+ allow_spill=[01]$/ { print "ppe", $0 }
     /^cdm4_seen=[0-9]+ invalid=[0-9]+ unmatched=[0-9]+ changed=[0-9]+ failed=[0-9]+$/ {
         print "ppe", $0
     }

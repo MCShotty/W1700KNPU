@@ -51,7 +51,7 @@ def verify(folder, carrier, spec):
             if i != 1
             else "packets=n/a bytes=n/a source=unavailable"
         )
-        rows.append(f"{i:05x}{prefix}path={way} kind={kind} slot={i} lease={i + 1} {stats}\n")
+        rows.append(f"{i:05x}{prefix}place={i % 16} path={way} kind={kind} slot={i} lease={i + 1} {stats}\n")
     rows.insert(
         1,
         f"00100{prefix}path=wifi-to-wifi kind=bridge slot=512 lease=9 packets=1 bytes=2 source=npu-cdm4\n",

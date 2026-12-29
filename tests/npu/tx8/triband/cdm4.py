@@ -5,7 +5,9 @@ ownership, credits and the two MMIO windows are supplied by the harness.
 Neither the PPE's MSG1 format on silicon nor RF delivery can be tested here.
 """
 
+import ctypes
 import json
+import random
 import struct
 from pathlib import Path
 import sys
@@ -31,7 +33,8 @@ import npu_image as img
 X = [getattr(rv, f"UC_RISCV_REG_X{i}") for i in range(32)]
 PC = rv.UC_RISCV_REG_PC
 RAM, GP = img.SRAM, img.SRAM + 0x13A8
-SLOTS, CTL, SEQ = RAM + 0x5000, RAM + 0x4780, RAM + 0x4E00
+SLOTS, CTL, SEQ = RAM + 0x5000, RAM + 0x4758, RAM + 0x4E00
+HINT, CACHE, INDEX = RAM + 0x4780, RAM + 0x6480, 0x44110000
 GATE = 2
 SRC, TAB, STACK, END = 0x46000000, 0x46200000, 0x46400000, 0x46510000
 OUT = (0x46600000, 0x46610000)
@@ -45,7 +48,27 @@ RX, POP, FORWARD = 0x84009DA4, 0x84004C16, 0x8400F1EA
 
 
 def bucket(h):
+    return ((h ^ (h >> 8)) & 127) * 4
+
+
+def alternate(h, place):
+    assert 1 <= place <= 14
+    return ((h ^ (9 * place)) & 127) * 4
+
+
+def v2_bucket(h):
     return ((h ^ (h >> 7)) & 127) * 4
+
+
+def workloads():
+    """Same number of distinct IDs. Different pressure on both folds."""
+    hashes = range(32768)
+    return {
+        "v2_collision": [h for h in hashes if v2_bucket(h) < 8],
+        "v3_collision": [h for h in hashes if bucket(h) < 8],
+        "random": random.Random(7581).sample(hashes, 512),
+        "concentrated": [h for h in hashes if bucket(h) < 64 and h & 127 < 16],
+    }
 
 
 def counter(i):
@@ -57,9 +80,9 @@ def counter(i):
     return RAM + 0x7100 + 16 * (i - 272)
 
 
-def key(h, target):
-    assert 0 <= h < 32768
-    return 0x100 | (h >> 7) | ((target >> 16) << 9) | ((target & 4095) << 16)
+def key(h, target, place=0):
+    assert 0 <= h < 32768 and 0 <= place <= 15
+    return (place << 8) | (h >> 7) | ((target >> 16) << 24) | ((target & 4095) << 12)
 
 
 def route(wcid, group, bss):
@@ -71,7 +94,9 @@ class Worker:
         u = self.cpu = Uc(UC_ARCH_RISCV, UC_MODE_RISCV32)
         code, data = [(pair / n).read_bytes() for n in ("CODE.bin", "DATA.bin")]
         img.validate(code, data, json.loads((pair / "manifest.json").read_text()))
-        self.v1 = (img.sha(code), img.sha(data)) == img.CDM4_V1_PAIR
+        pins = img.sha(code), img.sha(data)
+        self.v1 = pins == img.CDM4_V1_PAIR
+        self.v2 = pins == img.CDM4_V2_PAIR
         self.active_hook = "cdm4" in json.loads((pair / "manifest.json").read_text())["components"]
         u.mem_map(img.CODE, (len(code) + 4095) & ~4095, UC_PROT_READ | UC_PROT_EXEC)
         u.mem_write(img.CODE, code)
@@ -91,11 +116,27 @@ class Worker:
             u.mem_map(addr, length, UC_PROT_READ | UC_PROT_WRITE)
         u.mem_map(END, 4096, UC_PROT_READ | UC_PROT_EXEC)
         u.mem_write(RAM, data)
+        self.index_reads = 0
+        if self.active_hook and not self.v1 and not self.v2:
+            # Share only the checked zero-filled section with the ARM64
+            # model. Hart 2 gets a read-only view at its uncached alias.
+            initial = code[img.CDM4_INDEX - img.CODE :]
+            assert initial == bytes(img.CDM4_INDEX_BYTES)
+            self.index = ctypes.create_string_buffer(initial, len(initial))
+            u.mem_map_ptr(INDEX, len(initial), UC_PROT_READ, ctypes.addressof(self.index))
+            u.hook_add(
+                UC_HOOK_MEM_READ,
+                self.index_read,
+                begin=INDEX,
+                end=INDEX + len(initial) - 1,
+            )
         self.hart = 2
         self.interrupt = None
         self.busy = False
         self.insns = 0
         self.calls = 0
+        self.complete = False
+        self.returned = 0
         for i in range(2):
             for offset, val in [
                 ((0x21EC, 0x459C)[i], OUT[i]),
@@ -143,7 +184,10 @@ class Worker:
         self.history = []
         for base in OUT:
             u.hook_add(
-                UC_HOOK_MEM_WRITE | UC_HOOK_MEM_READ, self.dma, begin=base, end=base + 0x3FFF
+                UC_HOOK_MEM_WRITE | UC_HOOK_MEM_READ,
+                self.dma,
+                begin=base,
+                end=base + 0x3FFF,
             )
         self.observed = []
         u.hook_add(UC_HOOK_MEM_WRITE, self.written, begin=CTL, end=RAM + 0x7FFF)
@@ -153,6 +197,13 @@ class Worker:
 
     def put(self, a, v, n=4):
         self.cpu.mem_write(a, v.to_bytes(n, "little"))
+
+    def index_read(self, cpu, kind, addr, size, v, data):
+        assert size == 4 and addr % 4 == 0
+        assert img.CDM4_ENTRY <= cpu.reg_read(PC) < img.CDM4_ENTRY + 4096
+        h = self.read(cpu.reg_read(X[13]) + 4) & 0xFFFF
+        assert h < 32768 and (addr - INDEX) // 8 == h
+        self.index_reads += 1
 
     def csr(self, cpu, pc, size, data):
         cpu.reg_write(X[self.csrs[pc]], self.hart if pc >= img.CDM4_ENTRY else 2)
@@ -164,6 +215,10 @@ class Worker:
             self.interrupt()
 
     def meter(self, cpu, pc, size, data):
+        if pc == img.CDM4_ENTRY:
+            assert cpu.reg_read(X[13]) == cpu.reg_read(X[26]) + 16
+            assert cpu.reg_read(X[14]) == cpu.reg_read(X[2]) + 43
+            assert cpu.reg_read(X[1]) == img.CDM4_SITE + 4
         self.insns += 1
 
     def dma(self, cpu, kind, addr, size, v, data):
@@ -179,9 +234,9 @@ class Worker:
             assert RAM + 0x4800 <= addr < RAM + 0x5C28
             return
         assert (
-            CTL + 20 <= addr < CTL + 40
+            (RAM + 0x4794 <= addr < RAM + 0x47A8 if self.v2 else CTL + 20 <= addr < CTL + 40)
             or RAM + 0x4800 <= addr < SLOTS
-            or RAM + 0x6500 <= addr < RAM + 0x7000
+            or CACHE <= addr < RAM + 0x7000
             or RAM + 0x7100 <= addr < RAM + 0x8000
         ), hex(addr)
         self.observed.append((addr, v & 0xFFFFFFFF))
@@ -191,14 +246,49 @@ class Worker:
             "<4I", self.cpu.mem_read(counter(slot), 16)
         )
 
-    def claim(self, slot, h, target, token):
-        assert slot // 4 == bucket(h) // 4
+    def claim(self, slot, h, target, token, place=0):
+        assert 0 < token < 2**32 and 0 <= h < 32768
+        if self.v2:
+            assert place == 0 and slot // 4 == v2_bucket(h) // 4
+            tag = 0x100 | (h >> 7) | ((target >> 16) << 9) | ((target & 4095) << 16)
+        else:
+            tag = key(h, target, place)
+            hint = HINT + (h & 127)
+            prev = self.read(hint, 1)
+            if not place:
+                assert slot // 4 == bucket(h) // 4
+            elif place == 15:
+                self.put(INDEX + h * 8, (h << 16) | 0x8000 | slot)
+                self.put(INDEX + h * 8 + 4, token)
+                self.put(hint, prev | (16 << ((h >> 7) & 3)), 1)
+            else:
+                assert slot // 4 == alternate(h, place) // 4 and prev & 15 in (0, place)
+                self.put(hint, prev | place, 1)
         p = SLOTS + 8 * slot
         self.put(p, 0)
         assert not self.read(SEQ + (slot // 4) * 4) & 1
         self.cpu.mem_write(counter(slot), bytes(16))
-        self.put(p + 4, key(h, target))
+        self.put(p + 4, tag)
         self.put(p, token)
+
+    def return_credit(self, address):
+        """Model completion only in sustained synthetic traffic tests.
+        Run the native ID put outside the observer measurement. The arrival
+        uses the replacement actually published by the previous RX pass.
+        """
+        assert not self.busy and POOL <= address < POOL + 4096 * 2048
+        assert (address - POOL) % 2048 == 0
+        packet_id = (address - POOL) // 2048
+        tail = self.read(GP + 0x7EC, 2)
+        assert tail != self.read(RAM + 0x1BB4, 2)
+        u = self.cpu
+        u.reg_write(X[1], END)
+        u.reg_write(X[10], packet_id)
+        u.emu_start(0x84004B96, END, count=1000)
+        assert u.reg_read(PC) == END
+        assert self.read(GP + 0x7EC, 2) == (tail + 1) % 2048
+        assert self.read(TAB + 2 * tail, 2) == packet_id
+        self.returned += 1
 
     def send(self, h, wcid, group, bss, length, ring=0, count=1, source=2):
         """Supply ready FE descriptors. Run the full ordinary RX service, including publish."""
@@ -207,16 +297,21 @@ class Worker:
         start = self.read(GP + 0x3D4 + 4 * ring)
         first = self.read(CURS[group], 2)
         depth = (512, 1024)[group]
+        completed = []
         for i in range(count):
             j = (start + i) % 1024
             desc = SRC + 0x8000 * ring + 32 * j
+            source_addr = POOL + (ring * 1024 + j) * 2048
+            if self.complete:
+                source_addr = self.read(desc + 8) or source_addr
+                completed.append(source_addr)
             u.mem_write(
                 desc,
                 struct.pack(
                     "<8I",
                     0,
                     1 << 31 | length,
-                    POOL + (ring * 1024 + j) * 2048,
+                    source_addr,
                     0,
                     group << 25 | wcid << 14,
                     h | (source << 21),
@@ -243,6 +338,8 @@ class Worker:
             assert self.read(tx + 0x28) >> 16 == (wcid if wcid != 2047 else 4095)
             assert self.read(tx + 0x24) & 127 == bss
             assert self.read(tx + 0x34) == length & 4095
+        for address in completed:
+            self.return_credit(address)
         return self.insns
 
 
@@ -285,7 +382,7 @@ def verify(pair, baseline):
         (TAB, 0x1000),
         (TXWI[0], 0x20000),
         (TXWI[1], 0x20000),
-        (RAM, 0x4780),
+        (RAM, 0x4754),
         (REG[0], 8192),
         (RXREG & ~4095, 4096),
     ]:
@@ -345,6 +442,7 @@ def verify(pair, baseline):
     return dict(
         physical=False,
         scale=scale(pair),
+        directory=directory_controls(pair, baseline),
         disabled_instructions=disabled,
         steady_instructions=steady,
         miss_instructions=miss,
@@ -356,6 +454,113 @@ def verify(pair, baseline):
         failure_excluded=True,
         rollover_64=True,
         scope="MSG1 FOE numbers and physical ownership are modeled. Counts are successful NPU handoffs.",
+    )
+
+
+def directory_controls(pair, baseline):
+    """Challenge every lookup tier. Keep the same successful native outputs
+    as the uninstrumented r5 service even when the metadata is untrustworthy.
+    """
+    p, old = Worker(pair), Worker(baseline)
+    p.put(CTL + 16, GATE)
+    target = route(100, 1, 127)
+
+    def send(h, n=700):
+        args = h, 100, 1, 127, n
+        cost = p.send(*args)
+        old.send(*args)
+        return cost
+
+    costs = []
+    for place in range(1, 15):
+        h = 0x7F00 + place
+        slot = alternate(h, place) + place % 4
+        p.claim(slot, h, target, 100 + place, place)
+        costs.append(send(h))
+        assert p.record(slot) == (100 + place, 1, 0, 700, 0)
+        p.put(SLOTS + 8 * slot, 0)
+    assert not p.index_reads
+
+    # A nonzero quotient is not required, and the last cell cannot
+    # address anything above the checked window. Only two loads per hit.
+    for h, slot in [(0, 511), (32767, 0)]:
+        p.claim(slot, h, target, 300 + slot, 15)
+        before = p.index_reads
+        send(h)
+        assert p.index_reads == before + 2
+        assert p.record(slot) == (300 + slot, 1, 0, 700, 0)
+        send(h | 0x8000)
+        assert p.index_reads == before + 2 and p.record(slot)[1] == 1
+
+    # The two hashes below deliberately have identical routing and
+    # quotient. Never attribute a stale index to the neighboring slot.
+    h, slot, token = 0x3210, 21, 900
+    p.claim(slot, h, target, token, 15)
+    p.claim(slot + 1, h + 1, target, token + 1, 15)
+    address = INDEX + 8 * h
+    original = p.read(address)
+    mutations = [
+        (original, 0),
+        (original, token + 1),
+        (0, token),
+        (original ^ 0x8000, token),
+        (original ^ 0x10000, token),
+        (original | 512, token),
+        (original | 0x7FFF, token),
+        ((original & ~511) | (slot + 1), token),
+        (p.read(address + 8), token + 1),
+    ]
+    for tag, owner in mutations:
+        p.put(address, tag)
+        p.put(address + 4, owner)
+        send(h)
+    p.put(address, original)
+    p.put(address + 4, token)
+    hint = HINT + (h & 127)
+    value = p.read(hint, 1)
+    for wrong in [0, value | 15]:
+        p.put(hint, wrong, 1)
+        send(h)
+    p.put(hint, value, 1)
+    assert not p.record(slot)[1] and not p.record(slot + 1)[1]
+    send(h)
+    assert p.record(slot)[1] == 1
+    p.interrupt = lambda: p.claim(slot, h, target, token + 2, 15)
+    send(h)
+    p.interrupt = None
+    assert not p.record(slot)[1] and not p.record(slot + 1)[1]
+    send(h, 1111)
+    assert p.record(slot) == (token + 2, 1, 0, 1111, 0)
+    # The first use after a lease change must refresh the cached owner.
+    # An uninterrupted burst should then need no external reads.
+    before = p.index_reads
+    for _ in range(32):
+        send(h, 64)
+    assert p.index_reads == before and p.record(slot)[1] == 33
+    p.put(SLOTS + 8 * slot, 0)
+    p.claim(511, h, target, token + 3, 15)
+    send(h, 912)
+    assert p.index_reads == before + 2 and p.record(511) == (token + 3, 1, 0, 912, 0)
+    # Even a cache line with a matching hash must pass slot bounds and
+    # cookie checks. Neither a bad index nor an old cookie can redirect a store.
+    cache = CACHE + 8 * ((h ^ (h >> 7)) & 15)
+    p.put(cache, p.read(cache) | 512)
+    send(h, 162)
+    p.put(cache + 4, token)
+    send(h, 163)
+    assert p.index_reads == before + 6 and p.record(511) == (token + 3, 3, 0, 1237, 0)
+    assert p.history == old.history
+    return dict(
+        cached_handoffs=32,
+        cached_directory_reads=0,
+        protected_cache_refills=3,
+        alternate_selectors=len(costs),
+        native_equivalence=p.calls,
+        maximum_alternate=max(costs),
+        malformed_directory=len(mutations),
+        malformed_hints=2,
+        high_bit_rejected=True,
+        stale_spill_rejected=True,
     )
 
 
@@ -373,19 +578,35 @@ def started_worker(cpu):
         return struct.unpack("<I", cpu.mem_read(a, 4))[0]
 
     assert cpu.reg_read(PC) == 0x8400EC82 and cpu.reg_read(X[3]) == GP
+    assert cpu.mem_read(img.CDM4_INDEX, img.CDM4_INDEX_BYTES) == bytes(img.CDM4_INDEX_BYTES)
+    assert rd(CTL - 4) == 0
+    assert cpu.mem_read(HINT, 128) == bytes(128)
     assert rd(RAM + 0x4708) == 1 and rd(CTL) == 0x31445741 and not rd(CTL + 16)
     assert cpu.mem_read(SEQ, 0x1200) == bytes(0x1200)
     assert bytes(cpu.mem_read(RAM + 0x46F9, 2)) == bytes([3, 1])
     # Pin the five call parameters to the native handoff. Use nonzero
     # reason and source fields so the radio and hash bits stay independent.
     cards = [(0, 0, 12, 100, 512), (1, 1, 13, 101, 700), (1, 2, 14, 102, 1492)]
+    # The DRAM alias is a device model. Copy the exact reserved section
+    # from this boot and expose only the directory to the worker.
+    cpu.mem_map(INDEX, img.CDM4_INDEX_BYTES, UC_PROT_READ)
+    cpu.mem_write(INDEX, bytes(cpu.mem_read(img.CDM4_INDEX, img.CDM4_INDEX_BYTES)))
+    cpu.mem_write(CACHE, bytes(128))
+    selected = [(bucket(1), 0), (alternate(40, 14) + 1, 14), (303, 15)]
     ring_counts = [0, 0]
     observed = []
     for group, num, bss, wcid, length in cards:
         h = (1, 40, 127)[num]
-        slot = SLOTS + 8 * bucket(h)
-        cpu.mem_write(counter(bucket(h)), bytes(16))
-        put(slot + 4, key(h, route(wcid, group, bss)))
+        idx, place = selected[num]
+        slot = SLOTS + 8 * idx
+        cpu.mem_write(counter(idx), bytes(16))
+        if place == 15:
+            put(INDEX + h * 8, (h << 16) | 0x8000 | idx)
+            put(INDEX + h * 8 + 4, num + 1)
+            cpu.mem_write(HINT + h, bytes([16]))
+        elif place:
+            cpu.mem_write(HINT + h, bytes([place]))
+        put(slot + 4, key(h, route(wcid, group, bss), place))
         put(slot, 1 + num)
         desc = rd(RAM + 0x1F28 + 4 * group) + 32 * ring_counts[group]
         assert rd(desc + 4) == 0x800 and rd(desc + 8) != 0
@@ -432,7 +653,7 @@ def started_worker(cpu):
     assert observed == [(40, 700), (127, 1492), (1, 512)], observed
     assert rd(CTL + 20) == 3 and not any(cpu.mem_read(CTL + 24, 16))
     for group, num, bss, wcid, length in cards:
-        idx = bucket((1, 40, 127)[num])
+        idx = selected[num][0]
         assert (
             rd(SLOTS + 8 * idx) == num + 1
             and rd(counter(idx)) == 1
@@ -447,6 +668,7 @@ def started_worker(cpu):
         entry="0x8400ec82",
         exit="0x8400eddc",
         handoffs=len(observed),
+        placement=["home", "alternate", "spill"],
         bytes=sum(n for _, n in observed),
         rings=ring_counts,
         modeled_arrivals=True,
@@ -457,7 +679,7 @@ def started_worker(cpu):
 def sweep(p, previous=False):
     """Exercise every way on every set and send a fifth tag to a full set."""
     n = 128 if previous else 512
-    base = RAM + 0x5C00 if previous else CTL
+    base = RAM + 0x5C00 if previous else HINT if p.v2 else CTL
     gate = 0x43444D34 if previous else GATE
     assert p.read(base + 12) == n
     p.put(base + 16, gate)
@@ -468,7 +690,7 @@ def sweep(p, previous=False):
     for i in range(n):
         way = i % 4
         shift = 5 if previous else 7
-        h = (way << shift) | ((i // 4) ^ way)
+        h = (way << shift) | ((i // 4) ^ (way if previous or p.v2 else way >> 1))
         band = int(i % 3 != 0)
         target = route(i + 1, band, i % 128)
         if previous:
@@ -477,7 +699,7 @@ def sweep(p, previous=False):
             p.put(addr + 8, target)
             p.put(addr, i + 1)
         else:
-            assert bucket(h) + way == i
+            assert (v2_bucket(h) if p.v2 else bucket(h)) + way == i
             p.claim(i, h, target, i + 1)
         rows.append((h, i + 1, band, i % 128, 64 + i))
     for i, args in enumerate(rows):
@@ -485,13 +707,13 @@ def sweep(p, previous=False):
         ways[i % 4].append(p.send(*args))
         if i % 4 == 3:
             # Next tag collides in the same set, with a matching route.
-            miss = (4 << shift) | ((i // 4) ^ 4)
+            miss = (4 << shift) | ((i // 4) ^ (4 if previous or p.v2 else 2))
             misses.append(p.send(miss, *args[1:]))
     for i, args in enumerate(rows):
         addr = RAM + 0x4800 + 40 * i + 20 if previous else counter(i)
         assert struct.unpack("<QQ", p.cpu.mem_read(addr, 16)) == (2, args[-1] * 2)
     assert p.read(base + 28) == n // 4
-    assert p.read(base + 20) == 2 * n + n // 4
+    assert p.read(base + 20) == 2 * n + (n // 4 if previous or p.v2 else 0)
     return dict(
         slots=n,
         first_max=max(first),
@@ -506,18 +728,18 @@ def scale(pair):
     p = Worker(pair)
     assert len({(bucket(h), key(h, route(1, 0, 0))) for h in range(32768)}) == 32768
     # These regions must survive writes to both neighboring counters.
-    holes = [(RAM + 0x6000, 0x500), (RAM + 0x7000, 0x100)]
+    holes = [(RAM + 0x6000, 0x480), (RAM + 0x7000, 0x100)]
     for addr, size in holes:
         p.cpu.mem_write(addr, bytes([0x5A]) * size)
     result = sweep(p)
     for addr, size in holes:
         assert p.cpu.mem_read(addr, size) == bytes([0x5A]) * size
-    assert result["miss_max"] <= 48
-    assert all(x <= 111 + way * 2 for way, x in enumerate(result["steady_max"]))
+    assert result["miss_max"] <= 46 and p.index_reads == 0 and not any(p.cpu.mem_read(CACHE, 128))
+    assert all(n <= limit for n, limit in zip(result["steady_max"], [102, 105, 107, 109]))
     # In addition to both carries together, handle either carry alone
     # and wrap the sequence counter while using the last slot in SRAM.
     for i in (0, 95, 96, 271, 272, 511):
-        h = ((i // 4) ^ (i % 4)) | ((i % 4) << 7)
+        h = ((i // 4) ^ ((i % 4) >> 1)) | ((i % 4) << 7)
         for pl, bl in [(0xFFFFFFFF, 0), (20, 0xFFFFFFF0), (0xFFFFFFFF, 0xFFFFFFF0)]:
             p.cpu.mem_write(counter(i), struct.pack("<4I", pl, 3, bl, 2))
             p.put(SEQ + (i // 4) * 4, 0xFFFFFFFE)

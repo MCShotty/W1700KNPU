@@ -23,9 +23,13 @@ RX_PUBLISH_SITE, RX_PUBLISH_ENTRY = CODE + 0xf5fe, CODE + 0x5402c
 RX_PUBLISH_SYMBOL, RX_PUBLISH_BEFORE = 'w1700k_rx_publish_owner', 'a2471cc0'
 CDM4_SITE, CDM4_ENTRY = CODE + 0x9eb6, CODE + 0x55000
 CDM4_SYMBOL, CDM4_BEFORE = 'w1700k_cdm4_forward', 'ef504033'
-CDM4_HEADER = SRAM + 0x4780
-CDM4_BYTES = struct.pack('<4I', 0x31445741, 2, 0x5000, 512)
-# Permit replay of the exact v1 pair. Never accept an old header on a new build.
+CDM4_HEADER = SRAM + 0x4758
+CDM4_BYTES = struct.pack('<4I', 0x31445741, 3, 0x5000, 512)
+CDM4_INDEX, CDM4_INDEX_BYTES = CODE + 0x110000, 32768 * 8
+# Historical layouts are valid only for their exact published pairs.
+CDM4_V2_PAIR = ('62f9eca70774f6404e6a15a7bf55e1d1ad343b9b3bf6f54451dcd47149e738b0',
+                '392c7db6b18cb8913d60087a36c5b40f60e608c8502ef7a55d665fa7c685d893')
+CDM4_V2_HEADER = (SRAM + 0x4780, struct.pack('<4I', 0x31445741, 2, 0x5000, 512))
 CDM4_V1_PAIR = ('bdb2188198f739d57fd0b669207a1d146184dee408469f92134319ca371aeca6',
                 'c085f36a3c8203d08dd17a4d25930fdbf97564adc13c277c03628e7e9cae5614')
 CDM4_V1_HEADER = (SRAM + 0x5c00, struct.pack('<4I', 0x31445741, 1, 0x4800, 128))
@@ -217,6 +221,13 @@ def assemble(code, data, components, patches, edits=(), initializers=(), loader_
         if name == 'cdm4':
             require(binary['e_entry'] == tables[name].get(CDM4_SYMBOL) == CDM4_ENTRY and
                     tables[name].get('w1700k_native_band_forward') == CODE + 0xf1ea, 'wrong-cdm4-entry')
+            # The private hook reuses the native s10 + 16 and sp + 43
+            # argument addresses and returns directly to the next PC.
+            require(code[0x9ea2:0x9eb6].hex() == '1307b1026285418623223d0193060d01b3f5fc00' and
+                    code[0x9eba:0x9ebe].hex() == '7d57014c' and  # li a4, -1 / li s8, 0
+                    tables[name].get('w1700k_cdm4_resume') == CDM4_SITE + 4, 'wrong-cdm4-caller')
+            require(tables[name].get('w1700k_cdm4_index') == CDM4_INDEX and
+                    sizes[name].get('w1700k_cdm4_index') == CDM4_INDEX_BYTES, 'wrong-cdm4-index')
         if name == 'rx-publish':
             check_rx_publish_elf(binary)
         provenance[name] = dict(path=str(path), sha256=sha(Path(path).read_bytes()))
@@ -359,7 +370,8 @@ def validate(code, data, manifest):
             code[CDM4_SITE-CODE:CDM4_SITE-CODE+4] == jal(CDM4_SITE, CDM4_ENTRY, 1))
     if cdm4:
         components = components | {'cdm4'}
-    cdm4_header = CDM4_V1_HEADER if pair_hashes == CDM4_V1_PAIR else (CDM4_HEADER, CDM4_BYTES)
+    cdm4_header = {CDM4_V1_PAIR: CDM4_V1_HEADER, CDM4_V2_PAIR: CDM4_V2_HEADER}.get(
+        pair_hashes, (CDM4_HEADER, CDM4_BYTES))
     profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings,
             rx_publish=rx_publish, cdm4=cdm4, cdm4_header=cdm4_header)
     original = bytearray(code[:ORIGINAL_CODE_BYTES])
@@ -402,6 +414,12 @@ def validate(code, data, manifest):
         require(code[entry-CODE:entry-CODE+16] == rx_publish_body(), 'rx-publish-readback')
     if cdm4:
         rows = [r for r in manifest['sections'] if r['component'] == 'cdm4']
+        if pair_hashes not in (CDM4_V1_PAIR, CDM4_V2_PAIR):
+            index = [row for row in rows if row['section'] == '.cdm4_index']
+            require(len(index) == 1 and index[0]['start'] == CDM4_INDEX and
+                    index[0]['end'] == CDM4_INDEX + CDM4_INDEX_BYTES == CODE + len(code) and
+                    index[0]['flags'] == 3 and index[0]['zero_fill'] is True, 'wrong-cdm4-index')
+            rows.remove(index[0])
         require(len(rows) == 1 and rows[0]['section'] == '.cdm4' and rows[0]['flags'] == 6 and
                 rows[0]['start'] == CDM4_ENTRY and rows[0]['end'] <= CDM4_ENTRY + 4096 and
                 rows[0]['zero_fill'] is False, 'wrong-cdm4-section')

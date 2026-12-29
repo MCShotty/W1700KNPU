@@ -6,6 +6,13 @@
  * 0x84009eb6. It replaces one jal. Preserve the five native arguments
  * a0..a4 and the native result, including the failed-publication path.
  * Run no code on the reset/recovery walk or the host injection path.
+ *
+ * This private call site always has a3 = s10 + 16 and a4 = sp + 43.
+ * The original forwarder preserves s10. Reuse these two addresses after
+ * the call and branch to the fixed continuation. The caller overwrites
+ * s8 unconditionally at 0x84009ebc, so its incoming value is dead. Keep
+ * the length there across the native call. This private veneer saves
+ * eight stack accesses. The image builder pins both sides of the call.
  */
 .option norelax
 .section .cdm4.entry,"ax",@progbits
@@ -14,30 +21,40 @@
 #error "Review the folded bucket addressing before changing the table"
 #endif
 
-#if TX8_DL_CONTROL != 0x4780 || TX8_DL_SEQ != 0x4e00 || TX8_DL_BASE != 0x5000 || TX8_DL_COUNTS != 0x4800 || TX8_DL_ON != 2
+#if TX8_DL_CONTROL != 0x4758 || TX8_DL_SEQ != 0x4e00 || TX8_DL_BASE != 0x5000 || TX8_DL_COUNTS != 0x4800 || TX8_DL_ON != 2
 #error "Review the local offsets and hart gate before changing the ABI"
 #endif
 
-/* A low-halfword match is provisional. Free and retired slots may still
- * have an old hash, including zero. Always continue to the next way.
+#if TX8_DL_ALIAS != 0x44110000 || TX8_DL_HASHES != 32768 || TX8_DL_HINT != 0x4780 || TX8_DL_VERSION != 3 || TX8_DL_SPILL != 15
+#error "Review the spill directory and filters before changing the ABI"
+#endif
+
+#if TX8_DL_CACHE != 0x6480 || TX8_DL_CACHE_SIZE != 16
+#error "Review the spill cache addressing before changing the ABI"
+#endif
+
+/* A key match is provisional. Free and retired slots may still
+ * have an old key. Always continue to the next way.
  */
 .macro try_slot offset
-    lhu t2, (\offset + 4)(t1)
+    lw t2, (\offset + 4)(t1)
     bne t2, t0, .Lnext\@
-    lw t2, (\offset)(t1)
-    beqz t2, .Lnext\@
     .if \offset
     addi t1, t1, \offset
     .endif
-    j .Lmatch
+    lw t2, 0(t1)
+    bnez t2, .Lmatch
+    .if \offset
+    addi t1, t1, -\offset
+    .endif
 .Lnext\@:
 .endm
 
 .globl w1700k_cdm4_forward
 .type w1700k_cdm4_forward,@function
 w1700k_cdm4_forward:
-    lui t0, %hi(0x3e900000 + TX8_DL_GATE)
-    lw t1, %lo(0x3e900000 + TX8_DL_GATE)(t0)
+    lui t5, %hi(0x3e900000 + TX8_DL_GATE)
+    lw t1, %lo(0x3e900000 + TX8_DL_GATE)(t5)
     bnez t1, 1f
 .Loff:
     jal zero, w1700k_native_band_forward
@@ -51,64 +68,147 @@ w1700k_cdm4_forward:
     /* The Linux side checks the image capability before opening the
      * gate. Never interpret missing metadata as traffic for flow zero.
      */
-    addi sp, sp, -48
-    sw ra, 44(sp)
     lw a5, 4(a3)
     beqz a5, .Lmiss
-    /* Fold the 15-bit FOE number into 128 four-way sets. The
-     * low half of the key combines its quotient, validity and BSS.
+    /* MSG1[15] must be clear before using an FOE number. A full
+     * local key includes WCID, group, BSS, quotient and placement.
      */
     slli t0, a5, 16
+    bltz t0, .Lmiss
+    srli t1, t0, 24
     srli t0, t0, 23
-    xor t1, t0, a5
+    xor t1, t1, a5
     andi t1, t1, 127
     slli t1, t1, 5
     li t2, 0x3e900000 + TX8_DL_BASE
     add t1, t1, t2
     lw a7, 8(a3)
-    slli t3, a7, 1
-    srli t3, t3, 16
-    andi t3, t3, -512
-    xori t0, t0, 256
+    lw a6, 0(a3)
+    li t3, 0x7f000000
+    and t3, t3, a7
+    or t0, t0, t3
+    srli t3, a6, 2
+    li t4, 0xfff000
+    and t3, t3, t4
     or t0, t0, t3
     try_slot 0
     try_slot 8
     try_slot 16
     try_slot 24
+
+    /* A byte per low-seven-bit residue. Linux chooses one of 14
+     * alternate sets and maintains four spill-presence bits. Check
+     * only the selected set, regardless of how many slots are full.
+     */
+    andi t1, a5, 127
+    add t3, t1, t5
+    lbu t4, %lo(0x3e900000 + TX8_DL_HINT)(t3)
+    beqz t4, .Lmiss
+    andi t3, t4, 15
+    li t2, 15
+    beq t3, t2, .Lmiss
+    andi t6, t4, 240
+    beqz t6, .Lalternate
+
+    /* Check the small spill cache first on a possible directory
+     * hit. A burst can skip both the alternate set and the external
+     * reads. Only this hart writes the cache while the gate is open.
+     */
+    andi t5, t0, 3
+    srl t6, t6, t5
+    andi t6, t6, 16
+    beqz t6, .Lalternate
+    xor t6, t0, a5
+    andi t6, t6, 15
+    slli t6, t6, 3
+    lui t2, %hi(0x3e900000 + TX8_DL_CACHE)
+    add t6, t6, t2
+    slli t5, a5, 16
+    li t2, 0x8000
+    or t5, t5, t2
+    lw t2, %lo(0x3e900000 + TX8_DL_CACHE)(t6)
+    xor t2, t2, t5
+    sltiu t4, t2, TX8_DL_SLOTS
+    beqz t4, .Lalternate
+    slli t2, t2, 3
+    li t1, 0x3e900000 + TX8_DL_BASE
+    add t1, t1, t2
+    lw t2, %lo(0x3e900000 + TX8_DL_CACHE + 4)(t6)
+    lw t4, 0(t1)
+    bne t2, t4, .Lstale
+    bnez t2, .Lspill_key
+.Lstale:
+    andi t1, a5, 127
+.Lalternate:
+    beqz t3, .Lspill
+    slli t2, t3, 8
+    or t0, t0, t2
+    slli t2, t3, 3
+    add t2, t2, t3
+    xor t1, t1, t2
+    slli t1, t1, 5
+    li t2, 0x3e900000 + TX8_DL_BASE
+    add t1, t1, t2
+    try_slot 0
+    try_slot 8
+    try_slot 16
+    try_slot 24
+.Lspill:
+    beqz t6, .Lmiss
+    /* The cache lookup left t6 pointing to the cache row and t5
+     * holding the full expected tag. Only validated MSG1[14:0]
+     * selects an external cell. The validity bit contributes +4
+     * to address the owner word. Check all other bits before using
+     * a nine-bit slot. A revoked cookie cannot hit a recycled slot.
+     */
+    srli t4, t5, 13
+    li t3, TX8_DL_ALIAS
+    add t4, t4, t3
+    lw t2, 0(t4)
+    beqz t2, .Lmiss
+    fence iorw, iorw
+    lw t4, -4(t4)
+    xor t5, t4, t5
+    sltiu t1, t5, TX8_DL_SLOTS
+    beqz t1, .Lmiss
+    slli t5, t5, 3
+    li t1, 0x3e900000 + TX8_DL_BASE
+    add t1, t1, t5
+    lw t3, 0(t1)
+    bne t3, t2, .Lmiss
+    sw t4, %lo(0x3e900000 + TX8_DL_CACHE)(t6)
+    sw t2, %lo(0x3e900000 + TX8_DL_CACHE + 4)(t6)
+.Lspill_key:
+    li t3, 0xf00
+    or t0, t0, t3
+    lw t3, 4(t1)
+    beq t3, t0, .Lmatch
 .Lmiss:
     jal ra, w1700k_native_band_forward
     bnez a0, .Lfailed
-    li a5, 0x3e900000 + TX8_DL_CONTROL
-    lw a6, 28(a5)
-    lw a7, 20(a5)
+    lui a5, %hi(0x3e900000 + TX8_DL_CONTROL)
+    lw a6, %lo(0x3e900000 + TX8_DL_CONTROL + 28)(a5)
     addi a6, a6, 1
-    addi a7, a7, 1
-    sw a6, 28(a5)
-    sw a7, 20(a5)
-    j .Lret
+    sw a6, %lo(0x3e900000 + TX8_DL_CONTROL + 28)(a5)
+    jal zero, w1700k_cdm4_resume
 .Lfailed:
     li a5, 0x3e900000 + TX8_DL_CONTROL
     lw a6, 36(a5)
     addi a6, a6, 1
     sw a6, 36(a5)
-.Lret:
-    lw ra, 44(sp)
-    addi sp, sp, 48
-    ret
+    jal zero, w1700k_cdm4_resume
 
 .Lmatch:
+    addi sp, sp, -32
     sw t0, 8(sp)
-    sw a1, 40(sp)
-    sw a3, 36(sp)
-    sw a4, 32(sp)
+    mv s8, a1
     sw t1, 28(sp)
     sw t2, 24(sp)
-    lw a6, 0(a3)
     sw a5, 20(sp)
     sw a6, 16(sp)
     sw a7, 12(sp)
     jal ra, w1700k_native_band_forward
-    bnez a0, .Lfailed
+    bnez a0, .Lunwind
     /* A lease can change during the native call. Announce a writer
      * before checking the lease so Linux can safely reuse a slot.
      */
@@ -134,52 +234,45 @@ w1700k_cdm4_forward:
     lw t1, 24(sp)
     bne t0, t1, .Lchanged
 
-    lw a3, 36(sp)
-    lw a4, 32(sp)
     lw a5, 20(sp)
     lw a6, 16(sp)
     lw a7, 12(sp)
-    lw t0, 4(a3)
+    lw t0, 20(s10)
     bne t0, a5, .Lchanged
-    lw t0, 0(a3)
+    lw t0, 16(s10)
     bne t0, a6, .Lchanged
-    lw t0, 8(a3)
+    lw t0, 24(s10)
     bne t0, a7, .Lchanged
-    lbu t0, 0(a4)
-    slli a6, a6, 6
-    srli a6, a6, 20
-    srli t1, a6, 11
+    lbu t0, (32 + 43)(sp)
+    srli t1, a6, 25
+    andi t1, t1, 1
     bne t0, t1, .Lchanged
-    lw a2, 40(sp)
-    sltiu t0, a2, 14
+    sltiu t0, s8, 14
     bnez t0, .Linvalid
-    srli t0, a2, 12
+    srli t0, s8, 12
     bnez t0, .Linvalid
 
-    /* Recheck all route bits, including the saved BSS/tag. */
-    slli t0, a6, 16
-    lw t1, 8(sp)
-    or t0, t0, t1
+    /* Recheck the complete key used before the native call. */
+    lw t0, 8(sp)
     lw t1, 4(a1)
     bne t0, t1, .Linvalid
 
     /* Compute the address from the slot, never from shared input.
      * Low, middle and high segments skip boot records and scratch.
      */
-    sltiu t0, t6, 768
+    addi t0, t6, -768
     slli t6, t6, 1
-    bnez t0, .Llow
-    lui t0, 0x3e906
-    add t6, t6, t0
+    bltz t0, .Llow
+    lui t1, 0x3e906
+    add t6, t6, t1
+    sltiu t0, t0, 1408
+    beqz t0, .Lcount
     addi t6, t6, -256
-    lui t0, 0x3e907
-    bltu t6, t0, .Lcount
-    addi t6, t6, 256
 .Lcount:
     lw t0, 0(t6)
     lw t1, 8(t6)
     addi t0, t0, 1
-    add t1, t1, a2
+    add t1, t1, s8
     sw t0, 0(t6)
     sw t1, 8(t6)
     bnez t0, 1f
@@ -187,7 +280,7 @@ w1700k_cdm4_forward:
     addi t0, t0, 1
     sw t0, 4(t6)
 1:
-    bgeu t1, a2, .Ldone
+    bgeu t1, s8, .Ldone
     lw t0, 12(t6)
     addi t0, t0, 1
     sw t0, 12(t6)
@@ -195,9 +288,11 @@ w1700k_cdm4_forward:
     fence iorw, iorw
     addi t4, t4, 1
     sw t4, -512(t2)
-    lw ra, 44(sp)
-    addi sp, sp, 48
-    ret
+    addi sp, sp, 32
+    jal zero, w1700k_cdm4_resume
+.Lunwind:
+    addi sp, sp, 32
+    j .Lfailed
 .Llow:
     add t6, t6, t3
     addi t6, t6, -2048
@@ -208,7 +303,19 @@ w1700k_cdm4_forward:
     /* a0 is still zero on the changed-metadata path. */
     addi a1, t2, -512
     addi a2, t4, 1
-    lw ra, 44(sp)
-    addi sp, sp, 48
+    lui ra, %hi(w1700k_cdm4_resume)
+    addi ra, ra, %lo(w1700k_cdm4_resume)
+    addi sp, sp, 32
     jal zero, tx8_cdm4_rejected
 .size w1700k_cdm4_forward, .-w1700k_cdm4_forward
+
+/* A zero-initialized section in the existing 2 MiB checked load window.
+ * Keep its entire extent visible to the linker, image verifier and loader.
+ */
+.section .cdm4.index,"aw",@nobits
+.balign 8
+.globl w1700k_cdm4_index
+.type w1700k_cdm4_index,@object
+w1700k_cdm4_index:
+    .zero TX8_DL_BYTES
+.size w1700k_cdm4_index, .-w1700k_cdm4_index

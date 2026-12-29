@@ -14,7 +14,7 @@ import re
 
 DIRECTIONS = ("wired-to-wifi", "wifi-to-wifi")
 ROW = re.compile(
-    r"ppe_slot=([0-9a-fA-F]{5}) path=(wired-to-wifi|wifi-to-wifi) kind=(bridge|routed) "
+    r"ppe_slot=([0-9a-fA-F]{5}) (?:place=([0-9]|1[0-5]) )?path=(wired-to-wifi|wifi-to-wifi) kind=(bridge|routed) "
     r"slot=([0-9]{1,3}) lease=([1-9][0-9]{0,9}) "
     r"packets=([1-9][0-9]{0,19}) bytes=([1-9][0-9]{0,19}) source=npu-cdm4"
 )
@@ -23,6 +23,7 @@ STATE = re.compile(
     r"bridge=([0-9]+) full=([0-9]+) errors=([0-9]+) rejects=([0-9]+) retry=([0-9]+)"
 )
 LIMIT = re.compile(r"ppe cdm4_limit=([0-9]+) limited=([0-9]+)")
+LAYOUT = re.compile(r"ppe cdm4_layout=(3) alternate=([0-9]+) spill=([0-9]+) allow_spill=([01])")
 EVENTS = re.compile(
     r"ppe cdm4_seen=([0-9]+) invalid=([0-9]+) unmatched=([0-9]+) changed=([0-9]+) failed=([0-9]+)"
 )
@@ -36,6 +37,7 @@ class Reading:
     lease: int
     packets: int
     size: int
+    place: int | None
 
 
 def one(pattern, lines):
@@ -54,6 +56,15 @@ def parse(text):
         if limit > capacity or not limit or state[2] > limit:
             raise ValueError("Inconsistent CDM4 enrollment budget")
         state += (limit, limited)
+    layout = None
+    if any(line.startswith("ppe cdm4_layout=") for line in lines):
+        layout = one(LAYOUT, lines)
+        if capacity != 512 or not any(line.startswith("ppe cdm4_limit=") for line in lines):
+            raise ValueError("Missing or incompatible CDM4 placement budget")
+        if layout[2] and not layout[3]:
+            raise ValueError("Indexed counters are disabled")
+        state += layout
+    selectors = {}
     events = one(EVENTS, lines)
     rows = {}
     slots, leases = set(), set()
@@ -63,13 +74,32 @@ def parse(text):
         match = ROW.fullmatch(line)
         if not match:
             raise ValueError("An egress row is unavailable or incomplete. Warm up before sampling")
-        index, path, kind, *numbers = match.groups()
+        index, place, path, kind, *numbers = match.groups()
         h = int(index, 16)
-        row = Reading(path, kind, *map(int, numbers))
-        bucket = (h ^ (h >> 5) ^ (h >> 10)) & 31 if capacity == 128 else (h ^ (h >> 7)) & 127
+        if (place is None) != (layout is None):
+            raise ValueError("CDM4 placement requires matching status and row formats")
+        place = int(place) if place is not None else None
+        row = Reading(path, kind, *map(int, numbers), place)
+        if place is None:
+            home = (h ^ (h >> 5) ^ (h >> 10)) & 31 if capacity == 128 else (h ^ (h >> 7)) & 127
+            valid_place = row.slot // 4 == home
+        else:
+            home = (h ^ (h >> 8)) & 127
+            if place == 0:
+                valid_place = row.slot // 4 == home
+            elif place == 15:
+                # Direct placement can use any vacant counter. Its exact
+                # ID and lease must be stable across both snapshots.
+                valid_place = True
+            else:
+                valid_place = (
+                    row.slot // 4 == ((h ^ (9 * place)) & 127)
+                    and selectors.setdefault(h & 127, place) == place
+                )
         if (
             h >= 32768
-            or row.slot // 4 != bucket
+            or row.slot >= capacity
+            or not valid_place
             or row.lease >= 2**32
             or max(row.packets, row.size) >= 2**64
         ):
@@ -79,6 +109,11 @@ def parse(text):
         rows[h] = row
         slots.add(row.slot)
         leases.add(row.lease)
+    if layout and layout[1:3] != (
+        sum(0 < r.place < 15 for r in rows.values()),
+        sum(r.place == 15 for r in rows.values()),
+    ):
+        raise ValueError("CDM4 placement totals disagree with the table")
     if state[2:5] != (
         len(rows),
         sum(r.direction == "wifi-to-wifi" for r in rows.values()),
@@ -101,7 +136,8 @@ def check(before, after, index, direction, packets, size):
         raise ValueError("Expected counts are outside the CDM4 handoff length range")
     for h, old in rows.items():
         new = other[h]
-        if (old.slot, old.lease, old.kind, old.direction) != (
+        if (old.place, old.slot, old.lease, old.kind, old.direction) != (
+            new.place,
             new.slot,
             new.lease,
             new.kind,

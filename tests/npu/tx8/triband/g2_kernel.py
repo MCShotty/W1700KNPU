@@ -9,6 +9,8 @@ This optional test requires the exact prepared r6 kernel with DWARF.
 import argparse
 from collections import Counter
 from hashlib import sha256
+from functools import lru_cache
+from io import BytesIO
 import json
 from pathlib import Path
 import re
@@ -45,7 +47,7 @@ def link(kernel, work, *, ethernet=False):
     with obj.open("rb") as f:
         elf = ELFFile(f)
         assert elf["e_machine"] == "EM_AARCH64" and elf.has_dwarf_info()
-        assert b"w1700k_ppe=qdma-v6\0" in elf.get_section_by_name(".modinfo").data()
+        assert b"w1700k_ppe=qdma-v7\0" in elf.get_section_by_name(".modinfo").data()
         imports = sorted(
             {
                 s.name
@@ -73,7 +75,11 @@ def link(kernel, work, *, ethernet=False):
     return path, addresses, digest(obj)
 
 
-def layouts(elf):
+@lru_cache(maxsize=2)
+def layouts(payload):
+    # A stress test can boot dozens of isolated guests with the same
+    # object. Cache only the DWARF offsets, keyed by the complete ELF.
+    elf = ELFFile(BytesIO(payload))
     fields = {}
     for unit in elf.get_dwarf_info().iter_CUs():
         for die in unit.iter_DIEs():
@@ -84,7 +90,7 @@ def layouts(elf):
             ):
                 continue
             name = die.attributes["DW_AT_name"].value.decode()
-            if not name.startswith(
+            if name not in ("device", "resource") and not name.startswith(
                 (
                     "airoha_",
                     "tx8_",
@@ -117,9 +123,10 @@ class Machine:
         u.mem_map(0x200000, 0x300000)
         u.mem_map(IMPORTS, 0x20000)
         u.mem_map(PPE, 0x700000, uc.UC_PROT_READ | uc.UC_PROT_WRITE)
-        with path.open("rb") as file:
+        payload = path.read_bytes()
+        self.fields = layouts(payload)
+        with BytesIO(payload) as file:
             elf = ELFFile(file)
-            self.fields = layouts(elf)
             for segment in elf.iter_segments():
                 if segment["p_type"] == "PT_LOAD":
                     u.mem_write(segment["p_vaddr"], segment.data())
@@ -288,9 +295,7 @@ class Machine:
         self.u.mem_write(idx, bytes(256))
         struct.pack_into("<IIII", row, 0, (kind << 25) | (2 << 28), h + 1, 0xCA123456, 0x0700AABB)
         struct.pack_into("<I", row, 0x28, 0x7F0000 | 0x800)
-        struct.pack_into(
-            "<I", row, 0x10 if kind < 2 else 0x2C, (31 << 13) | ((b + 1) << 5) | 0x200
-        )
+        struct.pack_into("<I", row, 0x10 if kind < 2 else 0x2C, (31 << 13) | ((b + 1) << 5) | 0x200)
         self.u.mem_write(idx + self.off("airoha_flow_table_entry", "data"), bytes(row))
         self.put(idx + self.off("airoha_flow_table_entry", "tx8_port"), 1 + b, 1)
         assert self.call("airoha_ppe_foe_flow_commit_entry", PPE, idx) == 0
@@ -392,7 +397,8 @@ class Machine:
         assert old[2] == 65
         stale = ENTRIES + 0xF0000
         self.u.mem_write(
-            stale, bytes(self.u.mem_read(old[1], self.off("airoha_flow_table_entry", "size")))
+            stale,
+            bytes(self.u.mem_read(old[1], self.off("airoha_flow_table_entry", "size"))),
         )
         self.u.mem_write(stale, bytes(16))
         self.remove(old)

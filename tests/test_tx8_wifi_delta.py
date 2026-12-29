@@ -44,21 +44,99 @@ class WifiDeltas(unittest.TestCase):
 
         self.assertTrue(check(expanded(0), expanded(9), 127, DOWN, 9, 6300)["isolated_match"])
         with self.assertRaises(ValueError):
-            check(expanded(0), expanded(9).replace("slot=511", "slot=512"), 127, DOWN, 9, 6300)
+            check(
+                expanded(0),
+                expanded(9).replace("slot=511", "slot=512"),
+                127,
+                DOWN,
+                9,
+                6300,
+            )
         with self.assertRaises(ValueError):
-            check(sample(0), sample(9).replace("capacity=128", "capacity=512"), 1, DOWN, 9, 6300)
+            check(
+                sample(0),
+                sample(9).replace("capacity=128", "capacity=512"),
+                1,
+                DOWN,
+                9,
+                6300,
+            )
+
+    def test_dynamic_placement_and_legacy_separation(self):
+        def snapshot(n):
+            return (
+                sample(n)
+                .replace("capacity=128", "capacity=512")
+                .replace("00001 path=", "00001 place=1 path=")
+                .replace("slot=4 ", "slot=32 ")
+                .replace("00002 path=", "00002 place=15 path=")
+                .replace("slot=8 ", "slot=511 ")
+                + "ppe cdm4_limit=512 limited=0\n"
+                + "ppe cdm4_layout=3 alternate=1 spill=1 allow_spill=1\n"
+            )
+
+        first, last = snapshot(0), snapshot(9)
+        self.assertTrue(check(first, last, 1, DOWN, 9, 6300)["isolated_match"])
+        for old, new in (
+            ("alternate=1", "alternate=2"),
+            ("layout=3", "layout=4"),
+            ("allow_spill=1", "allow_spill=0"),
+            ("place=1 ", "place=2 "),
+            ("place=15 ", ""),
+            ("slot=511 ", "slot=512 "),
+            ("slot=511 ", "slot=32 "),
+            ("place=15 ", "place=16 "),
+            ("slot=32 ", "slot=36 "),
+            ("capacity=512", "capacity=128"),
+            ("ppe cdm4_limit=512 limited=0\n", ""),
+            ("ppe cdm4_layout=3 alternate=1 spill=1 allow_spill=1\n", ""),
+        ):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                check(first.replace(old, new), last.replace(old, new), 1, DOWN, 9, 6300)
+        with self.assertRaises(ValueError):
+            check(first, last.replace("slot=511", "slot=510"), 1, DOWN, 9, 6300)
+
+    def test_dynamic_selectors_are_shared_per_residue(self):
+        def shared(n):
+            return (
+                sample(n)
+                .replace("capacity=128", "capacity=512")
+                .replace("00001 path=", "00001 place=1 path=")
+                .replace("slot=4 ", "slot=32 ")
+                .replace("00002 path=", "00081 place=1 path=")
+                .replace("slot=8 ", "slot=33 ")
+                + "ppe cdm4_limit=512 limited=0\n"
+                + "ppe cdm4_layout=3 alternate=2 spill=0 allow_spill=1\n"
+            )
+
+        self.assertTrue(check(shared(0), shared(9), 1, DOWN, 9, 6300)["isolated_match"])
+
+        def conflict(n):
+            return shared(n).replace("00081 place=1", "00081 place=2").replace("slot=33", "slot=76")
+
+        with self.assertRaises(ValueError):
+            check(conflict(0), conflict(9), 1, DOWN, 9, 6300)
 
     def test_budget_must_be_stable(self):
         before = (
             sample(0).replace("capacity=128", "capacity=512") + "ppe cdm4_limit=128 limited=3\n"
         )
-        after = (
-            sample(9).replace("capacity=128", "capacity=512") + "ppe cdm4_limit=128 limited=3\n"
-        )
+        after = sample(9).replace("capacity=128", "capacity=512") + "ppe cdm4_limit=128 limited=3\n"
         self.assertTrue(check(before, after, 1, DOWN, 9, 6300)["isolated_match"])
-        for changed in ("limit=512 limited=3", "limit=128 limited=4", "limit=1 limited=3"):
+        for changed in (
+            "limit=512 limited=3",
+            "limit=128 limited=4",
+            "limit=1 limited=3",
+        ):
             with self.assertRaises(ValueError):
-                check(before, after.replace("limit=128 limited=3", changed), 1, DOWN, 9, 6300)
+                check(
+                    before,
+                    after.replace("limit=128 limited=3", changed),
+                    1,
+                    DOWN,
+                    9,
+                    6300,
+                )
 
     def test_refuses_changed_or_unreliable_measurements(self):
         for old, new in (

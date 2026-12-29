@@ -7,6 +7,8 @@ No board is used. Build the r6 kernel objects with DWARF before running.
 """
 
 import argparse
+import ctypes
+import random
 import json
 from pathlib import Path
 import struct
@@ -20,7 +22,8 @@ import air_kernel
 import g2_kernel as g
 from g2_kernel import PPE, ETH, TASK, SKB, TABLE, ENTRIES, REPORT, X, arm
 
-DL = 0x1680000
+DL = 0x1700000
+ARM_INDEX, NPU_DEV, NODE = 0x1800000, 0x16BD000, 0x16BE000
 RX, TABLE_L2, TABLE_L4, TC, ALLOC, FLOW, OUTPUT = [
     0x16A0000 + i * 0x1000 for i in (0, 1, 2, 3, 32, 5, 6)
 ]
@@ -32,11 +35,25 @@ SRC = bytes.fromhex("021001020304")
 
 
 class Pair(g.Machine):
-    def __init__(self, elf, addresses, pair, radio, *, mode=1, qdma=False, stale=None, limit=512):
+    def __init__(
+        self,
+        elf,
+        addresses,
+        pair,
+        radio,
+        *,
+        mode=1,
+        qdma=False,
+        stale=None,
+        limit=512,
+        region=None,
+        allow_spill=True,
+    ):
         self.radio = radio
         self.rv = cdm4.Worker(pair)
         if stale is not None:
             self.rv.put(cdm4.RAM + stale, 0xDEADBEEF)
+        self.region = region
         self.mode = mode
         self.mutex = False
         self.read_fail = None
@@ -51,10 +68,31 @@ class Pair(g.Machine):
         self.put(self.symbols["tx8_cdm4_accounting"], mode, 4)
         assert self.get(self.symbols["tx8_cdm4_limit"], 4) == 512
         self.put(self.symbols["tx8_cdm4_limit"], limit, 4)
+        self.allow_spill = allow_spill
+        assert self.get(self.symbols["tx8_cdm4_spill"], 1) == 1
+        self.put(self.symbols["tx8_cdm4_spill"], int(allow_spill), 1)
         if not qdma:
             self.put(PPE + self.off("airoha_ppe", "tx8"), 0)
             self.put(self.symbols["tx8_ppe_counters"], 0, 1)
-        assert DL + self.off("tx8_downlink", "size") < RX - 64
+        assert TABLE + 32768 * 80 <= RX - 64
+        assert self.off("tx8_downlink", "size") <= 0x40000
+        self.u.mem_map(DL, 0x40000, g.uc.UC_PROT_READ | g.uc.UC_PROT_WRITE)
+        if hasattr(self.rv, "index"):
+            self.u.mem_map_ptr(
+                ARM_INDEX,
+                len(self.rv.index),
+                g.uc.UC_PROT_READ | g.uc.UC_PROT_WRITE,
+                ctypes.addressof(self.rv.index),
+            )
+            self.u.hook_add(
+                g.uc.UC_HOOK_MEM_READ | g.uc.UC_HOOK_MEM_WRITE,
+                self.directory,
+                begin=ARM_INDEX,
+                end=ARM_INDEX + len(self.rv.index) - 1,
+            )
+        self.put(ETH + self.off("airoha_eth", "dev"), DEV)
+        self.put(TASK + self.off("airoha_npu", "dev"), NPU_DEV)
+        self.put(NPU_DEV + self.off("device", "of_node"), NODE)
         assert self.off("airoha_flow_table_entry", "size") <= 256
         self.put(PPE + self.off("airoha_ppe", "downlink"), DL if mode in (1, 2) else 0)
         self.put(TASK + self.off("airoha_npu", "regmap"), MAP)
@@ -62,7 +100,10 @@ class Pair(g.Machine):
         self.put(SKB + self.off("sk_buff", "head"), RX)
         self.put(SKB + self.off("sk_buff", "data"), RX)
         self.u.mem_write(RX, DST + SRC + b"\x08\x00")
+        self.rv.cpu.mem_write(cdm4.CACHE, bytes([0xA5]) * 128)
         self.call("tx8_dl_start", PPE, TASK)
+        if self.rv.read(cdm4.CTL + 16) == cdm4.GATE:
+            assert not any(self.rv.cpu.mem_read(cdm4.CACHE, 128))
 
         # A single completed wired descriptor on the LAN QDMA. Match the
         # prepared ARM64 kernel's virtual page metadata for this buffer.
@@ -75,7 +116,12 @@ class Pair(g.Machine):
         qdma = ETH + self.off("airoha_eth", "qdma")
         self.put(qdma + self.off("airoha_qdma", "eth"), ETH)
         self.lan = qdma + self.off("airoha_qdma", "q_rx")
-        for name, addr in (("qdma", qdma), ("desc", DESC), ("entry", ENTRY), ("page_pool", POOL)):
+        for name, addr in (
+            ("qdma", qdma),
+            ("desc", DESC),
+            ("entry", ENTRY),
+            ("page_pool", POOL),
+        ):
             self.put(self.lan + self.off("airoha_queue", name), addr)
         for name, val in (("ndesc", 2), ("buf_size", 2048)):
             self.put(self.lan + self.off("airoha_queue", name), val, 4)
@@ -135,6 +181,10 @@ class Pair(g.Machine):
         assert self.call(func, SEQ, 0) == 0
         return "".join(self.text)
 
+    def directory(self, cpu, kind, addr, size, value, data):
+        assert self.held and size == 4 and not addr % 4
+        self.ops["directory_read" if kind == g.uc.UC_MEM_READ else "directory_write"] += 1
+
     def service(self, cpu, pc, size, data):
         name = self.services[pc]
         a, b, c, d = [cpu.reg_read(reg) for reg in X[:4]]
@@ -162,15 +212,40 @@ class Pair(g.Machine):
             self.gro += 1
         elif name == "page_pool_alloc_frag":
             assert a == POOL
+        elif name == "of_reserved_mem_region_to_resource":
+            assert self.allow_spill and not self.held and a == NODE and b == 0
+            if self.region == "missing":
+                val = -2
+            else:
+                base = 0x85000000 if self.region == "base" else cdm4.img.CODE
+                length = 0x100000 if self.region == "short" else 0xA00000
+                self.put(c + self.off("resource", "start"), base)
+                self.put(c + self.off("resource", "end"), base + length - 1)
+        elif name == "devm_ioremap":
+            assert not self.held and a == DEV
+            assert b == cdm4.img.CDM4_INDEX and c == cdm4.img.CDM4_INDEX_BYTES
+            val = 0 if self.region == "map" else ARM_INDEX
+        elif name == "__sw_hweight8":
+            assert self.held
+            val = (a & 255).bit_count()
+        elif name == "_find_first_zero_bit":
+            assert self.held and b == 512
+            bits = int.from_bytes(cpu.mem_read(a, 64), "little")
+            val = next((i for i in range(b) if not bits & (1 << i)), b)
         elif name in ("regmap_read", "regmap_write"):
-            assert self.held and a == MAP and 0x4780 <= b < 0x8000 and not b % 4, (name, a, b)
+            assert self.held and a == MAP and 0x4754 <= b < 0x8000 and not b % 4, (
+                name,
+                a,
+                b,
+            )
             self.ops[name] += 1
             if name == "regmap_write":
                 assert (
-                    b == 0x4790
+                    b in (0x4754, 0x4768)
+                    or 0x4780 <= b < 0x4800
                     or 0x5000 <= b < 0x6000
                     or 0x4800 <= b < 0x4E00
-                    or 0x6500 <= b < 0x7000
+                    or 0x6480 <= b < 0x7000
                     or 0x7100 <= b < 0x8000
                 ), hex(b)
                 if b == self.write_fail:
@@ -255,7 +330,9 @@ class Pair(g.Machine):
         cookie = 0x123000 + idx
         self.put(idx + self.entry_off("cookie"), cookie)
         self.lookup(
-            ETH + self.off("airoha_eth", "flow_table"), TABLE_L4, idx + self.entry_off("node")
+            ETH + self.off("airoha_eth", "flow_table"),
+            TABLE_L4,
+            idx + self.entry_off("node"),
         )
         self.u.mem_write(TC, bytes(128))
         self.put(TC + self.off("flow_cls_offload", "command"), 2, 4)
@@ -269,7 +346,16 @@ class Pair(g.Machine):
         self.u.mem_write(FLOW, bytes(256))
         self.u.mem_write(FLOW, DST + SRC)
         assert (
-            self.call("airoha_ppe_foe_entry_prepare", ETH, OUTPUT, RX + 0x100, kind, FLOW, 17, 0)
+            self.call(
+                "airoha_ppe_foe_entry_prepare",
+                ETH,
+                OUTPUT,
+                RX + 0x100,
+                kind,
+                FLOW,
+                17,
+                0,
+            )
             == 0
         )
         return bytearray(self.u.mem_read(OUTPUT, 80))
@@ -357,9 +443,7 @@ def matrix(guest):
                             h = region * 8192 + 64 + kind
                             item = d.bind_wifi(h, 0, band, wifi, kind, bridge=bridge)
                             valid, slot, pkts, size, path, child, lease = d.sample(h)
-                            assert (
-                                not valid and not pkts and not size and child == bridge and lease
-                            )
+                            assert not valid and not pkts and not size and child == bridge and lease
                             assert path == ("wifi-to-wifi" if wifi else "wired-to-wifi")
                             assert d.info("active") == 1 and d.info("bridges") == int(bridge)
                             assert d.info("wifi") == int(wifi)
@@ -419,6 +503,103 @@ def pressure(guest):
     return dict(simultaneous=512, overflow_kept_forwarding=True, operations=dict(d.ops))
 
 
+def collision_load(guest):
+    """Assign every physical counter with real Linux code, then cross-check
+    the independent 64-bit totals, lease IDs and one-shot TC consumption.
+    """
+    results = {}
+    for name, hashes in cdm4.workloads().items():
+        d = guest(mode=2)
+        d.rv.complete = True
+        assert len(hashes) == len(set(hashes)) == 512
+        items = []
+        by_slot = {}
+        for i, h in enumerate(hashes):
+            band = i % 3
+            item = d.bind_wifi(h, i, band, i % 2, 5 if i % 4 < 2 else 0)
+            items.append(item)
+            ok, slot, pkts, size, path, child, lease = d.sample(h)
+            assert not ok and lease and not pkts and not size and slot not in by_slot
+            assert path == ("wifi-to-wifi" if i % 2 else "wired-to-wifi") and not child
+            place = d.get(d.slot(slot, "place"), 1)
+            if place != 15:
+                first = cdm4.alternate(h, place) if place else cdm4.bucket(h)
+                assert slot // 4 == first // 4
+            by_slot[slot] = (h, i, lease, place)
+        assert d.info("active") == len(by_slot) == 512
+        assert d.info("wifi") == 256 and not d.info("full") and not d.info("faults")
+        spills = d.info("spill")
+        assert spills == sum(row[-1] == 15 for row in by_slot.values())
+        if name == "v2_collision":
+            assert not spills and not d.info("alternate")
+        if name == "v3_collision":
+            assert d.info("alternate") == 504 and not spills
+        if name == "concentrated":
+            assert spills >= 384
+        # Identical route fields across many different hashes, plus
+        # distinct byte totals. Exercise all rows again in reverse order.
+        costs = Counter()
+        for rows in (by_slot.values(), reversed(by_slot.values())):
+            for h, i, lease, place in rows:
+                d.send(h, i % 3, 64 + i)
+                costs[d.rv.insns] += 1
+        assert 2 * spills <= d.rv.index_reads <= 4 * spills
+        assert d.rv.read(cdm4.CTL + 20) == 1024 and not any(d.rv.cpu.mem_read(cdm4.CTL + 24, 16))
+        for slot, (h, i, lease, place) in by_slot.items():
+            record = d.sample(h)
+            assert record[:4] == (1, slot, 2, 2 * (64 + i)) and record[-1] == lease
+            assert d.tc(items[i][1]) == record[2:4]
+            assert d.tc(items[i][1]) == (0, 0)
+        results[name] = dict(
+            measured=len(items),
+            alternate=d.info("alternate"),
+            spill=spills,
+            directory_reads=d.rv.index_reads,
+            calls=sum(costs.values()),
+            instructions_per_handoff=sum(k * n for k, n in costs.items()) / 1024,
+            max_instructions=max(costs),
+        )
+        # First packet may need the directory. Keep measuring the same
+        # flow to distinguish compulsory reads from sustained traffic.
+        before = d.rv.index_reads
+        burst_cost = 0
+        for h, i, _, place in by_slot.values():
+            if place != 15:
+                continue
+            d.send(h, i % 3, 512)
+            warm = d.rv.index_reads
+            d.send(h, i % 3, 512, 32)
+            assert d.rv.index_reads == warm
+            burst_cost += d.rv.insns
+            assert d.tc(items[i][1]) == (33, 33 * 512)
+        if spills:
+            results[name]["burst"] = dict(
+                frames=33 * spills,
+                warm_frames=32 * spills,
+                directory_reads=d.rv.index_reads - before,
+                warm_directory_reads=0,
+                warm_instructions_per_handoff=burst_cost / (32 * spills),
+            )
+        if name == "concentrated":
+            saturated_rebind(d, items)
+            results[name]["saturated_rebind"] = True
+        # Tear down out of insertion order and ensure each shared hint
+        # remains active until its last user has left.
+        random.Random(7581).shuffle(items)
+        for item in items:
+            h, idx, _ = item
+            i = (idx - ENTRIES) // 256
+            d.send(h, i % 3, 301)
+            assert d.tc(idx) == (1, 301)
+            d.remove(item)
+        assert not any(d.info(k) for k in ("active", "alternate", "spill", "faults", "rejected"))
+        assert d.rv.returned == d.rv.calls
+        results[name]["modeled_completions"] = d.rv.returned
+        assert not any(d.rv.index.raw) and not any(d.rv.cpu.mem_read(cdm4.HINT, 128))
+        assert not any(d.u.mem_read(DL + d.off("tx8_downlink", "reverse"), 65536))
+    return results
+
+
 def budget(guest):
     for invalid in (0, 513):
         d = guest(limit=invalid)
@@ -438,7 +619,26 @@ def budget(guest):
     assert "cdm4_limit=128 limited=1" in d.read_file("airoha_tx8_counters_show")
     for item in [replacement, *bound[1:]]:
         d.remove(item)
-    return dict(admitted=128, excess_forwarded=True, returned_capacity=True, invalid_refused=2)
+    d = blocked_home(guest, True, allow_spill=False)
+    item = d.bind_wifi(0, 0, 1, True)
+    assert d.info("limited") == 1 and d.info("alternate") == 1
+    assert d.entry(0)[3] & 0x30 == 0x20 and not d.info("spill")
+    d.send(0, 1, 900)
+    assert not d.sample(0)[0] and d.tc(item[1]) == (0, 0)
+    d.send(256, 0, 1200)
+    assert d.sample(256)[2:4] == (1, 1200)
+    assert d.rv.index_reads == 0 and not d.ops["directory_write"]
+    status = d.read_file("airoha_tx8_counters_show")
+    assert "alternate=1 spill=0 allow_spill=0" in status
+    assert "cdm4_seen=2 invalid=0 unmatched=1" in status
+    return dict(
+        admitted=128,
+        excess_forwarded=True,
+        returned_capacity=True,
+        invalid_refused=2,
+        local_only_forwarded=True,
+        local_only_directory_reads=d.rv.index_reads,
+    )
 
 
 def races(guest):
@@ -446,7 +646,7 @@ def races(guest):
     A replacement may be observable only after a successful enrollment.
     """
     d = guest(mode=2)
-    old_hash, new_hash = 127, 127 ^ 129
+    old_hash, new_hash = 127, 127 ^ 257
     assert cdm4.bucket(old_hash) == cdm4.bucket(new_hash)
     seq = cdm4.SEQ + cdm4.bucket(old_hash)
     old = d.bind_wifi(old_hash, 0, 2, False)
@@ -473,7 +673,10 @@ def races(guest):
             cur.append(new)
 
         handle = d.rv.cpu.hook_add(
-            g.uc.UC_HOOK_CODE, swap, begin=cdm4.img.CDM4_ENTRY, end=cdm4.img.CDM4_ENTRY + 4095
+            g.uc.UC_HOOK_CODE,
+            swap,
+            begin=cdm4.img.CDM4_ENTRY,
+            end=cdm4.img.CDM4_ENTRY + 4095,
         )
         d.send(old_hash, 2, 700)
         d.rv.cpu.hook_del(handle)
@@ -484,10 +687,10 @@ def races(guest):
             assert d.tc(cur[0][1]) == (1, 311)
         d.remove(cur[0])
     assert events["alternate"] and events["same_way"] and not d.info("faults")
-    # If every other way belongs to a live flow, leave the in-flight
-    # counter intact. A later bind can reuse it once the writer finishes.
+    # Even a full home set with one pending writer can use a remote
+    # counter immediately. The old way stays untouched until retirement.
     old = d.bind_wifi(old_hash, 0, 2, False)
-    occupied = [d.bind_wifi(old_hash ^ (129 * k), k, 2, True) for k in (2, 3, 4)]
+    occupied = [d.bind_wifi(old_hash ^ (257 * k), k, 2, True) for k in (2, 3, 4)]
     cut = []
 
     def full(cpu, pc, size, data):
@@ -495,22 +698,169 @@ def races(guest):
             return
         d.remove(old)
         blocked = d.bind_wifi(new_hash, 1, 2, True)
-        assert d.info("active") == 3 and d.entry(new_hash)[3] & 0x30 == 0x20
+        assert d.info("active") == 4 and d.entry(new_hash)[3] & 0x30 == 0x20
+        assert d.sample(new_hash)[1] // 4 != cdm4.bucket(new_hash) // 4
         cut.append(blocked)
 
     handle = d.rv.cpu.hook_add(
-        g.uc.UC_HOOK_CODE, full, begin=cdm4.img.CDM4_ENTRY, end=cdm4.img.CDM4_ENTRY + 4095
+        g.uc.UC_HOOK_CODE,
+        full,
+        begin=cdm4.img.CDM4_ENTRY,
+        end=cdm4.img.CDM4_ENTRY + 4095,
     )
     d.send(old_hash, 2, 700)
     d.rv.cpu.hook_del(handle)
     assert len(cut) == 1 and not d.sample(new_hash)[0]
+    d.send(new_hash, 2, 912)
+    assert d.tc(cut[0][1]) == (1, 912)
     d.remove(cut[0])
     new = d.bind_wifi(new_hash, 1, 2, True)
     d.send(new_hash, 2, 700)
     assert d.tc(new[1]) == (1, 700)
     for item in [new, *occupied]:
         d.remove(item)
-    return dict(events, cut_points=steps, full_busy_set_excluded=True)
+    return dict(events, cut_points=steps, full_busy_set_recovered=True)
+
+
+def saturated_rebind(d, items):
+    """The only free slot is still being written on the other core."""
+    h, idx, _ = old = items[0]
+    slot = d.sample(h)[1]
+    seq = cdm4.SEQ + (slot // 4) * 4
+    replacement = next(h for h in range(32768) if h not in d.sources)
+    cut = []
+
+    def swap(cpu, pc, size, data):
+        if cut or not d.rv.read(seq) & 1:
+            return
+        d.remove(old)
+        cut.append(d.bind_wifi(replacement, 512, 0, True))
+        assert d.info("active") == 511 and d.info("unstable") == 1
+        assert not d.info("full") and d.entry(replacement)[3] & 0x30 == 0x20
+        assert not d.sample(replacement)[0]
+
+    handle = d.rv.cpu.hook_add(
+        g.uc.UC_HOOK_CODE, swap, begin=cdm4.img.CDM4_ENTRY, end=cdm4.img.CDM4_ENTRY + 4095
+    )
+    d.send(h, 0, 616)
+    d.rv.cpu.hook_del(handle)
+    assert cut and not d.rv.read(seq) & 1
+    d.send(replacement, 0, 911)
+    assert d.tc(cut[0][1]) == (0, 0)
+    d.remove(cut[0])
+    items[0] = d.bind_wifi(h, 0, 0, False, 5)
+    assert d.info("active") == 512 and d.sample(h)[1] == slot
+    assert not d.sample(h)[0] and d.tc(idx) == (0, 0)
+
+
+def blocked_home(guest, spill, *, mode=2, allow_spill=True):
+    """Two hashes with the same residue use a secondary set or the index."""
+    d = guest(mode=mode, allow_spill=allow_spill)
+    d.blockers = []
+    for group in (0, 1):
+        for q in (2, 3, 4, 5):
+            h = (q << 8) | (q ^ group)
+            d.blockers.append(d.bind_wifi(h, 10 + group * 4 + q, 1, False))
+    if spill:
+        # Pin residue zero's selector, then occupy its remaining three ways.
+        d.blockers.append(d.bind_wifi(256, 30, 0, True))
+        assert d.info("alternate") == 1 and d.rv.read(cdm4.HINT, 1) == 1
+        for q in (1, 2, 3):
+            d.blockers.append(d.bind_wifi((q << 8) | (q ^ 9), 30 + q, 2, False))
+    return d
+
+
+def displaced_races(guest):
+    """Release one counter and reuse its slot or residue at every PC."""
+    out = {}
+    for route in ("alternate", "cold", "cached", "stale"):
+        spill = route != "alternate"
+        d = blocked_home(guest, spill)
+        initial = d.info("active")
+        old = d.bind_wifi(0, 0, 1, False)
+        slot = d.sample(0)[1]
+        assert d.get(d.slot(slot, "place"), 1) == (15 if spill else 1)
+        seq = cdm4.SEQ + (slot // 4) * 4
+
+        def prepare():
+            if route == "cold":
+                d.rv.cpu.mem_write(cdm4.CACHE, bytes(128))
+            if route in ("cached", "stale"):
+                d.send(0, 1, 456)
+                if route == "stale":
+                    d.rv.put(cdm4.CACHE + 4, 0)
+
+        prepare()
+        d.send(0, 1, 890)
+        assert d.sample(0)[2] == (2 if route in ("cached", "stale") else 1)
+        steps = d.rv.insns
+        d.remove(old)
+        busy = 0
+        for step in range(1, steps + 1):
+            old = d.bind_wifi(0, 0, 1, False)
+            assert d.sample(0)[1] == slot
+            prepare()
+            cut = []
+
+            def swap(cpu, pc, size, data):
+                if cut or d.rv.insns != step:
+                    return
+                pending = d.rv.read(seq) & 1
+                d.remove(old)
+                new = d.bind_wifi(128, 1, 1, True)
+                cut.append((pending, new))
+                assert d.info("active") == initial + 1
+                assert (d.sample(128)[1] != slot) == bool(pending)
+
+            handle = d.rv.cpu.hook_add(
+                g.uc.UC_HOOK_CODE, swap, begin=cdm4.img.CDM4_ENTRY, end=cdm4.img.CDM4_ENTRY + 4095
+            )
+            d.send(0, 1, 891)
+            d.rv.cpu.hook_del(handle)
+            assert len(cut) == 1 and not d.rv.read(seq) & 1
+            pending, new = cut[0]
+            busy += pending
+            assert not d.sample(128)[0] and d.tc(new[1]) == (0, 0)
+            d.send(128, 1, 1200)
+            assert d.tc(new[1]) == (1, 1200)
+            d.remove(new)
+        assert 0 < busy < steps and not d.info("faults")
+        out[route] = dict(cuts=steps, busy=busy)
+    return out
+
+
+def spill_controls(guest):
+    for spill in (False, True):
+        d = blocked_home(guest, spill)
+        item = d.bind_wifi(0, 0, 2, True, bridge=True)
+        d.send(0, 2, 1140)
+        assert d.sample(0)[5] and d.tc(item[1]) == (1, 1140)
+        slot = d.sample(0)[1]
+        assert d.get(d.slot(slot, "place"), 1) == (15 if spill else 1)
+        d.send(0, 2, 900)
+        if spill:
+            d.put(ARM_INDEX + 4, 0, 4)
+        else:
+            d.rv.put(cdm4.HINT, 0, 1)
+        assert not d.sample(0)[0] and d.info("faults") == 1
+        assert d.tc(item[1]) == (0, 0)
+        d.call("airoha_ppe_foe_flow_remove_entry", PPE, item[1])
+        if spill:
+            assert not d.rv.read(cdm4.CTL + 16) and d.info("faults") == 2
+
+    for corrupt in ("owner", "tag", "hint"):
+        d = blocked_home(guest, True)
+        if corrupt == "hint":
+            d.write_fail = 0x4780
+        else:
+            d.put(ARM_INDEX + (4 if corrupt == "owner" else 0), 17, 4)
+        item = d.bind_wifi(0, 0, 1, False)
+        assert d.info("faults") == 1 and not d.rv.read(cdm4.CTL + 16)
+        assert d.entry(0)[3] & 0x30 == 0x20
+        d.send(0, 1, 1000)
+        assert not d.sample(0)[0] and d.tc(item[1]) == (0, 0)
+        d.remove(item)
+    return dict(bridge_paths=2, refused_publications=3, torn_samples_refused=True)
 
 
 def controls(guest):
@@ -618,7 +968,11 @@ def bridge_aggregate(guest):
 
 
 def admission(guest):
-    for stale in (0x4784, 0x4790, 0x5000, 0x4FFC, 0x5FF8):
+    dirty = (0x4754, 0x475C, 0x4768, 0x4780, 0x47FC, 0x5000, 0x4FFC, 0x5FF8, 0x6414, 0x6418)
+    for region in ("missing", "base", "short", "map"):
+        d = guest(region=region)
+        assert not d.ops["regmap_write"] and not d.rv.read(cdm4.CTL + 16)
+    for stale in dirty:
         d = guest(stale=stale)
         assert not d.ops["regmap_write"]
         assert not d.get(DL + d.off("tx8_downlink", "map"))
@@ -634,16 +988,24 @@ def admission(guest):
     item = d.bind_wifi(313, 0, 1, True)
     assert not d.info("active") and not d.rv.read(cdm4.CTL + 16)
     d.remove(item)
-    return dict(stale_boot=5, invalid_or_disabled=2, serial_exhaustion=True)
+    return dict(
+        stale_boot=len(dirty),
+        invalid_regions=4,
+        invalid_or_disabled=2,
+        serial_exhaustion=True,
+    )
 
 
 def debugfs(guest):
     """Use real bind and accounting print sites with a two-row table fixture."""
     from tx8_wifi_delta import check
 
-    d = guest()
+    d = blocked_home(guest, True, mode=1)
     d.bind_wifi(0, 0, 0, False)
     d.bind_wifi(1, 1, 2, True, 5, bridge=True)
+    for item in d.blockers:
+        d.remove(item)
+    assert d.info("spill") == d.info("alternate") == 1
     d.send(0, 0, 900)
     d.send(1, 2, 1000)
 
@@ -666,6 +1028,9 @@ def debugfs(guest):
             return output
 
         before = snapshot()
+        assert "cdm4_layout=3 alternate=1 spill=1 allow_spill=1" in before
+        assert "ppe_slot=00000 place=15 path=wired-to-wifi" in before
+        assert "ppe_slot=00001 place=1 path=wifi-to-wifi" in before
         d.send(0, 0, 1200, 32)
         middle = snapshot()
         d.send(1, 2, 900, 48)
@@ -689,14 +1054,17 @@ def test(elf, addresses, pair, baseline, radio):
     if baseline:
         old = Pair(elf, addresses, baseline, radio, mode=1)
         assert not old.rv.read(cdm4.CTL + 16) and not old.ops["regmap_write"]
-        if old.rv.v1:
-            reference = cdm4.sweep(old.rv, previous=True)
+        if old.rv.v1 or old.rv.v2:
+            reference = cdm4.sweep(old.rv, previous=old.rv.v1)
     return dict(
         bindings=matrix(guest),
         capacity=pressure(guest),
+        placement=collision_load(guest),
         budget=budget(guest),
         negative=controls(guest),
         interleaving=races(guest),
+        displaced_races=displaced_races(guest),
+        spill_integrity=spill_controls(guest),
         aggregation=bridge_aggregate(guest),
         admission=admission(guest),
         debugfs=debugfs(guest),
