@@ -35,6 +35,7 @@ class MultiLink(c.Pair):
         super().__init__(elf, imports, pair, radio, **kwargs)
         self.lookups = 0
         self.rule_allocations = []
+        self.bad_band = None
         self.present = True
         for name, value, width in (
             ("ifindex", IFINDEX, 4),
@@ -75,6 +76,12 @@ class MultiLink(c.Pair):
             path = self.radio.mld_path(ctx)
             ret = 0 if path else -1
             if path:
+                # mtk_wdma.mld_band occupies the padding before the
+                # association cookie. Groups alone cannot distinguish
+                # the two high bands.
+                assert 1 <= path[22] <= 3 and path[16] == int(path[22] > 1)
+                if self.held and self.bad_band is not None:
+                    path = path[:22] + bytes([self.bad_band]) + path[23:]
                 self.put(b, 1, 4)
                 self.u.mem_write(b + self.off("net_device_path_stack", "path"), path)
         cpu.reg_write(g.X[0], ret & ((1 << 64) - 1))
@@ -315,6 +322,12 @@ def test(guest, radio):
                         result["wifi_in" if wifi else "wired_in"] += 1
                         result["band_" + str(band)] += 1
     assert d.counter("mld_binds") == 2 + 6 * 4 * 4 * len(CLASSES)
+    for band in range(3):
+        committed = d.get(g.PPE + d.off("airoha_ppe", "mld_band") + 8 * band)
+        assert committed == result[f"band_{band}"] + int(band != 0)
+    assert "mlo_binds=674 mlo_rejected=0 band0=224 band1=225 band2=225" in d.read_file(
+        "airoha_tx8_counters_show"
+    )
 
     # These faults arrive *after* an admissible template, at the last
     # opportunity before hardware ownership. No stale cookie may bind.
@@ -346,17 +359,22 @@ def test(guest, radio):
         "netdev_gone",
         "peer_transition",
         "key_error",
+        "no_band",
+        "wrong_group",
+        "invalid_band",
     ):
         for bridge in (False, True):
             radio.reset_radio()
             idx = d.install(177, 0, 0, bridge, 0)
             d.present = fault != "netdev_gone"
+            d.bad_band = {"no_band": 0, "wrong_group": 1, "invalid_band": 4}.get(fault)
             radio.reset_radio(fault)
             d.admit(idx, 177, bridge, 0, bridge, reject=True)
             assert not d.info("active") and not d.counter("mld_binds"), fault
             d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, idx)
             result["stale_or_ineligible"] += 1
             d.present = True
+            d.bad_band = None
     assert d.counter("mld_stale") == result["stale_or_ineligible"]
 
     for control, priority, expected, chosen in (

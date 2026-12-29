@@ -101,7 +101,7 @@ struct net_device_path_ctx { void *dev; u8 daddr[6]; u8 airoha_up; bool airoha_b
 /* This fixture deliberately uses unhinted paths. mlo.c and ppe_mlo.py
  * exercise the new bind policy and hardware callbacks, respectively. */
 #define mt7996_tx8_mld_path(...) (__builtin_trap(), -ENODEV)
-struct net_device_path { int type; void *dev; struct { u32 wdma_idx,wcid,queue,bss,amsdu; u64 mld_cookie; } mtk_wdma; };
+struct net_device_path { int type; void *dev; struct { u32 wdma_idx,wcid,queue,bss,amsdu; u8 mld_band; u64 mld_cookie; } mtk_wdma; };
 struct mtk_wed_device { bool active; };
 #define MT_MCUQ_FWDL 0
 #define spin_lock_bh(l) assert(++*(l)==1)

@@ -46,6 +46,24 @@ class SnapshotTests(unittest.TestCase):
                 ],
             )
 
+    def test_mlo_choices_commits_and_channel_survey_are_distinct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            radio = Path(tmp) / "ieee80211/phy0/mt76"
+            radio.mkdir(parents=True)
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            picks = "tx8_ppe_mlo: enabled=1 preferred=80 alternate=25"
+            survey = "tx8_survey2: busy_pct=100 age_ticks=14"
+            commits = "mlo_binds=101 mlo_rejected=8 band0=31 band1=35 band2=35"
+            (radio / "npu_state").write_text(
+                f"{picks}\n{picks} address=private\n{survey}\n"
+                "tx8_survey2: busy_pct=101 age_ticks=40\n"
+                "tx8_survey3: busy_pct=99 age_ticks=21\n"
+            )
+            (ppe / "accounting").write_text(f"{commits}\n{commits} ip=private\n")
+            lines = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True).splitlines()
+            self.assertEqual(lines, [picks, survey, "ppe " + commits])
+
     def test_wifi_probes_stay_separate_from_confirmed_egress_totals(self):
         with tempfile.TemporaryDirectory() as tmp:
             ppe = Path(tmp) / "ppe"

@@ -55,7 +55,60 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  module_param(tx8_shared_ppe, bool, 0444);
 --- a/mt7996/mcu.c
 +++ b/mt7996/mcu.c
-@@ -5487,6 +5487,10 @@
+@@ -964,6 +964,27 @@
+ 	return min_t(u64, div_u64(val * 1024, 1000), U32_MAX);
+ }
+ 
++/* An offloaded link can have no host TX completion to put it on
++ * sta_poll_list. A real transmit airtime delta makes it eligible for
++ * the existing watchdog's batched RSSI request. Do not poll idle peers,
++ * enqueue a third station ID or run an MCU request in the RX callback.
++ */
++static bool mt7996_tx8_poll_signal(struct mt7996_sta_link *sl)
++{
++	struct mt7996_sta *msta = sl->sta;
++	u64 sample;
++
++	if (!tx8_latency_tids || !sl->wcid.link_valid || !READ_ONCE(sl->connected) ||
++	    !msta || READ_ONCE(msta->tx8_peer_changing) ||
++	    READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE ||
++	    !mt7996_tx8_named(msta, sl->wcid.idx) ||
++	    test_bit(MT_WCID_FLAG_PS, &sl->wcid.flags))
++		return false;
++
++	sample = READ_ONCE(sl->tx8_signal);
++	return !(u8)sample || (u32)jiffies - (u32)(sample >> 8) >= HZ;
++}
++
+ /* converted per AC like the station sum, so that the links of a station do
+  * not add up to more than it registered, unless a value reaches U32_MAX
+  */
+@@ -975,6 +996,7 @@
+ 	struct mt76_wcid *wcid = mt76_wcid_ptr(dev, wlan_idx);
+ 	struct mt7996_tx8_counters *c = mt7996_tx8_counter_owner(dev, wcid);
+ 	struct mt7996_sta_link *msta_link;
++	bool transmitted = false;
+ 	u8 ac;
+ 
+ 	if (!wcid_to_sta(wcid) || (dev->mt76.tx8_dual && !c)) {
+@@ -990,6 +1012,7 @@
+ 		u32 tx = mt7996_mcu_airtime_us(le32_to_cpu(res->airtime[i].tx[q]));
+ 		u32 rx = mt7996_mcu_airtime_us(le32_to_cpu(res->airtime[i].rx[q]));
+ 
++		transmitted |= !!tx;
+ 		msta_link->airtime_tx += tx;
+ 		msta_link->airtime_rx += rx;
+ 		if (c) {
+@@ -999,6 +1022,8 @@
+ 				mt7996_tx8_add_air(c, tx);
+ 		}
+ 	}
++	if (c && transmitted && mt7996_tx8_poll_signal(msta_link))
++		mt76_wcid_add_poll(&dev->mt76, wcid);
+ }
+ 
+ /* mac80211 drops the estimate of completed frames at each call, so the
+@@ -5487,6 +5512,10 @@
  					links, ret);
  		if (!ret)
  			msta->tx8_assoc_secondary = secondary;
@@ -66,7 +119,7 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  	}
  
  	return ret;
-@@ -9989,6 +9993,27 @@
+@@ -9989,6 +10018,27 @@
  	return 0;
  }
  
@@ -94,7 +147,7 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  int mt7996_mcu_get_chan_mib_info(struct mt7996_phy *phy, bool chan_switch)
  {
  	enum {
-@@ -10064,6 +10089,21 @@
+@@ -10064,6 +10114,21 @@
  			  __res_u64(IDX_NON_WIFI_TIME) -
  			  state_ts->cc_busy;
  out:
@@ -116,6 +169,51 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  	state_ts->cc_tx = tx_time;
  	state_ts->cc_bss_rx = __res_u64(IDX_RX_TIME);
  	state_ts->cc_rx = __res_u64(IDX_RX_TIME) + __res_u64(IDX_OBSS_AIRTIME);
+@@ -11149,6 +11214,35 @@
+ 
+ 	n = min_t(u16, sta_num,
+ 		  (skb->len - sizeof(*res)) / sizeof(res->rssi[0]));
++	if (dev->mt76.tx8_dual) {
++		DECLARE_BITMAP(requested, MT76_N_WCIDS);
++		u32 len = le16_to_cpu(res->len);
++		u32 hdr = sizeof(*res) - offsetof(typeof(*res), tag);
++
++		/* Check the entire response before publishing any sample.
++		 * Sparse, reordered replies are valid. A duplicate WCID,
++		 * out-of-request record or truncated row is not.
++		 */
++		if (len < hdr || len - hdr > skb->len - sizeof(*res) ||
++		    (len - hdr) % sizeof(res->rssi[0]) ||
++		    (len - hdr) / sizeof(res->rssi[0]) > sta_num) {
++			ret = -EINVAL;
++			goto out;
++		}
++		n = (len - hdr) / sizeof(res->rssi[0]);
++		bitmap_zero(requested, MT76_N_WCIDS);
++		for (i = 0; i < sta_num; i++)
++			if (sta_list[i] < MT76_N_WCIDS)
++				__set_bit(sta_list[i], requested);
++		for (i = 0; i < n; i++) {
++			u16 idx = le16_to_cpu(res->rssi[i].wlan_idx);
++
++			if (idx >= MT76_N_WCIDS || !__test_and_clear_bit(idx, requested)) {
++				ret = -EINVAL;
++				goto out;
++			}
++		}
++	}
+ 
+ 	rcu_read_lock();
+ 	for (i = 0; i < n; i++)
+@@ -11158,6 +11252,8 @@
+ 	rcu_read_unlock();
+ 
+ out:
++	if (ret && dev->mt76.tx8_dual)
++		atomic64_inc(&dev->tx8_bad_event);
+ 	dev_kfree_skb(skb);
+ 	return ret;
+ }
 --- a/mt7996/mac.c
 +++ b/mt7996/mac.c
 @@ -1073,7 +1073,7 @@
@@ -524,15 +622,16 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  
  	/* Optional A/B control keeps the original concurrent-band guard. */
  	if (band == MT_BAND1 && !tx8_shared_ppe &&
-@@ -4838,6 +4924,7 @@
+@@ -4838,6 +4924,8 @@
  
  	path->type = DEV_PATH_MTK_WDMA;
  	path->dev = ctx->dev;
++	path->mtk_wdma.mld_band = association ? band + 1 : 0;
 +	path->mtk_wdma.mld_cookie = association;
  	path->mtk_wdma.wdma_idx = group;
  	path->mtk_wdma.bss = vl->mt76.idx;
  	path->mtk_wdma.queue = 0;
-@@ -5103,9 +5190,13 @@
+@@ -5103,9 +5191,13 @@
  	struct mt7996_dev *dev = mt7996_hw_dev(hw);
  	int ret;
  
@@ -546,7 +645,7 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  
  	return ret;
  }
-@@ -5153,6 +5244,8 @@
+@@ -5153,6 +5245,8 @@
  	if (!mt7996_sta_ttlm_links_uniform(sta, ttlm))
  		return -EOPNOTSUPP;
  
@@ -555,7 +654,7 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  	mutex_lock(&dev->mt76.mutex);
  	ret = mt7996_mcu_peer_mld_ttlm_req(dev, vif, sta, ttlm);
  	if (ret)
-@@ -5167,6 +5260,8 @@
+@@ -5167,6 +5261,8 @@
  
  out:
  	mutex_unlock(&dev->mt76.mutex);

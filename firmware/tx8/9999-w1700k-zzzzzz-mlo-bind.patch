@@ -2,16 +2,19 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
-@@ -912,6 +912,8 @@
+@@ -912,6 +912,11 @@
  			u16 wcid;
  			u8 bss;
  			u8 amsdu;
-+			/* Nonzero only for a checked AP MLD resolution. */
++			/* One-based physical radio, distinct from wdma_idx.
++			 * Both fields are zero outside a checked AP MLD.
++			 */
++			u8 mld_band;
 +			u64 mld_cookie;
  		} mtk_wdma;
  	};
  };
-@@ -935,6 +937,12 @@
+@@ -935,6 +940,12 @@
  	} vlan[NET_DEVICE_PATH_VLAN_MAX];
  
  	bool			ieee80211;
@@ -152,7 +155,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	enum airoha_flow_entry_type type;
  	u32 ingress_dev_idx;
  	unsigned long ingress_stamp;
-@@ -554,6 +567,7 @@
+@@ -554,10 +567,12 @@
  };
  
  struct airoha_wdma_info {
@@ -160,11 +163,16 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	u8 idx;
  	u8 queue;
  	u16 wcid;
-@@ -664,6 +678,7 @@
+ 	u8 bss;
++	u8 band;
+ };
+ 
+ /* RX queue to IRQ mapping: BIT(q) in IRQ(n) */
+@@ -664,6 +679,7 @@
  
  	struct tx8_accounting *tx8;
  	struct tx8_downlink *downlink;
-+	u64 mld_binds, mld_stale; /* protected by ppe_lock */
++	u64 mld_binds, mld_stale, mld_band[3]; /* protected by ppe_lock */
  	struct airoha_foe_stats *foe_stats;
  	dma_addr_t foe_stats_dma;
  
@@ -195,7 +203,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	};
  	struct net_device_path *path;
  	int err;
-@@ -1366,10 +1370,19 @@
+@@ -1366,10 +1370,22 @@
  	if (err)
  		return err;
  
@@ -208,14 +216,17 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 +	if (path->mtk_wdma.mld_cookie &&
 +	    (stack.num_paths != 1 || path->dev != dev ||
 +	     !net_eq(dev_net(dev), &init_net) || !dev->ifindex ||
-+	     path->mtk_wdma.wdma_idx > 1 || path->mtk_wdma.bss > 0x7f ||
++	     !path->mtk_wdma.mld_band || path->mtk_wdma.mld_band > 3 ||
++	     path->mtk_wdma.wdma_idx != (path->mtk_wdma.mld_band != 1) ||
++	     path->mtk_wdma.bss > 0x7f ||
 +	     !path->mtk_wdma.wcid || path->mtk_wdma.wcid >= 0x7ff))
 +		return -ENODEV;
 +	info->cookie = path->mtk_wdma.mld_cookie;
++	info->band = info->cookie ? path->mtk_wdma.mld_band - 1 : 0;
  	info->idx = path->mtk_wdma.wdma_idx;
  	info->bss = path->mtk_wdma.bss;
  	info->wcid = path->mtk_wdma.wcid;
-@@ -1429,7 +1442,13 @@
+@@ -1429,7 +1445,13 @@
  		struct airoha_wdma_info info = {};
  
  		if (!airoha_ppe_get_wdma_info(netdev, data->eth.h_dest,
@@ -230,7 +241,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  			val |= FIELD_PREP(AIROHA_FOE_IB2_NBQ, info.idx) |
  			       FIELD_PREP(AIROHA_FOE_IB2_PSE_PORT,
  					  FE_PSE_PORT_CDM4);
-@@ -1849,20 +1868,19 @@
+@@ -1849,20 +1871,19 @@
  	struct airoha_npu *npu;
  	int err = 0;
  
@@ -258,7 +269,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  
  	if (!rx_wlan)
  		airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
-@@ -2270,6 +2288,17 @@
+@@ -2270,6 +2291,17 @@
  	s->cookie = 0;
  }
  
@@ -276,7 +287,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  /* Even when telemetry has failed, do not invalidate a new binding on
   * behalf of an older flow or bridge subflow that reused the same hash.
   */
-@@ -2282,12 +2311,18 @@
+@@ -2282,12 +2314,18 @@
  	bool valid = true;
  
  	lockdep_assert_held(&ppe_lock);
@@ -299,7 +310,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	if (removing)
  		valid = tx8_dl_same(s, airoha_ppe_foe_get_entry_locked(ppe, e->hash));
  	tx8_dl_drop(dl, s);
-@@ -2478,7 +2513,7 @@
+@@ -2478,7 +2516,7 @@
  		.place = place,
  		.flags = bound->ib1 & ~AIROHA_FOE_IB1_BIND_TIMESTAMP,
  		.wifi = rx_wlan,
@@ -308,7 +319,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	};
  	memcpy(s->identity, bound->data + sizeof(u32), sizeof(s->identity));
  	e->tx8_dl_cookie = cookie;
-@@ -2776,10 +2811,63 @@
+@@ -2776,15 +2814,70 @@
  	spin_unlock_bh(&ppe_lock);
  }
  
@@ -317,7 +328,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 + * On aging, a fresh selection must still name the same association.
 + */
 +static bool tx8_mld_resolve(struct airoha_ppe *ppe, const struct tx8_mld *mld,
-+			    struct airoha_foe_entry *hwe)
++			    struct airoha_foe_entry *hwe, u8 *band)
 +{
 +	struct airoha_wdma_info info;
 +	struct net_device *dev;
@@ -359,6 +370,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 +		FIELD_PREP(AIROHA_FOE_MAC_WDMA_BAND, info.idx);
 +	*ib2 = (*ib2 & ~AIROHA_FOE_IB2_NBQ) | FIELD_PREP(AIROHA_FOE_IB2_NBQ, info.idx);
 +	*data = (*data & ~AIROHA_FOE_ACTDP) | FIELD_PREP(AIROHA_FOE_ACTDP, info.bss);
++	*band = info.band;
 +	return true;
 +stale:
 +	ppe->mld_stale++;
@@ -373,14 +385,20 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  {
  	u32 mask = AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
  	struct airoha_foe_entry *hwe_p, hwe;
-@@ -2820,11 +2908,24 @@
+ 	struct airoha_flow_table_entry *f;
+ 	int type, err;
++	u8 band = 0;
+ 
+ 	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, hash);
+ 	if (!hwe_p)
+@@ -2820,11 +2913,25 @@
  	}
  
  	hwe.bridge.data = e->data.bridge.data;
 -	err = airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
 +	if (e->mld.cookie &&
 +	    (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe_p->ib1) != AIROHA_FOE_STATE_UNBIND ||
-+	     !tx8_mld_resolve(ppe, &e->mld, &hwe)))
++	     !tx8_mld_resolve(ppe, &e->mld, &hwe, &band)))
 +		err = -ESTALE;
 +	else
 +		err = airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
@@ -391,6 +409,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 +	}
 +	if (e->mld.cookie) {
 +		ppe->mld_binds++;
++		ppe->mld_band[band]++;
 +		f->mld = e->mld;
 +		/* Also index the child by tuple. A new UNBIND at this
 +		 * exact slot supersedes it even when CDM4 is disabled.
@@ -399,7 +418,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	}
  	memcpy(&f->data, &hwe, sizeof(hwe));
  	tx8_dl_attach(ppe, f, &hwe, rx_wlan);
-@@ -2889,10 +2990,9 @@
+@@ -2889,10 +2996,9 @@
  					struct sk_buff *skb,
  					u32 hash, bool rx_wlan)
  {
@@ -411,7 +430,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	struct hlist_node *n;
  	u32 index, state, ingress = airoha_ppe_foe_ingress(skb);
  
-@@ -2908,21 +3008,33 @@
+@@ -2908,21 +3014,34 @@
  
  	index = airoha_ppe_foe_get_entry_hash(ppe, hwe);
  	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
@@ -447,21 +466,23 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 +		e = match;
 +		if (ppe->tx8 || ppe->downlink || e->mld.cookie) {
  			struct airoha_foe_entry copy = e->data;
++			u8 band = 0;
 +
 +			if (e->mld.cookie &&
 +			    (state != AIROHA_FOE_STATE_UNBIND ||
-+			     !tx8_mld_resolve(ppe, &e->mld, &copy)))
++			     !tx8_mld_resolve(ppe, &e->mld, &copy, &band)))
 +				goto unlock;
  
  			tx8_dl_release(ppe, e, false);
  			tx8_release(ppe, e, true);
-@@ -2932,25 +3044,27 @@
+@@ -2932,25 +3051,28 @@
  				e->hash = 0xffff;
  				goto unlock;
  			}
 -			e->data.ib1 = copy.ib1;
 +			if (e->mld.cookie) {
 +				ppe->mld_binds++;
++				ppe->mld_band[band]++;
 +				memcpy(&e->data, &copy, sizeof(copy));
 +			} else {
 +				e->data.ib1 = copy.ib1;
@@ -489,7 +510,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  unlock:
  	spin_unlock_bh(&ppe_lock);
  }
-@@ -3048,6 +3162,7 @@
+@@ -3048,6 +3170,7 @@
  		ib1 = READ_ONCE(hwe->ib1);
  		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
  		if (state != AIROHA_FOE_STATE_BIND ||
@@ -497,7 +518,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  		    (iter->tx8_dl_cookie && !airoha_ppe_foe_compare_entry(iter, hwe))) {
  			tx8_dl_release(ppe, iter, false);
  			iter->hash = 0xffff;
-@@ -3085,7 +3200,9 @@
+@@ -3085,7 +3208,9 @@
  		goto unlock;
  
  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
@@ -508,7 +529,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  		tx8_dl_release(ppe, e, false);
  		tx8_release(ppe, e, true);
  		e->hash = 0xffff;
-@@ -3192,6 +3309,12 @@
+@@ -3192,6 +3317,12 @@
  			odev = act->dev;
  			break;
  		case FLOW_ACTION_PRIORITY:
@@ -521,7 +542,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  		case FLOW_ACTION_CSUM:
  			break;
  		case FLOW_ACTION_VLAN_PUSH:
-@@ -3295,6 +3418,10 @@
+@@ -3295,6 +3426,10 @@
  		return -ENOMEM;
  
  	e->cookie = f->cookie;
@@ -532,18 +553,20 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	e->tx8_port = data.tx8_port;
  	if (eth->ppe->tx8)
  		e->tx8_generation = READ_ONCE(eth->ppe->tx8->generation);
-@@ -3404,8 +3531,14 @@
+@@ -3404,8 +3539,16 @@
  	u32 used = 0, retired = 0, wifi_in = 0;
  	u32 slots[2] = {}, capacity[2] = {}, probes[2] = {};
  	int bank, key;
-+	u64 binds, stale;
++	u64 binds, stale, bands[3];
  
  	tx8_dl_status(ppe, m);
 +	spin_lock_bh(&ppe_lock);
 +	binds = ppe->mld_binds;
 +	stale = ppe->mld_stale;
++	memcpy(bands, ppe->mld_band, sizeof(bands));
 +	spin_unlock_bh(&ppe_lock);
-+	seq_printf(m, "mlo_binds=%llu mlo_rejected=%llu\n", binds, stale);
++	seq_printf(m, "mlo_binds=%llu mlo_rejected=%llu band0=%llu band1=%llu band2=%llu\n",
++		   binds, stale, bands[0], bands[1], bands[2]);
  	if (!ac) {
  		seq_puts(m, "qdma=off\n");
  		return;

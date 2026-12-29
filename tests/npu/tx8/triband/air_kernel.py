@@ -1331,6 +1331,8 @@ def run(A, pair, *, ppe_callback=None):
         field(channel + o("ieee80211_chanctx_conf", "drv_priv"), "mt76_chanctx", "phy", PHYS[i])
         field(PHYS[i], "mt76_phy", "antenna_mask", 1, 1)
 
+    rssi_fault = None
+
     def rssi_reply(cpu, pc, size, data):
         a, _, req, n, wait, output = (cpu.reg_read(x) for x in X[:6])
         assert a == M and n == 192 and wait and output
@@ -1340,6 +1342,26 @@ def run(A, pair, *, ppe_callback=None):
         struct.pack_into("<HH", msg, 4, 0, 28)
         for i, attenuation in enumerate(rssi):
             msg.extend(struct.pack("<H2x4B", 100 + i, *([220 - 2 * attenuation] * 4)))
+        if rssi_fault == "short_header":
+            msg = msg[:7]
+        elif rssi_fault == "bad_tag":
+            msg[4] = 1
+        elif rssi_fault == "truncated":
+            msg.pop()
+        elif rssi_fault == "odd_length":
+            msg[6] -= 1
+        elif rssi_fault == "duplicate":
+            msg[24] = 100
+        elif rssi_fault == "foreign":
+            msg[24] = 103
+        elif rssi_fault == "out_of_range":
+            struct.pack_into("<H", msg, 24, 65535)
+        elif rssi_fault == "extra_row":
+            msg.extend(msg[8:16])
+            msg[6] += 8
+        elif rssi_fault == "sparse":
+            msg = msg[:8] + msg[24:32] + msg[8:16]
+            msg[6] = 20
         u.mem_write(mcu_buffer, bytes(msg))
         field(mcu_skb, "sk_buff", "data", mcu_buffer)
         field(mcu_skb, "sk_buff", "len", len(msg), 4)
@@ -1354,6 +1376,23 @@ def run(A, pair, *, ppe_callback=None):
         assert not call("mt7996_mcu_get_per_sta_rssi", M, sta_list, 3)
         for b, magnitude in enumerate(rssi):
             assert get(wcid[b] + o("mt7996_sta_link", "tx8_signal")) == (tick << 8) | magnitude
+    bad_samples = ("short_header", "bad_tag", "truncated", "odd_length", "duplicate",
+                   "foreign", "out_of_range", "extra_row")
+    previous = [get(sl + o("mt7996_sta_link", "tx8_signal")) for sl in wcid]
+    errors = M + o("mt7996_dev", "tx8_bad_event")
+    start_errors = get(errors)
+    tick = advance(1050)
+    rssi = (60, 63, 68)
+    for rssi_fault in bad_samples:
+        assert call("mt7996_mcu_get_per_sta_rssi", M, sta_list, 3) & 0xFFFFFFFF == 0xFFFFFFEA
+        assert [get(sl + o("mt7996_sta_link", "tx8_signal")) for sl in wcid] == previous
+    assert get(errors) == start_errors + len(bad_samples)
+    rssi_fault = "sparse"
+    assert not call("mt7996_mcu_get_per_sta_rssi", M, sta_list, 3)
+    assert [get(sl + o("mt7996_sta_link", "tx8_signal")) for sl in wcid] == [
+        (tick << 8) | 60, previous[1], (tick << 8) | 68
+    ]
+    rssi_fault = None
     u.hook_del(handle)
 
     def init_latency(p, s, mask):
@@ -1539,7 +1578,9 @@ def run(A, pair, *, ppe_callback=None):
         "interactive": dict(
             **decisions,
             frame_tids=dict(moved),
-            mcu_rssi_reports=2 + len(path),
+            mcu_rssi_reports=3 + len(path),
+            rejected_rssi_batches=len(bad_samples),
+            sparse_reordered_rssi=True,
             fade_bands=path,
             full_bursts=sum(moved.values()) + len(path),
             matched_dequeue_phy=True,

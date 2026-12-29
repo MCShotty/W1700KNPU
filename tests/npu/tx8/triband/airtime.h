@@ -2,16 +2,30 @@
 /* Real RX parser, type declarations, mapping and polling. Only kernel services
  * and radio replies are modeled. Link 1 and link 2 share a default station.
  */
-struct mt7996_sta { u32 airtime_seq; u64 airtime_tx[4],airtime_rx[4]; };
+#define READ_ONCE(x) (x)
+#define MT_WCID_FLAG_PS 0
+#define CONN_STATE_PORT_SECURE 2
+static u8 tx8_latency_tids=0xf9;
+static int queued_signal;
+struct mt7996_sta { u32 tx8_pair; int conn_state; bool tx8_peer_changing; u32 airtime_seq; u64 airtime_tx[4],airtime_rx[4]; };
 struct ieee80211_sta { u64 tx[8], rx[8]; struct mt7996_sta drv_priv[1]; };
 struct mt7996_sta_link;
 struct mt76_wcid {
     struct ieee80211_sta *sta;
-    unsigned phy_idx, rate;
+    unsigned phy_idx, rate, idx, flags; bool link_valid;
     struct {u64 tx_bytes, rx_bytes, tx_packets, rx_packets;} stats;
 };
 static struct ieee80211_sta sta;
-struct mt7996_sta_link { struct mt76_wcid wcid; u64 airtime_tx,airtime_rx; };
+struct mt7996_sta_link {
+    struct mt76_wcid wcid;
+    struct mt7996_sta *sta;
+    u64 airtime_tx,airtime_rx,tx8_signal;
+    bool connected;
+};
+static void mt76_wcid_add_poll(struct mt76_dev *d, struct mt76_wcid *wcid) {
+    assert(in_rcu && d->tx8_dual && wcid->idx==1);
+    queued_signal++;
+}
 static struct mt7996_sta_link links[] = {
     {.wcid={.sta=&sta,.phy_idx=1}}, {.wcid={.sta=&sta,.phy_idx=2}},
     {.wcid={.phy_idx=1}}, {.wcid={.sta=&sta,.phy_idx=3}}
@@ -152,9 +166,32 @@ static void check_counters(struct mt7996_phy *phy)
     r->airtime[0].tx[2]=99996;
     r->airtime[0].tx[3]=0;
     r->airtime[1].wlan_idx=1;
+    links[1].wcid.link_valid=true;
+    links[1].wcid.idx=1;
+    links[1].sta=sta.drv_priv;
+    links[1].connected=true;
+    sta.drv_priv->tx8_pair=1 | (9<<16);
+    sta.drv_priv->conn_state=CONN_STATE_PORT_SECURE;
     r->airtime[1].tx[3]=9;
     r->sta_num=2; r->len=size+36-4; RX(head+size+36);
     assert(c->airtime_rows==1 && d->tx8_hw[2].airtime_rows==1);
+    assert(queued_signal==1);
+    links[1].tx8_signal=((u64)jiffies<<8)|57;
+    assert(!mt7996_tx8_poll_signal(&links[1]));
+    links[1].tx8_signal=((u64)(jiffies-HZ)<<8)|57;
+    assert(mt7996_tx8_poll_signal(&links[1]));
+    links[1].wcid.flags=BIT(MT_WCID_FLAG_PS);
+    assert(!mt7996_tx8_poll_signal(&links[1]));
+    links[1].wcid.flags=0;
+    sta.drv_priv->tx8_pair=2|(3<<16);
+    assert(!mt7996_tx8_poll_signal(&links[1]));
+    sta.drv_priv->tx8_pair=1|(9<<16);
+    sta.drv_priv->tx8_peer_changing=true;
+    assert(!mt7996_tx8_poll_signal(&links[1]));
+    sta.drv_priv->tx8_peer_changing=false;
+    tx8_latency_tids=0;
+    assert(!mt7996_tx8_poll_signal(&links[1]));
+    tx8_latency_tids=0xf9;
     /* MIB counters tick every 1.024 us, with rounding per AC. */
     assert(links[0].airtime_tx==307199 && links[1].airtime_tx==9);
     assert(!c->tx_us[0] && c->tx_us[1]==102395 && c->tx_us[2]==204800 && c->tx_us[3]==4);

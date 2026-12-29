@@ -9,7 +9,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from tx8_wifi_delta import check, check_pool
+from tx8_wifi_delta import check, check_mlo_binds, check_pool
 
 DOWN = "wired-to-wifi"
 RELAY = "wifi-to-wifi"
@@ -27,6 +27,34 @@ def sample(n):
 
 
 class WifiDeltas(unittest.TestCase):
+    def test_mlo_choice_and_commit_interval(self):
+        def report(n):
+            flags = "provider_attached: 1\nppe_attached: 1\ntx8_dual: 1\ntx8_shared_ppe: 1\n"
+            picks = f"tx8_ppe_mlo: enabled=1 preferred={100 + 2 * n} alternate={12 + n}\n"
+            commits = f"ppe mlo_binds={110 + 3 * n} mlo_rejected=2 band0={20 + n} band1={40 + n} band2={50 + n}\n"
+            return flags + picks + picks + commits
+
+        start, end = report(0), report(1)
+        result = check_mlo_binds(start, end)
+        self.assertEqual(result["new_mlo_binds"], 3)
+        self.assertEqual(result["alternate_choices"], 1)
+        self.assertEqual(result["requested_bands"], {"2.4GHz": 1, "5GHz": 1, "6GHz": 1})
+        self.assertFalse(result["rf_verified"] or result["packet_counts_verified"])
+        for bad in (
+            start,
+            end.replace("rejected=2", "rejected=3"),
+            end.replace("enabled=1", "enabled=0"),
+            end.replace("alternate=13", "alternate=12"),
+            end.replace("band0=21", "band0=22"),
+            end.replace("ppe_attached: 1", "ppe_attached: 0"),
+            end.replace("preferred=102", "preferred=101", 1),
+            end.replace("preferred=102", f"preferred={2**64}"),
+            end.split("ppe mlo_binds")[0],
+            report(-1),
+        ):
+            with self.assertRaises(ValueError):
+                check_mlo_binds(start, bad)
+
     def test_full_pool_and_misleading_totals(self):
         def full(n):
             lines = [

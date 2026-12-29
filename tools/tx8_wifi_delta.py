@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Check an isolated burst or a whole CDM4 pool from two tx8_counter_snapshot.sh outputs.
+"""Check new MLO binds, an isolated burst or a CDM4 pool from two tx8_counter_snapshot.sh outputs.
+
+For MLO admission, take quiet snapshots immediately before and after creating
+fresh flows. This checks the requested destinations of new hardware rows.
 
 Warm up a bound flow before the first read. Use one boot, quiet queues and
 the exact byte count at the NPU handoff. These samples cannot establish RF
@@ -218,11 +221,61 @@ def check(before, after, index, direction, packets, size):
     )
 
 
+def check_mlo_binds(before, after):
+    """Check a quiet interval where every reported MLD choice reached BIND."""
+    picks = re.compile(r"tx8_ppe_mlo: enabled=1 preferred=(\d+) alternate=(\d+)", re.ASCII)
+    bound = re.compile(
+        r"ppe mlo_binds=(\d+) mlo_rejected=(\d+) band0=(\d+) band1=(\d+) band2=(\d+)", re.ASCII
+    )
+
+    def read(text):
+        lines = text.splitlines()
+        for flag in ("provider_attached", "ppe_attached", "tx8_dual", "tx8_shared_ppe"):
+            values = {v for v in lines if v.startswith(flag + ":")}
+            if values != {flag + ": 1"}:
+                raise ValueError(f"Missing or disabled radio flag {flag}")
+
+        def values_for(prefix, pattern):
+            # Aliases can expose the same mt76 block under multiple PHYs.
+            # Only identical readings can safely be collapsed.
+            rows = {line for line in lines if line.startswith(prefix)}
+            if len(rows) != 1 or not (match := pattern.fullmatch(rows.pop())):
+                raise ValueError("Missing, disabled or inconsistent MLO counters")
+            if any(len(n) > 20 or int(n) >= 2**64 for n in match.groups()):
+                raise ValueError("Invalid MLO counter")
+            return tuple(map(int, match.groups()))
+
+        chosen = values_for("tx8_ppe_mlo:", picks)
+        commits = values_for("ppe mlo_binds=", bound)
+        if sum(commits[2:]) != commits[0]:
+            raise ValueError("MLO bind count differs from the three requested radio totals")
+        return chosen + commits
+
+    old, new = read(before), read(after)
+    deltas = [b - a for a, b in zip(old, new)]
+    preferred, alternate, committed, rejected, *bands = deltas
+    if min(deltas) < 0:
+        raise ValueError("MLO counters reset or wrapped")
+    if rejected or not committed or committed != preferred + alternate:
+        raise ValueError("No new binds, rejected destinations or a partial sample")
+    return {
+        "new_mlo_binds": committed,
+        "preferred_choices": preferred,
+        "alternate_choices": alternate,
+        "requested_bands": dict(zip(("2.4GHz", "5GHz", "6GHz"), bands)),
+        "rf_verified": False,
+        "packet_counts_verified": False,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path)
     parser.add_argument("after", type=Path)
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument(
+        "--mlo-binds", action="store_true", help="Check new MLD choices and hardware binds"
+    )
     mode.add_argument("--flow", help="Five-digit ppe_slot from a redacted snapshot")
     mode.add_argument(
         "--all-active",
@@ -242,7 +295,9 @@ def main():
         parser.error("Use the per-flow arguments only with --flow")
     try:
         before, after = args.before.read_text(), args.after.read_text()
-        if args.all_active is not None:
+        if args.mlo_binds:
+            result = check_mlo_binds(before, after)
+        elif args.all_active is not None:
             result = check_pool(before, after, args.all_active)
         else:
             result = check(before, after, int(args.flow, 16), *burst)

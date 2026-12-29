@@ -39,6 +39,7 @@ def verify(tree, folder):
     counters = [
         mapping[start : mapping.index("\n}", start) + 2],
         function(header, "mt7996_ac_to_tid"),
+        function(header, "mt7996_tx8_named"),
         mcu[
             mcu.index("static struct mt7996_tx8_counters *\nmt7996_tx8_counter_owner") : mcu.index(
                 "static void\nmt7996_mcu_rx_all_sta_info_event"
