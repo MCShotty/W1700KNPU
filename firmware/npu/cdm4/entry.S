@@ -29,7 +29,7 @@
 #error "Review the spill directory and filters before changing the ABI"
 #endif
 
-#if TX8_DL_CACHE != 0x6480 || TX8_DL_CACHE_SIZE != 16
+#if TX8_DL_CACHE != 0x6480 || TX8_DL_CACHE_SIZE != 16 || TX8_DL_INDEX_FIRST != 258
 #error "Review the spill cache addressing before changing the ABI"
 #endif
 
@@ -50,6 +50,35 @@
 .Lnext\@:
 .endm
 
+.macro make_key
+    lw a7, 8(a3)
+    lw a6, 0(a3)
+    li t3, 0x7f000000
+    and t3, t3, a7
+    or t0, t0, t3
+    srli t3, a6, 2
+    li t4, 0xfff000
+    and t3, t3, t4
+    or t0, t0, t3
+.endm
+
+.macro try_set
+    try_slot 0
+    try_slot 8
+    try_slot 16
+    try_slot 24
+.endm
+
+.macro try_home
+    srli t1, a5, 8
+    xor t1, t1, a5
+    andi t1, t1, 127
+    slli t1, t1, 5
+    li t2, 0x3e900000 + TX8_DL_BASE
+    add t1, t1, t2
+    try_set
+.endm
+
 .globl w1700k_cdm4_forward
 .type w1700k_cdm4_forward,@function
 w1700k_cdm4_forward:
@@ -59,9 +88,9 @@ w1700k_cdm4_forward:
 .Loff:
     jal zero, w1700k_native_band_forward
 1:
-    /* The only valid gate value is also the sole writer hart. */
+    /* Both lookup orders require hart 2. Keep the ordinary path short. */
     csrr t2, mhartid
-    bne t1, t2, .Loff
+    bne t1, t2, .Lcheck_first
     addi t1, t1, -2
     bnez t1, .Loff
 
@@ -75,26 +104,10 @@ w1700k_cdm4_forward:
      */
     slli t0, a5, 16
     bltz t0, .Lmiss
-    srli t1, t0, 24
     srli t0, t0, 23
-    xor t1, t1, a5
-    andi t1, t1, 127
-    slli t1, t1, 5
-    li t2, 0x3e900000 + TX8_DL_BASE
-    add t1, t1, t2
-    lw a7, 8(a3)
-    lw a6, 0(a3)
-    li t3, 0x7f000000
-    and t3, t3, a7
-    or t0, t0, t3
-    srli t3, a6, 2
-    li t4, 0xfff000
-    and t3, t3, t4
-    or t0, t0, t3
-    try_slot 0
-    try_slot 8
-    try_slot 16
-    try_slot 24
+.Llocal:
+    make_key
+    try_home
 
     /* A byte per low-seven-bit residue. Linux chooses one of 14
      * alternate sets and maintains four spill-presence bits. Check
@@ -106,7 +119,7 @@ w1700k_cdm4_forward:
     beqz t4, .Lmiss
     andi t3, t4, 15
     li t2, 15
-    beq t3, t2, .Lmiss
+    beq t3, t2, .Lexclusive
     andi t6, t4, 240
     beqz t6, .Lalternate
 
@@ -114,10 +127,12 @@ w1700k_cdm4_forward:
      * hit. A burst can skip both the alternate set and the external
      * reads. Only this hart writes the cache while the gate is open.
      */
+.Lfilter:
     andi t5, t0, 3
     srl t6, t6, t5
     andi t6, t6, 16
     beqz t6, .Lalternate
+.Lcache:
     xor t6, t0, a5
     andi t6, t6, 15
     slli t6, t6, 3
@@ -149,10 +164,7 @@ w1700k_cdm4_forward:
     slli t1, t1, 5
     li t2, 0x3e900000 + TX8_DL_BASE
     add t1, t1, t2
-    try_slot 0
-    try_slot 8
-    try_slot 16
-    try_slot 24
+    try_set
 .Lspill:
     beqz t6, .Lmiss
     /* The cache lookup left t6 pointing to the cache row and t5
@@ -229,7 +241,8 @@ w1700k_cdm4_forward:
     sw t0, %lo(0x3e900000 + TX8_DL_CONTROL + 20)(t5)
     lw t0, %lo(0x3e900000 + TX8_DL_GATE)(t5)
     li t1, TX8_DL_ON
-    bne t0, t1, .Lchanged
+    bne t0, t1, .Lcheck_order
+.Lvalidate:
     lw t0, 0(a1)
     lw t1, 24(sp)
     bne t0, t1, .Lchanged
@@ -297,6 +310,42 @@ w1700k_cdm4_forward:
     add t6, t6, t3
     addi t6, t6, -2048
     j .Lcount
+    /* At high turnover Linux may know that an entire residue has
+     * only indexed leases. Selector 15 then skips both local sets.
+     * Never turn a possible spill into a DRAM read on a local hit.
+     */
+.Lcheck_first:
+    addi t1, t1, -TX8_DL_INDEX_FIRST
+    bnez t1, .Loff
+    addi t2, t2, -2
+    bnez t2, .Loff
+    lw a5, 4(a3)
+    beqz a5, .Lmiss
+    slli t0, a5, 16
+    bltz t0, .Lmiss
+    srli t0, t0, 23
+    andi t1, a5, 127
+    add t1, t1, t5
+    lbu t4, %lo(0x3e900000 + TX8_DL_HINT)(t1)
+    andi t3, t4, 15
+    li t2, 15
+    bne t3, t2, .Llocal
+    andi t3, t0, 3
+    srl t6, t4, t3
+    andi t6, t6, 16
+    beqz t6, .Lmiss
+    make_key
+    li t3, 0
+    j .Lcache
+.Lexclusive:
+    li t3, 0
+    andi t6, t4, 240
+    j .Lfilter
+.Lcheck_order:
+    /* An order change never revokes a lease. Closing the gate does. */
+    addi t0, t0, -TX8_DL_INDEX_FIRST
+    beqz t0, .Lvalidate
+    j .Lchanged
 .Linvalid:
     li a0, 1
 .Lchanged:

@@ -6,8 +6,8 @@
   "recipe_sha256": "ff21ef18512193ade880f84511708bb5ef8680892c55bf58648804b44b08aba1",
   "config_sha256": "4dd582fa9edad75db1133337dd9389d7957a4ca4bb25f40ab8d34a6cda523e5b",
   "checked_npu_pair": {
-    "code": "1483603adee6ba24cf55b051efcb4762f085a3c0ae10df886cc7de9b7cfbdc92",
-    "data": "676f3ce8df05862da5f32bb7d36abf3d3fa2e545646120a63113579f35ddb1da"
+    "code": "fb13c3e964162476e9f0fca8cd60aae1f487b5973eaea62df348b000d10aa6c7",
+    "data": "14de5a1a57eece033535f0529e0bf51ab259cefa9966d27dcb57129371288a2b"
   },
   "physical": false,
   "production_selected": false,
@@ -40,9 +40,9 @@
   "ppe_sources": {
     "airoha_eth.h": "8ea74c7294c8528b5cbf55b9c56f7bc0f61dc427d64371be2020d160b5164ce8",
     "airoha_eth.c": "c4272e5b14942f1edafbe42b3ff66187bf5fa59cf24cf3ee78a62d02428ca5f3",
-    "airoha_ppe.c": "729b88b562817f292be40b4d5c69c81128a9c5f03226e63036bb6fe877eb9997",
+    "airoha_ppe.c": "83c769f16c3372706d52629065c1bab0760d69c33edf78abe2fd03ea1aa144d5",
     "airoha_ppe_debugfs.c": "48da5636acfb2a6d63fbe5bae69d56bc3ccefaaf22a1751b21457f22a5b324d5",
-    "airoha_tx8_cdm4.h": "7b80f678c352257cbb4f0d90dec38cba6353de8fdf8e721ef174b3911387d803"
+    "airoha_tx8_cdm4.h": "bc0592faa3887491ddb1cbaff5c2c591cff1d0b9248ae47b42471a092a1b82b0"
   },
   "ppe_patch_sha256": "4b262bec1efc275fbb610c250f8a01c06f4be41f83c5eceef4bf9eb241c94570",
   "fw4_patch_sha256": "61846af6b027dd0afff87e8672a2f199788321a36c89dafaeb2ebe68693525d6",
@@ -59,8 +59,8 @@
   "air_patch_sha256": "3296ae4cd106d3b690311f42cb4e07d371518d30a1c594064b4eaf1831588659",
   "peer_cap_patch_sha256": "ad134ac7e8a40e5c21804c35638c4b7db4992d6549b4cc9a9dff325ba4fabe30",
   "host_cap_patch_sha256": "0fbbae14cedfd703e0fd600fa11ed9316346d7f647b1af0190489ac0a44bd1a4",
-  "cdm4_patch_sha256": "81fe4291f40453ef936acbcbc1c0b5d2757ee4984d7e3088e4257756dd4ba136",
-  "cdm4_abi_sha256": "7b80f678c352257cbb4f0d90dec38cba6353de8fdf8e721ef174b3911387d803",
+  "cdm4_patch_sha256": "1b24674fc4775cdf8f46ea3bc73fb5f5f0d08b3892f05eb5811961a3bf1caa5e",
+  "cdm4_abi_sha256": "bc0592faa3887491ddb1cbaff5c2c591cff1d0b9248ae47b42471a092a1b82b0",
   "flowsense_patch_sha256": "4d2b3eebed0a067b9a1db4579d81fa639b38cb8a413f9a52945cbecb7a267eda",
   "flowsense_files": {
     "package/luci-app-airoha-flowsense/Makefile": "18068c8da6853ce9651919a14b2a4f58c9b592f6df56ec76bd108b20730138a7",

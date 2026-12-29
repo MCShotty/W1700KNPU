@@ -23,7 +23,10 @@ STATE = re.compile(
     r"bridge=([0-9]+) full=([0-9]+) errors=([0-9]+) rejects=([0-9]+) retry=([0-9]+)"
 )
 LIMIT = re.compile(r"ppe cdm4_limit=([0-9]+) limited=([0-9]+)")
-LAYOUT = re.compile(r"ppe cdm4_layout=(3) alternate=([0-9]+) spill=([0-9]+) allow_spill=([01])")
+LAYOUT = re.compile(
+    r"ppe cdm4_layout=(3) alternate=([0-9]+) spill=([0-9]+) allow_spill=([01]) "
+    r"exclusive=([0-9]+) index_first=([01])"
+)
 EVENTS = re.compile(
     r"ppe cdm4_seen=([0-9]+) invalid=([0-9]+) unmatched=([0-9]+) changed=([0-9]+) failed=([0-9]+)"
 )
@@ -109,11 +112,20 @@ def parse(text):
         rows[h] = row
         slots.add(row.slot)
         leases.add(row.lease)
-    if layout and layout[1:3] != (
-        sum(0 < r.place < 15 for r in rows.values()),
-        sum(r.place == 15 for r in rows.values()),
-    ):
-        raise ValueError("CDM4 placement totals disagree with the table")
+    if layout:
+        local = {h & 127 for h, r in rows.items() if r.place != 15}
+        exclusive = sum((h & 127) not in local for h in rows)
+        if (
+            layout[1:3]
+            != (
+                sum(0 < r.place < 15 for r in rows.values()),
+                sum(r.place == 15 for r in rows.values()),
+            )
+            or layout[4] != exclusive
+        ):
+            raise ValueError("CDM4 placement totals disagree with the table")
+        if (exclusive >= 256 and not layout[5]) or (exclusive <= 128 and layout[5]):
+            raise ValueError("Inconsistent CDM4 lookup order")
     if state[2:5] != (
         len(rows),
         sum(r.direction == "wifi-to-wifi" for r in rows.values()),

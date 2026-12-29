@@ -18,6 +18,7 @@
 #define TX8_DL_MAGIC      0x31445741
 #define TX8_DL_VERSION    3
 #define TX8_DL_ON         2
+#define TX8_DL_INDEX_FIRST 258
 #define TX8_DL_GATE       (TX8_DL_CONTROL + 16)
 
 /* One directory entry per 15-bit FOE number, in the checked firmware

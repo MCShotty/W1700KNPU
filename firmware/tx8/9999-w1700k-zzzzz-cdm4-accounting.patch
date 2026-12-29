@@ -60,7 +60,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  
  struct tx8_counter {
  	struct airoha_foe_stats64 base, last;
-@@ -1872,6 +1875,723 @@
+@@ -1872,6 +1875,771 @@
  	return err;
  }
  
@@ -106,9 +106,9 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	/* A zero reverse link is absent. The bitmap includes retired ways. */
 +	u16 reverse[TX8_DL_HASHES];
 +	DECLARE_BITMAP(taken, TX8_DL_SLOTS);
-+	u16 users[128], spills[512];
++	u16 home[128], users[128], direct[128], spills[512];
 +	u32 hints[TX8_DL_HINT_WORDS];
-+	u32 alternate, spill;
++	u32 alternate, spill, exclusive, gate;
 +	u32 serial, active, wifi, bridges, full, faults, rejected, unstable, limited;
 +	const char *state;
 +};
@@ -144,7 +144,8 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		return;
 +
 +	if (tx8_dl_match(dl->map, DL_REG(magic), TX8_DL_MAGIC) &&
-+	    tx8_dl_match(dl->map, DL_REG(enabled), TX8_DL_ON))
++	    (tx8_dl_match(dl->map, DL_REG(enabled), TX8_DL_ON) ||
++	     tx8_dl_match(dl->map, DL_REG(enabled), TX8_DL_INDEX_FIRST)))
 +		tx8_dl_write(dl->map, DL_REG(enabled), 0);
 +	dl->map = NULL;
 +	dl->index = NULL;
@@ -238,6 +239,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		tx8_dl_write(map, DL_REG(enabled), 0);
 +		goto out;
 +	}
++	dl->gate = TX8_DL_ON;
 +	dl->index = index;
 +	dl->map = map;
 +	dl->state = "active";
@@ -306,35 +308,43 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	return s->cookie && s->hash == hash ? s : NULL;
 +}
 +
-+/* Each hint byte holds a four-bit set selector and four bits saying
-+ * which low-nine-bit residues might need the directory. Different
-+ * flows sharing either hint retain it until the last user leaves.
++/* The top nibble is a four-bit spill filter. The low nibble is zero
++ * for no alternate, 1..14 for a stable secondary selector or 15 when
++ * every live lease with this residue is indexed. Only the last case
++ * can skip local lookups. Track shared users before touching MMIO.
 + */
 +static bool tx8_dl_hint(struct tx8_downlink *dl, u32 hash, u32 place, bool add)
 +{
-+	u32 word = (hash >> 2) & 31;
-+	u32 shift = 8 * (hash & 3);
-+	u32 value = dl->hints[word], mask;
-+	u16 *refs;
++	u32 h = hash & 127, word = h >> 2, shift = (h & 3) * 8;
++	u32 value = dl->hints[word], flags = (value >> shift) & 0xf0;
++	u32 selector = (value >> shift) & 15;
++	int delta = add ? 1 : -1;
 +
++	if (selector == TX8_DL_SPILL) {
++		dl->exclusive -= dl->direct[h];
++		selector = 0;
++	}
 +	if (place == TX8_DL_SPILL) {
-+		refs = &dl->spills[hash & 511];
-+		mask = BIT(shift + 4 + ((hash >> 7) & 3));
-+	} else {
-+		refs = &dl->users[hash & 127];
-+		mask = place << shift;
++		u32 bit = BIT(4 + ((hash >> 7) & 3));
++
++		dl->direct[h] += delta;
++		dl->spills[hash & 511] += delta;
++		if (dl->spills[hash & 511])
++			flags |= bit;
++		else
++			flags &= ~bit;
++	} else if (place != TX8_DL_HOME) {
++		dl->users[h] += delta;
++		selector = dl->users[h] ? place : 0;
++	}
++	if (flags && !dl->home[h] && !dl->users[h]) {
++		selector = TX8_DL_SPILL;
++		dl->exclusive += dl->direct[h];
 +	}
 +
-+	if (add) {
-+		if ((*refs)++)
-+			return true;
-+		value |= mask;
-+	} else {
-+		if (--(*refs))
-+			return true;
-+		value &= ~mask;
-+	}
-+
++	value = (value & ~(0xffU << shift)) | ((flags | selector) << shift);
++	if (value == dl->hints[word])
++		return true;
 +	if (!tx8_dl_write(dl->map, TX8_DL_HINT + 4 * word, value))
 +		return false;
 +	dl->hints[word] = value;
@@ -371,6 +381,40 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	return tx8_dl_directory(dl, s->hash, i, 0);
 +}
 +
++/* Full-table churn can leave almost every lease outside both local
++ * sets. Change only the lookup order. Hysteresis avoids alternating
++ * MMIO writes around a single threshold during remove/bind pairs.
++ */
++static bool tx8_dl_order(struct tx8_downlink *dl)
++{
++	u32 gate;
++
++	if (dl->exclusive >= TX8_DL_SLOTS / 2)
++		gate = TX8_DL_INDEX_FIRST;
++	else if (dl->exclusive <= TX8_DL_SLOTS / 4)
++		gate = TX8_DL_ON;
++	else
++		return true;
++	if (dl->gate == gate)
++		return true;
++	if (!tx8_dl_match(dl->map, DL_REG(enabled), dl->gate) ||
++	    !tx8_dl_write(dl->map, DL_REG(enabled), gate))
++		return false;
++	dl->gate = gate;
++	return true;
++}
++
++static __always_inline bool tx8_dl_update(struct tx8_downlink *dl, u32 hash, u32 place, bool add)
++{
++	if (place == TX8_DL_HOME) {
++		dl->home[hash & 127] += add ? 1 : -1;
++		if (!dl->direct[hash & 127])
++			return true;
++	}
++
++	return tx8_dl_hint(dl, hash, place, add) && tx8_dl_order(dl);
++}
++
 +static void tx8_dl_drop(struct tx8_downlink *dl, struct tx8_dl_owner *s)
 +{
 +	unsigned int i = s - dl->slot;
@@ -391,7 +435,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +			goto fault;
 +		s->pending = seq & 1 ? seq : 0;
 +		if ((place == TX8_DL_SPILL && !tx8_dl_unpublish(dl, s, i)) ||
-+		    (place != TX8_DL_HOME && !tx8_dl_hint(dl, s->hash, place, false)))
++		    !tx8_dl_update(dl, s->hash, place, false))
 +			goto fault;
 +	}
 +	goto done;
@@ -480,6 +524,8 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		return slot;
 +
 +	choice = (dl->hints[h >> 2] >> ((h & 3) * 8)) & 15;
++	if (choice == TX8_DL_SPILL)
++		choice = 0;
 +	if (!choice) {
 +		for (j = 1; j < TX8_DL_SPILL; j++) {
 +			u32 base = tx8_dl_alternate(hash, j);
@@ -571,7 +617,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		return;
 +	}
 +	s = &dl->slot[i];
-+	if (!tx8_dl_match(dl->map, DL_REG(enabled), TX8_DL_ON) ||
++	if (!tx8_dl_match(dl->map, DL_REG(enabled), dl->gate) ||
 +	    !tx8_dl_match(dl->map, DL_SLOT(i, owner), 0))
 +		goto fault;
 +
@@ -590,7 +636,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	 * local owner publication. No old owner can recur this boot.
 +	 */
 +	if ((place == TX8_DL_SPILL && !tx8_dl_publish(dl, e->hash, i, cookie)) ||
-+	    (place != TX8_DL_HOME && !tx8_dl_hint(dl, e->hash, place, true)))
++	    !tx8_dl_update(dl, e->hash, place, true))
 +		goto fault;
 +	wmb();
 +	if (!tx8_dl_write(dl->map, DL_SLOT(i, owner), cookie)) {
@@ -653,10 +699,10 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	if (!map || s->retired)
 +		return false;
 +	place = s->place;
-+	if (!tx8_dl_match(map, DL_REG(enabled), TX8_DL_ON) ||
++	if (!tx8_dl_match(map, DL_REG(enabled), dl->gate) ||
 +	    !tx8_dl_match(map, DL_SLOT(i, owner), s->cookie) ||
 +	    !tx8_dl_match(map, DL_SLOT(i, key), tx8_dl_key(hash, s->route, place)) ||
-+	    (place != TX8_DL_HOME &&
++	    ((place != TX8_DL_HOME || dl->gate == TX8_DL_INDEX_FIRST) &&
 +	     !tx8_dl_match(map, TX8_DL_HINT + (hash & 124), dl->hints[(hash >> 2) & 31])) ||
 +	    (place == TX8_DL_SPILL && !tx8_dl_directory(dl, hash, i, s->cookie)))
 +		goto bad;
@@ -742,7 +788,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +	const char *state = "off";
 +	u32 v[5] = {}, active = 0, wifi = 0, bridge = 0, full = 0;
 +	u32 errors = 0, rejects = 0, retry = 0, limited = 0;
-+	u32 alternate = 0, spill = 0;
++	u32 alternate = 0, spill = 0, exclusive = 0, index_first = 0;
 +	int i;
 +
 +	if (dl) {
@@ -755,6 +801,8 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		limited = dl->limited;
 +		alternate = dl->alternate;
 +		spill = dl->spill;
++		exclusive = dl->exclusive;
++		index_first = dl->gate == TX8_DL_INDEX_FIRST;
 +		errors = dl->faults;
 +		rejects = dl->rejected;
 +		retry = dl->unstable;
@@ -771,8 +819,8 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
 +		   state, tx8_cdm4_accounting, TX8_DL_SLOTS, active, wifi,
 +		   bridge, full, errors, rejects, retry);
 +	seq_printf(m, "cdm4_limit=%u limited=%u\n", tx8_cdm4_limit, limited);
-+	seq_printf(m, "cdm4_layout=%u alternate=%u spill=%u allow_spill=%u\n",
-+		   TX8_DL_VERSION, alternate, spill, tx8_cdm4_spill);
++	seq_printf(m, "cdm4_layout=%u alternate=%u spill=%u allow_spill=%u exclusive=%u index_first=%u\n",
++		   TX8_DL_VERSION, alternate, spill, tx8_cdm4_spill, exclusive, index_first);
 +	/* The worker increments one successful disposition per handoff.
 +	 * Keep the public total and its existing modulo-2^32 semantics.
 +	 */
@@ -784,7 +832,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  /* A command ACK alone does not prove the PPE retained the seven-bit
   * tag. Check the just-committed entry under the same lock. Keep the
   * readback only for teardown when the tag alone was rewritten.
-@@ -1921,6 +2641,10 @@
+@@ -1921,6 +2689,10 @@
  	lockdep_assert_held(&ppe_lock);
  
  	hlist_del_init(&e->list);
@@ -795,7 +843,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	if (e->hash != 0xffff) {
  		int err;
  
-@@ -1997,7 +2721,7 @@
+@@ -1997,7 +2769,7 @@
  	u32 mask = AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
  	struct airoha_foe_entry *hwe_p, hwe;
  	struct airoha_flow_table_entry *f;
@@ -804,7 +852,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  
  	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, hash);
  	if (!hwe_p)
-@@ -2033,7 +2757,14 @@
+@@ -2033,7 +2805,14 @@
  	}
  
  	hwe.bridge.data = e->data.bridge.data;
@@ -820,7 +868,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  
  	return 0;
  }
-@@ -2117,6 +2848,7 @@
+@@ -2117,6 +2896,7 @@
  		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
  			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
  			if (state != AIROHA_FOE_STATE_BIND) {
@@ -828,7 +876,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  				e->hash = 0xffff;
  				airoha_ppe_foe_remove_flow(ppe, e);
  			}
-@@ -2126,9 +2858,10 @@
+@@ -2126,9 +2906,10 @@
  		if (!airoha_ppe_foe_compare_entry(e, hwe))
  			continue;
  
@@ -840,7 +888,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  			tx8_release(ppe, e, true);
  			tx8_claim(ppe, e, &copy, hash, rx_wlan);
  			if (airoha_ppe_foe_commit_entry(ppe, &copy, hash, rx_wlan)) {
-@@ -2139,6 +2872,7 @@
+@@ -2139,6 +2920,7 @@
  			e->data.ib1 = copy.ib1;
  			e->hash = hash;
  			tx8_confirm_tag(ppe, e, &copy);
@@ -848,7 +896,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  			goto unlock;
  		}
  		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
-@@ -2250,7 +2984,9 @@
+@@ -2250,7 +3032,9 @@
  
  		ib1 = READ_ONCE(hwe->ib1);
  		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
@@ -859,7 +907,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  			iter->hash = 0xffff;
  			airoha_ppe_foe_remove_flow(ppe, iter);
  			continue;
-@@ -2287,6 +3023,7 @@
+@@ -2287,6 +3071,7 @@
  
  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
  	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
@@ -867,7 +915,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  		tx8_release(ppe, e, true);
  		e->hash = 0xffff;
  		goto unlock;
-@@ -2588,10 +3325,12 @@
+@@ -2588,10 +3373,12 @@
  	entry = airoha_ppe_foe_get_entry_locked(ppe, hash);
  	if (entry) {
  		*copy = *entry;
@@ -882,7 +930,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  		report->valid = airoha_ppe_foe_entry_get_stats(ppe, hash, stats);
  	return !!entry;
  }
-@@ -2603,6 +3342,7 @@
+@@ -2603,6 +3390,7 @@
  	u32 slots[2] = {}, capacity[2] = {}, probes[2] = {};
  	int bank, key;
  
@@ -890,7 +938,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	if (!ac) {
  		seq_puts(m, "qdma=off\n");
  		return;
-@@ -2693,7 +3433,11 @@
+@@ -2693,7 +3481,11 @@
  	struct airoha_foe_entry *hwe;
  
  	spin_lock_bh(&ppe_lock);
@@ -903,7 +951,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	    ((e->tx8_group & TX8_G2_KEY) &&
  	     !tx8_g2_ready(ppe->tx8, e->tx8_banks == BIT(1))))
  		goto out;
-@@ -2722,7 +3466,7 @@
+@@ -2722,7 +3514,7 @@
  	idle = airoha_ppe_entry_idle_time(eth->ppe, e);
  	f->stats.lastused = jiffies - idle * HZ;
  
@@ -912,7 +960,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  		tx8_flow_delta(eth->ppe, e, f);
  	} else if (e->hash != 0xffff) {
  		struct airoha_foe_stats64 stats = {};
-@@ -2854,6 +3598,7 @@
+@@ -2854,6 +3646,7 @@
  		goto error_npu_put;
  	airoha_ppe_hw_init(ppe);
  	tx8_start(ppe);
@@ -920,7 +968,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	airoha_ppe_foe_flow_stats_reset(ppe, npu);
  
  	rcu_assign_pointer(eth->npu, npu);
-@@ -3009,6 +3754,16 @@
+@@ -3009,6 +3802,16 @@
  	ppe->dev.priv = ppe;
  	ppe->eth = eth;
  	eth->ppe = ppe;
@@ -937,7 +985,7 @@ Subject: [PATCH] net: airoha: sample r6 NPU Wi-Fi handoffs without redirecting C
  	if (tx8_ppe_counters && eth->ppe_dma && airoha_is_7581(eth) &&
  	    !IS_ENABLED(CONFIG_NET_AIROHA_FLOW_STATS)) {
  		int bank;
-@@ -3088,6 +3843,9 @@
+@@ -3088,6 +3891,9 @@
  	mutex_lock(&flow_offload_mutex);
  
  	clear_bit(DEV_STATE_REGISTERED, &eth->state);

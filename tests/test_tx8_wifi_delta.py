@@ -31,7 +31,7 @@ class WifiDeltas(unittest.TestCase):
         def full(n):
             lines = [
                 "ppe cdm4=active mode=1 capacity=512 active=512 wifi=256 bridge=128 full=0 errors=0 rejects=0 retry=0",
-                "ppe cdm4_layout=3 alternate=128 spill=128 allow_spill=1",
+                "ppe cdm4_layout=3 alternate=128 spill=128 allow_spill=1 exclusive=32 index_first=0",
                 "ppe cdm4_limit=512 limited=0",
                 f"ppe cdm4_seen={512 * (1 + n)} invalid=0 unmatched=0 changed=0 failed=0",
             ]
@@ -125,7 +125,7 @@ class WifiDeltas(unittest.TestCase):
                 .replace("00002 path=", "00002 place=15 path=")
                 .replace("slot=8 ", "slot=511 ")
                 + "ppe cdm4_limit=512 limited=0\n"
-                + "ppe cdm4_layout=3 alternate=1 spill=1 allow_spill=1\n"
+                + "ppe cdm4_layout=3 alternate=1 spill=1 allow_spill=1 exclusive=1 index_first=0\n"
             )
 
         first, last = snapshot(0), snapshot(9)
@@ -134,6 +134,8 @@ class WifiDeltas(unittest.TestCase):
             ("alternate=1", "alternate=2"),
             ("layout=3", "layout=4"),
             ("allow_spill=1", "allow_spill=0"),
+            ("exclusive=1", "exclusive=2"),
+            ("index_first=0", "index_first=1"),
             ("place=1 ", "place=2 "),
             ("place=15 ", ""),
             ("slot=511 ", "slot=512 "),
@@ -142,7 +144,7 @@ class WifiDeltas(unittest.TestCase):
             ("slot=32 ", "slot=36 "),
             ("capacity=512", "capacity=128"),
             ("ppe cdm4_limit=512 limited=0\n", ""),
-            ("ppe cdm4_layout=3 alternate=1 spill=1 allow_spill=1\n", ""),
+            ("ppe cdm4_layout=3 alternate=1 spill=1 allow_spill=1 exclusive=1 index_first=0\n", ""),
         ):
             with self.subTest(old=old), self.assertRaises(ValueError):
                 check(first.replace(old, new), last.replace(old, new), 1, DOWN, 9, 6300)
@@ -159,7 +161,7 @@ class WifiDeltas(unittest.TestCase):
                 .replace("00002 path=", "00081 place=1 path=")
                 .replace("slot=8 ", "slot=33 ")
                 + "ppe cdm4_limit=512 limited=0\n"
-                + "ppe cdm4_layout=3 alternate=2 spill=0 allow_spill=1\n"
+                + "ppe cdm4_layout=3 alternate=2 spill=0 allow_spill=1 exclusive=0 index_first=0\n"
             )
 
         self.assertTrue(check(shared(0), shared(9), 1, DOWN, 9, 6300)["isolated_match"])

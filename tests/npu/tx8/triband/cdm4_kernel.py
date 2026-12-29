@@ -60,6 +60,7 @@ class Pair(g.Machine):
         self.write_fail = None
         self.torn = None
         self.ops = Counter()
+        self.gates = []
         self.sources = {}
         self.allocated = []
         self.freed = set()
@@ -254,6 +255,8 @@ class Pair(g.Machine):
                     val = -5
                 else:
                     self.rv.put(cdm4.RAM + b, c & 0xFFFFFFFF)
+                    if cdm4.RAM + b == cdm4.CTL + 16:
+                        self.gates.append(c & 0xFFFFFFFF)
             elif b == self.read_fail:
                 val = -5
             else:
@@ -637,8 +640,15 @@ def churn(guest):
             instructions += d.rv.insns
             assert d.sample(h)[1:4] == (slot, 1, amount)
             assert d.tc(idx) == (1, amount) and d.tc(idx) == (0, 0)
+        local = {h & 127 for (h, _, _), slot, _ in live if d.get(d.slot(slot, "place"), 1) != 15}
+        assert d.info("exclusive") == sum((h & 127) not in local for (h, _, _), _, _ in live)
+        assert d.rv.index_reads - reads == 2 * d.info("spill")
+        assert d.info("gate") == d.rv.read(cdm4.CTL + 16)
+        assert d.info("gate") == (cdm4.INDEX_FIRST if epoch else cdm4.GATE)
         report.append(
             {
+                "index_first": epoch > 0,
+                "exclusive": d.info("exclusive"),
                 "replacements": 512 * epoch,
                 "active": d.info("active"),
                 "alternate": d.info("alternate"),
@@ -652,6 +662,8 @@ def churn(guest):
     assert not any(d.info(k) for k in ("active", "alternate", "spill", "faults", "full"))
     assert not any(d.rv.cpu.mem_read(cdm4.HINT, 128)) and not any(d.rv.index.raw)
     assert d.rv.returned == d.rv.calls == 1536
+    assert not d.info("exclusive") and d.info("gate") == cdm4.GATE
+    assert d.gates == [cdm4.GATE, cdm4.INDEX_FIRST, cdm4.GATE]
     return report
 
 

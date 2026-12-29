@@ -35,7 +35,7 @@ PC = rv.UC_RISCV_REG_PC
 RAM, GP = img.SRAM, img.SRAM + 0x13A8
 SLOTS, CTL, SEQ = RAM + 0x5000, RAM + 0x4758, RAM + 0x4E00
 HINT, CACHE, INDEX = RAM + 0x4780, RAM + 0x6480, 0x44110000
-GATE = 2
+GATE, INDEX_FIRST = 2, 258
 SRC, TAB, STACK, END = 0x46000000, 0x46200000, 0x46400000, 0x46510000
 OUT = (0x46600000, 0x46610000)
 TXWI = (0x46800000, 0x46900000)
@@ -518,7 +518,7 @@ def directory_controls(pair, baseline):
     p.put(address + 4, token)
     hint = HINT + (h & 127)
     value = p.read(hint, 1)
-    for wrong in [0, value | 15]:
+    for wrong in [0, 15]:
         p.put(hint, wrong, 1)
         send(h)
     p.put(hint, value, 1)
@@ -549,8 +549,26 @@ def directory_controls(pair, baseline):
     p.put(cache + 4, token)
     send(h, 163)
     assert p.index_reads == before + 6 and p.record(511) == (token + 3, 3, 0, 1237, 0)
+    # The order may change while the native call is in progress. It
+    # never permits another hart to account or reopens a closed gate.
+    p.put(hint, value | 15, 1)
+    for start, end in [(GATE, INDEX_FIRST), (INDEX_FIRST, GATE), (INDEX_FIRST, 0)]:
+        p.put(CTL + 16, start)
+        initial = p.record(511)[1]
+        p.interrupt = lambda: p.put(CTL + 16, end)
+        send(h)
+        p.interrupt = None
+        assert p.record(511)[1] == initial + int(bool(end))
+    p.put(CTL + 16, INDEX_FIRST)
+    p.hart = 3
+    initial = p.record(511)
+    send(h)
+    p.hart = 2
+    send(h | 0x8000)
+    assert p.record(511) == initial
     assert p.history == old.history
     return dict(
+        order_transitions=3,
         cached_handoffs=32,
         cached_directory_reads=0,
         protected_cache_refills=3,
