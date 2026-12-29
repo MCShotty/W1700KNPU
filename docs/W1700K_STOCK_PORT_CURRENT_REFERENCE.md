@@ -1,6 +1,10 @@
 ﻿# W1700K Stock-Port Current Reference
 
-## 2026-12-29 - Current r6 Wi-Fi and firewall packages
+## 2026-12-29 - Current r6 radio and Wi-Fi counters
+
+Regenerate [r6 with the CDM4 observer](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md). Select mt76 release 12, mac80211 release 22, hostapd release 12, firewall4 release 2, FlowSense release 6 and the new CODE `bdb21881…` / DATA `c085f36a…` pair as a unit. Verify `w1700k_mlo=v2`, `w1700k-nstr-v2` and `w1700k_ppe=qdma-v5`. The [board guide](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) covers third-radio trials and counter calibration. TX7 remains the default. The earlier package combinations below describe previous exports.
+
+## 2026-12-29 - Earlier r6 Wi-Fi and firewall packages
 
 Build a fresh export of [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md). The older r6 exports lack a matched station-link ABI. The image verifier now requires `w1700k_mlo=v1` in all five wireless modules, `w1700k-nstr-v1` in wpad and both switches in the packaged firewall defaults. Preserve QDMA v4 and the unchanged TX7 and r6 firmware pairs. Offline checks only.
 

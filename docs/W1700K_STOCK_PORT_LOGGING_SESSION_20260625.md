@@ -1,6 +1,10 @@
 # W1700K Stock-Port Logging Session
 
-## 2026-12-29 - Resume with the matched MLO stack
+## 2026-12-29 - Resume from the r6 STR and accounting checkpoint
+
+Use the [current report](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) and [hardware protocol](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md). Keep `tx8_third_tids=0` and `tx8_cdm4_accounting=1` for the initial baseline. For an isolated STR experiment, compare the third-radio requests with `tx8_probe0` through `tx8_probe2` and synchronized captures. A status timeout leaves ordinary forwarding available. For accounting, collect two same-boot redacted snapshots after warmup, preserving each flow hash, slot and lease. No board or client was used in this session.
+
+## 2026-12-29 - Previous MLO stack
 
 Read [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) before testing. Regenerate the r6 export and verify the installed wireless modules, wpad and firewall. The local TID mask is a scheduling preference. Keep protocol negotiation disabled until the firmware can enforce the agreement for every packet. Confirm actual link use, TSF timing and hardware forwarding separately with clients. Shipping selection remains TX7.
 

@@ -1,8 +1,12 @@
 # Remaining W1700K Work
 
-## December 29, 2026 · Hardware offload and MLO acceptance
+## December 29, 2026 · Prove third-radio use and Wi-Fi handoff attribution
 
-Use [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) with mt76 release 11, mac80211 release 21, hostapd release 11 and firewall4 release 2. Verify a clean configuration and a preserved upgrade separately. Confirm the nft hardware flag, real PPE hits and sustained per-client progress under simultaneous load. Check peer pair restrictions and eMLSR transitions with radio captures and test sleep, wake, link removal and rejoin. A third transmit WCID can stall the radio. Keep ambiguous MLD flows on the host. Negotiated TID maps, aligned multi-link TWT and eMLMR still need firmware support and on-air validation.
+Follow the [board checks](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) on the matched [r6 candidate](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md). Verify the CDM4 MSG1 identifier against controlled wired and Wi-Fi ingress, including bridging, overflow, queue pressure and binding reuse. Compare observer modes 0 and 1 for forwarding cost before considering TC mode 2. Keep direct third-WCID transmission blocked. Use separate baseline and opt-in STR boots. Require clean trial status and synchronized over-the-air evidence for the same client before claiming three simultaneous transmit links.
+
+## December 29, 2026 · Earlier hardware offload and MLO checks
+
+Retain the [previous MLO checks](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) with the current package set above. Verify a clean configuration and a preserved upgrade separately. Confirm the nft hardware flag, real PPE hits and sustained per-client progress under simultaneous load. Check peer pair restrictions and eMLSR transitions with radio captures and test sleep, wake, link removal and rejoin. A third transmit WCID can stall the radio. Keep ambiguous MLD flows on the host. Negotiated TID maps, aligned multi-link TWT and eMLMR still need firmware support and on-air validation.
 
 ## December 28, 2026 · Direct G2 acceptance
 

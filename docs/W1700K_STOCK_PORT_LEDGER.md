@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-29 - MCU station lifetime, guarded STR and CDM4
+
+- [Traced the unsafe ID](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) through the stock station builder and both transmit descriptors. Preserved the acknowledged pair through link changes and added opt-in third-band requests with per-path MPDU confirmation. Corrected duplicate remapping and rejected invalid progress reads on both queues.
+- Counted bound wired and Wi-Fi traffic at the successful RV32 radio handoff. Added FlowSense totals and a [redacted interval check](../tools/tx8_wifi_delta.py). Observations default on for r6. TC deltas remain opt-in.
+- [Offline results](../research/checkpoints/2026-12-29-tx8-air-cdm4/CHECKS.json) include 223 compiled-path handoffs, 384 accounting cases and both r5/r6 recovery replays. The changed image checker reproduced the [shipping TX7 bytes twice](../research/checkpoints/2026-12-29-tx8-air-cdm4/TX7_REPEAT.json). Physical timing, RF overlap and on-board key attribution remain unverified.
+
 ## 2026-12-29 - TX8 r6 flow defaults and MLO
 
 - Added [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) with hardware flow offload requested on clean installs. Firmware and existing user configurations remain untouched.
