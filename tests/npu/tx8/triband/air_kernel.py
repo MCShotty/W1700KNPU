@@ -554,16 +554,30 @@ def run(A, pair, *, ppe_callback=None):
             assert struct.unpack("<3H", u.mem_read(mcu_buffer + 20, 6)) == (p, s, p)
             assert current_pair() == expected
 
-        def rejoin(fail=False):
+        def rejoin(fail=False, partner_band=secondary, members=links):
             nonlocal reply
             reply = -110 if fail else 0
             rc = call(
-                "mt7996_mcu_update_mld_sta", M, VIF, STA, mv + secondary * 0x2000, wcid[secondary]
+                "mt7996_mcu_update_mld_sta",
+                M,
+                VIF,
+                STA,
+                mv + partner_band * 0x2000,
+                wcid[partner_band],
             )
             assert rc & 0xFFFFFFFF == reply & 0xFFFFFFFF
             reply = 0
             fields = struct.unpack("<3HBB", u.mem_read(mcu_buffer + 10, 8))
-            assert fields[:4] == (p, s, p, 3), fields
+            assert fields[:4] == (p, 100 + partner_band, p, members.bit_count()), fields
+            listed = [
+                struct.unpack("<HB", u.mem_read(mcu_buffer + 20 + 4 * i, 3))
+                for i in range(fields[3])
+            ]
+            assert listed == [
+                (100 + b, 12 + b)
+                for b in sorted(range(3), key=IDS.__getitem__)
+                if members & (1 << IDS[b])
+            ]
             return bool(fields[4] & 4)
 
         associate(links)
@@ -609,7 +623,33 @@ def run(A, pair, *, ppe_callback=None):
         assert get(ms + o("mt7996_sta", "peer_mld_links"), 2) == two
         assert current_pair() == expected
         setup_runs["two_to_three"] += 1
-    field(ms, "mt7996_sta", "peer_mld_links", links, 2)
+
+        # A simultaneous add/remove may promote the previously unnamed
+        # station, but only through the regular acknowledged setup path.
+        # Returning to the original bitmap after that must not skip.
+        associate(two)
+        replacement = links & ~(1 << IDS[secondary])
+        local(primary, primary)
+        active(replacement)
+        assert select() == [primary, primary]
+        assert not rejoin(True, spare, replacement)
+        assert current_pair() == p and select() == [primary, primary]
+        assert not rejoin(False, spare, replacement)
+        assert current_pair() == p | ((100 + spare) << 16)
+        assert call("mt7996_tx8_partner", M, ms, replacement, 0) == IDS[spare]
+        local(primary, spare)
+        assert select() == [primary, spare]
+        active(two)
+        local(primary, primary)
+        assert not rejoin(False, secondary, two)
+        assert current_pair() == expected
+        assert call("mt7996_tx8_partner", M, ms, two, 0) == IDS[secondary]
+        local(primary, secondary)
+        assert select() == [primary, secondary] and rejoin(False, secondary, two)
+        setup_runs["replace_and_restore"] += 1
+        active(links)
+        assert not rejoin()
+        assert get(ms + o("mt7996_sta", "tx8_setup_links"), 2) == links
     field(TXQ, "ieee80211_txq", "tid", 0, 1)
 
     class Cleanup:
