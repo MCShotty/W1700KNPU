@@ -14,6 +14,7 @@ enum { MT7996_TXQ_BAND0=18, MT7996_TXQ_BAND1=19, MT7996_TXQ_BAND2=21,
        MT7996_NPU_TX_RING_SIZE=1024, MT7996_WTBL_STA=2047, MT_QFLAG_WED_RING=3,
        DEV_PATH_MTK_WDMA=1, IEEE80211_MLD_MAX_NUM_LINKS=15 };
 #define MT_WCID_FLAG_PS 0
+#define CONN_STATE_PORT_SECURE 2
 #define IEEE80211_EML_CAP_EMLSR_SUPP 1
 #define test_bit(bit,addr) (*(addr)&BIT(bit))
 #define BIT(x) (1u<<(x))
@@ -32,6 +33,8 @@ enum { MT7996_TXQ_BAND0=18, MT7996_TXQ_BAND1=19, MT7996_TXQ_BAND2=21,
 #define mt76_queue_is_emi(q) 0
 #define mt76_queue_is_wed_rro(q) 0
 #define is_mt7992(d) 0
+#define is_mt7990(d) 0
+#define MT7996_DUP_WTBL_NUM 80
 #define is_mt7996(d) 1
 #define mt7996_hw_dev(h) ((h)->dev)
 #define atomic_read(p) (*(p))
@@ -85,10 +88,10 @@ struct mt76_wcid { u32 phy_idx,idx,link_id,link_valid,sta,amsdu,flags; };
 struct mt7996_sta;
 struct mt7996_sta_link { struct mt76_wcid wcid; struct mt7996_sta *sta; bool connected; };
 struct mt7996_vif_link { struct { int band_idx,idx; } mt76; };
-struct mt7996_sta { u8 deflink_id,seclink_id; u16 tx8_emlsr_links; struct mt7996_sta_link *link[15]; };
+struct mt7996_sta { u8 deflink_id,seclink_id; u16 tx8_emlsr_links; u32 tx8_pair; u8 conn_state; struct mt7996_sta_link *link[15]; };
 struct mt7996_vif { int tx8_changing; struct mt7996_vif_link *link[15]; };
 struct ieee80211_link_sta { u8 addr[6]; };
-struct ieee80211_sta { struct mt7996_sta *drv_priv; u8 addr[6]; u16 valid_links,eml_cap; struct ieee80211_link_sta *link[15]; };
+struct ieee80211_sta { struct mt7996_sta *drv_priv; u8 addr[6]; u16 valid_links,eml_cap; bool mlo; struct ieee80211_link_sta *link[15]; };
 struct ieee80211_vif { struct mt7996_vif *drv_priv; u16 valid_links,active_links; };
 struct ieee80211_hw { struct mt7996_dev *dev; };
 struct net_device_path_ctx { void *dev; u8 daddr[6]; };
@@ -172,6 +175,8 @@ int route(unsigned rev, unsigned bands, int mlo, int band, unsigned fault, u32 *
     struct mt76_dev *m=&d.mt76;
     d.npu_bypass_5g=(bands&6)==6;
     tx8_shared_ppe=fault!=8;
+    ms.conn_state=CONN_STATE_PORT_SECURE;
+    ms.tx8_pair=101|(102<<16); sta.mlo=mlo;
     ms.deflink_id=mlo?ids[__builtin_ctz(bands)]:0;
     /* The full three-link fixture uses 5/6 GHz as its only two TX WCIDs. */
     if (mlo && rev==6) {
@@ -209,6 +214,12 @@ int route(unsigned rev, unsigned bands, int mlo, int band, unsigned fault, u32 *
     if(fault==17) sl[band].wcid.flags=BIT(MT_WCID_FLAG_PS);
     if(fault==18) ms.tx8_emlsr_links=sta.valid_links;
     if(fault==19) sta.eml_cap=IEEE80211_EML_CAP_EMLSR_SUPP;
+    if(fault==20) ms.tx8_pair=100|(100<<16);
+    if(fault==21) ms.conn_state=1;
+    if(fault==22) {
+        sl[band].wcid.idx=944;
+        m->wcid[944]=&sl[band].wcid;
+    }
     int rc=rev==5 ? baseline_forward(&hw,&vif,&sta,&ctx,&path) :
                    mt7996_net_fill_forward_path(&hw,&vif,&sta,&ctx,&path);
     if(fault==13) phys[band].q_tx[0]->wed_regs^=0x10;

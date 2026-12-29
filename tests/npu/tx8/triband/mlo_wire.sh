@@ -18,7 +18,8 @@ int main(void)
 }
 SRC
 "$tmp/abi" > "$tmp/wire-abi.h"
-sed -n '/if (cmd == NL80211_CMD_ADD_LINK_STA && params->w1700k_nstr/,/goto fail;/p' \
+sed -n '/if (cmd == NL80211_CMD_ADD_LINK_STA &&$/,/goto fail;/p
+        /if (cmd == NL80211_CMD_ADD_LINK_STA && params->w1700k_nstr/,/goto fail;/p' \
 	"$ap/src/drivers/driver_nl80211.c" > "$tmp/encode.inc"
 test -s "$tmp/encode.inc"
 # libnl provides message allocation and attribute encoding. The station

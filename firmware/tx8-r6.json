@@ -14,25 +14,26 @@
   "provider_patch_sha256": "bfa3e11cb1b40e1b4767cd3b5476d63cef05180f995471725fa0383a17078414",
   "driver_sha256": "a1edd678f29430206dcbb7a57d498b41bd88da24a2a73ed70cb890e67f435b0e",
   "header_sha256": "1519f3555d56931c733d2d092c01dfce3fbaf3c82eb486ededaf0c39d44006ab",
-  "mt76_recipe_sha256": "606aa974410185c0086b9fbc1a98f81a6af4cb096ca1057e03bbff266b70fc1b",
+  "mt76_recipe_sha256": "f55863d2f4eff3a109fbd52bafab33f6ff47684353eebef037b71d653d0b723c",
   "radio_patch_sha256": "8b55f61206ecc18b3abd060f352a0689e76a944c658d1971bfa7a47c736ca6a2",
   "radio_files": {
-    "util.c": "4ecae433bb2441664048e9351e7660333f0f86feb3895d9c02909ab214f0e45d",
-    "mt76_connac_mcu.c": "68fd70f597a52029c5b237faf87cfb00436887d20b8cd3f9eb963ce89585ee4e",
-    "mt76.h": "d7aa5888f7a0fb218301ff15a8b7354613577f3bcca57c8da0eb307215008844",
+    "util.c": "7ca5b2e31fcc869de7ee9f310834d53922a8d4cde9160b69603af4f800154f61",
+    "mt76_connac_mcu.c": "5819852c0fc578e0842f0fe8e0db894fdb87b2d0ad98a1dc5af7aed582e67acf",
+    "mt76.h": "abbb1e982f9d20148bcbbac667b2cadbd8de295760dba863de2cc33b9c9e8933",
     "dma.c": "b1db0e0e518374935d95b086c6439903e355c64cc8fdc2ec3e7c9077da02ab2c",
     "npu.c": "30041ac9e4acd95fd8f34417df7ff62069f87ea4791513b10cf73c7ade7953cf",
     "mt7996/pci.c": "ae334f7648677c82873b3bf25c8b93ee1f3261d4e9595bbf91f9a1e581ede67f",
     "mt7996/dma.c": "4b415efdfa38cb546e52f4ca71ba75ab3330ab13971ad6688ded51266a0536e3",
-    "mt7996/init.c": "6ce596e9e84d6167f2fd738026f6875c414e1d7ea4c1471b1db91508f3a16776",
-    "mt7996/mac.c": "736b859b8772649e79eb147e1830cd076be32469acdca5038dd49fa432fee3c4",
-    "mt7996/main.c": "972e21d4686666cc145642fef615b12ba018284589d6639187bde5eacd101af6",
+    "mt7996/init.c": "45ff23f16fadcc54c6adc74bf5b8eadbfad09591859d4c95dd27ab994834b3dc",
+    "mt7996/mac.c": "1b787794bbfdcd2bccce7d814e24ec8916f69f5301366667e294e213573a48bc",
+    "mt7996/main.c": "9b2a9ebc8ce61467fe9b6fc9b8df36656842ce8955b55868ac296b920f006114",
     "mt7996/npu.c": "f702ab07c5812a742cdaa7f55b51408ece17402c12844888293dd4c085aa8300",
-    "mt7996/mt7996.h": "0cdfbdc52acd9af62679a928644e8cbcf746fd9ab723adb579c95c634b462569",
-    "mt7996/mmio.c": "06ced880c02ba05c0878d5719d80b531c35165f66465034a9a4548ed6cf1deb3",
-    "mt7996/debugfs.c": "cfd3c32b0f83ed9fc0a8381be27a01cf24fa1405bcf9b477196b7edbd35ce94a",
-    "mt7996/mcu.c": "0fcfba3108ad10e0d854dc8ffbd284f743d5bf57565d72d9a47edee48723d0e6",
-    "tx.c": "ad5b9c1ea888a0b82c7b8be1cdbc3d68ea66c4a10788761b080d2edb1b1fb6a1"
+    "mt7996/mt7996.h": "dade9cfe2ff7bd66bf0ffa8bf2f900c085c4ac9626de121f9a8708f09d1cdbce",
+    "mt7996/mmio.c": "b1c2e884917d9e53b02d4cd7053a087ec2eb191a0f82c220063a94cfafdadc3c",
+    "mt7996/debugfs.c": "26f368cc395f0fefb1efa11ac973090f8d2072d12e5aec572be48727608c921a",
+    "mt7996/mcu.c": "a6752e2f269d8415e0a111c4d0ee62c872188d30ac53be33791faa432d636603",
+    "tx.c": "20cbbda8b2463f5d868d9f7f7a87e51dc3f45412ee54bae78f73d8c15095752c",
+    "mac80211.c": "84e1a046d0da83ea025b59fb49e7831560c8152cd41721de8eb115b86adb04f0"
   },
   "wmm_patch_sha256": "ff46415a4b004a06ac711b66387a7857c978d10ddeefc03e2bd9fbfa1efb066c",
   "counter_patch_sha256": "5dde726b2a964f78fd717fefe8a0ff78ab29d870b1843e9e1a26c33442371a4d",
@@ -48,9 +49,13 @@
   "hostapd_patch_sha256": "cdfd4f923ee3c4b122bf5834e015bec2d81d6a9ba2efeda30f4b3dc62bf1508d",
   "mlo_patch_sha256": "ac94d05260708a5062884c00adc7a3364e6fffde27b09bde6a16762f0c7cb8e0",
   "recipes": {
-    "package/kernel/mac80211/Makefile": "1cf07ec98a76c0b175aeff7e5fc09ce4eaf5f0e1f8e8259cecb854678f2585f2",
+    "package/kernel/mac80211/Makefile": "b998bba67106d1a9e19aa7459e0f6c0bb1bf1b165c3703068f72f5cf5c7db472",
     "package/network/config/firewall4/Makefile": "6a93a4f43db49c863a9a7d90f96a1fd84db8a86615b620944d37aa70c7ccba2a",
-    "package/network/services/hostapd/Makefile": "20374213175804dc6cfe61a2ec582f5faf350a844fc0d2f96bbbb9c851dd2d51"
+    "package/network/services/hostapd/Makefile": "1662d5dc1b6f6afc03f0aca598cc366ead758fb72d89285f1500bc883e1baeb9"
   },
-  "recipe_patch_sha256": "1f24f573312b2ccffd0f9c0ba74bda368a6d1919896307b9ca652dca4fa3b5c8"
+  "recipe_patch_sha256": "90451c90d0b5fee7ac622038246b238a3fd604728e1bb2aacb999d34d60968ae",
+  "lifetime_patch_sha256": "9ba0c4b7093af07846b3a79d3af50283380e07c998fdd9172628b55f91344cd1",
+  "air_patch_sha256": "3a0a88f27126ed84bff3faedf499cd021ec784273edd9ffd0e80a607db21d6ef",
+  "peer_cap_patch_sha256": "ad134ac7e8a40e5c21804c35638c4b7db4992d6549b4cc9a9dff325ba4fabe30",
+  "host_cap_patch_sha256": "0fbbae14cedfd703e0fd600fa11ed9316346d7f647b1af0190489ac0a44bd1a4"
 }

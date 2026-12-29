@@ -326,7 +326,7 @@ def verify_r6_defaults(root):
                 current[line[1]] = line[2]
     if sections != [{'flow_offloading': '1', 'flow_offloading_hw': '1'}]:
         raise ValueError('Missing r6 hardware flow offload defaults')
-    if b'w1700k-nstr-v1' not in (root / 'usr/sbin/wpad').read_bytes():
+    if b'w1700k-nstr-v2' not in (root / 'usr/sbin/wpad').read_bytes():
         raise ValueError('Missing r6 wpad NSTR support')
 
 
@@ -338,7 +338,7 @@ def verify_radio_revision(name, info, revision):
         return
     if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):
         mlo = [v for v in info if v.startswith('w1700k_mlo=')]
-        if mlo != (['w1700k_mlo=v1'] if revision.endswith('-tx8-r6') else []):
+        if mlo != (['w1700k_mlo=v2'] if revision.endswith('-tx8-r6') else []):
             raise ValueError(f'{name} does not match the selected TX8 radio revision (MLO)')
     if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
         return

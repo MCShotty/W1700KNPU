@@ -7,6 +7,33 @@
 #include <errno.h>
 #include <string.h>
 typedef uint8_t u8;
+typedef uint32_t u32;
+#define rcu_access_pointer(x) (x)
+#define atomic_read(x) (*(x))
+#define IEEE80211_EML_CAP_EMLMR_SUPPORT 128
+#define IEEE80211_QOS_CTL_TID_MASK 15
+#define IEEE80211_KEY_FLAG_PAIRWISE 1
+#define IEEE80211_TX_CTL_HW_80211_ENCAP BIT(0)
+#define IEEE80211_TX_CTL_TX_OFFCHAN BIT(1)
+#define IEEE80211_TX_CTL_INJECTED BIT(2)
+#define IEEE80211_TX_CTL_NO_ACK BIT(3)
+#define IEEE80211_TX_CTRL_PORT_CTRL_PROTO BIT(4)
+#define IEEE80211_TX_CTRL_PS_RESPONSE BIT(5)
+#define IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS 15
+#define MT76_RESET 1
+#define MT76_STATE_RUNNING 0
+#define ETH_HLEN 14
+#define ETH_P_PAE 0x888e
+#define cpu_to_be16(x) (x)
+#define FIELD_GET(x,y) ((x)&(y))
+#define skb_headlen(s) ((s)->headlen)
+#define ether_addr_equal(a,b) (!memcmp(a,b,6))
+#define IEEE80211_SKB_CB(s) (&(s)->info)
+struct ieee80211_key_conf { int link_id,keyidx,flags; };
+struct ieee80211_tx_info { struct { struct ieee80211_vif *vif; struct ieee80211_key_conf *hw_key;
+                                   unsigned flags; } control; unsigned flags; };
+struct sk_buff { unsigned priority,protocol,headlen; unsigned char data[14]; struct ieee80211_tx_info info; };
+struct mt76_phy { bool offchannel; unsigned state; };
 typedef uint16_t u16;
 #define BIT(x) (1u<<(x))
 #define ARRAY_SIZE(a) (sizeof(a)/sizeof((a)[0]))
@@ -35,28 +62,31 @@ enum {MT_WCID_FLAG_PS, IEEE80211_MLD_MAX_NUM_LINKS=15,
       IEEE80211_EML_CAP_EML_TRANSITION_DELAY=112, IEEE80211_EML_CAP_TRANSITION_TIMEOUT=0x7800,
       IEEE80211_EML_CTRL_EMLSR_MODE=1, IEEE80211_EML_CTRL_EMLMR_MODE=2,
       NL80211_IFTYPE_AP=3, CONN_STATE_PORT_SECURE=2};
-struct mt76_wcid { unsigned link_valid,link_id,phy_idx,idx,flags,sta; };
-struct mt76_dev { bool tx8_dual; void *phys[3]; struct mt76_wcid *wcid[128]; };
+struct mt76_wcid { unsigned link_valid,link_id,phy_idx,idx,flags,sta,hw_key_idx; };
+struct mt76_dev { bool tx8_dual; struct mt76_phy *phys[3]; struct mt76_wcid *wcid[128]; };
 struct mt7996_dev { struct mt76_dev mt76; int tx8_mlo_ps,tx8_mlo_primary,tx8_mlo_secondary;
-                    int tx8_emlsr_updates,tx8_emlsr_errors; };
+                    int tx8_emlsr_updates,tx8_emlsr_errors,tx8_third_blocked; };
 struct ieee80211_hw { struct mt7996_dev *dev; };
 struct mt76_vif_link { u8 band_idx; };
 struct mt7996_vif_link { struct mt76_vif_link mt76; };
-struct mt7996_vif { struct { struct mt76_vif_link *link[15]; } mt76; };
-struct ieee80211_vif { u16 valid_links,active_links; int type;
+struct mt7996_vif { int tx8_changing; struct { struct mt76_vif_link *link[15]; } mt76; };
+struct ieee80211_bss_conf { bool enable_beacon,csa_active; unsigned link_id; };
+struct ieee80211_vif { u16 valid_links,active_links,dormant_links,suspended_links; int type;
+                       struct ieee80211_bss_conf *link_conf[15];
                        struct mt7996_vif *drv_priv; struct mt7996_vif_link *link[15]; };
 struct mt7996_sta_link { struct mt76_wcid wcid; struct mt7996_sta *sta; bool connected; };
-struct mt7996_sta { u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links;
+struct mt7996_sta { u8 deflink_id,seclink_id,conn_state,tx8_last_link; u16 tx8_emlsr_links,peer_mld_links; u32 tx8_pair;
                     struct mt7996_vif *vif; struct mt7996_sta_link *link[15]; };
-struct ieee80211_link_sta { u16 w1700k_nstr; };
-struct ieee80211_sta { u16 valid_links,eml_cap; bool mlo; struct mt7996_sta *drv_priv;
+struct ieee80211_link_sta { u16 w1700k_nstr,w1700k_peer_cap; u8 link_id; struct ieee80211_sta *sta; };
+struct ieee80211_sta { u16 valid_links,eml_cap; bool mlo; u8 addr[6]; struct mt7996_sta *drv_priv;
                        struct ieee80211_link_sta *link[15]; };
 struct ieee80211_txq { struct ieee80211_vif *vif; struct ieee80211_sta *sta; u8 tid; };
 struct ieee80211_eml_params { u8 control,link_id; u16 link_bitmap; };
 struct sta_rec_eht_mld { u8 str_cap[3]; u16 eml_cap; };
 struct mld_link_info { u8 nstr_bitmap_len, nstr_bitmap[2]; };
 static int locks, fail, sent;
-static u8 tx8_tid_secondary=0xaa;
+static u8 tx8_tid_secondary=0xaa,tx8_third_tids;
+static struct mt76_phy phys[3];
 static int mt7996_mcu_set_emlsr_mode(struct mt7996_dev *,struct ieee80211_vif *,
                                      struct ieee80211_sta *,struct ieee80211_eml_params *);
 #include "mlo.inc"
@@ -74,6 +104,7 @@ static int mt7996_mcu_set_emlsr_mode(struct mt7996_dev *d,struct ieee80211_vif *
 static const u8 id[3]={7,2,12};
 static struct mt7996_dev d;
 static struct mt7996_vif mv;
+static struct ieee80211_bss_conf conf[3];
 static struct ieee80211_vif vif;
 static struct mt7996_sta ms;
 static struct ieee80211_sta sta;
@@ -90,13 +121,17 @@ static void setup(void)
     vif=(struct ieee80211_vif){.type=NL80211_IFTYPE_AP,.drv_priv=&mv};
     for(int i=0;i<3;i++) {
         unsigned n=id[i];
-        sl[i]=(struct mt7996_sta_link){.wcid={1,n,i,100+i,0,1},.sta=&ms,.connected=true};
+        sl[i]=(struct mt7996_sta_link){.wcid={1,n,i,100+i,0,1,1},.sta=&ms,.connected=true};
         vl[i].mt76.band_idx=i;
         ms.link[n]=&sl[i]; sta.link[n]=&peer[i]; vif.link[n]=&vl[i];
         mv.mt76.link[n]=&vl[i].mt76;
-        d.mt76.phys[i]=&vl[i]; d.mt76.wcid[100+i]=&sl[i].wcid;
+        peer[i].sta=&sta; peer[i].link_id=n;
+        phys[i].state=BIT(MT76_STATE_RUNNING); vif.link_conf[n]=&conf[i];
+        conf[i]=(struct ieee80211_bss_conf){.enable_beacon=true,.link_id=n};
+        d.mt76.phys[i]=&phys[i]; d.mt76.wcid[100+i]=&sl[i].wcid;
         sta.valid_links|=BIT(n);
     }
+    ms.tx8_pair=101|(102<<16);
     vif.active_links=vif.valid_links=sta.valid_links;
 }
 
@@ -182,4 +217,96 @@ int exercise(void)
     assert(!select_tid(0));
     assert(!locks && d.tx8_emlsr_updates==2);
     return n;
+}
+
+/* Simulate the firmware learning a pair, reassociation,
+ * power transitions and all six orderings of the physical radios. */
+int exercise_air(void)
+{
+    struct ieee80211_key_conf key={.flags=IEEE80211_KEY_FLAG_PAIRWISE,.link_id=-1,.keyidx=1};
+    struct sk_buff skb={.headlen=128,.priority=3,.data={2,3,4,5,6,8},
+        .info={.control={.vif=&vif,.hw_key=&key},.flags=IEEE80211_TX_CTL_HW_80211_ENCAP}};
+    int cases=0;
+    for(int a=0;a<3;a++)for(int b=0;b<3;b++) {
+        if (a==b) continue;
+        int c=3-a-b;
+        setup();
+        ms.deflink_id=id[a];
+        ms.seclink_id=id[b];
+        ms.peer_mld_links=sta.valid_links;
+        u32 pair=(100+a)|((100+b)<<16);
+        mt7996_tx8_pair_result(&ms,pair,0);
+        sta.eml_cap=0;
+        memcpy(sta.addr,skb.data,6);
+        for(int i=0;i<3;i++) {
+            peer[i].w1700k_nstr=0;
+            peer[i].w1700k_peer_cap= i==a ? 0 : 2;
+        }
+        tx8_third_tids=0;
+        assert(!mt7996_tx8_air_phy(&d.mt76,&q,&sl[b].wcid,&skb));
+        for(int mask=0;mask<256;mask++) {
+            tx8_third_tids=mask;
+            for(int tid=0;tid<8;tid++) {
+                skb.priority=tid;
+                struct mt76_wcid *wire=select_tid(tid);
+                assert(wire==&sl[tid%2?b:a].wcid);
+                struct mt76_phy *air=mt7996_tx8_air_phy(&d.mt76,&q,wire,&skb);
+                assert(air==((mask&BIT(tid))?&phys[c]:NULL));
+                assert(wire->idx!=sl[c].wcid.idx);
+                cases++;
+            }
+        }
+        tx8_third_tids=BIT(3); q.tid=skb.priority=3;
+#define CHECK_NO_AIR(expr,val) do { typeof(expr) saved=(expr); (expr)=(val); \
+    assert(!mt7996_tx8_air_phy(&d.mt76,&q,&sl[b].wcid,&skb)); (expr)=saved; } while(0)
+        for(int i=0;i<3;i++) {
+            CHECK_NO_AIR(sl[i].wcid.flags, BIT(MT_WCID_FLAG_PS));
+            CHECK_NO_AIR(sl[i].wcid.hw_key_idx, 0xff);
+            CHECK_NO_AIR(peer[i].w1700k_nstr, BIT(id[(i+1)%3]));
+            CHECK_NO_AIR(peer[i].w1700k_peer_cap, 1);
+            CHECK_NO_AIR(d.mt76.wcid[100+i], NULL);
+            CHECK_NO_AIR(vif.link_conf[id[i]], NULL);
+            CHECK_NO_AIR(conf[i].enable_beacon,false);
+            CHECK_NO_AIR(conf[i].csa_active,true);
+            CHECK_NO_AIR(vif.dormant_links,BIT(id[i]));
+            CHECK_NO_AIR(vif.suspended_links,BIT(id[i]));
+            CHECK_NO_AIR(sl[i].connected, false);
+            CHECK_NO_AIR(phys[i].offchannel, true);
+            CHECK_NO_AIR(phys[i].state, BIT(MT76_RESET));
+            CHECK_NO_AIR(vif.active_links, vif.active_links & ~BIT(id[i]));
+        }
+        CHECK_NO_AIR(peer[c].w1700k_peer_cap,0);
+        CHECK_NO_AIR(sta.eml_cap,IEEE80211_EML_CAP_EMLSR_SUPP);
+        CHECK_NO_AIR(sta.eml_cap,IEEE80211_EML_CAP_EMLMR_SUPPORT);
+        CHECK_NO_AIR(ms.tx8_emlsr_links,sta.valid_links);
+        CHECK_NO_AIR(ms.tx8_pair,0);
+        CHECK_NO_AIR(ms.peer_mld_links,0);
+        CHECK_NO_AIR(ms.conn_state,1);
+        CHECK_NO_AIR(mv.tx8_changing,1);
+        CHECK_NO_AIR(skb.info.control.hw_key,NULL);
+        CHECK_NO_AIR(key.link_id,0);
+        CHECK_NO_AIR(key.flags,0);
+        CHECK_NO_AIR(skb.protocol,ETH_P_PAE);
+        CHECK_NO_AIR(skb.info.control.flags,IEEE80211_TX_CTRL_PORT_CTRL_PROTO);
+        CHECK_NO_AIR(skb.info.control.flags,IEEE80211_TX_CTRL_PS_RESPONSE);
+        CHECK_NO_AIR(skb.info.flags,0);
+        CHECK_NO_AIR(skb.headlen,13);
+        CHECK_NO_AIR(skb.data[0],1);
+#undef CHECK_NO_AIR
+        /* Removing b does not program a replacement. A tentative host
+         * successor c must remain ineligible, including on a lost reply. */
+        ms.seclink_id=id[c];
+        assert(select_tid(3)==&sl[a].wcid);
+        u32 candidate=(100+a)|((100+c)<<16);
+        mt7996_tx8_pair_result(&ms,candidate,-EIO);
+        assert(select_tid(3)==&sl[a].wcid);
+        assert(!mt7996_tx8_named(&ms,100+c));
+        mt7996_tx8_pair_result(&ms,candidate,0);
+        assert(select_tid(3)==&sl[c].wcid);
+        mt7996_tx8_pair_result(&ms,0,0);
+        assert(ms.tx8_pair==candidate);
+        mt7996_tx8_pair_result(&ms,(100+b)|((100+a)<<16),-EIO);
+        assert(!select_tid(3));
+    }
+    return cases;
 }

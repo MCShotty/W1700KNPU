@@ -9,7 +9,7 @@
 #include "wire-abi.h"
 
 static struct sta_info client;
-static unsigned observed, feature;
+static unsigned observed, capacity, feature;
 
 struct sta_info *ap_get_sta(struct hostapd_data *h, const u8 *mac)
 {
@@ -32,6 +32,8 @@ static int send_link(void *priv, struct hostapd_sta_add_params *params)
 
 	n = nlmsg_find_attr(nlmsg_hdr(msg), 0, NL80211_ATTR_W1700K_NSTR);
 	observed = n ? nla_get_u16(n) : 0;
+	n = nlmsg_find_attr(nlmsg_hdr(msg), 0, NL80211_ATTR_MLD_CAPA_AND_OPS);
+	capacity = n ? nla_get_u16(n) : 0;
 	nlmsg_free(msg);
 	return 0;
 fail:
@@ -58,7 +60,8 @@ int main(void)
 				link->nstr_bitmap_len = i;
 				link->nstr_bitmap[0] = 0x80;
 				link->nstr_bitmap[1] = 0x10;
-				observed = 0;
+				client.mld_info.common_info.mld_capa = 0x1002;
+				observed = capacity = 0;
 				rc = hostapd_sta_add(&ap, mac, 1, 0, NULL, 0, 1,
 						     NULL, NULL, NULL, 0, NULL, 0,
 						     NULL, 0, 0, 0, 0, 0, mac, partner,
@@ -68,6 +71,7 @@ int main(void)
 				} else {
 					unsigned expected = i == 1 ? BIT(7) : BIT(7) | BIT(12);
 
+					assert(capacity == (partner && feature ? 0x1002 : 0));
 					assert(!rc && observed == (partner && i ? expected : 0));
 				}
 				cases++;

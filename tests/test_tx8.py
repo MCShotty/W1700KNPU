@@ -72,7 +72,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(files[tx8_candidate.RECIPE], r6['recipe_sha256'])
         patch = (root / 'firmware/patches/openwrt.patch').read_text()
         self.assertIn('$(PKG_RELEASE)-r6', patch)
-        self.assertIn('+PKG_RELEASE:=11\n', patch)
+        self.assertIn('+PKG_RELEASE:=12\n', patch)
         del lock['tx8_revision']
         with self.assertRaisesRegex(ValueError, 'revision'):
             tx8_candidate.selected_revision(lock)
@@ -85,10 +85,10 @@ class CandidateTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'package release'):
             tx8_candidate.select(root, 'r6')
         for name in ('mac80211.ko', 'cfg80211.ko'):
-            for tag in ([], ['w1700k_mlo=v2'], ['w1700k_mlo=v1'] * 2):
+            for tag in ([], ['w1700k_mlo=v1'], ['w1700k_mlo=v2'] * 2):
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
-            verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v1'], 'abc-tx8-r6')
+            verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v2'], 'abc-tx8-r6')
 
     @unittest.skipUnless(shutil.which('clang'), 'requires clang for an ARM64 ELF fixture')
     def test_verifier_reads_mlo_tag_from_modinfo(self):
@@ -96,14 +96,14 @@ class CandidateTests(unittest.TestCase):
         # Exercise the on-disk metadata filter before the revision check.
         src = b'''__attribute__((section(".modinfo"), used))
 const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
-                        "w1700k_mlo=v1\\0w1700k_tx8=r6\\0"
+                        "w1700k_mlo=v2\\0w1700k_tx8=r6\\0"
                         "w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
         fixture = root / 'mt7996e.ko'
         subprocess.run(['clang', '--target=aarch64-linux-gnu', '-x', 'c', '-c', '-', '-o', fixture],
                        input=src, check=True)
         with mock.patch.object(verify_merged_image, 'ROOT', root):
             mod, _, _ = verify_merged_image.module(fixture, '6.18.64')
-        self.assertIn('w1700k_mlo=v1', mod['info'])
+        self.assertIn('w1700k_mlo=v2', mod['info'])
         verify_merged_image.verify_radio_revision(fixture.name, mod['info'], 'test-tx8-r6')
 
     def test_r6_firewall_defaults_and_wpad_binding(self):
@@ -111,7 +111,7 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
         (root / 'etc/config').mkdir(parents=True)
         (root / 'usr/sbin').mkdir(parents=True)
         wpad = root / 'usr/sbin/wpad'
-        wpad.write_bytes(b'w1700k-nstr-v1')
+        wpad.write_bytes(b'w1700k-nstr-v2')
         config = root / 'etc/config/firewall'
         base = ('config defaults\n\toption syn_flood\t1\n\toption input\t\tREJECT\n'
                 '\toption output\t\tACCEPT\n\toption forward\t\tREJECT\n')
@@ -158,7 +158,7 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
             with self.assertRaisesRegex(ValueError, 'PPE revision'):
                 verify_merged_image.verify_radio_revision('airoha-eth.ko', tag, 'abc-tx8-r6')
         for name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
-            tag = ['w1700k_tx8=r6', 'w1700k_mlo=v1']
+            tag = ['w1700k_tx8=r6', 'w1700k_mlo=v2']
             if name == 'mt7996e.ko':
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')

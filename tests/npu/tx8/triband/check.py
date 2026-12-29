@@ -4,22 +4,23 @@ import argparse
 import ctypes as C
 import errno
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path[:0] = [str(ROOT / "tests/npu"), str(ROOT / "tools"), str(HERE.parent)]
-from test_host_queue_publication import function
-import factory
 import admission
-import wmm
-import qdma
+import factory
+import mld_factory
 import mlo as mlo_check
+import qdma
 import source
 import tx8_candidate
+import wmm
+from test_host_queue_publication import function
 
 
 def compile_driver(folder, tree, before):
@@ -40,7 +41,10 @@ def compile_driver(folder, tree, before):
             "size = MT7996_NPU_TX_RING_SIZE;",
             "mphy->q_tx[i] = dev->mt76.phys[band - 1]->q_tx[0];",
         ],
-        "mt7996/dma.c": ["MT_NPU_Q_TX(phy->mt76->band_idx)", "(dev->mt76.tx8_dual ? 0 : hif1_ofs)"],
+        "mt7996/dma.c": [
+            "MT_NPU_Q_TX(phy->mt76->band_idx)",
+            "(dev->mt76.tx8_dual ? 0 : hif1_ofs)",
+        ],
     }.items():
         src = (tree / path).read_text()
         assert all(snippet in src for snippet in snippets)
@@ -52,7 +56,18 @@ def compile_driver(folder, tree, before):
         selected.index("if (dev->mt76.tx8_dual)") : selected.index("} else if (dev->hif2)")
     ]
     layout = "static void configure(struct mt7996_dev *dev, u32 *id, u32 *irq) {\n" + body + "}\n}"
-    bodies = [layout, function(before, name).replace(name, "baseline_forward")]
+    header = (tree / "mt7996/mt7996.h").read_text()
+    limit = header[
+        header.index("static inline u16 mt7996_dup_wtbl_base") : header.index(
+            "void mt7996_dual_hif_set_irq_mask"
+        )
+    ]
+    bodies = [
+        layout,
+        limit,
+        function(header, "mt7996_tx8_named"),
+        function(before, name).replace(name, "baseline_forward"),
+    ]
     bodies += [
         function(main, k)
         for k in ("mt7996_tx8_transition", "mt7996_tx8_link_id", "mt7996_tx8_forward", name)
@@ -121,7 +136,7 @@ def routes(lib, ref):
                             100 + band,
                             12 + band,
                         ]
-                        for fault in ([1, 2, 12, 16, 17, 18, 19] if mlo else []) + [
+                        for fault in ([1, 2, 12, 16, 17, 18, 19, 20, 21] if mlo else []) + [
                             3,
                             4,
                             5,
@@ -133,6 +148,7 @@ def routes(lib, ref):
                             13,
                             14,
                             15,
+                            22,
                         ]:
                             ctrl = (C.c_uint * 3)()
                             assert lib.route(6, mask, mlo, band, fault, ctrl) < 0, (
@@ -144,12 +160,19 @@ def routes(lib, ref):
                             negative += 1
                     bands[str(band)] = list(output) if rc == 0 else None
                 rows[("mlo-" if mlo else "ap-") + str(mask)] = bands
-        paths[f"r{rev}"] = dict(
-            host_depth=list(counts)[:2], radio_register_depth_by_host=list(counts)[2:], lookups=rows
-        )
+        paths[f"r{rev}"] = {
+            "host_depth": list(counts)[:2],
+            "radio_register_depth_by_host": list(counts)[2:],
+            "lookups": rows,
+        }
     assert lib.transition() == 1
     assert lib.route(6, 7, 0, 1, 8, (C.c_uint * 3)()) == -errno.ENODEV
-    return dict(paths=paths, rejected=negative, transition_flushes=2, legacy_guard_restorable=True)
+    return {
+        "paths": paths,
+        "rejected": negative,
+        "transition_flushes": 2,
+        "legacy_guard_restorable": True,
+    }
 
 
 def main(args):
@@ -164,6 +187,7 @@ def main(args):
         result = routes(lib, stock["bands"])
         result.update(
             factory=stock,
+            mld_station_ids=mld_factory.verify(modules),
             mlo=mlo_check.verify(tree, folder, modules["mt_wifi"]),
             wmm_factory=admission.verify(modules["mt_wifi"], profiles),
             wmm_radio=wmm.verify(tree, folder),

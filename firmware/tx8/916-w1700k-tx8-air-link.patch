@@ -1,0 +1,592 @@
+Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the STR air link
+
+--- a/mt76.h
++++ b/mt76.h
+@@ -605,6 +605,9 @@
+ 	struct mt76_wcid *(*txq_select_wcid)(struct mt76_dev *dev,
+ 					      struct ieee80211_txq *txq,
+ 					      struct mt76_wcid *wcid);
++	struct mt76_phy *(*txq_air_phy)(struct mt76_dev *dev,
++					struct ieee80211_txq *txq,
++					struct mt76_wcid *wcid, struct sk_buff *skb);
+ 	int (*tx_prepare_skb)(struct mt76_dev *dev, void *txwi_ptr,
+ 			      enum mt76_txq_id qid, struct mt76_wcid *wcid,
+ 			      struct ieee80211_sta *sta,
+--- a/tx.c
++++ b/tx.c
+@@ -525,6 +525,46 @@
+ 	       q->queued + MT_TXQ_FREE_THR >= q->ndesc;
+ }
+ 
++/* Keep the WCID for PID, completion and non-AQL tracking. The physical
++ * queue and txwi cache follow the requested radio. Never nest queue
++ * locks, and kick a distinct alternate ring before leaving the burst.
++ */
++static int
++mt76_txq_submit(struct mt76_phy *phy, struct mt76_queue *q, enum mt76_txq_id qid,
++		struct ieee80211_txq *txq, struct mt76_wcid *wcid,
++		struct sk_buff *skb, bool *stop, struct mt76_queue **extra)
++{
++	struct mt76_dev *dev = phy->dev;
++	int idx;
++
++	if (dev->tx8_dual && txq->sta && txq->sta->mlo && dev->drv->txq_air_phy) {
++		struct mt76_phy *air = dev->drv->txq_air_phy(dev, txq, wcid, skb);
++		struct mt76_queue *alt = air ? air->q_tx[qid] : NULL;
++
++		if (alt && mt76_queue_is_npu_tx(alt) &&
++		    (!*extra || alt == *extra || alt == q)) {
++			spin_lock(&alt->lock);
++			if (!mt76_txq_stopped(alt)) {
++				struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
++
++				info->hw_queue &= ~MT_TX_HW_QUEUE_PHY;
++				info->hw_queue |= FIELD_PREP(MT_TX_HW_QUEUE_PHY, air->band_idx);
++				idx = __mt76_tx_queue_skb(air, qid, skb, wcid, txq->sta, stop);
++				if (idx >= 0 && alt != q)
++					*extra = alt;
++				spin_unlock(&alt->lock);
++				return idx;
++			}
++			spin_unlock(&alt->lock);
++		}
++	}
++
++	spin_lock(&q->lock);
++	idx = __mt76_tx_queue_skb(phy, qid, skb, wcid, txq->sta, stop);
++	spin_unlock(&q->lock);
++	return idx;
++}
++
+ static int
+ mt76_txq_send_burst(struct mt76_phy *phy, struct mt76_queue *q,
+ 		    struct mt76_txq *mtxq, struct mt76_wcid *wcid)
+@@ -534,6 +574,7 @@
+ 	enum mt76_txq_id qid = mt76_txq_get_qid(txq);
+ 	struct ieee80211_tx_info *info;
+ 	struct sk_buff *skb;
++	struct mt76_queue *extra = NULL;
+ 	int n_frames = 1;
+ 	bool stop = false;
+ 	int idx;
+@@ -558,9 +599,7 @@
+ 		ieee80211_get_tx_rates(txq->vif, txq->sta, skb,
+ 				       info->control.rates, 1);
+ 
+-	spin_lock(&q->lock);
+-	idx = __mt76_tx_queue_skb(phy, qid, skb, wcid, txq->sta, &stop);
+-	spin_unlock(&q->lock);
++	idx = mt76_txq_submit(phy, q, qid, txq, wcid, skb, &stop, &extra);
+ 	if (idx < 0)
+ 		return idx;
+ 
+@@ -583,9 +622,7 @@
+ 			ieee80211_get_tx_rates(txq->vif, txq->sta, skb,
+ 					       info->control.rates, 1);
+ 
+-		spin_lock(&q->lock);
+-		idx = __mt76_tx_queue_skb(phy, qid, skb, wcid, txq->sta, &stop);
+-		spin_unlock(&q->lock);
++		idx = mt76_txq_submit(phy, q, qid, txq, wcid, skb, &stop, &extra);
+ 		if (idx < 0)
+ 			break;
+ 
+@@ -593,6 +630,11 @@
+ 	} while (1);
+ 
+ out:
++	if (extra) {
++		spin_lock(&extra->lock);
++		dev->queue_ops->kick(dev, extra);
++		spin_unlock(&extra->lock);
++	}
+ 	spin_lock(&q->lock);
+ 	dev->queue_ops->kick(dev, q);
+ 	spin_unlock(&q->lock);
+--- a/util.c
++++ b/util.c
+@@ -141,5 +141,5 @@
+ 
+ MODULE_DESCRIPTION("MediaTek MT76x helpers");
+ MODULE_INFO(w1700k_tx8, "r6");
+-MODULE_INFO(w1700k_mlo, "v1");
++MODULE_INFO(w1700k_mlo, "v2");
+ MODULE_LICENSE("Dual BSD/GPL");
+--- a/mt76_connac_mcu.c
++++ b/mt76_connac_mcu.c
+@@ -3621,5 +3621,5 @@
+ MODULE_AUTHOR("Lorenzo Bianconi <lorenzo@kernel.org>");
+ MODULE_DESCRIPTION("MediaTek MT76x connac layer helpers");
+ MODULE_INFO(w1700k_tx8, "r6");
+-MODULE_INFO(w1700k_mlo, "v1");
++MODULE_INFO(w1700k_mlo, "v2");
+ MODULE_LICENSE("Dual BSD/GPL");
+--- a/mt7996/mt7996.h
++++ b/mt7996/mt7996.h
+@@ -326,6 +326,7 @@
+ 	u8 seclink_id;
+ 	u8 conn_state;
+ 	u16 peer_mld_links;
++	u32 tx8_pair; /* primary and secondary WCIDs last acknowledged by the MCU */
+ 	u16 tx8_emlsr_links;
+ 	u8 tx8_last_link;
+ 	u16 fw_mld_idx;
+@@ -340,6 +341,16 @@
+ 
+ 	struct mt7996_vif *vif;
+ };
++
++/* The setup WCID may outlive its association link. The two software
++ * link IDs can therefore disagree with the last firmware station pair.
++ */
++static inline bool mt7996_tx8_named(struct mt7996_sta *msta, u16 wcid)
++{
++	u32 pair = READ_ONCE(msta->tx8_pair);
++
++	return wcid && (wcid == (u16)pair || wcid == (pair >> 16));
++}
+ 
+ struct mt7996_tx8_edca {
+ 	u32 frequency;
+@@ -634,6 +645,7 @@
+ 	struct mt7996_tx8_counters tx8_hw[MT7996_MAX_RADIOS];
+ 	atomic64_t tx8_bad_event, tx8_no_station, tx8_poll_errors;
+ 	atomic64_t tx8_mlo_primary, tx8_mlo_secondary, tx8_mlo_ps;
++	atomic64_t tx8_unconfirmed, tx8_third_prepared, tx8_third_blocked;
+ 	atomic64_t tx8_emlsr_updates, tx8_emlsr_errors, tx8_nstr_records;
+ 
+ 	bool ibf;
+@@ -831,6 +843,9 @@
+ extern bool npu_bypass_5g_with_6g;
+ extern bool tx8_shared_ppe;
+ extern u8 tx8_tid_secondary;
++extern u8 tx8_third_tids;
++struct mt76_phy *mt7996_tx8_air_phy(struct mt76_dev *mdev, struct ieee80211_txq *txq,
++				   struct mt76_wcid *wcid, struct sk_buff *skb);
+ struct mt76_wcid *mt7996_tx8_txq_select(struct mt76_dev *mdev,
+ 				       struct ieee80211_txq *txq,
+ 				       struct mt76_wcid *wcid);
+--- a/mt7996/main.c
++++ b/mt7996/main.c
+@@ -1695,6 +1695,7 @@
+ 	msta->seclink_id = IEEE80211_LINK_UNSPECIFIED;
+ 	msta->conn_state = CONN_STATE_DISCONNECT;
+ 	msta->peer_mld_links = 0;
++	WRITE_ONCE(msta->tx8_pair, 0);
+ 	msta->tx8_last_link = IEEE80211_LINK_UNSPECIFIED;
+ 	msta->tx8_emlsr_links = 0;
+ 	msta->ba_tx_mask = 0;
+@@ -1841,6 +1842,7 @@
+ 	case MT76_STA_EVENT_DISASSOC:
+ 		msta->conn_state = CONN_STATE_DISCONNECT;
+ 		msta->peer_mld_links = 0;
++		WRITE_ONCE(msta->tx8_pair, 0);
+ 		WRITE_ONCE(msta->tx8_emlsr_links, 0);
+ 		WRITE_ONCE(msta->tx8_last_link, IEEE80211_LINK_UNSPECIFIED);
+ 		mt7996_mac_sta_clear_connected(dev, msta);
+@@ -3514,8 +3516,11 @@
+ 
+ 	band = sl->wcid.phy_idx;
+ 	wcid = sl->wcid.idx;
++	if (sta->mlo && (READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE ||
++			 !mt7996_tx8_named(msta, wcid)))
++		goto unavailable;
+ 	if (band > MT_BAND2 || vl->mt76.band_idx != band ||
+-	    !mdev->phys[band] || wcid > MT7996_WTBL_STA || wcid > 0x7ff ||
++	    !mdev->phys[band] || wcid >= mt7996_wtbl_sta_limit(dev) || wcid > 0x7ff ||
+ 	    rcu_dereference(mdev->wcid[wcid]) != &sl->wcid)
+ 		goto stale;
+ 
+--- a/mt7996/mcu.c
++++ b/mt7996/mcu.c
+@@ -3552,7 +3552,7 @@
+ 	return links;
+ }
+ 
+-static void
++static u32
+ mt7996_mcu_sta_mld_setup_tlv(struct mt7996_dev *dev, struct sk_buff *skb,
+ 			     struct ieee80211_vif *vif,
+ 			     struct ieee80211_sta *sta)
+@@ -3568,7 +3568,7 @@
+ 	struct tlv *tlv;
+ 
+ 	if (!(links & BIT(msta->deflink_id)))
+-		return;
++		return 0;
+ 
+ 	msta_link = mt7996_sta_link_protected(dev, msta, msta->deflink_id);
+ 
+@@ -3604,6 +3604,30 @@
+ 		mld_setup_link->bss_idx = link->mt76.idx;
+ 		mld_setup_link++;
+ 	}
++
++	/* The skip bit retains the existing firmware pair. Capture the
++	 * exact two IDs before the MCU takes ownership of this skb.
++	 */
++	if (mld_setup->extra_info & EXTRA_INFO_MLD_SKIP)
++		return 0;
++	return le16_to_cpu(mld_setup->primary_id) |
++	       ((u32)le16_to_cpu(mld_setup->seconed_id) << 16);
++}
++
++static void mt7996_tx8_pair_result(struct mt7996_sta *msta, u32 pair, int error)
++{
++	if (!pair)
++		return;
++
++	/* A lost reply may mean either configuration is live. Only the
++	 * common primary is safe in that case. Never guess a successor.
++	 */
++	if (error) {
++		u16 primary = pair;
++
++		pair = mt7996_tx8_named(msta, primary) ? primary : 0;
++	}
++	WRITE_ONCE(msta->tx8_pair, pair);
+ }
+ 
+ static u32 mt7996_mcu_peer_mld_amsdu_len(u16 max_amsdu_len)
+@@ -3636,7 +3660,7 @@
+ 	unsigned int link_id;
+ 	struct sk_buff *skb;
+ 	struct tlv *tlv;
+-	u16 fw_mld_idx;
++	u16 fw_mld_idx, secondary;
+ 	int len, ret;
+ 
+ 	if (!(links & BIT(msta->deflink_id)))
+@@ -3666,7 +3690,8 @@
+ 	if (links & BIT(msta->seclink_id))
+ 		seclink_id = msta->seclink_id;
+ 	msta_link = mt7996_sta_link_protected(dev, msta, seclink_id);
+-	info->second_id = cpu_to_le16(msta_link->wcid.idx);
++	secondary = msta_link->wcid.idx;
++	info->second_id = cpu_to_le16(secondary);
+ 
+ 	link_info = info->link_info;
+ 	for_each_set_bit(link_id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
+@@ -3700,6 +3725,8 @@
+ 
+ 	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
+ 				    MCU_WMWA_UNI_CMD(PEER_MLD), true);
++	if (dev->mt76.tx8_dual)
++		mt7996_tx8_pair_result(msta, fw_mld_idx | ((u32)secondary << 16), ret);
+ 	if (!ret) {
+ 		msta->peer_mld_links = links;
+ 		msta->fw_mld_idx = fw_mld_idx;
+@@ -3781,6 +3808,7 @@
+ 	struct ieee80211_sta *sta = link_sta ? link_sta->sta : NULL;
+ 	u16 weight = IEEE80211_DEFAULT_AIRTIME_WEIGHT;
+ 	struct sk_buff *skb;
++	u32 pair = 0;
+ 	int ret;
+ 
+ 	if (sta)
+@@ -3835,8 +3863,8 @@
+ 		mt7996_mcu_sta_muru_tlv(dev, skb, link_conf, link_sta);
+ 
+ 		if (sta->mlo) {
+-			mt7996_mcu_sta_mld_setup_tlv(dev, skb, link_conf->vif,
+-						     sta);
++			pair = mt7996_mcu_sta_mld_setup_tlv(dev, skb,
++							    link_conf->vif, sta);
+ 			mt7996_mcu_sta_eht_mld_tlv(dev, skb, sta);
+ 		}
+ 	}
+@@ -3844,6 +3872,8 @@
+ out:
+ 	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
+ 				    MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
++	if (dev->mt76.tx8_dual && pair)
++		mt7996_tx8_pair_result(msta_link->sta, pair, ret);
+ 	if (ret || conn_state == CONN_STATE_DISCONNECT)
+ 		return ret;
+ 
+@@ -3877,6 +3907,8 @@
+ 			      struct mt7996_sta_link *msta_link)
+ {
+ 	struct sk_buff *skb;
++	u32 pair;
++	int ret;
+ 
+ 	skb = __mt76_connac_mcu_alloc_sta_req(&dev->mt76, &link->mt76,
+ 					      &msta_link->wcid,
+@@ -3884,11 +3916,14 @@
+ 	if (IS_ERR(skb))
+ 		return PTR_ERR(skb);
+ 
+-	mt7996_mcu_sta_mld_setup_tlv(dev, skb, vif, sta);
++	pair = mt7996_mcu_sta_mld_setup_tlv(dev, skb, vif, sta);
+ 	mt7996_mcu_sta_eht_mld_tlv(dev, skb, sta);
+ 
+-	return mt76_mcu_skb_send_msg(&dev->mt76, skb,
+-				     MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
++	ret = mt76_mcu_skb_send_msg(&dev->mt76, skb,
++				    MCU_WMWA_UNI_CMD(STA_REC_UPDATE), true);
++	if (dev->mt76.tx8_dual)
++		mt7996_tx8_pair_result(msta_link->sta, pair, ret);
++	return ret;
+ }
+ 
+ void mt7996_mcu_update_sta_rec_bw(void *data, struct ieee80211_sta *sta)
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -924,6 +924,8 @@
+ 		    sl[i]->wcid.phy_idx != vl->band_idx ||
+ 		    __mt76_wcid_ptr(mdev, sl[i]->wcid.idx) != &sl[i]->wcid)
+ 			continue;
++		if (!mt7996_tx8_named(msta, sl[i]->wcid.idx))
++			continue;
+ 		eligible |= BIT(id);
+ 		if (test_bit(MT_WCID_FLAG_PS, &sl[i]->wcid.flags))
+ 			asleep |= BIT(id);
+@@ -942,6 +944,117 @@
+ 	atomic64_inc(i ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
+ 
+ 	return &sl[i]->wcid;
++}
++
++/* W1700K: select an air link independently of the firmware's limited
++ * TX identifier pair. The caller holds RCU. No new station ID is issued.
++ * The fixed-link experiment is opt-in and only for normal encap data
++ * from a three-radio AP with a fully authorized STR peer. Require two
++ * independent partner records carrying that peer's negotiated capacity.
++ */
++static int
++mt7996_tx8_air_link(struct mt76_dev *mdev, struct ieee80211_vif *vif,
++		    struct ieee80211_sta *sta, struct mt76_wcid *wcid,
++		    struct sk_buff *skb)
++{
++	struct ieee80211_tx_info *info = IEEE80211_SKB_CB(skb);
++	struct ieee80211_key_conf *key = info->control.hw_key;
++	struct mt7996_sta *msta = (void *)sta->drv_priv;
++	struct mt7996_vif *mvif;
++	unsigned long links;
++	unsigned int id;
++	u8 tid = skb->priority & IEEE80211_QOS_CTL_TID_MASK;
++	u8 bands = 0, reports = 0;
++	int third = -1;
++
++	if (!mdev->tx8_dual || !tx8_third_tids || tid >= 8 ||
++	    !(tx8_third_tids & BIT(tid)) || !vif || vif->type != NL80211_IFTYPE_AP ||
++	    !sta->mlo || info->control.vif != vif ||
++	    !(info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP) ||
++	    (info->flags & (IEEE80211_TX_CTL_TX_OFFCHAN | IEEE80211_TX_CTL_INJECTED |
++			    IEEE80211_TX_CTL_NO_ACK)) ||
++	    (info->control.flags & (IEEE80211_TX_CTRL_PORT_CTRL_PROTO |
++				    IEEE80211_TX_CTRL_PS_RESPONSE)) ||
++	    skb->protocol == cpu_to_be16(ETH_P_PAE) || skb_headlen(skb) < ETH_HLEN ||
++	    !ether_addr_equal(skb->data, sta->addr) ||
++	    !key || key->link_id >= 0 || key->keyidx < 0 ||
++	    !(key->flags & IEEE80211_KEY_FLAG_PAIRWISE))
++		return -1;
++
++	mvif = (void *)vif->drv_priv;
++	links = READ_ONCE(sta->valid_links);
++	if (msta->vif != mvif || atomic_read(&mvif->tx8_changing) ||
++	    READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE ||
++	    READ_ONCE(msta->tx8_emlsr_links) ||
++	    (READ_ONCE(sta->eml_cap) & (IEEE80211_EML_CAP_EMLSR_SUPP |
++					 IEEE80211_EML_CAP_EMLMR_SUPPORT)) ||
++	    hweight16(links) != 3 || links != READ_ONCE(msta->peer_mld_links) ||
++	    (links & (READ_ONCE(vif->dormant_links) | READ_ONCE(vif->suspended_links))) ||
++	    links & ~(READ_ONCE(vif->valid_links) & READ_ONCE(vif->active_links)) ||
++	    !mt7996_tx8_named(msta, wcid->idx))
++		return -1;
++
++	for_each_set_bit(id, &links, IEEE80211_MLD_MAX_NUM_LINKS) {
++		struct mt7996_sta_link *sl = mt7996_sta_link(msta, id);
++		struct mt76_vif_link *vl = rcu_dereference(mvif->mt76.link[id]);
++		struct ieee80211_link_sta *peer = rcu_dereference(sta->link[id]);
++		struct ieee80211_bss_conf *conf = rcu_dereference(vif->link_conf[id]);
++		struct mt76_phy *phy;
++		u8 band;
++
++		if (!sl || !vl || !peer || peer->sta != sta || peer->link_id != id ||
++		    peer->w1700k_nstr || !conf || !READ_ONCE(conf->enable_beacon) ||
++		    READ_ONCE(conf->csa_active) || conf->link_id != id ||
++		    sl->sta != msta || !READ_ONCE(sl->connected) ||
++		    !sl->wcid.sta || !sl->wcid.link_valid || sl->wcid.link_id != id ||
++		    READ_ONCE(sl->wcid.hw_key_idx) != key->keyidx ||
++		    __mt76_wcid_ptr(mdev, sl->wcid.idx) != &sl->wcid ||
++		    test_bit(MT_WCID_FLAG_PS, &sl->wcid.flags))
++			return -1;
++		if (peer->w1700k_peer_cap) {
++			if (FIELD_GET(IEEE80211_MLD_CAP_OP_MAX_SIMUL_LINKS,
++				      peer->w1700k_peer_cap) < 2)
++				return -1;
++			reports++;
++		}
++
++		band = sl->wcid.phy_idx;
++		if (band >= MT7996_MAX_RADIOS || band != vl->band_idx || (bands & BIT(band)))
++			return -1;
++		phy = mdev->phys[band];
++		if (!phy || phy->offchannel || test_bit(MT76_RESET, &phy->state) ||
++		    !test_bit(MT76_STATE_RUNNING, &phy->state))
++			return -1;
++		bands |= BIT(band);
++		if (mt7996_tx8_named(msta, sl->wcid.idx))
++			continue;
++		if (third >= 0)
++			return -1;
++		third = id;
++	}
++
++	return bands == 7 && reports >= 2 ? third : -1;
++}
++
++struct mt76_phy *mt7996_tx8_air_phy(struct mt76_dev *mdev, struct ieee80211_txq *txq,
++				   struct mt76_wcid *wcid, struct sk_buff *skb)
++{
++	struct mt7996_dev *dev = container_of(mdev, struct mt7996_dev, mt76);
++	struct mt7996_sta_link *sl;
++	struct mt7996_sta *msta;
++	int id;
++
++	if (!tx8_third_tids || txq->tid >= 8 || !(tx8_third_tids & BIT(txq->tid)) ||
++	    (skb->priority & IEEE80211_QOS_CTL_TID_MASK) != txq->tid)
++		return NULL;
++	msta = (void *)txq->sta->drv_priv;
++	id = mt7996_tx8_air_link(mdev, txq->vif, txq->sta, wcid, skb);
++	sl = id < 0 ? NULL : mt7996_sta_link(msta, id);
++	if (!sl || sl->wcid.phy_idx >= MT7996_MAX_RADIOS) {
++		atomic64_inc(&dev->tx8_third_blocked);
++		return NULL;
++	}
++	return mdev->phys[sl->wcid.phy_idx];
+ }
+ 
+ /* The WLAN_IDX in the TXD and TXP must belong to the primary or secondary
+@@ -1141,7 +1254,8 @@
+ 	bool is_8023 = info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP;
+ 	__le32 *ptr = (__le32 *)txwi_ptr;
+ 	u8 *txwi = (u8 *)txwi_ptr;
+-	bool host_txd;
++	struct mt76_wcid *wire_wcid;
++	bool host_txd, fixed_air = false;
+ 	u8 link_id;
+ 
+ 	if (unlikely(tx_info->skb->len <= ETH_HLEN))
+@@ -1149,6 +1263,7 @@
+ 
+ 	if (!wcid)
+ 		wcid = &dev->mt76.global_wcid;
++	t = (struct mt76_txwi_cache *)(txwi + mdev->drv->txwi_size);
+ 
+ 	if ((is_8023 || ieee80211_is_data_qos(hdr->frame_control)) && sta && sta->mlo &&
+ 	    likely(tx_info->skb->protocol != cpu_to_be16(ETH_P_PAE))) {
+@@ -1164,6 +1279,19 @@
+ 			    mt7996_get_tx_wcid(wcid) != wcid)
+ 				return -ENODEV;
+ 			link_id = wcid->link_id;
++			if (is_8023 && tx8_third_tids && t->npu_dma_len &&
++			    qid < MT_TXQ_PSD && t->phy_idx != wcid->phy_idx) {
++				struct mt7996_sta_link *air;
++				int id = mt7996_tx8_air_link(mdev, vif, sta, wcid, tx_info->skb);
++
++				air = id < 0 ? NULL : mt7996_sta_link(msta, id);
++				if (!air || air->wcid.phy_idx != t->phy_idx) {
++					atomic64_inc(&dev->tx8_third_blocked);
++					return -EAGAIN;
++				}
++				link_id = id;
++				fixed_air = true;
++			}
+ 		} else {
+ 			link_id = (tid % 2) ? msta->seclink_id : msta->deflink_id;
+ 		}
+@@ -1180,7 +1308,7 @@
+ 	    wcid != &dev->mt76.global_wcid)
+ 		link_id = wcid->link_id;
+ 
+-	if (link_id != wcid->link_id && link_id != IEEE80211_LINK_UNSPECIFIED) {
++	if (!fixed_air && link_id != wcid->link_id && link_id != IEEE80211_LINK_UNSPECIFIED) {
+ 		if (msta) {
+ 			struct mt7996_sta_link *msta_link =
+ 				mt7996_sta_link(msta, link_id);
+@@ -1194,7 +1322,14 @@
+ 		}
+ 	}
+ 
+-	t = (struct mt76_txwi_cache *)(txwi + mdev->drv->txwi_size);
++	wire_wcid = mt7996_get_tx_wcid(wcid);
++	if (mdev->tx8_dual && sta && sta->mlo && READ_ONCE(msta->peer_mld_links) &&
++	    (!mt7996_tx8_named(msta, wire_wcid->idx) ||
++	     __mt76_wcid_ptr(mdev, wire_wcid->idx) != wire_wcid ||
++	     wcid_to_sta(wire_wcid) != sta)) {
++		atomic64_inc(&dev->tx8_unconfirmed);
++		return -ENODEV;
++	}
+ 	/* The single-buffer MAC-TXP is only needed for small AddBA requests. */
+ 	if (t->npu_dma_len > FIELD_MAX(MT_TXP_BUF_LEN) && !is_8023 &&
+ 	    !is_mt7990(mdev) && mt7996_tx_is_addba_req(tx_info->skb))
+@@ -1240,10 +1375,10 @@
+ 					   tx_info->buf[1].len, DMA_TO_DEVICE);
+ 	}
+ 
+-	wcid = mt7996_get_tx_wcid(wcid);
++	wcid = wire_wcid;
+ 
+ 	/* mt76_tx_status_skb_add() clears info->control.flags */
+-	host_txd = !is_8023 ||
++	host_txd = fixed_air || !is_8023 ||
+ 		   (info->control.flags & (IEEE80211_TX_CTRL_STREAM_CLASSIFIED |
+ 					   IEEE80211_TX_CTRL_EXPLICIT_UP));
+ 
+@@ -1254,6 +1389,14 @@
+ 	if (host_txd)
+ 		mt7996_mac_write_txwi(dev, txwi_ptr, tx_info->skb, wcid, key,
+ 				      pid, qid, 0, link_id);
++
++	if (fixed_air) {
++		/* Keep the acknowledged WCID/BSS in the HIF TXP. Only the
++		 * MAC TXD carries the requested radio, OMAC and WMM context.
++		 */
++		ptr[5] |= cpu_to_le32(MT_TXD5_FL);
++		atomic64_inc(&dev->tx8_third_prepared);
++	}
+ 
+ 	/* MT7996 and MT7992 require driver to provide the MAC TXP for AddBA
+ 	 * req
+--- a/mt7996/mmio.c
++++ b/mt7996/mmio.c
+@@ -18,9 +18,14 @@
+ module_param(wed_enable, bool, 0644);
+ 
+ MODULE_INFO(w1700k_tx8, "r6");
+-MODULE_INFO(w1700k_mlo, "v1");
++MODULE_INFO(w1700k_mlo, "v2");
+ 
+ /* Host TX preferences, not a negotiated TID-to-link agreement. */
++u8 tx8_third_tids;
++module_param(tx8_third_tids, byte, 0444);
++MODULE_PARM_DESC(tx8_third_tids,
++		 "W1700K: opt-in TID mask for fixed third-radio steering on eligible STR peers");
++
+ u8 tx8_tid_secondary = 0xaa;
+ module_param(tx8_tid_secondary, byte, 0444);
+ MODULE_PARM_DESC(tx8_tid_secondary,
+@@ -877,6 +882,7 @@
+ 				SURVEY_INFO_TIME_BSS_RX,
+ 		.token_size = MT7996_TOKEN_SIZE,
+ 		.txq_select_wcid = mt7996_tx8_txq_select,
++		.txq_air_phy = mt7996_tx8_air_phy,
+ 		.tx_prepare_skb = mt7996_tx_prepare_skb,
+ 		.tx_complete_skb = mt76_connac_tx_complete_skb,
+ 		.rx_skb = mt7996_queue_rx_skb,
+--- a/mt7996/debugfs.c
++++ b/mt7996/debugfs.c
+@@ -1118,6 +1118,10 @@
+ 			   atomic64_read(&dev->tx8_emlsr_updates),
+ 			   atomic64_read(&dev->tx8_emlsr_errors),
+ 			   atomic64_read(&dev->tx8_nstr_records));
++		seq_printf(file, "tx8_air: third_tids=%u prepared=%lld blocked=%lld unconfirmed=%lld\n",
++			   tx8_third_tids, atomic64_read(&dev->tx8_third_prepared),
++			   atomic64_read(&dev->tx8_third_blocked),
++			   atomic64_read(&dev->tx8_unconfirmed));
+ 		seq_printf(file, "tx8_wmm_guard: %u\n", tx8_wmm_guard);
+ 		seq_printf(file, "tx8_mcu: extra=%u threshold_us=%u bad=%lld no_sta=%lld poll_err=%lld\n",
+ 			   tx8_mcu_counters, tx8_airtime_us,

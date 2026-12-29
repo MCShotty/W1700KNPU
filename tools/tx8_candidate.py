@@ -17,23 +17,29 @@ RADIO = '911-w1700k-tx8-r6-triband.patch'
 WMM = '912-w1700k-tx8-r6-wmm.patch'
 COUNTERS = '913-w1700k-tx8-r6-counters.patch'
 MLO = '914-w1700k-tx8-r6-mlo.patch'
+LIFETIME = '915-w1700k-mt76-link-lifetime.patch'
+AIR_LINK = '916-w1700k-tx8-air-link.patch'
+PEER_CAP = '515-w1700k-peer-capacity.patch'
+HOST_CAP = '929-w1700k-peer-capacity.patch'
 BACKPORTS = '514-w1700k-nstr-link-station.patch'
 HOSTAPD = '928-w1700k-mld-nstr.patch'
 FIREWALL = '002-w1700k-default-flow-offload.patch'
 RELEASES = 'r6-package-releases.patch'
 PPE = '9999-w1700k-zzzz-qdma-accounting.patch'
 RADIO_PATCHES = ((RADIO, 'radio_patch_sha256'), (WMM, 'wmm_patch_sha256'),
-                 (COUNTERS, 'counter_patch_sha256'), (MLO, 'mlo_patch_sha256'))
+                 (COUNTERS, 'counter_patch_sha256'), (MLO, 'mlo_patch_sha256'),
+                 (LIFETIME, 'lifetime_patch_sha256'), (AIR_LINK, 'air_patch_sha256'))
 R6_PATCHES = RADIO_PATCHES + ((PPE, 'ppe_patch_sha256'), (FIREWALL, 'fw4_patch_sha256'),
-                             (BACKPORTS, 'backports_patch_sha256'), (HOSTAPD, 'hostapd_patch_sha256'))
+                             (BACKPORTS, 'backports_patch_sha256'), (HOSTAPD, 'hostapd_patch_sha256'),
+                             (PEER_CAP, 'peer_cap_patch_sha256'), (HOST_CAP, 'host_cap_patch_sha256'))
 
 
 def overlay_path(name):
     if name == FIREWALL:
         return 'package/network/config/firewall4/patches/' + name
-    if name == BACKPORTS:
+    if name in (BACKPORTS, PEER_CAP):
         return 'package/kernel/mac80211/patches/subsys/' + name
-    if name == HOSTAPD:
+    if name in (HOSTAPD, HOST_CAP):
         return 'package/network/services/hostapd/patches/' + name
     if name == PPE:
         return 'target/linux/airoha/patches-6.18/' + name
@@ -98,7 +104,7 @@ def select(root, revision='r5'):
                 f.write(data)
             lock['openwrt']['changed_files'].append(
                 dict(path=relative, mode='0o644', sha256=digest))
-        substitute(directory / 'patches/openwrt.patch', '+PKG_RELEASE:=7\n', '+PKG_RELEASE:=11\n')
+        substitute(directory / 'patches/openwrt.patch', '+PKG_RELEASE:=7\n', '+PKG_RELEASE:=12\n')
         with (directory / 'patches/openwrt.patch').open('ab') as out:
             out.write(releases)
         for path, digest in spec['recipes'].items():

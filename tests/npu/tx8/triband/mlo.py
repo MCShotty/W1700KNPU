@@ -118,6 +118,8 @@ def verify(tree, folder, elf):
     tag = "+static inline u16 w1700k_nstr_mask"
     decoder = host[host.index(tag) : host.index("\n+}", host.index(tag)) + 3]
     bodies = [
+        function((driver / "mt7996.h").read_text(), "mt7996_tx8_named"),
+        function(mcu, "mt7996_tx8_pair_result"),
         "\n".join(line[1:] for line in decoder.splitlines()),
         mac[mac.index("static u8\nmt7996_tx8_choose") : mac.index("/* The WLAN_IDX in the TXD")],
         function(mcu, "mt7996_tx8_emlsr_bands"),
@@ -155,10 +157,13 @@ def verify(tree, folder, elf):
         assert bytes(out) == expected, (pairs, bytes(out), expected)
     assert records[0][:3] == bytes([7] * 3) and records[7][:3] == bytes([1, 2, 4])
     assert dll.exercise() == 8192
+    assert dll.exercise_air() == 12288
     return {
         "stock_eht_mld_records": [r.hex() for r in records],
         "link_ids": IDS,
         "tid_and_power_cases": 8192,
+        "air_preference_cases": 12288,
+        "mcu_pair_changes": 6,
         "emlsr_bitmaps": 65536,
         "failed_ack_rollback": True,
         "emlmr_advertised": False,
