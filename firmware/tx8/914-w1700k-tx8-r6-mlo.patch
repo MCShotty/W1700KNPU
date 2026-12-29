@@ -224,7 +224,7 @@ Subject: [PATCH] mt76: align r6 MLO queues, power save and channel concurrency w
  		mt7996_wed_check_ppe(dev, &dev->mt76.q_rx[q], msta, skb,
  				     *info);
  		mt76_npu_check_ppe(&dev->mt76, skb, *info);
-@@ -841,6 +853,92 @@
+@@ -841,6 +853,95 @@
  
  	if (!wcid->sta && ieee80211_is_mgmt(fc))
  		txwi[6] |= cpu_to_le32(MT_TXD6_DIS_MAT);
@@ -272,7 +272,8 @@ Subject: [PATCH] mt76: align r6 MLO queues, power save and channel concurrency w
 +	struct mt7996_sta *msta = (void *)sta->drv_priv;
 +	struct mt7996_sta_link *sl[2];
 +	u16 links, eligible = 0, asleep = 0;
-+	u8 ids[2], selected;
++	u8 ids[2], selected, last;
++	u16 emlsr;
 +	int i;
 +
 +	if (!vif || vif->type != NL80211_IFTYPE_AP || txq->tid >= 8 ||
@@ -294,7 +295,7 @@ Subject: [PATCH] mt76: align r6 MLO queues, power save and channel concurrency w
 +		sl[i] = mt7996_sta_link(msta, id);
 +		vl = rcu_dereference(msta->vif->mt76.link[id]);
 +		if (!sl[i] || !vl || sl[i]->sta != msta || !READ_ONCE(sl[i]->connected) ||
-+		    !sl[i]->wcid.link_valid || sl[i]->wcid.link_id != id ||
++		    !sl[i]->wcid.link_valid || !sl[i]->wcid.sta || sl[i]->wcid.link_id != id ||
 +		    sl[i]->wcid.phy_idx != vl->band_idx ||
 +		    __mt76_wcid_ptr(mdev, sl[i]->wcid.idx) != &sl[i]->wcid)
 +			continue;
@@ -302,14 +303,16 @@ Subject: [PATCH] mt76: align r6 MLO queues, power save and channel concurrency w
 +		if (test_bit(MT_WCID_FLAG_PS, &sl[i]->wcid.flags))
 +			asleep |= BIT(id);
 +	}
++	emlsr = READ_ONCE(msta->tx8_emlsr_links);
++	last = READ_ONCE(msta->tx8_last_link);
 +	selected = mt7996_tx8_choose(ids[0], ids[1], eligible, asleep,
-+				    READ_ONCE(msta->tx8_emlsr_links),
-+				    READ_ONCE(msta->tx8_last_link),
-+				    txq->tid, tx8_tid_secondary);
++				    emlsr, last, txq->tid, tx8_tid_secondary);
 +	if (selected == IEEE80211_LINK_UNSPECIFIED)
 +		return NULL;
 +	i = selected != ids[0];
-+	if (asleep && !(asleep & BIT(selected)))
++	/* Count only selections actually changed by power save. */
++	if (asleep && selected != mt7996_tx8_choose(ids[0], ids[1], eligible, 0,
++						  emlsr, last, txq->tid, tx8_tid_secondary))
 +		atomic64_inc(&dev->tx8_mlo_ps);
 +	atomic64_inc(i ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
 +
@@ -317,7 +320,7 @@ Subject: [PATCH] mt76: align r6 MLO queues, power save and channel concurrency w
  }
  
  /* The WLAN_IDX in the TXD and TXP must belong to the primary or secondary
-@@ -1053,7 +1151,19 @@
+@@ -1053,7 +1154,19 @@
  	    likely(tx_info->skb->protocol != cpu_to_be16(ETH_P_PAE))) {
  		u8 tid = tx_info->skb->priority & IEEE80211_QOS_CTL_TID_MASK;
  

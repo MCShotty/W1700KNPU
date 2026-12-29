@@ -224,7 +224,8 @@ def build(destination, *, firmware_directory=None, cold_ring_gate=None, rx_publi
     if tx8:
         spec = tx8_candidate.read_spec(ROOT, revision)
         if revision == 'r6':
-            for name, key in tx8_candidate.R6_PATCHES:
+            package_patch = (tx8_candidate.RELEASES, 'recipe_patch_sha256')
+            for name, key in (*tx8_candidate.R6_PATCHES, package_patch):
                 patch = 'firmware/tx8/' + name
                 digest = image.sha((ROOT / patch).read_bytes())
                 image.require(digest == spec[key], 'tx8-host-patch-pin-mismatch')

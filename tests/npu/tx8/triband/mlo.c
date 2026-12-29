@@ -35,7 +35,7 @@ enum {MT_WCID_FLAG_PS, IEEE80211_MLD_MAX_NUM_LINKS=15,
       IEEE80211_EML_CAP_EML_TRANSITION_DELAY=112, IEEE80211_EML_CAP_TRANSITION_TIMEOUT=0x7800,
       IEEE80211_EML_CTRL_EMLSR_MODE=1, IEEE80211_EML_CTRL_EMLMR_MODE=2,
       NL80211_IFTYPE_AP=3, CONN_STATE_PORT_SECURE=2};
-struct mt76_wcid { unsigned link_valid,link_id,phy_idx,idx,flags; };
+struct mt76_wcid { unsigned link_valid,link_id,phy_idx,idx,flags,sta; };
 struct mt76_dev { bool tx8_dual; void *phys[3]; struct mt76_wcid *wcid[128]; };
 struct mt7996_dev { struct mt76_dev mt76; int tx8_mlo_ps,tx8_mlo_primary,tx8_mlo_secondary;
                     int tx8_emlsr_updates,tx8_emlsr_errors; };
@@ -90,7 +90,7 @@ static void setup(void)
     vif=(struct ieee80211_vif){.type=NL80211_IFTYPE_AP,.drv_priv=&mv};
     for(int i=0;i<3;i++) {
         unsigned n=id[i];
-        sl[i]=(struct mt7996_sta_link){.wcid={1,n,i,100+i,0},.sta=&ms,.connected=true};
+        sl[i]=(struct mt7996_sta_link){.wcid={1,n,i,100+i,0,1},.sta=&ms,.connected=true};
         vl[i].mt76.band_idx=i;
         ms.link[n]=&sl[i]; sta.link[n]=&peer[i]; vif.link[n]=&vl[i];
         mv.mt76.link[n]=&vl[i].mt76;
@@ -138,6 +138,7 @@ int exercise(void)
             }
         }
     }
+    assert(d.tx8_mlo_ps==2048);
     setup();
     tx8_tid_secondary=0xaa;
     assert(select_tid(16)==&sl[1].wcid);
@@ -172,6 +173,9 @@ int exercise(void)
     assert(mt7996_tx8_emlsr_bands(&d,&vif,&sta,&e)<0);
     assert(select_tid(1)==&sl[1].wcid);
     sl[2].connected=true;
+    sl[2].wcid.sta=0;
+    assert(select_tid(1)==&sl[1].wcid);
+    sl[2].wcid.sta=1;
     d.mt76.wcid[102]=NULL;
     assert(select_tid(1)==&sl[1].wcid);
     vif.active_links=BIT(id[0]);

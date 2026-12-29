@@ -303,7 +303,7 @@ def module(path, kernel):
     imports = {s.name for s in table.iter_symbols() if s['st_shndx'] == 'SHN_UNDEF'}
     return dict(path=str(path.relative_to(ROOT)), sha256=sha(path),
                 info=[s.decode() for s in info if s.startswith((b'vermagic=', b'depends=', b'w1700k_tx8=', b'w1700k_wmm=',
-                                                              b'w1700k_counters=', b'w1700k_ppe='))],
+                                                              b'w1700k_counters=', b'w1700k_ppe=', b'w1700k_mlo='))],
                 npu_definitions=sorted(s for s in defined if 'npu' in s),
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
 

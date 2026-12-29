@@ -101,6 +101,11 @@ def verify(tree, folder, elf):
     main = (driver / "main.c").read_text()
     mcu = (driver / "mcu.c").read_text()
     tx = (tree / "tx.c").read_text()
+    init = (driver / "init.c").read_text()
+    assert ".eml_capabilities = IEEE80211_EML_CAP_EMLSR_SUPP," in init
+    assert "IEEE80211_EML_CAP_EMLMR_SUPPORT" not in init
+    assert "NL80211_EXT_FEATURE_AP_NEG_TTLM" not in init
+    assert "NL80211_EXT_FEATURE_W1700K_NSTR" in init
     # The scheduler must resolve the station before choosing a queue.
     schedule = function(tx, "mt76_txq_schedule_list")
     assert (

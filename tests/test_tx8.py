@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -88,6 +89,22 @@ class CandidateTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
             verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v1'], 'abc-tx8-r6')
+
+    @unittest.skipUnless(shutil.which('clang'), 'requires clang for an ARM64 ELF fixture')
+    def test_verifier_reads_mlo_tag_from_modinfo(self):
+        root = self.copy_inputs()
+        # Exercise the on-disk metadata filter before the revision check.
+        src = b'''__attribute__((section(".modinfo"), used))
+const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
+                        "w1700k_mlo=v1\\0w1700k_tx8=r6\\0"
+                        "w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
+        fixture = root / 'mt7996e.ko'
+        subprocess.run(['clang', '--target=aarch64-linux-gnu', '-x', 'c', '-c', '-', '-o', fixture],
+                       input=src, check=True)
+        with mock.patch.object(verify_merged_image, 'ROOT', root):
+            mod, _, _ = verify_merged_image.module(fixture, '6.18.64')
+        self.assertIn('w1700k_mlo=v1', mod['info'])
+        verify_merged_image.verify_radio_revision(fixture.name, mod['info'], 'test-tx8-r6')
 
     def test_r6_firewall_defaults_and_wpad_binding(self):
         root = self.copy_inputs()
