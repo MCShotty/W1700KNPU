@@ -74,6 +74,7 @@ def compile_driver(folder, tree, before):
     ]
     bodies += [
         function(dma, "mt76_dma_sync_idx"),
+        function(dma, "mt76_dma_tx_cleanup_last"),
         function(dma, "mt76_dma_npu_tx_slot_ready"),
         function(radio, "mt7996_npu_txd_init"),
         function(npu, "mt76_npu_dma_add_buf"),
@@ -187,6 +188,7 @@ def main(args):
         result = routes(lib, stock["bands"])
         result.update(
             factory=stock,
+            progress_windows=lib.progress_windows(),
             mld_station_ids=mld_factory.verify(modules),
             mlo=mlo_check.verify(tree, folder, modules["mt_wifi"]),
             wmm_factory=admission.verify(modules["mt_wifi"], profiles),

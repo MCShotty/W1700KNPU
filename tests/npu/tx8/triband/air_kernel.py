@@ -128,8 +128,10 @@ BUS, DRV, OPS = M + 0x10000, M + 0x11000, M + 0x12000
 PHYS = (M, M + 0x13000, M + 0x15000)
 Q = M + 0x18000
 VIF, STA = M + 0x20000, M + 0x30000
-TXQ, SKB, TI, KEY, DATA = M + 0x40000, M + 0x41000, M + 0x42000, M + 0x43000, M + 0x44000
-DESC, ENTRY, CACHE = M + 0x60000, M + 0x70000, M + 0x80000
+TXQ, SKB, TI, KEY, DATA = M + 0x40000, M + 0xA0000, M + 0x42000, M + 0x43000, M + 0x44000
+DESC, ENTRY, CACHE = M + 0x100000, M + 0x180000, M + 0x200000
+STRIDE = 0x40000
+REGMAP, TX_BASE = M + 0xD0000, 0x30D0A0
 STACK, TASK = M + 0xEE000, M + 0xEF000
 IDS = (7, 2, 12)
 
@@ -145,7 +147,7 @@ def run(A, pair):
     u = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
     u.mem_map(0x200000, 0x300000)
     u.mem_map(IMPORTS, 0x20000)
-    u.mem_map(M, 0x100000)
+    u.mem_map(M, 0x300000)
     with (A / "test.elf").open("rb") as stream:
         binary = ELFFile(stream)
         for seg in binary.iter_segments():
@@ -184,6 +186,9 @@ def run(A, pair):
 
     u.reg_write(arm.UC_ARM64_REG_SP_EL0, TASK)
     pending = set()
+    credits = [0, 0]
+    index_error = False
+    kicks = [0, 0]
     status = []
     calls = Counter()
 
@@ -207,6 +212,20 @@ def run(A, pair):
             "__dma_sync_single_for_device",
         ):
             pass
+        elif name in ("regmap_read", "regmap_write"):
+            group, offset = divmod(b - TX_BASE, 16)
+            assert a == REGMAP and group in (0, 1)
+            if name == "regmap_read":
+                assert offset == 12
+                if index_error:
+                    ret = -5
+                else:
+                    put(c, credits[group], 4)
+            else:
+                assert offset == 8
+                kicks[group] = c
+        elif name == "__wake_up":
+            pass
         elif name == "dma_map_page_attrs":
             assert d == 1200
             ret = 0x86000000 + 4096 * calls[name]
@@ -221,9 +240,9 @@ def run(A, pair):
         elif name == "mt76_token_consume":
             ret = 8192 + calls[name]
         elif name == "mt76_tx_status_skb_add":
-            assert a == M and c == SKB
+            assert a == M and c == SKB + len(status) * 0x400
             status.append(b)
-            ret = 64
+            ret = pid
         else:
             raise AssertionError(name)
         u.reg_write(X[0], ret)
@@ -246,6 +265,7 @@ def run(A, pair):
     field(M + o("mt76_dev", "npu_dma"), "mt76_npu_dma_lifetime", "hold", 1, 1)
     mm = M + o("mt76_dev", "mmio")
     field(mm, "mt76_mmio", "npu", TASK)
+    field(TASK, "airoha_npu", "regmap", REGMAP)
     field(mm + o("mt76_mmio", "npu_irq"), "mt76_npu_irq", "running", 1, 1)
     field(DRV, "mt76_driver_ops", "txwi_size", 76, 2)
     field(DRV, "mt76_driver_ops", "txq_air_phy", sym["mt7996_tx8_air_phy"])
@@ -284,8 +304,10 @@ def run(A, pair):
         field(q, "mt76_queue", "flags", 0x200 | group, 2)
         field(q, "mt76_queue", "ndesc", 1024, 4)
         field(q, "mt76_queue", "hw_idx", 18 if not group else 21, 1)
-        field(q, "mt76_queue", "desc", DESC + group * 0x1000)
-        field(q, "mt76_queue", "entry", ENTRY + group * 0x1000)
+        field(q, "mt76_queue", "dev", M)
+        field(q, "mt76_queue", "wed_regs", TX_BASE + group * 16, 4)
+        field(q, "mt76_queue", "desc", DESC + group * STRIDE)
+        field(q, "mt76_queue", "entry", ENTRY + group * STRIDE)
         vl = mv + i * 0x2000
         field(vl, "mt76_vif_link", "band_idx", i, 1)
         field(vl, "mt76_vif_link", "idx", 12 + i, 1)
@@ -317,11 +339,16 @@ def run(A, pair):
 
     class Cleanup:
         def cleanup(self, g, i, ctrl):
-            # Exercise the actual ARM64 cleanup on the RV32-consumed descriptor.
+            # Expose each actual RV32 progress signal through regmap, then run
+            # the entire ARM64 completion walk, including queue accounting.
             q = Q + g * 0x1000
-            put(DESC + g * 0x1000, ctrl, 4)
-            call("mt76_npu_txdesc_cleanup", q, 0)
-            return get(DESC + g * 0x1000, 4)
+            address = DESC + g * STRIDE + i * SIZE
+            assert get(address, 4) == ctrl
+            assert get(q + o("mt76_queue", "tail"), 2) == i
+            credits[g] = (i + 1) % 1024
+            call("mt76_dma_tx_cleanup", M, q, 0)
+            assert get(q + o("mt76_queue", "tail"), 2) == credits[g] and not pending
+            return get(address, 4)
 
     pins = json.loads((ROOT / "firmware/tx8-r6.json").read_bytes())["checked_npu_pair"]
     rv = Session(Cleanup(), pair, [1024, 1024], pins)
@@ -333,31 +360,28 @@ def run(A, pair):
         field(ms, "mt7996_sta", "tx8_pair", (100 + p) | ((100 + s) << 16), 4)
         put(sym["tx8_third_tids"], mask, 1)
         field(TXQ, "ieee80211_txq", "tid", tid, 1)
-        u.mem_write(SKB, bytes(512))
-        field(SKB, "sk_buff", "data", DATA)
-        field(SKB, "sk_buff", "head", DATA)
-        field(SKB, "sk_buff", "end", 2048, 4)
-        field(SKB, "sk_buff", "tail", 1200, 4)
-        field(SKB, "sk_buff", "len", 1200, 4)
-        field(SKB, "sk_buff", "protocol", 8, 2)
-        field(SKB, "sk_buff", "priority", tid, 4)
-        cb = SKB + o("sk_buff", "cb")
+        skb = SKB + len(status) * 0x400
+        cache = CACHE + len(status) * 0x400
+        u.mem_write(skb, bytes(512))
+        field(skb, "sk_buff", "data", DATA)
+        field(skb, "sk_buff", "head", DATA)
+        field(skb, "sk_buff", "end", 2048, 4)
+        field(skb, "sk_buff", "tail", 1200, 4)
+        field(skb, "sk_buff", "len", 1200, 4)
+        field(skb, "sk_buff", "protocol", 8, 2)
+        field(skb, "sk_buff", "priority", tid, 4)
+        cb = skb + o("sk_buff", "cb")
         put(cb, 1 << 14, 4)
         put(cb + 24, VIF)
         put(cb + 32, KEY)
         bf(cb, "ieee80211_tx_info", "tx_time_est", 16)
-        for group in (0, 1):
-            q = Q + group * 0x1000
-            field(q, "mt76_queue", "head", 0, 2)
-            field(q, "mt76_queue", "queued", 0, 2)
-            u.mem_write(DESC + group * 0x1000, bytes(256))
         head = M + o("mt76_dev", "txwi_cache")
-        put(head, CACHE)
-        put(head + 8, CACHE)
-        put(CACHE, head)
-        put(CACHE + 8, head)
-        field(CACHE, "mt76_txwi_cache", "dma_addr", 0x81800000)
-        u.mem_write(CACHE - 76, bytes(76))
+        put(head, cache)
+        put(head + 8, cache)
+        put(cache, head)
+        put(cache + 8, head)
+        field(cache, "mt76_txwi_cache", "dma_addr", 0x81800000 + len(status) * 4096)
+        u.mem_write(cache - 76, bytes(76))
         u.mem_write(TI, bytes(128))
         anchor = s if tid & 1 else p
         chosen = call("mt7996_tx8_txq_select", M, TXQ, wcid[p])
@@ -370,15 +394,17 @@ def run(A, pair):
             2,
             TXQ,
             wcid[anchor],
-            SKB,
+            skb,
             TI,
             TI + 8,
         )
-        assert result == 0 and not pending
+        assert not pending
         fixed = bool(mask & (1 << tid))
         radio = third if fixed else anchor
         group = int(radio != 0)
-        row = bytes(u.mem_read(DESC + group * 0x1000, 208))
+        slot = (rv.moves[group] + len(rv.pending[group])) % 1024
+        assert result == slot, (result, slot)
+        row = bytes(u.mem_read(DESC + group * STRIDE + slot * SIZE, SIZE))
         assert struct.unpack_from("<I", row)[0] == (1 | (76 << 1) | (1200 << 18)), (
             p,
             s,
@@ -388,44 +414,117 @@ def run(A, pair):
         tx = row[16:92]
         d1, d5 = struct.unpack_from("<I", tx, 4)[0], struct.unpack_from("<I", tx, 20)[0]
         flags, token, bss, idx = struct.unpack_from("<HHBH", tx, 32)
-        assert (d1 & 4095, idx, bss, status[-1]) == (
-            100 + anchor,
-            100 + anchor,
-            12 + anchor,
-            wcid[anchor],
-        ), (p, s, tid, mask, hex(d1), idx, bss, hex(status[-1]), anchor, radio)
-        assert ((d1 >> 12) & 3, (d1 >> 25) & 63, (d5 >> 15) & 1) == (radio, 4 + radio, int(fixed))
-        assert flags & 1 and token == 8192 + len(status)
-        assert get(ENTRY + group * 0x1000 + o("mt76_queue_entry", "wcid"), 2) == idx
-        assert get(CACHE + o("mt76_txwi_cache", "phy_idx"), 1) == radio
+        assert (idx, bss, status[-1]) == (100 + anchor, 12 + anchor, wcid[anchor])
+        assert token == 8192 + len(status)
+        if fixed or pid:
+            assert flags & 1 and d1 & 4095 == idx
+            assert ((d1 >> 12) & 3, (d1 >> 25) & 63, (d5 >> 15) & 1) == (
+                radio,
+                4 + radio,
+                int(fixed),
+            )
+        else:
+            # Unclassified 802.3 data may let the firmware build the MAC
+            # descriptor. Fixed-air frames must override this optimization.
+            assert not flags & 1 and not any(tx[:32])
+        assert (
+            get(
+                ENTRY
+                + group * STRIDE
+                + slot * o("mt76_queue_entry", "size")
+                + o("mt76_queue_entry", "wcid"),
+                2,
+            )
+            == idx
+        )
+        assert get(cache + o("mt76_txwi_cache", "phy_idx"), 1) == radio
         assert get(TI + 8) == (Q + group * 0x1000 if (not radio) != (not anchor) else 0)
         # Transfer the same 208 bytes with no field correction. Queue all TIDs
         # before letting either serialized firmware worker consume a group.
-        slot = rv.moves[group] + len(rv.pending[group])
         rv.u.mem_write(RINGS[group] + slot * SIZE, row)
         rv.pending[group].append(
             (slot, radio, tx, struct.unpack_from("<I", row, 4)[0], 1200, token)
         )
         return radio
 
+    def queued(g):
+        return get(Q + g * 0x1000 + o("mt76_queue", "queued"), 4)
+
     counts = Counter()
+    coexisting = 0
     for p, s in permutations(range(3), 2):
-        for mask in (0, 0x24):
+        for mask, pid in ((0, 64), (0x24, 64), (0, 0), (0x24, 0)):
             radios = set()
             for tid in range(8):
                 radio = frame(p, s, tid, mask)
                 counts[radio] += 1
                 radios.add(radio)
             assert len(radios) == (3 if mask else 2)
+            # Leave all eight frames outstanding on the same station and
+            # both physical rings until the doorbells have been checked.
+            assert sum(map(queued, (0, 1))) == 8
+            for g in (0, 1):
+                assert queued(g) == len(rv.pending[g])
+                if queued(g):
+                    call("mt76_dma_kick_queue", M, Q + g * 0x1000)
+                    assert kicks[g] == (credits[g] + queued(g)) % 1024
+            if len(radios) == 3:
+                coexisting += 1
+            if coexisting == 1 and mask:
+                # A stale, out-of-window or failed register read is not
+                # permission to clear the submitted descriptors.
+                for value in (0xFFFFFFFF, 1023, 0):
+                    old = credits[1]
+                    credits[1] = value
+                    index_error = value == 0
+                    call("mt76_dma_tx_cleanup", M, Q + 0x1000, 0)
+                    assert queued(1) == len(rv.pending[1]), (value, queued(1), len(rv.pending[1]))
+                    credits[1] = old
+                    index_error = False
             while any(rv.pending):
                 for g in (0, 1):
                     if rv.pending[g]:
                         rv.service(g)
-    assert len(rv.completed) == 96 and rv.served == counts and rv.copies == 192
-    assert get(M + o("mt7996_dev", "tx8_third_prepared")) == 12
+            assert not queued(0) and not queued(1)
+    assert len(rv.completed) == 192 and rv.served == counts and rv.copies == 384
+    assert coexisting == 12 and get(M + o("mt7996_dev", "tx8_third_prepared")) == 24
+    # A successful zero index after wrap means something different from
+    # a failed read. Test both with five outstanding descriptors on each ring.
+    for g in (0, 1):
+        q = Q + g * 0x1000
+        field(q, "mt76_queue", "head", 2, 2)
+        field(q, "mt76_queue", "tail", 1021, 2)
+        field(q, "mt76_queue", "queued", 5, 4)
+        for i in (1021, 1022, 1023, 0, 1):
+            put(DESC + g * STRIDE + i * SIZE, 1, 4)
+            for name in ("skip_buf0", "skip_buf1"):
+                bf(
+                    ENTRY + g * STRIDE + i * o("mt76_queue_entry", "size"),
+                    "mt76_queue_entry",
+                    name,
+                    1,
+                )
+        for index_error, credit, remaining in (
+            (True, 0, 5),
+            (False, 3, 5),
+            (False, 0, 2),
+            (False, 2, 0),
+        ):
+            credits[g] = credit
+            call("mt76_dma_tx_cleanup", M, q, 0)
+            assert queued(g) == remaining and not pending
+            assert (
+                sum(get(DESC + g * STRIDE + i * SIZE, 4) for i in (1021, 1022, 1023, 0, 1))
+                == remaining
+            )
     return {
         "physical": False,
         "rv32_handoffs": len(rv.completed),
+        "three_radio_bursts": coexisting,
+        "outstanding_per_burst": 8,
+        "stale_progress_controls": 3,
+        "wrap_progress_checks": 8,
+        "without_status_request": 96,
         "gdma_copies": rv.copies,
         "cases": sum(counts.values()),
         "physical_band_requests": dict(counts),

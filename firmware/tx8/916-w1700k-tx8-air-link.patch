@@ -103,6 +103,45 @@ Subject: [PATCH] mt76: keep firmware-approved TX identities independent of the S
  	spin_lock(&q->lock);
  	dev->queue_ops->kick(dev, q);
  	spin_unlock(&q->lock);
+--- a/dma.c
++++ b/dma.c
+@@ -434,15 +434,34 @@
+ static int
+ mt76_dma_tx_cleanup_last(struct mt76_dev *dev, struct mt76_queue *q)
+ {
++	bool npu_tx = dev->tx8_dual && mt76_queue_is_npu_tx(q);
+ 	int last, tail, submitted, completed;
+ 
+-	if (q != dev->q_mcu[MT_MCUQ_FWDL] || !is_mt7996(dev))
++	if (!npu_tx && (q != dev->q_mcu[MT_MCUQ_FWDL] || !is_mt7996(dev)))
+ 		return mt76_dma_read_dma_idx(q, -1);
+ 
+ 	/* Snapshot the published window while enqueue cannot move its head. */
+ 	spin_lock_bh(&q->lock);
+ 	tail = q->tail;
+-	last = mt76_dma_read_dma_idx(q, tail);
++#if IS_ENABLED(CONFIG_MT76_NPU)
++	if (npu_tx) {
++		struct airoha_npu *npu;
++		u32 idx, offset = offsetof(struct mt76_queue_regs, dma_idx);
++
++		/* -1 means flush to the cleanup loop. Zero can be valid
++		 * after wrap. A missing or failed read means no progress.
++		 */
++		last = tail;
++		rcu_read_lock();
++		npu = rcu_dereference(dev->mmio.npu);
++		if (npu && q->wed_regs &&
++		    !regmap_read(npu->regmap, q->wed_regs + offset, &idx) &&
++		    idx < q->ndesc)
++			last = idx;
++		rcu_read_unlock();
++	} else
++#endif
++		last = mt76_dma_read_dma_idx(q, tail);
+ 	submitted = (int)q->head - tail;
+ 	if (submitted < 0)
+ 		submitted += q->ndesc;
 --- a/util.c
 +++ b/util.c
 @@ -141,5 +141,5 @@

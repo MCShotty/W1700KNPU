@@ -4,6 +4,7 @@
 #include <assert.h>
 #include <errno.h>
 #include <stdint.h>
+#include <stddef.h>
 #include <stdbool.h>
 #include <string.h>
 typedef uint8_t u8;
@@ -81,6 +82,7 @@ struct mt76_queue {
     u32 ndesc,hw_idx,flags,wed_regs,desc_dma,head,tail,queued;
     void *desc;
     struct entry *entry;
+    int lock;
 };
 struct mt76_dev;
 struct mt76_phy { struct mt76_dev *dev; struct mt76_queue *q_tx[1]; };
@@ -97,9 +99,22 @@ struct ieee80211_hw { struct mt7996_dev *dev; };
 struct net_device_path_ctx { void *dev; u8 daddr[6]; };
 struct net_device_path { int type; void *dev; struct { u32 wdma_idx,wcid,queue,bss,amsdu; } mtk_wdma; };
 struct mtk_wed_device { bool active; };
-struct airoha_npu {};
+#define MT_MCUQ_FWDL 0
+#define spin_lock_bh(l) assert(++*(l)==1)
+#define spin_unlock_bh(l) assert(--*(l)==0)
+#define rcu_read_lock() ((void)0)
+#define rcu_read_unlock() ((void)0)
+struct airoha_npu { u32 *regmap; };
+static int progress_error;
+static int regmap_read(u32 *map, u32 addr, u32 *value) {
+    assert(addr==0x30d0ac || addr==0x30d0bc);
+    if(progress_error) return -EIO;
+    *value=*map;
+    return 0;
+}
 struct mt76_dev {
-    struct { void *regs; } mmio;
+    struct { void *regs; struct airoha_npu *npu; } mmio;
+    struct mt76_queue *q_mcu[1];
     struct mt76_phy *phys[3];
     struct mt76_wcid *wcid[2048];
     bool tx8_dual,active,ppe,closed;
@@ -270,4 +285,43 @@ u32 cleanup(unsigned group, unsigned index, u32 ctrl) {
     assert(desc[group][index].ctrl == ctrl && (ctrl & 1));
     mt76_npu_txdesc_cleanup(&q[group],index);
     return desc[group][index].ctrl;
+}
+
+/* A failed DMA index read must never let cleanup free outstanding slots.
+ * Check each position relative to a wrapped and unwrapped tail.
+ */
+int progress_windows(void) {
+    const u32 depths[]={0,1,5,512,1019};
+    struct mt76_dev dev={.tx8_dual=true};
+    struct mt76_queue queue={.ndesc=1024};
+    u32 index;
+    struct airoha_npu npu={.regmap=&index};
+    int cases=0;
+
+    for (u32 group=0;group<2;group++) {
+        queue.flags=MT_NPU_Q_TX(group);
+        queue.wed_regs=0x30d0a0+group*16;
+        for (u32 tail=0;tail<1024;tail++) {
+            queue.tail=tail;
+            for (int k=0;k<ARRAY_SIZE(depths);k++) {
+                queue.queued=depths[k];
+                queue.head=(tail+depths[k])%1024;
+                dev.mmio.npu=NULL;
+                assert(mt76_dma_tx_cleanup_last(&dev,&queue)==tail);
+                dev.mmio.npu=&npu;
+                progress_error=1;
+                assert(mt76_dma_tx_cleanup_last(&dev,&queue)==tail);
+                progress_error=0;
+                index=~0u;
+                assert(mt76_dma_tx_cleanup_last(&dev,&queue)==tail);
+                for (index=0;index<=1024;index++) {
+                    u32 distance=(index+1024-tail)%1024;
+                    u32 expected=index<1024 && distance<=depths[k] ? index : tail;
+                    assert(mt76_dma_tx_cleanup_last(&dev,&queue)==expected);
+                    cases++;
+                }
+            }
+        }
+    }
+    return cases;
 }

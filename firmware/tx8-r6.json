@@ -20,7 +20,7 @@
     "util.c": "7ca5b2e31fcc869de7ee9f310834d53922a8d4cde9160b69603af4f800154f61",
     "mt76_connac_mcu.c": "5819852c0fc578e0842f0fe8e0db894fdb87b2d0ad98a1dc5af7aed582e67acf",
     "mt76.h": "abbb1e982f9d20148bcbbac667b2cadbd8de295760dba863de2cc33b9c9e8933",
-    "dma.c": "b1db0e0e518374935d95b086c6439903e355c64cc8fdc2ec3e7c9077da02ab2c",
+    "dma.c": "92476ce1d1cebf884d09e8e7960c4acd4aa462fc95a474c29119bb9f82e0e481",
     "npu.c": "30041ac9e4acd95fd8f34417df7ff62069f87ea4791513b10cf73c7ade7953cf",
     "mt7996/pci.c": "ae334f7648677c82873b3bf25c8b93ee1f3261d4e9595bbf91f9a1e581ede67f",
     "mt7996/dma.c": "4b415efdfa38cb546e52f4ca71ba75ab3330ab13971ad6688ded51266a0536e3",
@@ -55,7 +55,7 @@
   },
   "recipe_patch_sha256": "90451c90d0b5fee7ac622038246b238a3fd604728e1bb2aacb999d34d60968ae",
   "lifetime_patch_sha256": "9ba0c4b7093af07846b3a79d3af50283380e07c998fdd9172628b55f91344cd1",
-  "air_patch_sha256": "3a0a88f27126ed84bff3faedf499cd021ec784273edd9ffd0e80a607db21d6ef",
+  "air_patch_sha256": "1d64d0526c8e38ab19a7030c6676ec8e9f13489446fdcbd1e01d5c89c6f7403c",
   "peer_cap_patch_sha256": "ad134ac7e8a40e5c21804c35638c4b7db4992d6549b4cc9a9dff325ba4fabe30",
   "host_cap_patch_sha256": "0fbbae14cedfd703e0fd600fa11ed9316346d7f647b1af0190489ac0a44bd1a4"
 }
