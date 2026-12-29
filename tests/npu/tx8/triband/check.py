@@ -17,6 +17,7 @@ import factory
 import admission
 import wmm
 import qdma
+import mlo as mlo_check
 import source
 import tx8_candidate
 
@@ -110,12 +111,17 @@ def routes(lib, ref):
                         expected = -errno.ENODEV if mask & 6 == 6 and default == 1 else 0
                         assert rc == expected
                     else:
+                        if mlo and mask == 7 and band == 0:
+                            assert rc == -errno.ENODEV
+                            bands[str(band)] = None
+                            negative += 1
+                            continue
                         assert rc == 0 and list(output) == [
                             ref[str(band)]["group"],
                             100 + band,
                             12 + band,
                         ]
-                        for fault in ([1, 2, 12, 16] if mlo else []) + [
+                        for fault in ([1, 2, 12, 16, 17, 18, 19] if mlo else []) + [
                             3,
                             4,
                             5,
@@ -158,6 +164,7 @@ def main(args):
         result = routes(lib, stock["bands"])
         result.update(
             factory=stock,
+            mlo=mlo_check.verify(tree, folder, modules["mt_wifi"]),
             wmm_factory=admission.verify(modules["mt_wifi"], profiles),
             wmm_radio=wmm.verify(tree, folder),
             accounting=qdma.verify(modules, folder, spec, args.pair),

@@ -258,6 +258,9 @@ def image_versions(root, build, lock):
     if revision.endswith('-tx8-r6') or 'tx8_revision' in lock:
         import tx8_candidate
         spec = tx8_candidate.read_spec(root, 'r6')
+        for recipe_path, digest in spec['recipes'].items():
+            if files.get(recipe_path) != digest or sha(build / recipe_path) != digest:
+                raise ValueError(f'TX8 r6 package recipe mismatch: {recipe_path}')
         for name, key in tx8_candidate.R6_PATCHES:
             patch = tx8_candidate.overlay_path(name)
             if files.get(patch) != spec[key] or sha(build / patch) != spec[key]:
@@ -305,12 +308,38 @@ def module(path, kernel):
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
 
 
+def verify_r6_defaults(root):
+    # The candidate initializes a new config. A sysupgrade may keep a different one.
+    sections = []
+    current = None
+    for raw in (root / 'etc/config/firewall').read_text().splitlines():
+        line = raw.split('#', 1)[0].split()
+        if line[:1] == ['config']:
+            current = None
+            if line[1:2] == ['defaults']:
+                current = {}
+                sections.append(current)
+        elif current is not None and line[:1] == ['option'] and len(line) >= 2:
+            if line[1] in ('flow_offloading', 'flow_offloading_hw'):
+                if line[1] in current or len(line) != 3:
+                    raise ValueError('Ambiguous firewall offload default')
+                current[line[1]] = line[2]
+    if sections != [{'flow_offloading': '1', 'flow_offloading_hw': '1'}]:
+        raise ValueError('Missing r6 hardware flow offload defaults')
+    if b'w1700k-nstr-v1' not in (root / 'usr/sbin/wpad').read_bytes():
+        raise ValueError('Missing r6 wpad NSTR support')
+
+
 def verify_radio_revision(name, info, revision):
     if name == 'airoha-eth.ko':
         tags = [v for v in info if v.startswith('w1700k_ppe=')]
         if tags != (['w1700k_ppe=qdma-v4'] if revision.endswith('-tx8-r6') else []):
             raise ValueError('Ethernet driver does not match the selected PPE revision')
         return
+    if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):
+        mlo = [v for v in info if v.startswith('w1700k_mlo=')]
+        if mlo != (['w1700k_mlo=v1'] if revision.endswith('-tx8-r6') else []):
+            raise ValueError(f'{name} does not match the selected TX8 radio revision (MLO)')
     if name not in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
         return
     tags = [v for v in info if v.startswith('w1700k_tx8=')]
@@ -479,6 +508,10 @@ def main():
         if name == 'mt7996e.ko':
             assert 'mt76_npu_init' in imports
     if revision.endswith('-tx8-r6'):
+        verify_r6_defaults(root)
+        for name in ('cfg80211.ko', 'mac80211.ko'):
+            wireless, _, _ = module(root / 'lib/modules' / release / name, release)
+            verify_radio_revision(name, wireless['info'], revision)
         eth, _, _ = module(root / 'lib/modules' / release / 'airoha-eth.ko', release)
         verify_radio_revision('airoha-eth.ko', eth['info'], revision)
     binding = None

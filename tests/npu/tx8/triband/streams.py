@@ -266,6 +266,10 @@ def run(lib, pair, paths, spec, revision):
     lookups = paths[f"r{revision}"]["lookups"]
     routes = {str(b): lookups[f"ap-{1 << b}"][str(b)] for b in range(3)}
     for case, entries in lookups.items():
+        # A non-anchor MLO WCID is deliberately ineligible for direct TX.
+        # Do not synthesize a separate AP destination for that link.
+        if revision == 6:
+            entries = {key: path for key, path in entries.items() if path is not None}
         start = machine.served.copy()
         for tick in range(12):
             for key, path in entries.items():

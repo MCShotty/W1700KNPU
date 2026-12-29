@@ -21,7 +21,8 @@ class CandidateTests(unittest.TestCase):
         root = Path(tmp.name)
         for name in ('tx8.json', 'tx8-r6.json', *('tx8/' + name for name, _ in tx8_candidate.R6_PATCHES),
                      'source-lock.json', 'overlay/openwrt/version',
-                     'patches/openwrt.patch', 'build.config', 'tx8/' + tx8_candidate.PROVIDER):
+                     'patches/openwrt.patch', 'build.config', 'tx8/' + tx8_candidate.PROVIDER,
+                     'tx8/' + tx8_candidate.RELEASES):
             target = root / 'firmware' / name
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / 'firmware' / name, target)
@@ -70,12 +71,48 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(files[tx8_candidate.RECIPE], r6['recipe_sha256'])
         patch = (root / 'firmware/patches/openwrt.patch').read_text()
         self.assertIn('$(PKG_RELEASE)-r6', patch)
-        self.assertIn('+PKG_RELEASE:=10\n', patch)
+        self.assertIn('+PKG_RELEASE:=11\n', patch)
         del lock['tx8_revision']
         with self.assertRaisesRegex(ValueError, 'revision'):
             tx8_candidate.selected_revision(lock)
         with self.assertRaisesRegex(ValueError, 'Unknown'):
             tx8_candidate.read_spec(root, 'r99')
+
+    def test_r6_package_versions_and_wireless_modules(self):
+        root = self.copy_inputs()
+        (root / 'firmware/tx8' / tx8_candidate.RELEASES).write_text('wrong')
+        with self.assertRaisesRegex(ValueError, 'package release'):
+            tx8_candidate.select(root, 'r6')
+        for name in ('mac80211.ko', 'cfg80211.ko'):
+            for tag in ([], ['w1700k_mlo=v2'], ['w1700k_mlo=v1'] * 2):
+                with self.assertRaisesRegex(ValueError, 'radio revision'):
+                    verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
+            verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v1'], 'abc-tx8-r6')
+
+    def test_r6_firewall_defaults_and_wpad_binding(self):
+        root = self.copy_inputs()
+        (root / 'etc/config').mkdir(parents=True)
+        (root / 'usr/sbin').mkdir(parents=True)
+        wpad = root / 'usr/sbin/wpad'
+        wpad.write_bytes(b'w1700k-nstr-v1')
+        config = root / 'etc/config/firewall'
+        base = ('config defaults\n\toption syn_flood\t1\n\toption input\t\tREJECT\n'
+                '\toption output\t\tACCEPT\n\toption forward\t\tREJECT\n')
+        config.write_text(base)
+        patch = root / 'firmware/tx8' / tx8_candidate.FIREWALL
+        subprocess.run(['patch', '-s', '-p2', '--fuzz=0', '-i', patch], cwd=root, check=True)
+        valid = config.read_text()
+        verify_merged_image.verify_r6_defaults(root)
+        for bad in (base, valid.replace('offloading_hw\t1', 'offloading_hw\t0'),
+                    valid.replace('offloading\t1', 'offloading\t0'),
+                    valid + ' option flow_offloading 0\n', valid.replace('defaults', 'zone')):
+            config.write_text(bad)
+            with self.assertRaisesRegex(ValueError, 'offload'):
+                verify_merged_image.verify_r6_defaults(root)
+        config.write_text(valid)
+        wpad.write_bytes(b'previous wpad')
+        with self.assertRaisesRegex(ValueError, 'wpad'):
+            verify_merged_image.verify_r6_defaults(root)
 
     def test_g2_allocation_qualification_and_legacy_controls(self):
         tool = ROOT / 'tests/npu/tx8/triband/counter_driver.py'
@@ -104,7 +141,7 @@ class CandidateTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):
                 verify_merged_image.verify_radio_revision('airoha-eth.ko', tag, 'abc-tx8-r6')
         for name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko'):
-            tag = ['w1700k_tx8=r6']
+            tag = ['w1700k_tx8=r6', 'w1700k_mlo=v1']
             if name == 'mt7996e.ko':
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')

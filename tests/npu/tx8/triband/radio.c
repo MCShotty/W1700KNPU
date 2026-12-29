@@ -13,6 +13,9 @@ enum mt76_band_id { MT_BAND0, MT_BAND1, MT_BAND2 };
 enum { MT7996_TXQ_BAND0=18, MT7996_TXQ_BAND1=19, MT7996_TXQ_BAND2=21,
        MT7996_NPU_TX_RING_SIZE=1024, MT7996_WTBL_STA=2047, MT_QFLAG_WED_RING=3,
        DEV_PATH_MTK_WDMA=1, IEEE80211_MLD_MAX_NUM_LINKS=15 };
+#define MT_WCID_FLAG_PS 0
+#define IEEE80211_EML_CAP_EMLSR_SUPP 1
+#define test_bit(bit,addr) (*(addr)&BIT(bit))
 #define BIT(x) (1u<<(x))
 #define ARRAY_SIZE(x) (sizeof(x)/sizeof(x[0]))
 #define BUILD_BUG_ON(x) _Static_assert(!(x),"size")
@@ -78,14 +81,14 @@ struct mt76_queue {
 };
 struct mt76_dev;
 struct mt76_phy { struct mt76_dev *dev; struct mt76_queue *q_tx[1]; };
-struct mt76_wcid { u32 phy_idx,idx,link_id,link_valid,sta,amsdu; };
+struct mt76_wcid { u32 phy_idx,idx,link_id,link_valid,sta,amsdu,flags; };
 struct mt7996_sta;
 struct mt7996_sta_link { struct mt76_wcid wcid; struct mt7996_sta *sta; bool connected; };
 struct mt7996_vif_link { struct { int band_idx,idx; } mt76; };
-struct mt7996_sta { u8 deflink_id; struct mt7996_sta_link *link[15]; };
+struct mt7996_sta { u8 deflink_id,seclink_id; u16 tx8_emlsr_links; struct mt7996_sta_link *link[15]; };
 struct mt7996_vif { int tx8_changing; struct mt7996_vif_link *link[15]; };
 struct ieee80211_link_sta { u8 addr[6]; };
-struct ieee80211_sta { struct mt7996_sta *drv_priv; u8 addr[6]; u16 valid_links; struct ieee80211_link_sta *link[15]; };
+struct ieee80211_sta { struct mt7996_sta *drv_priv; u8 addr[6]; u16 valid_links,eml_cap; struct ieee80211_link_sta *link[15]; };
 struct ieee80211_vif { struct mt7996_vif *drv_priv; u16 valid_links,active_links; };
 struct ieee80211_hw { struct mt7996_dev *dev; };
 struct net_device_path_ctx { void *dev; u8 daddr[6]; };
@@ -170,6 +173,11 @@ int route(unsigned rev, unsigned bands, int mlo, int band, unsigned fault, u32 *
     d.npu_bypass_5g=(bands&6)==6;
     tx8_shared_ppe=fault!=8;
     ms.deflink_id=mlo?ids[__builtin_ctz(bands)]:0;
+    /* The full three-link fixture uses 5/6 GHz as its only two TX WCIDs. */
+    if (mlo && rev==6) {
+        ms.deflink_id=ids[1];
+        ms.seclink_id=ids[2];
+    }
     memset(m->wcid,0,sizeof(m->wcid));
     for(int i=0;i<3;i++) {
         if (!(bands&BIT(i)) || (!mlo && i!=band)) continue;
@@ -198,6 +206,9 @@ int route(unsigned rev, unsigned bands, int mlo, int band, unsigned fault, u32 *
     if(fault==14) phys[band].q_tx[0]->flags^=1;
     if(fault==15) sl[band].wcid.link_id=12;
     if(fault==16) sl[band].wcid.link_valid=false;
+    if(fault==17) sl[band].wcid.flags=BIT(MT_WCID_FLAG_PS);
+    if(fault==18) ms.tx8_emlsr_links=sta.valid_links;
+    if(fault==19) sta.eml_cap=IEEE80211_EML_CAP_EMLSR_SUPP;
     int rc=rev==5 ? baseline_forward(&hw,&vif,&sta,&ctx,&path) :
                    mt7996_net_fill_forward_path(&hw,&vif,&sta,&ctx,&path);
     if(fault==13) phys[band].q_tx[0]->wed_regs^=0x10;
