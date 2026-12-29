@@ -2,7 +2,11 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
-## TX8 r6 tri-band experiment · December 28, 2026
+## TX8 r6 tri-band experiment · December 29, 2026
+
+[Hardware flow defaults and Wi-Fi 7 multi-link changes](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) · [Test results](research/checkpoints/2026-12-29-tx8-mlo/CHECKS.json)
+
+Fresh r6 configurations enable both OpenWrt flow-offload settings. A preserved firewall configuration can override those defaults. Hardware offload can bypass SQM/CAKE. The new AP path passes client restrictions to the radio, handles eMLSR mode updates and selects an awake link before choosing a transmit ring. Use the matched r6 packages together. Physical radio timing, negotiated TID-to-link mapping and eMLMR remain open.
 
 [Direct G2 and QDMA v4](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) · [Factory G2 investigation](research/checkpoints/2026-12-28-tx8-g2/REPORT.md) · [Wi-Fi flow accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) · [Radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md) · [Wi-Fi admission and burst results](research/checkpoints/2026-12-28-tx8-admission/REPORT.md) · [Factory replay and r6 results](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) · [Hardware test protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md) · [Matched r6 files](firmware/tx8-r6.json)
 
@@ -14,7 +18,7 @@ python3 tests/npu/tx8/replay.py --revision r6
 python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 ```
 
-R6 uses **mt76 release 10 and QDMA v4**. Its optional WMM guard uses radio airtime and host completions. G0/G1 provide 91 flow counters per bank and can include routed Wi-Fi ingress. The new opt-in direct mode checks each bank against ordinary counters before permitting up to 126 additional unmetered wired entries. The ARM64 simulation held 434 directional bindings with both banks qualified. Physical attribution and throughput still need a board test.
+R6 uses **mt76 release 11 and QDMA v4**. Its optional WMM guard uses radio airtime and host completions. G0/G1 provide 91 flow counters per bank and can include routed Wi-Fi ingress. The new opt-in direct mode checks each bank against ordinary counters before permitting up to 126 additional unmetered wired entries. The ARM64 simulation held 434 directional bindings with both banks qualified. Physical attribution and throughput still need a board test.
 
 The [read-only snapshot tool](tools/tx8_counter_snapshot.sh) reports each bank's progress without client addresses. G2 and direct Wi-Fi downlink probes remain separate experiments. G2 accounting defaults to off. See the [hardware checks](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation) before selecting a mode.
 

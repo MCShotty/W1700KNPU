@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-29 - TX8 r6 flow defaults and MLO
+
+- Added [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) with hardware flow offload requested on clean installs. Firmware and existing user configurations remain untouched.
+- Recovered the factory EHT station record and compared all eight STR pair combinations. Passed the client NSTR bitmap through a paired extension, preserved eMLSR state on failed updates, selected the TX queue before submission and guarded sleeping and third transmit IDs.
+- Compiled the wireless drivers for ARM64 and hostapd natively. Emulation includes three-client bindings, power-save steering, radio command bytes and safe fallback. No new flashable image or physical results.
+
 ## 2026-12-28 - Direct G2 accounting for TX8 r6
 
 - The [QDMA v4 driver](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) searches both bitmap words, uses explicit per-bank qualification and preserves the full ID for tags, reads and retirement. ID 0 stays reserved and 127 disables counting.

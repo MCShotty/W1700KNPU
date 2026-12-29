@@ -1,5 +1,9 @@
 ﻿# W1700K Stock-Port Current Reference
 
+## 2026-12-29 - Current r6 Wi-Fi and firewall packages
+
+Build a fresh export of [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md). The older r6 exports lack a matched station-link ABI. The image verifier now requires `w1700k_mlo=v1` in all five wireless modules, `w1700k-nstr-v1` in wpad and both switches in the packaged firewall defaults. Preserve QDMA v4 and the unchanged TX7 and r6 firmware pairs. Offline checks only.
+
 ## 2026-12-28 - Current r6 Ethernet revision
 
 Re-export [r6 with QDMA v4](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md). The verifier requires `w1700k_ppe=qdma-v4`. The firmware pair and mt76 release 10 remain unchanged. `tx8_g2_direct` selects wired banks for verification with the live G0/G1 counters. Direct accounting and legacy paired probes are mutually exclusive and off by default. A failed bank remains on the ordinary path if the controller is usable.

@@ -1,5 +1,9 @@
 # Remaining W1700K Work
 
+## December 29, 2026 · Hardware offload and MLO acceptance
+
+Use [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) with mt76 release 11, mac80211 release 21, hostapd release 11 and firewall4 release 2. Verify a clean configuration and a preserved upgrade separately. Confirm the nft hardware flag, real PPE hits and sustained per-client progress under simultaneous load. Check peer pair restrictions and eMLSR transitions with radio captures and test sleep, wake, link removal and rejoin. A third transmit WCID can stall the radio. Keep ambiguous MLD flows on the host. Negotiated TID maps, aligned multi-link TWT and eMLMR still need firmware support and on-air validation.
+
 ## December 28, 2026 · Direct G2 acceptance
 
 [Validate QDMA v4 on the W1700K](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation). Keep G2 off in the baseline. Test LAN and WAN independently. Compare the five reference tags and live counts around 63/64 to external captures. Verify rebinds, drops, meter isolation, CPU overhead and throughput. The offline ARM64 test covers 434 simultaneous directional assignments under modeled MMIO. No physical attribution or performance result is available.

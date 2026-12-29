@@ -1,5 +1,9 @@
 # W1700K Stock-Port Logging Session
 
+## 2026-12-29 - Resume with the matched MLO stack
+
+Read [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) before testing. Regenerate the r6 export and verify the installed wireless modules, wpad and firewall. The local TID mask is a scheduling preference. Keep protocol negotiation disabled until the firmware can enforce the agreement for every packet. Confirm actual link use, TSF timing and hardware forwarding separately with clients. Shipping selection remains TX7.
+
 ## 2026-12-28 - Seven-bit G2 controls
 
 [Replaced the three software failure modes in the r6 driver](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md), exercised the allocation boundary and tested bank-specific qualification. The new ARM64 replay executes the compiled driver with modeled QDMA registers and SRAM/DRAM tables. The original stock tests still reproduce the vendor behavior. External captures remain required for physical attribution.

@@ -1,5 +1,7 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
+**TX8 r6 · December 29.** The [r6 multi-link forwarding](../research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) update carries the client’s NSTR partner IDs from hostapd into the MT7996 EHT station record. Factory `UniCmdStaRecEhtMld` at module offset `0xb11c0` builds a physical-band STR matrix in bytes 7–9 and copies EML capabilities into bytes 10–11. The r6 AP now selects a transmit station before locking the queue. The firmware accepts the primary and secondary link WCIDs for each client, independently of the number of radios.
+
 **TX8 r6 QDMA v4.** [Direct G2 accounting](../research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) uses two allocation words per bank and preserves bits 0–6 of each ID from the PPE entry to the QDMA selector. The replacement driver verifies five tags on each requested bank before standalone accounting. The v3 paired diagnostics remain available in a separate mode.
 
 **TX8 r6 QDMA v3.** [The G2 trace](../research/checkpoints/2026-12-28-tx8-g2/REPORT.md) supersedes the earlier interpretation of the register at offset `0x800`. Bit 31 enables counting, bit 3 selects CPU RX and bits 0–2 include drops. The stock frame engine initializes G2 to mode 5. A forced table lookup sets bit 6 of the tag while the counter reader requests the original index. The v3 driver paired the two candidates for diagnostics only.
