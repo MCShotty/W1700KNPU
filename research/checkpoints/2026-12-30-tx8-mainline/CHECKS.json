@@ -629,7 +629,8 @@
     "version": "10.0.13",
     "guest_compilers": [
       "Clang 21.1.8",
-      "GCC 14.2.0"
+      "GCC 14.2.0",
+      "OpenWrt GCC 14.4.0 with musl 1.2.6"
     ],
     "host_reference": "native GCC with UBSan",
     "scope": "C driver extracts at 250 Hz with synthetic links. Host policy decisions only.",

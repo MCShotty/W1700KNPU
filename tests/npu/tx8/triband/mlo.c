@@ -43,6 +43,9 @@ struct mt76_tx_cb { u32 tx8_air, wcid, pktid; };
 #define MT76_RESET 1
 #define MT_BAND0 0
 #define noinline __attribute__((noinline))
+#ifndef __always_inline
+#define __always_inline inline __attribute__((__always_inline__))
+#endif
 #define U32_MAX UINT32_MAX
 #define MT76_STATE_RUNNING 0
 #define ETH_HLEN 14
