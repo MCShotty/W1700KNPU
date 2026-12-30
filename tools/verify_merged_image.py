@@ -325,6 +325,116 @@ def module(path, kernel):
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
 
 
+def verify_r6_network(dtb):
+    """Check wiring in the selected W1700K DTB without reading any device data."""
+    eth = '/soc/ethernet@1fb50000'
+    sw = '/soc/switch@1fb58000'
+    npu = '/soc/npu@1e900000'
+    pcie = '/soc/pcie@1fc00000'
+    wlan = pcie + '/pcie@0,0/wifi@0,0'
+    factory = ('/soc/spi@1fa10000/nand@0/partitions/partition@700000/volumes/'
+               'ubi-volume-factory/nvmem-layout')
+    lan, wan, eeprom = (factory + '/' + x for x in ('macaddr@6000', 'macaddr@5000', 'eeprom@0'))
+    pools = ('/reserved-memory/qdma0-buf@87000000', '/reserved-memory/qdma1-buf@89000000')
+    pcs = ('/soc/pcs@1fa08000', '/soc/pcs@1fa09000')
+    phys = {n: f'{sw}/mdio/ethernet-phy@{n:x}' for n in (5, 8, 9, 10)}
+    cpu = eth + '/ethernet@1'
+    uplink = sw + '/ports/port@6'
+
+    def read(keys):
+        # Use bytes for both integer and string properties. A missing property
+        # must be distinguishable from a present, zero-length boolean.
+        args = [v for pair in keys for v in pair]
+        rows = run(['fdtget', '-d', 'absent', '-t', 'bx', dtb, *args]).decode().splitlines()
+        return [None if line == 'absent' else bytes(int(v, 16) for v in line.split())
+                for line in rows]
+
+    # Numeric phandles can change across compiler and source revisions.
+    nodes = [eth, npu, cpu, lan, wan, eeprom, *pools, *pcs, *phys.values()]
+    values = read([(node, 'phandle') for node in nodes])
+    if (any(not v or len(v) != 4 or int.from_bytes(v, 'big') in (0, 0xffffffff) for v in values)
+            or len(set(values)) != len(values)):
+        raise ValueError('Missing or aliased W1700K network phandle')
+    ref = dict(zip(nodes, values, strict=True))
+    expected = {}
+
+    def expect(node, propname, *parts):
+        def encoded(v):
+            if isinstance(v, int):
+                return v.to_bytes(4, 'big')
+            return v.encode('ascii') + b'\0' if isinstance(v, str) else v
+        expected[node, propname] = b''.join(map(encoded, parts))
+
+    expect(eth, 'compatible', 'airoha,en7581-eth')
+    expect(sw, 'compatible', 'airoha,en7581-switch')
+    expect(eth, 'airoha,npu', ref[npu])
+    expect(eth, 'reg-names', 'fe', 'qdma0', 'qdma1')
+    expect(eth, 'memory-region-names', 'qdma0-buf', 'qdma1-buf')
+    expect(eth, 'memory-region', ref[pools[0]], ref[pools[1]])
+    for pool, base, length in zip(pools, (0x87000000, 0x89000000), (32, 16), strict=True):
+        expect(pool, 'reg', 0, base, 0, length << 20)
+        expect(pool, 'no-map')
+
+    expect(pcie, 'num-lanes', 2)
+    expect('/soc/pcie@1fc20000', 'status', 'disabled')
+    expect('/soc/pcie@1fc40000', 'status', 'okay')
+    expect(wlan, 'airoha,npu', ref[npu])
+    expect(wlan, 'airoha,eth', ref[eth])
+    expect(wlan, 'nvmem-cells', ref[eeprom])
+    expect(wlan, 'nvmem-cell-names', 'eeprom')
+    expect(eeprom, 'reg', 0, 0x1e00)
+    expect(wan, 'reg', 0x5000, 6)
+    expect(lan, 'reg', 0x6000, 6)
+    expect(lan, '#nvmem-cell-cells', 1)
+    for i in range(3):
+        band = f'{wlan}/band@{i}'
+        expect(band, 'reg', i)
+        expect(band, 'nvmem-cells', ref[lan], i + 1)
+        expect(band, 'nvmem-cell-names', 'mac-address')
+
+    for node in (cpu, uplink):
+        expect(node, 'phy-mode', 'internal')
+        expect(node + '/fixed-link', 'speed', 10000)
+        expect(node + '/fixed-link', 'full-duplex')
+    expect(cpu, 'reg', 1)
+    expect(cpu, 'nvmem-cells', ref[lan], 0)
+    expect(uplink, 'reg', 6)
+    expect(uplink, 'ethernet', ref[cpu])
+    for mac, name, phy, link in ((2, 'wan', 8, pcs[0]), (4, 'lan2', 5, pcs[1])):
+        node = f'{eth}/ethernet@{mac}'
+        expect(node, 'reg', mac)
+        expect(node, 'openwrt,netdev-name', name)
+        expect(node, 'phy-mode', 'usxgmii')
+        expect(node, 'managed', 'in-band-status')
+        expect(node, 'phy-handle', ref[phys[phy]])
+        expect(node, 'pcs-handle', ref[link])
+        expect(node, 'nvmem-cell-names', 'mac-address')
+        expect(node, 'nvmem-cells', ref[wan] if mac == 2 else ref[lan] + bytes(4))
+    for n, phy in phys.items():
+        expect(phy, 'reg', n)
+        expect(phy, 'compatible', 'ethernet-phy-ieee802.3-c45' if n in (5, 8)
+               else 'ethernet-phy-ieee802.3-c22')
+    for port, name in ((1, 'lan3'), (2, 'lan4')):
+        node = f'{sw}/ports/port@{port}'
+        expect(node, 'reg', port)
+        expect(node, 'label', name)
+        expect(node, 'phy-mode', 'internal')
+        expect(node, 'phy-handle', ref[phys[port + 8]])
+
+    enabled = {eth, sw, npu, pcie, pcie + '/pcie@0,0', wlan, cpu, uplink, *pcs, *phys.values(),
+               *pools, *(node for node, key in expected if key in ('label', 'nvmem-cell-names'))}
+    for node in sorted(enabled):
+        expected[node, 'status'] = (None, b'okay\0', b'ok\0')
+    for (node, key), value in zip(expected, read(expected), strict=True):
+        wanted = expected[node, key]
+        if value not in (wanted if isinstance(wanted, tuple) else (wanted,)):
+            raise ValueError(f'Unexpected W1700K network wiring: {node}/{key}')
+    return dict(wan='wan', lan=['lan2', 'lan3', 'lan4'], switch_cpu_port=6,
+                internal_fixed_mbps=10000, qdma_pool_mib=[32, 16], wifi_bands=[0, 1, 2],
+                scope='Compiled device-tree wiring. Negotiated link speeds and RF are unmeasured.')
+
+
+
 def verify_r6_package_releases(build, packages):
     """Reject mixed images even when two patched versions share a module ABI.
 
@@ -521,6 +631,8 @@ def main():
     lock = json.loads((ROOT / 'firmware/source-lock.json').read_bytes())
     release, revision, mt76_directory = image_versions(ROOT, BUILD, lock)
     board = board_configuration(dtb, coherent_pool=expects_coherent_pool(lock))
+    if revision.endswith('-tx8-r6'):
+        board['network'] = verify_r6_network(dtb)
     (OUT / 'board.dts').write_bytes(run(['dtc', '-I', 'dtb', '-O', 'dts', dtb]))
     platform = BUILD / 'build_dir/target-aarch64_cortex-a53_musl/linux-airoha_an7581'
     built_kernel = platform / ('linux-' + release) / 'arch/arm64/boot/Image'
