@@ -1,4 +1,4 @@
-Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto 1b64222f862e0cd4115a71b65512a109dec24862
+Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto 218fac3ebf7d68c9277de724252215edafa3085f
 
 --- a/package/firmware/linux-firmware/Makefile
 +++ b/package/firmware/linux-firmware/Makefile
@@ -194,8 +194,8 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  PKG_NAME:=wifi-scripts
  PKG_VERSION:=1.0
--PKG_RELEASE:=12
-+PKG_RELEASE:=13
+-PKG_RELEASE:=13
++PKG_RELEASE:=14
  PKG_LICENSE:=GPL-2.0
  
  PKG_MAINTAINER:=Felix Fietkau <nbd@nbd.name>
@@ -1294,7 +1294,17 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  }
  
  function array_to_obj(arr, key, start)
-@@ -1711,7 +1776,27 @@
+@@ -715,7 +780,8 @@
+ 	for (let key in config.hash)
+ 		new_cfg.hash[key] = config.hash[key];
+ 	delete new_cfg.hash.wpa_psk_file;
+-	delete new_cfg.hash.sae_password_file;
++	// The native files-only path swaps PSK, VLAN and EPCS data.
++	// Parsed SAE passwords require the full BSS configuration.
+ 	delete new_cfg.hash.vlan_file;
+ 	delete new_cfg.hash.epcs_sta_file;
+ 
+@@ -1711,7 +1777,27 @@
  	return true;
  }
  
@@ -1323,7 +1333,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  {
  	if (!bss.ifname)
  		return;
-@@ -1719,9 +1804,13 @@
+@@ -1719,9 +1805,13 @@
  	let mld_data = hostapd.data.mld[bss.ifname];
  	if (!mld_data || !mld_data.ifname || !mld_data.macaddr)
  		return;
@@ -1338,7 +1348,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  	if (!access('/sys/class/net/' + bss.ifname, 'x'))
  		mld_data.has_wdev = false;
-@@ -1730,56 +1819,72 @@
+@@ -1730,56 +1820,72 @@
  		return true;
  
  	hostapd.printf(`Create MLD interface ${bss.ifname} on phy ${phydev.name}, radio mask: ${mld_data.radio_mask}`);
@@ -1442,7 +1452,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  }
  
  function iface_config_remove(name, old_config)
-@@ -1795,6 +1900,7 @@
+@@ -1795,6 +1901,7 @@
  	delete hostapd.data.apsta_freq[name];
  	delete hostapd.data.apsta_stopped[name];
  	hostapd.remove_iface(name);
@@ -1450,7 +1460,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  	return iface_remove(old_config);
  }
  
-@@ -1976,61 +2082,90 @@
+@@ -1976,61 +2083,90 @@
  		reload.timer.set(wait_ms);
  }
  
@@ -1566,7 +1576,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  }
  
  function config_add_bss(config, name)
-@@ -2062,8 +2197,11 @@
+@@ -2062,8 +2198,11 @@
  	};
  
  	let f = open(filename, "r");
@@ -1579,7 +1589,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  	let bss;
  	let line;
-@@ -2128,6 +2266,18 @@
+@@ -2128,6 +2267,18 @@
  
  		if (val[0] == "mld_ap")
  			bss[val[0]] = int(val[1]);
@@ -1598,7 +1608,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  		if (val[0] == "bss") {
  			bss = config_add_bss(config, val[1]);
-@@ -2222,97 +2372,6 @@
+@@ -2222,97 +2373,6 @@
  	return addr;
  }
  
@@ -1696,7 +1706,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  function mld_links_release(new_mld, prev_mld)
  {
  	let next = {};
-@@ -2350,94 +2409,501 @@
+@@ -2350,94 +2410,501 @@
  	}
  }
  
@@ -2276,7 +2286,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  }
  
  // netifd's MLD config still names the radio of a link removed at its expiry, so
-@@ -2461,21 +2927,15 @@
+@@ -2461,21 +2928,15 @@
  	if (!length(recreate))
  		return;
  
@@ -2302,7 +2312,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  }
  
  function dpp_find_bss(ifname)
-@@ -2593,6 +3053,9 @@
+@@ -2593,6 +3054,9 @@
  			radio: 0,
  		},
  		call: function(req) {
@@ -2312,7 +2322,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  			let name = phy_name(req.args.phy, req.args.radio);
  			if (name && !hostapd.data.config[name])
  				return libubus.STATUS_NOT_FOUND;
-@@ -2601,8 +3064,8 @@
+@@ -2601,8 +3065,8 @@
  			for (let phy_name in phy_list) {
  				let phy = hostapd.data.config[phy_name];
  				let config = iface_load_config(phy.phy, phy.radio_idx, phy.orig_file);
@@ -2323,7 +2333,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  			}
  
  			return 0;
-@@ -2700,6 +3163,9 @@
+@@ -2700,6 +3164,9 @@
  			center_freq2: 0,
  		},
  		call: function(req) {
@@ -2333,7 +2343,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  			let phy = phy_name(req.args.phy, req.args.radio);
  			if (!req.args.frequency || !phy)
  				return libubus.STATUS_INVALID_ARGUMENT;
-@@ -2724,21 +3190,19 @@
+@@ -2724,21 +3191,19 @@
  			if (!req.args.config)
  				return libubus.STATUS_INVALID_ARGUMENT;
  
@@ -2360,7 +2370,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  		}
  	},
  	config_set: {
-@@ -2749,6 +3213,9 @@
+@@ -2749,6 +3214,9 @@
  			prev_config: "",
  		},
  		call: function(req) {
@@ -2370,7 +2380,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  			let phy = req.args.phy;
  			let radio = req.args.radio;
  			let name = phy_name(phy, radio);
-@@ -2760,16 +3227,19 @@
+@@ -2760,16 +3228,19 @@
  
  			if (prev_file && !hostapd.data.config[name]) {
  				let config = iface_load_config(phy, radio, prev_file);
@@ -2394,7 +2404,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  			if (hostapd.data.auth_obj)
  				hostapd.data.auth_obj.notify("reload", { phy, radio });
-@@ -2785,6 +3255,9 @@
+@@ -2785,6 +3256,9 @@
  			config: "",
  		},
  		call: function(req) {
@@ -2404,7 +2414,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  			if (!req.args.iface || !req.args.config)
  				return libubus.STATUS_INVALID_ARGUMENT;
  
-@@ -2801,6 +3274,9 @@
+@@ -2801,6 +3275,9 @@
  			iface: ""
  		},
  		call: function(req) {
@@ -2414,7 +2424,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  			if (!req.args.iface)
  				return libubus.STATUS_INVALID_ARGUMENT;
  
-@@ -2867,6 +3343,9 @@
+@@ -2867,6 +3344,9 @@
  			count: 0,
  		},
  		call: function(req) {

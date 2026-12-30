@@ -1,11 +1,11 @@
 {
-  "openwrt": "1b64222f862e0cd4115a71b65512a109dec24862",
+  "openwrt": "218fac3ebf7d68c9277de724252215edafa3085f",
   "url": "https://github.com/openwrt/openwrt.git",
   "feeds": {
-    "luci": "c1a3ff4624c7bdc74790895f40adb6f3f2aacbb0",
-    "packages": "7aafc95d21f14db9bdb765d7be14ed728e3d8843",
+    "luci": "ff50f328bfa7de48669c3605274138ad77923eb0",
+    "packages": "52336aab4fe15139f90f136de9e1debe5df53ede",
     "routing": "519acc39b13a55272937b13dee6c837c9dba1a8d",
-    "telephony": "06feffc2c154993f555b43756ef7db6dd7e58225",
+    "telephony": "bbaeee9aa6d420e2767ceae73c2bdc0772a8d549",
     "video": "c8482fac2429a5b62d396ca66b49cd43214a115e"
   },
   "openwrt_files": [
@@ -32,7 +32,7 @@
     {
       "path": "package/network/config/wifi-scripts/Makefile",
       "mode": "0o644",
-      "sha256": "ab521ad56e42bce4118297fb38630f3cd23611f1a98be7e2aed50472b37471b9"
+      "sha256": "b3ef1a83a9e0e816d96c42113c571e482efba88bff4a92633299e66e890fb356"
     },
     {
       "path": "package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh",
@@ -57,7 +57,7 @@
     {
       "path": "package/network/services/hostapd/files/hostapd.uc",
       "mode": "0o644",
-      "sha256": "bb88e6b72816e21fba449f751c3d18f91b3870767a57fa44d9a810b26f5f58fa"
+      "sha256": "cb84d4292e1567c3836e82638d496ae92934d21a69538e4556ad41e3109c146c"
     },
     {
       "path": "target/linux/airoha/an7581/config-6.18",
@@ -104,12 +104,12 @@
     {
       "path": "modules/luci-base/htdocs/luci-static/resources/network.js",
       "mode": "0o644",
-      "sha256": "00b1be724c10638f3339134a73385b7ad09bbc679aa910b61c6d4a99b30c7ff6"
+      "sha256": "2297fba287872b07316651eeea98b5c18e9f9786b8e712c0abeb17da20c00c4e"
     },
     {
       "path": "modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js",
       "mode": "0o644",
-      "sha256": "a5e8e59d69df149066e143fd745177091242044e8c5573159fc70ac94bfdd90f"
+      "sha256": "4b92df423b2eb69d17f096e359ec8b199050b6635dd446c7b55c818d55e4158a"
     },
     {
       "path": "modules/luci-mod-status/htdocs/luci-static/resources/view/status/channel_analysis.js",
@@ -119,7 +119,7 @@
     {
       "path": "modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js",
       "mode": "0o644",
-      "sha256": "8ac37be753034b609ca21b8c1d9d942cb66cbd9c4e270b8e9345dba7c4f8af1c"
+      "sha256": "0b0857f1b7e5eca26fdc7fedc702921cf033a61fa7d9b45f39b152bb77f2f1f9"
     }
   ],
   "carrier_files": [

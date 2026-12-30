@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run original C parsers, reload entry and password selector under sanitizers."""
+import argparse
 import hashlib
 import json
 import os
@@ -26,7 +27,8 @@ def function(source, name):
     return result
 
 
-def main():
+def main(native=NATIVE, out=OUT):
+    out.mkdir(parents=True, exist_ok=True)
     sources = {
         'src/utils/common.c': ['hex2num', 'hex2byte', 'hwaddr_parse', 'hwaddr_aton'],
         'hostapd/config_file.c': ['parse_sae_password', 'parse_sae_password_file'],
@@ -36,14 +38,14 @@ def main():
     snippets = []
     functions = {}
     for relative, names in sources.items():
-        text = (NATIVE / relative).read_text()
+        text = (native / relative).read_text()
         for name in names:
             body = function(text, name)
             snippets.append(body)
             functions[name] = dict(path=relative, sha256=hashlib.sha256(body.encode()).hexdigest())
-    generated = OUT / 'native-snippets.inc'
+    generated = out / 'native-snippets.inc'
     generated.write_text('\n\n'.join(snippets) + '\n')
-    binary = OUT / 'sae-file-native'
+    binary = out / 'sae-file-native'
     harness = ROOT / 'tests/wifi/sae_file_reload_harness.c'
     command = ['cc', '-std=gnu11', '-g', '-O1', '-fsanitize=address,undefined', '-fno-omit-frame-pointer',
                '-Wall', '-Wextra', '-Werror', '-Wno-unused-function', '-Wno-unused-parameter',
@@ -90,9 +92,14 @@ def main():
                   harness_sha256=sha(harness), snippets_sha256=sha(generated), binary_sha256=sha(binary),
                   command=command, sanitizers='AddressSanitizer and UndefinedBehaviorSanitizer', rows=rows,
                   scope='Eight original C functions; synthetic structures, ucode binding, whole-config wrapper, memory release and driver lifecycle. Actual SAE file parser/selector. No crypto, ABI, client or live daemon memory proof.')
-    (OUT / 'native.json').write_text(json.dumps(report, indent=2) + '\n')
+    (out / 'native.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({k: v for k, v in report.items() if k not in ['rows', 'functions', 'command']}))
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--hostapd', type=Path, default=NATIVE,
+                        help='Patched hostapd source directory')
+    parser.add_argument('--out', type=Path, default=OUT)
+    args = parser.parse_args()
+    main(args.hostapd.resolve(), args.out.resolve())

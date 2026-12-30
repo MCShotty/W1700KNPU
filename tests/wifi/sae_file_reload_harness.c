@@ -62,7 +62,7 @@ struct hostapd_iface { struct hostapd_config *conf; struct hostapd_data **bss; }
 struct hostapd_data {
     struct hostapd_iface *iface;
     struct hostapd_bss_config *conf;
-    bool started;
+    bool started, beacon_set_done;
     u8 own_addr[ETH_ALEN];
 };
 struct hostapd_sta_wpa_psk_short {
@@ -144,10 +144,11 @@ static int bss_reload_vlans(struct hostapd_data *hapd, struct hostapd_bss_config
     assert(!hapd->conf->vlan && !bss->vlan);
     return 0;
 }
-static void __uc_hostapd_bss_stop(struct hostapd_data *hapd)
+static int __uc_hostapd_bss_stop(struct hostapd_data *hapd)
 {
     if (hapd->started) stops++;
     hapd->started = false;
+    return 0;
 }
 static int __uc_hostapd_bss_start(struct hostapd_data *hapd)
 {

@@ -14,6 +14,54 @@ from hashlib import sha256
 from pathlib import Path
 
 
+def shell_retries(source):
+    """Observe the real fw4 retry sequence under the upstream shell stubs."""
+    with tempfile.TemporaryDirectory() as path:
+        scenario = Path(path) / "retry"
+        scenario.write_text(
+            r"""
+stub utpl '
+case "$ACTION" in
+    start)
+        echo "{\"flow_offloading_bridge\": true}" >"$T/run/fw4.state"
+        if [ "$NO_BRIDGE" = 1 ]; then echo routed
+        elif [ "$NO_DEVICES" = 1 ]; then echo empty
+        else echo both
+        fi ;;
+    refresh) echo restore ;;
+esac'
+table active
+nft_answers 1 0
+fw4 start || exit 2
+calls
+echo ---reload---
+nft_answers 1 1 0 0
+fw4 reload || exit 3
+calls
+echo ---failure---
+nft_answers 1 1 1
+fw4 reload && exit 4
+calls
+"""
+        )
+        result = subprocess.run(
+            ["bash", "tests/lib/fw4-shell", str(scenario)],
+            cwd=source,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+    start, reload, failure = re.split(r"---(?:reload|failure)---", result.stdout)
+    assert re.findall(r"nft loads <(.*?)>", start) == ["both", "routed"], start
+    assert "bridge flow offloading disabled" in start
+    assert re.findall(r"nft loads <(.*?)>", reload) == ["both", "routed", "empty", "restore"]
+    assert re.findall(r"nft loads <(.*?)>", failure) == ["both", "routed", "empty"]
+    assert "The ruleset failed to load." in failure
+    assert "nft delete table" not in result.stdout
+    return {"routed_retry": True, "empty_retry": True, "retain_rules": True}
+
+
 def check(source, ucode):
     source = source.resolve()
     spec = json.loads((Path(__file__).resolve().parents[4] / "firmware/tx8-r6.json").read_bytes())
@@ -39,11 +87,16 @@ def check(source, ucode):
         "unrelated",
         "removed_option",
         "bridge_probe_failed",
+        "route_only_retry",
+        "empty_lists",
+        "bridge_flag_change",
+        "route_flag_change",
+        "include_table",
     ):
         with tempfile.TemporaryDirectory() as path:
             temp = Path(path)
 
-            def put(name, value):
+            def put(name, value, temp=temp):
                 target = temp / name
                 target.parent.mkdir(exist_ok=True, parents=True)
                 target.write_text(value if isinstance(value, str) else json.dumps(value))
@@ -76,15 +129,21 @@ def check(source, ucode):
             put("after/ubus/network.wireless~status.json", wireless(current))
             for family, name in (("inet", "ft"), ("bridge", "fb")):
                 key = f"fs/popen~_usr_sbin_nft_--terse_--json_list_flowtables_{family}.txt"
-                put(key, {"nftables": [{"flowtable": {"table": "fw4", "name": name}}]})
+                tables = [{"flowtable": {"table": "fw4", "name": name}}]
+                if case == "include_table" and family == "inet":
+                    tables.append({"flowtable": {"table": "fw4", "name": "custom"}})
+                put(key, {"nftables": tables})
                 devices = ["eth0"] + (["eth1"] if family == "inet" else [])
                 for dev in initial:
                     devices.extend([dev, dev + ".sta*"])
                 names = ", ".join(f'"{d}"' for d in sorted(devices))
+                change = "route_flag_change" if family == "inet" else "bridge_flag_change"
+                flags = "" if case == change else "\t\tflags offload\n"
                 put(
                     f"fs/popen~_usr_sbin_nft_list_flowtable_{family}_fw4_{name}_2_dev_null.txt",
                     f"table {family} fw4 {{\n\tflowtable {name} {{\n\t\tdevices = {{ {names} }}\n"
-                    "\t\tflags offload\n\t\tcounter\n\t}\n}\n",
+                    + flags
+                    + "\t\tcounter\n\t}\n}\n",
                 )
 
             main = "./root/usr/share/firewall4/main.uc"
@@ -92,26 +151,29 @@ def check(source, ucode):
                 "refresh"
                 if case in ("late", "leave", "unchanged")
                 else "update"
-                if case == "replace"
+                if case in ("replace", "bridge_flag_change", "route_flag_change", "include_table")
                 else "print"
             )
-            program = """{%%
-                let main = %s;
-                let action = %s;
-                if (action != 'print') {
-                    render(() => include(main, { getenv: (name) => name == 'ACTION' ? 'start' : null }));
+            program = """{{%
+                let main = {};
+                let action = {};
+                if (action != 'print') {{
+                    render(() => include(main, {{ getenv: (name) => name == 'ACTION' ? 'start' : null }}));
                     unshift(MOCK_SEARCH_PATH, MOCK_SEARCH_PATH[0] + '/after');
-                }
-                if (%s)
+                }}
+                if ({})
                     global.system = (cmd) => index(cmd, 'add table bridge') >= 0 ? 1 : 0;
-                include(main, {
-                    getenv: (key) => ({ACTION: action, FW4_BRIDGE: '1', CHANGED: action == 'update' ? '1' : '0'})[key],
-                    exit: (code) => print(`exit ${code}\\n`)
-                });
-            %%}""" % (
+                include(main, {{
+                    getenv: (key) => ({{ACTION: action, FW4_BRIDGE: '1', NO_DEVICES: {}, NO_BRIDGE: {},
+                                       CHANGED: action == 'update' ? '1' : '0'}})[key],
+                    exit: (code) => print(`exit ${{code}}\\n`)
+                }});
+            %}}""".format(
                 json.dumps(main),
                 json.dumps(action),
                 json.dumps(case == "bridge_probe_failed"),
+                json.dumps(case == "empty_lists"),
+                json.dumps(case == "route_only_retry"),
             )
             run = subprocess.run(
                 [
@@ -129,16 +191,30 @@ def check(source, ucode):
                     "-",
                 ],
                 cwd=source,
+                check=False,
                 input=program,
                 text=True,
                 capture_output=True,
                 timeout=15,
-                env=dict(os.environ, FW4_BRIDGE="1"),
+                env=dict(
+                    os.environ, FW4_BRIDGE="1", NO_BRIDGE="1" if case == "route_only_retry" else ""
+                ),
             )
             assert run.returncode == 0 and not run.stderr, (case, run.stderr)
             text = run.stdout
             assert "guest0" not in text
-            if case in ("start", "replace"):
+            if case == "empty_lists":
+                assert "\n\t\tdevices = {" not in text
+                assert "flowtable ft {" in text and "flowtable fb {" in text
+                assert text.count("flags offload;") == 2
+            elif case in ("bridge_flag_change", "route_flag_change", "include_table"):
+                assert "exit 2" in text and "delete flowtable inet fw4 custom" not in text
+                assert ("delete flowtable bridge fw4 fb\n" in text) == (
+                    case == "bridge_flag_change"
+                )
+                assert ("delete flowtable inet fw4 ft\n" in text) == (case == "route_flag_change")
+                assert text.count("flags offload;") == 2
+            elif case in ("start", "replace"):
                 lan = text.split("table bridge fw4 {", 1)[1]
                 assert 'meta ibrname "br-lan" meta obrname "br-lan"' in lan
                 assert "flags offload;" in lan and '"eth1"' not in lan and '"eth0"' in lan
@@ -163,11 +239,14 @@ def check(source, ucode):
                     )
                 assert text.count("flags offload;") == (2 if case == "late" else 0)
             else:
-                assert "flowtable fb {" not in text and "delete table bridge fw4" in text, case
+                assert "flowtable fb {" not in text and "delete table bridge fw4" in text, (
+                    case,
+                    text[-680:],
+                )
                 assert ("flowtable ft {" in text) == (case != "off")
                 assert ("flags offload;" in text) == (case not in ("off", "no_hw"))
             result[case] = True
-    return result
+    return {**result, **shell_retries(source)}
 
 
 if __name__ == "__main__":

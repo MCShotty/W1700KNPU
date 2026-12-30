@@ -1,10 +1,10 @@
 {
   "parent": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
-  "snapshot": "main-20261229-1b64222f-checked-npu-tx8-r6",
-  "build_directory": ".build/openwrt-main-20261229-1b64222f-tx8-r6",
-  "version": "r39893-merged-1b64222f86-tx8-r6",
+  "snapshot": "main-20261230-218fac3e-checked-npu-tx8-r6",
+  "build_directory": ".build/openwrt-main-20261230-218fac3e-tx8-r6",
+  "version": "r39914-merged-218fac3ebf-tx8-r6",
   "recipe_sha256": "a4d399dec3bbed2b4c5454485174207d78d748c54c9b33b24050aae60ba8e93f",
-  "config_sha256": "c5205b4ff078149fca61fcb1eaf7ee155893643af1a4c5e0c8653b6e1ec0bd13",
+  "config_sha256": "53bf9f44a9e48c9dd3dc2c0e7ded3c5a5b8709a5f2d380e240d35c2e2ed64937",
   "checked_npu_pair": {
     "code": "bd72e29a3d33d8486093a40ef2257f5a3dad89cb6390a4b35b8b519bbb121adf",
     "data": "833d83cf325833d77a8ed2708c282b1fcef7a396d47b978d8ac5f8e4c72a326f"
@@ -54,12 +54,12 @@
   "hostapd_patch_sha256": "5d9db945e64bfb6a6b126847d854980e907579ceecd9d0811d20f38c1454df40",
   "mlo_patch_sha256": "5ddbd3f6d9761e01676679c9d3cb96685f39e3f5164d97df200b16284cfb71f8",
   "recipes": {
-    "package/kernel/mac80211/Makefile": "75b5fd7e4a7926a693e4dab44f9f51cee6e9f21d31c839ff5270e102bfa2a16c",
-    "package/network/config/firewall4/Makefile": "cabb1a3f0a687a74e8794a33a5ba159e1de3c49c2c667c73d8db92434decdc0e",
-    "package/network/services/hostapd/Makefile": "57ba47bd87bfeda453285f87da22964eb42b7e94790cae0204d72e7b0d21f0e9",
+    "package/kernel/mac80211/Makefile": "4333fc14c6172c9db68f4c8b5d82a33b3ccf4210a01898a87e8182e44b2180e7",
+    "package/network/config/firewall4/Makefile": "f5536409d23fc2dd3463c0f30a9d5382d05703afb7044b25f2cca3297962068e",
+    "package/network/services/hostapd/Makefile": "95090253e25a0654c93c11c774b986f118df3d34211fc0761f2ca88a1495163d",
     "package/utils/ucode/Makefile": "08ee3d366bd63e44a37689ea2e338b345977a270c57ad6e64359f74ef6aa6bce"
   },
-  "recipe_patch_sha256": "5ef105994a46f03f72827c29c02fb096bb6e0aa95464422bde1f069bca17801a",
+  "recipe_patch_sha256": "ee77ee9cc78a12c5b5ced4849b63bd584bcf2cc774da4e7635ba3e0fce804066",
   "lifetime_patch_sha256": "293a3b8d4df889df55eaec95155a618fe53fa59fcc110056b046a5afc68eb5ca",
   "air_patch_sha256": "a5dbec6c646430fa124027b0c72f689168671be48699b2e30ab4a8c30be61bd3",
   "cdm4_patch_sha256": "79fb61722a6650691123226c6f28bf6cfa37dda6708236263a02e3bbcd0e399a",
@@ -81,11 +81,11 @@
   "mlo_bind_patch_sha256": "b77e2c9e881617752a6f9ab8c0cef983e98844bce12d8aba76abf3d698487bb3",
   "priority_patch_sha256": "d1111fcc02cf79f4cab8b68ce71281a16cb2f83907b616794cecd8414f0a882e",
   "ppe_bind_patch_sha256": "d113cbcefc3a00046369625f5fa618d678d8bcead1d3306665a13f944f9cd7b4",
-  "bridge_patch_sha256": "2e1f023d19750403918e2bc7266baa3c6736e16eec145042a0df4112fde2bf0b",
+  "bridge_patch_sha256": "c8289788af83534a09adc90bcce24cad6431ff0b753675a0a060940ab964704b",
   "decoder_patch_sha256": "c8c8688b3c2d43696d54b477e820505aa565b90f26ff385846674203670ca668",
-  "mainline_sha256": "4ae6e6dca88869bdaee31c8843451a89b5434f505267fc6e3107556461afa3a4",
-  "mainline_patch_sha256": "998f1c029611f26fb5628164a3475d55fd34a150fd6c404a2dfaaafe554b29c3",
-  "luci_patch_sha256": "8249a67e10592017b549f54fe40ab1bda365e72753b142de22aeff5903a7863c",
+  "mainline_sha256": "d53b787f827df57cd025a99f5e2d24009675d0308edc4b1def4d393ddf01e422",
+  "mainline_patch_sha256": "237ac93b274b4c1f751bd7ebe17b40bc15c310ac793c5104f0ce28b7edc2c4ce",
+  "luci_patch_sha256": "493c424cf101a126bf89ed8ca69bffdcf87d06c7d6324a8ebafb680a8b868eb6",
   "config_patch_sha256": "e2ef9623597050bef021ad3fac0771b1194566c08f3120e72a303bc5eaa26b2f",
   "network_files": {
     "drivers/net/ethernet/airoha/airoha_eth.h": "9587f83447f236e590bb86416c08190768630598c70edceaaea8e88c0fb448d3",
@@ -125,11 +125,11 @@
     "src/utils/build_features.h": "b9c5fda9c2e1682b5d89175393c7327b9e6a146d34d4dc105746d4316b06c59c"
   },
   "firewall_files": {
-    "root/etc/config/firewall": "bd2a4866b4abc9608d852dead62c79f56d41c5c9f106ea47bbf788318345ffba",
-    "root/sbin/fw4": "5d1ec620f6118998f0d4ea8784133f61839ed8f82bbf141009a376eed3972468",
-    "root/usr/share/firewall4/main.uc": "fe93672df7d12960e2e3ea0f80e7b098040a187a796cc04ac2abdc6de120f059",
-    "root/usr/share/firewall4/templates/ruleset.uc": "2dad1829d81ac54488d3e6e8d55c12ce639331b18cf9f19c651e1c79f726ccc0",
-    "root/usr/share/ucode/fw4.uc": "127a41da048baa41ad46d70a412d77956d7f3acbd4d09700474d8fca886bc1ae"
+    "root/etc/config/firewall": "b8f7d9385fea884355f5ca300a39ae179106f9537208a06cce2dec611a502fec",
+    "root/sbin/fw4": "10d55dffe0f722df86b8b2fa85732f9cbe493c7e5a1a8bf7b2525d18727cd235",
+    "root/usr/share/firewall4/main.uc": "f18a55a1cee1d2b467fc1a6356903cd98085224040dde1ec824d086ab100eac6",
+    "root/usr/share/firewall4/templates/ruleset.uc": "649b84c742e63ce1803ea41f7039741c43ccc6e84219162b657d508a5dfce331",
+    "root/usr/share/ucode/fw4.uc": "83cd3e86c5f3ddb9634914f8c5c0fa7a3188658f9397e05134c564ad320618a6"
   },
   "decoder_file_sha256": "0bb82753716a83ea0d9c25b6166edcefe95cac6e3650fdce7f9ea76e431b8820"
 }
