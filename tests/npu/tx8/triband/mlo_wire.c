@@ -5,6 +5,7 @@
 #include "ap/ap_drv_ops.c"
 #include "drivers/nl80211_copy.h"
 #include <netlink/msg.h>
+#include <netlink/attr.h>
 #include <assert.h>
 #include "wire-abi.h"
 
