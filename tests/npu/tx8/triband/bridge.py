@@ -62,7 +62,7 @@ calls
     return {"routed_retry": True, "empty_retry": True, "retain_rules": True}
 
 
-def check(source, ucode):
+def check(source, ucode, *, rendered=None):
     source = source.resolve()
     spec = json.loads((Path(__file__).resolve().parents[4] / "firmware/tx8-r6.json").read_bytes())
     for name, pin in spec["firewall_files"].items():
@@ -112,7 +112,12 @@ def check(source, ucode):
                 del opts["flow_offloading_bridge"]
             config["zone"][0]["forward"] = "DROP" if case == "restricted" else "ACCEPT"
             config["zone"][0]["name"] = "guest" if case == "unrelated" else "lan"
-            put("uci/firewall.json", config)
+            # When the frames will run in the guest, permit forwarding
+            # from the test LAN to its virtual WAN. The leave transaction
+            # follows a replacement, which changed mld0 to mld1.
+            guest = rendered is not None and case in ("start", "late", "leave", "replace")
+            wan = {"forwarding": [{"src": "lan", "dest": "wan"}]} if guest else {}
+            put("uci/firewall.json", config | wan)
 
             def wireless(names):
                 entries = [
@@ -121,7 +126,8 @@ def check(source, ucode):
                 ]
                 return {"radio1": {"up": True, "interfaces": entries}}
 
-            initial = ["wlan0"] + (["mld0"] if case in ("leave", "replace") else [])
+            extra = "mld1" if guest and case == "leave" else "mld0"
+            initial = ["wlan0"] + ([extra] if case in ("leave", "replace") else [])
             current = ["wlan0"] + (
                 ["mld0"] if case == "late" else ["mld1"] if case == "replace" else []
             )
@@ -202,6 +208,8 @@ def check(source, ucode):
             )
             assert run.returncode == 0 and not run.stderr, (case, run.stderr)
             text = run.stdout
+            if guest:
+                rendered[case] = text
             assert "guest0" not in text
             if case == "empty_lists":
                 assert "\n\t\tdevices = {" not in text
@@ -234,7 +242,7 @@ def check(source, ucode):
                 assert text.count(cmd + " flowtable") == 2 and text.strip().endswith("exit 0"), text
                 for table in ("inet fw4 ft", "bridge fw4 fb"):
                     assert (
-                        f'{cmd} flowtable {table} {{\n\tdevices = {{ "mld0", "mld0.sta*" }};'
+                        f'{cmd} flowtable {table} {{\n\tdevices = {{ "{extra}", "{extra}.sta*" }};'
                         in text
                     )
                 assert text.count("flags offload;") == (2 if case == "late" else 0)
