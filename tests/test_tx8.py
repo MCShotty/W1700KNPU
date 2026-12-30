@@ -149,29 +149,55 @@ class CandidateTests(unittest.TestCase):
 
     def test_r6_image_rejects_stale_packages_even_with_matching_abi(self):
         root = self.copy_inputs()
-        packages = {}
-        for directory, release, names in (
-            ('kernel/mt76', 16, ('kmod-mt76-core', 'kmod-mt76-connac', 'kmod-mt7996e')),
-            ('kernel/mac80211', 27, ('kmod-cfg80211', 'kmod-mac80211')),
-            ('network/config/wifi-scripts', 14, ('wifi-scripts',)),
-            ('network/config/firewall4', 3, ('firewall4',)),
-            ('network/services/hostapd', 8, ('wpad-openssl',)),
-            ('utils/ucode', 2, ('ucode',)),
-            ('luci-app-airoha-flowsense', 8, ('luci-app-airoha-flowsense',)),
+        kernel = '6.18.71'
+        commit = '12345678' + 'a' * 32
+        git = f'PKG_SOURCE_DATE:=2026-12-17\nPKG_SOURCE_VERSION:={commit}\n'
+        git_pkg = '2026.12.17~12345678'
+        packages = {'airoha-en7581-mt7996-npu-firmware': '20261124_p7-r6'}
+        for name in ('airoha-eth', 'airoha-npu', 'dsa-mt7530', 'dsa-mt7530-mmio',
+                     'nf-flow', 'nft-bridge', 'nft-offload'):
+            packages['kmod-' + name] = kernel + '-r1'
+        for directory, release, definition, version, names in (
+            ('kernel/mt76', 16, git, kernel + '.' + git_pkg,
+             ('kmod-mt76-core', 'kmod-mt76-connac', 'kmod-mt7996e',
+              'kmod-mt7996-firmware', 'kmod-mt7996-firmware-common')),
+            ('kernel/mac80211', 27, 'PKG_SOURCE_VERSION:=7.2\n', kernel + '.7.2',
+             ('kmod-cfg80211', 'kmod-mac80211')),
+            ('network/config/wifi-scripts', 14, 'PKG_VERSION:=1.0\n', '1.0', ('wifi-scripts',)),
+            ('network/config/firewall4', 3, git, git_pkg, ('firewall4',)),
+            ('network/services/hostapd', 8, git, git_pkg, ('wpad-openssl', 'hostapd-common')),
+            ('utils/ucode', 2, git, git_pkg, ('ucode', 'ucode-mod-nl80211')),
+            ('luci-app-airoha-flowsense', 8, 'PKG_VERSION:=1.1.9\n', '1.1.9',
+             ('luci-app-airoha-flowsense',)),
         ):
             recipe = root / 'package' / directory / 'Makefile'
             recipe.parent.mkdir(parents=True)
-            recipe.write_text(f'PKG_RELEASE:={release}\n')
-            packages.update(dict.fromkeys(names, f'1.2.3-r{release}'))
-        verify_merged_image.verify_r6_package_releases(root, packages)
-        for name in packages:
-            for value in ('', '1.2.3-r1', packages[name] + '0'):
+            recipe.write_text(definition + f'PKG_RELEASE:={release}\n')
+            packages.update(dict.fromkeys(names, f'{version}-r{release}'))
+        indexed = {}
+        for name, value in packages.items():
+            version = value.replace(kernel, '<LINUX_VERSION>').replace('~12345678', '~' + commit)
+            indexed[name] = version.replace('<LINUX_VERSION>-r1', '<LINUX_VERSION>-r')
+        for index, table in ((False, packages), (True, indexed)):
+            verify_merged_image.verify_r6_package_releases(root, table, kernel, index=index)
+            for name, correct in table.items():
+                for value in ('', correct + '0', 'old-r' + correct.rsplit('-r', 1)[1]):
+                    with self.subTest(package=name, value=value, index=index), self.assertRaisesRegex(ValueError, name):
+                        verify_merged_image.verify_r6_package_releases(
+                            root, table | {name: value}, kernel, index=index)
+            for name, value in (
+                ('kmod-mt7996e', table['kmod-mt7996e'].replace('~12345678', '~abcabcab')),
+                ('wpad-openssl', table['wpad-openssl'].replace('12.17', '12.16')),
+                ('ucode', (packages if index else indexed)['ucode']),
+                ('kmod-cfg80211', (packages if index else indexed)['kmod-cfg80211']),
+            ):
                 with self.assertRaisesRegex(ValueError, name):
-                    verify_merged_image.verify_r6_package_releases(root, packages | {name: value})
+                    verify_merged_image.verify_r6_package_releases(
+                        root, table | {name: value}, kernel, index=index)
         with recipe.open('a') as stream:
             stream.write('PKG_RELEASE:=8\n')
         with self.assertRaisesRegex(ValueError, 'Ambiguous'):
-            verify_merged_image.verify_r6_package_releases(root, packages)
+            verify_merged_image.verify_r6_package_releases(root, packages, kernel)
 
     @unittest.skipUnless(shutil.which('clang'), 'requires clang for an ARM64 ELF fixture')
     def test_verifier_reads_mlo_tag_from_modinfo(self):

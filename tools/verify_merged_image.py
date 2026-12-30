@@ -437,28 +437,56 @@ def verify_r6_network(dtb):
 
 
 
-def verify_r6_package_releases(build, packages):
-    """Reject mixed images even when two patched versions share a module ABI.
+def verify_r6_package_releases(build, packages, kernel, *, index=False):
+    """Bind package identities to the r6 recipes checked by image_versions.
 
-    image_versions() already checked the source hashes of these recipes.
-    OpenWrt appends -r<release> to both regular and kernel package versions.
+    The defconfig index uses full Git IDs and a literal kernel placeholder.
+    The APK database uses eight hex digits and the complete kernel version.
+    Never accept index syntax in an image or only compare the release suffix.
     """
+    if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', kernel):
+        raise ValueError('Invalid r6 kernel release')
+    linux = '<LINUX_VERSION>' if index else kernel
+    expected = {'airoha-en7581-mt7996-npu-firmware': '20261124_p7-r6'}
+    # The kernel package index omits the value of LINUX_RELEASE. The
+    # selected mainline include/kernel-version.mk sets it to 1 at build.
+    for name in ('airoha-eth', 'airoha-npu', 'dsa-mt7530', 'dsa-mt7530-mmio',
+                 'nf-flow', 'nft-bridge', 'nft-offload'):
+        expected['kmod-' + name] = linux + ('-r' if index else '-r1')
+
+    def field(recipe, text, key, pattern):
+        values = re.findall(r'^' + key + r':=(.*)$', text, re.M)
+        if len(values) != 1 or not re.fullmatch(pattern, values[0]):
+            raise ValueError(f'Ambiguous r6 {key} in {recipe}')
+        return values[0]
+
     for recipe, names in (
-        ('kernel/mt76', ('kmod-mt76-core', 'kmod-mt76-connac', 'kmod-mt7996e')),
+        ('kernel/mt76', ('kmod-mt76-core', 'kmod-mt76-connac', 'kmod-mt7996e',
+                         'kmod-mt7996-firmware', 'kmod-mt7996-firmware-common')),
         ('kernel/mac80211', ('kmod-cfg80211', 'kmod-mac80211')),
         ('network/config/wifi-scripts', ('wifi-scripts',)),
         ('network/config/firewall4', ('firewall4',)),
-        ('network/services/hostapd', ('wpad-openssl',)),
-        ('utils/ucode', ('ucode',)),
+        ('network/services/hostapd', ('wpad-openssl', 'hostapd-common')),
+        ('utils/ucode', ('ucode', 'ucode-mod-nl80211')),
         ('luci-app-airoha-flowsense', ('luci-app-airoha-flowsense',)),
     ):
         text = (build / 'package' / recipe / 'Makefile').read_text()
-        releases = re.findall(r'^PKG_RELEASE:=([0-9]+)$', text, re.M)
-        if len(releases) != 1:
-            raise ValueError(f'Ambiguous r6 package release in {recipe}')
-        for name in names:
-            if not packages.get(name, '').endswith('-r' + releases[0]):
-                raise ValueError(f'Unexpected r6 package release for {name}')
+        release = field(recipe, text, 'PKG_RELEASE', r'[0-9]+')
+        if recipe in ('network/config/wifi-scripts', 'luci-app-airoha-flowsense'):
+            version = field(recipe, text, 'PKG_VERSION', r'[0-9]+(?:\.[0-9]+)+')
+        elif recipe == 'kernel/mac80211':
+            version = field(recipe, text, 'PKG_SOURCE_VERSION', r'[0-9]+\.[0-9]+')
+        else:
+            date = field(recipe, text, 'PKG_SOURCE_DATE', r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
+            commit = field(recipe, text, 'PKG_SOURCE_VERSION', r'[0-9a-f]{40}')
+            version = date.replace('-', '.') + '~' + (commit if index else commit[:8])
+        if recipe.startswith('kernel/'):
+            version = linux + '.' + version
+        expected.update(dict.fromkeys(names, version + '-r' + release))
+
+    for name, version in expected.items():
+        if packages.get(name) != version:
+            raise ValueError(f'Unexpected r6 package release for {name}, expected {version}')
 
 
 def verify_r6_defaults(root):
@@ -659,9 +687,7 @@ def main():
     if revision.endswith('-tx8-r6'):
         required += ('kmod-airoha-eth', 'kmod-dsa-mt7530', 'kmod-dsa-mt7530-mmio',
                      'kmod-nf-flow', 'kmod-nft-offload', 'kmod-nft-bridge', 'firewall4', 'wifi-scripts')
-        if packages.get('airoha-en7581-mt7996-npu-firmware') != '20261124_p7-r6':
-            raise ValueError('Unexpected r6 firmware package version')
-        verify_r6_package_releases(BUILD, packages)
+        verify_r6_package_releases(BUILD, packages, release)
     assert set(required) <= packages.keys(), sorted(set(required) - packages.keys())
     assert re.split(r'[~-]', packages['kernel'], maxsplit=1)[0] == release
     modules = {}

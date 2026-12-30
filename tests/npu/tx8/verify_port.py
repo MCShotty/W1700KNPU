@@ -141,7 +141,7 @@ def audit(root, downloads):
     versions = image_versions(root, build, lock)
     report = {"versions": versions, "physical": False, "image_built": False}
     # Defconfig indexes the packages with a full Git ID and a kernel
-    # placeholder. Its release suffixes must pass the same guard as apk.
+    # placeholder. Check the corresponding full versions for every package.
     metadata = (build / "tmp/.packageinfo").read_text()
     releases = {}
     for block in metadata.split("\nPackage: ")[1:]:
@@ -150,7 +150,9 @@ def audit(root, downloads):
         if match:
             releases[name] = match[1]
     selected = set(re.findall(r"^CONFIG_PACKAGE_(\S+)=y$", (build / ".config").read_text(), re.M))
-    verify_r6_package_releases(build, {k: v for k, v in releases.items() if k in selected})
+    verify_r6_package_releases(
+        build, {k: v for k, v in releases.items() if k in selected}, spec["kernel"], index=True
+    )
     report["selected_packages"] = len(selected)
     for name, tree in {"openwrt": build, "luci": build / "feeds/luci"}.items():
         rows = lock[name]["changed_files"]
