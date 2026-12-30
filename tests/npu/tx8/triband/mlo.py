@@ -96,7 +96,8 @@ def stock_records(elf):
     return records
 
 
-def verify(tree, folder, elf):
+def compile_selector(tree, folder):
+    """Extract the same driver bodies for native and cross-compiled controls."""
     driver = tree / "mt7996"
     mac = (driver / "mac.c").read_text()
     main = (driver / "main.c").read_text()
@@ -163,6 +164,14 @@ def verify(tree, folder, elf):
         check=True,
     )
     dll = C.CDLL(str(lib))
+    dll.latency_pair.argtypes = [C.c_int, C.c_int, C.c_uint]
+    dll.latency_pair.restype = None
+    dll.latency_select.argtypes = [C.c_uint32, C.c_uint8, C.c_uint, C.c_uint, C.c_uint]
+    return dll
+
+
+def verify(tree, folder, elf):
+    dll = compile_selector(tree, folder)
     dll.record.argtypes = [C.c_uint, C.POINTER(C.c_ubyte)]
     dll.record.restype = None
     records = stock_records(elf)
@@ -176,9 +185,6 @@ def verify(tree, folder, elf):
     assert dll.exercise_trials() == 816
     assert dll.exercise_latency() == 169
     assert dll.exercise_fade() == 15
-    dll.latency_pair.argtypes = [C.c_int, C.c_int, C.c_uint]
-    dll.latency_pair.restype = None
-    dll.latency_select.argtypes = [C.c_uint32, C.c_uint8, C.c_uint, C.c_uint, C.c_uint]
     return {
         "latency_guards": 169,
         "signal_guards": 15,
