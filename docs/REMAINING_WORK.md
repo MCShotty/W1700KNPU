@@ -1,5 +1,11 @@
 # Remaining W1700K Work
 
+## December 30, 2026 · Qualify the matched mainline r6 build
+
+Start with the [r6 report](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md) and the [hardware sequence](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#board-checks). Use a new export, keep TX7 available and verify the exact FIT and rootfs before any separately authorized board work. In quiet intervals compare the radio choices with successful PPE commits, then validate the 512 leases with controlled packet and byte counts. Require actual ingress IRQs, device completion, reboot and recovery evidence. Keep TC credit, G2 qualification and third-radio trials separate. Validate 5 and 6 GHz concurrency with real clients and capture both directions. Do not infer RF delivery from a successful bind.
+
+The older checklist below remains useful for CDM4 and host TXQ comparisons. Use the December 30 package versions.
+
 ## December 29, 2026 · Compare v4 RX and MLO under load on the board
 
 Follow the [matched board procedure](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md#board-checks). Recheck 512 stable leases, full-table turnover, actual RX throughput, busy-slot recovery and shared-memory visibility against v3. For AP MLO compare a fixed split and steering on the same two awake links. Measure game and call p95/p99 latency, loss, jitter, per-link completions and bulk goodput, including degraded signal, channel changes and sleep. No synchronized three-radio RF result or physical DMA retirement has been established.

@@ -1,6 +1,10 @@
 ﻿# W1700K Stock-Port Current Reference
 
-## 2026-12-29 - Current r6 RX and MLO selection
+## 2026-12-30 - Mainline r6 selection
+
+Use [r39914-merged-218fac3ebf-tx8-r6](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md) with mt76 r16, mac80211 r27, hostapd r8, wifi-scripts r14, firewall4 r3, ucode r2 and FlowSense r8. The Ethernet tag is `w1700k_ppe=qdma-v10`. The radio stack uses `w1700k_mlo=v3`, the TXQ modules use `w1700k_latency=v3` and mt7996e retains `w1700k_roles=v2`. The CDM4 v4 pair stays on CODE `bd72e29a…` and DATA `833d83cf…`. Read the [matched pins](../firmware/tx8-r6.json) before comparing artifacts. TX7 still ships and r5 remains a control.
+
+## 2026-12-29 - Earlier r6 RX and MLO selection
 
 Use a [fresh v4 export](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md) with `w1700k_ppe=qdma-v8`, mt76 release 14, `w1700k_latency=v1` in mt76 and mt7996e, and the matched [CODE `bd72e29a…` / DATA `833d83cf…` pins](../firmware/tx8-r6.json). Other AP package releases remain unchanged. The shared r6 label alone cannot identify the layout. TX7 remains the shipping selection and r5 the comparison.
 

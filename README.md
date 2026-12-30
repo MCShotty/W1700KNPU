@@ -2,35 +2,36 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
-## TX8 r6 tri-band experiment · December 29, 2026
+## TX8 r6 on OpenWrt main · December 30, 2026
 
-[RX and interactive MLO results](research/checkpoints/2026-12-29-tx8-latency/REPORT.md) · [Validation](research/checkpoints/2026-12-29-tx8-latency/CHECKS.json) · [Instruction counts](research/checkpoints/2026-12-29-tx8-latency/PERFORMANCE.json) · [Earlier counter layout](research/checkpoints/2026-12-29-tx8-placement/REPORT.md) · [MLO station roles](research/checkpoints/2026-12-29-tx8-scale/REPORT.md)
+[Mainline report and board checks](research/checkpoints/2026-12-30-tx8-mainline/REPORT.md) · [Validation](research/checkpoints/2026-12-30-tx8-mainline/CHECKS.json) · [Instruction counts](research/checkpoints/2026-12-30-tx8-mainline/PERFORMANCE.json) · [Source pins](firmware/tx8/r6-mainline.json)
 
-**Wi-Fi egress accounting** retains 512 shared directional counters for eligible wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi handoffs. The v4 RX service used fewer RV32 instructions in each of ten 512-flow workloads. The previous concentrated case fell from 492.32 to 358.24 instructions per packet, with no external directory reads. That is 9.5% below the earlier build that counted only 128 of those flows. Other traffic can still require external reads. Board throughput, memory latency and RF delivery remain unmeasured.
+**Use a fresh experimental export.** This version follows OpenWrt main `r39914-218fac3ebf`, Linux `6.18.71` and mt76 `8ff5a5a1`. The shipping source lock stays on TX7. The r5 comparison is separate. Neither emulation nor a successful build establishes real RF delivery, hardware throughput or permission to flash.
 
-Use `tx8_cdm4_accounting=1`, `tx8_cdm4_limit=512` and `tx8_cdm4_spill=1` for observation. On the board, [verify the flow index and byte count](research/checkpoints/2026-12-29-tx8-latency/REPORT.md#board-checks) before enabling TC credit. The [interval checker](tools/tx8_wifi_delta.py) accepts older snapshots and v4. Use `--all-active 512` to check every occupied lease.
+| Matched r6 components | Revision |
+| --- | --- |
+| mt76 / mac80211 / hostapd | r16 / r27 / r8 |
+| wifi-scripts / firewall4 / ucode / FlowSense | r14 / r3 / r2 / r8 |
+| Ethernet and radio module tags | `qdma-v10`, `w1700k_mlo=v3`, `w1700k_latency=v3`, `w1700k_roles=v2` |
+| [Checked firmware](firmware/tx8-r6.json) | CDM4 v4, CODE `bd72e29a…`, DATA `833d83cf…` |
 
-**MLO** now uses recent per-link signal and outstanding host work to steer eligible AP bursts between the two firmware-approved links. `tx8_latency_tids=0xf9` covers best effort, voice and video. Use `0xf0` for voice and video only, or `0` for the configured split. A sustained fade can move a quiet call to a stronger link. The policy respects sleep and link changes. It cannot separate applications sharing the same TID. Static PPE routes bypass the host scheduler. The separate third-radio experiment remains opt-in via `tx8_third_tids`. Simultaneous over-the-air transmission still needs a synchronized capture.
+**Hardware forwarding.** Fresh r6 configurations request routed and trusted LAN bridge hardware offload. Existing UCI settings survive upgrades. LuCI can control LAN bridge offload separately. Offload can bypass SQM/CAKE. Unsupported flows can still use the host. If the bridge hook fails, the firewall retries with routed hardware offload before its normal recovery path.
 
-[Hardware flow defaults and Wi-Fi 7 multi-link changes](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) · [Test results](research/checkpoints/2026-12-29-tx8-mlo/CHECKS.json)
+**Adaptive multi-link operation.** The host schedules eligible bursts using the two firmware-approved transmit roles. At PPE admission, the AP can choose an eligible link using current queues, channel occupancy and signal. A bound flow keeps its radio until aging or teardown. No extra per-packet ARM selector runs on the bound path. The 2.4 GHz radio uses group 0. Both 5 and 6 GHz use group 1. All three bands participated in emulation across different pairs. A third simultaneous transmit station ID for one client remains unverified and disabled.
 
-Fresh r6 configurations enable both OpenWrt flow-offload settings. A preserved firewall configuration can override those defaults. Hardware offload can bypass SQM/CAKE. The new AP path passes client restrictions to the radio, handles eMLSR mode updates and selects an awake link before choosing a transmit ring. Use the matched r6 packages together. Physical radio timing, negotiated TID-to-link mapping and eMLMR remain open.
+The 6,425-decision ARM64 replay reduced the mean adaptive overhead from **185.02 to 61.09 instructions** at 250 Hz. The target 100 Hz configuration measured **77.99 extra instructions**. Use `tx8_latency_tids=0xf9` for best effort, voice and video, `0xf0` for voice and video, or `0` for the fixed split. Priorities cannot distinguish applications that share a TID.
 
-[Direct G2 and QDMA v4](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) · [Factory G2 investigation](research/checkpoints/2026-12-28-tx8-g2/REPORT.md) · [Wi-Fi flow accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) · [Radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md) · [Wi-Fi admission and burst results](research/checkpoints/2026-12-28-tx8-admission/REPORT.md) · [Factory replay and r6 results](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) · [Hardware test protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md) · [Matched r6 files](firmware/tx8-r6.json)
-
-The Gemtek option-5 selector assigns 2.4 GHz to group 0 and **both 5 and 6 GHz to group 1**. TX8 r6 restores two 1,024-entry host rings, separates the downstream radio depths and allows simultaneous 5/6 GHz forwarding for validated destinations. Ambiguous MLO destinations use the host fallback. The firmware and compiled driver tests establish offline behavior. Actual throughput still requires the board.
+**Accounting.** The NPU retains 512 shared directional counters for wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi handoffs. A 513th eligible flow can still bind. For observation use `tx8_cdm4_accounting=1`, `tx8_cdm4_limit=512` and `tx8_cdm4_spill=1`. Leave TC credit off pending board validation. FlowSense separates currently bound MLO slots from cumulative bind decisions. The [redacted snapshot tool](tools/tx8_counter_snapshot.sh) and [interval checker](tools/tx8_wifi_delta.py) support `--mlo-binds` and `--all-active 512` in separate runs.
 
 ```sh
-# Requires the two pinned Git object stores described in the r6 report.
+# The report lists the two pinned Git object stores used by the replay.
 python3 tests/npu/tx8/replay.py --revision r6
 python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 ```
 
-Use a fresh r6 export with **mt76 release 14, mac80211 release 22, hostapd release 12, QDMA v8 and FlowSense release 7**. The checked r6 firmware pair has changed. Its optional WMM guard uses radio airtime and host completions. G0/G1 provide 91 flow counters per bank and can include routed Wi-Fi ingress. The opt-in direct G2 mode checks each bank against ordinary counters before permitting up to 126 additional unmetered wired entries. The ARM64 simulation held 434 directional bindings with both banks qualified. Physical attribution and throughput still need a board test.
+The [RX benchmark](research/checkpoints/2026-12-29-tx8-latency/REPORT.md) covered ten 512-flow workloads. The concentrated case fell from 492.32 to 358.24 RV32 instructions per packet. [G0/G1 and optional G2](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) are separate from the 512 Wi-Fi egress counters. G2 defaults to off. The emulator held 434 directional bindings with both banks qualified. Physical attribution remains open.
 
-The [read-only snapshot tool](tools/tx8_counter_snapshot.sh) reports each bank's progress without client addresses. The older QDMA downlink probes remain separate from the new NPU counters. G2 accounting defaults to off. See the [hardware checks](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation) before selecting a mode.
-
-The default build stays on TX7. Omitting `--revision` from the TX8 commands selects r5.
+Earlier evidence covers [counter placement](research/checkpoints/2026-12-29-tx8-placement/REPORT.md), [MLD station roles](research/checkpoints/2026-12-29-tx8-scale/REPORT.md), [Wi-Fi 7](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md), [factory G2](research/checkpoints/2026-12-28-tx8-g2/REPORT.md), [accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md), [radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md), [admission](research/checkpoints/2026-12-28-tx8-admission/REPORT.md), [factory replay](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) and the [hardware protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md).
 
 ## TX8 r5 development candidate · December 28, 2026
 

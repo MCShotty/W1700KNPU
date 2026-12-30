@@ -1,8 +1,12 @@
 # W1700K Stock-Port Logging Session
 
-## 2026-12-29 - Resume from CDM4 v4 and interactive MLO
+## 2026-12-30 - Resume from the mainline r6 export
 
-Read the [latest r6 report](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md). Collect `tx8_latency`, `tx8_mlo`, radio submissions and TXFREE events alongside the v4 counter snapshots. Use `tx8_latency_tids=0` as a static control and `0xf9` for the adaptive run. Keep third-radio trials and TC credit disabled for the first comparison. Separate host TXQs from fixed PPE destinations and synthetic backlog from client latency.
+Start at the [mainline report](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md). Record the source revision and module tags with the run. For a new-flow interval, keep `tx8_ppe_mlo`, `tx8_surveyN` and the PPE `mlo_binds` row together. Use `tx8_wifi_delta.py --mlo-binds` before a separate `--all-active 512` run. Record queue, survey and client data on the same timeline. FlowSense reports hardware destinations and observer counts. Verify actual radio usage with synchronized RF captures. Do not publish raw station identifiers, credentials or debugfs dumps.
+
+## 2026-12-29 - Earlier CDM4 v4 and interactive MLO session
+
+Read the [December 29 r6 report](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md). Collect `tx8_latency`, `tx8_mlo`, radio submissions and TXFREE events alongside the v4 counter snapshots. Use `tx8_latency_tids=0` as a static control and `0xf9` for the adaptive run. Keep third-radio trials and TC credit disabled for the first comparison. Separate host TXQs from fixed PPE destinations and synthetic backlog from client latency.
 
 ## 2026-12-29 - Earlier CDM4 v3 notes
 

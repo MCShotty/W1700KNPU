@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-30 - Mainline r6, adaptive PPE placement and telemetry
+
+- Rebased the isolated candidate onto OpenWrt main `218fac3ebf` and the pinned feeds. Kept the checked v4 firmware pair, r5 control and shipping TX7 lock.
+- The [ARM64 replay](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#host-instruction-cost) gave 61.09 extra instructions per adaptive decision at 250 Hz and 77.99 at the target 100 Hz. The previous comparison was 185.02 at 250 Hz.
+- The [PPE replay](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#hardware-admission) admitted 672 eligible cases across the three radios and rejected 56 invalid cases. Fixed stale SAE file reloads, survey discontinuities, bridge recovery and FlowSense double counting. The matched driver reports the verified egress band even on the 513th binding.
+- No device was contacted. RF, link timing, ownership, electrical IRQ delivery, retirement and client performance remain open.
+
 ## 2026-12-29 - Faster CDM4 RX and pressure-aware AP MLO
 
 - Reduced the [measured RX instruction count](../research/checkpoints/2026-12-29-tx8-latency/PERFORMANCE.json) on every tested 512-flow workload. A third local set cut the average indexed count from 27.61 to 18.50 in 1,024 modeled full tables. The replacement writer matched 158 native cases, including delayed slots, exhausted budgets, changing inputs and wrap.
