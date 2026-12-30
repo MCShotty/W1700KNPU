@@ -323,6 +323,7 @@ def interactive_binds(guest, radio):
         radio.reset_radio("fixed" if mode == "fixed" else None)
         d = guest(mode=2)
         active, admissions, totals = {}, {}, Counter()
+        costs = {}
         airtime = [0, 0, 0]
         for band in (1, 2):
             assert radio.survey(band, 4950, (0, 0, 0, 0), switch=True) is None
@@ -342,7 +343,14 @@ def interactive_binds(guest, radio):
                 h = 480 + i * 8192
                 if window == start:
                     idx = d.install(h, i, kind, False, dscp)
-                    band = d.admit(idx, h, wifi, kind)
+                    # Only the UNBIND hit through the published row. The TC
+                    # template, surveys and subsequent CDM4 handoffs are
+                    # outside this interval. Keep both linked guests in scope.
+                    counts = Counter()
+                    with air_kernel.meter(d.u, counts, "ethernet", g.TEXT), radio.meter_radio(counts):
+                        band = d.admit(idx, h, wifi, kind)
+                    assert counts["ethernet"] > 0 and counts["radio"] > 0
+                    costs[name] = dict(counts, total=sum(counts.values()))
                     assert band == (busy if mode == "fixed" else 3 - busy), (name, mode, band)
                     admissions[name] = band
                     active[h] = idx, band, d.entry(h), d.sample(h)[-1]
@@ -363,7 +371,12 @@ def interactive_binds(guest, radio):
         for h, (idx, _, _, _) in active.items():
             d.remove((h, idx, 0))
         assert not d.info("active")
-        report[mode] = {"bands": admissions, "packets": dict(totals), "bind_lookups": d.lookups}
+        report[mode] = {
+            "bands": admissions,
+            "packets": dict(totals),
+            "bind_lookups": d.lookups,
+            "arm64_at_bind": costs,
+        }
     assert report["fixed"]["packets"] == report["adaptive"]["packets"]
     return report
 
@@ -503,6 +516,9 @@ def test(guest, radio):
     radio.setup_mld()
     radio.queues((0, 0, 0))
     for i, busy in ((1, 82), (2, 12)):
+        # Start a separate channel interval, even when an earlier replay
+        # used this guest at a later tick with a nonzero MIB baseline.
+        assert radio.survey(i, 1950, (0, 0, 0, 0), switch=True) is None
         assert radio.survey(i, 1975, (0, 0, 0, 0)) is None
         assert radio.survey(i, 2000, (5000, 3000, busy * 1000 - 9000, 1000)) == busy
     for tick, expected in ((2000, 2), (2075, 2), (2078, 1)):
@@ -666,6 +682,14 @@ def build_rules(root, kernel):
     return root / "flowtable.o"
 
 
+def scenarios(guest, radio):
+    report = test(guest, radio)
+    report["netfilter_tc"] = rules(guest, radio)
+    report["interactive_binds"] = interactive_binds(guest, radio)
+    report["active_dump"] = active_dump(guest, radio)
+    return report
+
+
 def run(kernel, mt76, wireless, pair):
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -678,10 +702,7 @@ def run(kernel, mt76, wireless, pair):
         def guest(**kw):
             return MultiLink(elf, addresses, pair, radio, **kw)
 
-        report = test(guest, radio)
-        report["netfilter_tc"] = rules(guest, radio)
-        report["interactive_binds"] = interactive_binds(guest, radio)
-        report["active_dump"] = active_dump(guest, radio)
+        report = scenarios(guest, radio)
         report["kernel"] = json.loads((root / "platform.json").read_bytes())
         report["objects"] = {
             p.name: g.digest(p)

@@ -38,7 +38,7 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def link(kernel, work, *, ethernet=False, flowtable=None):
+def link(kernel, work, *, ethernet=False, flowtable=None, text_addr=TEXT):
     src = kernel / "drivers/net/ethernet/airoha"
     spec = json.loads((ROOT / "firmware/tx8-r6.json").read_text())
     for name, pin in spec["network_files"].items():
@@ -85,7 +85,7 @@ def link(kernel, work, *, ethernet=False, flowtable=None):
             "-m",
             "aarch64elf",
             "--entry=airoha_ppe_check_skb",
-            f"-Ttext={TEXT:#x}",
+            f"-Ttext={text_addr:#x}",
             *[f"--defsym={n}={a:#x}" for n, a in addresses.items()],
             *objects,
             "-o",
@@ -296,9 +296,18 @@ class Machine:
         elif name == "__rcu_read_unlock":
             assert self.rcu
             self.rcu -= 1
-        elif name == "bcmp":
+        elif name in ("bcmp", "memcmp"):
             assert c <= 80
-            result = int(cpu.mem_read(a, c) != cpu.mem_read(b, c))
+            left, right = cpu.mem_read(a, c), cpu.mem_read(b, c)
+            if name == "bcmp":
+                result = int(left != right)
+            else:
+                result = ((left > right) - (left < right)) & 0xFFFFFFFF
+        elif name == "memset":
+            # GCC calls out for the local L2 key that Clang zeros inline.
+            assert b == 0 and c == 64 and STACK - 4096 <= a <= STACK - c
+            cpu.mem_write(a, bytes(c))
+            result = a
         elif name == "airoha_rmw":
             assert self.held and a in QDMA and b == 0x800 and not c and d == 1 << 31
             self.cfg[QDMA.index(a)] |= d
@@ -483,10 +492,10 @@ class Machine:
         )
 
 
-def verify(kernel, work):
+def verify(kernel, work, machine=Machine):
     path, addresses, pin = link(kernel, work)
-    result = Machine(path, addresses).exercise()
-    negative = Machine(path, addresses)
+    result = machine(path, addresses).exercise()
+    negative = machine(path, addresses)
     item = negative.bind(0, 6)
     assert item[2] == 1
     negative.traffic(0, 0, 1, 3, 1500)
@@ -498,7 +507,7 @@ def verify(kernel, work):
     negative.train(1)
     # A table that acknowledges the command but drops the tag must
     # preserve the ordinary reference, refuse G2 and allow clean unbind.
-    stripped = Machine(path, addresses)
+    stripped = machine(path, addresses)
     stripped.strip_tag = True
     ref = stripped.bind(0, 8)
     assert ref[2] == 0

@@ -15,6 +15,7 @@ import subprocess
 import sys
 import tempfile
 from collections import Counter
+from contextlib import contextmanager
 from hashlib import sha256
 from itertools import permutations
 from pathlib import Path
@@ -27,6 +28,19 @@ ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT / "tests/npu/tx8"))
 X = [getattr(arm, f"UC_ARM64_REG_X{i}") for i in range(31)]
 TEXT, IMPORTS, STOP = 0x400000, 0x900000, 0x910000
+
+
+@contextmanager
+def meter(cpu, counts, name, text):
+    """Count guest instructions in one linked target, excluding imports and test code."""
+    def instruction(*_args):
+        counts[name] += 1
+
+    handle = cpu.hook_add(UC_HOOK_CODE, instruction, begin=text, end=text + 0xFFFFF)
+    try:
+        yield
+    finally:
+        cpu.hook_del(handle)
 
 
 def timer_info(kernel, imports):
@@ -188,7 +202,7 @@ STACK, TASK = M + 0xEE000, M + 0xEF000
 IDS = (7, 2, 12)
 
 
-def run(A, pair, *, ppe_callback=None):
+def run(A, pair, *, ppe_callback=None, selector_only=False):
     from streams import RINGS, SIZE, Session
 
     flds = json.loads((A / "fields.json").read_text())
@@ -205,7 +219,18 @@ def run(A, pair, *, ppe_callback=None):
         segments = [s for s in binary.iter_segments() if s["p_type"] == "PT_LOAD"]
         for seg in segments:
             u.mem_write(seg["p_vaddr"], seg.data())
-        sym = {s.name: s["st_value"] for s in binary.get_section_by_name(".symtab").iter_symbols()}
+        table = binary.get_section_by_name(".symtab")
+        sym = {s.name: s["st_value"] for s in table.iter_symbols()}
+        # Clang qualifies this local static with the function name.
+        # GCC appends a compiler-generated numeric suffix instead.
+        scales = [
+            s["st_value"]
+            for s in table.iter_symbols()
+            if re.fullmatch(r"mt7996_tx8_tick\.scale|scale\.[0-9]+", s.name)
+            and s["st_info"]["type"] == "STT_OBJECT"
+            and s["st_info"]["bind"] == "STB_LOCAL"
+            and s["st_size"] == 8
+        ]
     svc = {addr: name for name, addr in json.loads((A / "imports.json").read_text()).items()}
 
     def put(addr, value, n=8):
@@ -609,6 +634,10 @@ def run(A, pair, *, ppe_callback=None):
             mac_header = o("sk_buff", "mac_header")
             counts = Counter()
 
+            @staticmethod
+            def meter_radio(counts):
+                return meter(u, counts, "radio", TEXT)
+
             def setup_mld(self, primary=1, secondary=2):
                 # netdev_priv points at the real mac80211 sub-interface.
                 # The fixture supplies its STA lookup, ops and initial
@@ -889,6 +918,121 @@ def run(A, pair, *, ppe_callback=None):
                 return bytes(u.mem_read(pkt, len(header))), notifications[0]
 
         return Paths()
+
+    import interactive
+
+    def init_latency(p, s, mask):
+        field(ms, "mt7996_sta", "deflink_id", IDS[p], 1)
+        field(ms, "mt7996_sta", "seclink_id", IDS[s], 1)
+        field(ms, "mt7996_sta", "fw_mld_link_id", IDS[p], 1)
+        field(ms, "mt7996_sta", "fw_sec_link_id", IDS[s], 1)
+        field(ms, "mt7996_sta", "tx8_pair", (100 + p) | ((100 + s) << 16), 4)
+        field(ms, "mt7996_sta", "tx8_setup_links", links, 2)
+        u.mem_write(ms + o("mt7996_sta", "tx8_burst"), bytes(64))
+        put(sym["tx8_third_tids"], 0, 1)
+        put(sym["tx8_latency_tids"], mask, 1)
+
+    def background(at, tid, loads, *, populate_signal=True):
+        tick = advance(at)
+        field(TXQ, "ieee80211_txq", "tid", tid, 1)
+        field(TXQ, "ieee80211_txq", "ac", interactive.CLASSES[tid], 1)
+        for band, n in enumerate(loads):
+            ptr = M + o("mt76_dev", "tx8_band") + band * o("tx8_band", "size")
+            done = ptr + o("tx8_band", "txfree")
+            sub = ptr + o("tx8_band", "submitted")
+            base = max(get(done), get(sub))
+            put(done, base)
+            put(sub, base + n)
+            if populate_signal:
+                field(wcid[band], "mt7996_sta_link", "tx8_signal", (tick << 8) | 55)
+
+    def measure_selector():
+        nonlocal rate
+
+        # Meter only the on-CPU TXQ decision and its linked helpers. Keep
+        # this cost separate from packet forwarding on the RV32 workers.
+        decision_cost = Counter()
+        decision_count = Counter()
+        costs = {"static": [], "adaptive": []}
+        measured = 0
+
+        def instruction(*_args):
+            nonlocal measured
+            measured += 1
+
+        def selection(at, tid, *loads):
+            background(at, tid, loads)
+            mode = "adaptive" if get(sym["tx8_latency_tids"], 1) else "static"
+            start = measured
+            result = wcid.index(call("mt7996_tx8_txq_select", M, TXQ, wcid[1]))
+            costs[mode].append(measured - start)
+            decision_cost[mode] += measured - start
+            decision_count[mode] += 1
+            return result
+
+        handle = u.hook_add(UC_HOOK_CODE, instruction, begin=TEXT, end=TEXT + 0xFFFFF)
+        try:
+            decisions = interactive.verify(init_latency, selection)
+        finally:
+            u.hook_del(handle)
+        assert decision_count["static"] == decision_count["adaptive"] > 0
+        decisions["arm64_per_burst"] = {
+            k: round(n / decision_count[k], 3) for k, n in decision_cost.items()
+        }
+        decisions["decisions_per_mode"] = decision_count["static"]
+        decisions["timer"] = {k: v for k, v in timer.items() if k != "accessor"}
+        if "accessor" in timer:
+            decisions["timer"]["modeled_rate_hz"] = rate
+        offset = 0
+        rows = decisions["profiles"] | {"mixed": decisions["mixed"]["static"]}
+        for case in rows.values():
+            stop = offset + case["bursts"]
+            case["instructions"] = {}
+            for mode, samples in costs.items():
+                ordered = sorted(samples[offset:stop])
+                assert len(ordered) == case["bursts"]
+                case["instructions"][mode] = {
+                    "mean": round(sum(ordered) / len(ordered), 3),
+                    "p95": ordered[(95 * len(ordered) - 1) // 100],
+                    "maximum": ordered[-1],
+                }
+            offset = stop
+        assert offset == decisions["decisions_per_mode"]
+        decisions["mixed_instructions"] = decisions["mixed"]["static"].pop("instructions")
+        if "accessor" in timer:
+            # Exercise cold conversion, two distinct gap boundaries, the
+            # minimum hold and a low-rate firmware fallback. These controls
+            # are outside the 6,425 decisions in the comparison window.
+            default_rate = rate
+            rates = [0, 999_999, 1_000_000, 13_000_000, 25_000_000, 40_000_000, 100_000_000, 0xFFFFFFFF]
+            (scale,) = scales
+            for rate in rates:
+                put(scale, 0)
+                init_latency(1, 2, interactive.MASK)
+                for at, loads, expected in (
+                    (1000, (0, 99, 0), 2),
+                    (1001, (0, 0, 99), 2),
+                    (1062, (0, 0, 99), 2),
+                    (1063, (0, 0, 99), 2),
+                    (1065, (0, 0, 99), 1),
+                ):
+                    background(at, 6, loads)
+                    assert call("mt7996_tx8_txq_select", M, TXQ, wcid[1]) == wcid[expected]
+                assert bool(get(scale)) == (rate >= 1_000_000)
+            decisions["timer"]["tested_rates_hz"] = rates
+            rate = default_rate
+            put(scale, 0)
+        return decisions
+
+    if selector_only:
+        assert not ppe_callback and pair is None
+        assert get(sym["tx8_latency_tids"], 1) == interactive.MASK
+        # As in the full handoff test, warm the timer conversion before
+        # counting. The cold start checks still run outside the sample.
+        init_latency(1, 2, interactive.MASK)
+        background(1000, 6, (0, 0, 0))
+        assert call("mt7996_tx8_txq_select", M, TXQ, wcid[1]) == wcid[1]
+        return {"physical": False, "selector_only": True, "interactive": measure_selector()}
 
     # Exercise the real PEER_MLD and STA_REC_UPDATE command builders and
     # return paths. The modeled transport archives each TLV and supplies
@@ -1337,8 +1481,6 @@ def run(A, pair, *, ppe_callback=None):
     assert len(completed) == len(unmapped) == len(rv.completed)
     # Exercise the regular MCU per-station RSSI decoder. Only the
     # transport reply and channel contexts are supplied by this fixture.
-    import interactive
-
     assert get(sym["tx8_latency_tids"], 1) == interactive.MASK
     assert o("mt7996_mcu_per_sta_info_event", "rssi") == 8
     sta_list = M + 0xA9000
@@ -1417,31 +1559,6 @@ def run(A, pair, *, ppe_callback=None):
     rssi_fault = None
     u.hook_del(handle)
 
-    def init_latency(p, s, mask):
-        field(ms, "mt7996_sta", "deflink_id", IDS[p], 1)
-        field(ms, "mt7996_sta", "seclink_id", IDS[s], 1)
-        field(ms, "mt7996_sta", "fw_mld_link_id", IDS[p], 1)
-        field(ms, "mt7996_sta", "fw_sec_link_id", IDS[s], 1)
-        field(ms, "mt7996_sta", "tx8_pair", (100 + p) | ((100 + s) << 16), 4)
-        field(ms, "mt7996_sta", "tx8_setup_links", links, 2)
-        u.mem_write(ms + o("mt7996_sta", "tx8_burst"), bytes(64))
-        put(sym["tx8_third_tids"], 0, 1)
-        put(sym["tx8_latency_tids"], mask, 1)
-
-    def background(at, tid, loads, *, populate_signal=True):
-        tick = advance(at)
-        field(TXQ, "ieee80211_txq", "tid", tid, 1)
-        field(TXQ, "ieee80211_txq", "ac", interactive.CLASSES[tid], 1)
-        for band, n in enumerate(loads):
-            ptr = M + o("mt76_dev", "tx8_band") + band * o("tx8_band", "size")
-            done = ptr + o("tx8_band", "txfree")
-            sub = ptr + o("tx8_band", "submitted")
-            base = max(get(done), get(sub))
-            put(done, base)
-            put(sub, base + n)
-            if populate_signal:
-                field(wcid[band], "mt7996_sta_link", "tx8_signal", (tick << 8) | 55)
-
     # An otherwise quiet audio stream. Exercise the signal poller,
     # burst decision and full handoff with the same WCIDs. A duplicate
     # watchdog poll cannot turn a transient drop into a sustained fade.
@@ -1465,79 +1582,7 @@ def run(A, pair, *, ppe_callback=None):
     assert get(M + o("mt7996_dev", "tx8_latency_fade")) == 1
     assert get(M + o("mt7996_dev", "tx8_latency_restore")) == 1
 
-    # Meter only the on-CPU TXQ decision and its linked helpers. Keep
-    # this cost separate from packet forwarding on the RV32 workers.
-    decision_cost = Counter()
-    decision_count = Counter()
-    costs = {"static": [], "adaptive": []}
-    measured = 0
-
-    def instruction(*_args):
-        nonlocal measured
-        measured += 1
-
-    def selection(at, tid, *loads):
-        background(at, tid, loads)
-        mode = "adaptive" if get(sym["tx8_latency_tids"], 1) else "static"
-        start = measured
-        result = wcid.index(call("mt7996_tx8_txq_select", M, TXQ, wcid[1]))
-        costs[mode].append(measured - start)
-        decision_cost[mode] += measured - start
-        decision_count[mode] += 1
-        return result
-
-    handle = u.hook_add(UC_HOOK_CODE, instruction, begin=TEXT, end=TEXT + 0xFFFFF)
-    try:
-        decisions = interactive.verify(init_latency, selection)
-    finally:
-        u.hook_del(handle)
-    assert decision_count["static"] == decision_count["adaptive"] > 0
-    decisions["arm64_per_burst"] = {
-        k: round(n / decision_count[k], 3) for k, n in decision_cost.items()
-    }
-    decisions["decisions_per_mode"] = decision_count["static"]
-    decisions["timer"] = {k: v for k, v in timer.items() if k != "accessor"}
-    if "accessor" in timer:
-        decisions["timer"]["modeled_rate_hz"] = rate
-    offset = 0
-    rows = decisions["profiles"] | {"mixed": decisions["mixed"]["static"]}
-    for case in rows.values():
-        stop = offset + case["bursts"]
-        case["instructions"] = {}
-        for mode, samples in costs.items():
-            ordered = sorted(samples[offset:stop])
-            assert len(ordered) == case["bursts"]
-            case["instructions"][mode] = {
-                "mean": round(sum(ordered) / len(ordered), 3),
-                "p95": ordered[(95 * len(ordered) - 1) // 100],
-                "maximum": ordered[-1],
-            }
-        offset = stop
-    assert offset == decisions["decisions_per_mode"]
-    decisions["mixed_instructions"] = decisions["mixed"]["static"].pop("instructions")
-    if "accessor" in timer:
-        # Exercise cold conversion, two distinct gap boundaries, the
-        # minimum hold and a low-rate firmware fallback. These controls
-        # are outside the 6,425 decisions in the comparison window.
-        default_rate = rate
-        rates = [0, 999_999, 1_000_000, 13_000_000, 25_000_000, 40_000_000, 100_000_000, 0xFFFFFFFF]
-        scale = sym["mt7996_tx8_tick.scale"]
-        for rate in rates:
-            put(scale, 0)
-            init_latency(1, 2, interactive.MASK)
-            for at, loads, expected in (
-                (1000, (0, 99, 0), 2),
-                (1001, (0, 0, 99), 2),
-                (1062, (0, 0, 99), 2),
-                (1063, (0, 0, 99), 2),
-                (1065, (0, 0, 99), 1),
-            ):
-                background(at, 6, loads)
-                assert call("mt7996_tx8_txq_select", M, TXQ, wcid[1]) == wcid[expected]
-            assert bool(get(scale)) == (rate >= 1_000_000)
-        decisions["timer"]["tested_rates_hz"] = rates
-        rate = default_rate
-        put(scale, 0)
+    decisions = measure_selector()
     moved = Counter()
     for p, s in permutations(range(3), 2):
         init_latency(p, s, interactive.MASK)
@@ -1637,7 +1682,11 @@ if __name__ == "__main__":
         raise SystemExit("Assertions required")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--mt76", type=Path, required=True)
-    p.add_argument("--pair", type=Path, required=True)
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--pair", type=Path, help="Checked CODE/DATA directory for full handoffs")
+    mode.add_argument(
+        "--selector-only", action="store_true", help="Replay host decisions without an RV32 guest"
+    )
     p.add_argument(
         "--kernel", type=Path, help="Matching Linux tree with .config and arm_arch_timer.o"
     )
@@ -1647,10 +1696,13 @@ if __name__ == "__main__":
         folder = Path(directory)
         link(folder, args.mt76, kernel=args.kernel)
         layout(folder)
-        result = run(folder, args.pair)
+        result = run(folder, args.pair, selector_only=args.selector_only)
         result["objects"] = {
             obj.stem: sha256(obj.read_bytes()).hexdigest()
             for obj in (args.mt76 / "mt76.o", args.mt76 / "mt7996/mt7996e.o")
         }
         args.report.write_text(json.dumps(result, indent=2) + "\n")
-        print(result["rv32_handoffs"], "MLO handoffs passed")
+        if args.selector_only:
+            print(result["interactive"]["arm64_per_burst"])
+        else:
+            print(result["rv32_handoffs"], "MLO handoffs passed")
