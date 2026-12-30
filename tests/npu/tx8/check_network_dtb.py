@@ -79,6 +79,8 @@ def check(dtb, tree):
         "disabled_hif": ("s", "/soc/pcie@1fc40000", "status", "disabled"),
         "duplicate_lane": ("s", "/soc/pcie@1fc20000", "status", "okay"),
         "pcie_width": ("i", PCIE, "num-lanes", "1"),
+        "pci_missing_ranges": ("delete", PCIE + "/pcie@0,0", "ranges"),
+        "pci_wrong_ranges": ("x", PCIE + "/pcie@0,0", "ranges", "1"),
         "wifi_npu": ("x", WIFI, "airoha,npu", phandle),
         "wifi_ethernet": ("x", WIFI, "airoha,eth", image.prop(dtb, NPU, "phandle", "x")),
         "eeprom": ("x", WIFI, "nvmem-cells", lan),

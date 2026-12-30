@@ -2491,6 +2491,24 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  	};
  
  	chosen {
+@@ -227,6 +227,8 @@
+ 		device_type = "pci";
+ 		#address-cells = <3>;
+ 		#size-cells = <2>;
++		/* The downstream PCI address space maps directly to the host bridge. */
++		ranges;
+ 
+ 		wifi@0,0 {
+ 			reg = <0 0 0 0 0>;
+@@ -320,6 +322,8 @@
+ };
+ 
+ &switch {
++	/* The ports and MDIO buses each define their own child sizes. */
++	/delete-property/ #size-cells;
+ 	status = "okay";
+ 
+ 	pinctrl-names = "default";
 --- a/target/linux/airoha/dts/an7581-npu-mt7996.dtsi
 +++ b/target/linux/airoha/dts/an7581-npu-mt7996.dtsi
 @@ -1,6 +1,20 @@

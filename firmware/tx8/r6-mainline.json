@@ -67,7 +67,7 @@
     {
       "path": "target/linux/airoha/dts/an7581-gemtek-common.dtsi",
       "mode": "0o644",
-      "sha256": "2fd8ba14c754df3f398a69849116b2d2c9c50ce8dc3c312b65365f430563eed3"
+      "sha256": "74615181cb03be60972685fdc0ad2836e77b776c4d0b9f2340c2ea052ab5b331"
     },
     {
       "path": "target/linux/airoha/dts/an7581-npu-mt7996.dtsi",

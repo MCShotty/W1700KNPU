@@ -378,6 +378,8 @@ def verify_r6_network(dtb):
     expect(pcie, 'num-lanes', 2)
     expect('/soc/pcie@1fc20000', 'status', 'disabled')
     expect('/soc/pcie@1fc40000', 'status', 'okay')
+    expect(pcie + '/pcie@0,0', 'device_type', 'pci')
+    expect(pcie + '/pcie@0,0', 'ranges')
     expect(wlan, 'airoha,npu', ref[npu])
     expect(wlan, 'airoha,eth', ref[eth])
     expect(wlan, 'nvmem-cells', ref[eeprom])

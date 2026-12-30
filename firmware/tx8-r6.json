@@ -83,8 +83,8 @@
   "ppe_bind_patch_sha256": "c260df304aeafcb1221f671129c1af585e517aa2ace43be4ed782778db21bb7a",
   "bridge_patch_sha256": "c8289788af83534a09adc90bcce24cad6431ff0b753675a0a060940ab964704b",
   "decoder_patch_sha256": "c8c8688b3c2d43696d54b477e820505aa565b90f26ff385846674203670ca668",
-  "mainline_sha256": "b2712d69cd91d0ece2e5a80cb8101fd979c8b0a17a0f5d283c8e08ebcc489610",
-  "mainline_patch_sha256": "3d68f7e5882b215b0818a6c55fd60ecd2b1d8fbc402eab7d5e96b9d01f3073e1",
+  "mainline_sha256": "2af5b6b1579b68ca3737eaf12d7eb44ae404aa68a80bfa5bb4e8971398fb6083",
+  "mainline_patch_sha256": "f2f74aa55ef546c035d8add4e07ba9d04e9c38ee6f230c4e346b90680b0e0732",
   "luci_patch_sha256": "2c4cd1cae27c4b01c4294b1dfd91250760ceea5df58681ab9fb8af5c00829957",
   "config_patch_sha256": "72864caa79f04e2736286d626f00d73137d67997a2c72f657b9d2f01b8c52189",
   "network_files": {
