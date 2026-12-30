@@ -27,7 +27,7 @@
     {
       "path": "package/kernel/mt76/Makefile",
       "mode": "0o644",
-      "sha256": "3929874108d45f7a77917d5dc70a7d5e5dae04bead4be487ecd6fca4db04b779"
+      "sha256": "389ed8e1a39e823ac9b093a09cefb067750b7f217d2af35356a1f68d4e4a4c0c"
     },
     {
       "path": "package/network/config/wifi-scripts/Makefile",

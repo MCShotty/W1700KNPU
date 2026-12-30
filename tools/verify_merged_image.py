@@ -367,7 +367,7 @@ def verify_radio_revision(name, info, revision):
     roles = [v for v in info if v.startswith('w1700k_roles=')]
     latency = [v for v in info if v.startswith('w1700k_latency=')]
     if (tags != (['w1700k_tx8=r6'] if r6 else []) or
-            latency != (['w1700k_latency=v2'] if r6 and name in ('mt76.ko', 'mt7996e.ko') else []) or
+            latency != (['w1700k_latency=v3'] if r6 and name in ('mt76.ko', 'mt7996e.ko') else []) or
             roles != (['w1700k_roles=v2'] if r6 and name == 'mt7996e.ko' else []) or
             counters != (['w1700k_counters=v1'] if r6 and name == 'mt7996e.ko' else []) or
             wmm != (['w1700k_wmm=guard-v1'] if r6 and name == 'mt7996e.ko' else [])):

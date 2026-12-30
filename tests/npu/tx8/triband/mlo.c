@@ -551,6 +551,8 @@ int exercise_latency(void)
     KEEP(rings[1].blocked,true);
     KEEP(rings[1].stopped,true);
     KEEP(rings[1].queued,1020);
+    KEEP(rings[1].queued,-1);
+    KEEP(rings[1].queued,MT7996_NPU_TX_RING_SIZE+1);
     KEEP(rings[1].ndesc,512);
     KEEP(rings[1].npu,false);
     KEEP(phys[2].q_tx[0],NULL);
@@ -573,6 +575,31 @@ int exercise_latency(void)
     sl[2].wcid.flags=BIT(MT_WCID_FLAG_PS);
     assert(select_tid(6)==&sl[1].wcid);
     count+=7;
+
+    /* A corrupt depth must not be interpreted as a reason to move
+     * between distinct rings. A legitimate full ring is backpressure. */
+    for (int invalid=0;invalid<2;invalid++) {
+        int depth=invalid ? -1 : MT7996_NPU_TX_RING_SIZE+1;
+        latency_pair(0,1,0xf9);
+        rings[0].queued=depth;
+        assert(latency_select(1000,6,80,0,0)==0);
+        rings[0].queued=0;
+        rings[1].queued=depth;
+        assert(latency_select(1100,6,80,0,0)==0);
+        count+=2;
+    }
+    latency_pair(0,1,0xf9);
+    rings[0].queued=MT7996_NPU_TX_RING_SIZE;
+    assert(latency_select(1000,6,0,0,0)==1);
+    count++;
+
+    /* Check both sides of the 63-tick hold as the timestamp wraps. */
+    latency_pair(1,2,0xf9);
+    u32 then=(1u<<25)-31;
+    assert(latency_select(then,6,0,90,0)==2);
+    assert(latency_select(then+61,6,0,0,90)==2);
+    assert(latency_select(then+63,6,0,0,90)==1);
+    count+=3;
 
     /* Key/role mismatches must not inherit a previous decision. */
     latency_pair(1,2,0xf9);

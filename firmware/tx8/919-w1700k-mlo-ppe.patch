@@ -119,7 +119,7 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  	}
  
  	return ret;
-@@ -9989,6 +10018,27 @@
+@@ -9989,6 +10018,36 @@
  	return 0;
  }
  
@@ -127,49 +127,126 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
 + * host TXQ. Ignore a reset, an off-channel interval and delayed or
 + * impossible deltas. Publish the percentage and timestamp together.
 + */
-+static void mt7996_tx8_survey(struct mt7996_tx8_counters *c, u64 busy, bool reset)
++static bool mt7996_tx8_survey(struct mt7996_tx8_counters *c, u64 busy, bool reset)
 +{
 +	u32 now = jiffies, ticks = now - c->last_poll;
++	bool valid = !reset && c->survey_valid;
 +	u64 value = 0;
 +
-+	if (!reset && c->survey_valid &&
-+	    ticks >= msecs_to_jiffies(40) && ticks <= HZ) {
++	if (valid && ticks <= HZ) {
 +		u32 us = jiffies_to_usecs(ticks);
 +
-+		if (busy <= us + us / 10)
++		/* A pair of early polls can straddle a jiffy boundary. Keep
++		 * plausible short intervals for channel totals only.
++		 */
++		if (busy > us + max_t(u32, us / 10, jiffies_to_usecs(1)))
++			valid = false;
++		else if (ticks >= msecs_to_jiffies(40) && busy <= us + us / 10)
 +			value = ((u64)now << 32) | (1 + min_t(u32, div_u64(busy * 100, us), 100));
++	} else if (valid && busy > div_u64((u64)ticks * 1100000, HZ)) {
++		valid = false;
 +	}
 +	c->last_poll = now;
 +	c->survey_valid = !reset;
 +	WRITE_ONCE(c->survey, value);
++
++	return valid;
 +}
 +
  int mt7996_mcu_get_chan_mib_info(struct mt7996_phy *phy, bool chan_switch)
  {
  	enum {
-@@ -10064,6 +10114,21 @@
- 			  __res_u64(IDX_NON_WIFI_TIME) -
- 			  state_ts->cc_busy;
- out:
-+	if (dev->mt76.tx8_dual) {
-+		u64 busy = tx_time + __res_u64(IDX_RX_TIME) + __res_u64(IDX_OBSS_AIRTIME) +
-+			   __res_u64(IDX_NON_WIFI_TIME);
-+		u8 band = phy->mt76->band_idx;
-+		bool invalid = chan_switch || phy->mt76->offchannel ||
-+			       __res_u64(IDX_TX_TIME) < state_ts->cc_tx ||
-+			       __res_u64(IDX_RX_TIME) < state_ts->cc_bss_rx ||
-+			       busy < state_ts->cc_busy ||
-+			       test_bit(MT76_RESET, &phy->mt76->state);
+@@ -10020,10 +10079,17 @@
+ 	struct mt76_channel_state *state = phy->mt76->chan_state;
+ 	struct mt76_channel_state *state_ts = &phy->state_ts;
+ 	struct mt7996_dev *dev = phy->dev;
++	struct mt7996_tx8_counters *c = NULL;
+ 	struct mt7996_mcu_mib *res;
+ 	struct sk_buff *skb;
+ 	u64 tx_time;
+ 	int i, ret;
 +
-+		for (i = 0; i < IDX_NUM; i++)
-+			if (le32_to_cpu(res[i].offs) != offs[i])
-+				invalid = true;
-+		mt7996_tx8_survey(&dev->tx8_hw[band], busy - state_ts->cc_busy, invalid);
++	if (dev->mt76.tx8_dual) {
++		if (req.hdr.band >= ARRAY_SIZE(dev->tx8_hw))
++			return -EINVAL;
++		c = &dev->tx8_hw[req.hdr.band];
 +	}
- 	state_ts->cc_tx = tx_time;
- 	state_ts->cc_bss_rx = __res_u64(IDX_RX_TIME);
- 	state_ts->cc_rx = __res_u64(IDX_RX_TIME) + __res_u64(IDX_OBSS_AIRTIME);
-@@ -11149,6 +11214,35 @@
+ 
+ 	for (i = 0; i < IDX_NUM; i++) {
+ 		req.data[i].tag = cpu_to_le16(UNI_CMD_MIB_DATA);
+@@ -10036,11 +10102,9 @@
+ 					MT76_MCU_CMD_READ,
+ 					&req, sizeof(req), true, &skb);
+ 	if (ret)
+-		return ret;
+-	if (skb->len < sizeof(req.hdr) + IDX_NUM * sizeof(*res)) {
+-		dev_kfree_skb(skb);
+-		return -EINVAL;
+-	}
++		goto failed;
++	if (skb_headlen(skb) < sizeof(req.hdr) + IDX_NUM * sizeof(*res))
++		goto malformed;
+ 
+ 	skb_pull(skb, sizeof(req.hdr));
+ 
+@@ -10048,10 +10112,40 @@
+ 
+ #define __res_u64(s) le64_to_cpu(res[s].data)
+ 	tx_time = __res_u64(IDX_TX_TIME);
++	if (c) {
++		u64 bss_rx = __res_u64(IDX_RX_TIME);
++		u64 obss = __res_u64(IDX_OBSS_AIRTIME);
++		u64 other = __res_u64(IDX_NON_WIFI_TIME);
++		u64 rx, busy;
++		bool reset;
++
++		/* Validate the entire reply before touching the baselines or
++		 * cfg80211 totals. A drop in one field can be masked by traffic
++		 * in another, even when the aggregate keeps increasing.
++		 */
++		for (i = 0; i < IDX_NUM; i++)
++			if (le16_to_cpu(res[i].tag) != UNI_CMD_MIB_DATA ||
++			    le16_to_cpu(res[i].len) != sizeof(*res) ||
++			    le32_to_cpu(res[i].offs) != offs[i])
++				goto malformed;
++		if (check_add_overflow(bss_rx, obss, &rx) ||
++		    check_add_overflow(tx_time, rx, &busy) ||
++		    check_add_overflow(busy, other, &busy))
++			goto malformed;
++
++		reset = chan_switch || phy->mt76->offchannel ||
++			test_bit(MT76_RESET, &phy->mt76->state) ||
++			tx_time < state_ts->cc_tx || bss_rx < state_ts->cc_bss_rx ||
++			obss < state_ts->cc_rx - state_ts->cc_bss_rx ||
++			other < state_ts->cc_busy - state_ts->cc_tx - state_ts->cc_rx;
++		if (!mt7996_tx8_survey(c, busy - state_ts->cc_busy, reset))
++			goto out;
++	}
+ 	if (chan_switch)
+ 		goto out;
+ 
+-	tx_time = state_ts->cc_tx + max_t(s32, tx_time - state_ts->cc_tx, 0);
++	if (!c)
++		tx_time = state_ts->cc_tx + max_t(s32, tx_time - state_ts->cc_tx, 0);
+ 
+ 	state->cc_tx += tx_time - state_ts->cc_tx;
+ 	state->cc_bss_rx += __res_u64(IDX_RX_TIME) - state_ts->cc_bss_rx;
+@@ -10076,6 +10170,14 @@
+ 	dev_kfree_skb(skb);
+ 
+ 	return 0;
++
++malformed:
++	dev_kfree_skb(skb);
++	ret = -EINVAL;
++failed:
++	if (c)
++		mt7996_tx8_survey(c, 0, true);
++	return ret;
+ }
+ 
+ int mt7996_mcu_get_temperature(struct mt7996_phy *phy, int *temp)
+@@ -11149,6 +11251,35 @@
  
  	n = min_t(u16, sta_num,
  		  (skb->len - sizeof(*res)) / sizeof(res->rssi[0]));
@@ -205,7 +282,7 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  
  	rcu_read_lock();
  	for (i = 0; i < n; i++)
-@@ -11158,6 +11252,8 @@
+@@ -11158,6 +11289,8 @@
  	rcu_read_unlock();
  
  out:
@@ -216,16 +293,16 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  }
 --- a/mt7996/mac.c
 +++ b/mt7996/mac.c
-@@ -1073,7 +1073,7 @@
+@@ -1070,7 +1070,7 @@
  static noinline int
  mt7996_tx8_move(struct mt7996_dev *dev, struct ieee80211_sta *sta,
  		struct mt7996_sta_link *src, struct mt7996_sta_link *dst,
--		u32 now, u8 ac, bool away, bool fresh)
-+		u32 now, u8 ac, bool away, bool fresh, bool ppe)
+-		u8 ac, bool away, bool fresh)
++		u8 ac, bool away, bool fresh, bool ppe)
  {
  	struct mt7996_sta *msta = src->sta;
  	struct mt76_dev *mdev = &dev->mt76;
-@@ -1110,6 +1110,25 @@
+@@ -1118,6 +1118,25 @@
  		margin = ac == IEEE80211_AC_VI || ac == IEEE80211_AC_VO ? 8 : 32;
  		if (dst->wcid.phy_idx == MT_BAND0)
  			margin += 24;
@@ -251,7 +328,7 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  		if (current_load < next_load + margin) {
  			if (next_load > current_load)
  				return 0;
-@@ -1233,11 +1252,12 @@
+@@ -1250,11 +1269,12 @@
  	if (!vif || vif->type != NL80211_IFTYPE_AP || tid >= 8 ||
  	    READ_ONCE(msta->conn_state) != CONN_STATE_PORT_SECURE)
  		return wcid;
@@ -266,16 +343,16 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
  	if (adaptive)
  		now = mt7996_tx8_tick();
  
-@@ -1305,7 +1325,7 @@
+@@ -1322,7 +1342,7 @@
  	    !test_bit(MT_WCID_FLAG_PS, &b->wcid.flags)) {
  		int move;
  
--		move = mt7996_tx8_move(dev, sta, a, b, jiffies, ac, pick != preferred, fresh);
-+		move = mt7996_tx8_move(dev, sta, a, b, jiffies, ac, pick != preferred, fresh, false);
+-		move = mt7996_tx8_move(dev, sta, a, b, ac, pick != preferred, fresh);
++		move = mt7996_tx8_move(dev, sta, a, b, ac, pick != preferred, fresh, false);
  		if (move < 0)
  			goto reset;
  		if (move) {
-@@ -1347,6 +1367,92 @@
+@@ -1363,6 +1383,93 @@
  chosen:
  	atomic64_inc(pick ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
  	return &a->wcid;
@@ -351,13 +428,14 @@ Subject: [PATCH] mt7996: steer AP MLD binds with live queues, channel survey and
 +	else if (bind && (tx8_latency_tids & BIT(tid)) &&
 +		 (permitted & BIT(dst->wcid.link_id)) &&
 +		 !test_bit(MT_WCID_FLAG_PS, &dst->wcid.flags))
-+		move = mt7996_tx8_move(dev, sta, src, dst, jiffies, ac, false, false, true);
++		move = mt7996_tx8_move(dev, sta, src, dst, ac, false, false, true);
 +	if (move < 0)
 +		return -ENODEV;
 +	if (move)
 +		src = dst;
 +	q = mt7996_tx8_queue(mdev, src->wcid.phy_idx, ac);
-+	if (!(permitted & BIT(src->wcid.link_id)) || !q || (bind && mt7996_tx8_blocked(q)) ||
++	if (!(permitted & BIT(src->wcid.link_id)) || !q ||
++	    (bind && mt7996_tx8_blocked(q, READ_ONCE(q->queued))) ||
 +	    test_bit(MT_WCID_FLAG_PS, &src->wcid.flags) ||
 +	    pair != READ_ONCE(msta->tx8_pair))
 +		return -ENODEV;

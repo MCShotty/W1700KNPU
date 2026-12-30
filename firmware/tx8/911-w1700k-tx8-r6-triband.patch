@@ -2061,7 +2061,7 @@ Subject: [PATCH] mt76: carry checked dual-HIF NPU transport, DMA ownership and s
  
  #define MT_TX_PS_GONE_TIMEOUT	HZ
 +
-+MODULE_INFO(w1700k_latency, "v2");
++MODULE_INFO(w1700k_latency, "v3");
  
  static int
  mt76_txq_get_qid(struct ieee80211_txq *txq)

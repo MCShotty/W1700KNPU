@@ -366,7 +366,7 @@ Subject: [PATCH] mt7996: attach the AP scheduler and validate NPU forwarding pat
 +MODULE_INFO(w1700k_tx8, "r6");
 +MODULE_INFO(w1700k_mlo, "v3");
 +MODULE_INFO(w1700k_roles, "v2");
-+MODULE_INFO(w1700k_latency, "v2");
++MODULE_INFO(w1700k_latency, "v3");
 +
 +/* Host TX preferences, not a negotiated TID-to-link agreement. */
 +u8 tx8_third_tids;

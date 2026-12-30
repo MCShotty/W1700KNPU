@@ -11,7 +11,7 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
  #include "coredump.h"
  #include "mt7996.h"
  #include "../dma.h"
-@@ -910,6 +912,441 @@
+@@ -910,6 +912,457 @@
  mt7996_sta_tx_secondary_get(struct mt7996_sta *msta)
  {
  	return msta->peer_mld_links ? msta->fw_sec_link_id : msta->seclink_id;
@@ -54,19 +54,16 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 + * when the queues alias. These are advisory counters, never DMA credits.
 + */
 +static bool
-+mt7996_tx8_pressure(struct mt76_dev *mdev, struct mt76_queue *q, u8 band,
-+		    bool shared, u32 *load)
++mt7996_tx8_pressure(struct mt76_dev *mdev, u8 band, u32 queued, u32 *load)
 +{
 +	typeof(mdev->tx8_band[0]) *c = &mdev->tx8_band[band];
 +	u64 done = atomic64_read(&c->txfree);
 +	u64 submitted = atomic64_read(&c->submitted);
-+	int queued = READ_ONCE(q->queued);
 +
-+	if (queued < 0 || queued > MT7996_NPU_TX_RING_SIZE ||
-+	    done > submitted || submitted - done > MT7996_TOKEN_SIZE)
++	if (done > submitted || submitted - done > MT7996_TOKEN_SIZE)
 +		return false;
 +	*load = submitted - done;
-+	if (!shared && queued > *load)
++	if (queued > *load)
 +		*load = queued;
 +	return true;
 +}
@@ -165,10 +162,10 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +	return q;
 +}
 +
-+static inline bool mt7996_tx8_blocked(struct mt76_queue *q)
++static inline bool mt7996_tx8_blocked(struct mt76_queue *q, u32 queued)
 +{
 +	return READ_ONCE(q->blocked) || READ_ONCE(q->stopped) ||
-+	       READ_ONCE(q->queued) >= MT7996_NPU_TX_RING_SIZE - MT_TXQ_FREE_THR;
++	       queued >= MT7996_NPU_TX_RING_SIZE - MT_TXQ_FREE_THR;
 +}
 +
 +/* Immutable partner reports and ring layout were checked on admission.
@@ -176,19 +173,23 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +static noinline int
 +mt7996_tx8_move(struct mt7996_dev *dev, struct ieee80211_sta *sta,
 +		struct mt7996_sta_link *src, struct mt7996_sta_link *dst,
-+		u32 now, u8 ac, bool away, bool fresh)
++		u8 ac, bool away, bool fresh)
 +{
 +	struct mt7996_sta *msta = src->sta;
 +	struct mt76_dev *mdev = &dev->mt76;
 +	struct mt76_queue *a, *b;
-+	u32 current_load, next_load, margin;
++	u32 current_load, next_load, margin, src_depth, dst_depth;
++	u32 now = jiffies;
 +	bool weak, blocked, fade = false, restore = false;
 +	u8 signal, target, key;
 +
 +	a = mt7996_tx8_queue(mdev, src->wcid.phy_idx, ac);
 +	if (!a)
 +		return -1;
-+	blocked = mt7996_tx8_blocked(a);
++	src_depth = READ_ONCE(a->queued);
++	if (src_depth > MT7996_NPU_TX_RING_SIZE)
++		return -1;
++	blocked = mt7996_tx8_blocked(a, src_depth);
 +	key = READ_ONCE(src->wcid.hw_key_idx);
 +	if (key == 0xff || key != READ_ONCE(dst->wcid.hw_key_idx) ||
 +	    !sta->wme || src->wcid.phy_idx == dst->wcid.phy_idx ||
@@ -201,14 +202,21 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +	b = mt7996_tx8_queue(mdev, dst->wcid.phy_idx, ac);
 +	if (!b)
 +		return -1;
-+	if (mt7996_tx8_blocked(b)) {
++	/* A shared ring applies backpressure to both choices. Its
++	 * depth is common, so only the per-radio gaps distinguish them.
++	 */
++	if (a == b) {
 +		if (blocked)
 +			return -1;
-+		return 0;
++		src_depth = dst_depth = 0;
++	} else {
++		dst_depth = READ_ONCE(b->queued);
++		if (mt7996_tx8_blocked(b, dst_depth))
++			return blocked ? -1 : 0;
 +	}
 +	if (!blocked) {
-+		if (!mt7996_tx8_pressure(mdev, a, src->wcid.phy_idx, a == b, &current_load) ||
-+		    !mt7996_tx8_pressure(mdev, b, dst->wcid.phy_idx, a == b, &next_load))
++		if (!mt7996_tx8_pressure(mdev, src->wcid.phy_idx, src_depth, &current_load) ||
++		    !mt7996_tx8_pressure(mdev, dst->wcid.phy_idx, dst_depth, &next_load))
 +			return 0;
 +		margin = ac == IEEE80211_AC_VI || ac == IEEE80211_AC_VO ? 8 : 32;
 +		if (dst->wcid.phy_idx == MT_BAND0)
@@ -255,6 +263,12 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 + * hardware deadlines stay in their original time domains.
 + */
 +#define MT7996_TX8_TICKS_PER_SEC 250
++#define MT7996_TX8_HOLD_TICKS DIV_ROUND_UP(MT7996_TX8_TICKS_PER_SEC, 4)
++
++/* One atomic advisory sample per TID. Bits 63:32 hold the ordered WCIDs,
++ * 31:7 the last tick, 6:1 the remaining hold and bit 0 the chosen role.
++ */
++static_assert(MT7996_TX8_HOLD_TICKS <= GENMASK(5, 0), "MLO hold would overlap the tick");
 +
 +static __always_inline u32 mt7996_tx8_tick(void)
 +{
@@ -296,13 +310,16 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +	struct mt76_phy *phy = READ_ONCE(mdev->phys[band]);
 +	struct mt76_queue *q;
 +	bool weak;
-+	u32 load;
++	u32 load, queued;
 +	u8 rssi;
 +
 +	if (!phy || ac >= IEEE80211_NUM_ACS)
 +		return false;
 +	q = READ_ONCE(phy->q_tx[ac]);
-+	if (!q || mt7996_tx8_blocked(q))
++	if (!q)
++		return false;
++	queued = READ_ONCE(q->queued);
++	if (mt7996_tx8_blocked(q, queued))
 +		return false;
 +	if (same_burst)
 +		return true;
@@ -311,7 +328,7 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +	 * Even an empty partner cannot beat this source by the margin.
 +	 * Treating a shared ring as private here only raises the bound.
 +	 */
-+	if (!mt7996_tx8_pressure(mdev, q, band, false, &load) ||
++	if (!mt7996_tx8_pressure(mdev, band, queued, &load) ||
 +	    load >= (ac == IEEE80211_AC_VI || ac == IEEE80211_AC_VO ? 8 : 32))
 +		return false;
 +	rssi = mt7996_tx8_signal(sl, (u32)jiffies, &weak);
@@ -364,11 +381,11 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +	pick = preferred;
 +	if (adaptive) {
 +		state = READ_ONCE(msta->tx8_burst[tid]);
-+		gap = (now - (u32)state) & GENMASK(20, 0);
++		gap = (now - ((u32)state >> 7)) & GENMASK(24, 0);
 +		fresh = (u32)(state >> 32) != pair || gap >= MT7996_TX8_TICKS_PER_SEC;
 +		if (!fresh) {
-+			pick = (state >> 31) & 1;
-+			hold = ((u32)state >> 21) & 1023;
++			pick = state & 1;
++			hold = ((u32)state >> 1) & 63;
 +			hold = gap < hold ? hold - gap : 0;
 +		}
 +	}
@@ -408,13 +425,13 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +	    !test_bit(MT_WCID_FLAG_PS, &b->wcid.flags)) {
 +		int move;
 +
-+		move = mt7996_tx8_move(dev, sta, a, b, jiffies, ac, pick != preferred, fresh);
++		move = mt7996_tx8_move(dev, sta, a, b, ac, pick != preferred, fresh);
 +		if (move < 0)
 +			goto reset;
 +		if (move) {
 +			pick = !pick;
 +			a = b;
-+			hold = DIV_ROUND_UP(MT7996_TX8_TICKS_PER_SEC, 4);
++			hold = MT7996_TX8_HOLD_TICKS;
 +		}
 +		goto save;
 +reset:
@@ -445,8 +462,7 @@ Subject: [PATCH] mt7996: split burst continuation from fresh MLO latency decisio
 +	}
 +	goto chosen;
 +save:
-+	WRITE_ONCE(msta->tx8_burst[tid], ((u64)pair << 32) | ((u32)pick << 31) |
-+		   (hold << 21) | (now & GENMASK(20, 0)));
++	WRITE_ONCE(msta->tx8_burst[tid], ((u64)pair << 32) | (now << 7) | (hold << 1) | pick);
 +chosen:
 +	atomic64_inc(pick ? &dev->tx8_mlo_secondary : &dev->tx8_mlo_primary);
 +	return &a->wcid;

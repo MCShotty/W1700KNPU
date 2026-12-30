@@ -267,6 +267,69 @@ def rules(guest, radio):
     return dict(result)
 
 
+def interactive_binds(guest, radio):
+    """Model overlapping long-lived flows with empty host TXQs and changing MIB pressure.
+
+    Traffic is batched into 100 ms windows for accounting. The busy times
+    are inputs to the selector, independent of the selected destinations.
+    """
+    # First window, DSCP, IPv4/IPv6 row type, Wi-Fi input, rate, frames per burst, bytes.
+    streams = {
+        "game": (0, 0, 0, False, 128, 1, 144),
+        "audio": (2, 46, 5, True, 50, 1, 218),
+        "video": (4, 34, 5, False, 30, 6, 1200),
+        "late_video": (10, 40, 0, True, 30, 4, 1100),
+    }
+    report = {}
+    for mode in ("fixed", "adaptive"):
+        radio.setup_mld()
+        radio.reset_radio("fixed" if mode == "fixed" else None)
+        d = guest(mode=2)
+        active, admissions, totals = {}, {}, Counter()
+        airtime = [0, 0, 0]
+        for band in (1, 2):
+            assert radio.survey(band, 4950, (0, 0, 0, 0), switch=True) is None
+            assert radio.survey(band, 4975, (0, 0, 0, 0)) is None
+        for window in range(20):
+            at = 5000 + window * 25
+            radio.queues((0, 0, 0), at=at)
+            busy = 1 if window < 10 else 2
+            for band in (1, 2):
+                percent = 84 if band == busy else 11
+                airtime[band] += percent * 1000
+                assert radio.survey(band, at, (0, 0, airtime[band], 0)) == percent
+            for i, (name, spec) in enumerate(streams.items()):
+                start, dscp, kind, wifi, hz, width, length = spec
+                if window < start:
+                    continue
+                h = 480 + i * 8192
+                if window == start:
+                    idx = d.install(h, i, kind, False, dscp)
+                    band = d.admit(idx, h, wifi, kind)
+                    assert band == (busy if mode == "fixed" else 3 - busy), (name, mode, band)
+                    admissions[name] = band
+                    active[h] = idx, band, d.entry(h), d.sample(h)[-1]
+                idx, band, row, lease = active[h]
+                if window == 10 and start < window:
+                    # A second host notification after pressure reverses must
+                    # leave both the hardware route and its counter in place.
+                    d.hit(h, wifi)
+                bursts = ((window + 1) * hz // 10) - (window * hz // 10)
+                d.send(h, band, length, bursts * width)
+                totals[name] += bursts * width
+                valid, _, packets, size, _, _, cookie = d.sample(h)
+                assert valid and cookie == lease and d.entry(h) == row
+                assert packets == totals[name] and size == length * packets
+            assert d.info("active") == d.lookups == len(active)
+        assert d.counter("mld_binds") == len(streams)
+        for h, (idx, _, _, _) in active.items():
+            d.remove((h, idx, 0))
+        assert not d.info("active")
+        report[mode] = {"bands": admissions, "packets": dict(totals), "bind_lookups": d.lookups}
+    assert report["fixed"]["packets"] == report["adaptive"]["packets"]
+    return report
+
+
 def test(guest, radio):
     result = Counter()
     d = guest(mode=2)
@@ -411,10 +474,44 @@ def test(guest, radio):
         d.remove((108, idx, 0))
         result["channel_pressure"] += 1
     assert radio.survey(1, 2100, (0, 0, 0, 0), switch=True) is None
-    assert radio.survey(2, 2100, (0, 0, 0, 0), wrong_tag=True) is None
+    assert radio.survey(2, 2100, (0, 0, 0, 0), fault="offset") is None
     assert radio.survey(2, 2125, (0, 0, 0, 0)) is None
     assert radio.survey(2, 2150, (2000000, 0, 0, 0)) is None
     assert radio.survey(2, 2175, (0, 0, 0, 0)) is None
+
+    # Reject late malformed rows and discard the old busy indication on
+    # transport failure. A new baseline is needed before steering again.
+    at = 2200
+    step = (1000, 2000, 3000, 4000)
+    for fault in ("tag", "length", "offset", "short", "split", "timeout", "overflow"):
+        assert radio.survey(2, at, (0, 0, 0, 0), switch=True) is None
+        assert radio.survey(2, at + 25, step) is None
+        assert radio.survey(2, at + 50, tuple(x * 2 for x in step)) == 10
+        bad = ((1 << 64) - 1, 1, 2, 3) if fault == "overflow" else tuple(x * 3 for x in step)
+        totals = radio.survey_totals(2)
+        assert radio.survey(2, at + 75, bad, fault=fault) is None
+        assert radio.survey(2, at + 100, tuple(x * 4 for x in step)) is None
+        assert radio.survey_totals(2) == totals
+        assert radio.survey(2, at + 125, tuple(x * 5 for x in step)) == 10
+        delta = tuple(x - y for x, y in zip(radio.survey_totals(2), totals, strict=True))
+        assert delta == (1000, 2000, 5000, 10000), (fault, delta)
+        at += 150
+        result["survey_reply_recovery"] += 1
+
+    # One counter can reset while the composite busy total still increases.
+    for field in range(4):
+        assert radio.survey(2, at, (0, 0, 0, 0), switch=True) is None
+        assert radio.survey(2, at + 25, step) is None
+        totals = radio.survey_totals(2)
+        reset = tuple(0 if i == field else v + 5000 for i, v in enumerate(step))
+        assert sum(reset) > sum(step)
+        assert radio.survey(2, at + 50, reset) is None
+        assert radio.survey_totals(2) == totals
+        assert radio.survey(2, at + 75, reset) is None
+        resumed = tuple(x + y for x, y in zip(reset, step, strict=True))
+        assert radio.survey(2, at + 100, resumed) == 10
+        at += 125
+        result["survey_reset_recovery"] += 1
 
     # Aging must revoke the old observer even if revalidation fails.
     # A subsequent statistics poll must not turn the bind template
@@ -541,6 +638,7 @@ def run(kernel, mt76, wireless, pair):
 
         report = test(guest, radio)
         report["netfilter_tc"] = rules(guest, radio)
+        report["interactive_binds"] = interactive_binds(guest, radio)
         report["kernel"] = json.loads((root / "platform.json").read_bytes())
         report["objects"] = {
             p.name: g.digest(p)

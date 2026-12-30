@@ -79,7 +79,7 @@ def link(A, m, *, wireless=None, kernel=None):
             assert elf.has_dwarf_info() and elf["e_machine"] == "EM_AARCH64"
             if obj in objs[:2]:
                 assert b"w1700k_mlo=v3\0" in elf.get_section_by_name(".modinfo").data()
-                assert b"w1700k_latency=v2\0" in elf.get_section_by_name(".modinfo").data()
+                assert b"w1700k_latency=v3\0" in elf.get_section_by_name(".modinfo").data()
             if obj.name == "mt7996e.o":
                 assert b"w1700k_roles=v2\0" in elf.get_section_by_name(".modinfo").data()
             for s in elf.get_section_by_name(".symtab").iter_symbols():
@@ -752,10 +752,18 @@ def run(A, pair, *, ppe_callback=None):
                     put(ptr + o("tx8_band", "submitted"), 10000 + load)
                     field(wcid[band], "mt7996_sta_link", "tx8_signal", (tick << 8) | strength[band])
 
-            def survey(self, band, at, counters, *, switch=False, wrong_tag=False):
+            def survey_totals(self, band):
+                chan = M + 0x82000 + band * 0x1000
+                names = ("cc_tx", "cc_bss_rx", "cc_rx", "cc_busy")
+                return tuple(get(chan + o("mt76_channel_state", field)) for field in names)
+
+            def survey(self, band, at, counters, *, switch=False, fault=None):
                 """Exercise GET_MIB_INFO parsing and the actual survey sampler."""
                 phy = M + 0x72000 + band * 0x4000
                 chan = M + 0x82000 + band * 0x1000
+                before = self.survey_totals(band)
+                baseline = phy + o("mt7996_phy", "state_ts")
+                old = bytes(u.mem_read(baseline, o("mt76_channel_state", "size")))
                 field(phy, "mt7996_phy", "mt76", PHYS[band])
                 field(phy, "mt7996_phy", "dev", M)
                 field(PHYS[band], "mt76_phy", "chan_state", chan)
@@ -770,25 +778,39 @@ def run(A, pair, *, ppe_callback=None):
                         off = get(req + 8 + 8 * i, 4)
                         msg.extend(
                             struct.pack(
-                                "<HHIQ", get(req + 4 + 8 * i, 2), 16, off ^ int(wrong_tag), ticks
+                                "<HHIQ", get(req + 4 + 8 * i, 2), 16, off, ticks
                             )
                         )
                     assert len(msg) == 68
+                    # Corrupt the last row, after three otherwise valid rows.
+                    if fault in ("tag", "length", "offset"):
+                        msg[52 + {"tag": 0, "length": 2, "offset": 4}[fault]] ^= 1
+                    if fault == "short":
+                        msg.pop()
                     u.mem_write(mcu_buffer, bytes(msg))
                     field(mcu_skb, "sk_buff", "data", mcu_buffer)
                     field(mcu_skb, "sk_buff", "len", len(msg), 4)
+                    field(mcu_skb, "sk_buff", "data_len", int(fault == "split"), 4)
                     put(output, mcu_skb)
-                    cpu.reg_write(X[0], 0)
+                    cpu.reg_write(X[0], 0xFFFFFF92 if fault == "timeout" else 0)
                     cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
 
                 site = sym["mt76_mcu_send_and_get_msg"]
                 handle = u.hook_add(UC_HOOK_CODE, mib_reply, begin=site, end=site)
                 try:
-                    assert not call("mt7996_mcu_get_chan_mib_info", phy, int(switch))
+                    rc = call("mt7996_mcu_get_chan_mib_info", phy, int(switch))
+                    expected = -110 if fault == "timeout" else -22 if fault else 0
+                    assert rc & 0xFFFFFFFF == expected & 0xFFFFFFFF, (fault, rc)
                 finally:
                     u.hook_del(handle)
+                    field(mcu_skb, "sk_buff", "data_len", 0, 4)
+                if fault:
+                    assert self.survey_totals(band) == before
+                    assert u.mem_read(baseline, len(old)) == old
                 ptr = M + o("mt7996_dev", "tx8_hw") + band * o("mt7996_tx8_counters", "size")
                 value = get(ptr + o("mt7996_tx8_counters", "survey"))
+                if fault or switch:
+                    assert not value
                 if value:
                     assert value >> 32 == tick
                     return (value & 0xFFFFFFFF) - 1

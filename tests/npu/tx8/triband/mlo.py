@@ -174,13 +174,13 @@ def verify(tree, folder, elf):
     assert dll.exercise() == 8192
     assert dll.exercise_air() == 12288
     assert dll.exercise_trials() == 816
-    assert dll.exercise_latency() == 159
+    assert dll.exercise_latency() == 169
     assert dll.exercise_fade() == 15
     dll.latency_pair.argtypes = [C.c_int, C.c_int, C.c_uint]
     dll.latency_pair.restype = None
     dll.latency_select.argtypes = [C.c_uint32, C.c_uint8, C.c_uint, C.c_uint, C.c_uint]
     return {
-        "latency_guards": 159,
+        "latency_guards": 169,
         "signal_guards": 15,
         "interactive": interactive.verify(dll.latency_pair, dll.latency_select),
         "sensitivity": interactive.sensitivity(dll.latency_pair, dll.latency_select),
