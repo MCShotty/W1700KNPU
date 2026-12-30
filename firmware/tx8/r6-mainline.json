@@ -102,6 +102,11 @@
       "sha256": "b63bac1ab62a6fc8fb2a2ba7da01a98a4d714699303a5261afa4054a114e35e8"
     },
     {
+      "path": "applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js",
+      "mode": "0o644",
+      "sha256": "0ebe1f1590d1247032bfdfde18603271e5ce10aaed4348cdc02882b5cd1acf49"
+    },
+    {
       "path": "modules/luci-base/htdocs/luci-static/resources/network.js",
       "mode": "0o644",
       "sha256": "2297fba287872b07316651eeea98b5c18e9f9786b8e712c0abeb17da20c00c4e"

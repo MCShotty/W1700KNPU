@@ -325,6 +325,30 @@ def module(path, kernel):
                 npu_imports=sorted(s for s in imports if 'npu' in s)), defined, imports
 
 
+def verify_r6_package_releases(build, packages):
+    """Reject mixed images even when two patched versions share a module ABI.
+
+    image_versions() already checked the source hashes of these recipes.
+    OpenWrt appends -r<release> to both regular and kernel package versions.
+    """
+    for recipe, names in (
+        ('kernel/mt76', ('kmod-mt76-core', 'kmod-mt76-connac', 'kmod-mt7996e')),
+        ('kernel/mac80211', ('kmod-cfg80211', 'kmod-mac80211')),
+        ('network/config/wifi-scripts', ('wifi-scripts',)),
+        ('network/config/firewall4', ('firewall4',)),
+        ('network/services/hostapd', ('wpad-openssl',)),
+        ('utils/ucode', ('ucode',)),
+        ('luci-app-airoha-flowsense', ('luci-app-airoha-flowsense',)),
+    ):
+        text = (build / 'package' / recipe / 'Makefile').read_text()
+        releases = re.findall(r'^PKG_RELEASE:=([0-9]+)$', text, re.M)
+        if len(releases) != 1:
+            raise ValueError(f'Ambiguous r6 package release in {recipe}')
+        for name in names:
+            if not packages.get(name, '').endswith('-r' + releases[0]):
+                raise ValueError(f'Unexpected r6 package release for {name}')
+
+
 def verify_r6_defaults(root):
     # The candidate initializes a new config. A sysupgrade may keep a different one.
     options = ('flow_offloading', 'flow_offloading_hw', 'flow_offloading_bridge')
@@ -351,7 +375,7 @@ def verify_r6_defaults(root):
 def verify_radio_revision(name, info, revision):
     if name == 'airoha-eth.ko':
         tags = [v for v in info if v.startswith('w1700k_ppe=')]
-        if tags != (['w1700k_ppe=qdma-v9'] if revision.endswith('-tx8-r6') else []):
+        if tags != (['w1700k_ppe=qdma-v10'] if revision.endswith('-tx8-r6') else []):
             raise ValueError('Ethernet driver does not match the selected PPE revision')
         return
     if name in ('mt76.ko', 'mt76-connac-lib.ko', 'mt7996e.ko', 'cfg80211.ko', 'mac80211.ko'):
@@ -523,6 +547,7 @@ def main():
                      'kmod-nf-flow', 'kmod-nft-offload', 'kmod-nft-bridge', 'firewall4', 'wifi-scripts')
         if packages.get('airoha-en7581-mt7996-npu-firmware') != '20261124_p7-r6':
             raise ValueError('Unexpected r6 firmware package version')
+        verify_r6_package_releases(BUILD, packages)
     assert set(required) <= packages.keys(), sorted(set(required) - packages.keys())
     assert re.split(r'[~-]', packages['kernel'], maxsplit=1)[0] == release
     modules = {}

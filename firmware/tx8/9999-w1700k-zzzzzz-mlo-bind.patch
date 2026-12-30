@@ -1,4 +1,4 @@
-Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and preserve bridge hops
+Subject: [PATCH] net: validate MLD destinations at PPE admission and stream exact radio bindings
 
 --- a/include/linux/netdevice.h
 +++ b/include/linux/netdevice.h
@@ -121,7 +121,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	if (flow->priority)
 --- a/drivers/net/ethernet/airoha/airoha_eth.h
 +++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -487,6 +487,16 @@
+@@ -487,6 +487,17 @@
  	u64 packets;
  };
  
@@ -133,12 +133,13 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 +	int ifindex;
 +	u8 addr[ETH_ALEN];
 +	u8 dscp, up;
++	u8 band; /* one-based radio of a committed MLD egress */
 +};
 +
  struct airoha_flow_data {
  	struct ethhdr eth;
  
-@@ -517,6 +527,7 @@
+@@ -517,6 +528,7 @@
  		u8 num;
  	} pppoe;
  	u8 tx8_port;
@@ -146,7 +147,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  };
  
  enum airoha_flow_entry_type {
-@@ -541,6 +552,8 @@
+@@ -541,6 +553,8 @@
  	u64 tx8_binding;
  	u32 tx8_generation, tx8_dl_cookie;
  	u8 tx8_port, tx8_group, tx8_banks;
@@ -155,7 +156,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	enum airoha_flow_entry_type type;
  	u32 ingress_dev_idx;
  	unsigned long ingress_stamp;
-@@ -554,10 +567,12 @@
+@@ -554,10 +568,12 @@
  };
  
  struct airoha_wdma_info {
@@ -168,7 +169,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  };
  
  /* RX queue to IRQ mapping: BIT(q) in IRQ(n) */
-@@ -664,6 +679,7 @@
+@@ -664,6 +680,7 @@
  
  	struct tx8_accounting *tx8;
  	struct tx8_downlink *downlink;
@@ -176,6 +177,15 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	struct airoha_foe_stats *foe_stats;
  	dma_addr_t foe_stats_dma;
  
+@@ -798,7 +815,7 @@
+ 						  u32 hash);
+ struct airoha_tx8_report {
+ 	const char *path, *bank, *observed;
+-	u8 family, check, place;
++	u8 family, check, place, mld_band;
+ 	u16 id;
+ 	bool valid, probe, cdm4, bridge;
+ 	u32 cookie;
 --- a/drivers/net/ethernet/airoha/airoha_ppe.c
 +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
 @@ -69,7 +69,7 @@
@@ -183,7 +193,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  module_param(tx8_g2_direct, uint, 0444);
  MODULE_PARM_DESC(tx8_g2_direct, "Check direct G2 accounting on wired outputs (1 LAN, 2 WAN, 3 both)");
 -MODULE_INFO(w1700k_ppe, "qdma-v8");
-+MODULE_INFO(w1700k_ppe, "qdma-v9");
++MODULE_INFO(w1700k_ppe, "qdma-v10");
  
  struct tx8_counter {
  	struct airoha_foe_stats64 base, last;
@@ -391,7 +401,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  
  	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, hash);
  	if (!hwe_p)
-@@ -2820,11 +2913,25 @@
+@@ -2820,11 +2913,26 @@
  	}
  
  	hwe.bridge.data = e->data.bridge.data;
@@ -411,6 +421,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 +		ppe->mld_binds++;
 +		ppe->mld_band[band]++;
 +		f->mld = e->mld;
++		f->mld.band = band + 1;
 +		/* Also index the child by tuple. A new UNBIND at this
 +		 * exact slot supersedes it even when CDM4 is disabled.
 +		 */
@@ -418,7 +429,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	}
  	memcpy(&f->data, &hwe, sizeof(hwe));
  	tx8_dl_attach(ppe, f, &hwe, rx_wlan);
-@@ -2889,10 +2996,9 @@
+@@ -2889,10 +2997,9 @@
  					struct sk_buff *skb,
  					u32 hash, bool rx_wlan)
  {
@@ -430,7 +441,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	struct hlist_node *n;
  	u32 index, state, ingress = airoha_ppe_foe_ingress(skb);
  
-@@ -2908,21 +3014,34 @@
+@@ -2908,21 +3015,34 @@
  
  	index = airoha_ppe_foe_get_entry_hash(ppe, hwe);
  	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
@@ -475,7 +486,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  
  			tx8_dl_release(ppe, e, false);
  			tx8_release(ppe, e, true);
-@@ -2932,25 +3051,28 @@
+@@ -2932,25 +3052,29 @@
  				e->hash = 0xffff;
  				goto unlock;
  			}
@@ -483,6 +494,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
 +			if (e->mld.cookie) {
 +				ppe->mld_binds++;
 +				ppe->mld_band[band]++;
++				e->mld.band = band + 1;
 +				memcpy(&e->data, &copy, sizeof(copy));
 +			} else {
 +				e->data.ib1 = copy.ib1;
@@ -510,7 +522,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  unlock:
  	spin_unlock_bh(&ppe_lock);
  }
-@@ -3048,6 +3170,7 @@
+@@ -3048,6 +3172,7 @@
  		ib1 = READ_ONCE(hwe->ib1);
  		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
  		if (state != AIROHA_FOE_STATE_BIND ||
@@ -518,7 +530,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  		    (iter->tx8_dl_cookie && !airoha_ppe_foe_compare_entry(iter, hwe))) {
  			tx8_dl_release(ppe, iter, false);
  			iter->hash = 0xffff;
-@@ -3085,7 +3208,9 @@
+@@ -3085,7 +3210,9 @@
  		goto unlock;
  
  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
@@ -529,7 +541,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  		tx8_dl_release(ppe, e, false);
  		tx8_release(ppe, e, true);
  		e->hash = 0xffff;
-@@ -3192,6 +3317,12 @@
+@@ -3192,6 +3319,12 @@
  			odev = act->dev;
  			break;
  		case FLOW_ACTION_PRIORITY:
@@ -542,7 +554,7 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  		case FLOW_ACTION_CSUM:
  			break;
  		case FLOW_ACTION_VLAN_PUSH:
-@@ -3295,6 +3426,10 @@
+@@ -3295,6 +3428,10 @@
  		return -ENOMEM;
  
  	e->cookie = f->cookie;
@@ -553,7 +565,44 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  	e->tx8_port = data.tx8_port;
  	if (eth->ppe->tx8)
  		e->tx8_generation = READ_ONCE(eth->ppe->tx8->generation);
-@@ -3404,8 +3539,16 @@
+@@ -3373,6 +3510,28 @@
+ 
+ 	rcu_read_unlock();
+ 	return !!npu;
++}
++
++/* A group ID cannot distinguish 5 from 6 GHz. Look up the committed
++ * radio only while dumping a bound CDM4 row. This also covers a flow
++ * without an accounting slot. Never attribute a reused slot by hash alone.
++ */
++static u8 tx8_mld_report_band(struct airoha_ppe *ppe, u32 hash,
++			      struct airoha_foe_entry *live)
++{
++	struct airoha_flow_table_entry *e;
++	u32 index, route;
++
++	lockdep_assert_held(&ppe_lock);
++	if (!ppe->mld_binds || !ppe->foe_flow || !tx8_dl_route(live, &route))
++		return 0;
++
++	index = airoha_ppe_foe_get_entry_hash(ppe, live);
++	hlist_for_each_entry(e, &ppe->foe_flow[index], list)
++		if (e->hash == hash && e->mld.cookie && tx8_mld_same(e, live))
++			return e->mld.band;
++
++	return 0;
+ }
+ 
+ /* Copy the entry and sample its owner under the same lock. Debugfs
+@@ -3391,6 +3550,7 @@
+ 		report->valid = tx8_dl_sample(ppe, hash, copy, NULL, stats, report);
+ 		if (!report->cdm4)
+ 			report->valid = tx8_sample(ppe, hash, copy, NULL, stats, report);
++		report->mld_band = tx8_mld_report_band(ppe, hash, copy);
+ 	}
+ 	spin_unlock_bh(&ppe_lock);
+ 	if (entry && !ppe->tx8 && !report->cdm4)
+@@ -3404,8 +3564,16 @@
  	u32 used = 0, retired = 0, wifi_in = 0;
  	u32 slots[2] = {}, capacity[2] = {}, probes[2] = {};
  	int bank, key;
@@ -665,3 +714,91 @@ Subject: [PATCH] net: bind qualified MLD destinations at PPE admission and prese
  void nf_flow_table_free(struct nf_flowtable *flow_table)
  {
  	mutex_lock(&flowtable_lock);
+--- a/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe_debugfs.c
+@@ -34,7 +34,30 @@
+ 		seq_printf(m, ":%d", *dest_port);
+ }
+ 
+-static int airoha_ppe_debugfs_foe_show(struct seq_file *m, void *private,
++/* A single_open() dump grows a buffer to the size of the whole table
++ * and repeats the hardware reads on every growth. Stream small groups
++ * of hardware indices instead. Empty groups still advance the cursor.
++ */
++#define AIROHA_FOE_DUMP_ROWS 8
++
++static void *airoha_foe_start(struct seq_file *m, loff_t *pos)
++{
++	u32 count = airoha_ppe_get_total_num_entries(m->private);
++
++	return (u64)*pos < DIV_ROUND_UP(count, AIROHA_FOE_DUMP_ROWS) ? pos : NULL;
++}
++
++static void *airoha_foe_next(struct seq_file *m, void *v, loff_t *pos)
++{
++	++*pos;
++	return airoha_foe_start(m, pos);
++}
++
++static void airoha_foe_stop(struct seq_file *m, void *v)
++{
++}
++
++static int airoha_ppe_debugfs_foe_show(struct seq_file *m, void *v,
+ 				       bool bind)
+ {
+ 	static const char *const ppe_type_str[] = {
+@@ -53,10 +76,12 @@
+ 		[AIROHA_FOE_STATE_FIN] = "FIN",
+ 	};
+ 	struct airoha_ppe *ppe = m->private;
+-	u32 ppe_num_entries = airoha_ppe_get_total_num_entries(ppe);
+-	int i;
+-
+-	for (i = 0; i < ppe_num_entries; i++) {
++	u32 first = *(loff_t *)v * AIROHA_FOE_DUMP_ROWS;
++	u32 end = min_t(u32, first + AIROHA_FOE_DUMP_ROWS,
++			airoha_ppe_get_total_num_entries(ppe));
++	u32 i;
++
++	for (i = first; i < end; i++) {
+ 		const char *state_str, *type_str = "UNKNOWN";
+ 		void *src_addr = NULL, *dest_addr = NULL;
+ 		u16 *src_port = NULL, *dest_port = NULL;
+@@ -151,6 +176,8 @@
+ 		seq_printf(m, " eth=%pM->%pM etype=%04x data=%08x vlan=%d,%d ib1=%08x ib2=%08x",
+ 			   h_source, h_dest, l2->etype, data,
+ 			   l2->vlan1, l2->vlan2, hwe->ib1, ib2);
++		if (report.mld_band)
++			seq_printf(m, " mlo_band=%u", report.mld_band - 1);
+ 		if (report.check)
+ 			seq_printf(m, " g2_check=%u", report.check);
+ 		if (report.cdm4)
+@@ -185,13 +212,25 @@
+ {
+ 	return airoha_ppe_debugfs_foe_show(m, private, false);
+ }
+-DEFINE_SHOW_ATTRIBUTE(airoha_ppe_debugfs_foe_all);
++static const struct seq_operations airoha_ppe_debugfs_foe_all_sops = {
++	.start = airoha_foe_start,
++	.next = airoha_foe_next,
++	.stop = airoha_foe_stop,
++	.show = airoha_ppe_debugfs_foe_all_show,
++};
++DEFINE_SEQ_ATTRIBUTE(airoha_ppe_debugfs_foe_all);
+ 
+ static int airoha_ppe_debugfs_foe_bind_show(struct seq_file *m, void *private)
+ {
+ 	return airoha_ppe_debugfs_foe_show(m, private, true);
+ }
+-DEFINE_SHOW_ATTRIBUTE(airoha_ppe_debugfs_foe_bind);
++static const struct seq_operations airoha_ppe_debugfs_foe_bind_sops = {
++	.start = airoha_foe_start,
++	.next = airoha_foe_next,
++	.stop = airoha_foe_stop,
++	.show = airoha_ppe_debugfs_foe_bind_show,
++};
++DEFINE_SEQ_ATTRIBUTE(airoha_ppe_debugfs_foe_bind);
+ 
+ static int airoha_tx8_counters_show(struct seq_file *m, void *unused)
+ {

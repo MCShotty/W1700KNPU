@@ -203,6 +203,10 @@ class MultiLink(c.Pair):
     def counter(self, name):
         return self.get(g.PPE + self.off("airoha_ppe", name))
 
+    def reported_band(self, h):
+        self.snapshot(h)
+        return self.get(g.REPORT + self.off("airoha_tx8_report", "mld_band"), 1) - 1
+
 
 def rules(guest, radio):
     """Real netfilter match, actions and TC registration for direct routes."""
@@ -267,6 +271,38 @@ def rules(guest, radio):
     return dict(result)
 
 
+def active_dump(guest, radio):
+    """Cross two page boundaries, an empty group and a partial final group."""
+    d = guest(mode=2)
+    radio.setup_mld()
+    rows = {}
+    for i, h in enumerate((7, 8, 23, 33)):
+        radio.queues((0, 0, 90) if i % 2 else (0, 90, 0))
+        kind = 5 if i % 2 else 0
+        idx = d.install(h, i, kind, False, 46)
+        band = d.admit(idx, h, bool(i % 2), kind)
+        d.send(h, band, 218)
+        rows[h] = idx, band
+    for h in range(34):
+        d.ram.setdefault(h, bytes(80))
+    d.set_row(0, struct.pack("<I", 1 << 28) + bytes(76))
+    assert not c.table_dump(d, 0)
+    for bound in (True, False):
+        lines = c.table_dump(d, 34, bound=bound).splitlines()
+        if not bound:
+            first = lines.pop(0)
+            assert first.startswith("00000 UNB") and "mlo_band=" not in first
+        assert [int(line.split()[0], 16) for line in lines] == list(rows)
+        for line, (idx, band) in zip(lines, rows.values(), strict=True):
+            assert f" mlo_band={band} " in line
+            assert line.endswith(" packets=1 bytes=218 source=npu-cdm4")
+    for h, (idx, _) in rows.items():
+        assert d.tc(idx) == (1, 218)  # Neither debugfs view consumed credit.
+        d.remove((h, idx, 0))
+    assert not d.info("active")
+    return {"indices": 34, "groups": d.dump_groups, "labelled": len(rows)}
+
+
 def interactive_binds(guest, radio):
     """Model overlapping long-lived flows with empty host TXQs and changing MIB pressure.
 
@@ -320,6 +356,7 @@ def interactive_binds(guest, radio):
                 valid, _, packets, size, _, _, cookie = d.sample(h)
                 assert valid and cookie == lease and d.entry(h) == row
                 assert packets == totals[name] and size == length * packets
+                assert d.reported_band(h) == band
             assert d.info("active") == d.lookups == len(active)
         assert d.counter("mld_binds") == len(streams)
         for h, (idx, _, _, _) in active.items():
@@ -547,13 +584,15 @@ def test(guest, radio):
                     first = d.install(390, 1, 5, False, 0)
                     d.admit(first, 390, True, 5)
                 idx = d.install(h, 0, 0, bridge, 46)
-                d.admit(idx, h, False, 0, bridge)
+                band = d.admit(idx, h, False, 0, bridge)
+                assert d.reported_band(h) == band
                 assert d.info("active") == mode
                 if mode:
                     assert d.info("limited") == 1 and not d.info("full")
                 new = bytearray(d.entry(h))
                 new[46] ^= 1
                 d.set_row(h, new)
+                assert d.reported_band(h) == -1
                 d.call("airoha_ppe_foe_flow_remove_entry", g.PPE, idx)
                 assert d.entry(h) == new
                 if mode:
@@ -598,6 +637,7 @@ def test(guest, radio):
     for i, (h, idx, band) in enumerate(rows):
         d.send(h, band, 218)
         valid, slot, packets, size, path, bridge, cookie = d.sample(h)
+        assert d.reported_band(h) == band
         if i < 512:
             assert valid and cookie and not bridge and (packets, size) == (1, 218)
             assert path == ("wifi-to-wifi" if i & 1 else "wired-to-wifi")
@@ -607,6 +647,7 @@ def test(guest, radio):
         d.remove((h, idx, 0))
     assert len(slots) == 512 and not d.info("active") and d.lookups == 513
     result["simultaneous_mld_leases"] = len(slots)
+    result["bands_with_and_without_lease"] = len(rows)
     result["overflow_forwarded"] = 1
     return dict(result, physical=False, scope=__doc__)
 
@@ -639,6 +680,7 @@ def run(kernel, mt76, wireless, pair):
         report = test(guest, radio)
         report["netfilter_tc"] = rules(guest, radio)
         report["interactive_binds"] = interactive_binds(guest, radio)
+        report["active_dump"] = active_dump(guest, radio)
         report["kernel"] = json.loads((root / "platform.json").read_bytes())
         report["objects"] = {
             p.name: g.digest(p)

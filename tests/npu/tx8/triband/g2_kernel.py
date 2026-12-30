@@ -49,7 +49,7 @@ def link(kernel, work, *, ethernet=False, flowtable=None):
     with obj.open("rb") as f:
         elf = ELFFile(f)
         assert elf["e_machine"] == "EM_AARCH64" and elf.has_dwarf_info()
-        assert b"w1700k_ppe=qdma-v9\0" in elf.get_section_by_name(".modinfo").data()
+        assert b"w1700k_ppe=qdma-v10\0" in elf.get_section_by_name(".modinfo").data()
     objects = [obj] + ([flowtable] if flowtable else [])
     undefined, defined = set(), set()
     for item in objects:

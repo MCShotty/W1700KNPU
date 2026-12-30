@@ -324,6 +324,22 @@ index f6bf5c25..349534de 100644
  	handleSaveApply: null,
  	handleSave: null,
  	handleReset: null,
+diff --git a/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js b/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js
+index c0db51c7..44652af9 100644
+--- a/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js
++++ b/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js
+@@ -93,6 +93,11 @@ return view.extend({
+ 				uci.set('firewall', section_id, 'flow_offloading', value === '0' ? null : '1');
+ 				uci.set('firewall', section_id, 'flow_offloading_hw', value === '2' ? '1' : null);
+ 			};
++
++			o = s.option(form.Flag, 'flow_offloading_bridge', _('Hardware offload within LAN'),
++				_('Offload eligible TCP and UDP flows between trusted ports on br-lan. Offloaded traffic can bypass SQM.'));
++			o.depends('offloading_type', '2');
++			o.retain = true;
+ 		}
+ 
+ 
 diff --git a/modules/luci-base/htdocs/luci-static/resources/network.js b/modules/luci-base/htdocs/luci-static/resources/network.js
 index c45a01f4..1e9a8b5a 100644
 --- a/modules/luci-base/htdocs/luci-static/resources/network.js

@@ -147,6 +147,32 @@ class CandidateTests(unittest.TestCase):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
             verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v3'], 'abc-tx8-r6')
 
+    def test_r6_image_rejects_stale_packages_even_with_matching_abi(self):
+        root = self.copy_inputs()
+        packages = {}
+        for directory, release, names in (
+            ('kernel/mt76', 16, ('kmod-mt76-core', 'kmod-mt76-connac', 'kmod-mt7996e')),
+            ('kernel/mac80211', 27, ('kmod-cfg80211', 'kmod-mac80211')),
+            ('network/config/wifi-scripts', 14, ('wifi-scripts',)),
+            ('network/config/firewall4', 3, ('firewall4',)),
+            ('network/services/hostapd', 8, ('wpad-openssl',)),
+            ('utils/ucode', 2, ('ucode',)),
+            ('luci-app-airoha-flowsense', 8, ('luci-app-airoha-flowsense',)),
+        ):
+            recipe = root / 'package' / directory / 'Makefile'
+            recipe.parent.mkdir(parents=True)
+            recipe.write_text(f'PKG_RELEASE:={release}\n')
+            packages.update(dict.fromkeys(names, f'1.2.3-r{release}'))
+        verify_merged_image.verify_r6_package_releases(root, packages)
+        for name in packages:
+            for value in ('', '1.2.3-r1', packages[name] + '0'):
+                with self.assertRaisesRegex(ValueError, name):
+                    verify_merged_image.verify_r6_package_releases(root, packages | {name: value})
+        with recipe.open('a') as stream:
+            stream.write('PKG_RELEASE:=8\n')
+        with self.assertRaisesRegex(ValueError, 'Ambiguous'):
+            verify_merged_image.verify_r6_package_releases(root, packages)
+
     @unittest.skipUnless(shutil.which('clang'), 'requires clang for an ARM64 ELF fixture')
     def test_verifier_reads_mlo_tag_from_modinfo(self):
         root = self.copy_inputs()
@@ -260,8 +286,8 @@ int main(void)
             (root / 'firmware/tx8' / name).write_text('stale')
             with self.assertRaisesRegex(ValueError, 'radio or PPE patch'):
                 tx8_candidate.select(root, 'r6')
-        current = ['w1700k_ppe=qdma-v9']
-        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in range(1, 9)]
+        current = ['w1700k_ppe=qdma-v10']
+        previous = [[f'w1700k_ppe=qdma-v{v}'] for v in range(1, 10)]
         verify_merged_image.verify_radio_revision('airoha-eth.ko', current, 'abc-tx8-r6')
         for tag in ([], *previous, ['w1700k_ppe=bad'], current * 2):
             with self.assertRaisesRegex(ValueError, 'PPE revision'):

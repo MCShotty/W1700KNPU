@@ -184,9 +184,24 @@ class Pair(g.Machine):
     def read_file(self, func):
         self.text = []
         self.put(SEQ + self.off("seq_file", "private"), PPE)
-        # A full debugfs dump walks the fixture, including its empty rows.
-        budget = 16000000 if func == "airoha_ppe_debugfs_foe_bind_show" else 120000
-        assert self.call(func, SEQ, 0, budget=budget) == 0
+        if func.startswith("airoha_ppe_debugfs_foe_"):
+            pos = SEQ + 0x800
+            self.put(pos, 0)
+            v = self.call("airoha_foe_start", SEQ, pos)
+            groups = 0
+            while v:
+                assert v == pos and groups == self.get(pos) and groups < 4096
+                begin = len(self.text)
+                assert self.call(func, SEQ, v) == 0
+                rows = "".join(self.text[begin:])
+                assert rows.count("\n") <= 8 and len(rows) < 4096
+                v = self.call("airoha_foe_next", SEQ, v, pos)
+                groups += 1
+            self.call("airoha_foe_stop", SEQ, 0)
+            assert self.get(pos) == groups
+            self.dump_groups = groups
+        else:
+            assert self.call(func, SEQ, 0) == 0
         return "".join(self.text)
 
     def directory(self, cpu, kind, addr, size, value, data):
@@ -1090,9 +1105,8 @@ def admission(guest):
     )
 
 
-def snapshot(d, entries):
-    """Exercise both compiled debugfs files and the redaction script."""
-
+def table_dump(d, entries, *, bound=True):
+    """Run the actual seq operations over a synthetic table of a specified size."""
     def table_size(cpu, pc, size, data):
         cpu.reg_write(X[0], entries)
         cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
@@ -1100,17 +1114,25 @@ def snapshot(d, entries):
     site = d.symbols["airoha_ppe_get_total_num_entries"]
     handle = d.u.hook_add(g.uc.UC_HOOK_CODE, table_size, begin=site, end=site)
     try:
-        with tempfile.TemporaryDirectory() as tmp:
-            ppe = Path(tmp) / "ppe"
-            ppe.mkdir()
-            (ppe / "bind").write_text(d.read_file("airoha_ppe_debugfs_foe_bind_show"))
-            (ppe / "accounting").write_text(d.read_file("airoha_tx8_counters_show"))
-            script = g.ROOT / "tools/tx8_counter_snapshot.sh"
-            output = subprocess.check_output(["sh", script, tmp], text=True)
-            assert "hidden" not in output and "orig=" not in output
-            return output
+        kind = "bind" if bound else "all"
+        rows = d.read_file(f"airoha_ppe_debugfs_foe_{kind}_show")
+        assert d.dump_groups == (entries + 7) // 8
+        return rows
     finally:
         d.u.hook_del(handle)
+
+
+def snapshot(d, entries):
+    """Exercise both compiled debugfs files and the redaction script."""
+    with tempfile.TemporaryDirectory() as tmp:
+        ppe = Path(tmp) / "ppe"
+        ppe.mkdir()
+        (ppe / "bind").write_text(table_dump(d, entries))
+        (ppe / "accounting").write_text(d.read_file("airoha_tx8_counters_show"))
+        script = g.ROOT / "tools/tx8_counter_snapshot.sh"
+        output = subprocess.check_output(["sh", script, tmp], text=True)
+        assert "hidden" not in output and "orig=" not in output
+        return output
 
 
 def full_pool_snapshot(d, items):
