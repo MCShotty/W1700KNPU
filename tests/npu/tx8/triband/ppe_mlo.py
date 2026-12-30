@@ -296,8 +296,9 @@ def active_dump(guest, radio):
         for line, (idx, band) in zip(lines, rows.values(), strict=True):
             assert f" mlo_band={band} " in line
             assert line.endswith(" packets=1 bytes=218 source=npu-cdm4")
+    assert "ppe_mlo_active=4 band0=0 band1=2 band2=2" in c.snapshot(d, 34)
     for h, (idx, _) in rows.items():
-        assert d.tc(idx) == (1, 218)  # Neither debugfs view consumed credit.
+        assert d.tc(idx) == (1, 218)  # The diagnostic reads preserved TC credit.
         d.remove((h, idx, 0))
     assert not d.info("active")
     return {"indices": 34, "groups": d.dump_groups, "labelled": len(rows)}

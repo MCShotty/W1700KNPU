@@ -64,6 +64,35 @@ class SnapshotTests(unittest.TestCase):
             lines = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True).splitlines()
             self.assertEqual(lines, [picks, survey, "ppe " + commits])
 
+    def test_live_radio_labels_do_not_require_an_accounting_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            rows = "".join(
+                f"{i:05x} BND IPv4 5T eth=private mlo_band={i % 3} "
+                "packets=n/a bytes=n/a source=unavailable\n"
+                for i in range(513)
+            )
+
+            def collect(extra):
+                (ppe / "bind").write_text(rows + extra)
+                data = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True)
+                self.assertNotIn("private", data)
+                return data.splitlines()[0]
+
+            self.assertEqual(
+                collect("00201 BND IPv4 5T eth=private\n"),
+                "ppe_mlo_active=513 band0=171 band1=171 band2=171",
+            )
+            for extra in (
+                "0000A BND IPv4 mlo_band=1",
+                "08000 BND IPv6 mlo_band=0",
+                "00201 BND IPv4 mlo_band=3",
+                "00201 BND IPv4 mlo_band=private",
+                "00201 BND IPv4 mlo_band=2 mlo_band=2",
+            ):
+                self.assertEqual(collect(extra + "\n"), "ppe_mlo_active=invalid")
+
     def test_wifi_probes_stay_separate_from_confirmed_egress_totals(self):
         with tempfile.TemporaryDirectory() as tmp:
             ppe = Path(tmp) / "ppe"

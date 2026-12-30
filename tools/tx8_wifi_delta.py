@@ -227,6 +227,7 @@ def check_mlo_binds(before, after):
     bound = re.compile(
         r"ppe mlo_binds=(\d+) mlo_rejected=(\d+) band0=(\d+) band1=(\d+) band2=(\d+)", re.ASCII
     )
+    slots = re.compile(r"ppe_mlo_active=(\d+) band0=(\d+) band1=(\d+) band2=(\d+)", re.ASCII)
 
     def read(text):
         lines = text.splitlines()
@@ -249,23 +250,36 @@ def check_mlo_binds(before, after):
         commits = values_for("ppe mlo_binds=", bound)
         if sum(commits[2:]) != commits[0]:
             raise ValueError("MLO bind count differs from the three requested radio totals")
-        return chosen + commits
+        active = None
+        if any(line.startswith("ppe_mlo_active=") for line in lines):
+            total, *active = values_for("ppe_mlo_active=", slots)
+            if not 0 < total <= 32768 or sum(active) != total or any(
+                n > ever for n, ever in zip(active, commits[2:], strict=True)
+            ):
+                raise ValueError("Inconsistent active MLO slot counts")
+        return chosen + commits, active
 
-    old, new = read(before), read(after)
+    (old, _), (new, active) = read(before), read(after)
     deltas = [b - a for a, b in zip(old, new)]
     preferred, alternate, committed, rejected, *bands = deltas
     if min(deltas) < 0:
         raise ValueError("MLO counters reset or wrapped")
     if rejected or not committed or committed != preferred + alternate:
         raise ValueError("No new binds, rejected destinations or a partial sample")
-    return {
+    labels = ("2.4GHz", "5GHz", "6GHz")
+    result = {
         "new_mlo_binds": committed,
         "preferred_choices": preferred,
         "alternate_choices": alternate,
-        "requested_bands": dict(zip(("2.4GHz", "5GHz", "6GHz"), bands)),
+        "requested_bands": dict(zip(labels, bands, strict=True)),
         "rf_verified": False,
         "packet_counts_verified": False,
     }
+    # The ending occupancy can include old flows and fall as they age.
+    # An older driver without labels must not imply zero active bindings.
+    if active is not None:
+        result["observed_active_slots"] = dict(zip(labels, active, strict=True))
+    return result
 
 
 def main():

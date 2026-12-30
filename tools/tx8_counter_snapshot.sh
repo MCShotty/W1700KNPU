@@ -35,6 +35,23 @@ if [ -r "$root/ppe/bind" ]; then
     summary=$(awk '
         $2 == "BND" && length($1)==5 && $1 ~ /^[[:xdigit:]]+$/ {
             total++
+            # The driver has already checked the live owner. This label
+            # is independent of CDM4 enrollment, including after slot 512.
+            if (index($0, " mlo_band=")) {
+                tags=0
+                for (j=3;j<=NF;j++) if ($j ~ /^mlo_band=/) {
+                    tags++
+                    if ($j !~ /^mlo_band=[012]$/) bad_radio=1
+                    radio=substr($j,10,1)
+                }
+                key=tolower($1)
+                if (tags!=1 || key in labelled || key !~ /^0[0-7]/) bad_radio=1
+                if (!bad_radio) {
+                    labelled[key]=1
+                    on_band[radio]++
+                    active_mlo++
+                }
+            }
             info=""
             if (NF>=10 && $(NF-6) ~ /^path=(wired-to-wifi|wifi-to-wifi)$/ &&
                 $(NF-5) ~ /^kind=(routed|bridge)$/ && $(NF-4) ~ /^slot=[0-9]+$/ &&
@@ -92,6 +109,9 @@ if [ -r "$root/ppe/bind" ]; then
                 print "ppe_slot=" $1 info, $NF
         }
         END {
+            if (bad_radio) print "ppe_mlo_active=invalid"
+            else if (active_mlo)
+                printf "ppe_mlo_active=%d band0=%d band1=%d band2=%d\n", active_mlo, on_band[0], on_band[1], on_band[2]
             printf "ppe_bound=%d qdma_measured=%d unavailable=%d", total, measured, total-measured-probes-g2-down-w2w
             if (down || w2w) printf " wired_to_wifi=%d wifi_to_wifi=%d", down, w2w
             if (direct) printf " g2_direct=%d", direct

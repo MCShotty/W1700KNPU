@@ -40,8 +40,18 @@ class WifiDeltas(unittest.TestCase):
         self.assertEqual(result["alternate_choices"], 1)
         self.assertEqual(result["requested_bands"], {"2.4GHz": 1, "5GHz": 1, "6GHz": 1})
         self.assertFalse(result["rf_verified"] or result["packet_counts_verified"])
+        self.assertNotIn("observed_active_slots", result)
+        active = check_mlo_binds(
+            start + "ppe_mlo_active=50 band0=10 band1=20 band2=20\n",
+            end + "ppe_mlo_active=12 band0=4 band1=3 band2=5\n",
+        )
+        self.assertEqual(active["new_mlo_binds"], 3)
+        self.assertEqual(active["observed_active_slots"], {"2.4GHz": 4, "5GHz": 3, "6GHz": 5})
         for bad in (
             start,
+            end + "ppe_mlo_active=invalid\n",
+            end + "ppe_mlo_active=13 band0=4 band1=3 band2=5\n",
+            end + "ppe_mlo_active=22 band0=22 band1=0 band2=0\n",
             end.replace("rejected=2", "rejected=3"),
             end.replace("enabled=1", "enabled=0"),
             end.replace("alternate=13", "alternate=12"),
