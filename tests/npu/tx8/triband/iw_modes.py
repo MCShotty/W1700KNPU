@@ -13,6 +13,8 @@ import tempfile
 from hashlib import sha256
 from pathlib import Path
 
+from compare_wmm import channel_program
+
 ROOT = Path(__file__).resolve().parents[4]
 SCRIPTS = "package/network/config/wifi-scripts/"
 MAC = SCRIPTS + "files-ucode/lib/netifd/wireless/mac80211.sh"
@@ -122,6 +124,35 @@ print(sprintf("%J", results));
     return json.loads(subprocess.check_output([ucode, "-"], input=program, text=True))
 
 
+def check_ap(tree, ucode, normal):
+    """Check fixed, multi-channel 5/6 GHz blocks against the AP generator."""
+    rows = [row for row in normal if row[0] != "2g" and row[4] > 20]
+    code = (
+        channel_program(tree, mainline=True)
+        + """
+for (let row in """
+        + json.dumps(rows)
+        + """) {
+    let config = { band:row[0], hw_mode:"a", htmode:row[2], channel:row[1] };
+    config_data = "";
+    device_htmode_append(config);
+    print(sprintf("%J\\n", [config.eht_oper_centr_freq_seg0_idx,
+        config.he_oper_centr_freq_seg0_idx, config.op_class]));
+}
+"""
+    )
+    output = subprocess.check_output([ucode, "-"], input=code, text=True)
+    for row, raw in zip(rows, output.splitlines(), strict=True):
+        band, channel, _, _, width, center = row
+        primary, half, op_class = json.loads(raw)
+        assert (5950 if band == "6g" else 5000) + primary * 5 == center, row
+        if width == 320:
+            assert op_class == 137 and half == (
+                primary - 16 if channel < primary else primary + 16
+            )
+    return len(rows)
+
+
 def verify(openwrt, iw, ucode):
     normal = list(cases())
     invalid = [
@@ -192,6 +223,7 @@ def verify(openwrt, iw, ucode):
             assert list(map(int, parsed.split())) == [freq, width, center], (row, params, parsed)
     return {
         "channel_cases": len(normal),
+        "ap_centers": check_ap(openwrt, ucode, normal),
         "invalid": len(invalid),
         "iw_source_sha256": sha256((iw / "util.c").read_bytes()).hexdigest(),
         "physical": False,

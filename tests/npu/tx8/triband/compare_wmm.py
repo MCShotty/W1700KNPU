@@ -47,7 +47,7 @@ def extract(s, first, last):
     return s[start:stop]
 
 
-def generator(root, ucode, work, mainline):
+def channel_program(root, mainline):
     pins = {
         r["path"]: r["sha256"]
         for r in json.loads((ROOT / "firmware/source-lock.json").read_bytes())["openwrt"][
@@ -76,6 +76,11 @@ let phy_capabilities={ht_capa:0,vht_capa:0,he_phy_cap:[],he_mac_cap:[],eht_phy_c
     for name in ("set_default", "append_raw", "append", "append_vars"):
         code += extract(common, "function " + name + "(", "\n};") + "\n"
     code += extract(device, "function device_htmode_append(", "\n}") + "\n"
+    return code
+
+
+def generator(root, ucode, work, mainline):
+    code = channel_program(root, mainline)
     code += """
 for (let config in [
   {band:'2g',hw_mode:'g',htmode:'EHT20',channel:6},
