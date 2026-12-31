@@ -1,5 +1,9 @@
 # Unified Experimental Non-OC Merge
 
+## Experimental mainline comparison · December 31, 2026
+
+[TX8 r6](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) now follows `c7f7e5c86f463c81d583aab0ad1bfd8d4cd9c9d6` at r39970. The verified official W1700K image was r39961. The [source manifest](../firmware/tx8/r6-mainline.json) retains 72 carrier inputs. The new DSA changes are upstream backports, while the wifi-scripts r15 fallback and LuCI multi-radio membership handling are local. The CPU table and coherent reservation are unchanged.
+
 ## Experimental mainline comparison · December 30, 2026
 
 [TX8 r6](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md) uses OpenWrt main `218fac3ebf7d68c9277de724252215edafa3085f` (`r39914`), Linux `6.18.71` and mt76 `8ff5a5a1`. The official AN7581 build marker observed during this sync was `r39898-365a1c4be6`. Main was 16 commits ahead. The [input manifest](../firmware/tx8/r6-mainline.json) pins all five feeds, imports 72 named carrier files and replaces the incompatible TX7 radio and decoder overlays. The non-OC CPU table and coherent DMA reservation remain board requirements. The original shipping lock stays at `fcc181b2`.

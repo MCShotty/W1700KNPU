@@ -1,0 +1,1231 @@
+{
+  "scope": "Disconnected virtual machines, local ARM64 and RV32 guests and source tests. No electrical, over-the-air or physical timing evidence.",
+  "physical": false,
+  "production_selected": false,
+  "deployable_fit_verified": false,
+  "source_commit": "0ac51c1fc4ce2badd2801741d5c9f6d0a38ed5c6",
+  "guest_test_commit": "60108b3e2917205de9ef347da01b82deb4473831",
+  "spec_sha256": "2757c2e079dbe6c57e346c5041dda8bac66a14bc828b82f3f4d65851a4d3625e",
+  "shipping_lock_sha256": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
+  "source": {
+    "openwrt": "c7f7e5c86f463c81d583aab0ad1bfd8d4cd9c9d6",
+    "feeds": {
+      "luci": "9e20a76d20622946096bccacbe4557ddcc2adcd2",
+      "packages": "239931a05db436c129b508d421ab9aa385953b01",
+      "routing": "519acc39b13a55272937b13dee6c837c9dba1a8d",
+      "telephony": "bbaeee9aa6d420e2767ceae73c2bdc0772a8d549",
+      "video": "4089200dfcc0f7a0448a9b7e3900a250f0c020e2"
+    },
+    "config_sha256": "a3ff9212b761c8f8c01270c51553cad27013120f79f3e51b3d46b6f6ef7c4158",
+    "carrier": "e5a5b349ede66094990e7518f35c34cc86e1cad0",
+    "carrier_entries": 72,
+    "commits_since_shipping": 1274,
+    "commits_after_official_image": 9
+  },
+  "clean_source_replay": {
+    "versions": [
+      "6.18.71",
+      "r39970-merged-c7f7e5c86f-tx8-r6",
+      "mt76-2026.12.17~8ff5a5a1"
+    ],
+    "physical": false,
+    "image_built": false,
+    "selected_packages": 227,
+    "openwrt": 182,
+    "luci": 6,
+    "packages": {
+      "mt76": {
+        "archive": "mt76-2026.12.17~8ff5a5a1.tar.zst",
+        "sha256": "0d3830403a1e03c10671eedf0cce4ad17f71132f69377de5bc839f2c2fea5e21",
+        "patches": 9,
+        "files": 21
+      },
+      "mac80211": {
+        "archive": "backports-7.2.tar.zst",
+        "sha256": "6ec76a4cb0988b5382b2fc5053610a56ada90b8ef6a5a4f2807cd433badb9454",
+        "patches": 463,
+        "files": 9
+      },
+      "hostapd": {
+        "archive": "hostapd-2026.12.03~96e58eab.tar.zst",
+        "sha256": "887ce6f40aa1a23ccbd1ff06c80c09d8ec549f96355158319e6f4ab028020fc7",
+        "patches": 295,
+        "files": 10
+      },
+      "firewall4": {
+        "archive": "firewall4-2026.12.29~0aaebe8e.tar.zst",
+        "sha256": "a3399c8d732cbdab80f1df2c3c1ecdf2b4902fd520af073199dbd1644d84ef68",
+        "patches": 2,
+        "files": 5
+      },
+      "ucode": {
+        "archive": "ucode-2026.12.13~fda347dd.tar.zst",
+        "sha256": "2364d0ef01f119365e003e84b8cf4ee92aef4cd97a4951fc2fdba7f9074b2712",
+        "patches": 1,
+        "files": 1
+      }
+    },
+    "linux": {
+      "archive": "linux-6.18.71.tar.xz",
+      "sha256": "d11c81147c62c5e79497a5b21c53e157cc76ffca768b677f52d8433664896536",
+      "patches": 853,
+      "files": 28
+    }
+  },
+  "official_guest": {
+    "image": {
+      "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+      "revision": "r39961-50ca576f4e",
+      "kernel": "6.18.71",
+      "fit_sha256": "95b15fdd12eb33c46278ee0a3779bb9ae9341639fc290639926d6e1957537a82",
+      "npu_status": "okay",
+      "hardware_tested": false
+    },
+    "scope": "Reference kernel and userspace from the official W1700K FIT with its matching upstream simulator package. Static test PID 1 compiled separately. No physical device or r6 driver used for this control.",
+    "runs": 3,
+    "fixture_wrong_link_count_rejected": true,
+    "simulator_apk_sha256": "568dcd2a1ce60efff9cd36510828cb3d71bde334141dbddcc71a2e1c0d38ea91",
+    "qemu_version": "10.0.13",
+    "reference": "r39961-50ca576f4e",
+    "kernel": "1fffa98d2caaaac5ac39a61f4877ef9547d84e68c5c534a4e3cb0952779fe469",
+    "simulator": "e3af3aba28f7c59ae6f7e4a35509bf6fd8be7edf1285f99b76e7da5154b56225",
+    "regdb": "c682b8e0f2f61385929586409f092638ba84dd795503d220be15b5c3d16dd75d",
+    "wpad": "fb7ba0601c4709885cf467aa9d4867c3138ace9278fbd75ced95e71542767a9f",
+    "sampler": "0a6ab8890d58fdd3b89761c719b113cd2e77e794f7f7f09115aa0f64f793a25d",
+    "scenarios": {
+      "US": {
+        "modules": 8,
+        "enabled": 2,
+        "no_ir": 1,
+        "batch_each_way": 8,
+        "ap_link0_packets": 48,
+        "ap_link0_bytes": 39072,
+        "ap_link1_packets": 48,
+        "ap_link1_bytes": 33648,
+        "client_link0_packets": 48,
+        "client_link0_bytes": 39072,
+        "client_link1_packets": 48,
+        "client_link1_bytes": 33648,
+        "active_mask": 3,
+        "frames_each_way": 96
+      },
+      "SA": {
+        "modules": 8,
+        "enabled": 3,
+        "no_ir": 0,
+        "batch_each_way": 8,
+        "ap_link0_packets": 32,
+        "ap_link0_bytes": 24240,
+        "ap_link1_packets": 32,
+        "ap_link1_bytes": 24240,
+        "ap_link2_packets": 32,
+        "ap_link2_bytes": 24240,
+        "client_link0_packets": 32,
+        "client_link0_bytes": 24240,
+        "client_link1_packets": 32,
+        "client_link1_bytes": 24240,
+        "client_link2_packets": 32,
+        "client_link2_bytes": 24240,
+        "active_mask": 7,
+        "frames_each_way": 96
+      }
+    },
+    "security_modes": {
+      "owe": {
+        "US": {
+          "modules": 8,
+          "enabled": 2,
+          "no_ir": 1,
+          "sae_ext_key": 0,
+          "batch_each_way": 8,
+          "ap_link0_packets": 48,
+          "ap_link0_bytes": 39072,
+          "ap_link1_packets": 48,
+          "ap_link1_bytes": 33648,
+          "client_link0_packets": 48,
+          "client_link0_bytes": 39072,
+          "client_link1_packets": 48,
+          "client_link1_bytes": 33648,
+          "active_mask": 3,
+          "frames_each_way": 96
+        },
+        "SA": {
+          "modules": 8,
+          "enabled": 3,
+          "no_ir": 0,
+          "sae_ext_key": 0,
+          "batch_each_way": 8,
+          "ap_link0_packets": 32,
+          "ap_link0_bytes": 24240,
+          "ap_link1_packets": 32,
+          "ap_link1_bytes": 24240,
+          "ap_link2_packets": 32,
+          "ap_link2_bytes": 24240,
+          "client_link0_packets": 32,
+          "client_link0_bytes": 24240,
+          "client_link1_packets": 33,
+          "client_link1_bytes": 24346,
+          "client_link2_packets": 32,
+          "client_link2_bytes": 24240,
+          "active_mask": 7,
+          "frames_each_way": 96
+        }
+      },
+      "sae": {
+        "US": {
+          "modules": 8,
+          "enabled": 2,
+          "no_ir": 1,
+          "sae_ext_key": 1,
+          "batch_each_way": 8,
+          "ap_link0_packets": 48,
+          "ap_link0_bytes": 39072,
+          "ap_link1_packets": 48,
+          "ap_link1_bytes": 33648,
+          "client_link0_packets": 48,
+          "client_link0_bytes": 39072,
+          "client_link1_packets": 48,
+          "client_link1_bytes": 33648,
+          "active_mask": 3,
+          "frames_each_way": 96
+        },
+        "SA": {
+          "modules": 8,
+          "enabled": 3,
+          "no_ir": 0,
+          "sae_ext_key": 1,
+          "batch_each_way": 8,
+          "ap_link0_packets": 32,
+          "ap_link0_bytes": 24240,
+          "ap_link1_packets": 32,
+          "ap_link1_bytes": 24240,
+          "ap_link2_packets": 32,
+          "ap_link2_bytes": 24240,
+          "client_link0_packets": 32,
+          "client_link0_bytes": 24020,
+          "client_link1_packets": 33,
+          "client_link1_bytes": 25542,
+          "client_link2_packets": 32,
+          "client_link2_bytes": 23268,
+          "active_mask": 7,
+          "frames_each_way": 96
+        }
+      }
+    },
+    "counter_probe": {
+      "scope": "Separate SAE run per offset with extra /proc/net/dev_snmp6 samples. Client TX intervals on three simulated links include control traffic. All test frames received and verified in both directions.",
+      "client_samples": [
+        {
+          "delay_ms": 0,
+          "verified_frames": 96,
+          "packets": 96,
+          "bytes": 72720,
+          "Ip6OutOctets": 0,
+          "Ip6OutRequests": 0,
+          "Icmp6OutNeighborSolicits": 0,
+          "Icmp6OutMLDv2Reports": 0
+        },
+        {
+          "delay_ms": 130,
+          "verified_frames": 96,
+          "packets": 98,
+          "bytes": 72936,
+          "Ip6OutOctets": 148,
+          "Ip6OutRequests": 2,
+          "Icmp6OutNeighborSolicits": 1,
+          "Icmp6OutMLDv2Reports": 1
+        },
+        {
+          "delay_ms": 275,
+          "verified_frames": 96,
+          "packets": 97,
+          "bytes": 72826,
+          "Ip6OutOctets": 72,
+          "Ip6OutRequests": 1,
+          "Icmp6OutNeighborSolicits": 1,
+          "Icmp6OutMLDv2Reports": 0
+        },
+        {
+          "delay_ms": 450,
+          "verified_frames": 96,
+          "packets": 97,
+          "bytes": 72830,
+          "Ip6OutOctets": 76,
+          "Ip6OutRequests": 1,
+          "Icmp6OutNeighborSolicits": 0,
+          "Icmp6OutMLDv2Reports": 1
+        },
+        {
+          "delay_ms": 700,
+          "verified_frames": 96,
+          "packets": 96,
+          "bytes": 72720,
+          "Ip6OutOctets": 0,
+          "Ip6OutRequests": 0,
+          "Icmp6OutNeighborSolicits": 0,
+          "Icmp6OutMLDv2Reports": 0
+        },
+        {
+          "delay_ms": 950,
+          "verified_frames": 96,
+          "packets": 96,
+          "bytes": 72720,
+          "Ip6OutOctets": 0,
+          "Ip6OutRequests": 0,
+          "Icmp6OutNeighborSolicits": 0,
+          "Icmp6OutMLDv2Reports": 0
+        }
+      ]
+    }
+  },
+  "checked_pair": {
+    "code": "bd72e29a3d33d8486093a40ef2257f5a3dad89cb6390a4b35b8b519bbb121adf",
+    "data": "833d83cf325833d77a8ed2708c282b1fcef7a396d47b978d8ac5f8e4c72a326f"
+  },
+  "matched_previous": [
+    "CODE",
+    "DATA",
+    "activation",
+    "traffic",
+    "triband"
+  ],
+  "firmware": {
+    "image": {
+      "passed": true,
+      "test_groups": 26,
+      "skipped": 0,
+      "repeat_build": true,
+      "failures": 0,
+      "errors": 0
+    },
+    "loader": {
+      "cases": 60,
+      "rejected_mutants": 8,
+      "passed": true
+    },
+    "activation": {
+      "ready": 8,
+      "armed": 1,
+      "released": 1,
+      "model_exchanges": 339,
+      "rro_journal_compares": 270,
+      "live_reset_sessions": 1025,
+      "stale_requests_denied": 1025,
+      "live_host_journal_compares": 3075,
+      "closed_epoch": 2,
+      "reset_after_close_refused": true,
+      "refused_resets": [
+        "missing_worker",
+        "unarmed",
+        "wrong_epoch",
+        "closed_admission",
+        "deferred_irq",
+        "stale_boot",
+        "replay",
+        "gap",
+        "identity",
+        "ticket",
+        "generation",
+        "early_mcu_6",
+        "early_mcu_7"
+      ],
+      "sticky_failures": [
+        "wrong_table",
+        "negative_mcu"
+      ],
+      "isolated_rx": {
+        "selection": 32,
+        "congested": 16,
+        "copies": 8
+      },
+      "deadline_controls": 6,
+      "host_kernel_booted": false,
+      "physical": false,
+      "physical_drain": false
+    },
+    "mailbox": {
+      "counted_requests": 3415,
+      "worst_command": "cold-17-24",
+      "sequence": 333,
+      "peak_instructions": 87432446,
+      "deadline_us": 500000,
+      "minimum_mips_without_overhead": 174.865,
+      "physical_timing_verified": false
+    },
+    "traffic": {
+      "revision": "r6",
+      "host_depth": [
+        1024,
+        1024
+      ],
+      "radio_depth": [
+        512,
+        1024
+      ],
+      "lanes": 2,
+      "lengths": [
+        64,
+        1500,
+        4095,
+        4096,
+        6143,
+        8191
+      ],
+      "accepted": 12,
+      "backpressured": 12,
+      "physical": false
+    }
+  },
+  "linked_clang": {
+    "mt76_and_ethernet_sha256": {
+      "mt76": "e2dbf4e83d305e9e1a52190bfa579f0920fe2c03cb87997d191d9b8bb5e65423",
+      "ethernet": "c296f20b4f9e3aea884ecaf792051a33ecf449a78d0f972cb802d03e38e64cb6"
+    },
+    "matched_target_profile_objects": {
+      "version": "r39970-merged-c7f7e5c86f-tx8-r6",
+      "objects_only": true,
+      "physical": false,
+      "modules": {
+        "airoha_npu": {
+          "sha256": "c6703d69c4ddd70eecfadcb49fc0cca2f983d271753a510346a3665796115aef"
+        },
+        "airoha-eth": {
+          "sha256": "d2a6090f6a16902e1b571a8507a11091b4fd273911ea57bec68463ad95341e1e",
+          "defaults": {
+            "tx8_cdm4_accounting": 1,
+            "tx8_cdm4_limit": 512,
+            "tx8_cdm4_spill": 1,
+            "tx8_ppe_counters": 0,
+            "tx8_wifi_counters": 0,
+            "tx8_g2_direct": 0,
+            "tx8_g2_probes": 0,
+            "tx8_cdm4_probes": 0
+          }
+        },
+        "mt7530": {
+          "sha256": "708d2b98078ac7d844a483ffa39a00c18619c866d48f9549464fcb3b552e1b5a"
+        },
+        "mt7530-mmio": {
+          "sha256": "a312f29c0e383043eeeaea4357be0c41c27604a6bdb5f3d54b4743b5813c0690"
+        },
+        "nf_flow_table_inet": {
+          "sha256": "10126a7dcc48a0b13aa7f6d72b4596e88b7dab803e0ee70af30c7ac2300aa59a"
+        },
+        "nft_flow_offload": {
+          "sha256": "71b513d8d0c6db9ea4fac90483e58c4c390808579c66fb08329cadc441f270bc"
+        },
+        "nf_conntrack_bridge": {
+          "sha256": "d9103ae0030476d187a6c598b601af8f5eaf8aaedbf9127900224db1e43889bf"
+        },
+        "nf_flow_table_core": {
+          "sha256": "e00dd34ecfe0e4cb25e4d0f62dac232f343ec88d5ad08f68855af5c01dab121a"
+        },
+        "mt76": {
+          "sha256": "c6facbd510539ebe657590be7c9bd7575df7d1c6c56a8c4c062fe3d5925bb7f1"
+        },
+        "mt76-connac-lib": {
+          "sha256": "055b019e206b718d6be29a33e26abde23492add372c8fff73048701a6798cee1"
+        },
+        "mt7996e": {
+          "sha256": "e570c5b57a22ada900877f135b58ef778c771138e15f4c3851cdc78cad4fa3bf",
+          "defaults": {
+            "tx8_ppe_mlo": 1,
+            "tx8_shared_ppe": 1,
+            "tx8_latency_tids": 249,
+            "tx8_tid_secondary": 170,
+            "tx8_third_tids": 0,
+            "tx8_wmm_guard": 0,
+            "tx8_mcu_counters": 0
+          }
+        },
+        "mac80211": {
+          "sha256": "1f9c017e694675ceb6d51fe7e73b7bb867ec13523415aa601d1fdee034200a8c"
+        },
+        "cfg80211": {
+          "sha256": "9180162326e5dfcd404a5294b8ed650a38e8b9fa0b6dec38507c1661e2c1f703"
+        }
+      },
+      "checked_references": [
+        [
+          "mt7996e",
+          "mt76",
+          "mt76_npu_init"
+        ],
+        [
+          "mt76",
+          "airoha_npu",
+          "airoha_npu_wlan_alloc_queue_mem"
+        ],
+        [
+          "mt76",
+          "airoha-eth",
+          "airoha_ppe_get_dev"
+        ],
+        [
+          "airoha-eth",
+          "airoha_npu",
+          "airoha_npu_get"
+        ],
+        [
+          "mt7996e",
+          "cfg80211",
+          "cfg80211_dscp_to_up"
+        ],
+        [
+          "mac80211",
+          "cfg80211",
+          "cfg80211_dscp_to_up"
+        ],
+        [
+          "mt7996e",
+          "nf_flow_table_core",
+          "nf_flow_table_cleanup_peer"
+        ]
+      ]
+    },
+    "no_npu_imports_in_diagnostic_radio": true,
+    "radio": {
+      "physical": false,
+      "station_setups": {
+        "primary_return": 6,
+        "secondary_return": 6,
+        "lost_reply": 6,
+        "two_to_three": 6,
+        "retained_pair": 6,
+        "ps_bitmap": 8,
+        "ps_list": 6
+      },
+      "rv32_handoffs": 254,
+      "three_radio_bursts": 12,
+      "outstanding_per_burst": 8,
+      "stale_progress_controls": 3,
+      "wrap_progress_checks": 8,
+      "without_status_request": 96,
+      "gdma_copies": 508,
+      "cases": 192,
+      "physical_band_requests": {
+        "0": 64,
+        "1": 64,
+        "2": 64
+      },
+      "qualification_packets": 24,
+      "negative_packets": 8,
+      "timeout_kept_blocked": true,
+      "pid_failure_unwound": true,
+      "completion_order": {
+        "txfree_first": 78,
+        "txs_first": 63
+      },
+      "txfree": 254,
+      "unmapped": 255,
+      "status": {
+        "trials": 16,
+        "matched": 24,
+        "confirmed": 12,
+        "failed": 2,
+        "wrong_band": 1,
+        "stale": 1
+      },
+      "forced": 40
+    },
+    "g2": {
+      "regular": 182,
+      "direct": 252,
+      "simultaneous": 434,
+      "sram_and_dram": true,
+      "stale_unbind_rejected": true,
+      "missing_sram_ack_retired": true,
+      "calls": {
+        "airoha_rr": 28862,
+        "airoha_rmw": 2,
+        "__local_bh_enable_ip": 1402,
+        "airoha_wr": 11983,
+        "bcmp": 461,
+        "__const_udelay": 10
+      },
+      "mmio": {
+        "airoha_rr": 28862,
+        "airoha_wr": 11983
+      },
+      "object_sha256": "a2f0c69063189098025f6d3cf7c7bb67e2a1f6e3c22b9f78c40d6159e4cdf547",
+      "alias_rejected": true,
+      "opposite_bank_independent": true,
+      "stripped_reference_recovered": true,
+      "stripped_direct_rejected": true,
+      "physical": false,
+      "registers_modeled": true,
+      "kernel_services_modeled": true
+    },
+    "ppe_mlo": {
+      "aged_rebind": 1,
+      "routed": 336,
+      "wired_in": 336,
+      "band_1": 224,
+      "band_0": 224,
+      "wifi_in": 336,
+      "bridged": 336,
+      "band_2": 224,
+      "stale_or_ineligible": 56,
+      "policy_controls": 9,
+      "channel_pressure": 3,
+      "survey_reply_recovery": 7,
+      "survey_reset_recovery": 4,
+      "failed_readmission": 4,
+      "unmetered_stale_remove": 8,
+      "identical_replacement": 2,
+      "simultaneous_mld_leases": 512,
+      "bands_with_and_without_lease": 513,
+      "overflow_forwarded": 1,
+      "physical": false,
+      "netfilter_tc": {
+        "ipv4": 60,
+        "routed": 64,
+        "vlan": 16,
+        "pppoe": 8,
+        "ipv4_nat": 8,
+        "tcp": 56,
+        "original": 56,
+        "udp": 56,
+        "reply": 56,
+        "bridged": 48,
+        "ipv6": 52
+      },
+      "active_dump": {
+        "indices": 34,
+        "groups": 5,
+        "labelled": 4
+      },
+      "kernel": {
+        "inline_bh": true,
+        "nonpreempt": true,
+        "preempt": 16,
+        "va_bits": 39,
+        "hz": 100
+      },
+      "objects": {
+        "flowtable.o": "76ab92a83526cd6baa57f4a769077e3fe58bc51916dd6bc8e57f98f3441e774d",
+        "mt76.o": "c6facbd510539ebe657590be7c9bd7575df7d1c6c56a8c4c062fe3d5925bb7f1",
+        "mt7996e.o": "e570c5b57a22ada900877f135b58ef778c771138e15f4c3851cdc78cad4fa3bf",
+        "iface.o": "835a77424f6c0e7d307421fa243fbe0e8c7df7be5cdae2649e69e8961496d62e",
+        "util.o": "a150e7b0b9f96241956009d989c7cfc0d6e364723de6386a1580418f0139b8c7",
+        "airoha-eth.o": "d2a6090f6a16902e1b571a8507a11091b4fd273911ea57bec68463ad95341e1e"
+      }
+    },
+    "switch_aging": {
+      "cases": 390,
+      "driver_calls": 300,
+      "regmap_writes": 300,
+      "rejected_without_write": 90,
+      "mt7530_sha256": "708d2b98078ac7d844a483ffa39a00c18619c866d48f9549464fcb3b552e1b5a",
+      "physical": false,
+      "registers_modeled": true,
+      "stale_self_seconds": 8,
+      "stale_leave_seconds": 10
+    },
+    "cdm4": {
+      "bindings": {
+        "wired-to-wifi_routed": 96,
+        "wifi-to-wifi_routed": 96,
+        "wired-to-wifi_bridge": 96,
+        "wifi-to-wifi_bridge": 96
+      },
+      "capacity": {
+        "simultaneous": 512,
+        "overflow_kept_forwarding": true,
+        "operations": {
+          "regmap_read": 24778,
+          "regmap_write": 3618
+        }
+      },
+      "budget": {
+        "admitted": 128,
+        "excess_forwarded": true,
+        "returned_capacity": true,
+        "invalid_refused": 2,
+        "local_only_forwarded": true,
+        "local_only_directory_reads": 0
+      },
+      "negative": {
+        "stale_remove": true,
+        "collision": true,
+        "regression_retired": true,
+        "bss_drift": true,
+        "unstable_retried": true,
+        "access_faults": true
+      },
+      "interleaving": {
+        "same_way": 114,
+        "alternate": 44,
+        "cut_points": 158,
+        "full_busy_set_recovered": true
+      },
+      "displaced_races": {
+        "alternate": {
+          "cuts": 186,
+          "busy": 43
+        },
+        "third_set": {
+          "cuts": 204,
+          "busy": 43
+        },
+        "cold": {
+          "cuts": 228,
+          "busy": 43
+        },
+        "cached": {
+          "cuts": 197,
+          "busy": 43
+        },
+        "stale": {
+          "cuts": 233,
+          "busy": 43
+        }
+      },
+      "spill_integrity": {
+        "bridge_paths": 2,
+        "refused_publications": 3,
+        "torn_samples_refused": true
+      },
+      "aggregation": {
+        "directions": 2,
+        "children": 2,
+        "expired_and_reused": true
+      },
+      "admission": {
+        "stale_boot": 10,
+        "invalid_regions": 4,
+        "invalid_or_disabled": 2,
+        "serial_exhaustion": true
+      },
+      "debugfs": [
+        {
+          "direction": "wired-to-wifi",
+          "kind": "routed",
+          "packets": 32,
+          "bytes": 38400,
+          "mode": 1,
+          "stable_flows": 2,
+          "isolated_match": true,
+          "rf_verified": false
+        },
+        {
+          "direction": "wifi-to-wifi",
+          "kind": "bridge",
+          "packets": 48,
+          "bytes": 43200,
+          "mode": 1,
+          "stable_flows": 2,
+          "isolated_match": true,
+          "rf_verified": false
+        }
+      ],
+      "previous_firmware_refused": true,
+      "ethernet_object_sha256": "d2a6090f6a16902e1b571a8507a11091b4fd273911ea57bec68463ad95341e1e"
+    }
+  },
+  "network_userspace": {
+    "iw_parser": {
+      "channel_cases": 857,
+      "ap_centers": 636,
+      "invalid": 7,
+      "iw_source_sha256": "427ea0545dafb4a2d915906dab58aabb6d9c30927eaf204eb941f3c4fc66ea80",
+      "physical": false
+    },
+    "regulatory": {
+      "cases": 80,
+      "reproduced_old_failures": 18,
+      "mutants_killed": 2
+    },
+    "security": 63,
+    "firewall4_local": 20,
+    "frequency": {
+      "tests": 11,
+      "rows": 49,
+      "mocked_rpc_calls": 109
+    },
+    "mld": {
+      "enumeration": 25,
+      "membership": 24,
+      "ssid": 90,
+      "transactions": 32,
+      "transaction_assertions": 1212,
+      "address_allocator": 3
+    },
+    "firewall4_upstream": 121,
+    "wmm": {
+      "profiles": {
+        "2g": {
+          "burst": null,
+          "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+          "ap": [
+            [
+              3,
+              4,
+              6,
+              0
+            ],
+            [
+              7,
+              4,
+              10,
+              0
+            ],
+            [
+              1,
+              3,
+              4,
+              94
+            ],
+            [
+              1,
+              2,
+              3,
+              47
+            ]
+          ]
+        },
+        "5g": {
+          "burst": "2.0",
+          "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+          "ap": [
+            [
+              3,
+              4,
+              6,
+              63
+            ],
+            [
+              7,
+              4,
+              10,
+              0
+            ],
+            [
+              1,
+              3,
+              4,
+              94
+            ],
+            [
+              1,
+              2,
+              3,
+              47
+            ]
+          ]
+        },
+        "6g": {
+          "burst": null,
+          "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+          "ap": [
+            [
+              3,
+              4,
+              6,
+              0
+            ],
+            [
+              7,
+              4,
+              10,
+              0
+            ],
+            [
+              1,
+              3,
+              4,
+              94
+            ],
+            [
+              1,
+              2,
+              3,
+              47
+            ]
+          ]
+        },
+        "5g_zero": {
+          "burst": "0",
+          "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+          "ap": [
+            [
+              3,
+              4,
+              6,
+              0
+            ],
+            [
+              7,
+              4,
+              10,
+              0
+            ],
+            [
+              1,
+              3,
+              4,
+              94
+            ],
+            [
+              1,
+              2,
+              3,
+              47
+            ]
+          ]
+        },
+        "5g_custom": {
+          "burst": "1.5",
+          "wmm_ac_hex": "03a4000027a4000042435e0062322f00",
+          "ap": [
+            [
+              3,
+              4,
+              6,
+              47
+            ],
+            [
+              7,
+              4,
+              10,
+              0
+            ],
+            [
+              1,
+              3,
+              4,
+              94
+            ],
+            [
+              1,
+              2,
+              3,
+              47
+            ]
+          ]
+        }
+      },
+      "sources": {
+        "src/ap/wmm.c": "3cf39bb135350d3e68665a9c09b25d1deecff6f1b4be6c204cce69d988c93f46",
+        "src/common/ieee802_11_defs.h": "e208f27bef2e57a97fe7f61c7f01b75033ded85566919ec4f42a6d8ecccf5090",
+        "src/common/ieee802_11_common.h": "0bd9969ab20d5d826aca4727b6529080c69f49401e8016ed51f07e216a2c5797",
+        "src/ap/ap_config.c": "2b3e34b67bf3dcaaac7d3dbdee51f573f8257715d04fd705ea9b0dc726e2656a",
+        "src/common/ieee802_11_common.c": "100c496f9539cf082d7dce817ca410226725c03ad93c1ef06de767b7e379f6ad",
+        "src/drivers/driver_nl80211.c": "69157824b4f3b29d499f71c26f181c187b33cb90d1011608699d428bd900fdb2",
+        "src/drivers/driver.h": "210b444b6274f76ebfc7996f3a07333410846c18db4c9bf3a562a041b258a93a"
+      },
+      "per_bss": true,
+      "scope": "Selected ucode generator and compiled hostapd extracts. Radio capabilities are modeled. No physical radio or firmware acknowledgment.",
+      "legacy_profiles_match": true,
+      "legacy_sources": {
+        "src/ap/wmm.c": "d7eb6551bec8792cb302e220e192cdafda4b53c8d7304d33a6e43d6162a95836",
+        "src/common/ieee802_11_defs.h": "5b6e6482109a10efcd3f344dd994fbaa93d7eae61f986e0bdd455876231d6f7a",
+        "src/common/ieee802_11_common.h": "436737220b9a1b87b6188cd47ac6a5221d43399a644ce9d483a4221f9b5f51ee",
+        "src/ap/ap_config.c": "ff762385275992da2fc7a7a4b736a9bfbd91cc7538f8c38c790c466446701db9",
+        "src/common/ieee802_11_common.c": "7275cb600cf0665ee080ece2e751bc89f4c7196391b252c6a5616a0a40897948",
+        "src/drivers/driver_nl80211.c": "590fbe4c623b5eb06bd6661f5ea990277b20c636ba97486035bffa531db60564",
+        "src/drivers/driver.h": "9ade37648432fe5db17accd3890144dfb94d47853b8ba115e20d546bcad88445"
+      }
+    }
+  },
+  "suite": {
+    "total": 754,
+    "passed": 750,
+    "failed": 0,
+    "skipped": [
+      "test_npu_hw_start.EndpointTests.test_selected_provider_probe_and_allocation_failures",
+      "test_npu_pcie_tail_evidence.TailEvidenceTests.test_original_checked_provider_stop_routing",
+      "test_npu_pcie_tail_evidence.TailEvidenceTests.test_selected_idr_allocation_and_neighbor",
+      "test_tx6p3_rro_credits.CheckedRroCredits.test_selected_arm_callees_reproduce_both_receipts"
+    ]
+  },
+  "triband": {
+    "traffic": {
+      "offered_to_workers": 6326,
+      "handed_to_radio": {
+        "0": 3115,
+        "1": 1606,
+        "2": 1605
+      },
+      "radio_handoffs": [
+        3115,
+        3211
+      ],
+      "gdma_copies": 12652,
+      "high_water": [
+        1019,
+        1019
+      ],
+      "burst_refusals": 10,
+      "owned_slot_refusals": 3
+    },
+    "mlo": {
+      "latency_guards": 169,
+      "signal_guards": 15,
+      "sensitivity": {
+        "runs": 32,
+        "game_hz": [
+          60,
+          128,
+          144,
+          240
+        ],
+        "bursts_per_mode": 57088,
+        "frames_per_mode": 95687,
+        "by_tid": {
+          "0": {
+            "mean_improved": 32,
+            "p95_improved": 32,
+            "p95_equal": 0,
+            "p95_worse": 0,
+            "mean_of_p95": [
+              169.34,
+              45.41
+            ]
+          },
+          "5": {
+            "mean_improved": 32,
+            "p95_improved": 32,
+            "p95_equal": 0,
+            "p95_worse": 0,
+            "mean_of_p95": [
+              162.47,
+              40.53
+            ]
+          },
+          "6": {
+            "mean_improved": 32,
+            "p95_improved": 32,
+            "p95_equal": 0,
+            "p95_worse": 0,
+            "mean_of_p95": [
+              169.06,
+              40.81
+            ]
+          }
+        }
+      },
+      "link_ids": [
+        7,
+        2,
+        12
+      ],
+      "tid_and_power_cases": 8192,
+      "air_preference_cases": 12288,
+      "trial_status_cases": 816,
+      "mcu_pair_changes": 6,
+      "emlsr_bitmaps": 65536,
+      "failed_ack_rollback": true,
+      "emlmr_advertised": false,
+      "radio_hardware": false
+    },
+    "cdm4": {
+      "native_equivalence": 55,
+      "wrap_batch": 128,
+      "stale_lease_rejected": true,
+      "failure_excluded": true,
+      "rollover_64": true
+    },
+    "wmm": {
+      "guard_updates": 12,
+      "injected_errors": 2,
+      "cleanup_before": 6,
+      "cleanup_after": 2,
+      "mib_bands": 3,
+      "wide_per": true,
+      "airtime_rows": 9,
+      "bad_events": 101,
+      "no_station": 4
+    },
+    "flowsense": {
+      "offload_switch_cases": 9,
+      "dashboard_table_reads": 1,
+      "sparse_link_ids": [
+        7,
+        2,
+        12
+      ],
+      "bound": 516,
+      "detail_rows": 25,
+      "leases": 512,
+      "exact_decimal": true,
+      "terminal_rendered": true
+    },
+    "peer_cleanup": {
+      "walks": 4,
+      "directions": 2,
+      "addresses": 4,
+      "global_flushes": 0
+    },
+    "legacy_guard_restorable": true,
+    "transition_flushes": 2
+  },
+  "ghidra_12_2": {
+    "rv32": {
+      "input_sha256": "bd72e29a3d33d8486093a40ef2257f5a3dad89cb6390a4b35b8b519bbb121adf",
+      "verified_functions": {
+        "rx_service": "ram",
+        "rx_worker": "ram",
+        "band_forward": "ram",
+        "w1700k_cdm4_forward": "ram",
+        "tx8_cdm4_rejected": "ram",
+        "w1700k_cdm4_submit": "ram"
+      },
+      "direct_calls": []
+    },
+    "mt76": {
+      "input_sha256": "e2dbf4e83d305e9e1a52190bfa579f0920fe2c03cb87997d191d9b8bb5e65423",
+      "verified_functions": {
+        "mt7996_net_fill_forward_path": "0040d480",
+        "mt7996_mac_sta_change_links": "0040ddfc",
+        "mt7996_set_sta_ttlm": "0040e324",
+        "mt7996_tx8_peer_transition": "0040f9d8",
+        "mt7996_tx8_transition": "0040fb08",
+        "mt7996_mcu_set_peer_mld": "004181d4",
+        "mt7996_mcu_get_chan_mib_info": "0041dde8",
+        "mt7996_tx8_survey": "0041e130",
+        "mt7996_mcu_get_per_sta_rssi": "0041f744",
+        "mt7996_tx8_txq_select": "00425964",
+        "mt7996_tx8_move": "00426344",
+        "mt7996_tx8_choose": "00426800",
+        "mt7996_tx8_mld_path": "004268b8",
+        "mt7996_tx8_str": "00426f10",
+        "mt7996_tx_prepare_skb": "00427dc4",
+        "mt76_txq_schedule": "00445a50",
+        "mt76_txq_submit": "004479b4",
+        "ieee80211_netdev_fill_forward_path": "004517e0",
+        "cfg80211_dscp_to_up": "00453984",
+        "_cfg80211_calculate_bitrate_eht_uhr": "00456258"
+      },
+      "direct_calls": [
+        [
+          "0045191c",
+          "00453984"
+        ],
+        [
+          "0040d770",
+          "004268b8"
+        ],
+        [
+          "004260c8",
+          "00426344"
+        ],
+        [
+          "00426e0c",
+          "00426344"
+        ],
+        [
+          "00426bfc",
+          "00426f10"
+        ],
+        [
+          "00426484",
+          "00426f10"
+        ],
+        [
+          "0041e0a4",
+          "0041e130"
+        ],
+        [
+          "0041e0fc",
+          "0041e130"
+        ]
+      ]
+    },
+    "ethernet": {
+      "input_sha256": "c296f20b4f9e3aea884ecaf792051a33ecf449a78d0f972cb802d03e38e64cb6",
+      "verified_functions": {
+        "airoha_qdma_rx_napi_poll": "00404954",
+        "airoha_tx8_snapshot": "0040ca90",
+        "tx8_dl_sample": "0040cd34",
+        "airoha_ppe_setup_tc_block_cb": "0040e7e0",
+        "airoha_ppe_check_skb": "0040fe3c",
+        "airoha_ppe_foe_flow_commit_entry": "00412ecc",
+        "airoha_ppe_foe_remove_flow": "00413cb8",
+        "tx8_dl_release": "0041402c",
+        "airoha_ppe_foe_commit_entry": "00414538",
+        "tx8_dl_drop": "00414620",
+        "tx8_mld_resolve": "00414ef8",
+        "tx8_dl_attach": "004150a0",
+        "airoha_foe_start": "004161fc",
+        "airoha_foe_next": "00416238",
+        "airoha_ppe_debugfs_foe_show": "00416298",
+        "nf_flow_rule_route_ipv4": "00417938",
+        "nf_flow_rule_route_ipv6": "00418330",
+        "test_route": "00418b80",
+        "nf_flow_offload_rule_alloc": "00418fec"
+      },
+      "direct_calls": [
+        [
+          "00418e5c",
+          "00418fec"
+        ],
+        [
+          "0040fbe4",
+          "00412ecc"
+        ],
+        [
+          "00410188",
+          "00414ef8"
+        ],
+        [
+          "00410724",
+          "00414ef8"
+        ],
+        [
+          "00410544",
+          "00414538"
+        ],
+        [
+          "00410738",
+          "00414538"
+        ],
+        [
+          "00410a84",
+          "004150a0"
+        ],
+        [
+          "00413cf8",
+          "0041402c"
+        ],
+        [
+          "00416388",
+          "0040ca90"
+        ],
+        [
+          "0040cb5c",
+          "0040cd34"
+        ]
+      ]
+    },
+    "rate_lookup": {
+      "input_sha256": "e2dbf4e83d305e9e1a52190bfa579f0920fe2c03cb87997d191d9b8bb5e65423",
+      "function": "_cfg80211_calculate_bitrate_eht_uhr",
+      "entry": "0x456258",
+      "branch": "0x456344",
+      "table": "0x46fe10",
+      "ru_destinations": [
+        "0x456348",
+        "0x4564ec",
+        "0x4564b4",
+        "0x456518",
+        "0x456484",
+        "0x456388",
+        "0x456394",
+        "0x4564f8",
+        "0x456368",
+        "0x456440",
+        "0x456454",
+        "0x456354",
+        "0x4564cc",
+        "0x45642c",
+        "0x456490",
+        "0x456374"
+      ],
+      "eht_cases": 5832,
+      "physical": false
+    }
+  },
+  "updated_guest_tests": "1a3c84c170cb604608a5d9d3906ca7175a4771a9",
+  "performance_sha256": "fa7bc20337b61b3ad95fa4f0b4eff5c07db83a9e6eb84d8d8f2fa7cf398eaba2"
+}

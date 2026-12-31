@@ -1,10 +1,10 @@
 # Remaining W1700K Work
 
-## December 30, 2026 · Qualify the matched mainline r6 build
+## December 31, 2026 · Qualify the r39970 build on a W1700K
 
-Start with the [r6 report](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md) and the [hardware sequence](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#board-checks). Use a new export, keep TX7 available and verify the exact FIT and rootfs before any separately authorized board work. In quiet intervals compare the radio choices with successful PPE commits, then validate the 512 leases with controlled packet and byte counts. Require actual ingress IRQs, device completion, reboot and recovery evidence. Keep TC credit, G2 qualification and third-radio trials separate. Validate 5 and 6 GHz concurrency with real clients and capture both directions. Do not infer RF delivery from a successful bind.
+Start with the [r6 report](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) and the [hardware sequence](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#board-checks). Use a new export, keep TX7 available and verify the exact FIT and rootfs before any separately authorized board work. In quiet intervals compare the radio choices with successful PPE commits, then validate the 512 leases with controlled packet and byte counts. Require actual ingress IRQs, device completion, reboot and recovery evidence. Keep TC credit, G2 qualification and third-radio trials separate. Validate 5 and 6 GHz concurrency with real clients and capture both directions. Do not infer RF delivery from a successful bind.
 
-The older checklist below remains useful for CDM4 and host TXQ comparisons. Use the December 30 package versions.
+Record each actual interface’s permitted frequencies and station state. Respect `NO_IR` and the installation's regulatory limits. Compare [per-link station counters](../tools/tx8_mlo_stats.uc), PPE slots, client observations and RF captures over the same interval. A radio simulator can use more simultaneous link identities than the MT7996 firmware has acknowledged. Keep the older CDM4 checks below and use the December 31 package versions.
 
 ## December 29, 2026 · Compare v4 RX and MLO under load on the board
 

@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2026-12-31 - OpenWrt r39970 and disconnected network guests
+
+- [Mainline r6](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) follows `c7f7e5c86f` and the five feed pins. Kept the original TX7 lock, the r5 control and the checked CDM4 v4 pair.
+- wifi-scripts r15 aligns fallback centers with the AP, preserves explicit HT40 and HE40 offsets and passes width and center as separate iw arguments. All 857 channel cases and seven invalid controls passed.
+- The Ethernet replay exercised 390 ageing changes and reproduced the stale 8 s and 10 s results in the two reverted controls. The host scheduler still costs 61.09 extra Clang instructions at 250 Hz and 77.99 at 100 Hz.
+- Added full-kernel QEMU tests and a redacted per-link sampler. Physical radio operation, hardware admission, the 500 ms deadline and DMA retirement remain open.
+
 ## 2026-12-30 - Mainline r6, adaptive PPE placement and telemetry
 
 - Rebased the isolated candidate onto OpenWrt main `218fac3ebf` and the pinned feeds. Kept the checked v4 firmware pair, r5 control and shipping TX7 lock.
