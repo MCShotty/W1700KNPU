@@ -489,6 +489,23 @@ def verify_r6_package_releases(build, packages, kernel, *, index=False):
             raise ValueError(f'Unexpected r6 package release for {name}, expected {version}')
 
 
+R6_WIFI_SCRIPTS = {
+    'lib/netifd/wireless/mac80211.sh': 'files-ucode',
+    'usr/share/hostap/wdev.uc': 'files',
+    'usr/share/ucode/wifi/hostapd.uc': 'files-ucode',
+}
+
+
+def verify_r6_wifi_scripts(root, build):
+    """Check the installed fallback, interface setup and AP channel generator as a set."""
+    for name, folder in R6_WIFI_SCRIPTS.items():
+        source = build / 'package/network/config/wifi-scripts' / folder / name
+        path = root / name
+        if (not path.is_file() or path.resolve() != root.resolve() / name or
+                sha(path) != sha(source)):
+            raise ValueError(f'Wrong r6 Wi-Fi script in payload: {name}')
+
+
 def verify_r6_defaults(root):
     # The candidate initializes a new config. A sysupgrade may keep a different one.
     options = ('flow_offloading', 'flow_offloading_hw', 'flow_offloading_bridge')
@@ -668,9 +685,10 @@ def main():
     built_kernel = platform / ('linux-' + release) / 'arch/arm64/boot/Image'
     assert gzip.decompress(kernel.read_bytes()) == built_kernel.read_bytes()
     root = OUT / 'rootfs'
+    wifi_scripts = list(R6_WIFI_SCRIPTS) if revision.endswith('-tx8-r6') else []
     result = subprocess.run(['unsquashfs', '-no-xattrs', '-no-progress', '-d', str(root), str(rootfs),
                              'etc', 'lib/modules', 'lib/firmware', 'lib/apk', 'usr/libexec',
-                             'usr/sbin', 'www/cgi-bin'], capture_output=True, text=True, timeout=180)
+                             'usr/sbin', 'www/cgi-bin', *wifi_scripts], capture_output=True, text=True, timeout=180)
     (OUT / 'extract.log').write_text(result.stdout + result.stderr)
     assert result.returncode == 0, result.stderr
     packages = {}
@@ -701,6 +719,7 @@ def main():
             assert 'mt76_npu_init' in imports
     if revision.endswith('-tx8-r6'):
         verify_r6_defaults(root)
+        verify_r6_wifi_scripts(root, BUILD)
         # Reject a mixed upgrade containing old switch modules or the
         # unmodified flowtable implementation without peer cleanup.
         modules_dir = root / 'lib/modules' / release

@@ -265,6 +265,7 @@ def verify(kernel, mt76, wireless, objects=False, openwrt=None):
             versions = unpack(openwrt, root, DRIVER_PACKAGES + USER_PACKAGES)
             image.verify_r6_package_releases(openwrt, versions, spec["kernel"])
             image.verify_r6_defaults(root)
+            image.verify_r6_wifi_scripts(root, openwrt)
             check_payload(openwrt, root, mt76, spec, result["modules"])
             result["package_versions"] = versions
     return result

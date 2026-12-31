@@ -1,5 +1,5 @@
 diff --git a/applications/luci-app-attendedsysupgrade/htdocs/luci-static/resources/view/attendedsysupgrade/overview.js b/applications/luci-app-attendedsysupgrade/htdocs/luci-static/resources/view/attendedsysupgrade/overview.js
-index f6bf5c25..349534de 100644
+index f6bf5c2..349534d 100644
 --- a/applications/luci-app-attendedsysupgrade/htdocs/luci-static/resources/view/attendedsysupgrade/overview.js
 +++ b/applications/luci-app-attendedsysupgrade/htdocs/luci-static/resources/view/attendedsysupgrade/overview.js
 @@ -51,6 +51,12 @@ const callUpgradeStart = rpc.declare({
@@ -325,7 +325,7 @@ index f6bf5c25..349534de 100644
  	handleSave: null,
  	handleReset: null,
 diff --git a/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js b/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js
-index c0db51c7..44652af9 100644
+index c0db51c..44652af 100644
 --- a/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js
 +++ b/applications/luci-app-firewall/htdocs/luci-static/resources/view/firewall/zones.js
 @@ -93,6 +93,11 @@ return view.extend({
@@ -341,7 +341,7 @@ index c0db51c7..44652af9 100644
  
  
 diff --git a/modules/luci-base/htdocs/luci-static/resources/network.js b/modules/luci-base/htdocs/luci-static/resources/network.js
-index c45a01f4..1e9a8b5a 100644
+index ae558db..9c92ed1 100644
 --- a/modules/luci-base/htdocs/luci-static/resources/network.js
 +++ b/modules/luci-base/htdocs/luci-static/resources/network.js
 @@ -142,12 +142,144 @@ function getProtocolHandlers() {
@@ -491,25 +491,37 @@ index c45a01f4..1e9a8b5a 100644
  
  				if (typeof(netstate.section) != 'string')
  					continue;
-@@ -196,7 +328,7 @@ function getWifiSidByNetid(netid) {
+@@ -190,19 +322,13 @@ function isWifiIfname(ifname) {
+ 	return false;
+ }
+ 
+-/* An MLO network lists several radios in its device option; it is kept
+- * under the first one, so everything that expects one radio name gets it. */
+-function wifiRadioOf(device) {
+-	return L.toArray(device)[0];
+-}
+-
+ function getWifiSidByNetid(netid) {
+ 	const m = /^(\w+)\.network(\d+)$/.exec(netid);
+ 	if (m) {
  		const sections = uci.sections('wireless', 'wifi-iface');
  		let n = 0;
  		for (let s of sections) {
--			if (s.device != m[1])
+-			if (wifiRadioOf(s.device) != m[1])
 +			if (!wifiSectionUsesDevice(s, m[1]))
  				continue;
  
  			if (++n == +m[2])
-@@ -224,22 +356,28 @@ function getWifiSidByIfname(ifname) {
+@@ -230,22 +356,28 @@ function getWifiSidByIfname(ifname) {
  function getWifiNetidBySid(sid) {
  	const s = uci.get('wireless', sid);
  	if (s != null && s['.type'] == 'wifi-iface') {
--		const radioname = s.device;
+-		const radioname = wifiRadioOf(s.device);
 -		if (typeof(radioname) == 'string') {
 -			const sections = uci.sections('wireless', 'wifi-iface');
 -			let n = 0;
 -			for (let sec of sections) {
--				if (sec.device != radioname)
+-				if (wifiRadioOf(sec.device) != radioname)
 -					continue;
 +		const radioname = wifiPrimaryDeviceNameOf(s);
 +		if (radioname != null)
@@ -528,7 +540,7 @@ index c45a01f4..1e9a8b5a 100644
 +		const sections = uci.sections('wireless', 'wifi-iface');
 +		let n = 0;
  
--				return [ '%s.network%d'.format(s.device, n), s.device ];
+-				return [ '%s.network%d'.format(radioname, n), radioname ];
 -			}
 +		for (let sec of sections) {
 +			if (!wifiSectionUsesDevice(sec, radioname))
@@ -541,26 +553,36 @@ index c45a01f4..1e9a8b5a 100644
  		}
  	}
  
-@@ -1311,12 +1449,14 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
+@@ -1317,14 +1449,14 @@ Network = baseclass.extend(/** @lends LuCI.network.prototype */ {
  			const networkCount = {};
  
  			for (let wf_if of uciWifiIfaces) {
--				if (typeof(wf_if.device) != 'string')
+-				const radio = wifiRadioOf(wf_if.device);
 +				const radioname = wifiPrimaryDeviceNameOf(wf_if);
-+
+ 
+-				if (typeof(radio) != 'string')
 +				if (radioname == null)
  					continue;
  
--				networkCount[wf_if.device] = (networkCount[wf_if.device] || 0) + 1;
+-				networkCount[radio] = (networkCount[radio] || 0) + 1;
 +				networkCount[radioname] = (networkCount[radioname] || 0) + 1;
  
--				const netid = '%s.network%d'.format(wf_if.device, networkCount[wf_if.device]);
+-				const netid = '%s.network%d'.format(radio, networkCount[radio]);
 +				const netid = '%s.network%d'.format(radioname, networkCount[radioname]);
  
  				devices[netid] = this.instantiateDevice(netid);
  			}
-@@ -3142,7 +3282,7 @@ Device = baseclass.extend(/** @lends LuCI.network.Device.prototype */ {
- 			return 'wireguard';
+@@ -2940,7 +3072,7 @@ Protocol = baseclass.extend(/** @lends LuCI.network.Protocol.prototype */ {
+ 		const uciWifiIfaces = uci.sections('wireless', 'wifi-iface');
+ 
+ 		for (let wf_if of uciWifiIfaces) {
+-			if (typeof(wifiRadioOf(wf_if.device)) != 'string')
++			if (typeof(wf_if.device) != 'string')
+ 				continue;
+ 
+ 			const networks = L.toArray(wf_if.network);
+@@ -3152,7 +3284,7 @@ Device = baseclass.extend(/** @lends LuCI.network.Device.prototype */ {
+ 			return 'amneziawg';
  		else if (_state.isTunnel[this.device])
  			return 'tunnel';
 -		else if (this.dev.devtype == 'vlan' || this.device.indexOf('.') > -1)
@@ -568,17 +590,17 @@ index c45a01f4..1e9a8b5a 100644
  			return 'vlan';
  		else if (this.dev.devtype == 'dsa' || _state.isSwitch[this.device])
  			return 'switch';
-@@ -3755,7 +3895,8 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
+@@ -3778,7 +3910,8 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
  		return Network.prototype.getWifiNetwork(network).then(L.bind(function(networkInstance) {
  			const uciWifiIface = (networkInstance.sid ? uci.get('wireless', networkInstance.sid) : null);
  
--			if (uciWifiIface == null || uciWifiIface['.type'] != 'wifi-iface' || uciWifiIface.device != this.sid)
+-			if (uciWifiIface == null || uciWifiIface['.type'] != 'wifi-iface' || wifiRadioOf(uciWifiIface.device) != this.sid)
 +			if (uciWifiIface == null || uciWifiIface['.type'] != 'wifi-iface' ||
 +			    !wifiSectionUsesDevice(uciWifiIface, this.sid))
  				return Promise.reject();
  
  			return networkInstance;
-@@ -3771,12 +3912,41 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
+@@ -3794,12 +3927,41 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
  	 * radio device.
  	 */
  	getWifiNetworks() {
@@ -624,16 +646,16 @@ index c45a01f4..1e9a8b5a 100644
  
  			return rv;
  		}, this));
-@@ -3832,7 +4002,7 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
+@@ -3855,7 +4017,7 @@ WifiDevice = baseclass.extend(/** @lends LuCI.network.WifiDevice.prototype */ {
  				sid = getWifiSidByIfname(network);
  		}
  
--		if (sid == null || uci.get('wireless', sid, 'device') != this.sid)
+-		if (sid == null || wifiRadioOf(uci.get('wireless', sid, 'device')) != this.sid)
 +		if (sid == null || !wifiSectionUsesDevice(uci.get('wireless', sid), this.sid))
  			return Promise.resolve(false);
  
  		uci.remove('wireless', sid);
-@@ -3905,6 +4075,43 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
+@@ -3928,6 +4090,43 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
  		return uci.set('wireless', this.sid, opt, value);
  	},
  
@@ -677,11 +699,11 @@ index c45a01f4..1e9a8b5a 100644
  	/**
  	 * Checks whether this wireless network is disabled.
  	 *
-@@ -4048,7 +4255,47 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
+@@ -4071,7 +4270,47 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
  	 * or `null` if it cannot be determined.
  	 */
  	getWifiDeviceName() {
--		return this.ubus('radio') || this.get('device');
+-		return this.ubus('radio') || wifiRadioOf(this.get('device'));
 +		return this.getWifiDeviceNames()[0] || null;
 +	},
 +
@@ -726,7 +748,7 @@ index c45a01f4..1e9a8b5a 100644
  	},
  
  	/**
-@@ -4459,10 +4706,10 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
+@@ -4482,10 +4721,10 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
  	 * available.
  	 */
  	getFrequency() {
@@ -740,7 +762,7 @@ index c45a01f4..1e9a8b5a 100644
  
  		return null;
  	},
-@@ -4477,7 +4724,7 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
+@@ -4500,7 +4739,7 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
  	 * is not available.
  	 */
  	getBitRate() {
@@ -749,7 +771,7 @@ index c45a01f4..1e9a8b5a 100644
  
  		if (rate != null && rate > 0)
  			return (rate / 1000);
-@@ -4493,7 +4740,7 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
+@@ -4516,7 +4755,7 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
  	 * or `null` if it cannot be determined.
  	 */
  	getChannel() {
@@ -758,7 +780,7 @@ index c45a01f4..1e9a8b5a 100644
  	},
  
  	/**
-@@ -4526,7 +4773,12 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
+@@ -4549,7 +4788,12 @@ WifiNetwork = baseclass.extend(/** @lends LuCI.network.WifiNetwork.prototype */
  	 * information or `00` if it cannot be determined.
  	 */
  	getCountryCode() {
@@ -773,7 +795,7 @@ index c45a01f4..1e9a8b5a 100644
  
  	/**
 diff --git a/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js b/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js
-index 94b5a0fa..d3e021d0 100644
+index 94b5a0f..d3e021d 100644
 --- a/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js
 +++ b/modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js
 @@ -14,6 +14,1205 @@
@@ -3404,7 +3426,7 @@ index 94b5a0fa..d3e021d0 100644
  								for (let dy of data[i])
  									hosts_radios_wifis[3].push(Object.assign({ radio: radioDev, network: wifiNetwork }, dy));
 diff --git a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/channel_analysis.js b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/channel_analysis.js
-index 30dc22fc..cf3c06fc 100644
+index 30dc22f..cf3c06f 100644
 --- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/channel_analysis.js
 +++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/channel_analysis.js
 @@ -22,6 +22,13 @@ return view.extend({
@@ -3486,7 +3508,7 @@ index 30dc22fc..cf3c06fc 100644
  					graph: graph_data,
  					table: table,
 diff --git a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js
-index 7b426c24..3bec639b 100644
+index 7b426c2..3bec639 100644
 --- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js
 +++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/include/60_wifi.js
 @@ -19,6 +19,292 @@ return baseclass.extend({

@@ -163,7 +163,7 @@ class CandidateTests(unittest.TestCase):
               'kmod-mt7996-firmware', 'kmod-mt7996-firmware-common')),
             ('kernel/mac80211', 27, 'PKG_SOURCE_VERSION:=7.2\n', kernel + '.7.2',
              ('kmod-cfg80211', 'kmod-mac80211')),
-            ('network/config/wifi-scripts', 14, 'PKG_VERSION:=1.0\n', '1.0', ('wifi-scripts',)),
+            ('network/config/wifi-scripts', 15, 'PKG_VERSION:=1.0\n', '1.0', ('wifi-scripts',)),
             ('network/config/firewall4', 3, git, git_pkg, ('firewall4',)),
             ('network/services/hostapd', 8, git, git_pkg, ('wpad-openssl', 'hostapd-common')),
             ('utils/ucode', 2, git, git_pkg, ('ucode', 'ucode-mod-nl80211')),
@@ -216,6 +216,27 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
         self.assertIn('w1700k_roles=v2', mod['info'])
         self.assertIn('w1700k_latency=v3', mod['info'])
         verify_merged_image.verify_radio_revision(fixture.name, mod['info'], 'test-tx8-r6')
+
+    def test_r6_wifi_payload_rejects_old_or_missing_scripts(self):
+        root = self.copy_inputs()
+        build = root / 'build'
+        for name, folder in verify_merged_image.R6_WIFI_SCRIPTS.items():
+            src = build / 'package/network/config/wifi-scripts' / folder / name
+            src.parent.mkdir(parents=True, exist_ok=True)
+            src.write_text(name)
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            (root / name).write_text(name)
+        verify_merged_image.verify_r6_wifi_scripts(root, build)
+        for name in verify_merged_image.R6_WIFI_SCRIPTS:
+            with self.subTest(name=name):
+                path = root / name
+                path.write_text('old')
+                with self.assertRaisesRegex(ValueError, 'Wi-Fi script'):
+                    verify_merged_image.verify_r6_wifi_scripts(root, build)
+                path.unlink()
+                with self.assertRaisesRegex(ValueError, 'Wi-Fi script'):
+                    verify_merged_image.verify_r6_wifi_scripts(root, build)
+                path.write_text(name)
 
     def test_r6_firewall_defaults_and_wpad_binding(self):
         root = self.copy_inputs()

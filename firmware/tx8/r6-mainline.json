@@ -1,12 +1,12 @@
 {
-  "openwrt": "218fac3ebf7d68c9277de724252215edafa3085f",
+  "openwrt": "c7f7e5c86f463c81d583aab0ad1bfd8d4cd9c9d6",
   "url": "https://github.com/openwrt/openwrt.git",
   "feeds": {
-    "luci": "ff50f328bfa7de48669c3605274138ad77923eb0",
-    "packages": "52336aab4fe15139f90f136de9e1debe5df53ede",
+    "luci": "9e20a76d20622946096bccacbe4557ddcc2adcd2",
+    "packages": "239931a05db436c129b508d421ab9aa385953b01",
     "routing": "519acc39b13a55272937b13dee6c837c9dba1a8d",
     "telephony": "bbaeee9aa6d420e2767ceae73c2bdc0772a8d549",
-    "video": "c8482fac2429a5b62d396ca66b49cd43214a115e"
+    "video": "4089200dfcc0f7a0448a9b7e3900a250f0c020e2"
   },
   "openwrt_files": [
     {
@@ -32,12 +32,12 @@
     {
       "path": "package/network/config/wifi-scripts/Makefile",
       "mode": "0o644",
-      "sha256": "b3ef1a83a9e0e816d96c42113c571e482efba88bff4a92633299e66e890fb356"
+      "sha256": "c7e40a75e7a5ce6aa1433e8e0959ac57de06f6801e3c5f1293f7e4b31dafa833"
     },
     {
       "path": "package/network/config/wifi-scripts/files-ucode/lib/netifd/wireless/mac80211.sh",
       "mode": "0o755",
-      "sha256": "f79a94fb3613078b54719d0a0b09710e2034859785499c089638188c9cab1fac"
+      "sha256": "7c6306403db59939bf48d94fc49ed5ca03392e2e6cf6c9a538af15c6bfd08341"
     },
     {
       "path": "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/hostapd.uc",
@@ -53,6 +53,11 @@
       "path": "package/network/config/wifi-scripts/files/lib/netifd/wireless.uc",
       "mode": "0o644",
       "sha256": "060da571ca85c0da6e787c959c7335825fb6ed33dc88126db8dd24ae05490ef5"
+    },
+    {
+      "path": "package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc",
+      "mode": "0o644",
+      "sha256": "364d699bb5ca61a23c99d3bce95cafacb8545a518d496dcb0bb8fc59a0e15260"
     },
     {
       "path": "package/network/services/hostapd/files/hostapd.uc",
@@ -109,7 +114,7 @@
     {
       "path": "modules/luci-base/htdocs/luci-static/resources/network.js",
       "mode": "0o644",
-      "sha256": "2297fba287872b07316651eeea98b5c18e9f9786b8e712c0abeb17da20c00c4e"
+      "sha256": "0ad7a954ff3db856bf881150ae8fd4de875eccf017464c91c497b458dfd53657"
     },
     {
       "path": "modules/luci-mod-network/htdocs/luci-static/resources/view/network/wireless.js",

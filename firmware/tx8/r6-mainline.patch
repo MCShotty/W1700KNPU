@@ -1,4 +1,4 @@
-Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto 218fac3ebf7d68c9277de724252215edafa3085f
+Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto c7f7e5c86f463c81d583aab0ad1bfd8d4cd9c9d6
 
 --- a/package/firmware/linux-firmware/Makefile
 +++ b/package/firmware/linux-firmware/Makefile
@@ -195,7 +195,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  PKG_NAME:=wifi-scripts
  PKG_VERSION:=1.0
 -PKG_RELEASE:=13
-+PKG_RELEASE:=14
++PKG_RELEASE:=15
  PKG_LICENSE:=GPL-2.0
  
  PKG_MAINTAINER:=Felix Fietkau <nbd@nbd.name>
@@ -322,12 +322,10 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  	if (config.frag)
  		system(`iw phy ${phy} set frag ${config.frag}`);
-@@ -115,6 +165,139 @@
- 		system(`iw phy ${phy} set rts ${config.rts}`);
- 
+@@ -117,12 +167,178 @@
  	txq.setup(phy, config);
-+}
-+
+ }
+ 
 +function set_txpower(cmd, txpower) {
 +	for (let arg in split(txpower, ' '))
 +		push(cmd, arg);
@@ -459,34 +457,83 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
 +		log(`Txpower setup for '${phy}' radio ${config.radio} still pending on interfaces: ${join(' ', pending)}`);
 +	}))
 +		log(`Failed to schedule txpower retry for '${phy}' radio ${config.radio}`);
- }
- 
++}
++
++/* iw's named 320MHz mode may pick the other overlapping center. Use
++ * the AP's channel grouping on 6 GHz and the upper 5 GHz channels that
++ * older iw tables omit. The live regulatory checks still apply.
++ */
++function iw_wide_mode(config, width) {
++	let ch = +config.channel;
++	let six = config.band == "6g";
++
++	if (!six && width == 320)
++		return null;
++	if (!six && (config.band != "5g" || ch < 149))
++		return width + "MHz";
++
++	let first = six ? 1 : 149;
++	let last = six ? 233 : 177;
++	if (!(ch >= first && ch <= last) || (ch - first) % 4)
++		return null;
++
++	let span = width / 5;
++	let start = first + int((ch - first) / span) * span;
++	if (width == 320 && ch > 189) {
++		if (ch > 221)
++			return null;
++		start = 161;
++	}
++	if (start + span - 4 > last)
++		return null;
++
++	let center = start + span / 2 - 2;
++	return width + " " + ((six ? 5950 : 5000) + center * 5);
++}
++
  function iw_htmode(config) {
-@@ -137,6 +320,8 @@
+-	let suffix = substr(config.htmode, 3);
+-	if (suffix == "40+" || suffix == "40-")
+-		return "HT" + suffix;
+-
+-	switch (config.htmode ?? "NONE") {
++	let mode = config.htmode ?? "NONE";
++	let fixed = match(mode, /^(HT|VHT|HE|EHT)40([+-])$/);
++	if (fixed)
++		return "HT40" + fixed[2];
++
++	switch (mode) {
+ 	case "HT20":
+ 	case "VHT20":
+ 	case "HE20":
+@@ -136,22 +352,20 @@
+ 		case "2g":
  			return (+config.channel < 7) ? "HT40+" : "HT40-";
  		case "6g":
- 			let ch = +config.channel;
-+			if (ch < 1)
-+				return null;
- 			let c_base = int((ch - 1) / 8) * 8 + 1;
- 			return "40 " + (5950 + (c_base + 2) * 5);
+-			let ch = +config.channel;
+-			let c_base = int((ch - 1) / 8) * 8 + 1;
+-			return "40 " + (5950 + (c_base + 2) * 5);
++			return iw_wide_mode(config, 40);
  		default:
-@@ -145,10 +330,13 @@
+ 			return ((+config.channel / 4) % 2) ? "HT40+" : "HT40-";
+ 		}
  	case "VHT80":
  	case "HE80":
  	case "EHT80":
-+		return "80MHZ";
-+	case "VHT160":
+-		return "80MHz";
++		return iw_wide_mode(config, 80);
+ 	case "VHT160":
  	case "HE160":
  	case "EHT160":
-+		return "160MHZ";
+-		return "160MHz";
++		return iw_wide_mode(config, 160);
  	case "EHT320":
--		return "80MHZ";
-+		return "320MHZ";
+-		return "320MHz";
++		return iw_wide_mode(config, 320);
  	case "NONE":
  	case "NOHT":
  		return "NOHT";
-@@ -169,6 +357,8 @@
+@@ -172,6 +386,8 @@
  
  function setup() {
  	let data = json(ARGV[3]);
@@ -495,7 +542,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  	data.phy = find_phy(data.config, true);
  	if (!data.phy) {
-@@ -181,10 +371,13 @@
+@@ -184,10 +400,13 @@
  	data.ifname_prefix = data.config.ifname_prefix;
  	if (!data.ifname_prefix)
  		data.ifname_prefix = data.phy + data.vif_phy_suffix + "-";
@@ -510,7 +557,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  	if (!config.band) {
  		switch (config.hwmode) {
-@@ -223,10 +416,12 @@
+@@ -226,10 +445,12 @@
  
  		if (!v.config.ifname)
  			v.config.ifname = data.ifname_prefix + mode + mode_idx;
@@ -523,7 +570,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  		}
  
  		switch (mode) {
-@@ -307,12 +502,17 @@
+@@ -310,12 +531,17 @@
  		supplicant.setup(supplicant_data, data);
  
  	if (fs.access('/usr/sbin/hostapd', 'x'))
@@ -2640,3 +2687,29 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
   
   	ip6h = ipv6_hdr(skb);
   	nf_flow_nat_ipv6(flow, skb, dir, ip6h);
+--- a/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc
++++ b/package/network/config/wifi-scripts/files/usr/share/hostap/wdev.uc
+@@ -83,10 +83,12 @@
+ 	}
+ 
+ 	let htmode = wdev.htmode || "NOHT";
++	// A numeric width and center frequency are two iw arguments.
++	let width = split(htmode, " ");
+ 	if (wdev.freq)
+-		system(`iw dev ${ifname} set freq ${wdev.freq} ${htmode}`);
++		system([ "iw", "dev", ifname, "set", "freq", wdev.freq, ...width ]);
+ 	if (wdev.mode == "adhoc") {
+-		let cmd = ["iw", "dev", ifname, "ibss", "join", wdev.ssid, wdev.freq, htmode, "fixed-freq" ];
++		let cmd = ["iw", "dev", ifname, "ibss", "join", wdev.ssid, wdev.freq, ...width, "fixed-freq" ];
+ 		if (wdev.bssid)
+ 			push(cmd, wdev.bssid);
+ 		for (let key in [ "beacon-interval", "basic-rates", "mcast-rate", "keys" ])
+@@ -98,7 +100,7 @@
+ 		if (wdev.freq) {
+ 			push(cmd, "freq", wdev.freq);
+ 			if (htmode && htmode != "NOHT")
+-				push(cmd, htmode);
++				push(cmd, ...width);
+ 		}
+ 		for (let key in [ "basic-rates", "mcast-rate", "beacon-interval" ])
+ 			if (wdev[key])
