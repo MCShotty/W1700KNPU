@@ -1,0 +1,215 @@
+"""Run two disconnected mac80211_hwsim AP/client tests with the actual r6 APKs.
+
+Use a trusted local OpenWrt build. The extra hwsim module and the two
+regulatory fixtures exist only inside test initramfs images. The VM has no
+network adapter. Never install the fixture configuration on a real radio.
+This tests host Wi-Fi protocols. It cannot exercise an MT7996, PPE or NPU.
+"""
+
+import argparse
+import json
+import os
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+import check_offload_build as checks
+import virt_guest
+from verify_port import digest
+
+MODULES = ("cmac", "hmac", "drbg", "libsha512", "sha512", "compat", "cfg80211", "mac80211")
+PACKAGES = (
+    "kmod-crypto-cmac",
+    "kmod-crypto-hmac",
+    "kmod-crypto-rng",
+    "kmod-crypto-sha512",
+    "kmod-cfg80211",
+    "kmod-mac80211",
+    "wireless-regdb",
+    "libc",
+    "libgcc1",
+    "libnl-tiny1",
+    "libopenssl3",
+    "libjson-c5",
+    "libubox20261127",
+    "libubus20261123",
+    "libblobmsg-json20261127",
+    "libucode20261009",
+    "libudebug",
+    "ubusd",
+    "iw",
+    "wpad-openssl",
+    "ucode",
+    "ucode-mod-nl80211",
+)
+
+KBUILD = """obj-m += mac80211_hwsim.o
+mac80211_hwsim-y := mac80211_hwsim_main.o mac80211_hwsim_nan.o
+NOSTDINC_FLAGS += -I$(BACKPORTS)/backport-include -I$(BACKPORTS)/backport-include/uapi
+NOSTDINC_FLAGS += -I$(BACKPORTS)/include -I$(BACKPORTS)/include/uapi
+NOSTDINC_FLAGS += -include $(BACKPORTS)/backport-include/backport/backport.h
+ccflags-y += -DCPTCFG_MAC80211_HWSIM_MODULE=1
+"""
+
+
+def simulator(target, work):
+    """Build only an out-of-tree simulator against the selected kernel and backports."""
+    module = work / "hwsim"
+    module.mkdir()
+    sources = target.wireless / "drivers/net/wireless/virtual"
+    for path in sources.glob("mac80211_hwsim*.[ch]"):
+        shutil.copyfile(path, module / path.name)
+    (module / "Makefile").write_text(KBUILD)
+    symbols = target.kernel.parent / "symvers/mac80211.regular.symvers"
+    env = os.environ.copy()
+    env["PATH"] = os.pathsep.join(
+        [str(target.toolchain / "bin"), str(target.staging / "host/bin"), env["PATH"]]
+    )
+    subprocess.run(
+        [
+            "make",
+            "-s",
+            "-C",
+            target.kernel,
+            f"M={module}",
+            "ARCH=arm64",
+            "CROSS_COMPILE=aarch64-openwrt-linux-musl-",
+            f"BACKPORTS={target.wireless.resolve()}",
+            f"KBUILD_EXTRA_SYMBOLS={symbols.resolve(strict=True)}",
+            "modules",
+        ],
+        check=True,
+        env=env,
+        stdout=subprocess.DEVNULL,
+    )
+    return module / "mac80211_hwsim.ko"
+
+
+def config(work, country, links):
+    # Both virtual locations use the same packaged regulatory.db and OWE.
+    # Request all three bands in both cases. hostapd must respect NO_IR.
+    files = {
+        "links": str(links),
+        "supp.conf": f"""ctrl_interface=/run/wpa
+country={country}
+network={{
+    ssid="lab-r6-mld"
+    key_mgmt=OWE
+    ieee80211w=2
+    scan_freq=2412 5180 5975
+}}
+""",
+    }
+    for i, (mode, channel, extra) in enumerate(
+        (("g", 1, ""), ("a", 36, "ieee80211ac=1\n"), ("a", 5, "op_class=131\n"))
+    ):
+        files[f"link{i}.conf"] = f"""interface=wlan0
+driver=nl80211
+ctrl_interface=/run/hostapd
+ssid=lab-r6-mld
+country_code={country}
+ieee80211d=1
+hw_mode={mode}
+channel={channel}
+{extra}ieee80211n=1
+ieee80211ax=1
+ieee80211be=1
+wmm_enabled=1
+mld_ap=1
+mld_link_id={i}
+wpa=2
+wpa_key_mgmt=OWE
+rsn_pairwise=CCMP
+ieee80211w=2
+"""
+    for name, text in files.items():
+        (work / name).write_text(text)
+    return {name: work / name for name in files}
+
+
+def check_links(result, links):
+    assert result["modules"] == len(MODULES)
+    assert result["active_mask"] == (1 << links) - 1
+    assert result["enabled"] == links and result["no_ir"] == 3 - links
+    assert result["frames_each_way"] == 96 and result["batch_each_way"] == 8
+    expected = {"modules", "active_mask", "enabled", "no_ir", "frames_each_way", "batch_each_way"}
+    for role in ("ap", "client"):
+        prefix = [f"{role}_link{i}" for i in range(links)]
+        assert all(result[n + "_bytes"] > 0 and result[n + "_packets"] > 0 for n in prefix)
+        assert sum(result[n + "_packets"] for n in prefix) >= result["frames_each_way"]
+        expected.update(name + field for name in prefix for field in ("_packets", "_bytes"))
+    assert set(result) == expected
+
+
+def verify(openwrt, qemu, ram_dir):
+    target = virt_guest.Target(openwrt)
+    with tempfile.TemporaryDirectory(dir=target.build / "tmp") as tmp:
+        work = Path(tmp).resolve()
+        root = work / "packages"
+        root.mkdir()
+        versions = checks.unpack(target.build, root, PACKAGES)
+        for name in versions.keys() & target.checked["package_versions"].keys():
+            assert versions[name] == target.checked["package_versions"][name]
+        paths = [f"lib/modules/{target.version}/{name}.ko" for name in MODULES]
+        for name in ("mac80211", "cfg80211"):
+            path = root / f"lib/modules/{target.version}/{name}.ko"
+            assert digest(path) == target.checked["modules"][name]["apk_module_sha256"]
+
+        # Run the packaged daemons directly with small deterministic AP and
+        # client configs. There is no netifd, board EEPROM or AP RPC simulator.
+        files = [
+            "lib/firmware/regulatory.db",
+            "sbin/ubusd",
+            "usr/bin/ucode",
+            "usr/lib/ucode/nl80211.so",
+            "usr/sbin/hostapd",
+            "usr/sbin/wpa_supplicant",
+            "usr/sbin/iw",
+        ]
+        for folder in ("lib", "usr/lib"):
+            files.extend(
+                sorted(
+                    str(f.relative_to(root))
+                    for f in (root / folder).glob("*.so*")
+                    if not f.name.startswith("ld-musl-")
+                )
+            )
+        sampler = work / "tx8_mlo_stats.uc"
+        shutil.copyfile(checks.ROOT / "tools" / sampler.name, sampler)
+        module = simulator(target, work)
+        scenarios = {}
+        for country, links in (("US", 2), ("SA", 3)):
+            extra = config(work, country, links)
+            extra.update({sampler.name: sampler, module.name: module})
+            virt_guest.ramdisk(
+                target,
+                work,
+                Path(__file__).with_suffix(".c"),
+                paths,
+                files,
+                extra,
+                runtime_dirs=("etc", "run", "var", "var/run", "var/run/ubus"),
+            )
+            # Keep host scheduling jitter out of the association deadlines.
+            result = virt_guest.boot(target, qemu, work, ram_dir, virtual_time=True)
+            check_links(result, links)
+            scenarios[country] = result
+        return target.header | {
+            "scope": "Software radios with round-robin link selection. No MT7996 or hardware offload.",
+            "simulator": digest(module),
+            "regulatory_db": digest(root / "lib/firmware/regulatory.db"),
+            "wpad": digest(root / "usr/sbin/wpad"),
+            "packages": versions,
+            "guest": scenarios,
+        }
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("Assertions required")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--openwrt", type=Path, required=True)
+    cli.add_argument("--qemu", default="qemu-system-aarch64")
+    cli.add_argument("--ram-dir", type=Path, help="Private temporary guest RAM, needs 256 MiB")
+    print(json.dumps(verify(**vars(cli.parse_args())), indent=2))

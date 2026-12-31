@@ -1,0 +1,273 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/* Init for the private QEMU mac80211_hwsim guest. No host or physical NIC. */
+#include "virt_init.h"
+#include <netpacket/packet.h>
+
+#define FRAMES 96
+#define BATCH 8
+#define LINKS 3
+#define PROTOCOL 0x88b5 /* Local experimental EtherType */
+
+struct stats {
+	unsigned long long bytes, packets;
+};
+
+struct endpoint {
+	char name[IFNAMSIZ];
+	int fd;
+	uint8_t mac[6];
+	struct sockaddr_ll ll;
+	struct stats before[LINKS];
+};
+
+static int run(const char *log, int wait, char *const command[])
+{
+	int status;
+	pid_t pid = fork();
+
+	CHECK(pid >= 0);
+	if (!pid) {
+		int fd = open(log, O_CREAT | O_WRONLY | O_TRUNC, 0600);
+
+		if (fd < 0 || dup2(fd, 1) < 0 || dup2(fd, 2) < 0)
+			_exit(125);
+		execv(command[0], command);
+		_exit(126);
+	}
+	if (!wait)
+		return pid;
+	CHECK(waitpid(pid, &status, 0) == pid && WIFEXITED(status));
+	return WEXITSTATUS(status);
+}
+
+#define RUN(log, wait, ...) run(log, wait, (char *[]){ __VA_ARGS__, NULL })
+
+static int events(const char *path, const char *message)
+{
+	char buf[32768], *p;
+	int fd = open(path, O_RDONLY);
+	int n, count = 0;
+
+	if (fd < 0)
+		return 0;
+	n = read(fd, buf, sizeof(buf) - 1);
+	close(fd);
+	CHECK(n >= 0 && n < (int)sizeof(buf) - 1);
+	buf[n] = 0;
+	p = buf;
+	while ((p = strstr(p, message))) {
+		count++;
+		p += strlen(message);
+	}
+	return count;
+}
+
+static void associate(int links)
+{
+	int i, fd = open("/mac80211_hwsim.ko", O_RDONLY);
+	CHECK(fd >= 0 &&
+	      !syscall(SYS_finit_module, fd, "radios=2 mlo=1 channels=3", 0));
+	close(fd);
+
+	/* OpenWrt disables mac80211's default VIF creation. */
+	for (i = 0; i < 2; i++) {
+		CHECK(!RUN("/add", 1, "/usr/sbin/iw", "phy",
+			   i ? "phy1" : "phy0", "interface", "add",
+			   i ? "wlan1" : "wlan0", "type", "managed"));
+	}
+	RUN("/ubus", 0, "/sbin/ubusd");
+	for (i = 0; i < 100 && access("/var/run/ubus/ubus.sock", F_OK); i++)
+		poll(NULL, 0, 20);
+	CHECK(i < 100);
+	RUN("/ap", 0, "/usr/sbin/hostapd", "/link0.conf", "/link1.conf",
+	    "/link2.conf");
+	for (i = 0; i < 240; i++) {
+		if (events("/ap", "AP-ENABLED") + events("/ap", "AP-NO_IR") >=
+		    LINKS)
+			break;
+		poll(NULL, 0, 50);
+	}
+	int ready = events("/ap", "AP-ENABLED");
+	int blocked = events("/ap", "AP-NO_IR");
+	record("enabled=%d\nno_ir=%d\n", ready, blocked);
+	CHECK(ready == links && blocked == LINKS - links);
+	RUN("/client", 0, "/usr/sbin/wpa_supplicant", "-Dnl80211", "-iwlan1",
+	    "-c/supp.conf");
+	for (i = 0; i < 400; i++) {
+		if (events("/client", "CTRL-EVENT-CONNECTED") &&
+		    events("/ap", "AP-STA-CONNECTED") >= links)
+			break;
+		poll(NULL, 0, 50);
+	}
+	CHECK(i < 400);
+}
+
+static unsigned mask(const char *name)
+{
+	char path[192];
+	unsigned value;
+
+	snprintf(path, sizeof(path),
+		 "/sys/kernel/debug/ieee80211/phy1/netdev:wlan1/%s", name);
+	FILE *f = fopen(path, "r");
+	CHECK(f && fscanf(f, "%x", &value) == 1);
+	fclose(f);
+	return value;
+}
+
+static void endpoint(struct endpoint *ep)
+{
+	struct ifreq rq = {};
+
+	ep->fd = socket(AF_PACKET, SOCK_DGRAM | SOCK_CLOEXEC, htons(PROTOCOL));
+	CHECK(ep->fd >= 0);
+	ep->ll.sll_family = AF_PACKET;
+	ep->ll.sll_protocol = htons(PROTOCOL);
+	ep->ll.sll_halen = 6;
+	ep->ll.sll_ifindex = if_nametoindex(ep->name);
+	CHECK(ep->ll.sll_ifindex &&
+	      !bind(ep->fd, (struct sockaddr *)&ep->ll, sizeof(ep->ll)));
+	CHECK(strlen(ep->name) < sizeof(rq.ifr_name));
+	strcpy(rq.ifr_name, ep->name);
+	CHECK(!ioctl(ep->fd, SIOCGIFHWADDR, &rq));
+	memcpy(ep->mac, rq.ifr_hwaddr.sa_data, 6);
+}
+
+/* Use the same read-only nl80211 tool a board operator can run. This
+ * simulator supplies TX packets and bytes. Other drivers may omit fields. */
+static void sample(struct endpoint *ep, int links, struct stats *values)
+{
+	const unsigned freq[] = { 2412, 5180, 5975 };
+	char line[512];
+	unsigned seen = 0;
+
+	CHECK(!RUN("/stats", 1, "/usr/bin/ucode", "/tx8_mlo_stats.uc",
+		   ep->name));
+	FILE *f = fopen("/stats", "r");
+	CHECK(f);
+	while (fgets(line, sizeof(line), f)) {
+		unsigned id, mhz, peers;
+		struct stats s;
+		CHECK(sscanf(line,
+			     "mlo_link id=%u mhz=%u peers=%u tx_bytes64=%llu "
+			     "rx_bytes64=%*s tx_packets=%llu",
+			     &id, &mhz, &peers, &s.bytes, &s.packets) == 5);
+		CHECK(id < LINKS && !(seen & (1U << id)) && mhz == freq[id] &&
+		      peers == 1);
+		values[id] = s;
+		seen |= 1U << id;
+	}
+	CHECK(feof(f) && seen == (1U << links) - 1);
+	fclose(f);
+}
+
+static unsigned payload(unsigned char *buf, unsigned index)
+{
+	static const unsigned lengths[] = { 144, 218, 1190, 1342 };
+	unsigned len = lengths[(index / 2) % 4];
+
+	memset(buf, index + 5, len);
+	memcpy(buf, "W1700K-GUEST", 12);
+	memcpy(buf + 12, &index, sizeof(index));
+	return len;
+}
+
+static void submit(const struct endpoint *src, const struct endpoint *dst,
+		   unsigned index)
+{
+	static const int tids[] = { 0, 6, 4, 1 };
+	unsigned char buf[1400];
+	unsigned len = payload(buf, index);
+	/* Linux maps priorities in this range to explicit 802.1D values. */
+	int priority = 256 + tids[(index / 2) % 4];
+	struct sockaddr_ll to = src->ll;
+
+	CHECK(!setsockopt(src->fd, SOL_SOCKET, SO_PRIORITY, &priority,
+			  sizeof(priority)));
+	memcpy(to.sll_addr, dst->mac, 6);
+	CHECK(sendto(src->fd, buf, len, 0, (struct sockaddr *)&to,
+		     sizeof(to)) == len);
+}
+
+static void receive(const struct endpoint *dst, const struct endpoint *src,
+		    unsigned first)
+{
+	struct pollfd event = { .fd = dst->fd, .events = POLLIN };
+	unsigned seen = 0;
+
+	/* ACs and links may reorder. Require the right interface, sender,
+	 * direction, complete payload and exactly one copy of each frame. */
+	for (unsigned i = 0; i < BATCH; i++) {
+		unsigned char frame[2048], want[1400];
+		struct sockaddr_ll from;
+		socklen_t size = sizeof(from);
+		unsigned index, bit;
+		ssize_t len;
+
+		CHECK(poll(&event, 1, 2500) == 1);
+		len = recvfrom(dst->fd, frame, sizeof(frame), 0,
+			       (struct sockaddr *)&from, &size);
+		CHECK(len >= 16 && from.sll_ifindex == dst->ll.sll_ifindex &&
+		      !memcmp(from.sll_addr, src->mac, 6));
+		memcpy(&index, frame + 12, sizeof(index));
+		CHECK(index >= first && index < first + 2 * BATCH &&
+		      !((index - first) & 1));
+		bit = 1U << ((index - first) / 2);
+		CHECK(!(seen & bit) && len == payload(want, index) &&
+		      !memcmp(want, frame, len));
+		seen |= bit;
+	}
+	CHECK(seen == (1U << BATCH) - 1);
+}
+
+static void check_deltas(struct endpoint *ep, const char *role, int links)
+{
+	struct stats after[LINKS] = {};
+	unsigned long long total = 0;
+	sample(ep, links, after);
+	for (int i = 0; i < links; i++) {
+		CHECK(after[i].packets > ep->before[i].packets &&
+		      after[i].bytes > ep->before[i].bytes);
+		unsigned long long delta =
+			after[i].packets - ep->before[i].packets;
+		total += delta;
+		record("%s_link%d_packets=%llu\n", role, i, delta);
+		record("%s_link%d_bytes=%llu\n", role, i,
+		       after[i].bytes - ep->before[i].bytes);
+	}
+	CHECK(total >= FRAMES);
+}
+
+static void network(void)
+{
+	struct endpoint ap = { .name = "wlan0" }, sta = { .name = "wlan1" };
+	FILE *f = fopen("/links", "r");
+	int links;
+
+	CHECK(f && fscanf(f, "%d", &links) == 1 && (links == 2 || links == 3));
+	fclose(f);
+	CHECK(!mount("debugfs", "/sys/kernel/debug", "debugfs", 0, NULL));
+	associate(links);
+	unsigned expected = (1U << links) - 1;
+	CHECK(mask("valid_links") == expected &&
+	      mask("active_links") == expected);
+	endpoint(&ap);
+	endpoint(&sta);
+	sample(&ap, links, ap.before);
+	sample(&sta, links, sta.before);
+	for (unsigned first = 0; first < 2 * FRAMES; first += 2 * BATCH) {
+		for (unsigned j = first; j < first + 2 * BATCH; j += 2) {
+			submit(&ap, &sta, j);
+			submit(&sta, &ap, j + 1);
+		}
+		receive(&sta, &ap, first);
+		receive(&ap, &sta, first + 1);
+	}
+	record("batch_each_way=%u\n", BATCH);
+	check_deltas(&ap, "ap", links);
+	check_deltas(&sta, "client", links);
+	CHECK(mask("valid_links") == expected &&
+	      mask("active_links") == expected);
+	CHECK(!events("/client", "CTRL-EVENT-DISCONNECTED"));
+	record("active_mask=%u\nframes_each_way=%d\n", expected, FRAMES);
+}

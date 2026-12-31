@@ -1,0 +1,87 @@
+"""Fast failure controls for optional QEMU guest receipts, without a VM or root."""
+
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "npu/tx8"))
+import virt_guest
+import virt_net
+import virt_wifi
+
+
+class VirtualGuests(unittest.TestCase):
+    def test_invalid_exit_or_abi_never_qualifies(self):
+        prefix = virt_guest.MARKER + b"kernel=6.18.71\nmachine=aarch64\n"
+        for data in (
+            b"no guest",
+            prefix + b"FAIL line=10\n",
+            prefix + b"packets=12\n",
+            prefix + b"packets=10\npackets=12\nPASS\n",
+            prefix.replace(b"aarch64", b"other") + b"PASS\n",
+            prefix.replace(b"6.18.71", b"6.18.69") + b"PASS\n",
+        ):
+            with self.subTest(data=data), self.assertRaises((ValueError, AssertionError)):
+                virt_guest.read_report(data, "6.18.71")
+        page = b"\x00" * 17 + prefix + b"frames=96\nPASS\n\x00"
+        self.assertEqual(virt_guest.read_report(page, "6.18.71"), {"frames": 96})
+
+    def test_flowtable_requires_observed_bypass_and_retirement(self):
+        result = {
+            "modules": len(virt_net.MODULES),
+            "disabled": 0,
+            "control_routed": 192,
+            "control_bridged": 128,
+            "enabled": 10,
+            "flowtable_routed": 15,
+            "flowtable_bridged": 10,
+            "refused": 2,
+            "fw4": 8,
+            "added": 2,
+            "replaced": 2,
+            "after_removal": 2,
+            "retained": 8,
+            "old_port_active": 0,
+            "replacement_active": 0,
+            "packets": 1100,
+        }
+        self.assertEqual(virt_net.check_forwarding(result), result)
+        for name, bad in (
+            ("flowtable_routed", 192),
+            ("flowtable_bridged", 128),
+            ("flowtable_bridged", 0),
+            ("refused", 1),
+            ("retained", 7),
+            ("old_port_active", 1),
+            ("replacement_active", 1),
+            ("packets", 1099),
+        ):
+            with self.subTest(field=name), self.assertRaises(AssertionError):
+                virt_net.check_forwarding(result | {name: bad})
+
+    def test_negotiated_mask_is_not_traffic(self):
+        for links in (2, 3):
+            result = {
+                "modules": len(virt_wifi.MODULES),
+                "enabled": links,
+                "active_mask": (1 << links) - 1,
+                "no_ir": 3 - links,
+                "frames_each_way": 96,
+                "batch_each_way": 8,
+            }
+            for role in ("ap", "client"):
+                for i in range(links):
+                    result[f"{role}_link{i}_packets"] = 96 // links
+                    result[f"{role}_link{i}_bytes"] = 24240
+            virt_wifi.check_links(result, links)
+            for field, value in result.items():
+                with self.subTest(links=links, field=field), self.assertRaises(AssertionError):
+                    virt_wifi.check_links(result | {field: 0 if value else 1}, links)
+            with self.assertRaises(AssertionError):
+                virt_wifi.check_links(result | {"ap_link0_packets": 1}, links)
+            with self.assertRaises(AssertionError):
+                virt_wifi.check_links(result | {f"ap_link{links}_packets": 1}, links)
+
+
+if __name__ == "__main__":
+    unittest.main()

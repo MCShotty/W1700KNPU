@@ -1,0 +1,176 @@
+"""Build an isolated r6 initramfs and collect a result from private guest RAM."""
+
+import mmap
+import os
+import subprocess
+import tempfile
+from pathlib import Path
+
+import check_offload_build as checks
+from verify_port import digest
+
+MARKER = b"W1700K-VIRT-CHECK\n"
+
+
+class Target:
+    """Use a trusted local OpenWrt build with its original kernel and cross tools."""
+
+    def __init__(self, openwrt):
+        build = openwrt.resolve(strict=True)
+        spec = checks.tx8_candidate.read_spec(checks.ROOT, "r6")
+        version = spec["kernel"]
+        target = build / "build_dir/target-aarch64_cortex-a53_musl"
+        platform = target / "linux-airoha_an7581"
+        kernel = platform / ("linux-" + version)
+        image = kernel / "arch/arm64/boot/Image"
+        staging = build / "staging_dir"
+        os.environ["STAGING_DIR"] = str(staging / "target-aarch64_cortex-a53_musl")
+        (toolchain,) = staging.glob("toolchain-aarch64_cortex-a53_gcc-*_musl")
+        (mt76,) = platform.glob("mt76-20*")
+        (wireless,) = (platform / "mac80211-regular").glob("backports-*")
+        (firewall,) = target.glob("firewall4-20*")
+        checked = checks.verify(kernel, mt76, wireless, openwrt=build)
+        self.build = build
+        self.kernel = kernel
+        self.image = image
+        self.staging = staging
+        self.toolchain = toolchain
+        self.checked = checked
+        self.version = version
+        self.firewall = firewall
+        self.wireless = wireless
+        self.header = {
+            "openwrt": spec["version"],
+            "kernel": version,
+            "image_sha256": digest(image),
+            "machine": "virt",
+            "cpu": "cortex-a53",
+            "physical": False,
+        }
+
+
+def ramdisk(target, work, source, paths, files, extra, *, runtime_dirs=()):
+    root = work / "packages"
+    (work / "modules").write_text("".join("/" + name + "\n" for name in paths))
+    compiler = target.toolchain / "bin/aarch64-openwrt-linux-musl-gcc"
+    subprocess.run(
+        [
+            compiler,
+            "-O2",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-static",
+            "-mcpu=cortex-a53",
+            source,
+            "-o",
+            work / "init",
+        ],
+        check=True,
+    )
+
+    # gen_init_cpio describes device nodes without mknod or host root.
+    entries = [
+        "dir /proc 0555 0 0",
+        "dir /sys 0555 0 0",
+        "dir /dev 0755 0 0",
+        "dir /dev/net 0755 0 0",
+        "dir /tmp 1777 0 0",
+        "nod /dev/net/tun 0600 0 0 c 10 200",
+        "nod /dev/null 0666 0 0 c 1 3",
+        "nod /dev/random 0666 0 0 c 1 8",
+        "nod /dev/urandom 0666 0 0 c 1 9",
+        "nod /dev/console 0600 0 0 c 5 1",
+        f"file /init {work}/init 0755 0 0",
+        f"file /modules {work}/modules 0444 0 0",
+    ]
+    directories = {Path(name) for name in runtime_dirs}
+    for name in runtime_dirs:
+        entries.append(f"dir /{name} 0755 0 0")
+    for name in [*paths, *files]:
+        path = (root / name).resolve(strict=True)
+        assert path.is_relative_to(root) and path.is_file()
+        for parent in reversed(Path(name).parents):
+            if parent != Path(".") and parent not in directories:
+                entries.append(f"dir /{parent} 0755 0 0")
+                directories.add(parent)
+        entries.append(f"file /{name} {path} 0755 0 0")
+    entries.append("slink /lib/ld-musl-aarch64.so.1 libc.so 0777 0 0")
+    for name, path in extra.items():
+        assert path.is_file() and path.resolve().is_relative_to(work)
+        entries.append(f"file /{name} {path} 0444 0 0")
+    listing = work / "ramdisk.list"
+    listing.write_text("\n".join(entries) + "\n")
+    subprocess.run(
+        [target.kernel / "usr/gen_init_cpio", "-t", "0", "-o", work / "init.cpio", listing],
+        check=True,
+    )
+
+
+def read_report(memory, version):
+    start = memory.find(MARKER)
+    if start < 0:
+        raise ValueError("No test report from the guest kernel")
+    page = memory[start : start + 4096].split(b"\0", 1)[0].decode("ascii", "replace")
+    lines = page.splitlines()[1:]
+    if not lines or lines[-1] != "PASS":
+        raise ValueError(f"Guest test did not complete\n{page}")
+    pairs = [line.split("=", 1) for line in lines[:-1]]
+    report = dict(pairs)
+    assert len(pairs) == len(report)
+    assert report.pop("kernel") == version and report.pop("machine") == "aarch64"
+    result = {k: int(v) for k, v in report.items()}
+    return result
+
+
+def boot(target, qemu, work, ram_dir, *, virtual_time=False):
+    # The selected AN7581 kernel lacks a PL011 console. No need to
+    # reconfigure it. PID 1 leaves a small result in guest RAM instead.
+    with tempfile.TemporaryDirectory(dir=ram_dir or work) as folder:
+        ram = Path(folder).resolve() / "memory"
+        if "," in str(ram):
+            raise ValueError("Use a QEMU memory directory without commas")
+        with ram.open("w+b") as stream:
+            stream.truncate(256 << 20)
+            subprocess.run(
+                [
+                    qemu,
+                    "-no-user-config",
+                    "-nodefaults",
+                    "-machine",
+                    "virt,gic-version=3,memory-backend=ram",
+                    "-object",
+                    f"memory-backend-file,id=ram,size=256M,share=on,mem-path={ram}",
+                    "-m",
+                    "256M",
+                    "-smp",
+                    "1" if virtual_time else "2",
+                    "-cpu",
+                    "cortex-a53",
+                    "-accel",
+                    *(
+                        ["tcg,thread=single", "-icount", "shift=2,sleep=off"]
+                        if virtual_time
+                        else ["tcg"]
+                    ),
+                    "-nic",
+                    "none",
+                    "-display",
+                    "none",
+                    "-serial",
+                    "none",
+                    "-monitor",
+                    "none",
+                    "-no-reboot",
+                    "-kernel",
+                    target.image,
+                    "-initrd",
+                    work / "init.cpio",
+                    "-append",
+                    "rdinit=/init panic=1",
+                ],
+                check=True,
+                timeout=180,
+            )
+            with mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+                return read_report(data, target.version)
