@@ -1,4 +1,4 @@
-"""Run two disconnected mac80211_hwsim AP/client tests with the actual r6 APKs.
+"""Run disconnected mac80211_hwsim AP/client tests with the actual r6 APKs.
 
 Use a trusted local OpenWrt build. The extra hwsim module and the two
 regulatory fixtures exist only inside test initramfs images. The VM has no
@@ -86,16 +86,19 @@ def simulator(target, work):
     return module / "mac80211_hwsim.ko"
 
 
-def config(work, country, links):
-    # Both virtual locations use the same packaged regulatory.db and OWE.
+def config(work, country, links, *, sae=False):
+    # Both virtual locations use the same packaged regulatory.db.
     # Request all three bands in both cases. hostapd must respect NO_IR.
+    akm = "SAE-EXT-KEY" if sae else "OWE"
+    pwe = "sae_pwe=1\n" if sae else ""
+    beacon = "beacon_prot=1\n" if sae else ""
     files = {
         "links": str(links),
         "supp.conf": f"""ctrl_interface=/run/wpa
 country={country}
-network={{
+{pwe}network={{
     ssid="lab-r6-mld"
-    key_mgmt=OWE
+    key_mgmt={akm}
     ieee80211w=2
     scan_freq=2412 5180 5975
 }}
@@ -119,25 +122,44 @@ wmm_enabled=1
 mld_ap=1
 mld_link_id={i}
 wpa=2
-wpa_key_mgmt=OWE
-rsn_pairwise=CCMP
+wpa_key_mgmt={akm}
+{pwe}{beacon}rsn_pairwise=CCMP
 ieee80211w=2
 """
+    if sae:
+        # Only PID 1 creates the test password. Leave the network block
+        # open until the guest completes it with that transient value.
+        files["sae"] = "1"
+        files["supp.conf"] = files["supp.conf"].rstrip().removesuffix("}")
     for name, text in files.items():
         (work / name).write_text(text)
     return {name: work / name for name in files}
 
 
-def check_links(result, links):
+def check_links(result, links, *, sae=False):
+    assert result["sae_ext_key"] == int(sae)
     assert result["modules"] == len(MODULES)
     assert result["active_mask"] == (1 << links) - 1
     assert result["enabled"] == links and result["no_ir"] == 3 - links
     assert result["frames_each_way"] == 96 and result["batch_each_way"] == 8
-    expected = {"modules", "active_mask", "enabled", "no_ir", "frames_each_way", "batch_each_way"}
+    expected = {
+        "modules",
+        "active_mask",
+        "enabled",
+        "no_ir",
+        "sae_ext_key",
+        "frames_each_way",
+        "batch_each_way",
+    }
     for role in ("ap", "client"):
         prefix = [f"{role}_link{i}" for i in range(links)]
         assert all(result[n + "_bytes"] > 0 and result[n + "_packets"] > 0 for n in prefix)
-        assert sum(result[n + "_packets"] for n in prefix) >= result["frames_each_way"]
+        # Background traffic such as IPv6 neighbor discovery shares the
+        # counters. Even if all extra frames used one link, every active
+        # link must still account for test data in this direction.
+        packets = [result[n + "_packets"] for n in prefix]
+        extra = sum(packets) - result["frames_each_way"]
+        assert 0 <= extra < min(packets), (role, packets, extra)
         expected.update(name + field for name in prefix for field in ("_packets", "_bytes"))
     assert set(result) == expected
 
@@ -179,22 +201,27 @@ def verify(openwrt, qemu, ram_dir):
         shutil.copyfile(checks.ROOT / "tools" / sampler.name, sampler)
         module = simulator(target, work)
         scenarios = {}
-        for country, links in (("US", 2), ("SA", 3)):
-            extra = config(work, country, links)
-            extra.update({sampler.name: sampler, module.name: module})
-            virt_guest.ramdisk(
-                target,
-                work,
-                Path(__file__).with_suffix(".c"),
-                paths,
-                files,
-                extra,
-                runtime_dirs=("etc", "run", "var", "var/run", "var/run/ubus"),
-            )
-            # Keep host scheduling jitter out of the association deadlines.
-            result = virt_guest.boot(target, qemu, work, ram_dir, virtual_time=True)
-            check_links(result, links)
-            scenarios[country] = result
+        for method in ("owe", "sae_ext_key"):
+            sae = method == "sae_ext_key"
+            scenarios[method] = {}
+            for country, links in (("US", 2), ("SA", 3)):
+                extra = config(work, country, links, sae=sae)
+                extra.update({sampler.name: sampler, module.name: module})
+                virt_guest.ramdisk(
+                    target,
+                    work,
+                    Path(__file__).with_suffix(".c"),
+                    paths,
+                    files,
+                    extra,
+                    runtime_dirs=("etc", "run", "var", "var/run", "var/run/ubus"),
+                )
+                # Keep host scheduling jitter out of the association deadlines.
+                result = virt_guest.boot(
+                    target, qemu, work, ram_dir, virtual_time=True, anonymous=sae
+                )
+                check_links(result, links, sae=sae)
+                scenarios[method][country] = result
         return target.header | {
             "scope": "Software radios with round-robin link selection. No MT7996 or hardware offload.",
             "simulator": digest(module),
@@ -211,5 +238,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--openwrt", type=Path, required=True)
     cli.add_argument("--qemu", default="qemu-system-aarch64")
-    cli.add_argument("--ram-dir", type=Path, help="Private temporary guest RAM, needs 256 MiB")
+    cli.add_argument(
+        "--ram-dir", type=Path, help="OWE guest RAM, 256 MiB. SAE always uses anonymous memory."
+    )
     print(json.dumps(verify(**vars(cli.parse_args())), indent=2))

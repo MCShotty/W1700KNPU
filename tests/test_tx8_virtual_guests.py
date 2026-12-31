@@ -64,6 +64,7 @@ class VirtualGuests(unittest.TestCase):
             result = {
                 "modules": len(virt_wifi.MODULES),
                 "enabled": links,
+                "sae_ext_key": 0,
                 "active_mask": (1 << links) - 1,
                 "no_ir": 3 - links,
                 "frames_each_way": 96,
@@ -74,9 +75,18 @@ class VirtualGuests(unittest.TestCase):
                     result[f"{role}_link{i}_packets"] = 96 // links
                     result[f"{role}_link{i}_bytes"] = 24240
             virt_wifi.check_links(result, links)
+            virt_wifi.check_links(result | {"sae_ext_key": 1}, links, sae=True)
+            with self.assertRaises(AssertionError):
+                virt_wifi.check_links(result, links, sae=True)
             for field, value in result.items():
                 with self.subTest(links=links, field=field), self.assertRaises(AssertionError):
                     virt_wifi.check_links(result | {field: 0 if value else 1}, links)
+            # A single neighbor solicitation on an otherwise idle link
+            # cannot establish that this link carried a test frame.
+            more = result | {"ap_link0_packets": 96 // links + 1}
+            virt_wifi.check_links(more, links)
+            with self.assertRaises(AssertionError):
+                virt_wifi.check_links(more | {"ap_link1_packets": 96 // links * 2}, links)
             with self.assertRaises(AssertionError):
                 virt_wifi.check_links(result | {"ap_link0_packets": 1}, links)
             with self.assertRaises(AssertionError):

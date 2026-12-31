@@ -4,6 +4,7 @@ import mmap
 import os
 import subprocess
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 
 import check_offload_build as checks
@@ -123,14 +124,24 @@ def read_report(memory, version):
     return result
 
 
-def boot(target, qemu, work, ram_dir, *, virtual_time=False):
+def boot(target, qemu, work, ram_dir, *, virtual_time=False, anonymous=False):
     # The selected AN7581 kernel lacks a PL011 console. No need to
     # reconfigure it. PID 1 leaves a small result in guest RAM instead.
-    with tempfile.TemporaryDirectory(dir=ram_dir or work) as folder:
-        ram = Path(folder).resolve() / "memory"
-        if "," in str(ram):
-            raise ValueError("Use a QEMU memory directory without commas")
-        with ram.open("w+b") as stream:
+    with ExitStack() as stack:
+        if anonymous:
+            # The SAE fixture generates a one-boot test value inside PID 1.
+            # Keep its RAM anonymous, with no pathname in the build tree.
+            stream = os.fdopen(os.memfd_create("tx8-guest"), "w+b")
+            ram = f"/proc/self/fd/{stream.fileno()}"
+            inherit = (stream.fileno(),)
+        else:
+            folder = stack.enter_context(tempfile.TemporaryDirectory(dir=ram_dir or work))
+            ram = Path(folder).resolve() / "memory"
+            if "," in str(ram):
+                raise ValueError("Use a QEMU memory directory without commas")
+            stream = ram.open("w+b")
+            inherit = ()
+        with stream:
             stream.truncate(256 << 20)
             subprocess.run(
                 [
@@ -171,6 +182,7 @@ def boot(target, qemu, work, ram_dir, *, virtual_time=False):
                 ],
                 check=True,
                 timeout=180,
+                pass_fds=inherit,
             )
             with mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
                 return read_report(data, target.version)

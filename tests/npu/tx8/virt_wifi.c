@@ -2,6 +2,8 @@
 /* Init for the private QEMU mac80211_hwsim guest. No host or physical NIC. */
 #include "virt_init.h"
 #include <netpacket/packet.h>
+#include <sys/random.h>
+#include <sys/un.h>
 
 #define FRAMES 96
 #define BATCH 8
@@ -60,6 +62,55 @@ static int events(const char *path, const char *message)
 		p += strlen(message);
 	}
 	return count;
+}
+
+/* VM-only network material. Generate inside PID 1 and keep in guest RAM. */
+static void sae_config(void)
+{
+	const char *names[] = { "/link0.conf", "/link1.conf", "/link2.conf",
+				"/supp.conf" };
+	unsigned char r[16];
+	char secret[33];
+	CHECK(getrandom(r, sizeof(r), 0) == sizeof(r));
+	for (unsigned i = 0; i < sizeof(r); i++)
+		snprintf(secret + 2 * i, 3, "%02x", r[i]);
+	for (unsigned i = 0; i < 4; i++) {
+		FILE *f = fopen(names[i], "a");
+		CHECK(f);
+		if (i == 3)
+			CHECK(fprintf(f, "    sae_password=\"%s\"\n}\n",
+				      secret) > 0);
+		else
+			CHECK(fprintf(f, "sae_password=%s\n", secret) > 0);
+		CHECK(!fclose(f));
+	}
+}
+
+/* Confirm the negotiated AKM through the guest's own supplicant.
+ * Return only the pass/fail result, never a status dump. */
+static void verify_security(int sae)
+{
+	struct sockaddr_un local = { .sun_family = AF_UNIX,
+				     .sun_path = "/run/test-status" };
+	struct sockaddr_un server = { .sun_family = AF_UNIX,
+				      .sun_path = "/run/wpa/wlan1" };
+	char reply[4096];
+	int fd = socket(AF_UNIX, SOCK_DGRAM | SOCK_CLOEXEC, 0);
+	struct pollfd event = { .fd = fd, .events = POLLIN };
+	ssize_t count;
+
+	CHECK(fd >= 0 && !bind(fd, (struct sockaddr *)&local, sizeof(local)));
+	CHECK(!connect(fd, (struct sockaddr *)&server, sizeof(server)));
+	CHECK(send(fd, "STATUS", 6, 0) == 6);
+	CHECK(poll(&event, 1, 2500) == 1);
+	count = recv(fd, reply, sizeof(reply) - 1, 0);
+	CHECK(count > 0);
+	reply[count] = 0;
+	CHECK(strstr(reply, "\nwpa_state=COMPLETED\n"));
+	CHECK(strstr(reply,
+		     sae ? "\nkey_mgmt=SAE-EXT-KEY\n" : "\nkey_mgmt=OWE\n"));
+	CHECK(strstr(reply, "\npairwise_cipher=CCMP\n"));
+	close(fd);
 }
 
 static void associate(int links)
@@ -247,7 +298,12 @@ static void network(void)
 	CHECK(f && fscanf(f, "%d", &links) == 1 && (links == 2 || links == 3));
 	fclose(f);
 	CHECK(!mount("debugfs", "/sys/kernel/debug", "debugfs", 0, NULL));
+	int sae = access("/sae", F_OK) == 0;
+	if (sae)
+		sae_config();
 	associate(links);
+	verify_security(sae);
+	record("sae_ext_key=%d\n", sae);
 	unsigned expected = (1U << links) - 1;
 	CHECK(mask("valid_links") == expected &&
 	      mask("active_links") == expected);
