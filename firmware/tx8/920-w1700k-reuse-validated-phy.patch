@@ -1,4 +1,4 @@
-Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
+Subject: [PATCH] mt7996: reuse the validated PHY and check backpressure once per TXQ choice
 
 --- a/mt7996/mac.c
 +++ b/mt7996/mac.c
@@ -22,7 +22,7 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
  	return sl;
  }
  
-@@ -1219,26 +1223,27 @@
+@@ -1219,26 +1223,29 @@
   * ownership. The current leg still needs a live WCID and usable queue.
   */
  static __always_inline bool
@@ -31,11 +31,11 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
 +		struct mt7996_sta_link *sl, u8 ac,
  		bool same_burst, bool away)
  {
- 	u8 band = sl->wcid.phy_idx;
+-	u8 band = sl->wcid.phy_idx;
 -	struct mt76_phy *phy = READ_ONCE(mdev->phys[band]);
++	u8 band = phy->band_idx;
  	struct mt76_queue *q;
--	bool weak;
-+	bool weak, blocked;
+ 	bool weak;
  	u32 load, queued;
  	u8 rssi;
  
@@ -46,18 +46,19 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
  	if (!q)
  		return false;
  	queued = READ_ONCE(q->queued);
--	if (mt7996_tx8_blocked(q, queued))
-+	blocked = mt7996_tx8_blocked(q, queued);
++	/* Check backpressure exactly once. Keep the burst decision
++	 * independent of the longer load and signal path on Cortex-A53.
++	 */
 +	if (same_burst)
-+		return !blocked;
-+	if (blocked)
++		return !mt7996_tx8_blocked(q, queued);
+ 	if (mt7996_tx8_blocked(q, queued))
  		return false;
 -	if (same_burst)
 -		return true;
  
  	/* Bound the benefit of a move without reading the other queue.
  	 * Even an empty partner cannot beat this source by the margin.
-@@ -1260,6 +1265,7 @@
+@@ -1260,6 +1267,7 @@
  	struct ieee80211_sta *sta = txq->sta;
  	struct mt7996_sta *msta = (void *)sta->drv_priv;
  	struct mt7996_sta_link *a, *b;
@@ -65,7 +66,7 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
  	u8 p, s, tid = txq->tid, ac = txq->ac;
  	u16 links, emlsr;
  	u32 pair, now = 0, gap = 0, hold = 0;
-@@ -1310,11 +1316,13 @@
+@@ -1310,11 +1318,13 @@
  	/* Start with the last choice or the static preference. Only
  	 * walk the other leg when it could change the decision.
  	 */
@@ -81,7 +82,7 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
  			if (pick != preferred) {
  				u8 other = pick ? p : s;
  				u8 key = READ_ONCE(a->wcid.hw_key_idx);
-@@ -1336,7 +1344,7 @@
+@@ -1336,7 +1346,7 @@
  	}
  check_pair:
  	b = p == s ? NULL : mt7996_tx8_live(mdev, vif, msta, links, pick ? p : s,
@@ -90,7 +91,7 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
  	if (adaptive && a && b && ac < IEEE80211_NUM_ACS &&
  	    !test_bit(MT_WCID_FLAG_PS, &a->wcid.flags) &&
  	    !test_bit(MT_WCID_FLAG_PS, &b->wcid.flags)) {
-@@ -1422,8 +1430,8 @@
+@@ -1422,8 +1432,8 @@
  		return -ENODEV;
  
  	links = mt7996_tx8_links(vif, msta, valid);
@@ -108,7 +109,7 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
  MODULE_INFO(w1700k_mlo, "v3");
  MODULE_INFO(w1700k_roles, "v2");
 -MODULE_INFO(w1700k_latency, "v3");
-+MODULE_INFO(w1700k_latency, "v4");
++MODULE_INFO(w1700k_latency, "v5");
  
  /* Host TX preferences, not a negotiated TID-to-link agreement. */
  u8 tx8_third_tids;
@@ -119,7 +120,7 @@ Subject: [PATCH] mt7996: reuse the validated PHY for each host MLO decision
  #define MT_TX_PS_GONE_TIMEOUT	HZ
  
 -MODULE_INFO(w1700k_latency, "v3");
-+MODULE_INFO(w1700k_latency, "v4");
++MODULE_INFO(w1700k_latency, "v5");
  
  static int
  mt76_txq_get_qid(struct ieee80211_txq *txq)

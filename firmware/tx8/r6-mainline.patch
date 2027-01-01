@@ -1,4 +1,4 @@
-Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto 9b32d37015cb128db99eeb25725536bc907f7d56
+Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto dc90bac4ce4525d56c87a16a49ea81c9a59a40aa
 
 --- a/package/firmware/linux-firmware/Makefile
 +++ b/package/firmware/linux-firmware/Makefile
@@ -125,7 +125,7 @@ Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration ont
  
  PKG_NAME:=mt76
 -PKG_RELEASE:=1
-+PKG_RELEASE:=17
++PKG_RELEASE:=18
  
  PKG_LICENSE:=BSD-3-Clause-Clear
  PKG_LICENSE_FILES:=

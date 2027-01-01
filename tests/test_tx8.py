@@ -73,7 +73,7 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(files[tx8_candidate.RECIPE], r6['recipe_sha256'])
         patch = (root / 'firmware/patches/openwrt.patch').read_text()
         self.assertIn('$(PKG_RELEASE)-r6', patch)
-        self.assertIn('+PKG_RELEASE:=17\n', patch)
+        self.assertIn('+PKG_RELEASE:=18\n', patch)
         self.assertIn(' PKG_NAME:=ucode\n-PKG_RELEASE:=2\n+PKG_RELEASE:=3\n', patch)
         self.assertIn('# CONFIG_PACKAGE_udbg is not set\n', (root / 'firmware/build.config').read_text())
         self.assertEqual(lock['upstream_branch'], 'main')
@@ -160,7 +160,7 @@ class CandidateTests(unittest.TestCase):
                      'nf-flow', 'nft-bridge', 'nft-offload'):
             packages['kmod-' + name] = kernel + '-r1'
         for directory, release, definition, version, names in (
-            ('kernel/mt76', 17, git, kernel + '.' + git_pkg,
+            ('kernel/mt76', 18, git, kernel + '.' + git_pkg,
              ('kmod-mt76-core', 'kmod-mt76-connac', 'kmod-mt7996e',
               'kmod-mt7996-firmware', 'kmod-mt7996-firmware-common')),
             ('kernel/mac80211', 27, 'PKG_SOURCE_VERSION:=7.2\n', kernel + '.7.2',
@@ -208,7 +208,7 @@ class CandidateTests(unittest.TestCase):
         src = b'''__attribute__((section(".modinfo"), used))
 const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
                         "w1700k_mlo=v3\\0w1700k_tx8=r6\\0"
-                        "w1700k_roles=v2\\0w1700k_latency=v4\\0w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
+                        "w1700k_roles=v2\\0w1700k_latency=v5\\0w1700k_wmm=guard-v1\\0w1700k_counters=v1";'''
         fixture = root / 'mt7996e.ko'
         subprocess.run(['clang', '--target=aarch64-linux-gnu', '-x', 'c', '-c', '-', '-o', fixture],
                        input=src, check=True)
@@ -216,7 +216,7 @@ const char metadata[] = "vermagic=6.18.64 SMP mod_unload aarch64\\0"
             mod, _, _ = verify_merged_image.module(fixture, '6.18.64')
         self.assertIn('w1700k_mlo=v3', mod['info'])
         self.assertIn('w1700k_roles=v2', mod['info'])
-        self.assertIn('w1700k_latency=v4', mod['info'])
+        self.assertIn('w1700k_latency=v5', mod['info'])
         verify_merged_image.verify_radio_revision(fixture.name, mod['info'], 'test-tx8-r6')
 
     def test_r6_wifi_payload_rejects_old_or_missing_scripts(self):
@@ -356,10 +356,10 @@ int main(void)
             if name != 'mt76-connac-lib.ko':
                 with self.assertRaisesRegex(ValueError, 'radio revision'):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
-                for old in ('v2', 'v3'):
+                for old in ('v2', 'v3', 'v4'):
                     with self.assertRaisesRegex(ValueError, 'radio revision'):
                         verify_merged_image.verify_radio_revision(name, [*tag, 'w1700k_latency=' + old], 'abc-tx8-r6')
-                tag.append('w1700k_latency=v4')
+                tag.append('w1700k_latency=v5')
             verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
             verify_merged_image.verify_radio_revision(name, [], 'abc-tx8-r5')
             for info, version in ((tag, 'abc-tx7'), (tag, 'abc-tx8-r5'),

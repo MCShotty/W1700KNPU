@@ -1,10 +1,10 @@
 {
   "parent": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
-  "snapshot": "main-20270101-9b32d370-checked-npu-tx8-r6",
-  "build_directory": ".build/openwrt-main-20270101-9b32d370-tx8-r6",
-  "version": "r39977-merged-9b32d37015-tx8-r6",
+  "snapshot": "main-20270101-dc90bac4-checked-npu-tx8-r6",
+  "build_directory": ".build/openwrt-main-20270101-dc90bac4-tx8-r6",
+  "version": "r39987-merged-dc90bac4ce-tx8-r6",
   "recipe_sha256": "a4d399dec3bbed2b4c5454485174207d78d748c54c9b33b24050aae60ba8e93f",
-  "config_sha256": "c57ff7262f1dc90bfea5fb912c660cc7a5440ffd7216fbee660dd193914ead4d",
+  "config_sha256": "d2b69a127a36805e87965ae4e62277927301f21f23da6b4f087287325a62ca8c",
   "checked_npu_pair": {
     "code": "bd72e29a3d33d8486093a40ef2257f5a3dad89cb6390a4b35b8b519bbb121adf",
     "data": "833d83cf325833d77a8ed2708c282b1fcef7a396d47b978d8ac5f8e4c72a326f"
@@ -14,7 +14,7 @@
   "provider_patch_sha256": "bfa3e11cb1b40e1b4767cd3b5476d63cef05180f995471725fa0383a17078414",
   "driver_sha256": "a1edd678f29430206dcbb7a57d498b41bd88da24a2a73ed70cb890e67f435b0e",
   "header_sha256": "1519f3555d56931c733d2d092c01dfce3fbaf3c82eb486ededaf0c39d44006ab",
-  "mt76_recipe_sha256": "8f97d07423a234fbea2df4b6f3f31356ef4a9e724b737faae8dc4e65674a44e1",
+  "mt76_recipe_sha256": "ae46e7aecf6b16bcea4d4a2497df921654513ae1817e1a1838f61935230694b8",
   "radio_patch_sha256": "2c63f2b975a599f3426a83c15522b374654aad3b78ab559baef62b4dd92253cf",
   "radio_files": {
     "agg-rx.c": "37d9ea36341b47fbc090e55527866bb2ed974c9235a16b731384d0ab5bdfd47d",
@@ -27,16 +27,16 @@
     "mt7996/debugfs.c": "f3f33979dc7a9a02e4036fb0f43db0f8e8892eb1a9689f8e4d1924a3d2303b50",
     "mt7996/dma.c": "8c80de29e0f333fbc9db1673771725ac8c27dd88895b09c6ceb3f6bcb1f54b1e",
     "mt7996/init.c": "6a04f91f3ed80b48d6de635fabcc3475eb9712c7db24b8565835a1e363b55220",
-    "mt7996/mac.c": "a1666e3e45491036e6fb3591159fb73ba2e737a6ce7747e943fc6b5f62c32f04",
+    "mt7996/mac.c": "844d27c085d7ca89924cf2801da91e6487cbf57de9ace1873ccf743c0152e5b0",
     "mt7996/main.c": "cf7615f38ec2e9422e3c598f4781bc2c8e5162727249972e378d71c01fa718a4",
     "mt7996/mcu.c": "ff46c2994dc62b19651874c5c510a77fcaf91471a4019fb3caa9697ce71d789d",
-    "mt7996/mmio.c": "dde026db273242ac457462ad6bcba6584e3067cbb36b361ce28a84ee37ab2520",
+    "mt7996/mmio.c": "1e7073cc3d2f4fcd74a3fafb8b06c28de8f8e25e23bd24904236044b1e40fd27",
     "mt7996/mt7996.h": "a89a7a18405f86277f5d4aba1a27b9f0d8784805d43be1da7ccd19579d3b96bf",
     "mt7996/npu-rro-reset.c": "194d8a86469407cfb79b1e2a47de8621101160290db16cec2ab8d51fbc124901",
     "mt7996/npu.c": "f702ab07c5812a742cdaa7f55b51408ece17402c12844888293dd4c085aa8300",
     "mt7996/pci.c": "ae334f7648677c82873b3bf25c8b93ee1f3261d4e9595bbf91f9a1e581ede67f",
     "npu.c": "bc9e65ecba53e7f279b35efdd946c6be46940ff6513b4e65dee6ffae4e39566e",
-    "tx.c": "44d76d9f2d0f57f390b4ceb6afa7e8fb0c8fec4237c52dbcfaacb4b6f1d1e0bb",
+    "tx.c": "2bf975353eab08045f80a9c2bca6141f675d76f86ce80cc637fea47c9b59b557",
     "util.c": "c39a1b16cd290a9ba264e09d0d94295e4c740fcd9ecac7a55b4ff7e34958b509"
   },
   "wmm_patch_sha256": "69b928fd7d6931c52e58adc62536efe0b87a35f9b4fdc39bcf1b0b6640397dc8",
@@ -83,8 +83,8 @@
   "ppe_bind_patch_sha256": "c260df304aeafcb1221f671129c1af585e517aa2ace43be4ed782778db21bb7a",
   "bridge_patch_sha256": "c8289788af83534a09adc90bcce24cad6431ff0b753675a0a060940ab964704b",
   "decoder_patch_sha256": "c8c8688b3c2d43696d54b477e820505aa565b90f26ff385846674203670ca668",
-  "mainline_sha256": "d5c4ad0bba2739383d640634e3e07066ea5c207570b4aae746c6ba7cfd91c8ab",
-  "mainline_patch_sha256": "95d3e09757cbf1d0ce93aae709cc34b3832a0f61db63d2dc1128f57aa1a7542d",
+  "mainline_sha256": "1e6b60a581ef94c02230c67f98c929964949c700bbd334846f904f9636fa9e28",
+  "mainline_patch_sha256": "c5e91eba773a9755b2cd1f911a910ac7ea9635c8c6889fb22095e8c5f524a746",
   "luci_patch_sha256": "806ceeaf408f7446bf2328294682439240d08770bc0f27e9a6e051ac66597434",
   "config_patch_sha256": "dca6525b0c89bb05d1611717ac65c9ecfeded15e8919367b96e58edb5d15b131",
   "network_files": {
@@ -144,5 +144,5 @@
     "root/usr/share/ucode/fw4.uc": "83cd3e86c5f3ddb9634914f8c5c0fa7a3188658f9397e05134c564ad320618a6"
   },
   "decoder_file_sha256": "0bb82753716a83ea0d9c25b6166edcefe95cac6e3650fdce7f9ea76e431b8820",
-  "phy_patch_sha256": "7ca4ea893936f05ab18a8c9393fd93812378308079ab0430cce50941c55cdef8"
+  "phy_patch_sha256": "298f1420a8c197df743ca1bc6af09bbc465f5d1eb7c8ab89cf68dfaf0ce37ebf"
 }

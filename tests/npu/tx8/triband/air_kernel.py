@@ -93,7 +93,7 @@ def link(A, m, *, wireless=None, kernel=None):
             assert elf.has_dwarf_info() and elf["e_machine"] == "EM_AARCH64"
             if obj in objs[:2]:
                 assert b"w1700k_mlo=v3\0" in elf.get_section_by_name(".modinfo").data()
-                assert b"w1700k_latency=v4\0" in elf.get_section_by_name(".modinfo").data()
+                assert b"w1700k_latency=v5\0" in elf.get_section_by_name(".modinfo").data()
             if obj.name == "mt7996e.o":
                 assert b"w1700k_roles=v2\0" in elf.get_section_by_name(".modinfo").data()
             for s in elf.get_section_by_name(".symtab").iter_symbols():
