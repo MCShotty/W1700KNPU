@@ -107,6 +107,7 @@ def check_guest_files(target, packages, names):
             or inputs != target.header["fit"]["matched_files"]
             or digest(target.fit) != target.header["fit"]["sha256"]
             or digest(target.image) != target.header["image_sha256"]
+            or checks.built_dtb_sha256(target.kernel) != target.header["fit"]["dtb_sha256"]
         ):
             raise ValueError("Guest or FIT input changed between boots")
         return

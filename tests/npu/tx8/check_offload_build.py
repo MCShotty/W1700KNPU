@@ -5,7 +5,7 @@ values. Actual load-time options, MCU readiness and hardware admission require
 a running W1700K. The --objects mode cannot check module vermagic.
 Use --openwrt only with a trusted local build. It examines unsigned local
 packages offline without installing or running them. Add --fit to compare
-the same kernel and network files with a completed local sysupgrade FIT.
+the kernel, OpenWrt board DTB and network files with a completed local FIT.
 """
 
 import argparse
@@ -263,6 +263,13 @@ def match_network_files(packages, installed, spec, modules):
     return verified
 
 
+def built_dtb_sha256(kernel):
+    # OpenWrt enables DT symbols. An ad-hoc compile without -@ has
+    # different bytes even when the normalized network topology agrees.
+    board = regular(kernel.resolve(strict=True).parent, "image-an7581-w1700k-ubi.dtb")
+    return verify_port.digest(board)
+
+
 @contextmanager
 def network_rootfs(fit, kernel, spec, names):
     """Extract only the requested paths from the FIT's selected filesystem."""
@@ -276,6 +283,9 @@ def network_rootfs(fit, kernel, spec, names):
         selected, _, parts = image.extract_fit_components(fit, work)
         model, _ = image.board_identity(parts["fdt"])
         image.verify_r6_network(parts["fdt"])
+        board = built_dtb_sha256(kernel)
+        if verify_port.digest(parts["fdt"]) != board:
+            raise ValueError("FIT device tree differs from the selected OpenWrt DTB")
         built = verify_port.digest(kernel / "arch/arm64/boot/Image")
         with gzip.open(parts["kernel"], "rb") as stream:
             if hashlib.file_digest(stream, "sha256").hexdigest() != built:
@@ -306,6 +316,7 @@ def network_rootfs(fit, kernel, spec, names):
                 "configuration": selected,
                 "model": model,
                 "kernel_image_sha256": built,
+                "dtb_sha256": board,
                 "scope": "Network payload equivalence only. No signature trust, boot or device checks.",
             },
         )

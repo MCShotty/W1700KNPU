@@ -186,12 +186,15 @@ class NetworkPayload(unittest.TestCase):
         )
         fit = self.work / "test.itb"
         run("mkimage", "-f", "test.its", fit)
+        board = kernel.parent / "image-an7581-w1700k-ubi.dtb"
+        shutil.copyfile(self.work / "board.dtb", board)
         # The separate DTB test validates the full compiled board wiring.
         with patch.object(checks.image, "verify_r6_network") as wiring:
             result = checks.check_fit(fit, kernel, self.apk, self.spec, self.modules)
             wiring.assert_called_once()
             self.assertEqual(result["configuration"]["rootfs"], "system")
             self.assertEqual(result["matched_files"], self.compare())
+            self.assertEqual(result["dtb_sha256"], checks.verify_port.digest(board))
             target = SimpleNamespace(
                 image=raw,
                 kernel=kernel,
@@ -208,6 +211,17 @@ class NetworkPayload(unittest.TestCase):
             self.assertEqual(verified["sha256"], result["sha256"])
             self.assertEqual(set(verified["matched_files"]), {"usr/sbin/wpad", self.rpc})
             virt_guest.check_guest_files(target, self.apk, names)
+            board.write_bytes(board.read_bytes() + b"changed after build")
+            with self.assertRaisesRegex(ValueError, "device tree differs"):
+                checks.check_fit(fit, kernel, self.apk, self.spec, self.modules)
+            with self.assertRaisesRegex(ValueError, "between boots"):
+                virt_guest.check_guest_files(target, self.apk, names)
+            board.unlink()
+            board.symlink_to(self.work / "board.dtb")
+            with self.assertRaisesRegex(ValueError, "aliased"):
+                checks.check_fit(fit, kernel, self.apk, self.spec, self.modules)
+            board.unlink()
+            shutil.copyfile(self.work / "board.dtb", board)
             (self.apk / self.rpc).chmod(0o644)
             with self.assertRaisesRegex(ValueError, "between boots"):
                 virt_guest.check_guest_files(target, self.apk, names)
