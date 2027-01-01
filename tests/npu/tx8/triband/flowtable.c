@@ -6,6 +6,11 @@
 #include "net/core/flow_offload.c"
 #include "net/netfilter/nf_flow_table_offload.c"
 
+/* Low three bits select the existing egress or NAT fixture. The two
+ * independent flags below add a real ingress tuple in wire order. */
+#define WAN_VLAN BIT(3)
+#define WAN_PPPOE BIT(4)
+
 struct airoha_ppe_dev;
 extern int airoha_ppe_setup_tc_block_cb(struct airoha_ppe_dev *dev, void *data);
 
@@ -34,6 +39,8 @@ int test_route(struct airoha_ppe_dev *ppe, int ipv6, int bridge, int dir,
 	const u8 src[] = { 2, 16, 1, 2, 3, 4 };
 	const u8 dst[] = { 2, 3, 4, 5, 6, 7 };
 	struct nf_flow_rule *rule;
+	bool vlan = encap & WAN_VLAN;
+	bool pppoe = encap & WAN_PPPOE;
 
 	type.action = ipv6 ? nf_flow_rule_route_ipv6 : nf_flow_rule_route_ipv4;
 	type.family = bridge ? NFPROTO_BRIDGE : NFPROTO_INET;
@@ -67,6 +74,17 @@ int test_route(struct airoha_ppe_dev *ppe, int ipv6, int bridge, int dir,
 	orig->dst_port = reply->src_port = htons(443);
 	ether_addr_copy(tuple->out.h_source, src);
 	ether_addr_copy(tuple->out.h_dest, dst);
+	if (vlan) {
+		tuple->encap[0].proto = htons(ETH_P_8021Q);
+		tuple->encap[0].id = 201;
+		tuple->encap_num++;
+	}
+	if (pppoe) {
+		tuple->encap[tuple->encap_num].proto = htons(ETH_P_PPP_SES);
+		tuple->encap[tuple->encap_num].id = 42;
+		tuple->encap_num++;
+	}
+	encap &= ~(WAN_VLAN | WAN_PPPOE);
 	if (encap == 3) {
 		reply->dst_v4.s_addr = htonl(0xcb007163);
 		reply->dst_port = htons(56789);
@@ -84,6 +102,27 @@ int test_route(struct airoha_ppe_dev *ppe, int ipv6, int bridge, int dir,
 	rule = nf_flow_offload_rule_alloc(&init_net, &work, dir);
 	if (!rule)
 		return -EINVAL;
+	if (vlan || pppoe) {
+		const struct flow_action_entry *entry;
+		unsigned int i, pops = 0;
+
+		/* The Linux rule matches the outer VLAN and removes it.
+		 * Its inner network protocol is already IP. No WAN header
+		 * should be added to the selected Wi-Fi destination. */
+		if (flow_rule_match_key(rule->rule, FLOW_DISSECTOR_KEY_VLAN) != vlan ||
+		    (vlan && (rule->match.key.vlan.vlan_id != 201 ||
+			      rule->match.key.vlan.vlan_tpid != htons(ETH_P_8021Q))) ||
+		    rule->match.key.basic.n_proto != htons(ipv6 ? ETH_P_IPV6 : ETH_P_IP))
+			return -EINVAL;
+		flow_action_for_each(i, entry, &rule->rule->action) {
+			if (entry->id == FLOW_ACTION_PPPOE_PUSH ||
+			    entry->id == FLOW_ACTION_VLAN_PUSH)
+				return -EINVAL;
+			pops += entry->id == FLOW_ACTION_VLAN_POP;
+		}
+		if (pops != vlan)
+			return -EINVAL;
+	}
 	/* The guest is discarded after each case, including rule storage. */
 	return flow_offload_tuple_add(&work, rule, dir);
 }

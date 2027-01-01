@@ -208,6 +208,69 @@ class MultiLink(c.Pair):
         return self.get(g.REPORT + self.off("airoha_tx8_report", "mld_band"), 1) - 1
 
 
+def check_nat(row, encap, direction):
+    src, dst = 0xC0000201, 0xC6336402
+    private = (src, dst, 443, 45000)
+    public = (0xCB007163, dst, 443, 56789) if encap == 3 else (src, 0xCB007163, 56789, 45000)
+    if direction:
+        private, public = [(b, a, sp, dp) for a, b, dp, sp in (public, private)]
+    assert struct.unpack_from("<IIHH", row, 4) == private
+    assert struct.unpack_from("<IIHH", row, 20) == public
+
+
+def wan_rules(guest, radio):
+    """Route from an encapsulated wired input to a native MLO destination.
+
+    Linux sees the ingress tuple after the route lookup. The PPE UNBIND
+    hit is a fixture and cannot demonstrate hardware VLAN or SID matching.
+    """
+    totals = Counter()
+    # Match WAN_VLAN and WAN_PPPOE in flowtable.c. Each tested radio
+    # pair gets queue pressure on its preferred leg after registration.
+    vlan, pppoe = 1 << 3, 1 << 4
+    for layout, flags in (("vlan", vlan), ("pppoe", pppoe), ("pppoe_vlan", vlan | pppoe)):
+        for primary, secondary in ((0, 1), (1, 2), (2, 0)):
+            for direction in (0, 1):
+                for protocol in (6, 17):
+                    # A WAN download is an original DNAT or a reply to SNAT.
+                    nat = 3 if direction else 4
+                    for ipv6, dscp, up, edit in (
+                        (0, 0, 0, 0),
+                        (0, 46, 6, nat),
+                        (1, 34, 4, 0),
+                        (1, 8, 1, 0),
+                    ):
+                        d = guest(mode=2)
+                        radio.setup_mld(primary, secondary)
+                        idx = d.register(ipv6, 0, direction, dscp, 0, protocol, flags | edit)
+                        assert radio.hints == [(0, up + 1)]
+                        preferred, alt = (secondary, primary) if up & 1 else (primary, secondary)
+                        pending = [0, 0, 0]
+                        pending[preferred] = 120
+                        radio.queues(pending)
+                        band = d.admit(idx, 531, False, 5 if ipv6 else 0)
+                        assert band == (alt if MASK & (1 << up) else preferred)
+                        assert radio.hints == [(0, up + 1), (1, up + 1)]
+                        row = d.entry(531)
+                        # No VLAN layer or PPPoE push in the published FOE row.
+                        assert not row[2] & 0x4F
+                        if edit:
+                            check_nat(row, edit, direction)
+                        length = 1492 if flags & pppoe else 1500
+                        d.send(531, band, length)
+                        assert d.sample(531)[2:4] == (1, length)
+                        assert d.tc(idx) == (1, length)
+                        d.remove((531, idx, 0))
+                        assert not d.info("active")
+                        totals[layout] += 1
+                        totals[f"band_{band}"] += 1
+                        totals["ipv6" if ipv6 else "ipv4"] += 1
+                        totals["ipv4_nat"] += int(bool(edit))
+                        totals["tcp" if protocol == 6 else "udp"] += 1
+                        totals["reply" if direction else "original"] += 1
+    return dict(totals)
+
+
 def rules(guest, radio):
     """Real netfilter match, actions and TC registration for direct routes."""
     result = Counter()
@@ -243,19 +306,7 @@ def rules(guest, radio):
                         if encap == 1:
                             assert struct.unpack_from("<H", row, 48 if ipv6 else 44)[0] == 24
                         if encap in (3, 4):
-                            src, dst = 0xC0000201, 0xC6336402
-                            private = (src, dst, 443, 45000)
-                            public = (
-                                (0xCB007163, dst, 443, 56789)
-                                if encap == 3
-                                else (src, 0xCB007163, 56789, 45000)
-                            )
-                            if direction:
-                                private, public = [
-                                    (b, a, sp, dp) for a, b, dp, sp in (public, private)
-                                ]
-                            assert struct.unpack_from("<IIHH", row, 4) == private
-                            assert struct.unpack_from("<IIHH", row, 20) == public
+                            check_nat(row, encap, direction)
                         assert band == (3 - preferred if MASK & (1 << up) else preferred)
                         assert radio.hints[-1] == (1, up + 1)
                         d.send(531, band, 128)
@@ -347,7 +398,10 @@ def interactive_binds(guest, radio):
                     # template, surveys and subsequent CDM4 handoffs are
                     # outside this interval. Keep both linked guests in scope.
                     counts = Counter()
-                    with air_kernel.meter(d.u, counts, "ethernet", g.TEXT), radio.meter_radio(counts):
+                    with (
+                        air_kernel.meter(d.u, counts, "ethernet", g.TEXT),
+                        radio.meter_radio(counts),
+                    ):
                         band = d.admit(idx, h, wifi, kind)
                     assert counts["ethernet"] > 0 and counts["radio"] > 0
                     costs[name] = dict(counts, total=sum(counts.values()))
@@ -685,6 +739,7 @@ def build_rules(root, kernel):
 def scenarios(guest, radio):
     report = test(guest, radio)
     report["netfilter_tc"] = rules(guest, radio)
+    report["wan_tc"] = wan_rules(guest, radio)
     report["interactive_binds"] = interactive_binds(guest, radio)
     report["active_dump"] = active_dump(guest, radio)
     return report
