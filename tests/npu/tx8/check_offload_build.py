@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 
 import verify_port
@@ -248,8 +249,13 @@ def match_network_files(packages, installed, spec, modules):
     return verified
 
 
-def check_fit(fit, kernel, packages, spec, modules):
-    """Bind the APK comparison to the default configuration of a local sysupgrade image."""
+@contextmanager
+def network_rootfs(fit, kernel, spec, names):
+    """Extract only the requested paths from the FIT's selected filesystem."""
+    names = sorted(set(names))
+    for name in names:
+        if not name or name.startswith(("/", "-")) or ".." in Path(name).parts:
+            raise ValueError("Expected a relative network payload path")
     start = verify_port.digest(fit)
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
@@ -274,20 +280,31 @@ def check_fit(fit, kernel, packages, spec, modules):
                 installed,
                 parts["rootfs"],
                 "etc/openwrt_version",
-                *fit_files(spec["kernel"], modules),
+                *names,
             ]
         )
-        files = match_network_files(packages, installed, spec, modules)
+        if regular(installed, "etc/openwrt_version").read_text().strip() != spec["version"]:
+            raise ValueError("FIT revision differs from the selected build")
+        yield (
+            installed,
+            {
+                "sha256": start,
+                "configuration": selected,
+                "model": model,
+                "kernel_image_sha256": built,
+                "scope": "Network payload equivalence only. No signature trust, boot or device checks.",
+            },
+        )
     if verify_port.digest(fit) != start:
         raise ValueError("FIT changed during network comparison")
-    return {
-        "sha256": start,
-        "configuration": selected,
-        "model": model,
-        "kernel_image_sha256": built,
-        "matched_files": files,
-        "scope": "Network payload equivalence only. No signature trust, boot or device checks.",
-    }
+
+
+def check_fit(fit, kernel, packages, spec, modules):
+    """Bind the APK comparison to the default configuration of a local sysupgrade image."""
+    names = fit_files(spec["kernel"], modules)
+    with network_rootfs(fit, kernel, spec, names) as (installed, info):
+        info["matched_files"] = match_network_files(packages, installed, spec, modules)
+    return info
 
 
 def verify(kernel, mt76, wireless, objects=False, openwrt=None, fit=None):

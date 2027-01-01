@@ -253,8 +253,8 @@ def check_forwarding(result, *, wan_vlan=False, wan_pppoe=False):
     return result
 
 
-def verify(openwrt, qemu, ucode, ram_dir, wan_vlan=False, wan_pppoe=False):
-    target = virt_guest.Target(openwrt)
+def verify(openwrt, qemu, ucode, ram_dir, wan_vlan=False, wan_pppoe=False, fit=None):
+    target = virt_guest.Target(openwrt, fit)
     commands = transactions(
         target.firewall,
         ucode or target.staging / "hostpkg/bin/ucode",
@@ -284,6 +284,11 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--openwrt", type=Path, required=True)
     cli.add_argument("--qemu", default="qemu-system-aarch64")
+    cli.add_argument(
+        "--fit",
+        type=Path,
+        help="Compare kernel and APK inputs with a trusted local FIT before boot",
+    )
     cli.add_argument("--ucode", help="Host ucode executable, defaults to the staged version")
     cli.add_argument("--ram-dir", type=Path, help="Private temporary guest RAM, needs 256 MiB")
     cli.add_argument(

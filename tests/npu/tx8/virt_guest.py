@@ -16,7 +16,7 @@ MARKER = b"W1700K-VIRT-CHECK\n"
 class Target:
     """Use a trusted local OpenWrt build with its original kernel and cross tools."""
 
-    def __init__(self, openwrt):
+    def __init__(self, openwrt, fit=None):
         build = openwrt.resolve(strict=True)
         spec = checks.tx8_candidate.read_spec(checks.ROOT, "r6")
         version = spec["kernel"]
@@ -31,6 +31,8 @@ class Target:
         (wireless,) = (platform / "mac80211-regular").glob("backports-*")
         (firewall,) = target.glob("firewall4-20*")
         checked = checks.verify(kernel, mt76, wireless, openwrt=build)
+        self.spec = spec
+        self.fit = fit
         self.build = build
         self.kernel = kernel
         self.image = image
@@ -83,6 +85,44 @@ def peer_probe(target, work):
     return module / "virt_peer.ko"
 
 
+def check_guest_files(target, packages, names):
+    """Compare the APK inputs to the FIT, excluding the guest-only fixtures.
+
+    gen_init_cpio follows local APK links, e.g. both daemons point to wpad.
+    Compare each real source file once. The guest has its own init and DTB.
+    """
+    inputs, sources = {}, {}
+    for name in names:
+        path = (packages / name).resolve(strict=True)
+        key = path.relative_to(packages.resolve()).as_posix()
+        sources[name] = (key, path.stat().st_mode & 0o111)
+        if key not in inputs:
+            inputs[key] = digest(path)
+    if not inputs:
+        raise ValueError("No packaged guest inputs")
+    if "fit" in target.header:
+        if (
+            sources != target.guest_sources
+            or inputs != target.header["fit"]["matched_files"]
+            or digest(target.fit) != target.header["fit"]["sha256"]
+            or digest(target.image) != target.header["image_sha256"]
+        ):
+            raise ValueError("Guest or FIT input changed between boots")
+        return
+    with checks.network_rootfs(target.fit, target.kernel, target.spec, inputs) as (root, info):
+        if info["kernel_image_sha256"] != target.header["image_sha256"]:
+            raise ValueError("Guest kernel changed before comparison")
+        for name, expected in inputs.items():
+            installed = checks.regular(root, name)
+            if (
+                digest(installed) != expected
+                or (installed.stat().st_mode ^ (packages / name).stat().st_mode) & 0o111
+            ):
+                raise ValueError(f"FIT and guest APK differ: {name}")
+    target.guest_sources = sources
+    target.header["fit"] = info | {"matched_files": inputs, "booted_fit": False}
+
+
 def ramdisk(target, work, source, paths, files, extra, *, runtime_dirs=()):
     root = work / "packages"
     (work / "modules").write_text("".join("/" + name + "\n" for name in paths))
@@ -120,6 +160,8 @@ def ramdisk(target, work, source, paths, files, extra, *, runtime_dirs=()):
     ]
     if "wan-pppoe" in extra:
         entries.append("nod /dev/ppp 0600 0 0 c 108 0")
+    if target.fit is not None:
+        check_guest_files(target, root, [*paths, *files])
     directories = {Path(name) for name in runtime_dirs}
     for name in runtime_dirs:
         entries.append(f"dir /{name} 0755 0 0")

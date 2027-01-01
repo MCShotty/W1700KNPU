@@ -8,10 +8,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "npu/tx8"))
 import check_offload_build as checks
+import virt_guest
 
 TOOLS = ("dtc", "mkimage", "dumpimage", "fdtget", "mksquashfs", "unsquashfs")
 
@@ -74,6 +76,20 @@ class NetworkPayload(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "revision"):
             self.compare()
 
+    def test_guest_inputs_stay_within_the_unpacked_packages(self):
+        for name in ("/etc/openwrt_version", "../other", "-extract", ""):
+            with (
+                self.subTest(name=name),
+                self.assertRaisesRegex(ValueError, "relative"),
+                checks.network_rootfs(None, None, self.spec, [name]),
+            ):
+                self.fail("unexpected extraction")
+        (self.apk / "escape").symlink_to(self.root / self.rpc)
+        with self.assertRaises(ValueError):
+            virt_guest.check_guest_files(None, self.apk, ["escape"])
+        with self.assertRaisesRegex(ValueError, "No packaged"):
+            virt_guest.check_guest_files(None, self.apk, [])
+
     def test_objects_or_image_alone_are_insufficient(self):
         for kwargs in ({}, {"openwrt": self.work, "objects": True}):
             with self.assertRaisesRegex(ValueError, "--openwrt"):
@@ -123,6 +139,34 @@ class NetworkPayload(unittest.TestCase):
             wiring.assert_called_once()
             self.assertEqual(result["configuration"]["rootfs"], "system")
             self.assertEqual(result["matched_files"], self.compare())
+            target = SimpleNamespace(
+                image=raw,
+                kernel=kernel,
+                spec=self.spec,
+                fit=fit,
+                header={"image_sha256": checks.verify_port.digest(raw)},
+            )
+            alias = self.apk / "usr/sbin/hostapd"
+            alias.symlink_to("wpad")
+            names = ["usr/sbin/hostapd", "usr/sbin/wpad", self.rpc]
+            virt_guest.check_guest_files(target, self.apk, names)
+            verified = target.header["fit"]
+            self.assertFalse(verified["booted_fit"])
+            self.assertEqual(verified["sha256"], result["sha256"])
+            self.assertEqual(set(verified["matched_files"]), {"usr/sbin/wpad", self.rpc})
+            virt_guest.check_guest_files(target, self.apk, names)
+            (self.apk / self.rpc).chmod(0o644)
+            with self.assertRaisesRegex(ValueError, "between boots"):
+                virt_guest.check_guest_files(target, self.apk, names)
+            (self.apk / self.rpc).chmod(0o755)
+            with self.assertRaisesRegex(ValueError, "between boots"):
+                virt_guest.check_guest_files(target, self.apk, names[1:])
+            (self.apk / self.rpc).write_text("replaced file")
+            with self.assertRaisesRegex(ValueError, "between boots"):
+                virt_guest.check_guest_files(target, self.apk, names)
+            target.header.pop("fit")
+            with self.assertRaisesRegex(ValueError, "guest APK differ"):
+                virt_guest.check_guest_files(target, self.apk, names)
             raw.write_bytes(b"unrelated kernel")
             with self.assertRaisesRegex(ValueError, "kernel differs"):
                 checks.check_fit(fit, kernel, self.apk, self.spec, self.modules)
