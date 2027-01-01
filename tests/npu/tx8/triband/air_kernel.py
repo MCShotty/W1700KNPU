@@ -318,12 +318,12 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
     completed = set()
     unmapped = set()
     token_tree = M + o("mt76_dev", "token")
-    tokens = 0
+    token_ids = []
     deny_pid = False
     calls = Counter()
 
     def service(cpu, pc, size, data):
-        nonlocal tokens, tlv_len
+        nonlocal tlv_len
         a, b, c, d = [u.reg_read(x) for x in X[:4]]
         name = svc[pc]
         calls[name] += 1
@@ -448,8 +448,13 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
             completed.add(skb)
         elif name == "idr_alloc" and a == token_tree:
             assert lock_held("token_lock") and (c, d) == (8192, 24576)
-            tokens += 1
-            ret = 8192 + tokens
+            # This is the paired handoff test, not an allocator model.
+            # Alternate both ends of the legal range so even the first
+            # two TXPs check the full token width through TXFREE.
+            n = len(token_ids)
+            ret = d - 1 - n // 2 if n % 2 else c + n // 2
+            assert c <= ret < d and (a, ret) not in idr
+            token_ids.append(ret)
             idr[a, ret] = b
         elif name == "idr_alloc":
             assert lock_held("status_lock")
@@ -1340,7 +1345,7 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
         d1, d5 = struct.unpack_from("<I", tx, 4)[0], struct.unpack_from("<I", tx, 20)[0]
         flags, token, bss, idx = struct.unpack_from("<HHBH", tx, 32)
         assert (idx, bss, status[-1]) == (100 + anchor, 12 + anchor, wcid[anchor])
-        assert token == 8192 + len(status)
+        assert len(token_ids) == len(status) and token == token_ids[-1]
         assert idr[token_tree, token] == cache
         assert get(cache + o("mt76_txwi_cache", "skb")) == skb
         frees[token] = idx, skb
@@ -1349,7 +1354,8 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
         if tracked:
             assert idr[wcid[anchor] + o("mt76_wcid", "pktid"), d5 & 255] == skb
             assert d5 & (1 << 10)
-            reports[token] = (tid, radio, idx, d5 & 255)
+            # Keep completion order independent of the numeric ID.
+            reports[token] = (tid, radio, idx, d5 & 255, bool(len(status) % 2))
         else:
             assert not d5 & (1 << 10) and not request
         if fixed or request:
@@ -1439,7 +1445,7 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
         for token in list(frees):
             if token not in reports:
                 txfree(token)
-        for token, (tid, radio, idx, pktid) in list(reports.items()):
+        for token, (tid, radio, idx, pktid, early) in list(reports.items()):
             if fault == "timeout":
                 before = get(gate, 4)
                 assert before & (1 << 9)
@@ -1453,7 +1459,6 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
                 assert get(gate, 4) == before
                 del reports[token]
                 continue
-            early = bool(token % 2)
             order["txfree_first" if early else "txs_first"] += 1
             if early:
                 txfree(token)
@@ -1667,6 +1672,7 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
             drain()
             moved[tid] += 1
     assert len(rv.completed) == 254 and rv.copies == 508
+    assert rv.completed == set(token_ids) and {8192, 24575} <= rv.completed
     assert not any(dma_lengths) and not dequeued
     assert not lock_held("token_lock") and not lock_held("status_lock")
     if "preempt" in timer:
