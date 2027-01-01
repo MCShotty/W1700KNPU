@@ -1,10 +1,10 @@
 {
   "parent": "fcc181b2e143dc356b20aa516f3241e7c1846b90bb40655e498711649dd4d105",
-  "snapshot": "main-20270101-28faa293-checked-npu-tx8-r6",
-  "build_directory": ".build/openwrt-main-20270101-28faa293-tx8-r6",
-  "version": "r39976-merged-28faa2935c-tx8-r6",
+  "snapshot": "main-20270101-9b32d370-checked-npu-tx8-r6",
+  "build_directory": ".build/openwrt-main-20270101-9b32d370-tx8-r6",
+  "version": "r39977-merged-9b32d37015-tx8-r6",
   "recipe_sha256": "a4d399dec3bbed2b4c5454485174207d78d748c54c9b33b24050aae60ba8e93f",
-  "config_sha256": "e4c9df6a7ac47aee00e51d0f3efabf412d18b49cf9c18d2f03f34dd1fc516298",
+  "config_sha256": "c57ff7262f1dc90bfea5fb912c660cc7a5440ffd7216fbee660dd193914ead4d",
   "checked_npu_pair": {
     "code": "bd72e29a3d33d8486093a40ef2257f5a3dad89cb6390a4b35b8b519bbb121adf",
     "data": "833d83cf325833d77a8ed2708c282b1fcef7a396d47b978d8ac5f8e4c72a326f"
@@ -57,9 +57,9 @@
     "package/kernel/mac80211/Makefile": "4333fc14c6172c9db68f4c8b5d82a33b3ccf4210a01898a87e8182e44b2180e7",
     "package/network/config/firewall4/Makefile": "f5536409d23fc2dd3463c0f30a9d5382d05703afb7044b25f2cca3297962068e",
     "package/network/services/hostapd/Makefile": "95090253e25a0654c93c11c774b986f118df3d34211fc0761f2ca88a1495163d",
-    "package/utils/ucode/Makefile": "08ee3d366bd63e44a37689ea2e338b345977a270c57ad6e64359f74ef6aa6bce"
+    "package/utils/ucode/Makefile": "db2a586f7e814e83f9f26ba92ccaeee036cc797d467d6fc71bc105dc02e7e26e"
   },
-  "recipe_patch_sha256": "ee77ee9cc78a12c5b5ced4849b63bd584bcf2cc774da4e7635ba3e0fce804066",
+  "recipe_patch_sha256": "49af7aa9a5687c49ef885b006efc3d2d6ac02106cd420b4600bd37573a58214b",
   "lifetime_patch_sha256": "293a3b8d4df889df55eaec95155a618fe53fa59fcc110056b046a5afc68eb5ca",
   "air_patch_sha256": "a5dbec6c646430fa124027b0c72f689168671be48699b2e30ab4a8c30be61bd3",
   "cdm4_patch_sha256": "79fb61722a6650691123226c6f28bf6cfa37dda6708236263a02e3bbcd0e399a",
@@ -83,10 +83,10 @@
   "ppe_bind_patch_sha256": "c260df304aeafcb1221f671129c1af585e517aa2ace43be4ed782778db21bb7a",
   "bridge_patch_sha256": "c8289788af83534a09adc90bcce24cad6431ff0b753675a0a060940ab964704b",
   "decoder_patch_sha256": "c8c8688b3c2d43696d54b477e820505aa565b90f26ff385846674203670ca668",
-  "mainline_sha256": "c5773ec9ca1497e22ce9a64c7d6012708fa211fbb6104ec26bb87aed2539db37",
-  "mainline_patch_sha256": "2e0e44e2e5de604a224c510c377416d408b381aae23adf6b341a3173fdccafb4",
+  "mainline_sha256": "d5c4ad0bba2739383d640634e3e07066ea5c207570b4aae746c6ba7cfd91c8ab",
+  "mainline_patch_sha256": "95d3e09757cbf1d0ce93aae709cc34b3832a0f61db63d2dc1128f57aa1a7542d",
   "luci_patch_sha256": "806ceeaf408f7446bf2328294682439240d08770bc0f27e9a6e051ac66597434",
-  "config_patch_sha256": "2acd122b387d12451c84232203503351853554c44eb8630426139c444129ea78",
+  "config_patch_sha256": "dca6525b0c89bb05d1611717ac65c9ecfeded15e8919367b96e58edb5d15b131",
   "network_files": {
     "drivers/net/dsa/mt7530-mmio.c": "875d3ec081398012649ce97898acc1475ecc56af69db9c158d249a32eace0570",
     "drivers/net/dsa/mt7530.c": "3054ebffdaf67caa3b69780bd38c52f07376a6a40d8288b6c68c7dbd26933090",

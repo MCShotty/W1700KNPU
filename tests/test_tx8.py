@@ -74,6 +74,8 @@ class CandidateTests(unittest.TestCase):
         patch = (root / 'firmware/patches/openwrt.patch').read_text()
         self.assertIn('$(PKG_RELEASE)-r6', patch)
         self.assertIn('+PKG_RELEASE:=17\n', patch)
+        self.assertIn(' PKG_NAME:=ucode\n-PKG_RELEASE:=2\n+PKG_RELEASE:=3\n', patch)
+        self.assertIn('# CONFIG_PACKAGE_udbg is not set\n', (root / 'firmware/build.config').read_text())
         self.assertEqual(lock['upstream_branch'], 'main')
         self.assertEqual((lock['kernel'], lock['mt76']), (r6['kernel'], r6['mt76']))
         self.assertEqual(lock['openwrt']['base'], lock['official_openwrt_integrated'])
@@ -166,7 +168,7 @@ class CandidateTests(unittest.TestCase):
             ('network/config/wifi-scripts', 15, 'PKG_VERSION:=1.0\n', '1.0', ('wifi-scripts',)),
             ('network/config/firewall4', 3, git, git_pkg, ('firewall4',)),
             ('network/services/hostapd', 8, git, git_pkg, ('wpad-openssl', 'hostapd-common')),
-            ('utils/ucode', 2, git, git_pkg, ('ucode', 'ucode-mod-nl80211')),
+            ('utils/ucode', 3, git, git_pkg, ('ucode', 'ucode-mod-nl80211')),
             ('luci-app-airoha-flowsense', 8, 'PKG_VERSION:=1.1.9\n', '1.1.9',
              ('luci-app-airoha-flowsense',)),
         ):

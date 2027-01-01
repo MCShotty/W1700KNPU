@@ -1,4 +1,4 @@
-Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto 28faa2935cceac26a74835d579a14244a0fcee1b
+Subject: [PATCH] OpenWrt: port checked W1700K board and wireless integration onto 9b32d37015cb128db99eeb25725536bc907f7d56
 
 --- a/package/firmware/linux-firmware/Makefile
 +++ b/package/firmware/linux-firmware/Makefile
