@@ -85,6 +85,9 @@ class VirtualGuests(unittest.TestCase):
                 "packets": 960,
                 "station_replies": 480,
                 "radio_peer_remaining": 0,
+                "rejoin_packets": 64,
+                "rejoin_bridged": 0,
+                "rejoin_routed": 1,
                 "retry_bridged": 0,
                 "retry_routed": 1,
                 "sae_ext_key": 0,
@@ -103,6 +106,8 @@ class VirtualGuests(unittest.TestCase):
                     result[f"{role}_link{i}_bytes"] = 24240
                     result[f"forward_{role}_link{i}_packets"] = 480 // links
                     result[f"forward_{role}_link{i}_bytes"] = 88020
+                    result[f"rejoin_{role}_link{i}_packets"] = (32 + i) // links
+                    result[f"rejoin_{role}_link{i}_bytes"] = 7500
             virt_wifi.check_links(result, links)
             virt_wifi.check_links(result | {"sae_ext_key": 1}, links, sae=True)
             with self.assertRaises(AssertionError):

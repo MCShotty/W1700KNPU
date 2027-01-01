@@ -87,32 +87,38 @@ static void sae_config(void)
 	}
 }
 
-/* Confirm the negotiated AKM through the guest's own supplicant.
- * Return only the pass/fail result, never a status dump. */
-static void verify_security(int sae)
+/* Talk only to the guest supplicant. Keep the control response out
+ * of the report, which contains numeric checks and counters only. */
+static void control(const char *cmd, char *reply, size_t size)
 {
 	struct sockaddr_un local = { .sun_family = AF_UNIX,
 				     .sun_path = "/run/test-status" };
 	struct sockaddr_un server = { .sun_family = AF_UNIX,
 				      .sun_path = "/run/wpa/wlan1" };
-	char reply[4096];
 	int fd = socket(AF_UNIX, SOCK_DGRAM | SOCK_CLOEXEC, 0);
 	struct pollfd event = { .fd = fd, .events = POLLIN };
 	ssize_t count;
 
 	CHECK(fd >= 0 && !bind(fd, (struct sockaddr *)&local, sizeof(local)));
 	CHECK(!connect(fd, (struct sockaddr *)&server, sizeof(server)));
-	CHECK(send(fd, "STATUS", 6, 0) == 6);
+	CHECK(send(fd, cmd, strlen(cmd), 0) == (ssize_t)strlen(cmd));
 	CHECK(poll(&event, 1, 2500) == 1);
-	count = recv(fd, reply, sizeof(reply) - 1, 0);
+	count = recv(fd, reply, size - 1, 0);
 	CHECK(count > 0);
 	reply[count] = 0;
+	close(fd);
+	CHECK(!unlink(local.sun_path));
+}
+
+static void verify_security(int sae)
+{
+	char reply[4096];
+
+	control("STATUS", reply, sizeof(reply));
 	CHECK(strstr(reply, "\nwpa_state=COMPLETED\n"));
 	CHECK(strstr(reply,
 		     sae ? "\nkey_mgmt=SAE-EXT-KEY\n" : "\nkey_mgmt=OWE\n"));
 	CHECK(strstr(reply, "\npairwise_cipher=CCMP\n"));
-	close(fd);
-	CHECK(!unlink(local.sun_path));
 }
 
 static void associate(int links)
@@ -166,6 +172,42 @@ static unsigned mask(const char *name)
 	CHECK(f && fscanf(f, "%x", &value) == 1);
 	fclose(f);
 	return value;
+}
+
+/* One ordinary, locally requested client reconnect. Only the two
+ * simulated radios live in this VM. Wait for both ends to settle. */
+static void rejoin(int links, int sae)
+{
+	unsigned expected = (1U << links) - 1;
+	char reply[64];
+	int i;
+
+	CHECK(!events("/client", "CTRL-EVENT-DISCONNECTED"));
+	CHECK(mask("valid_links") == expected &&
+	      mask("active_links") == expected);
+	verify_security(sae);
+	control("DISCONNECT", reply, sizeof(reply));
+	CHECK(!strcmp(reply, "OK\n"));
+	for (i = 0; i < 200; i++) {
+		if (events("/client", "CTRL-EVENT-DISCONNECTED") == 1 &&
+		    events("/ap", "AP-STA-DISCONNECTED") >= links)
+			break;
+		poll(NULL, 0, 50);
+	}
+	CHECK(i < 200);
+
+	control("RECONNECT", reply, sizeof(reply));
+	CHECK(!strcmp(reply, "OK\n"));
+	for (i = 0; i < 400; i++) {
+		if (events("/client", "CTRL-EVENT-CONNECTED") == 2 &&
+		    events("/ap", "AP-STA-CONNECTED") >= 2 * links)
+			break;
+		poll(NULL, 0, 50);
+	}
+	CHECK(i < 400);
+	verify_security(sae);
+	CHECK(mask("valid_links") == expected &&
+	      mask("active_links") == expected);
 }
 
 static void endpoint(struct endpoint *ep)
@@ -327,7 +369,8 @@ static void check_deltas(struct endpoint *ep, const char *role, int links,
  * A bound packet socket receives the replies without creating another
  * local IP address that would bypass the forwarding path.
  */
-static void forward_wifi(struct endpoint *ap, struct endpoint *sta, int links)
+static void forward_wifi(struct endpoint *ap, struct endpoint *sta, int links,
+			 int sae)
 {
 	int wired, wan, one = 1;
 	struct sockaddr_ll addr = sta->ll;
@@ -364,6 +407,20 @@ static void forward_wifi(struct endpoint *ap, struct endpoint *sta, int links)
 	record("packets=%u\n", packet_count);
 	check_deltas(ap, "forward_ap", links, packet_count / 2);
 	check_deltas(sta, "forward_client", links, packet_count / 2);
+
+	/* New samples and new tuples. Never subtract counters across a
+	 * disconnect or assume the first association remained cached. */
+	rejoin(links, sae);
+	sample(ap, links, ap->before);
+	sample(sta, links, sta->before);
+	exchange(fd, wired, (struct flow){ .port = 9800 }, 0, 32);
+	exchange(fd, wan, (struct flow){ .routed = 1, .nat = 1, .port = 9900 }, 0, 32);
+	observe("rejoin_bridged", 9800, 0, 0);
+	observe("rejoin_routed", 9900, 1, 1);
+	CHECK(packet_counter("/station-counter.nft") == received + 32);
+	check_deltas(ap, "rejoin_ap", links, 32);
+	check_deltas(sta, "rejoin_client", links, 32);
+	record("rejoin_packets=%u\n", packet_count - 2 * received);
 	close(fd);
 }
 
@@ -406,10 +463,10 @@ static void network(void)
 	record("batch_each_way=%u\n", BATCH);
 	check_deltas(&ap, "ap", links, FRAMES);
 	check_deltas(&sta, "client", links, FRAMES);
-	forward_wifi(&ap, &sta, links);
+	forward_wifi(&ap, &sta, links, sae);
 	verify_security(sae);
 	CHECK(mask("valid_links") == expected &&
 	      mask("active_links") == expected);
-	CHECK(!events("/client", "CTRL-EVENT-DISCONNECTED"));
+	CHECK(events("/client", "CTRL-EVENT-DISCONNECTED") == 1);
 	record("active_mask=%u\nframes_each_way=%d\n", expected, FRAMES);
 }

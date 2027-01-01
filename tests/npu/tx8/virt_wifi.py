@@ -154,8 +154,13 @@ def check_links(result, links, *, sae=False):
     assert result["packets"] == 960 and result["station_replies"] == 480
     assert result["retry_bridged"] == 0 and result["retry_routed"] == 1
     assert result["radio_peer_remaining"] == 0
+    assert result["rejoin_packets"] == 64
+    assert result["rejoin_bridged"] == 0 and result["rejoin_routed"] == 1
     expected = {
         "radio_peer_remaining",
+        "rejoin_packets",
+        "rejoin_bridged",
+        "rejoin_routed",
         "modules",
         "active_mask",
         "ap_enabled",
@@ -179,7 +184,11 @@ def check_links(result, links, *, sae=False):
     # Background traffic such as IPv6 neighbor discovery shares these
     # counters. Even if every extra frame used one link, each active link
     # must account for actual data in each direction and each phase.
-    for stage, frames in (("", result["frames_each_way"]), ("forward_", result["packets"] // 2)):
+    for stage, frames in (
+        ("", result["frames_each_way"]),
+        ("forward_", result["packets"] // 2),
+        ("rejoin_", result["rejoin_packets"] // 2),
+    ):
         for role in ("ap", "client"):
             prefix = [f"{stage}{role}_link{i}" for i in range(links)]
             assert all(result[n + "_bytes"] > 0 for n in prefix)
