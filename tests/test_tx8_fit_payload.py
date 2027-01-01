@@ -43,6 +43,59 @@ class NetworkPayload(unittest.TestCase):
     def compare(self):
         return checks.match_network_files(self.apk, self.root, self.spec, self.modules)
 
+    def test_kbuild_bytes_remain_authoritative_during_world_install(self):
+        linked = self.work / "mt76.ko"
+        staged = self.work / "staging.ko"
+        apk = self.work / "packed.ko"
+        scratch = self.work / "expected.ko"
+        linked.write_bytes(b"linked-debug")
+        apk.write_bytes(b"linked")
+        expected = checks.verify_port.digest(linked)
+
+        def strip(cmd, *, check):
+            self.assertTrue(check)
+            self.assertEqual(cmd, ["objcopy", *checks.image.KMOD_OBJCOPY_ARGS, linked, scratch])
+            scratch.write_bytes(linked.read_bytes().removesuffix(b"-debug"))
+
+        def check():
+            return checks.module_payload("objcopy", linked, staged, apk, scratch, expected)
+
+        with patch.object(checks.subprocess, "run", side_effect=strip):
+            # No transient copy and a matching copy are both valid.
+            self.assertEqual(check(), checks.verify_port.digest(apk))
+            staged.write_bytes(linked.read_bytes())
+            self.assertEqual(check(), checks.verify_port.digest(apk))
+            staged.write_bytes(b"stale")
+            with self.assertRaisesRegex(ValueError, "staged Kbuild"):
+                check()
+            staged.unlink()
+            staged.symlink_to(linked)
+            with self.assertRaisesRegex(ValueError, "staged Kbuild"):
+                check()
+            staged.unlink()
+            apk.write_bytes(b"stale")
+            with self.assertRaisesRegex(ValueError, "stripped module"):
+                check()
+            apk.write_bytes(b"linked")
+            staged.write_bytes(linked.read_bytes())
+            linked.unlink()
+            with self.assertRaisesRegex(ValueError, "Missing or changed"):
+                check()
+            linked.write_bytes(b"other")
+            with self.assertRaisesRegex(ValueError, "Missing or changed"):
+                check()
+        linked.write_bytes(staged.read_bytes())
+
+        def racing_strip(cmd, *, check):
+            strip(cmd, check=check)
+            linked.write_bytes(b"replaced")
+
+        with (
+            patch.object(checks.subprocess, "run", side_effect=racing_strip),
+            self.assertRaisesRegex(ValueError, "during stripping"),
+        ):
+            check()
+
     def test_stale_network_bytes_rejected_under_same_release(self):
         files = self.compare()
         self.assertEqual(len(files), len(checks.NETWORK_PAYLOAD) + len(self.modules))

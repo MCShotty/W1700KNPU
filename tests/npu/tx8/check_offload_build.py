@@ -156,7 +156,25 @@ def unpack(build, root, names):
     return versions
 
 
-def check_payload(build, root, mt76, spec, modules):
+def module_payload(objcopy, linked, staged, packaged, scratch, expected):
+    """Strip the inspected Kbuild file, even while OpenWrt rebuilds its staging tree."""
+    if linked.is_symlink() or not linked.is_file() or verify_port.digest(linked) != expected:
+        raise ValueError(f"Missing or changed Kbuild module for {linked.stem}")
+    # OpenWrt clears root-<target> before installing the full package set.
+    # Its intermediate copy is useful evidence when present, never the source
+    # of the reference bytes for this comparison.
+    if staged.is_symlink() or (staged.exists() and verify_port.digest(staged) != expected):
+        raise ValueError(f"Wrong staged Kbuild module for {linked.stem}")
+    subprocess.run([objcopy, *image.KMOD_OBJCOPY_ARGS, linked, scratch], check=True)
+    if verify_port.digest(linked) != expected:
+        raise ValueError(f"Kbuild module changed during stripping: {linked.stem}")
+    digest = verify_port.digest(scratch)
+    if packaged.is_symlink() or not packaged.is_file() or verify_port.digest(packaged) != digest:
+        raise ValueError(f"Wrong stripped module in package for {linked.stem}")
+    return digest
+
+
+def check_payload(build, root, mt76, spec, modules, kbuild):
     """Compare packaged code with Kbuild after OpenWrt's exact strip step."""
     staging = build / "staging_dir"
     config = (build / ".config").read_text()
@@ -169,14 +187,10 @@ def check_payload(build, root, mt76, spec, modules):
     built = staging / "target-aarch64_cortex-a53_musl/root-airoha" / folder
     scratch = root / "expected.ko"
     for name, row in modules.items():
-        path = built / (name + ".ko")
-        if verify_port.digest(path) != row["sha256"]:
-            raise ValueError(f"Wrong staged Kbuild module for {name}")
-        subprocess.run([objcopy, *image.KMOD_OBJCOPY_ARGS, path, scratch], check=True)
-        digest = verify_port.digest(root / folder / path.name)
-        if digest != verify_port.digest(scratch):
-            raise ValueError(f"Wrong stripped module in package for {name}")
-        row["apk_module_sha256"] = digest
+        path = kbuild[name]
+        row["apk_module_sha256"] = module_payload(
+            objcopy, path, built / path.name, root / folder / path.name, scratch, row["sha256"]
+        )
 
     fw = root / "lib/firmware/airoha"
     code = (fw / "en7581_MT7996_npu_rv32.bin").read_bytes()
@@ -339,9 +353,11 @@ def verify(kernel, mt76, wireless, objects=False, openwrt=None, fit=None):
     if not objects:
         files.append(kernel / "net/bridge/netfilter/nft_meta_bridge")
     modules = {}
+    kbuild = {}
     for base in files:
         path = base.with_suffix(".o" if objects else ".ko")
         modules[base.name] = inspect(path, spec["kernel"], spec["version"])
+        kbuild[base.name] = path
     edges = [
         ("mt7996e", "mt76", "mt76_npu_init"),
         ("mt76", "airoha_npu", "airoha_npu_wlan_alloc_queue_mem"),
@@ -384,7 +400,7 @@ def verify(kernel, mt76, wireless, objects=False, openwrt=None, fit=None):
             image.verify_r6_package_releases(openwrt, versions, spec["kernel"])
             image.verify_r6_defaults(root)
             image.verify_r6_wifi_scripts(root, openwrt)
-            check_payload(openwrt, root, mt76, spec, result["modules"])
+            check_payload(openwrt, root, mt76, spec, result["modules"], kbuild)
             result["package_versions"] = versions
             if fit is not None:
                 result["fit"] = check_fit(fit, kernel, root, spec, result["modules"])
