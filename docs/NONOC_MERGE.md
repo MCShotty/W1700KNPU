@@ -1,5 +1,11 @@
 # Unified Experimental Non-OC Merge
 
+## OpenWrt main r39987 · January 1, 2027
+
+The [r6 build](../research/checkpoints/2027-01-01-tx8-image/REPORT.md) pins [dc90bac4ce](https://github.com/openwrt/openwrt/commit/dc90bac4ce4525d56c87a16a49ea81c9a59a40aa) and keeps all five feed pins. Ten commits since r39977 added VSC73xx support and updated U-Boot tools and libunwind. The clean replay applied 858 Linux patches. Linux remains at 6.18.71, the normalized selection contains 218 package names and nine additional feature settings and the CPU clock table is unchanged.
+
+Use mt76 `8ff5a5a1` release 18 and require `w1700k_latency=v5` on both TXQ modules. The [image comparison](../research/checkpoints/2027-01-01-tx8-image/IMAGE.json) confirms the kernel, board selection, network payload, firmware and module ABI for a private development build. Shipping remains on TX7.
+
 ## OpenWrt main r39977 · January 1, 2027
 
 [OpenWrt 9b32d37015](https://github.com/openwrt/openwrt/commit/9b32d37015cb128db99eeb25725536bc907f7d56) splits `udbg` from ucode and assigns release 2 upstream. The local recipe now uses release 3 for the decoder change. The normalized configuration leaves the optional debugger unselected. All 227 previously selected packages remain selected. The [driver replay](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) predates this packaging-only change by one commit.

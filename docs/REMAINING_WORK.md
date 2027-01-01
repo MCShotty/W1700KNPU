@@ -1,10 +1,13 @@
 # Remaining W1700K Work
 
-## January 1, 2027 · Qualify the r39977 build on a W1700K
+## January 1, 2027 · Qualify r39987 on a W1700K
 
-Check the [r39977 package pins](../firmware/tx8-r6.json), [r6 driver report](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) and the [hardware sequence](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#board-checks). Use a new export, keep TX7 available and verify the exact FIT and rootfs before any separately authorized board work. In quiet intervals compare the radio choices with successful PPE commits, then validate the 512 leases with controlled packet and byte counts. Require actual ingress IRQs, device completion, reboot and recovery evidence. Keep TC credit, G2 qualification and third-radio trials separate. Validate 5 and 6 GHz concurrency with real clients and capture both directions. Do not infer RF delivery from a successful bind.
+Read the [current build and emulation report](../research/checkpoints/2027-01-01-tx8-image/REPORT.md) and [hardware procedure](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#board-checks). The private development FIT passed offline checks. Before separately authorized hardware work, qualify the intended image and recovery path, retain TX7 and verify the board identity and signing provenance.
 
-Record each actual interface’s permitted frequencies and station state. Respect `NO_IR` and the installation's regulatory limits. Compare [per-link station counters](../tools/tx8_mlo_stats.uc), PPE slots, client observations and RF captures over the same interval. A radio simulator can use more simultaneous link identities than the MT7996 firmware has acknowledged. Keep the older CDM4 checks below and use the January 1 package versions. Repeat the same traffic after a client reconnect. Verify that its old destinations retire while unrelated peers keep their hardware bindings. Use a fresh station sample for each association.
+- Time the 3,415-request mailbox sequence on the board, including command `cold-17-24`. A simulated final poll 100 µs beyond the nominal interval cannot bound device or scheduler latency. Require actual RX interrupts, descriptor and TXFREE retirement, warm recovery and a fresh boot.
+- Compare `tx8_latency_tids=0` with `0xf9` on the same clients. Test both cold admissions and established flows. Record receiver latency, jitter, goodput and CPU alongside per-radio counters and RF observations. Respect the installation's regulatory limits and `NO_IR`.
+- Repeat after a client reconnect and a link change. Require stale hardware destinations to retire and unrelated leases to advance. In separate trials validate 512 distinct egress leases, forwarding at 513, and VLAN, PPPoE and path MTU behavior against the actual WAN. The [guest regressions](../research/checkpoints/2027-01-01-tx8-image/GUESTS.json) only exercised Linux forwarding.
+- Keep TC credit, G2 qualification and third-WCID experiments separate. A three-link simulator does not establish three simultaneous RF transmit roles.
 
 ## December 29, 2026 · Compare v4 RX and MLO under load on the board
 

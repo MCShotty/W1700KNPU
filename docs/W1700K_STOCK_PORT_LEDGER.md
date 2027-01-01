@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2027-01-01 - r39987 private build, adaptive TXQ and forwarding
+
+- [Selected source](../firmware/tx8-r6.json) on OpenWrt main dc90bac4ce with Linux 6.18.71 and mt76 r18. The [private FIT](../research/checkpoints/2027-01-01-tx8-image/IMAGE.json) contains 218 installed packages. All 80 module ABI checks passed. The extra Kbuild and APK comparison matched 33 network files. No image or key material was published.
+- [ARM64 comparisons](../research/checkpoints/2027-01-01-tx8-image/PERFORMANCE.json) measured 57.99 extra instructions at the original 250 Hz Clang control and 82.98 at 100 Hz with OpenWrt GCC. All four hardware bind decisions together added 916 radio instructions on GCC. Replayed 672 eligible cases, 56 refusals and 256 rules through TC.
+- [Kernel guests](../research/checkpoints/2027-01-01-tx8-image/GUESTS.json) exercised four WAN layouts, software offload, 513 live UDP flows, per-peer cleanup, path MTU, OWE and WPA3 rejoin. The isolated allocator exercised 32,770 allocations and releases per wired boot. Synthetic radio and DMA inputs cannot establish physical performance.
+- [Validation](../research/checkpoints/2027-01-01-tx8-image/CHECKS.json) includes the current provider, RRO guard, Ghidra and virtual deadline tests. The repository suite passed 764 cases, with four historical fixture skips. Shipping TX7 and the r5 control remain unchanged.
+
 ## 2027-01-01 - Upstream ucode package split and FIT comparison
 
 - [r39977](../firmware/tx8/r6-mainline.json) keeps the same five feed pins. Applied the local nl80211 decoder patch as ucode r3 after upstream took r2. The fresh configuration adds one disabled entry, `udbg`.

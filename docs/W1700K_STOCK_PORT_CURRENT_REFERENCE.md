@@ -2,7 +2,7 @@
 
 ## 2027-01-01 - Mainline r6 selection
 
-Use [r39977-merged-9b32d37015-tx8-r6](../firmware/tx8-r6.json) with mt76 r17, mac80211 r27, hostapd r8, wifi-scripts r15, firewall4 r3, ucode r3 and FlowSense r8. The Ethernet tag is `w1700k_ppe=qdma-v10`. The radio stack uses `w1700k_mlo=v3`, the TXQ modules use `w1700k_latency=v4` and mt7996e retains `w1700k_roles=v2`. The CDM4 v4 pair stays on CODE `bd72e29a…` and DATA `833d83cf…`. Read the [matched pins](../firmware/tx8-r6.json) before comparing artifacts. TX7 still ships and r5 remains a control.
+Use [r39987-merged-dc90bac4ce-tx8-r6](../firmware/tx8-r6.json) with mt76 r18, mac80211 r27, hostapd r8, wifi-scripts r15, firewall4 r3, ucode r3 and FlowSense r8. The Ethernet tag is `w1700k_ppe=qdma-v10`. The radio stack uses `w1700k_mlo=v3`, the TXQ modules use `w1700k_latency=v5` and mt7996e retains `w1700k_roles=v2`. The CDM4 v4 pair stays on CODE `bd72e29a…` and DATA `833d83cf…`. Check the [matched artifact and board report](../research/checkpoints/2027-01-01-tx8-image/REPORT.md) before comparing builds. The local image used development signing material and has no physical acceptance. TX7 still ships and r5 remains a control.
 
 ## 2026-12-29 - Earlier r6 RX and MLO selection
 

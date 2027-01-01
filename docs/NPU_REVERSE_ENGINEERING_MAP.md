@@ -1,5 +1,7 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
+**TX8 r6 on r39987.** The [linked driver replay](../research/checkpoints/2027-01-01-tx8-image/REPORT.md) exercises the current provider, mailbox and reorder-start guard. Under both Clang and OpenWrt GCC the checked path made no generic RX queue callbacks across 128 state combinations. The two controls reached six and five callbacks. The ARM64 wait loops protected a pending transaction after timeout. The 500 ms device response margin, interrupt assertion and physical retirement remain open. The private image packages the same CDM4 v4 CODE/DATA pair. The separate 26-object RV32 archive is not bootable on its own.
+
 **r39977 verification.** The [network payload check](../tests/npu/tx8/check_offload_build.py) can follow the selected FIT through its actual kernel and stripped network modules, including the PPE and per-peer flowtable code. The ucode release change does not affect the checked RV32 workers or driver ABI.
 
 **TX8 r6 · January 1, 2027.** [The r39976 replay](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) checks the current host radio under RCU, then reuses that PHY for the queue check within one decision. A cached preference could not override any of 576 state changes. Ghidra verified the revised Clang image and all 18 direct calls across both drivers. The firmware pair, PPE admission policy, fixed bound destinations and third-WCID restriction are unchanged.
