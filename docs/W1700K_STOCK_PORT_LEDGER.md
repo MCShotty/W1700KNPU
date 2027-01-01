@@ -1,5 +1,11 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2027-01-01 - Upstream ucode package split and FIT comparison
+
+- [r39977](../firmware/tx8/r6-mainline.json) keeps the same five feed pins. Applied the local nl80211 decoder patch as ucode r3 after upstream took r2. The fresh configuration adds one disabled entry, `udbg`.
+- The clean archive and linked Clang checks match r39976 apart from the release string. Both firmware builds matched and the activation, traffic and tri-band results were identical. The repository suite passed 756 cases with four legacy fixture skips.
+- Added an optional FIT comparison with a synthetic multi-rootfs control. The checker rejects an incorrect kernel, stale same-version files, missing or aliased paths and execute-bit changes.
+
 ## 2027-01-01 - r39976 host selector and network tests
 
 - [Source and checks](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) cover the r6 export, 853 Linux and ten mt76 patches, a repeated checked pair, 6,326 modeled handoffs and 1,025 reset sessions.

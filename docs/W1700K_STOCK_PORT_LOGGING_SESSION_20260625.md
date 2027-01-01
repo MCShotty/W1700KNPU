@@ -1,8 +1,8 @@
 # W1700K Stock-Port Logging Session
 
-## 2027-01-01 - Resume from the r39976 export
+## 2027-01-01 - Resume from the r39977 export
 
-Start at the [mainline report](../research/checkpoints/2027-01-01-tx8-network/REPORT.md). Record the revision, regulatory flags, operating frequencies and module tags. For a stable one-second sample run `ucode tx8_mlo_stats.uc <interface> 1000`. Keep `elapsed_us` and retain unavailable values as unknown. Start a fresh interval after any reassociation. For a new-flow interval, keep `tx8_ppe_mlo`, `tx8_surveyN` and the PPE `mlo_binds` row together. Use `tx8_wifi_delta.py --mlo-binds` before a separate `--all-active 512` run. Record queue, survey and client data on the same timeline. FlowSense reports hardware destinations and observer counts. Verify actual radio usage with synchronized RF captures. Do not publish raw station identifiers, credentials or debugfs dumps.
+Check the [r39977 selection](../firmware/tx8-r6.json) and confirm ucode r3 before using the [driver report](../research/checkpoints/2027-01-01-tx8-network/REPORT.md). Record the revision, regulatory flags, operating frequencies and module tags. For a stable one-second sample run `ucode tx8_mlo_stats.uc <interface> 1000`. Keep `elapsed_us` and retain unavailable values as unknown. Start a fresh interval after any reassociation. For a new-flow interval, keep `tx8_ppe_mlo`, `tx8_surveyN` and the PPE `mlo_binds` row together. Use `tx8_wifi_delta.py --mlo-binds` before a separate `--all-active 512` run. Record queue, survey and client data on the same timeline. FlowSense reports hardware destinations and observer counts. Verify actual radio usage with synchronized RF captures. Do not publish raw station identifiers, credentials or debugfs dumps.
 
 ## 2026-12-29 - Earlier CDM4 v4 and interactive MLO session
 

@@ -1,5 +1,9 @@
 # Unified Experimental Non-OC Merge
 
+## OpenWrt main r39977 · January 1, 2027
+
+[OpenWrt 9b32d37015](https://github.com/openwrt/openwrt/commit/9b32d37015cb128db99eeb25725536bc907f7d56) splits `udbg` from ucode and assigns release 2 upstream. The local recipe now uses release 3 for the decoder change. The normalized configuration leaves the optional debugger unselected. All 227 previously selected packages remain selected. The [driver replay](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) predates this packaging-only change by one commit.
+
 ## Experimental mainline comparison · January 1, 2027
 
 The [r6 selection](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) follows OpenWrt main `28faa2935cceac26a74835d579a14244a0fcee1b` at r39976. The six commits after r39970 changed Microchip and Qualcomm targets and host Python checks. The fresh export retained all five feed pins, reproduced the package selection and checked 183 OpenWrt and six LuCI files. Local mt76 release 17 reuses the selected PHY during a host burst decision. The CPU table, memory reservations, shipping TX7 lock and r5 comparison remain unchanged.

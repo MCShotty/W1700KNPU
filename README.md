@@ -4,16 +4,18 @@ Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + 
 
 ## TX8 r6 on OpenWrt main · January 1, 2027
 
-[Mainline report and board checks](research/checkpoints/2027-01-01-tx8-network/REPORT.md) · [Validation](research/checkpoints/2027-01-01-tx8-network/CHECKS.json) · [Instruction counts](research/checkpoints/2027-01-01-tx8-network/PERFORMANCE.json) · [Source pins](firmware/tx8/r6-mainline.json)
+[Driver measurements and board checks](research/checkpoints/2027-01-01-tx8-network/REPORT.md) · [Validation](research/checkpoints/2027-01-01-tx8-network/CHECKS.json) · [Instruction counts](research/checkpoints/2027-01-01-tx8-network/PERFORMANCE.json) · [Source pins](firmware/tx8/r6-mainline.json)
 
-**Use a fresh experimental export.** This version follows OpenWrt main `r39976-28faa2935c`, Linux `6.18.71` and mt76 `8ff5a5a1`. The shipping source lock stays on TX7. The r5 comparison is separate. Neither emulation nor a successful build establishes real RF delivery, hardware throughput or permission to flash.
+**Use a fresh experimental export.** This version follows OpenWrt main `r39977-9b32d37015`, Linux `6.18.71` and mt76 `8ff5a5a1`. The shipping source lock stays on TX7. The r5 comparison is separate. Neither emulation nor a successful build establishes real RF delivery, hardware throughput or permission to flash.
 
 | Matched r6 components | Revision |
 | --- | --- |
 | mt76 / mac80211 / hostapd | r17 / r27 / r8 |
-| wifi-scripts / firewall4 / ucode / FlowSense | r15 / r3 / r2 / r8 |
+| wifi-scripts / firewall4 / ucode / FlowSense | r15 / r3 / r3 / r8 |
 | Ethernet and radio module tags | `qdma-v10`, `w1700k_mlo=v3`, `w1700k_latency=v4`, `w1700k_roles=v2` |
 | [Checked firmware](firmware/tx8-r6.json) | CDM4 v4, CODE `bd72e29a…`, DATA `833d83cf…` |
+
+The [current export](firmware/tx8-r6.json) includes the upstream debugger package split. Its patched ucode runtime and nl80211 module use release 3. The r39976 driver measurements above still apply. The radio, Ethernet, kernel patches and firmware pair are identical.
 
 **Hardware forwarding.** Fresh r6 configurations request routed and trusted LAN bridge hardware offload. Existing UCI settings survive upgrades. LuCI can control LAN bridge offload separately. Offload can bypass SQM/CAKE. Unsupported flows can still use the host. If the bridge hook fails, the firewall retries with routed hardware offload before its normal recovery path.
 
@@ -32,6 +34,8 @@ The 6,425-decision ARM64 Clang replay reduced the mean adaptive overhead from **
 python3 tests/npu/tx8/replay.py --revision r6
 python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 ```
+
+**Package check.** For a trusted local r6 build, the [offload checker](tests/npu/tx8/check_offload_build.py) accepts `--openwrt` and `--fit` alongside its kernel and wireless build paths. It compares the selected FIT kernel and network files with Kbuild and unpacked APKs. Run the complete image verifier separately.
 
 The [RX benchmark](research/checkpoints/2026-12-29-tx8-latency/REPORT.md) covered ten 512-flow workloads. The concentrated case fell from 492.32 to 358.24 RV32 instructions per packet. [G0/G1 and optional G2](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) are separate from the 512 Wi-Fi egress counters. G2 defaults to off. The emulator held 434 directional bindings with both banks qualified. Physical attribution remains open.
 
