@@ -494,35 +494,44 @@ static int transfer(int in, int out, struct flow *f, unsigned step)
 
 /* In this guest the flag request reaches nft and conntrack. No device
  * can accept a hardware bind. Inspect each tuple, including both NAT flows. */
-static void observe(const char *name, unsigned base, unsigned wanted,
-		    int enabled)
+enum { ABSENT, TRACKED, OFFLOADED };
+
+static void read_flows(unsigned base, unsigned count, uint8_t *state)
 {
 	char line[1024];
 	FILE *ct = fopen("/proc/net/nf_conntrack", "r");
-	unsigned seen = 0, offloaded = 0, hw = 0;
 
 	CHECK(ct);
+	memset(state, ABSENT, count);
 	while (fgets(line, sizeof(line), ct)) {
 		char *port = strstr(line, "dport=");
-		unsigned id, bit;
+		unsigned id;
 
-		if (!port || sscanf(port, "dport=%u", &id) != 1 || id < base ||
-		    id > base + 11)
+		if (!port || sscanf(port, "dport=%u", &id) != 1 ||
+		    id < base || id >= base + count)
 			continue;
-		bit = 1U << (id - base);
-		CHECK(!(seen & bit));
-		seen |= bit;
-		if (strstr(line, "[OFFLOAD]"))
-			offloaded |= bit;
-		if (strstr(line, "[HW_OFFLOAD]"))
-			hw |= bit;
+		CHECK(!state[id - base] && !strstr(line, "[HW_OFFLOAD]"));
+		state[id - base] = strstr(line, "[OFFLOAD]") ? OFFLOADED : TRACKED;
 	}
 	CHECK(feof(ct));
 	fclose(ct);
-	if (hw || (wanted && seen != wanted) ||
-	    offloaded != (enabled ? wanted : 0)) {
-		record("tuples %s seen=%x sw=%x hw=%x\n", name, seen, offloaded,
-		       hw);
+}
+
+static void observe(const char *name, unsigned base, unsigned wanted,
+		    int enabled)
+{
+	uint8_t state[12];
+	unsigned seen = 0, offloaded = 0;
+
+	read_flows(base, sizeof(state), state);
+	for (unsigned i = 0; i < sizeof(state); i++) {
+		if (state[i] != ABSENT)
+			seen |= 1U << i;
+		if (state[i] == OFFLOADED)
+			offloaded |= 1U << i;
+	}
+	if ((wanted && seen != wanted) || offloaded != (enabled ? wanted : 0)) {
+		record("tuples %s seen=%x sw=%x\n", name, seen, offloaded);
 		finish(__LINE__);
 	}
 	record("%s=%d\n", name, __builtin_popcount(offloaded));

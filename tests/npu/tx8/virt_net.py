@@ -275,7 +275,9 @@ def check_matrix(result, *, wan_vlan=False, wan_pppoe=False):
 def check_forwarding(result, *, wan_vlan=False, wan_pppoe=False):
     check_matrix(result, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
     assert result["modules"] == len(MODULES) + (len(PPP_MODULES) if wan_pppoe else 0)
-    assert result["packets"] == 1292 + 6 * wan_vlan + 8 * wan_pppoe
+    assert result["series_before"] == result["series_rebound"] == 513
+    assert result["series_after"] == 257
+    assert result["packets"] == 1292 + 513 * 10 + 6 * wan_vlan + 8 * wan_pppoe
     assert result["retained"] == 8
     assert result["token_first"] == 8192 and result["token_last"] == 24575
     assert result["token_blocked"] == 16320 and result["token_wake"] == 16319

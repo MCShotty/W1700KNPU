@@ -62,7 +62,10 @@ class VirtualGuests(unittest.TestCase):
             "retained": 8,
             "old_port_active": 0,
             "replacement_active": 0,
-            "packets": 1292,
+            "series_before": 513,
+            "series_after": 257,
+            "series_rebound": 513,
+            "packets": 6422,
             "peer_before": 2,
             "neighbor_before": 2,
             "peer_remaining": 0,
@@ -73,7 +76,7 @@ class VirtualGuests(unittest.TestCase):
         self.assertEqual(virt_net.check_forwarding(result), result)
         tagged = result | {
             "wan_vlan": 201,
-            "packets": 1298,
+            "packets": 6428,
             "rejected_tags": 6,
             "after_tag_checks": 10,
         }
@@ -101,7 +104,7 @@ class VirtualGuests(unittest.TestCase):
             virt_net.check_forwarding(tagged)
         for field, bad in (
             ("wan_vlan", 0),
-            ("packets", 1292),
+            ("packets", 6422),
             ("rejected_tags", 5),
             ("after_tag_checks", 9),
         ):
@@ -121,7 +124,11 @@ class VirtualGuests(unittest.TestCase):
             ("retained", 7),
             ("old_port_active", 1),
             ("replacement_active", 1),
-            ("packets", 1291),
+            ("packets", 6421),
+            ("series_before", 512),
+            ("series_after", 256),
+            ("series_after", 258),
+            ("series_rebound", 512),
             ("peer_remaining", 1),
             ("peer_rebound", 1),
             ("neighbor_after", 0),

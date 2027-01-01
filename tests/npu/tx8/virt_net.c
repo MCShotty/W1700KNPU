@@ -52,6 +52,44 @@ static void check_tokens(void)
 		record("token_%s=%u\n", keys[i], data[i]);
 }
 
+/* Two clients share a port. Alternate their tuples and mix bridged UDP
+ * with routed source NAT. The last tuple belongs to the unaffected client.
+ * Linux software flowtable entries are independent of CDM4 leases. */
+#define SERIES_PORT 15000
+#define SERIES_COUNT 513
+
+static void series(int lan, int ap, int wan, int retry)
+{
+	for (unsigned i = 0; i < SERIES_COUNT; i++) {
+		struct flow flow = {
+			.routed = !!(i & 2),
+			.nat = !!(i & 2),
+			.port = SERIES_PORT + i,
+			.client = i & 1 ? 12 : 13,
+		};
+
+		exchange(lan, flow.routed ? wan : ap, flow, retry ? 8 : 0,
+			 retry ? 2 : 8);
+	}
+}
+
+static void check_series(const char *name, int retired)
+{
+	uint8_t state[SERIES_COUNT];
+	unsigned active = 0;
+
+	read_flows(SERIES_PORT, SERIES_COUNT, state);
+	for (unsigned i = 0; i < SERIES_COUNT; i++) {
+		int offloaded = state[i] == OFFLOADED;
+		if (offloaded != !(retired && (i & 1))) {
+			record("series %s tuple %u state %u\n", name, i, state[i]);
+			finish(__LINE__);
+		}
+		active += offloaded;
+	}
+	record("series_%s=%u\n", name, active);
+}
+
 static void network(void)
 {
 	int lan, ap, wan, first, second;
@@ -95,10 +133,15 @@ static void network(void)
 	fresh(lan, ap, wan, 13, 9700);
 	observe("peer_before", 9600, 3, 1);
 	observe("neighbor_before", 9700, 3, 1);
+	series(lan, ap, wan, 0);
+	check_series("before", 0);
 	cleanup_peer();
+	check_series("after", 1);
 	observe("peer_remaining", 9600, 0, 0);
 	observe("neighbor_after", 9700, 3, 1);
 	observe("original_after", 9200, 0xff, 1);
+	series(lan, ap, wan, 1);
+	check_series("rebound", 0);
 	fresh(lan, ap, wan, 12, 9800);
 	observe("peer_rebound", 9800, 3, 1);
 	record("packets=%u\n", packet_count);
