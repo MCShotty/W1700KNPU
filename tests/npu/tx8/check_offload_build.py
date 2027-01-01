@@ -4,10 +4,13 @@ Verifies the selected r6 source hashes, symbol ownership and initial parameter
 values. Actual load-time options, MCU readiness and hardware admission require
 a running W1700K. The --objects mode cannot check module vermagic.
 Use --openwrt only with a trusted local build. It examines unsigned local
-packages offline without installing or running them.
+packages offline without installing or running them. Add --fit to compare
+the same kernel and network files with a completed local sysupgrade FIT.
 """
 
 import argparse
+import gzip
+import hashlib
 import json
 import re
 import subprocess
@@ -191,7 +194,105 @@ def check_payload(build, root, mt76, spec, modules):
             raise ValueError(f"Unexpected Wi-Fi firmware in package for {name}")
 
 
-def verify(kernel, mt76, wireless, objects=False, openwrt=None):
+# These names are fixed by the r6 APKs. Do not derive paths from the image.
+NETWORK_PAYLOAD = (
+    *image.R6_WIFI_SCRIPTS,
+    "etc/config/firewall",
+    "sbin/fw4",
+    "usr/share/firewall4/main.uc",
+    "usr/share/firewall4/templates/ruleset.uc",
+    "usr/share/ucode/fw4.uc",
+    "usr/libexec/rpcd/luci.airoha_flowsense",
+    "usr/sbin/wpad",
+    "usr/bin/ucode",
+    "usr/lib/ucode/nl80211.so",
+    "lib/firmware/airoha/en7581_MT7996_npu_rv32.bin",
+    "lib/firmware/airoha/en7581_MT7996_npu_data.bin",
+    "lib/firmware/airoha/w1700k-npu-pair.json",
+    "lib/firmware/mediatek/mt7996/mt7996_wm.bin",
+    "lib/firmware/mediatek/mt7996/mt7996_wa.bin",
+    "lib/firmware/mediatek/mt7996/mt7996_dsp.bin",
+    "lib/firmware/mediatek/mt7996/mt7996_rom_patch.bin",
+)
+
+
+def regular(root, name):
+    path = root / name
+    if not path.is_file() or path.resolve() != root.resolve() / name:
+        raise ValueError(f"Missing or aliased network file: {name}")
+    return path
+
+
+def fit_files(release, modules):
+    return [f"lib/modules/{release}/{name}.ko" for name in modules] + list(NETWORK_PAYLOAD)
+
+
+def match_network_files(packages, installed, spec, modules):
+    """Check what survived rootfs assembly, including stale same-version replacements."""
+    if regular(installed, "etc/openwrt_version").read_text().strip() != spec["version"]:
+        raise ValueError("FIT revision differs from the selected build")
+    expected = {
+        f"lib/modules/{spec['kernel']}/{name}.ko": info["apk_module_sha256"]
+        for name, info in modules.items()
+    }
+    verified = {}
+    for name in fit_files(spec["kernel"], modules):
+        apk = regular(packages, name)
+        actual = regular(installed, name)
+        digest = verify_port.digest(apk)
+        if digest != expected.get(name, digest) or verify_port.digest(actual) != digest:
+            raise ValueError(f"FIT and checked APK bytes differ: {name}")
+        if (apk.stat().st_mode ^ actual.stat().st_mode) & 0o111:
+            raise ValueError(f"FIT and APK execute bits differ: {name}")
+        verified[name] = digest
+    return verified
+
+
+def check_fit(fit, kernel, packages, spec, modules):
+    """Bind the APK comparison to the default configuration of a local sysupgrade image."""
+    start = verify_port.digest(fit)
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        selected, _, parts = image.extract_fit_components(fit, work)
+        model, _ = image.board_identity(parts["fdt"])
+        image.verify_r6_network(parts["fdt"])
+        built = verify_port.digest(kernel / "arch/arm64/boot/Image")
+        with gzip.open(parts["kernel"], "rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != built:
+                raise ValueError("FIT kernel differs from the selected Kbuild Image")
+        installed = work / "rootfs"
+        image.run(
+            [
+                "unsquashfs",
+                "-processors",
+                "1",
+                "-no-xattrs",
+                "-no-progress",
+                "-no-wildcards",
+                *image._unsquashfs_extra_flags(),
+                "-d",
+                installed,
+                parts["rootfs"],
+                "etc/openwrt_version",
+                *fit_files(spec["kernel"], modules),
+            ]
+        )
+        files = match_network_files(packages, installed, spec, modules)
+    if verify_port.digest(fit) != start:
+        raise ValueError("FIT changed during network comparison")
+    return {
+        "sha256": start,
+        "configuration": selected,
+        "model": model,
+        "kernel_image_sha256": built,
+        "matched_files": files,
+        "scope": "Network payload equivalence only. No signature trust, boot or device checks.",
+    }
+
+
+def verify(kernel, mt76, wireless, objects=False, openwrt=None, fit=None):
+    if fit is not None and (openwrt is None or objects):
+        raise ValueError("A FIT comparison requires --openwrt and linked kernel modules")
     spec = tx8_candidate.read_spec(ROOT, "r6")
     verify_port.verify_files(mt76, spec["radio_files"])
     verify_port.verify_files(wireless, spec["wireless_files"])
@@ -268,6 +369,8 @@ def verify(kernel, mt76, wireless, objects=False, openwrt=None):
             image.verify_r6_wifi_scripts(root, openwrt)
             check_payload(openwrt, root, mt76, spec, result["modules"])
             result["package_versions"] = versions
+            if fit is not None:
+                result["fit"] = check_fit(fit, kernel, root, spec, result["modules"])
     return result
 
 
@@ -279,4 +382,7 @@ if __name__ == "__main__":
         cli.add_argument("--" + opt, type=Path, required=True)
     cli.add_argument("--objects", action="store_true")
     cli.add_argument("--openwrt", type=Path, help="Also verify trusted local network APKs")
+    cli.add_argument(
+        "--fit", type=Path, help="Also compare the default sysupgrade FIT to those APKs"
+    )
     print(json.dumps(verify(**vars(cli.parse_args())), indent=2))
