@@ -4,7 +4,8 @@ Use only a trusted local OpenWrt build. The test creates a small uncompressed
 initramfs from local packages, not a firmware image. Its C init sends packets
 only between virtual ports inside the guest. No TAP, bridge, firewall or disk
 is attached on the host. The virtual board has neither a PPE nor a radio.
-With --wan-vlan the guest places its WAN on VLAN 201. Only the VM changes.
+Add --wan-vlan for VLAN 201 and/or --wan-pppoe for the Linux PPPoE
+data path. The guest creates a session locally without ISP negotiation.
 """
 
 import argparse
@@ -18,8 +19,19 @@ import virt_guest
 from triband import bridge
 from verify_port import digest
 
+PPP_RESULTS = {
+    "wan_pppoe",
+    "wan_mtu",
+    "mtu_control_replies",
+    "mtu_flowtable_replies",
+    "mtu_enabled",
+    "mtu_disabled",
+}
+
 # In load order. Keep the virtual machine independent of procd, kernel
 # autoload and /etc on the build host. These names refer to packaged .ko files.
+PPP_MODULES = ("slhc", "ppp_generic", "pppox", "pppoe")
+PPP_PACKAGES = ("kmod-slhc", "kmod-ppp", "kmod-pppox", "kmod-pppoe")
 FLOW_MODULES = [
     "tun",
     "nf_defrag_ipv4",
@@ -122,7 +134,7 @@ table bridge fw4 {
 """
 
 
-def transactions(firewall, ucode, *, wan_vlan=False):
+def transactions(firewall, ucode, *, wan_vlan=False, wan_pppoe=False):
     control, tables = re.subn(r"    flowtable f[bt] \{.*?\n    }\n", "", POLICY, flags=re.DOTALL)
     control, rules = re.subn(r"^.*flow offload @.*\n", "", control, flags=re.MULTILINE)
     assert tables == rules == 2
@@ -138,21 +150,23 @@ def transactions(firewall, ucode, *, wan_vlan=False):
     # Use the real ucode with the upstream mock interfaces. The mock
     # records exit status on the last line, outside the nft script.
     rendered = {}
-    bridge.check(firewall, ucode, rendered=rendered, wan_vlan=wan_vlan)
-    if wan_vlan:
+    bridge.check(firewall, ucode, rendered=rendered, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
+    if wan_vlan or wan_pppoe:
+        logical = "pppoe-wan" if wan_pppoe else "eth1.201"
         for label in ("control", "policy"):
-            # Deny untagged packets on the physical parent. The valid
-            # WAN for these test rules is the tagged child only.
+            # Source NAT belongs on the logical WAN. Keep the flowtable
+            # on the physical port and deny unencapsulated IP there.
             assert commands[label].count('oifname "eth1"') == 2
             assert commands[label].count("udp dport 59999") == 1
             commands[label] = (
                 commands[label]
-                .replace('oifname "eth1"', 'oifname "eth1.201"')
+                .replace('oifname "eth1"', f'oifname "{logical}"')
                 .replace("udp dport 59999", 'iifname "eth1" counter drop;\n        udp dport 59999')
             )
-        assert '"eth1.201"' in rendered["start"]
+        assert f'"{logical}"' in rendered["start"]
         hook = rendered["start"].split("flowtable ft {", 1)[1].split("}", 1)[0]
         assert '"eth1"' in hook and '"eth1.201"' not in hook
+        assert ('"pppoe-wan"' in hook) == wan_pppoe
     commands["start"] = rendered["start"]
     commands["route_only_retry"] = rendered["route_only_retry"]
     for action, code in (("late", 0), ("replace", 2), ("leave", 0)):
@@ -162,11 +176,15 @@ def transactions(firewall, ucode, *, wan_vlan=False):
     return commands
 
 
-def write_rules(work, commands, *, wan_vlan=False):
+def write_rules(work, commands, *, wan_vlan=False, wan_pppoe=False):
     extras = {}
     if wan_vlan:
         path = work / "wan-vlan"
         path.write_text("201\n")
+        extras[path.name] = path
+    if wan_pppoe:
+        path = work / "wan-pppoe"
+        path.write_text("42\n")
         extras[path.name] = path
     for label, text in commands.items():
         path = work / (label + ".nft")
@@ -175,12 +193,14 @@ def write_rules(work, commands, *, wan_vlan=False):
     return extras
 
 
-def make_ramdisk(work, target, commands, *, wan_vlan=False):
+def make_ramdisk(work, target, commands, *, wan_vlan=False, wan_pppoe=False):
     version = target.version
     root = work / "packages"
     root.mkdir()
-    versions = checks.unpack(target.build, root, PACKAGES)
-    paths = [f"lib/modules/{version}/{name}.ko" for name in MODULES]
+    packages = PACKAGES + (PPP_PACKAGES if wan_pppoe else ())
+    versions = checks.unpack(target.build, root, packages)
+    modules = MODULES + (list(PPP_MODULES) if wan_pppoe else [])
+    paths = [f"lib/modules/{version}/{name}.ko" for name in modules]
     for name, item in target.checked["modules"].items():
         path = f"lib/modules/{version}/{name}.ko"
         assert path in paths and digest(root / path) == item["apk_module_sha256"]
@@ -194,19 +214,25 @@ def make_ramdisk(work, target, commands, *, wan_vlan=False):
         "usr/lib/libmnl.so.0",
         "usr/lib/libnftnl.so.11",
     ]
-    extras = write_rules(work, commands, wan_vlan=wan_vlan)
+    extras = write_rules(work, commands, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
     probe = virt_guest.peer_probe(target, work)
     extras[probe.name] = probe
     virt_guest.ramdisk(target, work, Path(__file__).with_suffix(".c"), paths, files, extras)
-    return versions, digest(probe)
+    return versions, digest(probe), modules
 
 
-def check_matrix(result, *, wan_vlan=False):
+def check_matrix(result, *, wan_vlan=False, wan_pppoe=False):
     if wan_vlan:
         assert result["wan_vlan"] == 201 and result["rejected_tags"] == 6
         assert result["after_tag_checks"] == 10
     else:
         assert not {"wan_vlan", "rejected_tags", "after_tag_checks"} & result.keys()
+    if wan_pppoe:
+        assert result["wan_pppoe"] == 42 and result["wan_mtu"] == 1492
+        assert result["mtu_control_replies"] == result["mtu_flowtable_replies"] == 2
+        assert result["mtu_disabled"] == 0 and result["mtu_enabled"] == 10
+    else:
+        assert not PPP_RESULTS & result.keys()
     assert result["refused"] == 2
     assert result["disabled"] == 0 and result["enabled"] == 10 and result["fw4"] == 8
     for route, count in (("routed", 192), ("bridged", 128)):
@@ -214,10 +240,11 @@ def check_matrix(result, *, wan_vlan=False):
         assert 0 < result[f"flowtable_{route}"] < count
 
 
-def check_forwarding(result, *, wan_vlan=False):
-    check_matrix(result, wan_vlan=wan_vlan)
-    assert result["modules"] == len(MODULES)
-    assert result["packets"] == (1298 if wan_vlan else 1292) and result["retained"] == 8
+def check_forwarding(result, *, wan_vlan=False, wan_pppoe=False):
+    check_matrix(result, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
+    assert result["modules"] == len(MODULES) + (len(PPP_MODULES) if wan_pppoe else 0)
+    assert result["packets"] == 1292 + 6 * wan_vlan + 8 * wan_pppoe
+    assert result["retained"] == 8
     assert result["added"] == result["replaced"] == result["after_removal"] == 2
     assert result["old_port_active"] == result["replacement_active"] == 0
     assert result["peer_before"] == result["neighbor_before"] == 2
@@ -226,20 +253,27 @@ def check_forwarding(result, *, wan_vlan=False):
     return result
 
 
-def verify(openwrt, qemu, ucode, ram_dir, wan_vlan=False):
+def verify(openwrt, qemu, ucode, ram_dir, wan_vlan=False, wan_pppoe=False):
     target = virt_guest.Target(openwrt)
     commands = transactions(
-        target.firewall, ucode or target.staging / "hostpkg/bin/ucode", wan_vlan=wan_vlan
+        target.firewall,
+        ucode or target.staging / "hostpkg/bin/ucode",
+        wan_vlan=wan_vlan,
+        wan_pppoe=wan_pppoe,
     )
     with tempfile.TemporaryDirectory(dir=target.build / "tmp") as tmp:
         work = Path(tmp).resolve()
-        packages, probe = make_ramdisk(work, target, commands, wan_vlan=wan_vlan)
-        results = check_forwarding(virt_guest.boot(target, qemu, work, ram_dir), wan_vlan=wan_vlan)
+        packages, probe, modules = make_ramdisk(
+            work, target, commands, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe
+        )
+        results = check_forwarding(
+            virt_guest.boot(target, qemu, work, ram_dir), wan_vlan=wan_vlan, wan_pppoe=wan_pppoe
+        )
         return target.header | {
             "scope": "Linux software forwarding on isolated TAPs. No physical PPE or Wi-Fi.",
             "packages": packages,
             "peer_probe": probe,
-            "modules": MODULES,
+            "modules": modules,
             "guest": results,
         }
 
@@ -254,5 +288,8 @@ if __name__ == "__main__":
     cli.add_argument("--ram-dir", type=Path, help="Private temporary guest RAM, needs 256 MiB")
     cli.add_argument(
         "--wan-vlan", action="store_true", help="Use an isolated 802.1Q WAN on VLAN 201"
+    )
+    cli.add_argument(
+        "--wan-pppoe", action="store_true", help="Use an isolated PPPoE session, MTU 1492"
     )
     print(json.dumps(verify(**vars(cli.parse_args())), indent=2))

@@ -3,8 +3,10 @@
 #ifndef TX8_VIRT_FORWARD_H
 #define TX8_VIRT_FORWARD_H
 #include "virt_init.h"
+#include <linux/if_pppox.h>
 #include <linux/if_tun.h>
 #include <linux/if_vlan.h>
+#include <linux/ppp-ioctl.h>
 #include <linux/rtnetlink.h>
 #include <linux/sockios.h>
 
@@ -13,7 +15,7 @@ static int ctl;
 /* A raw station endpoint needs its own MLD address on Ethernet frames.
  * TAP-only tests use the fixed test addresses for both endpoints. */
 static const unsigned char *station_mac;
-static unsigned packet_count, wan_vid;
+static unsigned packet_count, wan_vid, session;
 
 /* Invoke the same netfilter API that the driver calls on a key or
  * station transition. This test does not inject an actual device event. */
@@ -128,7 +130,9 @@ static void address(const char *name, const char *local, const char *peer,
 	CHECK(!ioctl(ctl, SIOCSIFADDR, &req));
 	ipv4(&req.ifr_netmask, "255.255.255.0");
 	CHECK(!ioctl(ctl, SIOCSIFNETMASK, &req));
-	neighbor(name, peer, id);
+	/* A PPP peer is point-to-point and has no link-layer address. */
+	if (id)
+		neighbor(name, peer, id);
 }
 
 static void write_knob(const char *path, const char *value)
@@ -208,6 +212,8 @@ static void address6(const char *name, const char *local, const char *peer,
 	req.h.nlmsg_flags = NLM_F_REQUEST | NLM_F_ACK | NLM_F_CREATE |
 			    NLM_F_REPLACE;
 	netlink_send(&req);
+	if (!id)
+		return;
 	memset(&req, 0, sizeof(req));
 	req.h.nlmsg_len = NLMSG_LENGTH(sizeof(req.v.neigh));
 	req.h.nlmsg_type = RTM_NEWNEIGH;
@@ -255,7 +261,7 @@ static uint16_t checksum(unsigned sum)
  * All packets have a complete transport checksum, even for IPv4 UDP.
  */
 struct flow {
-	int routed, v6, tcp, nat;
+	int routed, v6, tcp, nat, probe;
 	unsigned port, client, seq[2];
 };
 
@@ -280,6 +286,10 @@ static unsigned frame(unsigned char *buf, const struct flow *f, unsigned step,
 	unsigned ttl = f->routed && delivered ? 63 : 64;
 	unsigned sum;
 
+	/* A normal PPPoE exchange stays within the path MTU. The
+	 * separate probe sets DF on IPv4 and expects an ICMP reply. */
+	if (session && f->routed && (step >= 32 || step % 4 == 3))
+		len = (f->probe ? 1500 : 1492) - (f->v6 ? 40 : 20);
 	if (client != 10) {
 		CHECK(!f->v6 && (client == 12 || client == 13));
 		a = client == 12 ? "192.0.2.4" : "192.0.2.5";
@@ -309,6 +319,8 @@ static unsigned frame(unsigned char *buf, const struct flow *f, unsigned step,
 		ip[1] = 46 << 2;
 		word(ip + 2, 20 + len);
 		word(ip + 4, step);
+		if (f->probe)
+			word(ip + 6, 0x4000); /* Don't fragment */
 		ip[8] = ttl;
 		ip[9] = proto;
 		word(ip + 10, checksum(add_words(ip, 20)));
@@ -329,6 +341,63 @@ static unsigned frame(unsigned char *buf, const struct flow *f, unsigned step,
 	sum = add_words(src, 2 * width) + proto + len + add_words(l4, len);
 	word(l4 + (f->tcp ? 16 : 6), checksum(sum) ?: 0xffff);
 	return (unsigned)(l4 - buf) + len;
+}
+
+/* The eight bytes of PPPoE and PPP must fit in the Ethernet payload. */
+static unsigned pppoe(unsigned char *frame, unsigned size, int v6)
+{
+	CHECK(size >= 14 && size <= 14 + 1492);
+	memmove(frame + 22, frame + 14, size - 14);
+	word(frame + 12, ETH_P_PPP_SES);
+	word(frame + 14, 0x1100);
+	word(frame + 16, session);
+	word(frame + 18, size - 14 + 2);
+	word(frame + 20, v6 ? PPP_IPV6 : PPP_IP);
+	return size + 8;
+}
+
+/* Confirm a 1500-byte datagram gets an actionable ICMP error on the
+ * original LAN tuple, including after IPv4 source NAT. Check the quote
+ * rather than accepting an unrelated ICMP packet on this socket.
+ */
+static void path_mtu(int lan, struct flow flow)
+{
+	unsigned char sent[1514], actual[2048], *ip = actual + 14;
+	unsigned hdr = flow.v6 ? 40 : 20;
+	unsigned addr = flow.v6 ? 8 : 12, width = flow.v6 ? 16 : 4;
+	unsigned char *icmp = ip + hdr, *quote = icmp + 8;
+	struct pollfd event = { .fd = lan, .events = POLLIN };
+
+	flow.probe = 1;
+	CHECK(frame(sent, &flow, 32, 0) == sizeof(sent));
+	CHECK(write(lan, sent, sizeof(sent)) == sizeof(sent));
+	for (int i = 0; i < 64; i++) {
+		ssize_t size;
+		unsigned len, sum;
+
+		CHECK(poll(&event, 1, 2000) == 1);
+		size = read(lan, actual, sizeof(actual));
+		CHECK(size > 0);
+		if (size < 14 + 2 * hdr + 16 || memcmp(actual, sent + 6, 6) ||
+		    memcmp(actual + 12, sent + 12, 2) ||
+		    ip[flow.v6 ? 6 : 9] != (flow.v6 ? IPPROTO_ICMPV6 : IPPROTO_ICMP))
+			continue;
+		len = size - 14 - hdr;
+		sum = add_words(icmp, len);
+		if (flow.v6) {
+			CHECK(icmp[0] == 2 && !icmp[1] && !icmp[4] && !icmp[5]);
+			sum += add_words(ip + 8, 32) + IPPROTO_ICMPV6 + len;
+		} else {
+			CHECK(ip[0] == 0x45 && !checksum(add_words(ip, 20)));
+			CHECK(icmp[0] == 3 && icmp[1] == 4);
+		}
+		CHECK(!checksum(sum) && (icmp[6] << 8 | icmp[7]) == 1492);
+		CHECK(!memcmp(ip + addr + width, sent + 14 + addr, width));
+		CHECK(!memcmp(quote + addr, sent + 14 + addr, 2 * width));
+		CHECK(!memcmp(quote + hdr, sent + 14 + hdr, 8));
+		return;
+	}
+	finish(__LINE__);
 }
 
 /* Insert the 802.1Q header at the TAP boundary. The comparison covers
@@ -353,14 +422,23 @@ static int transfer_tag(int in, int out, struct flow *f, unsigned step,
 	unsigned layer4 = f->v6 ? 54 : 34;
 
 	CHECK(size == frame(want, f, step, 1));
-	/* VLAN headers belong only on the WAN wire. Keep TCP sequence
-	 * arithmetic in terms of the original untagged IP packet. */
+	/* Encapsulate only the WAN wire. TCP sequences count the inner
+	 * payload and exclude both PPPoE and VLAN headers. */
 	int reply = step & 1;
 	unsigned out_vid = f->routed && !reply ? wan_vid : 0;
 	unsigned shift = out_vid ? 4 : 0;
-	unsigned expected = tag(want, size, out_vid);
-	unsigned send_size = tag(sent, size, f->routed && reply ? reply_vid : 0);
+	unsigned expected = size, send_size = size;
 	int reject = f->port == 59999 || reply_vid != wan_vid;
+	int ppp_out = session && f->routed && !reply;
+
+	if (session && f->routed) {
+		if (reply)
+			send_size = pppoe(sent, size, f->v6);
+		else
+			expected = pppoe(want, size, f->v6);
+	}
+	expected = tag(want, expected, out_vid);
+	send_size = tag(sent, send_size, f->routed && reply ? reply_vid : 0);
 
 	CHECK(write(in, sent, send_size) == send_size);
 	for (int i = 0; i < 64; i++) {
@@ -375,17 +453,24 @@ static int transfer_tag(int in, int out, struct flow *f, unsigned step,
 		/* Ignore unsolicited IGMP, ARP and neighbor discovery. */
 		if ((actual[0] & 1) || count < 54)
 			continue;
+		/* PPP carries multicast reports to a unicast Ethernet peer.
+		 * Only set aside actual IP multicast on that path. */
+		if (ppp_out && count >= 62 + shift &&
+		    actual[12 + shift] == 0x88 && actual[13 + shift] == 0x64) {
+			const unsigned char *ip = actual + 22 + shift;
+			if ((ip[0] >> 4 == 6 && ip[24] == 0xff) ||
+			    (ip[0] >> 4 == 4 && ip[16] >> 4 == 0xe))
+				continue;
+		}
 		if (reject && !memcmp(actual, want, 6))
 			return 1;
 		if (count < 54 + shift ||
 		    memcmp(actual + 12 + shift, want + 12 + shift, 2) ||
-		    (f->v6 && actual[20 + shift] != want[20 + shift]))
+		    (f->v6 && !ppp_out && actual[20 + shift] != want[20 + shift]))
 			continue;
 		if (count != expected && !(expected < 60 && count == 60)) {
-			record("size %zd want %u step %u port %u proto %u got %u\n",
-			       count, expected, step, f->port,
-			       want[shift + (f->v6 ? 20 : 23)],
-			       actual[shift + (f->v6 ? 20 : 23)]);
+			record("size %zd want %u step %u port %u\n",
+			       count, expected, step, f->port);
 			finish(__LINE__);
 		}
 		for (unsigned j = 0; j < expected; j++) {
@@ -534,6 +619,7 @@ static void inspect_hooks(int stage)
 		CHECK(strstr(text, "\"eth0\"") && strstr(text, "\"wlan0\"") &&
 		      strstr(text, "\"wlan0.sta*\""));
 		CHECK(!!strstr(text, "\"eth1\"") == (i == 0));
+		CHECK(!!strstr(text, "\"pppoe-wan\"") == (i == 0 && session));
 		CHECK(!!strstr(text, "\"mld0\"") == (stage == 1));
 		CHECK(!!strstr(text, "\"mld0.sta*\"") == (stage == 1));
 		CHECK(!!strstr(text, "\"mld1\"") == (stage == 2));
@@ -563,6 +649,59 @@ static const char *setup_uplink(void)
 	return "eth1.201";
 }
 
+/* Hand a local session directly to the guest kernel. This exercises the
+ * data plane only. No access concentrator, discovery or login is involved.
+ * PID 1 retains the unit, channel and socket until the guest powers off.
+ */
+static const char *setup_pppoe(const char *lower)
+{
+	struct sockaddr_pppox peer = {
+		.sa_family = AF_PPPOX,
+		.sa_protocol = PX_PROTO_OE,
+	};
+	struct npioctl mode = { .protocol = PPP_IP, .mode = NPMODE_PASS };
+	struct ifreq req;
+	int unit = 0, channel, fd, link, sock;
+	FILE *f = fopen("/wan-pppoe", "r");
+
+	if (!f) {
+		CHECK(errno == ENOENT);
+		return lower;
+	}
+	CHECK(fscanf(f, "%u", &session) == 1 && session == 42);
+	fclose(f);
+	peer.sa_addr.pppoe.sid = htons(session);
+	mac(peer.sa_addr.pppoe.remote, 20);
+	CHECK(strlen(lower) < sizeof(peer.sa_addr.pppoe.dev));
+	strcpy(peer.sa_addr.pppoe.dev, lower);
+	sock = socket(AF_PPPOX, SOCK_STREAM | SOCK_CLOEXEC, PX_PROTO_OE);
+	CHECK(sock >= 0 && !connect(sock, (void *)&peer, sizeof(peer)));
+	CHECK(!ioctl(sock, PPPIOCGCHAN, &channel));
+	fd = open("/dev/ppp", O_RDWR | O_CLOEXEC);
+	link = open("/dev/ppp", O_RDWR | O_CLOEXEC);
+	CHECK(fd >= 0 && link >= 0);
+	CHECK(!ioctl(fd, PPPIOCNEWUNIT, &unit) && unit == 0);
+	CHECK(!ioctl(link, PPPIOCATTCHAN, &channel));
+	CHECK(!ioctl(link, PPPIOCCONNECT, &unit));
+	CHECK(!ioctl(fd, PPPIOCSNPMODE, &mode));
+	mode.protocol = PPP_IPV6;
+	CHECK(!ioctl(fd, PPPIOCSNPMODE, &mode));
+
+	device(&req, "ppp0");
+	strcpy(req.ifr_newname, "pppoe-wan");
+	CHECK(!ioctl(ctl, SIOCSIFNAME, &req));
+	device(&req, "pppoe-wan");
+	req.ifr_mtu = 1492;
+	CHECK(!ioctl(ctl, SIOCSIFMTU, &req));
+	CHECK(!ioctl(ctl, SIOCGIFMTU, &req) && req.ifr_mtu == 1492);
+	record("wan_mtu=%d\n", req.ifr_mtu);
+	CHECK(!ioctl(ctl, SIOCGIFFLAGS, &req));
+	req.ifr_flags |= IFF_UP;
+	CHECK(!ioctl(ctl, SIOCSIFFLAGS, &req));
+	record("wan_pppoe=%u\n", session);
+	return "pppoe-wan";
+}
+
 /* Pass NULL if hostapd already owns wlan0. The station and the
  * wired peer use different ports of this bridge in the radio test. */
 static void prepare_ports(int *ethernet, int *virtual_ap, int *wan)
@@ -578,16 +717,16 @@ static void prepare_ports(int *ethernet, int *virtual_ap, int *wan)
 	if (virtual_ap)
 		bring_up("wlan0", 4);
 	bring_up("eth1", 2);
-	const char *uplink = setup_uplink();
+	const char *uplink = setup_pppoe(setup_uplink());
 	port("eth0");
 	port("wlan0");
 	bring_up("br-lan", 1);
 	address("br-lan", "192.0.2.1", "192.0.2.2", 10);
-	address(uplink, "198.51.100.1", "198.51.100.2", 20);
+	address(uplink, "198.51.100.1", "198.51.100.2", session ? 0 : 20);
 	write_knob("/proc/sys/net/ipv4/ip_forward", "1");
 	write_knob("/proc/sys/net/ipv6/conf/all/forwarding", "1");
 	address6("br-lan", "2001:db8:1::1", "2001:db8:1::2", 10);
-	address6(uplink, "2001:db8:2::1", "2001:db8:2::2", 20);
+	address6(uplink, "2001:db8:2::1", "2001:db8:2::2", session ? 0 : 20);
 }
 
 static void forward_matrix(int client, int peer, int wan)
@@ -601,6 +740,16 @@ static void forward_matrix(int client, int peer, int wan)
 		matrix(client, peer, wan, base, 0);
 		observe(on ? "enabled" : "disabled", base, 0xcff, on);
 		counters(on);
+		if (session) {
+			for (int v6 = 0; v6 <= 1; v6++) {
+				struct flow f = { .routed = 1, .v6 = v6, .nat = !v6,
+						  .port = base + (v6 ? 6 : 10) };
+				path_mtu(client, f);
+				exchange(client, wan, f, 32, 2);
+			}
+			observe(on ? "mtu_enabled" : "mtu_disabled", base, 0xcff, on);
+			record("mtu_%s_replies=2\n", on ? "flowtable" : "control");
+		}
 	}
 	record("refused=2\n");
 	if (wan_vid) {

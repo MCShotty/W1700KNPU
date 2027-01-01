@@ -62,7 +62,7 @@ calls
     return {"routed_retry": True, "empty_retry": True, "retain_rules": True}
 
 
-def check(source, ucode, *, rendered=None, wan_vlan=False):
+def check(source, ucode, *, rendered=None, wan_vlan=False, wan_pppoe=False):
     source = source.resolve()
     spec = json.loads((Path(__file__).resolve().parents[4] / "firmware/tx8-r6.json").read_bytes())
     for name, pin in spec["firewall_files"].items():
@@ -72,14 +72,20 @@ def check(source, ucode, *, rendered=None, wan_vlan=False):
         re.findall(r"^-- File (.+?) --\n(.*?)^-- End --", before, re.DOTALL | re.MULTILINE)
     )
     assert "uci/firewall.json" in files and "ubus/network.interface~dump.json" in files
-    if wan_vlan:
-        # fw4 sees a logical WAN for routing and masquerade. Its ingress
-        # hook must still be on the physical port below that VLAN.
+    if wan_vlan or wan_pppoe:
+        # Routing and masquerade follow the L3 interface. The physical
+        # ingress hook must survive PPPoE and VLAN stacking.
         key = "ubus/network.interface~dump.json"
         dump = json.loads(files[key])
         (interface,) = (i for i in dump["interface"] if i["interface"] == "wan")
-        interface.update(device="eth1.201", l3_device="eth1.201")
+        if wan_vlan:
+            interface.update(device="eth1.201", l3_device="eth1.201")
+        if wan_pppoe:
+            interface.update(proto="pppoe", l3_device="pppoe-wan", data={})
+            files["fs/opendir~_sys_class_net_pppoe_wan.json"] = "[]"
+            files["fs/open~_sys_class_net_pppoe_wan_uevent.txt"] = "INTERFACE=pppoe-wan\n"
         files[key] = json.dumps(dump)
+    if wan_vlan:
         files["fs/opendir~_sys_class_net_eth1_201.json"] = '["lower_eth1"]'
         files["fs/open~_sys_class_net_eth1_201_uevent.txt"] = "DEVTYPE=vlan\n"
     config = json.loads(files["uci/firewall.json"])
@@ -155,7 +161,11 @@ def check(source, ucode, *, rendered=None, wan_vlan=False):
                 if case == "include_table" and family == "inet":
                     tables.append({"flowtable": {"table": "fw4", "name": "custom"}})
                 put(key, {"nftables": tables})
-                devices = ["eth0"] + (["eth1"] if family == "inet" else [])
+                devices = ["eth0"]
+                if family == "inet":
+                    devices.append("eth1")
+                    if wan_pppoe:
+                        devices.append("pppoe-wan")
                 for dev in initial:
                     devices.extend([dev, dev + ".sta*"])
                 names = ", ".join(f'"{d}"' for d in sorted(devices))

@@ -118,6 +118,8 @@ def ramdisk(target, work, source, paths, files, extra, *, runtime_dirs=()):
         f"file /init {work}/init 0755 0 0",
         f"file /modules {work}/modules 0444 0 0",
     ]
+    if "wan-pppoe" in extra:
+        entries.append("nod /dev/ppp 0600 0 0 c 108 0")
     directories = {Path(name) for name in runtime_dirs}
     for name in runtime_dirs:
         entries.append(f"dir /{name} 0755 0 0")

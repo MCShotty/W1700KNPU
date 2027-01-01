@@ -4,7 +4,8 @@ Use a trusted local OpenWrt build. The extra hwsim module and the two
 regulatory fixtures exist only inside test initramfs images. The VM has no
 network adapter. Never install the fixture configuration on a real radio.
 The associated station exchanges bridged and routed IP packets with private
-TAPs in the VM. No physical MT7996, PPE or NPU is present.
+TAPs in the VM. Add --wan-pppoe and/or --wan-vlan for PPPoE and VLAN 201
+inside the guest. No physical MT7996, PPE or NPU is present.
 """
 
 import argparse
@@ -144,14 +145,14 @@ ieee80211w=2
     return {name: work / name for name in files}
 
 
-def check_links(result, links, *, sae=False, wan_vlan=False):
+def check_links(result, links, *, sae=False, wan_vlan=False, wan_pppoe=False):
     assert result["sae_ext_key"] == int(sae)
-    assert result["modules"] == len(MODULES)
+    assert result["modules"] == len(MODULES) + (len(virt_net.PPP_MODULES) if wan_pppoe else 0)
     assert result["active_mask"] == (1 << links) - 1
     assert result["ap_enabled"] == links and result["no_ir"] == 3 - links
     assert result["frames_each_way"] == 96 and result["batch_each_way"] == 8
-    virt_net.check_matrix(result, wan_vlan=wan_vlan)
-    assert result["packets"] == (966 if wan_vlan else 960)
+    virt_net.check_matrix(result, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
+    assert result["packets"] == 960 + 6 * wan_vlan + 8 * wan_pppoe
     assert result["station_replies"] == result["packets"] // 2
     assert result["retry_bridged"] == 0 and result["retry_routed"] == 1
     assert result["radio_peer_remaining"] == 0
@@ -197,6 +198,8 @@ def check_links(result, links, *, sae=False, wan_vlan=False):
             extra = sum(packets) - frames
             assert 0 <= extra < min(packets), (stage, role, packets, extra)
             expected.update(name + field for name in prefix for field in ("_packets", "_bytes"))
+    if wan_pppoe:
+        expected.update(virt_net.PPP_RESULTS)
     if wan_vlan:
         expected.update(("wan_vlan", "rejected_tags", "after_tag_checks"))
     assert result["window_us"] >= 100_000
@@ -209,10 +212,13 @@ def check_links(result, links, *, sae=False, wan_vlan=False):
     assert set(result) == expected
 
 
-def verify(openwrt, qemu, ram_dir, ucode=None, wan_vlan=False):
+def verify(openwrt, qemu, ram_dir, ucode=None, wan_vlan=False, wan_pppoe=False):
     target = virt_guest.Target(openwrt)
     commands = virt_net.transactions(
-        target.firewall, ucode or target.staging / "hostpkg/bin/ucode", wan_vlan=wan_vlan
+        target.firewall,
+        ucode or target.staging / "hostpkg/bin/ucode",
+        wan_vlan=wan_vlan,
+        wan_pppoe=wan_pppoe,
     )
     commands["station"] = STATION
     commands["station-counter"] = "list counter inet station replies\n"
@@ -220,13 +226,15 @@ def verify(openwrt, qemu, ram_dir, ucode=None, wan_vlan=False):
         work = Path(tmp).resolve()
         root = work / "packages"
         root.mkdir()
-        rules = virt_net.write_rules(work, commands, wan_vlan=wan_vlan)
+        rules = virt_net.write_rules(work, commands, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
         probe = virt_guest.peer_probe(target, work)
         rules[probe.name] = probe
-        versions = checks.unpack(target.build, root, PACKAGES)
+        packages = PACKAGES + (virt_net.PPP_PACKAGES if wan_pppoe else ())
+        versions = checks.unpack(target.build, root, packages)
         for name in versions.keys() & target.checked["package_versions"].keys():
             assert versions[name] == target.checked["package_versions"][name]
-        paths = [f"lib/modules/{target.version}/{name}.ko" for name in MODULES]
+        modules = MODULES + (virt_net.PPP_MODULES if wan_pppoe else ())
+        paths = [f"lib/modules/{target.version}/{name}.ko" for name in modules]
         for name in ("mac80211", "cfg80211"):
             path = root / f"lib/modules/{target.version}/{name}.ko"
             assert digest(path) == target.checked["modules"][name]["apk_module_sha256"]
@@ -275,7 +283,7 @@ def verify(openwrt, qemu, ram_dir, ucode=None, wan_vlan=False):
                 result = virt_guest.boot(
                     target, qemu, work, ram_dir, virtual_time=True, anonymous=sae
                 )
-                check_links(result, links, sae=sae, wan_vlan=wan_vlan)
+                check_links(result, links, sae=sae, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
                 scenarios[method][country] = result
         return target.header | {
             "scope": "Software radios with round-robin link selection. No MT7996 or hardware offload.",
@@ -300,5 +308,8 @@ if __name__ == "__main__":
     )
     cli.add_argument(
         "--wan-vlan", action="store_true", help="Use an isolated 802.1Q WAN on VLAN 201"
+    )
+    cli.add_argument(
+        "--wan-pppoe", action="store_true", help="Use an isolated PPPoE session, MTU 1492"
     )
     print(json.dumps(verify(**vars(cli.parse_args())), indent=2))

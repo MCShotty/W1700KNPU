@@ -10,6 +10,19 @@ import virt_net
 import virt_wifi
 
 
+def over_pppoe(receipt):
+    return receipt | {
+        "modules": receipt["modules"] + 4,
+        "wan_pppoe": 42,
+        "wan_mtu": 1492,
+        "mtu_control_replies": 2,
+        "mtu_flowtable_replies": 2,
+        "mtu_enabled": 10,
+        "mtu_disabled": 0,
+        "packets": receipt["packets"] + 8,
+    }
+
+
 class VirtualGuests(unittest.TestCase):
     def test_invalid_exit_or_abi_never_qualifies(self):
         prefix = virt_guest.MARKER + b"kernel=6.18.71\nmachine=aarch64\n"
@@ -59,6 +72,25 @@ class VirtualGuests(unittest.TestCase):
             "after_tag_checks": 10,
         }
         self.assertEqual(virt_net.check_forwarding(tagged, wan_vlan=True), tagged)
+        for vlan, base in ((False, result), (True, tagged)):
+            ppp = over_pppoe(base)
+            self.assertEqual(virt_net.check_forwarding(ppp, wan_vlan=vlan, wan_pppoe=True), ppp)
+            with self.assertRaises(AssertionError):
+                virt_net.check_forwarding(ppp, wan_vlan=vlan)
+            for key in (
+                "wan_mtu",
+                "wan_pppoe",
+                "mtu_control_replies",
+                "mtu_flowtable_replies",
+                "mtu_enabled",
+                "mtu_disabled",
+                "modules",
+                "packets",
+            ):
+                with self.subTest(key=key, vlan=vlan), self.assertRaises(AssertionError):
+                    virt_net.check_forwarding(
+                        ppp | {key: ppp[key] + 1}, wan_vlan=vlan, wan_pppoe=True
+                    )
         with self.assertRaises(AssertionError):
             virt_net.check_forwarding(tagged)
         for field, bad in (
@@ -138,6 +170,21 @@ class VirtualGuests(unittest.TestCase):
                 for i in range(links):
                     tagged[f"forward_{role}_link{i}_packets"] = (483 + i) // links
             virt_wifi.check_links(tagged, links, wan_vlan=True)
+            for vlan, base in ((False, result), (True, tagged)):
+                ppp = over_pppoe(base)
+                replies = ppp["station_replies"] = base["station_replies"] + 4
+                for role in ("ap", "client"):
+                    for i in range(links):
+                        ppp[f"forward_{role}_link{i}_packets"] = (replies + i) // links
+                virt_wifi.check_links(ppp, links, wan_vlan=vlan, wan_pppoe=True)
+                with self.assertRaises(AssertionError):
+                    virt_wifi.check_links(
+                        ppp | {"station_replies": replies - 1}, links, wan_vlan=vlan, wan_pppoe=True
+                    )
+                with self.assertRaises(AssertionError):
+                    virt_wifi.check_links(
+                        ppp | {"mtu_flowtable_replies": 1}, links, wan_vlan=vlan, wan_pppoe=True
+                    )
             for key, bad in (
                 ("station_replies", 480),
                 ("rejected_tags", 0),
