@@ -9,9 +9,7 @@ TAPs in the VM. No physical MT7996, PPE or NPU is present.
 
 import argparse
 import json
-import os
 import shutil
-import subprocess
 import tempfile
 from pathlib import Path
 
@@ -87,26 +85,11 @@ def simulator(target, work):
         shutil.copyfile(path, module / path.name)
     (module / "Makefile").write_text(KBUILD)
     symbols = target.kernel.parent / "symvers/mac80211.regular.symvers"
-    env = os.environ.copy()
-    env["PATH"] = os.pathsep.join(
-        [str(target.toolchain / "bin"), str(target.staging / "host/bin"), env["PATH"]]
-    )
-    subprocess.run(
-        [
-            "make",
-            "-s",
-            "-C",
-            target.kernel,
-            f"M={module}",
-            "ARCH=arm64",
-            "CROSS_COMPILE=aarch64-openwrt-linux-musl-",
-            f"BACKPORTS={target.wireless.resolve()}",
-            f"KBUILD_EXTRA_SYMBOLS={symbols.resolve(strict=True)}",
-            "modules",
-        ],
-        check=True,
-        env=env,
-        stdout=subprocess.DEVNULL,
+    virt_guest.build_module(
+        target,
+        module,
+        f"BACKPORTS={target.wireless.resolve()}",
+        f"KBUILD_EXTRA_SYMBOLS={symbols.resolve(strict=True)}",
     )
     return module / "mac80211_hwsim.ko"
 
@@ -170,7 +153,9 @@ def check_links(result, links, *, sae=False):
     virt_net.check_matrix(result)
     assert result["packets"] == 960 and result["station_replies"] == 480
     assert result["retry_bridged"] == 0 and result["retry_routed"] == 1
+    assert result["radio_peer_remaining"] == 0
     expected = {
+        "radio_peer_remaining",
         "modules",
         "active_mask",
         "ap_enabled",
@@ -215,6 +200,8 @@ def verify(openwrt, qemu, ram_dir, ucode=None):
         root = work / "packages"
         root.mkdir()
         rules = virt_net.write_rules(work, commands)
+        probe = virt_guest.peer_probe(target, work)
+        rules[probe.name] = probe
         versions = checks.unpack(target.build, root, PACKAGES)
         for name in versions.keys() & target.checked["package_versions"].keys():
             assert versions[name] == target.checked["package_versions"][name]
@@ -272,6 +259,7 @@ def verify(openwrt, qemu, ram_dir, ucode=None):
         return target.header | {
             "scope": "Software radios with round-robin link selection. No MT7996 or hardware offload.",
             "simulator": digest(module),
+            "peer_probe": digest(probe),
             "regulatory_db": digest(root / "lib/firmware/regulatory.db"),
             "wpad": digest(root / "usr/sbin/wpad"),
             "packages": versions,

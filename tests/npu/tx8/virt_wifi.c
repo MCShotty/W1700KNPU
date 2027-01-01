@@ -315,6 +315,8 @@ static void forward_wifi(struct endpoint *ap, struct endpoint *sta, int links)
 	sample(ap, links, ap->before);
 	sample(sta, links, sta->before);
 	forward_matrix(fd, wired, wan);
+	cleanup_peer();
+	observe("radio_peer_remaining", 9200, 0, 0);
 
 	/* Install the generated routed-only retry on an existing ruleset.
 	 * Both kinds of packet must still arrive. Only the new routed

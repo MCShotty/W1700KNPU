@@ -43,7 +43,13 @@ class VirtualGuests(unittest.TestCase):
             "retained": 8,
             "old_port_active": 0,
             "replacement_active": 0,
-            "packets": 1100,
+            "packets": 1292,
+            "peer_before": 2,
+            "neighbor_before": 2,
+            "peer_remaining": 0,
+            "peer_rebound": 2,
+            "neighbor_after": 2,
+            "original_after": 8,
         }
         self.assertEqual(virt_net.check_forwarding(result), result)
         for name, bad in (
@@ -54,7 +60,11 @@ class VirtualGuests(unittest.TestCase):
             ("retained", 7),
             ("old_port_active", 1),
             ("replacement_active", 1),
-            ("packets", 1099),
+            ("packets", 1291),
+            ("peer_remaining", 1),
+            ("peer_rebound", 1),
+            ("neighbor_after", 0),
+            ("original_after", 7),
         ):
             with self.subTest(field=name), self.assertRaises(AssertionError):
                 virt_net.check_forwarding(result | {name: bad})
@@ -74,6 +84,7 @@ class VirtualGuests(unittest.TestCase):
                 "fw4": 8,
                 "packets": 960,
                 "station_replies": 480,
+                "radio_peer_remaining": 0,
                 "retry_bridged": 0,
                 "retry_routed": 1,
                 "sae_ext_key": 0,

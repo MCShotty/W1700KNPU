@@ -13,6 +13,16 @@ static int ctl;
 static const unsigned char *station_mac;
 static unsigned packet_count;
 
+/* Invoke the same netfilter API that the driver calls on a key or
+ * station transition. This test does not inject an actual device event. */
+static void cleanup_peer(void)
+{
+	int fd = open("/virt_peer.ko", O_RDONLY);
+
+	CHECK(fd >= 0 && !syscall(SYS_finit_module, fd, "", 0));
+	close(fd);
+}
+
 static int rules(const char *path)
 {
 	int status;

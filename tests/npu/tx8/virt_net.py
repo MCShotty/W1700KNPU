@@ -176,8 +176,10 @@ def make_ramdisk(work, target, commands):
         "usr/lib/libnftnl.so.11",
     ]
     extras = write_rules(work, commands)
+    probe = virt_guest.peer_probe(target, work)
+    extras[probe.name] = probe
     virt_guest.ramdisk(target, work, Path(__file__).with_suffix(".c"), paths, files, extras)
-    return versions
+    return versions, digest(probe)
 
 
 def check_matrix(result):
@@ -191,9 +193,12 @@ def check_matrix(result):
 def check_forwarding(result):
     check_matrix(result)
     assert result["modules"] == len(MODULES)
-    assert result["packets"] == 1100 and result["retained"] == 8
+    assert result["packets"] == 1292 and result["retained"] == 8
     assert result["added"] == result["replaced"] == result["after_removal"] == 2
     assert result["old_port_active"] == result["replacement_active"] == 0
+    assert result["peer_before"] == result["neighbor_before"] == 2
+    assert result["peer_remaining"] == 0 and result["peer_rebound"] == 2
+    assert result["neighbor_after"] == 2 and result["original_after"] == 8
     return result
 
 
@@ -202,11 +207,12 @@ def verify(openwrt, qemu, ucode, ram_dir):
     commands = transactions(target.firewall, ucode or target.staging / "hostpkg/bin/ucode")
     with tempfile.TemporaryDirectory(dir=target.build / "tmp") as tmp:
         work = Path(tmp).resolve()
-        packages = make_ramdisk(work, target, commands)
+        packages, probe = make_ramdisk(work, target, commands)
         results = check_forwarding(virt_guest.boot(target, qemu, work, ram_dir))
         return target.header | {
             "scope": "Linux software forwarding on isolated TAPs. No physical PPE or Wi-Fi.",
             "packages": packages,
+            "peer_probe": probe,
             "modules": MODULES,
             "guest": results,
         }

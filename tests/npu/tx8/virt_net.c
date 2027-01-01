@@ -66,5 +66,19 @@ static void network(void)
 	observe("retained", 9200, 0xff, 1);
 	observe("old_port_active", 9300, 0, 0);
 	observe("replacement_active", 9400, 0, 0);
+
+	/* Learn two more peers on the same port. Retire only the first
+	 * without taking its interface down or changing either table.
+	 */
+	fresh(lan, ap, wan, 12, 9600);
+	fresh(lan, ap, wan, 13, 9700);
+	observe("peer_before", 9600, 3, 1);
+	observe("neighbor_before", 9700, 3, 1);
+	cleanup_peer();
+	observe("peer_remaining", 9600, 0, 0);
+	observe("neighbor_after", 9700, 3, 1);
+	observe("original_after", 9200, 0xff, 1);
+	fresh(lan, ap, wan, 12, 9800);
+	observe("peer_rebound", 9800, 3, 1);
 	record("packets=%u\n", packet_count);
 }

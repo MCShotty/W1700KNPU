@@ -50,6 +50,39 @@ class Target:
         }
 
 
+def build_module(target, module, *flags):
+    """Kbuild test drivers in temporary storage. Never install on the host."""
+    env = os.environ.copy()
+    env["PATH"] = os.pathsep.join(
+        [str(target.toolchain / "bin"), str(target.staging / "host/bin"), env["PATH"]]
+    )
+    subprocess.run(
+        [
+            "make",
+            "-s",
+            "-C",
+            target.kernel,
+            f"M={module}",
+            "ARCH=arm64",
+            "CROSS_COMPILE=aarch64-openwrt-linux-musl-",
+            *flags,
+            "modules",
+        ],
+        check=True,
+        env=env,
+        stdout=subprocess.DEVNULL,
+    )
+
+
+def peer_probe(target, work):
+    module = work / "peer"
+    module.mkdir()
+    (module / "virt_peer.c").write_bytes(Path(__file__).with_name("virt_peer.c").read_bytes())
+    (module / "Makefile").write_text("obj-m += virt_peer.o\n")
+    build_module(target, module)
+    return module / "virt_peer.ko"
+
+
 def ramdisk(target, work, source, paths, files, extra, *, runtime_dirs=()):
     root = work / "packages"
     (work / "modules").write_text("".join("/" + name + "\n" for name in paths))
