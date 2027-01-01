@@ -139,6 +139,21 @@ def linux(build, downloads, spec):
         return {"archive": name, "sha256": pin, "patches": count, "files": verify_files(tree, pins)}
 
 
+def package_selection(config, metadata):
+    """Count package definitions, keeping other CONFIG_PACKAGE_* options separate."""
+    enabled = set(re.findall(r"^CONFIG_PACKAGE_(\S+)=y$", config, re.MULTILINE))
+    releases = {}
+    for block in re.split(r"^Package: ", metadata, flags=re.MULTILINE)[1:]:
+        name = block.split("\n", 1)[0]
+        if name not in enabled:
+            continue
+        versions = re.findall(r"^Version: (\S+)$", block, re.MULTILINE)
+        if name in releases or len(versions) != 1:
+            raise ValueError(f"Missing or ambiguous package version for {name}")
+        releases[name] = versions[0]
+    return releases, sorted(enabled - releases.keys())
+
+
 def audit(root, downloads):
     lock = json.loads((root / "firmware/source-lock.json").read_bytes())
     if lock.get("tx8_revision") != "r6":
@@ -156,22 +171,14 @@ def audit(root, downloads):
     report = {"versions": versions, "physical": False, "image_built": False}
     # Defconfig indexes the packages with a full Git ID and a kernel
     # placeholder. Check the corresponding full versions for every package.
-    metadata = (build / "tmp/.packageinfo").read_text()
-    releases = {}
-    for block in metadata.split("\nPackage: ")[1:]:
-        name = block.split("\n", 1)[0]
-        match = re.search(r"^Version: (\S+)$", block, re.MULTILINE)
-        if match:
-            releases[name] = match[1]
-    selected = set(
-        re.findall(r"^CONFIG_PACKAGE_(\S+)=y$", (build / ".config").read_text(), re.MULTILINE)
+    releases, options = package_selection(
+        (build / ".config").read_text(), (build / "tmp/.packageinfo").read_text()
     )
     verify_r6_base_files(spec["version"], releases.get("base-files", ""), index=True)
     report["base_files_index"] = releases["base-files"]
-    verify_r6_package_releases(
-        build, {k: v for k, v in releases.items() if k in selected}, spec["kernel"], index=True
-    )
-    report["selected_packages"] = len(selected)
+    verify_r6_package_releases(build, releases, spec["kernel"], index=True)
+    report["selected_packages"] = len(releases)
+    report["other_package_options"] = options
     report["overlay_directories"] = len(public_dirs)
     for name, tree in {"openwrt": build, "luci": build / "feeds/luci"}.items():
         rows = lock[name]["changed_files"]
