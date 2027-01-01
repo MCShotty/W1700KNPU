@@ -158,7 +158,7 @@ def layout(A):
                     continue
                 vals = {}
 
-                def walk(die, offset=0, vals=vals):
+                def walk(die, offset=0, vals=vals, name=name):
                     for field in die.iter_children():
                         if field.tag != "DW_TAG_member":
                             continue
@@ -632,7 +632,9 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
         class Paths:
             skb_size = o("sk_buff", "size")
             mac_header = o("sk_buff", "mac_header")
-            counts = Counter()
+
+            def __init__(self):
+                self.counts = Counter()
 
             @staticmethod
             def meter_radio(counts):
@@ -946,6 +948,68 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
             if populate_signal:
                 field(wcid[band], "mt7996_sta_link", "tx8_signal", (tick << 8) | 55)
 
+    def check_held_choices():
+        """Change a live resource after a successful move, without a fresh association."""
+        checks = Counter()
+        for p, s in permutations(range(3), 2):
+            # Video normally prefers the secondary, voice the preferred.
+            for tid in (5, 6):
+                preferred, other = (s, p) if tid & 1 else (p, s)
+                phy = PHYS[other]
+                slot = wcid[other]
+                conf = M + 0x90000 + other * 0x2000
+                ac = interactive.CLASSES[tid]
+                queue = phy + o("mt76_phy", "q_tx") + ac * 8
+                ring = get(queue)
+                assert ring == Q + int(other != 0) * 0x1000
+                changes = {
+                    "missing_phy": (M + o("mt76_dev", "phys") + other * 8, 0, 8),
+                    "wrong_phy": (phy + o("mt76_phy", "band_idx"), preferred, 1),
+                    "offchannel": (phy + o("mt76_phy", "offchannel"), 1, 1),
+                    "reset": (phy + o("mt76_phy", "state"), 7 | 256, 8),
+                    "channel_switch": (conf + o("ieee80211_bss_conf", "csa_active"), 1, 1),
+                    "missing_ac": (queue, 0, 8),
+                    "blocked": (ring + o("mt76_queue", "blocked"), 1, 1),
+                    "stopped": (ring + o("mt76_queue", "stopped"), 1, 1),
+                    "full": (ring + o("mt76_queue", "queued"), 1024, 4),
+                    "sleep": (slot + o("mt76_wcid", "flags"), 2, 8),
+                    "rekey": (slot + o("mt76_wcid", "hw_key_idx"), 2, 1),
+                    "unmapped": (M + o("mt76_dev", "wcid") + (100 + other) * 8, 0, 8),
+                }
+
+                def select(default=wcid[preferred]):
+                    return call("mt7996_tx8_txq_select", M, TXQ, default)
+
+                for gap in (0, 1, 10, 70):
+                    for cause, (address, value, width) in changes.items():
+                        init_latency(p, s, interactive.MASK)
+                        load = [0, 0, 0]
+                        load[preferred] = 140
+                        background(5000, tid, load)
+                        assert select() == slot
+                        # Reproduce the same gap with and without the fault.
+                        # Before expiry the hold resists a load reversal.
+                        # After expiry keep the selected radio uncongested.
+                        cache = ms + o("mt7996_sta", "tx8_burst") + tid * 8
+                        choice = get(cache)
+                        if gap < 63:
+                            load[preferred], load[other] = 0, 140
+                        background(5000 + gap, tid, load)
+                        assert select() == slot
+                        put(cache, choice)
+                        saved = get(address, width)
+                        assert saved != value
+                        try:
+                            put(address, value, width)
+                            # On a shared blocked ring this is a fallback WCID,
+                            # never permission to queue a frame.
+                            assert select() == wcid[preferred], (p, s, tid, gap, cause)
+                        finally:
+                            put(address, saved, width)
+                        checks[cause] += 1
+        assert len(checks) == 12 and set(checks.values()) == {48}
+        return dict(checks)
+
     def measure_selector():
         nonlocal rate
 
@@ -1022,6 +1086,7 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
             decisions["timer"]["tested_rates_hz"] = rates
             rate = default_rate
             put(scale, 0)
+        decisions["held_choices"] = check_held_choices()
         return decisions
 
     if selector_only:
@@ -1038,7 +1103,8 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
     # return paths. The modeled transport archives each TLV and supplies
     # the MCU status only. No firmware success is inferred from encoding.
     setup_runs = Counter()
-    for primary, secondary in permutations(range(3), 2):
+
+    def check_peer_roles(primary, secondary):
         spare = 3 - primary - secondary
         p, s = 100 + primary, 100 + secondary
         expected = p | (s << 16)
@@ -1155,6 +1221,9 @@ def run(A, pair, *, ppe_callback=None, selector_only=False):
         active(links)
         assert not rejoin()
         assert get(ms + o("mt7996_sta", "tx8_setup_links"), 2) == links
+
+    for primary, secondary in permutations(range(3), 2):
+        check_peer_roles(primary, secondary)
     field(TXQ, "ieee80211_txq", "tid", 0, 1)
 
     class Cleanup:
