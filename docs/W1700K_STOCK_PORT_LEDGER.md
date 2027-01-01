@@ -1,5 +1,12 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2027-01-01 - r39976 host selector and network tests
+
+- [Source and checks](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) cover the r6 export, 853 Linux and ten mt76 patches, a repeated checked pair, 6,326 modeled handoffs and 1,025 reset sessions.
+- mt76 r17 and the `w1700k_latency=v4` checks keep the radio selection and queue lookup together. The extra Clang cost was 57.99 instructions at 250 Hz and 73.29 at 100 Hz. All 512 Wi-Fi egress counters remained available.
+- The independent upstream guest exercised virtual WPA3 and OWE links through the Linux forwarding stack, including a deliberate client reconnect. It rejected bridge flow offload and retained routed offload on retry. The r6 guest also checks the peer cleanup callback.
+- Added optional timed nl80211 samples with per-peer validation. No physical interfaces or radio settings changed.
+
 ## 2026-12-31 - OpenWrt r39970 and disconnected network guests
 
 - [Mainline r6](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) follows `c7f7e5c86f` and the five feed pins. Kept the original TX7 lock, the r5 control and the checked CDM4 v4 pair.

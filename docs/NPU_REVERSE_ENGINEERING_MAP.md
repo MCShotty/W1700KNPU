@@ -1,5 +1,7 @@
 # W1700K NPU Reverse-Engineering Architecture & Reconciliation Map
 
+**TX8 r6 · January 1, 2027.** [The r39976 replay](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) checks the current host radio under RCU, then reuses that PHY for the queue check within one decision. A cached preference could not override any of 576 state changes. Ghidra verified the revised Clang image and all 18 direct calls across both drivers. The firmware pair, PPE admission policy, fixed bound destinations and third-WCID restriction are unchanged.
+
 **TX8 r6 · December 31.** The [guest tests](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) separate radio association, software flow offload and the linked ARM64/RV32 handoff. The standalone link sampler reads nl80211 counters by link ID and current frequency. The original vendor instruction and ownership boundaries are unchanged.
 
 **TX8 r6 · OpenWrt main, December 30.** The [admission path](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#hardware-admission) carries an AP QoS hint from netfilter to mac80211, revalidates the firmware-approved pair at an UNBIND hit and publishes one WCID, BSS and output group. The physical band remains distinct from the shared high-band group. Once bound, packets bypass the host selector. The on-demand debugfs reader checks the committed row before reporting the radio. This work changes host code only. The v4 RV32 pair and the clean-room coverage figures below are unchanged.

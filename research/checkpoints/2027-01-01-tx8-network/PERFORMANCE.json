@@ -1,0 +1,423 @@
+{
+  "scope": "Unicorn ARM64 guest instructions per host TXQ decision. PPE figures count both driver guests from an UNBIND hit through publication. External services, TC template creation, surveys and subsequent worker traffic are outside the admission window.",
+  "physical": false,
+  "workload_sha256": "4e7d9260daaf21ece22c0847baebff8daa984f371da6f74db15d6a37fd6dd396",
+  "decisions_per_mode": 6425,
+  "original_control": "36a3beba632c83a6e5e54bbd7721f30bdd11f15e",
+  "december_receipt_sha256": "fa7bc20337b61b3ad95fa4f0b4eff5c07db83a9e6eb84d8d8f2fa7cf398eaba2",
+  "clang_21_1_8": {
+    "original_250": {
+      "static": 280.0,
+      "adaptive": 465.021,
+      "difference": 185.021
+    },
+    "r39976_250": {
+      "timer": {
+        "hz": 250,
+        "preempt": 8
+      },
+      "preemption": "preemptible",
+      "r39970": {
+        "static": 212.0,
+        "adaptive": 273.093,
+        "difference": 61.093
+      },
+      "instructions": {
+        "static": 212.0,
+        "adaptive": 269.988,
+        "difference": 57.988
+      },
+      "by_profile": {
+        "game_be": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 303.755,
+            "p95": 325,
+            "maximum": 578
+          }
+        },
+        "game_vi": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 302.118,
+            "p95": 325,
+            "maximum": 578
+          }
+        },
+        "game_128": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 299.513,
+            "p95": 325,
+            "maximum": 578
+          }
+        },
+        "game_240": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 274.049,
+            "p95": 290,
+            "maximum": 578
+          }
+        },
+        "call_audio": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 305.175,
+            "p95": 325,
+            "maximum": 578
+          }
+        },
+        "call_video": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 307.677,
+            "p95": 325,
+            "maximum": 585
+          }
+        },
+        "background": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          }
+        },
+        "continuous_be": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 247.84,
+            "p95": 253,
+            "maximum": 540
+          }
+        },
+        "mixed": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 307.333,
+            "p95": 578,
+            "maximum": 578
+          }
+        }
+      },
+      "objects_sha256": {
+        "mt76": "a4f9dfa7181c531768c62bef7853a6c65c0c69a9f86cfe3084372801f9807ca1",
+        "mt7996e": "013af91ecd301b134ffb01f74c96838bff9c4fa84362ceb9e64c426048c32bc7"
+      }
+    },
+    "r39976_100": {
+      "timer": {
+        "hz": 100,
+        "preempt": 16,
+        "timer_sha256": "11218acd79c95cbd53f12b56eaa2d890c38f67f2d6d384c005a947a1e1462970",
+        "modeled_rate_hz": 25000000,
+        "tested_rates_hz": [
+          0,
+          999999,
+          1000000,
+          13000000,
+          25000000,
+          40000000,
+          100000000,
+          4294967295
+        ]
+      },
+      "preemption": "none",
+      "r39970": {
+        "static": 212.0,
+        "adaptive": 289.989,
+        "difference": 77.989
+      },
+      "instructions": {
+        "static": 207.0,
+        "adaptive": 280.29,
+        "difference": 73.29
+      },
+      "by_profile": {
+        "game_be": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 314.276,
+            "p95": 335,
+            "maximum": 589
+          }
+        },
+        "game_vi": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 312.632,
+            "p95": 335,
+            "maximum": 589
+          }
+        },
+        "game_128": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 310.027,
+            "p95": 335,
+            "maximum": 589
+          }
+        },
+        "game_240": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 284.555,
+            "p95": 300,
+            "maximum": 589
+          }
+        },
+        "call_audio": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 315.7,
+            "p95": 335,
+            "maximum": 589
+          }
+        },
+        "call_video": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 318.208,
+            "p95": 335,
+            "maximum": 597
+          }
+        },
+        "background": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          }
+        },
+        "continuous_be": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 258.84,
+            "p95": 264,
+            "maximum": 553
+          }
+        },
+        "mixed": {
+          "static": {
+            "mean": 207.0,
+            "p95": 207,
+            "maximum": 207
+          },
+          "adaptive": {
+            "mean": 317.902,
+            "p95": 589,
+            "maximum": 589
+          }
+        }
+      },
+      "objects_sha256": {
+        "mt76": "e69c92be4700bcdbfbb47031f6c0b83acbae5eef83a6bbf7a4e707cce775ea48",
+        "mt7996e": "cdc4f62c705edb3bcb6bb6afc1b0b5dbdb540b4866da70f33a3ad07bcc1046fe"
+      }
+    }
+  },
+  "same_workload_outcomes_and_transitions": true,
+  "mixed": {
+    "static": {
+      "changes": 0,
+      "bursts": 1120,
+      "frames": 2314,
+      "by_tid": {
+        "0": {
+          "mean": 25.421,
+          "p95": 119
+        },
+        "5": {
+          "mean": 46.804,
+          "p95": 168
+        },
+        "6": {
+          "mean": 25.8,
+          "p95": 118
+        }
+      }
+    },
+    "adaptive": {
+      "changes": 57,
+      "bursts": 1120,
+      "frames": 2314,
+      "by_tid": {
+        "0": {
+          "mean": 6.306,
+          "p95": 30
+        },
+        "5": {
+          "mean": 4.121,
+          "p95": 24
+        },
+        "6": {
+          "mean": 4.765,
+          "p95": 26
+        }
+      }
+    }
+  },
+  "ppe_binds": {
+    "clang_100": {
+      "samples": {
+        "fixed": {
+          "bands": {
+            "game": 1,
+            "audio": 1,
+            "video": 1,
+            "late_video": 2
+          },
+          "packets": {
+            "game": 256,
+            "audio": 90,
+            "video": 288,
+            "late_video": 120
+          },
+          "bind_lookups": 4,
+          "arm64_at_bind": {
+            "game": {
+              "ethernet": 1895,
+              "radio": 767,
+              "total": 2662
+            },
+            "audio": {
+              "radio": 829,
+              "ethernet": 1617,
+              "total": 2446
+            },
+            "video": {
+              "ethernet": 1260,
+              "radio": 771,
+              "total": 2031
+            },
+            "late_video": {
+              "radio": 828,
+              "ethernet": 962,
+              "total": 1790
+            }
+          }
+        },
+        "adaptive": {
+          "bands": {
+            "game": 2,
+            "audio": 2,
+            "video": 2,
+            "late_video": 1
+          },
+          "packets": {
+            "game": 256,
+            "audio": 90,
+            "video": 288,
+            "late_video": 120
+          },
+          "bind_lookups": 4,
+          "arm64_at_bind": {
+            "game": {
+              "ethernet": 1895,
+              "radio": 1006,
+              "total": 2901
+            },
+            "audio": {
+              "radio": 1068,
+              "ethernet": 1617,
+              "total": 2685
+            },
+            "video": {
+              "ethernet": 1260,
+              "radio": 1010,
+              "total": 2270
+            },
+            "late_video": {
+              "radio": 1061,
+              "ethernet": 962,
+              "total": 2023
+            }
+          }
+        }
+      },
+      "guest_instructions": {
+        "fixed": {
+          "total": 8929,
+          "ethernet": 5734,
+          "radio": 3195
+        },
+        "adaptive": {
+          "total": 9879,
+          "ethernet": 5734,
+          "radio": 4145
+        }
+      },
+      "extra_for_four_binds": 950
+    }
+  }
+}

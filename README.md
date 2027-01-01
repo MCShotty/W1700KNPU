@@ -2,26 +2,28 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
-## TX8 r6 on OpenWrt main · December 31, 2026
+## TX8 r6 on OpenWrt main · January 1, 2027
 
-[Mainline report and board checks](research/checkpoints/2026-12-31-tx8-virt/REPORT.md) · [Validation](research/checkpoints/2026-12-31-tx8-virt/CHECKS.json) · [Instruction counts](research/checkpoints/2026-12-31-tx8-virt/PERFORMANCE.json) · [Source pins](firmware/tx8/r6-mainline.json)
+[Mainline report and board checks](research/checkpoints/2027-01-01-tx8-network/REPORT.md) · [Validation](research/checkpoints/2027-01-01-tx8-network/CHECKS.json) · [Instruction counts](research/checkpoints/2027-01-01-tx8-network/PERFORMANCE.json) · [Source pins](firmware/tx8/r6-mainline.json)
 
-**Use a fresh experimental export.** This version follows OpenWrt main `r39970-c7f7e5c86f`, Linux `6.18.71` and mt76 `8ff5a5a1`. The shipping source lock stays on TX7. The r5 comparison is separate. Neither emulation nor a successful build establishes real RF delivery, hardware throughput or permission to flash.
+**Use a fresh experimental export.** This version follows OpenWrt main `r39976-28faa2935c`, Linux `6.18.71` and mt76 `8ff5a5a1`. The shipping source lock stays on TX7. The r5 comparison is separate. Neither emulation nor a successful build establishes real RF delivery, hardware throughput or permission to flash.
 
 | Matched r6 components | Revision |
 | --- | --- |
-| mt76 / mac80211 / hostapd | r16 / r27 / r8 |
+| mt76 / mac80211 / hostapd | r17 / r27 / r8 |
 | wifi-scripts / firewall4 / ucode / FlowSense | r15 / r3 / r2 / r8 |
-| Ethernet and radio module tags | `qdma-v10`, `w1700k_mlo=v3`, `w1700k_latency=v3`, `w1700k_roles=v2` |
+| Ethernet and radio module tags | `qdma-v10`, `w1700k_mlo=v3`, `w1700k_latency=v4`, `w1700k_roles=v2` |
 | [Checked firmware](firmware/tx8-r6.json) | CDM4 v4, CODE `bd72e29a…`, DATA `833d83cf…` |
 
 **Hardware forwarding.** Fresh r6 configurations request routed and trusted LAN bridge hardware offload. Existing UCI settings survive upgrades. LuCI can control LAN bridge offload separately. Offload can bypass SQM/CAKE. Unsupported flows can still use the host. If the bridge hook fails, the firewall retries with routed hardware offload before its normal recovery path.
 
 **Adaptive multi-link operation.** The host schedules eligible bursts using the two firmware-approved transmit roles. At PPE admission, the AP can choose an eligible link using current queues, channel occupancy and signal. A bound flow keeps its radio until aging or teardown. No extra per-packet ARM selector runs on the bound path. The 2.4 GHz radio uses group 0. Both 5 and 6 GHz use group 1. All three bands participated in emulation across different pairs. A third simultaneous transmit station ID for one client remains unverified and disabled.
 
-The 6,425-decision ARM64 Clang replay reduced the mean adaptive overhead from **185.02 to 61.09 instructions** at 250 Hz. The target 100 Hz configuration measured **77.99 extra instructions**. Use `tx8_latency_tids=0xf9` for best effort, voice and video, `0xf0` for voice and video, or `0` for the fixed split. Priorities cannot distinguish applications that share a TID.
+The 6,425-decision ARM64 Clang replay reduced the mean adaptive overhead from **185.02 to 57.99 instructions** at 250 Hz. At 100 Hz the Clang build measured **73.29 extra instructions**. Use `tx8_latency_tids=0xf9` for best effort, voice and video, `0xf0` for voice and video, or `0` for the fixed split. Priorities cannot distinguish applications that share a TID.
 
-**Virtual networking.** The [wireless guest](tests/npu/tx8/virt_wifi.py) checks multi-link association and bidirectional traffic on virtual radios. The [Ethernet guest](tests/npu/tx8/virt_net.py) tests real Linux flowtables over isolated virtual ports. The [switch replay](tests/npu/tx8/dsa_ageing.py) checks the return to normal MAC ageing after a topology change. For a read-only per-link sample on a matched running build, run `ucode tx8_mlo_stats.uc <interface>` using the [sampler](tools/tx8_mlo_stats.uc). It excludes aggregate MLD counters and prints `n/a` for missing values.
+**Virtual networking.** The [Wi-Fi guest](tests/npu/tx8/virt_wifi.py) checks multi-link association, forwarding and reconnection with OWE and WPA3. The [wired guest](tests/npu/tx8/virt_net.py) exercises Linux flowtables over isolated virtual ports and checks that peer cleanup preserves neighboring flows. The [switch replay](tests/npu/tx8/dsa_ageing.py) checks MAC ageing after a topology change.
+
+**Link counters.** Run `ucode tx8_mlo_stats.uc <interface> 1000` using the [read-only sampler](tools/tx8_mlo_stats.uc) for a one-second interval on a matched running build. Omit `1000` for cumulative readings. The sampler checks the individual peers before summing and omits their identities from the report.
 
 **Accounting.** The NPU retains 512 shared directional counters for wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi handoffs. A 513th eligible flow can still bind. For observation use `tx8_cdm4_accounting=1`, `tx8_cdm4_limit=512` and `tx8_cdm4_spill=1`. Leave TC credit off pending board validation. FlowSense separates currently bound MLO slots from cumulative bind decisions. The [redacted snapshot tool](tools/tx8_counter_snapshot.sh) and [interval checker](tools/tx8_wifi_delta.py) support `--mlo-binds` and `--all-active 512` in separate runs.
 
@@ -33,7 +35,7 @@ python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 
 The [RX benchmark](research/checkpoints/2026-12-29-tx8-latency/REPORT.md) covered ten 512-flow workloads. The concentrated case fell from 492.32 to 358.24 RV32 instructions per packet. [G0/G1 and optional G2](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) are separate from the 512 Wi-Fi egress counters. G2 defaults to off. The emulator held 434 directional bindings with both banks qualified. Physical attribution remains open.
 
-Earlier evidence covers the [mainline admission code](research/checkpoints/2026-12-30-tx8-mainline/REPORT.md), [counter placement](research/checkpoints/2026-12-29-tx8-placement/REPORT.md), [MLD station roles](research/checkpoints/2026-12-29-tx8-scale/REPORT.md), [Wi-Fi 7](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md), [factory G2](research/checkpoints/2026-12-28-tx8-g2/REPORT.md), [accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md), [radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md), [admission](research/checkpoints/2026-12-28-tx8-admission/REPORT.md), [factory replay](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) and the [hardware protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md).
+Earlier evidence covers the [channel and switch port](research/checkpoints/2026-12-31-tx8-virt/REPORT.md), [mainline admission code](research/checkpoints/2026-12-30-tx8-mainline/REPORT.md), [counter placement](research/checkpoints/2026-12-29-tx8-placement/REPORT.md), [MLD station roles](research/checkpoints/2026-12-29-tx8-scale/REPORT.md), [Wi-Fi 7](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md), [factory G2](research/checkpoints/2026-12-28-tx8-g2/REPORT.md), [accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md), [radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md), [admission](research/checkpoints/2026-12-28-tx8-admission/REPORT.md), [factory replay](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) and the [hardware protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md).
 
 ## TX8 r5 development candidate · December 28, 2026
 

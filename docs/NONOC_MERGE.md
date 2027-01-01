@@ -1,5 +1,9 @@
 # Unified Experimental Non-OC Merge
 
+## Experimental mainline comparison · January 1, 2027
+
+The [r6 selection](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) follows OpenWrt main `28faa2935cceac26a74835d579a14244a0fcee1b` at r39976. The six commits after r39970 changed Microchip and Qualcomm targets and host Python checks. The fresh export retained all five feed pins, reproduced the package selection and checked 183 OpenWrt and six LuCI files. Local mt76 release 17 reuses the selected PHY during a host burst decision. The CPU table, memory reservations, shipping TX7 lock and r5 comparison remain unchanged.
+
 ## Experimental mainline comparison · December 31, 2026
 
 [TX8 r6](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) now follows `c7f7e5c86f463c81d583aab0ad1bfd8d4cd9c9d6` at r39970. The verified official W1700K image was r39961. The [source manifest](../firmware/tx8/r6-mainline.json) retains 72 carrier inputs. The new DSA changes are upstream backports, while the wifi-scripts r15 fallback and LuCI multi-radio membership handling are local. The CPU table and coherent reservation are unchanged.
