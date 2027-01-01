@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Run original C parsers, reload entry and password selector under sanitizers."""
+"""Replay C parsing, reload and selection with native sanitizers or an ARM64 guest."""
+import argparse
 import hashlib
 import json
 import os
@@ -26,7 +27,8 @@ def function(source, name):
     return result
 
 
-def main():
+def main(native=NATIVE, out=OUT, *, arm64_cc=None, qemu=None):
+    out.mkdir(parents=True, exist_ok=True)
     sources = {
         'src/utils/common.c': ['hex2num', 'hex2byte', 'hwaddr_parse', 'hwaddr_aton'],
         'hostapd/config_file.c': ['parse_sae_password', 'parse_sae_password_file'],
@@ -36,19 +38,24 @@ def main():
     snippets = []
     functions = {}
     for relative, names in sources.items():
-        text = (NATIVE / relative).read_text()
+        text = (native / relative).read_text()
         for name in names:
             body = function(text, name)
             snippets.append(body)
             functions[name] = dict(path=relative, sha256=hashlib.sha256(body.encode()).hexdigest())
-    generated = OUT / 'native-snippets.inc'
+    generated = out / 'native-snippets.inc'
     generated.write_text('\n\n'.join(snippets) + '\n')
-    binary = OUT / 'sae-file-native'
+    binary = out / 'sae-file-native'
     harness = ROOT / 'tests/wifi/sae_file_reload_harness.c'
-    command = ['cc', '-std=gnu11', '-g', '-O1', '-fsanitize=address,undefined', '-fno-omit-frame-pointer',
+    if bool(arm64_cc) != bool(qemu):
+        raise ValueError('Pass both --arm64-cc and --qemu for a guest run')
+    flags = (['-O2', '-mcpu=cortex-a53', '-static'] if qemu else
+             ['-O1', '-fsanitize=address,undefined', '-fno-omit-frame-pointer'])
+    command = [arm64_cc or 'cc', '-std=gnu11', '-g', *flags,
                '-Wall', '-Wextra', '-Werror', '-Wno-unused-function', '-Wno-unused-parameter',
                f'-DNATIVE_SNIPPETS="{generated}"', str(harness), '-o', str(binary)]
-    subprocess.run(command, check=True, capture_output=True, text=True)
+    subprocess.run(command, check=True, text=True)
+    runner = [qemu, '-cpu', 'cortex-a53', str(binary)] if qemu else [str(binary)]
     old = 'old-passphrase|mac=02:00:00:00:00:02\n'
     scenarios = [
         ('rekey', old, 'new-passphrase|mac=02:00:00:00:00:02\n', '02:00:00:00:00:02', '-', 'new', 0),
@@ -67,7 +74,7 @@ def main():
             old_file.write_text(before)
             new_file.write_text(after)
             for files_only in [True, False]:
-                run = subprocess.run([str(binary), str(old_file), str(new_file), str(int(files_only)), peer, identifier],
+                run = subprocess.run([*runner, str(old_file), str(new_file), str(int(files_only)), peer, identifier],
                     capture_output=True, text=True, timeout=20, env=dict(os.environ, ASAN_OPTIONS='detect_leaks=1:abort_on_error=1'))
                 assert run.returncode == 0, run.stderr
                 result = json.loads(run.stdout)
@@ -79,7 +86,7 @@ def main():
                 rows.append(dict(case=name, files_only=files_only, desired_credential_state=correct, **result))
         old_file.write_text(old)
         for files_only in [True, False]:
-            run = subprocess.run([str(binary), str(old_file), str(directory / 'missing.sae'), str(int(files_only)),
+            run = subprocess.run([*runner, str(old_file), str(directory / 'missing.sae'), str(int(files_only)),
                                   '02:00:00:00:00:02', '-'], capture_output=True, text=True, timeout=20)
             assert run.returncode == 0 and not run.stderr, run.stderr
             result = json.loads(run.stdout)
@@ -88,11 +95,25 @@ def main():
             rows.append(dict(case='missing-file', files_only=files_only, **result))
     report = dict(cases=len(rows), files_only_stale_cases=6, functions=functions,
                   harness_sha256=sha(harness), snippets_sha256=sha(generated), binary_sha256=sha(binary),
-                  command=command, sanitizers='AddressSanitizer and UndefinedBehaviorSanitizer', rows=rows,
+                  command=command, sanitizers=None if qemu else 'AddressSanitizer and UndefinedBehaviorSanitizer',
+                  rows=rows,
                   scope='Eight original C functions; synthetic structures, ucode binding, whole-config wrapper, memory release and driver lifecycle. Actual SAE file parser/selector. No crypto, ABI, client or live daemon memory proof.')
-    (OUT / 'native.json').write_text(json.dumps(report, indent=2) + '\n')
+    if qemu:
+        report['emulated_cpu'] = 'cortex-a53'
+    (out / ('arm64.json' if qemu else 'native.json')).write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({k: v for k, v in report.items() if k not in ['rows', 'functions', 'command']}))
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--hostapd', type=Path, default=NATIVE,
+                        help='Patched hostapd source directory')
+    parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--arm64-cc', help='C compiler for a static ARM64 guest')
+    parser.add_argument('--qemu', help='Path to qemu-aarch64 for a Cortex-A53 guest')
+    args = parser.parse_args()
+    if bool(args.arm64_cc) != bool(args.qemu):
+        parser.error('Pass --arm64-cc and --qemu together')
+    out = args.out.resolve()
+    main(args.hostapd.resolve(), out / 'arm64' if args.qemu else out,
+         arm64_cc=args.arm64_cc, qemu=args.qemu)

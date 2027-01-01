@@ -1,47 +1,28 @@
-Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfiguration
+Subject: [PATCH] hostapd: signal NSTR and simultaneous link limits using the staged mac80211 UAPI
 
---- a/src/drivers/nl80211_copy.h
-+++ b/src/drivers/nl80211_copy.h
-@@ -3974,6 +3974,10 @@
- 	NL80211_ATTR_AP_REMOVAL_COUNT,
- 	NL80211_ATTR_AP_REMOVAL_TSF,
- 	NL80211_ATTR_AP_REMOVAL_TBTT_BOOTTIME,
-+
-+	/* Private to the matched W1700K r6 backports and wpad packages.
-+	 * u16 NSTR partner link IDs on ADD_LINK_STA only. */
-+	NL80211_ATTR_W1700K_NSTR,
- 
- 	/* add attributes here, update the policy in nl80211.c */
- 
-@@ -7542,6 +7546,7 @@
- 	NL80211_EXT_FEATURE_MSCS,
- 	NL80211_EXT_FEATURE_AP_REMOVAL_TIMER_OFFLOAD,
- 	NL80211_EXT_FEATURE_AP_NEG_TTLM,
-+	NL80211_EXT_FEATURE_W1700K_NSTR,
- 
- 	/* add new features before the definition below */
- 	NUM_NL80211_EXT_FEATURES,
 --- a/src/drivers/driver.h
 +++ b/src/drivers/driver.h
-@@ -2653,6 +2653,7 @@
- /** Driver applies the TID-to-link mapping negotiated with a non-AP MLD, see
-  * set_sta_ttlm */
- #define WPA_DRIVER_FLAGS2_AP_NEG_TTLM		0x0000080000000000ULL
-+#define WPA_DRIVER_FLAGS2_W1700K_NSTR		0x0000100000000000ULL
+@@ -2813,6 +2813,8 @@
+  * set with the Broadcast TWT ID 31 whose schedule of another AP counts down to
+  * its end, see wpa_driver_ap_params::btwt_id31 */
+ #define WPA_DRIVER_FLAGS2_BTWT_ID31_COUNTDOWN	0x0080000000000000ULL
++/* Matched W1700K AP and cfg80211 private link attributes. */
++#define WPA_DRIVER_FLAGS2_W1700K_NSTR		0x0400000000000000ULL
  	u64 flags2;
- 
- #define FULL_AP_CLIENT_STATE_SUPP(drv_flags) \
-@@ -2932,6 +2933,7 @@
+ /** Driver supports Security Profile element (IEEE P802.11bn/D2.0, 9.4.2.369
+  * and 37.33) handling */
+@@ -3104,6 +3106,8 @@
  	int support_p2p_ps;
  
  	bool mld_link_sta;
 +	u16 w1700k_nstr;
++	u16 w1700k_peer_cap;
  	s8 mld_link_id;
  	const u8 *mld_link_addr;
  	u16 eml_cap;
 --- a/src/drivers/driver_nl80211_capa.c
 +++ b/src/drivers/driver_nl80211_capa.c
-@@ -622,6 +622,9 @@
+@@ -649,6 +649,9 @@
  	if (ext_feature_isset(ext_features, len,
  			      NL80211_EXT_FEATURE_AP_NEG_TTLM))
  		capa->flags2 |= WPA_DRIVER_FLAGS2_AP_NEG_TTLM;
@@ -49,15 +30,21 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
 +			      NL80211_EXT_FEATURE_W1700K_NSTR))
 +		capa->flags2 |= WPA_DRIVER_FLAGS2_W1700K_NSTR;
  	if (ext_feature_isset(ext_features, len,
- 			      NL80211_EXT_FEATURE_SCHED_SCAN_RELATIVE_RSSI))
- 		capa->flags |= WPA_DRIVER_FLAGS_SCHED_SCAN_RELATIVE_RSSI;
+ 			      NL80211_EXT_FEATURE_EPCS_STA_RESP))
+ 		capa->flags2 |= WPA_DRIVER_FLAGS2_EPCS_STA_RESP;
 --- a/src/drivers/driver_nl80211.c
 +++ b/src/drivers/driver_nl80211.c
-@@ -6701,6 +6701,12 @@
+@@ -6947,6 +6947,18 @@
  		 * address, and the non-AP MLD link address as the link address.
  		 */
  		if (params->mld_link_addr) {
 +			/* A restricted pair must never silently become an STR pair. */
++			if (cmd == NL80211_CMD_ADD_LINK_STA &&
++			    (drv->capa.flags2 & WPA_DRIVER_FLAGS2_W1700K_NSTR) &&
++			    params->w1700k_peer_cap &&
++			    nla_put_u16(msg, NL80211_ATTR_MLD_CAPA_AND_OPS,
++					params->w1700k_peer_cap))
++				goto fail;
 +			if (cmd == NL80211_CMD_ADD_LINK_STA && params->w1700k_nstr &&
 +			    (!(drv->capa.flags2 & WPA_DRIVER_FLAGS2_W1700K_NSTR) ||
 +			     nla_put_u16(msg, NL80211_ATTR_W1700K_NSTR,
@@ -68,9 +55,9 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  
 --- a/src/ap/hostapd.h
 +++ b/src/ap/hostapd.h
-@@ -195,6 +195,13 @@
- 	u16 resp_sta_profile_len;
- 	u8 *resp_sta_profile;
+@@ -199,6 +199,13 @@
+ 		u64 bss_transition_response_rx;
+ 	} wnm;
  };
 +
 +static inline u16 w1700k_nstr_mask(const struct mld_link_info *link)
@@ -80,11 +67,11 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
 +	return link->nstr_bitmap_len == 1 ? link->nstr_bitmap[0] : 0;
 +}
  
- /**
-  * struct hostapd_openwrt_stats - OpenWrt custom STA/AP statistics
+ enum hostapd_btwt_source {
+ 	HOSTAPD_BTWT_SOURCE_CONFIG,
 --- a/src/ap/ap_drv_ops.c
 +++ b/src/ap/ap_drv_ops.c
-@@ -557,6 +557,15 @@
+@@ -583,6 +583,16 @@
  		/* Copy EML capabilities of ML STA */
  		if (link_addr)
  			params.eml_cap = eml_cap;
@@ -94,6 +81,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
 +
 +			if (!sta || id >= MAX_NUM_MLD_LINKS)
 +				return -1;
++			params.w1700k_peer_cap = sta->mld_info.common_info.mld_capa;
 +			params.w1700k_nstr =
 +				w1700k_nstr_mask(&sta->mld_info.links[id]);
 +		}
@@ -102,7 +90,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  
 --- a/src/ap/ieee802_11.h
 +++ b/src/ap/ieee802_11.h
-@@ -39,6 +39,8 @@
+@@ -42,6 +42,8 @@
  
  struct link_reconf_req_info {
  	struct dl_list list;
@@ -113,7 +101,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  	u8 local_addr[ETH_ALEN];
 --- a/src/ap/ieee802_11_eht.c
 +++ b/src/ap/ieee802_11_eht.c
-@@ -1923,7 +1923,7 @@
+@@ -2045,7 +2045,7 @@
  hostapd_ml_process_reconf_link(struct hostapd_data *hapd,
  			       struct sta_info *assoc_sta, const u8 *sta_prof,
  			       size_t sta_prof_len, u8 link_id,
@@ -122,7 +110,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  {
  	struct hostapd_data *lhapd, *other_hapd;
  	struct mld_link_info link;
-@@ -1938,7 +1938,9 @@
+@@ -2060,7 +2060,9 @@
  	link.valid = 1;
  	link.capability = WPA_GET_LE16(sta_prof);
  	os_memcpy(link.local_addr, lhapd->own_addr, ETH_ALEN);
@@ -133,7 +121,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  
  	/* Parse STA profile, check the IEs, and send ADD_LINK_STA */
  	ieee80211_ml_process_link(lhapd, assoc_sta, &link, sta_prof + 2,
-@@ -1962,7 +1964,10 @@
+@@ -2084,7 +2086,10 @@
  		_link->valid = true;
  		_link->status = WLAN_STATUS_SUCCESS;
  		os_memcpy(_link->local_addr, other_hapd->own_addr, ETH_ALEN);
@@ -145,7 +133,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  	}
  	wpa_auth_set_ml_info(lsta->wpa_sm, lsta->mld_assoc_link_id,
  			     &lsta->mld_info);
-@@ -2283,6 +2288,7 @@
+@@ -2410,6 +2415,7 @@
  	const u8 *sta_info = NULL, *end;
  	u8 sta_addr[ETH_ALEN];
  	size_t nstr_bitmap_size = 0;
@@ -153,7 +141,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  	int ret = -1;
  	u16 status;
  
-@@ -2390,6 +2396,10 @@
+@@ -2517,6 +2523,10 @@
  		goto out;
  	}
  
@@ -164,7 +152,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  	sta_info_len = *sta_info;
  	wpa_hexdump(MSG_MSGDUMP, "MLD: STA Info", sta_info, sta_info_len);
  
-@@ -2485,6 +2495,10 @@
+@@ -2612,6 +2622,10 @@
  	}
  
  	info->link_id = link_id;
@@ -175,7 +163,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  	info->status = status;
  	os_memcpy(info->peer_addr, sta_addr, ETH_ALEN);
  	if (lhapd)
-@@ -2684,8 +2698,7 @@
+@@ -2811,8 +2825,7 @@
  		status = hostapd_ml_process_reconf_link(hapd, assoc_sta,
  							info->sta_prof,
  							info->sta_prof_len,
@@ -187,7 +175,7 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  				   "MLD: Add link IE validation failed for link=%u",
 --- a/src/ap/ieee802_11.c
 +++ b/src/ap/ieee802_11.c
-@@ -6702,6 +6702,9 @@
+@@ -8548,6 +8548,9 @@
  		li->resp_sta_profile_len = 0;
  
  		if (type == LINK_PARSE_RECONF && i == hapd->mld_link_id) {
@@ -199,31 +187,31 @@ Subject: [PATCH] hostapd: preserve NSTR partner masks on link setup and reconfig
  		}
 --- a/src/ap/ubus.c
 +++ b/src/ap/ubus.c
-@@ -383,6 +383,9 @@
- 
+@@ -404,6 +404,9 @@
+ 	eml_capa = assoc_sta->mld_info.common_info.eml_capa;
  	blobmsg_add_macaddr(&b, "ap_mld_address", hapd->mld->mld_addr);
  	blobmsg_add_u32(&b, "assoc_link_id", assoc_sta->mld_assoc_link_id);
-+	blobmsg_add_u32(&b, "peer_eml_cap", assoc_sta->mld_info.common_info.eml_capa);
++	blobmsg_add_u32(&b, "peer_eml_cap", eml_capa);
 +	blobmsg_add_u32(&b, "peer_mld_cap", assoc_sta->mld_info.common_info.mld_capa);
 +	blobmsg_add_u8(&b, "negotiated_ttlm", assoc_sta->neg_ttlm_valid);
- 	links = blobmsg_open_array(&b, "links");
- 	for (i = 0; i < MAX_NUM_MLD_LINKS; i++) {
- 		struct mld_link_info *link = &assoc_sta->mld_info.links[i];
-@@ -392,6 +395,7 @@
+ 	blobmsg_add_u8(&b, "epcs", assoc_sta->epcs_enabled);
+ 	blobmsg_add_u8(&b, "emlsr", !!(eml_capa & EHT_ML_EML_CAPA_EMLSR_SUPP));
+ 	blobmsg_add_u8(&b, "emlmr", !!(eml_capa & EHT_ML_EML_CAPA_EMLMR_SUPP));
+@@ -416,6 +419,7 @@
  
  		l = blobmsg_open_table(&b, NULL);
  		blobmsg_add_u32(&b, "link_id", i);
 +		blobmsg_add_u32(&b, "nstr_partner_mask", w1700k_nstr_mask(link));
  		blobmsg_add_macaddr(&b, "address", link->peer_addr);
  		blobmsg_add_macaddr(&b, "bssid", link->local_addr);
- 		blobmsg_close_table(&b, l);
+ 		if (link->nstr_bitmap_len == 2)
 --- a/src/utils/build_features.h
 +++ b/src/utils/build_features.h
 @@ -16,6 +16,8 @@
  		return 1;
  #endif
  #ifdef CONFIG_IEEE80211BE
-+	if (!strcmp(feat, "w1700k-nstr-v1"))
++	if (!strcmp(feat, "w1700k-nstr-v3"))
 +		return 1;
  	if (!strcmp(feat, "11be"))
  		return 1;

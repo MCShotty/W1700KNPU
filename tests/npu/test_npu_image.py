@@ -59,6 +59,8 @@ class ImageTests(unittest.TestCase):
                     'rro-wire': image.RRO_SESSION_BYTES}
         if (image.sha(code),image.sha(data)) != image.TX3_PAIR:
             expected['txdone'] = 12
+        if 'cdm4' in self.components:
+            expected['cdm4'] = image.CDM4_INDEX_BYTES
         self.assertEqual(len(bss),len(expected))
         self.assertEqual({row['component']: row['end'] - row['start'] for row in bss},expected)
         for row in bss:
@@ -179,24 +181,61 @@ class ImageTests(unittest.TestCase):
     def test_cdm4_contract(self):
         if 'cdm4' not in self.components:
             self.assertFalse(any(h['site'] == image.CDM4_SITE for h in self.manifest['hooks']))
-            self.assertEqual(self.raw_data[0x4800:0x5c28], bytes(0x1428))
+            self.assertEqual(self.raw_data[0x4754:0x6000], bytes(0x18ac))
             return
         args = self.arguments()
         self.assertEqual(self.code[0x9eb6:0x9eba], image.jal(image.CDM4_SITE, image.CODE + 0xf1ea, 1))
-        self.assertEqual(self.raw_data[0x4800:0x5c00], bytes(0x1400))
-        self.assertEqual(self.raw_data[0x5c00:0x5c10], image.CDM4_BYTES)
-        self.assertEqual(self.raw_data[0x5c10:0x5c28], bytes(24))
+        self.assertEqual(self.raw_data[0x4800:0x6000], bytes(0x1800))
+        self.assertEqual(self.raw_data[0x4754:0x4758], bytes(4))
+        self.assertEqual(self.raw_data[0x4758:0x4768], image.CDM4_BYTES)
+        self.assertEqual(self.raw_data[0x4768:0x4800], bytes(0x98))
         self.rejected('wrong-cdm4-header', initializers=args['initializers'][:1])
+        stale = deepcopy(args['initializers'])
+        for address, header in (image.CDM4_V1_HEADER, image.CDM4_V2_HEADER, image.CDM4_V3_HEADER):
+            stale[1].update(address=address, bytes=header.hex())
+            self.rejected('wrong-cdm4-header', initializers=stale)
+        submit = next(s for s in self.manifest['sections'] if s['section'] == '.cdm4_submit')
+        self.assertEqual(submit['start'], image.CDM4_SUBMIT)
+        mutant = deepcopy(self.manifest)
+        next(s for s in mutant['sections'] if s['section'] == '.cdm4_submit')['flags'] = 3
+        with self.assertRaisesRegex(ValueError, '^wrong-cdm4-submit$'):
+            image.validate(self.raw_code, self.raw_data, mutant)
+        for site, rd in image.CDM4_SUBMIT_CALLS:
+            mutant = deepcopy(self.manifest)
+            body = next(row for row in mutant['sections'] if row['section'] == '.cdm4')
+            code = bytearray(self.raw_code)
+            offset = site - image.CODE
+            code[offset:offset+4] = image.jal(site, image.CDM4_SUBMIT, 1-rd)
+            body['sha256'] = image.sha(code[body['start']-image.CODE:body['end']-image.CODE])
+            mutant['code']['sha256'] = image.sha(code)
+            with self.assertRaisesRegex(ValueError, '^wrong-cdm4-submit-call$'):
+                image.validate(bytes(code), self.raw_data, mutant)
+        for field, value in (('flags', 7), ('zero_fill', False), ('section', '.bss')):
+            mutant = deepcopy(self.manifest)
+            index = next(s for s in mutant['sections'] if s['section'] == '.cdm4_index')
+            index[field] = value
+            with self.assertRaisesRegex(ValueError, '^wrong-cdm4-index$'):
+                image.validate(self.raw_code, self.raw_data, mutant)
+        for offset in (image.CDM4_INDEX - image.CODE, len(self.raw_code) - 1):
+            data = bytearray(self.raw_code)
+            data[offset] = 1
+            mutant = deepcopy(self.manifest)
+            index = next(s for s in mutant['sections'] if s['section'] == '.cdm4_index')
+            index['sha256'] = image.sha(data[-image.CDM4_INDEX_BYTES:])
+            mutant['code']['sha256'] = image.sha(data)
+            with self.assertRaisesRegex(ValueError, '^nonzero-bss$'):
+                image.validate(bytes(data), self.raw_data, mutant)
         hooks = args['patches']
         self.rejected('incomplete-hook-set', patches=[h for h in hooks if h['site'] != image.CDM4_SITE])
         next(h for h in hooks if h['site'] == image.CDM4_SITE)['target'] += 2
         self.rejected('wrong-cdm4-hook', patches=hooks)
-        m = deepcopy(self.manifest)
-        payload = bytearray(self.raw_data)
-        payload[0x5c10] = 1
-        m['data']['sha256'] = image.sha(payload)
-        with self.assertRaisesRegex(ValueError, 'unaccounted-data'):
-            image.validate(self.raw_code, bytes(payload), m)
+        for offset in (0x4754, 0x4768, 0x4780, 0x47ff):
+            m = deepcopy(self.manifest)
+            payload = bytearray(self.raw_data)
+            payload[offset] = 1
+            m['data']['sha256'] = image.sha(payload)
+            with self.assertRaisesRegex(ValueError, 'unaccounted-data'):
+                image.validate(self.raw_code, bytes(payload), m)
 
     def test_rx_publish_symbol_owns_actual_executable_bytes(self):
         if self.manifest['profile'] != image.RX_PUBLISH_PROFILE:

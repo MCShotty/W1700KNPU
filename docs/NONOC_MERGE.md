@@ -1,6 +1,28 @@
 # Unified Experimental Non-OC Merge
 
-## Current comparison: 2026-12-07
+## OpenWrt main r39987 · January 1, 2027
+
+The [r6 build](../research/checkpoints/2027-01-01-tx8-image/REPORT.md) pins [dc90bac4ce](https://github.com/openwrt/openwrt/commit/dc90bac4ce4525d56c87a16a49ea81c9a59a40aa) and keeps all five feed pins. Ten commits since r39977 added VSC73xx support and updated U-Boot tools and libunwind. The clean replay applied 858 Linux patches. Linux remains at 6.18.71, the normalized selection contains 218 package names and nine additional feature settings and the CPU clock table is unchanged.
+
+Use mt76 `8ff5a5a1` release 18 and require `w1700k_latency=v5` on both TXQ modules. The [image comparison](../research/checkpoints/2027-01-01-tx8-image/IMAGE.json) confirms the kernel, board selection, network payload, firmware and module ABI for a private development build. Shipping remains on TX7.
+
+## OpenWrt main r39977 · January 1, 2027
+
+[OpenWrt 9b32d37015](https://github.com/openwrt/openwrt/commit/9b32d37015cb128db99eeb25725536bc907f7d56) splits `udbg` from ucode and assigns release 2 upstream. The local recipe now uses release 3 for the decoder change. The normalized configuration leaves the optional debugger unselected. All 227 previously selected packages remain selected. The [driver replay](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) predates this packaging-only change by one commit.
+
+## Experimental mainline comparison · January 1, 2027
+
+The [r6 selection](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) follows OpenWrt main `28faa2935cceac26a74835d579a14244a0fcee1b` at r39976. The six commits after r39970 changed Microchip and Qualcomm targets and host Python checks. The fresh export retained all five feed pins, reproduced the package selection and checked 183 OpenWrt and six LuCI files. Local mt76 release 17 reuses the selected PHY during a host burst decision. The CPU table, memory reservations, shipping TX7 lock and r5 comparison remain unchanged.
+
+## Experimental mainline comparison · December 31, 2026
+
+[TX8 r6](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) now follows `c7f7e5c86f463c81d583aab0ad1bfd8d4cd9c9d6` at r39970. The verified official W1700K image was r39961. The [source manifest](../firmware/tx8/r6-mainline.json) retains 72 carrier inputs. The new DSA changes are upstream backports, while the wifi-scripts r15 fallback and LuCI multi-radio membership handling are local. The CPU table and coherent reservation are unchanged.
+
+## Experimental mainline comparison · December 30, 2026
+
+[TX8 r6](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md) uses OpenWrt main `218fac3ebf7d68c9277de724252215edafa3085f` (`r39914`), Linux `6.18.71` and mt76 `8ff5a5a1`. The official AN7581 build marker observed during this sync was `r39898-365a1c4be6`. Main was 16 commits ahead. The [input manifest](../firmware/tx8/r6-mainline.json) pins all five feeds, imports 72 named carrier files and replaces the incompatible TX7 radio and decoder overlays. The non-OC CPU table and coherent DMA reservation remain board requirements. The original shipping lock stays at `fcc181b2`.
+
+## Shipping comparison from 2026-12-07
 
 The shipping project source lock is **`r38728-merged-3e2654d3e6-tx7`** (lock `fcc181b2`, [firmware/source-lock.json](../firmware/source-lock.json)): official OpenWrt integrated through `3e2654d3`, carrier `e5a5b349`, Linux **6.18.64**, `mt76` `0936617d` (`r7`, 8 local NPU patches), 8 Airoha kernel NPU/coherent-pool/PPE/QDMA/RRO patches, and the checked **TX7** RV32 pair (`3b28d3f2…` / `0d34c8c8…`, 23 components, 173 hooks, park-before-rings, TXFREE retry, and RX publication fences). Separately, experimental RV32 source reconstruction progressed through **W30** on `main` (`c4e2594`) and the **W31** draft on `codex/w31-npu-resource-wait-draft` (`9c0d677`); see [docs/NPU_REVERSE_ENGINEERING_MAP.md](NPU_REVERSE_ENGINEERING_MAP.md).
 

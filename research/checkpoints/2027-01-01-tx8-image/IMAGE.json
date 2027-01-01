@@ -1,0 +1,193 @@
+{
+  "scope": "Private local development build with temporary signing material. Default FIT content, package identity, driver byte comparisons, ABI and board configuration only. No signature trust, frozen producer binding, deployable qualification, boot, RF or hardware evidence.",
+  "physical": false,
+  "production_selected": false,
+  "world_completed": true,
+  "passed": true,
+  "version": "r39987-merged-dc90bac4ce-tx8-r6",
+  "filename": "openwrt-airoha-an7581-gemtek_w1700k-ubi-squashfs-sysupgrade.itb",
+  "sha256": "ce0c6c2dd125532cc3c98dbdbc064e40209cb88c35241300d1489710f0371f7d",
+  "bytes": 27751249,
+  "components": [
+    {
+      "name": "kernel-1",
+      "type": "kernel",
+      "sha256": "e57426918329d731375f3a600d050a8fd73a6e7504a77e683f68db73e5459876",
+      "verified_hashes": [
+        {
+          "algorithm": "sha1",
+          "value": "fe9120dfa9836428cca38113728c0ff63923cec7"
+        }
+      ]
+    },
+    {
+      "name": "fdt-1",
+      "type": "flat_dt",
+      "sha256": "558fcda2b34b1e18944fdef8696c1bdb9ba64827a3830b622365f03f308aa997",
+      "verified_hashes": [
+        {
+          "algorithm": "sha1",
+          "value": "fd9a5028db91293fb5285e673a2ebf653c4bf9d6"
+        }
+      ]
+    },
+    {
+      "name": "rootfs-1",
+      "type": "filesystem",
+      "sha256": "688da5e0372f628909feac154909ae27f102a7fb1077ef19c07eb2791c634a8a",
+      "verified_hashes": [
+        {
+          "algorithm": "sha1",
+          "value": "9abe37530f9af75dc708bbfb00e10fd959b1ea41"
+        }
+      ]
+    }
+  ],
+  "model": "Gemtek W1700K (OpenWrt U-Boot layout)",
+  "compatible": "gemtek,w1700k-ubi airoha,an7581 airoha,en7581",
+  "fit_configuration": {
+    "name": "config-1",
+    "kernel": "kernel-1",
+    "fdt": "fdt-1",
+    "rootfs": "rootfs-1"
+  },
+  "source_lock_sha256": "c913967e7ae02a6d3196f4e06d72ce8b52cec5bd5f2796f478005b2cf1b1e1ea",
+  "wifi_firmware_sha256": {
+    "mt7996_dsp.bin": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+    "mt7996_rom_patch.bin": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400",
+    "mt7996_wa.bin": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448",
+    "mt7996_eeprom.bin": "86611acc8560d05a8e18780838cf8400e82ba313cdc9329d0097422d591199d6",
+    "mt7996_eeprom_2i5i6i.bin": "22f5caa4400963ecacb840d8acb7c004260b567709b1c09c6e2309a6050d9f28",
+    "mt7996_wm.bin": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592"
+  },
+  "all_module_abi_checks": 80,
+  "pinned_module_bytes_verified": false,
+  "base_files": "1~dc90bac4ce-r6",
+  "compat_version": "2.0",
+  "supported_device": "gemtek,w1700k-ubi",
+  "kernel_image_sha256": "904ecf8b56b38e62e54cb89181e4d5aa5e13429f98d38785294223a78ffee1dd",
+  "installed_packages": 218,
+  "matched_driver_apks": 22,
+  "rootfs_verified_owner_and_mode_paths": 12,
+  "matched_files": {
+    "lib/modules/6.18.71/airoha_npu.ko": "3187a19411e75d25b0142b289ef43cea7fbde860c424fd8ac3892088894060a4",
+    "lib/modules/6.18.71/airoha-eth.ko": "b5d4df4cb6fa75ef0af0cc8b09fae57b01f243795a12b12b77b8bce44d310dd6",
+    "lib/modules/6.18.71/mt7530.ko": "7be2cc726379e449244d484eeefec816d3f2bf28ac58eeeb1f1400b8c2bf2bc0",
+    "lib/modules/6.18.71/mt7530-mmio.ko": "d866cc14c2342322726b70d68f78d199acaef82da866f43e08a516b16f101a11",
+    "lib/modules/6.18.71/nf_flow_table_inet.ko": "18c54eb55aedecdc2d106ed7bf77577778225577ef11bcc4f74f8500363d3bac",
+    "lib/modules/6.18.71/nft_flow_offload.ko": "7c9ebec68d91193fb168afa53a4df6370723246474a19cb0643d5615812b6be0",
+    "lib/modules/6.18.71/nf_conntrack_bridge.ko": "e1dd6287ba2b1cd90b54b18f33d26765ec6260966524b0b98f1a3544572d45dc",
+    "lib/modules/6.18.71/nf_flow_table.ko": "bb61138ed95ac87eb5c9868e211dcc857b4cffafc7b15e7eb76521b6d5214083",
+    "lib/modules/6.18.71/mt76.ko": "7687ff7220199d8e4c55520a7d59a4a8ec558730526cb2bffbe18a80f7478c82",
+    "lib/modules/6.18.71/mt76-connac-lib.ko": "f42ac896b1c05f436b47846f6c5876a1d30456d37382809d1009f2ef17eb5e45",
+    "lib/modules/6.18.71/mt7996e.ko": "0fafec387ee629e7be7d9d0b26e996e9b1233752ade0fea0618be0d3f6bf22d1",
+    "lib/modules/6.18.71/mac80211.ko": "4e233b025c3398c2cf8835bc317bbb7a60690167f3fa58cf9b82e45a43fa63d3",
+    "lib/modules/6.18.71/cfg80211.ko": "d937b8d0b5be4c70550b6d8163d776a41eae94ba460f0dee4dc75c2447dcfb7b",
+    "lib/modules/6.18.71/nft_meta_bridge.ko": "132a929c76852a728c0d26d046a1e7b159940858d9875defb31e94895bbc1106",
+    "lib/netifd/wireless/mac80211.sh": "7c6306403db59939bf48d94fc49ed5ca03392e2e6cf6c9a538af15c6bfd08341",
+    "usr/share/hostap/wdev.uc": "364d699bb5ca61a23c99d3bce95cafacb8545a518d496dcb0bb8fc59a0e15260",
+    "usr/share/ucode/wifi/hostapd.uc": "d0fce84726613df13a2182df9b89041e0b29210c06173ed08127e9f4b61a7bb2",
+    "etc/config/firewall": "b8f7d9385fea884355f5ca300a39ae179106f9537208a06cce2dec611a502fec",
+    "sbin/fw4": "10d55dffe0f722df86b8b2fa85732f9cbe493c7e5a1a8bf7b2525d18727cd235",
+    "usr/share/firewall4/main.uc": "f18a55a1cee1d2b467fc1a6356903cd98085224040dde1ec824d086ab100eac6",
+    "usr/share/firewall4/templates/ruleset.uc": "649b84c742e63ce1803ea41f7039741c43ccc6e84219162b657d508a5dfce331",
+    "usr/share/ucode/fw4.uc": "83cd3e86c5f3ddb9634914f8c5c0fa7a3188658f9397e05134c564ad320618a6",
+    "usr/libexec/rpcd/luci.airoha_flowsense": "03216df3651347c6950f015b1fcbb86418933bff94c7f07fcbc62083bcd6e7f3",
+    "usr/sbin/wpad": "1dffa02eb12cceaccf59d93f2d39e50f82aaa9139044607a0adb5d42ad770bd6",
+    "usr/bin/ucode": "0b09a54feaf7ad9a6e6ea912b53598b8c05c0252e64cce6ee97063125dcc72e2",
+    "usr/lib/ucode/nl80211.so": "09defd2e47bdcfda1aa6ef0f38bd87c22e3902ad398c64bc0df46b92989b7f66",
+    "lib/firmware/airoha/en7581_MT7996_npu_rv32.bin": "bd72e29a3d33d8486093a40ef2257f5a3dad89cb6390a4b35b8b519bbb121adf",
+    "lib/firmware/airoha/en7581_MT7996_npu_data.bin": "833d83cf325833d77a8ed2708c282b1fcef7a396d47b978d8ac5f8e4c72a326f",
+    "lib/firmware/airoha/w1700k-npu-pair.json": "07649fe3b7e9498c391d83f6ec14d3902f2bb8125be31057082423f68f4f6e99",
+    "lib/firmware/mediatek/mt7996/mt7996_wm.bin": "99020e57ff91fdee09b833f9d35f97ff70722d0ef32fa8b02f70c8d3c6f95592",
+    "lib/firmware/mediatek/mt7996/mt7996_wa.bin": "06106c918866c7ae3da47b27223da17030212a1a4adcb5c23871325291d06448",
+    "lib/firmware/mediatek/mt7996/mt7996_dsp.bin": "7c4d3854fbac6a09b511a5894dbad84c1a09327d98732ddf078fe62a472d228d",
+    "lib/firmware/mediatek/mt7996/mt7996_rom_patch.bin": "12e3b4cbb49bd175f8ef9be82f2bb36af47c441a645cc0be790b1f979fbae400"
+  },
+  "checked_pair": {
+    "code": "bd72e29a3d33d8486093a40ef2257f5a3dad89cb6390a4b35b8b519bbb121adf",
+    "data": "833d83cf325833d77a8ed2708c282b1fcef7a396d47b978d8ac5f8e4c72a326f"
+  },
+  "manifest_sha256": "07649fe3b7e9498c391d83f6ec14d3902f2bb8125be31057082423f68f4f6e99",
+  "hook_count": 174,
+  "rv32_core": {
+    "archive_sha256": "9daac321acb94feb9582ea935915a2f55b4bd63aa1bf55388520c85e3c08ae4a",
+    "object_count": 26,
+    "bootable_replacement": false
+  },
+  "cpu_opp_hz": [
+    500000000,
+    550000000,
+    600000000,
+    650000000,
+    700000000,
+    750000000,
+    800000000,
+    850000000,
+    900000000,
+    950000000,
+    1000000000,
+    1050000000,
+    1100000000,
+    1150000000,
+    1200000000
+  ],
+  "board_network": {
+    "wan": "wan",
+    "lan": [
+      "lan2",
+      "lan3",
+      "lan4"
+    ],
+    "switch_cpu_port": 6,
+    "internal_fixed_mbps": 10000,
+    "qdma_pool_mib": [
+      32,
+      16
+    ],
+    "wifi_bands": [
+      0,
+      1,
+      2
+    ],
+    "scope": "Compiled device-tree wiring. Negotiated link speeds and RF are unmeasured."
+  },
+  "dtb_sha256": "558fcda2b34b1e18944fdef8696c1bdb9ba64827a3830b622365f03f308aa997",
+  "extra_rootfs_checks": {
+    "fit_sha256": "ce0c6c2dd125532cc3c98dbdbc064e40209cb88c35241300d1489710f0371f7d",
+    "paths_compared": 1975,
+    "corrected_directories": [
+      "/",
+      "/etc",
+      "/usr",
+      "/usr/libexec",
+      "/usr/sbin",
+      "/www",
+      "/www/cgi-bin",
+      "/www/luci-static/resources/view/services"
+    ],
+    "same_path_inventory": true,
+    "private_directory_modes_retained": true,
+    "installed_gawk_matches": true,
+    "installed_busybox_matches": true,
+    "installed_flowsense_matches": true,
+    "isolated_copy_test": {
+      "pinned_files": 59,
+      "normalized_parent_directories": 81,
+      "input_modes": "0700 directories and 0600 files",
+      "source_unchanged": true
+    }
+  },
+  "installer_checks": {
+    "requested_names": 218,
+    "matched_names": 218,
+    "exact_constraints": {
+      "base-files": "1~dc90bac4ce-r6",
+      "libc": "1.2.6-r5",
+      "kernel": "6.18.71~86ecbc57cce410e47558cc2d1bd2ac8b-r1"
+    },
+    "signed_package_index_verified": true,
+    "empty_trust_control_rejected": true,
+    "local_development_key": true
+  }
+}

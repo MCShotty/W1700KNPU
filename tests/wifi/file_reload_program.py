@@ -34,6 +34,8 @@ let hostapd = { data: { pending_config: {} }, bss: {}, interfaces: {},
 function phy_is_fullmac() { return false; }
 function iface_config_macaddr_list(config) { return { [config.bss[0].bssid]: 0 }; }
 function iface_macaddr_init(phydev, config, addresses) { return addresses; }
+function iface_macaddr_move() { return true; }
+function iface_macaddr_sync() {}
 function iface_channel_switch() { die('Unexpected channel change'); }
 function wdev_remove() { die('Unexpected interface removal'); }
 function bss_macaddr_next() { die('Unexpected MAC allocation'); }
@@ -92,7 +94,8 @@ for (let mlo in [false, true]) {
     let route = !length(selected) ? 'none' : selected[0].files_only ? 'files' : 'full';
     push(rows, { name: (mlo ? 'mlo-' : 'ordinary-') + profile.name,
       mlo, changed_sae_hash: changed_hash, route, expected: profile.want,
-      passed: ok && route == profile.want && length(selected) <= 1, calls });
+      passed: ok && route == profile.want && length(selected) <= 1 &&
+              (!profile.inplace || length(filter(calls, op => op.operation == 'SET multi_ap_vlanid 17')) == 1), calls });
   }
 }
 let failures = filter(rows, row => !row.passed);
@@ -102,7 +105,7 @@ exit(length(failures) ? 1 : 0);
 '''
 
 
-def program(source):
+def program(source, common=COMMON):
     constants = []
     for pattern in [r'hostapd.data.file_fields = \{.*?\n\};',
                     r'hostapd.data.iface_fields = \{.*?\n\};',
@@ -110,21 +113,39 @@ def program(source):
         match = re.search(pattern, source, re.S)
         assert match, pattern
         constants.append(match[0])
-    return (PRELUDE + '\n'.join(constants) + '\n' + function(COMMON.read_text(), 'is_equal') + '\n' +
-            '\n\n'.join(function(source, name) for name in NAMES) + CASES)
+    names = list(NAMES)
+    cases = CASES
+    if 'function bss_list_prev_macaddr(' in source:
+        # Model only address allocation and external control I/O. Exercise the
+        # mainline matching and in-place reload paths in their original order.
+        names += ['bss_list_prev_macaddr', 'iface_start_failed', 'bss_ctrl_ok',
+                  'bss_qos_map_ctrl', 'bss_qos_map_apply', 'bss_inplace_field',
+                  'bss_inplace_changes', 'bss_find_inplace', 'bss_inplace_apply']
+        start = source.index('const BSS_INPLACE_FIELDS = {')
+        constants += ['let qos_map_ctrl;', source[start:source.index('\n};', start) + 3]]
+        cases = cases.replace("let rows = [];", r"""
+push(profiles,
+  { name: 'in-place-vlan', extra: 'multi_ap_vlanid=17\n', want: 'none', inplace: true },
+  { name: 'sae-and-in-place-vlan', file: '/sae', content: 'new-synthetic-passphrase\n',
+    extra: 'multi_ap_vlanid=17\n', want: 'full', inplace: true });
+let rows = [];""")
+    bodies = [function(source, name) for name in names]
+    return (PRELUDE + function(common.read_text(), 'is_equal') + '\n' +
+            '\n\n'.join(sorted(constants + bodies, key=source.find)) + cases)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--source', type=Path, default=SOURCE)
+    parser.add_argument('--build-root', type=Path, default=TREE)
+    parser.add_argument('--source', type=Path, help='Override the hostapd service script')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--ignore-sae-hash', action='store_true')
     args = parser.parse_args()
-    source = args.source.read_text()
+    source = (args.source or args.build_root / SOURCE.relative_to(TREE)).read_text()
     if args.ignore_sae_hash:
         assert 'delete new_cfg.hash.sae_password_file;' not in source
         anchor = '\tdelete new_cfg.hash.wpa_psk_file;'
         assert source.count(anchor) == 1
         source = source.replace(anchor, anchor + '\n\tdelete new_cfg.hash.sae_password_file;')
-    args.out.write_text(program(source))
+    args.out.write_text(program(source, args.build_root / COMMON.relative_to(TREE)))
     print(args.out)

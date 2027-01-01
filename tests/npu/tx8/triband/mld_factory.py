@@ -30,13 +30,14 @@ BSS = (17, 23, 31)
 
 
 class Guest:
-    def __init__(self, elf, names):
+    def __init__(self, elf, names, extra=None):
         self.elf = elf
         self.cpu = u = Uc(UC_ARCH_ARM64, UC_MODE_ARM)
         u.mem_map(0x1000, 0xC0000, UC_PROT_READ | UC_PROT_EXEC)
         u.mem_map(0x100000, 0x120000)
         text = factory.section(elf, ".text")
         funcs = {name: factory.sym(elf, name) for name in names}
+        funcs.update(extra or {})
         self.entry = {n: s for n, (s, _) in funcs.items()}
         for start, length in funcs.values():
             u.mem_write(start, text[start : start + length])
@@ -84,7 +85,12 @@ class Guest:
             assert c == 1200
             result = 0x12345000
         else:
-            assert service in ("is_amsdu_capable", "bmac_dump_txd", "bmac_dump_hif_txp"), service
+            assert service in (
+                "printk",
+                "is_amsdu_capable",
+                "bmac_dump_txd",
+                "bmac_dump_hif_txp",
+            ), service
         u.reg_write(X[0], result)
         u.reg_write(arm.UC_ARM64_REG_LR, pc + 4)
         u.reg_write(arm.UC_ARM64_REG_PC, pc + 4)
@@ -128,9 +134,7 @@ def station_records(elf):
     return records
 
 
-def descriptors(elf):
-    g = Guest(elf, ["bmac_write_mac_txd", "bmac_write_hif_txp"])
-    assert g.entry == {"bmac_write_mac_txd": 0x6120, "bmac_write_hif_txp": 0x68A4}
+def init_tx(g):
     # Model the DMA service called by the HIF builder, not an operation on real memory.
     g.services[0x68F4] = "dma_map"
     g.trap(0x68F4)
@@ -155,6 +159,99 @@ def descriptors(elf):
     g.put(params + 0x10, skb)
     g.put(skb + 0x70, 1200, 4)
     g.put(tx + 0x70, OUT)
+    return tx, params
+
+
+def role_changes(elf):
+    """Follow the stock update call into its local helper, then issue data
+    via the two real builders. A host role change is not a radio ACK.
+    """
+    update = "mtk_wsys_update_mld_sta_mld_id"
+    txd, txp = "bmac_write_mac_txd", "bmac_write_hif_txp"
+    g = Guest(elf, [update, txd, txp], extra={"replace_link": (0x80D0, 0xE8)})
+    assert g.entry[update] == 0x8B40
+    code = factory.section(elf, ".text")
+    for pc in (0x8B50, 0x8F10):
+        branch = struct.unpack_from("<i", code, pc)[0]
+        assert branch & 0xFC000000 == 0x94000000
+        imm = branch & 0x3FFFFFF
+        assert pc + 4 * ((imm ^ (1 << 25)) - (1 << 25)) == 0x80D0
+    tx, params = init_tx(g)
+    counts = {"promote": 0, "unchanged": 0, "collapse": 0, "paired_descriptors": 0}
+    for p, s, unused in permutations(range(3)):
+        for three in (False, True):
+            for leaving in (p, s, unused):
+                g.put(MLD, 2 + three, 1)
+                g.put(MLD + 0x20, PEERS[p])
+                g.put(MLD + 0x28, PEERS[s])
+                g.put(MLD + 0x88 + unused * 8, PEERS[unused] if three else 0)
+                assert g.run(update, MLD, PEERS[leaving]) == 0
+                a, b = p, s
+                if leaving == p:
+                    a = unused if three else s
+                if leaving == s:
+                    b = unused if three else p
+                assert (g.get(MLD + 0x20, 8), g.get(MLD + 0x28, 8)) == (PEERS[a], PEERS[b])
+                counts[
+                    "unchanged" if leaving == unused else "promote" if three else "collapse"
+                ] += 1
+                for tid in range(8):
+                    peer = (a, b)[tid & 1]
+                    g.put(tx + 0x78, PEERS[a])
+                    g.put(params + 0x30, tid, 1)
+                    g.put(params + 0x28, 0, 4)
+                    g.run(txd, CTX, PEERS[a], tx, params)
+                    assert g.get(OUT + 4) & 4095 == WCIDS[peer]
+                    g.run(txp, CTX, tx, params)
+                    assert (
+                        g.get(OUT + 0x25, 2) == WCIDS[peer] and g.get(OUT + 0x24, 1) == BSS[peer]
+                    )
+                    counts["paired_descriptors"] += 1
+    return counts
+
+
+def role_fields(elf):
+    """Read the vendor decoder's actual names, masks and shifts from ELF
+    relocations. Related stations and the two dispatch roles are distinct.
+    """
+    data = factory.section(elf, ".rodata")
+    names = factory.section(elf, ".rodata.str1.8")
+    strings = elf.get_section_index(".rodata.str1.8")
+    symbols = elf.get_section_by_name(".symtab")
+    fields = {}
+    for rel in elf.get_section_by_name(".rela.rodata").iter_relocations():
+        at = rel["r_offset"]
+        if not (0x121F8 <= at <= 0x12468 or 0x12810 <= at <= 0x12888):
+            continue
+        sym = symbols.get_symbol(rel["r_info_sym"])
+        if sym["st_shndx"] != strings:
+            continue
+        pos = sym["st_value"] + rel["r_addend"]
+        name = names[pos : names.index(b"\0", pos)].decode()
+        fields[at] = (name, *struct.unpack_from("<II", data, at + 8))
+    for offset in (0x121F8, 0x12810):
+        for i, label in enumerate(("PRI_MLD_BAND", "SEC_MLD_BAND")):
+            base = offset + i * 72
+            shift = 16 * i
+            assert fields[base] == (f"RELATED_IDX{i}", 4095 << shift, shift)
+            assert fields[base + 24] == (f"RELATED_BAND{i}", 3 << (shift + 12), shift + 12)
+            assert fields[base + 48] == (label, 3 << (shift + 14), shift + 14)
+    for i in range(8):
+        assert fields[0x122A0 + 24 * i] == (f"DISPATCH_POLICY{i}", 3 << (i * 2), i * 2)
+    assert fields[0x12408] == ("STR_BITMAP", 7 << 29, 29)
+    return {
+        "role_word_copies": 2,
+        "band_roles": ["PRI_MLD_BAND", "SEC_MLD_BAND"],
+        "str_bitmap_bits": 3,
+        "dispatch_fields": 8,
+        "dispatch_width": 2,
+    }
+
+
+def descriptors(elf):
+    g = Guest(elf, ["bmac_write_mac_txd", "bmac_write_hif_txp"])
+    assert g.entry == {"bmac_write_mac_txd": 0x6120, "bmac_write_hif_txp": 0x68A4}
+    tx, params = init_tx(g)
     cases = [0, 0]
     for p, s, air in permutations(range(3)):
         g.put(MLD + 0x20, PEERS[p])
@@ -211,6 +308,8 @@ def verify(modules):
     auto, fixed = descriptors(modules["mtk_hwifi"])
     return {
         "setup": records,
+        "roles": role_changes(modules["mtk_hwifi"]),
+        "fields": role_fields(modules["mt_wifi"]),
         "automatic": auto,
         "fixed": fixed,
         "scope": "Stock ARM64 descriptor generation with modeled peer records, no radio MCU.",

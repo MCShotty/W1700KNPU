@@ -23,8 +23,22 @@ RX_PUBLISH_SITE, RX_PUBLISH_ENTRY = CODE + 0xf5fe, CODE + 0x5402c
 RX_PUBLISH_SYMBOL, RX_PUBLISH_BEFORE = 'w1700k_rx_publish_owner', 'a2471cc0'
 CDM4_SITE, CDM4_ENTRY = CODE + 0x9eb6, CODE + 0x55000
 CDM4_SYMBOL, CDM4_BEFORE = 'w1700k_cdm4_forward', 'ef504033'
-CDM4_HEADER = SRAM + 0x5c00
-CDM4_BYTES = struct.pack('<4I', 0x31445741, 1, 0x4800, 128)
+CDM4_SUBMIT = CODE + 0x55600
+# Disabled tail call, successful dispatch after a miss, and a leased handoff.
+CDM4_SUBMIT_CALLS = ((CDM4_ENTRY + 0x0c, 0), (CDM4_ENTRY + 0x256, 1), (CDM4_ENTRY + 0x282, 1))
+CDM4_HEADER = SRAM + 0x4758
+CDM4_BYTES = struct.pack('<4I', 0x31445741, 4, 0x5000, 512)
+CDM4_INDEX, CDM4_INDEX_BYTES = CODE + 0x110000, 32768 * 8
+# Historical layouts are valid only for their exact published pairs.
+CDM4_V3_PAIR = ('fb13c3e964162476e9f0fca8cd60aae1f487b5973eaea62df348b000d10aa6c7',
+                '14de5a1a57eece033535f0529e0bf51ab259cefa9966d27dcb57129371288a2b')
+CDM4_V3_HEADER = (CDM4_HEADER, struct.pack('<4I', 0x31445741, 3, 0x5000, 512))
+CDM4_V2_PAIR = ('62f9eca70774f6404e6a15a7bf55e1d1ad343b9b3bf6f54451dcd47149e738b0',
+                '392c7db6b18cb8913d60087a36c5b40f60e608c8502ef7a55d665fa7c685d893')
+CDM4_V2_HEADER = (SRAM + 0x4780, struct.pack('<4I', 0x31445741, 2, 0x5000, 512))
+CDM4_V1_PAIR = ('bdb2188198f739d57fd0b669207a1d146184dee408469f92134319ca371aeca6',
+                'c085f36a3c8203d08dd17a4d25930fdbf97564adc13c277c03628e7e9cae5614')
+CDM4_V1_HEADER = (SRAM + 0x5c00, struct.pack('<4I', 0x31445741, 1, 0x4800, 128))
 RX_PUBLISH_PROFILE = 'mt7996-native-cold-v3'
 COMPONENTS = frozenset(('base', 'bridge', 'reset', 'allocator', 'txdone', 'order', 'headers',
                         'egress', 'packets', 'cold-pages', 'rx-stats', 'cold-packets', 'cold-tx', 'cold-descriptor', 'cold-tx-buffer', 'cold-rx-event', 'cold-txdone', 'cold-rx-pcie', 'cold-pcie-tail', 'cold-inode', 'rro-wire'))
@@ -139,7 +153,8 @@ def descriptor(code, payload):
     return struct.pack('<16I', *fields) + hashlib.sha256(code).digest() + hashlib.sha256(payload).digest()
 
 
-def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=False, rx_publish=False, cdm4=False):
+def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=False, rx_publish=False, cdm4=False,
+            cdm4_header=(CDM4_HEADER, CDM4_BYTES)):
     sites = HOOK_SITES - {CODE + off for off in TXDONE_RETURN} if previous else HOOK_SITES
     if cold_rings:
         sites = sites | {COLD_RING_CALL}
@@ -171,8 +186,8 @@ def profile(hooks, edits, initializers, slots, *, previous=False, cold_rings=Fal
     require(initializers and initializers[0]['address'] == STARTUP_ADDRESS and
             bytes.fromhex(initializers[0]['bytes']) == STARTUP_BYTES, 'wrong-startup-initializer')
     if cdm4:
-        require(len(initializers) == 2 and initializers[1]['address'] == CDM4_HEADER and
-                bytes.fromhex(initializers[1]['bytes']) == CDM4_BYTES, 'wrong-cdm4-header')
+        require(len(initializers) == 2 and initializers[1]['address'] == cdm4_header[0] and
+                bytes.fromhex(initializers[1]['bytes']) == cdm4_header[1], 'wrong-cdm4-header')
     else:
         require(len(initializers) == 1, 'wrong-startup-initializer')
     require(len(slots) == 3 and {s['address']: s['bytes'] for s in slots} == LOADER_SLOTS, 'wrong-loader-slots')
@@ -211,7 +226,21 @@ def assemble(code, data, components, patches, edits=(), initializers=(), loader_
         sizes[name] = {s.name: s['st_size'] for s in binary.get_section_by_name('.symtab').iter_symbols() if s.name}
         if name == 'cdm4':
             require(binary['e_entry'] == tables[name].get(CDM4_SYMBOL) == CDM4_ENTRY and
-                    tables[name].get('w1700k_native_band_forward') == CODE + 0xf1ea, 'wrong-cdm4-entry')
+                    tables[name].get('w1700k_cdm4_submit') == CDM4_SUBMIT and
+                    tables[name].get('w1700k_cdm4_log') == CODE + 0x48f4, 'wrong-cdm4-entry')
+            submit = binary.get_section_by_name('.cdm4_submit')
+            require(submit is not None and submit['sh_addr'] == CDM4_SUBMIT and
+                    submit['sh_size'] == sizes[name].get('w1700k_cdm4_submit') and
+                    submit['sh_type'] == 'SHT_PROGBITS' and submit['sh_flags'] == 6,
+                    'wrong-cdm4-submit')
+            # Pin the whole service including both return paths. The
+            # private handoff relies on s10 + 16, sp + 43 and the caller
+            # reloading s5, s8 and s9 before their next use.
+            require(sha(code[0x9da4:0x9fc8]) ==
+                    'efa6050378dcba45d1eadd91b63a65f3de449177ce9d20c164c691688e5d0670' and
+                    tables[name].get('w1700k_cdm4_resume') == CDM4_SITE + 4, 'wrong-cdm4-caller')
+            require(tables[name].get('w1700k_cdm4_index') == CDM4_INDEX and
+                    sizes[name].get('w1700k_cdm4_index') == CDM4_INDEX_BYTES, 'wrong-cdm4-index')
         if name == 'rx-publish':
             check_rx_publish_elf(binary)
         provenance[name] = dict(path=str(path), sha256=sha(Path(path).read_bytes()))
@@ -354,7 +383,11 @@ def validate(code, data, manifest):
             code[CDM4_SITE-CODE:CDM4_SITE-CODE+4] == jal(CDM4_SITE, CDM4_ENTRY, 1))
     if cdm4:
         components = components | {'cdm4'}
-    profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings, rx_publish=rx_publish, cdm4=cdm4)
+    cdm4_header = {CDM4_V1_PAIR: CDM4_V1_HEADER, CDM4_V2_PAIR: CDM4_V2_HEADER,
+                   CDM4_V3_PAIR: CDM4_V3_HEADER}.get(
+        pair_hashes, (CDM4_HEADER, CDM4_BYTES))
+    profile(hooks, edits, initializers, slots, previous=previous, cold_rings=cold_rings,
+            rx_publish=rx_publish, cdm4=cdm4, cdm4_header=cdm4_header)
     original = bytearray(code[:ORIGINAL_CODE_BYTES])
     for patch in hooks:
         site, before = patch['site'], bytes.fromhex(patch['before'])
@@ -395,8 +428,24 @@ def validate(code, data, manifest):
         require(code[entry-CODE:entry-CODE+16] == rx_publish_body(), 'rx-publish-readback')
     if cdm4:
         rows = [r for r in manifest['sections'] if r['component'] == 'cdm4']
+        if pair_hashes not in (CDM4_V1_PAIR, CDM4_V2_PAIR):
+            index = [row for row in rows if row['section'] == '.cdm4_index']
+            require(len(index) == 1 and index[0]['start'] == CDM4_INDEX and
+                    index[0]['end'] == CDM4_INDEX + CDM4_INDEX_BYTES == CODE + len(code) and
+                    index[0]['flags'] == 3 and index[0]['zero_fill'] is True, 'wrong-cdm4-index')
+            rows.remove(index[0])
+        limit = CDM4_ENTRY + 4096
+        if pair_hashes not in (CDM4_V1_PAIR, CDM4_V2_PAIR, CDM4_V3_PAIR):
+            submit = [r for r in rows if r['section'] == '.cdm4_submit']
+            require(len(submit) == 1 and submit[0]['start'] == CDM4_SUBMIT and
+                    submit[0]['end'] <= limit and submit[0]['flags'] == 6 and
+                    submit[0]['zero_fill'] is False, 'wrong-cdm4-submit')
+            for pc, rd in CDM4_SUBMIT_CALLS:
+                require(code[pc-CODE:pc-CODE+4] == jal(pc, CDM4_SUBMIT, rd), 'wrong-cdm4-submit-call')
+            rows.remove(submit[0])
+            limit = CDM4_SUBMIT
         require(len(rows) == 1 and rows[0]['section'] == '.cdm4' and rows[0]['flags'] == 6 and
-                rows[0]['start'] == CDM4_ENTRY and rows[0]['end'] <= CDM4_ENTRY + 4096 and
+                rows[0]['start'] == CDM4_ENTRY and rows[0]['end'] <= limit and
                 rows[0]['zero_fill'] is False, 'wrong-cdm4-section')
     page = CODE + 0x53000
     state = [row for row in manifest['sections'] if overlaps((row['start'], row['end']), (page, page + 4096))]
@@ -425,7 +474,8 @@ def validate(code, data, manifest):
     expected_data[:ORIGINAL_DATA_BYTES] = data[:ORIGINAL_DATA_BYTES]
     expected_data[STARTUP_ADDRESS - SRAM:STARTUP_ADDRESS - SRAM + len(STARTUP_BYTES)] = STARTUP_BYTES
     if cdm4:
-        expected_data[CDM4_HEADER - SRAM:CDM4_HEADER - SRAM + len(CDM4_BYTES)] = CDM4_BYTES
+        start, header = cdm4_header
+        expected_data[start - SRAM:start - SRAM + len(header)] = header
     for slot in slots:
         offset = slot['address'] - SRAM
         require(data[offset:offset + slot['bytes']] == bytes(slot['bytes']), 'provisioned-loader-slot')

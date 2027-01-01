@@ -1,0 +1,122 @@
+{
+  "physical": false,
+  "scope": "Two handoffs per flow in forward and reverse order. No clock or memory latency model.",
+  "guest_instructions": {
+    "sequential": {
+      "previous": {
+        "active": 512,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 112.84375,
+        "observer_per_offered_packet": 112.84375,
+        "whole_rx_service_per_offered_packet": 446.5078125
+      },
+      "current": {
+        "active": 512,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 104.90625,
+        "observer_per_offered_packet": 104.90625,
+        "whole_rx_service_per_offered_packet": 438.5703125,
+        "observer_on_previous_hits": 104.90625,
+        "alternate": 0,
+        "spill": 0
+      },
+      "identical_native_descriptor_writes": 3072
+    },
+    "v2_collision": {
+      "previous": {
+        "active": 8,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 110.75,
+        "observer_per_offered_packet": 47.01171875,
+        "whole_rx_service_per_offered_packet": 380.67578125
+      },
+      "current": {
+        "active": 512,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 104.90625,
+        "observer_per_offered_packet": 104.90625,
+        "whole_rx_service_per_offered_packet": 438.5703125,
+        "observer_on_previous_hits": 101.5,
+        "alternate": 0,
+        "spill": 0
+      },
+      "identical_native_descriptor_writes": 3072
+    },
+    "v3_collision": {
+      "previous": {
+        "active": 512,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 112.84375,
+        "observer_per_offered_packet": 112.84375,
+        "whole_rx_service_per_offered_packet": 446.5078125
+      },
+      "current": {
+        "active": 512,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 130.5,
+        "observer_per_offered_packet": 130.5,
+        "whole_rx_service_per_offered_packet": 464.1640625,
+        "observer_on_previous_hits": 130.5,
+        "alternate": 504,
+        "spill": 0
+      },
+      "identical_native_descriptor_writes": 3072
+    },
+    "random": {
+      "previous": {
+        "active": 415,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 112.33253012048193,
+        "observer_per_offered_packet": 99.765625,
+        "whole_rx_service_per_offered_packet": 433.4296875
+      },
+      "current": {
+        "active": 512,
+        "directory_word_reads": 96,
+        "observer_per_counted_packet": 113.5625,
+        "observer_per_offered_packet": 113.5625,
+        "whole_rx_service_per_offered_packet": 447.2265625,
+        "observer_on_previous_hits": 110.92530120481928,
+        "alternate": 98,
+        "spill": 30
+      },
+      "identical_native_descriptor_writes": 3072
+    },
+    "concentrated": {
+      "previous": {
+        "active": 128,
+        "directory_word_reads": 0,
+        "observer_per_counted_packet": 111.25,
+        "observer_per_offered_packet": 62.3125,
+        "whole_rx_service_per_offered_packet": 395.9765625
+      },
+      "current": {
+        "active": 512,
+        "directory_word_reads": 1504,
+        "observer_per_counted_packet": 158.65625,
+        "observer_per_offered_packet": 158.65625,
+        "whole_rx_service_per_offered_packet": 492.3203125,
+        "observer_on_previous_hits": 137.0,
+        "alternate": 64,
+        "spill": 384
+      },
+      "identical_native_descriptor_writes": 3072
+    }
+  },
+  "directory_sweep": {
+    "full_tables": 64,
+    "distinct_indices": 32768,
+    "calls": 65536,
+    "cold_directory_word_reads": 65536,
+    "warm_directory_word_reads": 0,
+    "modeled_completions": 65536
+  },
+  "placement_model": {
+    "modeled_tables": 1024,
+    "seed": 7581,
+    "previous_mean_active": 412.8134765625,
+    "current_active": 512,
+    "mean_direct": 27.6123046875,
+    "max_direct": 47
+  }
+}

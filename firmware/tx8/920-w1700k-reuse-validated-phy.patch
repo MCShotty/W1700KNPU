@@ -1,0 +1,126 @@
+Subject: [PATCH] mt7996: reuse the validated PHY and check backpressure once per TXQ choice
+
+--- a/mt7996/mac.c
++++ b/mt7996/mac.c
+@@ -985,7 +985,8 @@
+  */
+ static __always_inline struct mt7996_sta_link *
+ mt7996_tx8_live(struct mt76_dev *mdev, struct ieee80211_vif *vif,
+-		struct mt7996_sta *msta, u16 links, u8 id, u16 idx)
++		struct mt7996_sta *msta, u16 links, u8 id, u16 idx,
++		struct mt76_phy **active_phy)
+ {
+ 	struct ieee80211_bss_conf *conf;
+ 	struct mt7996_sta_link *sl;
+@@ -1011,6 +1012,9 @@
+ 	    READ_ONCE(phy->offchannel) || test_bit(MT76_RESET, &phy->state) ||
+ 	    !test_bit(MT76_STATE_RUNNING, &phy->state))
+ 		return NULL;
++	/* The TXQ stay check must use the PHY we just validated under RCU. */
++	if (active_phy)
++		*active_phy = phy;
+ 	return sl;
+ }
+ 
+@@ -1219,26 +1223,29 @@
+  * ownership. The current leg still needs a live WCID and usable queue.
+  */
+ static __always_inline bool
+-mt7996_tx8_stay(struct mt76_dev *mdev, struct mt7996_sta_link *sl, u8 ac,
++mt7996_tx8_stay(struct mt76_dev *mdev, struct mt76_phy *phy,
++		struct mt7996_sta_link *sl, u8 ac,
+ 		bool same_burst, bool away)
+ {
+-	u8 band = sl->wcid.phy_idx;
+-	struct mt76_phy *phy = READ_ONCE(mdev->phys[band]);
++	u8 band = phy->band_idx;
+ 	struct mt76_queue *q;
+ 	bool weak;
+ 	u32 load, queued;
+ 	u8 rssi;
+ 
+-	if (!phy || ac >= IEEE80211_NUM_ACS)
++	if (ac >= IEEE80211_NUM_ACS)
+ 		return false;
+ 	q = READ_ONCE(phy->q_tx[ac]);
+ 	if (!q)
+ 		return false;
+ 	queued = READ_ONCE(q->queued);
++	/* Check backpressure exactly once. Keep the burst decision
++	 * independent of the longer load and signal path on Cortex-A53.
++	 */
++	if (same_burst)
++		return !mt7996_tx8_blocked(q, queued);
+ 	if (mt7996_tx8_blocked(q, queued))
+ 		return false;
+-	if (same_burst)
+-		return true;
+ 
+ 	/* Bound the benefit of a move without reading the other queue.
+ 	 * Even an empty partner cannot beat this source by the margin.
+@@ -1260,6 +1267,7 @@
+ 	struct ieee80211_sta *sta = txq->sta;
+ 	struct mt7996_sta *msta = (void *)sta->drv_priv;
+ 	struct mt7996_sta_link *a, *b;
++	struct mt76_phy *active_phy;
+ 	u8 p, s, tid = txq->tid, ac = txq->ac;
+ 	u16 links, emlsr;
+ 	u32 pair, now = 0, gap = 0, hold = 0;
+@@ -1310,11 +1318,13 @@
+ 	/* Start with the last choice or the static preference. Only
+ 	 * walk the other leg when it could change the decision.
+ 	 */
+-	a = mt7996_tx8_live(mdev, vif, msta, links, pick ? s : p, pick ? pair >> 16 : pair);
++	a = mt7996_tx8_live(mdev, vif, msta, links, pick ? s : p,
++			     pick ? pair >> 16 : pair, &active_phy);
+ 	if (!emlsr && a && !test_bit(MT_WCID_FLAG_PS, &a->wcid.flags)) {
+ 		if (!adaptive)
+ 			goto chosen;
+-		if (!fresh && mt7996_tx8_stay(mdev, a, ac, gap <= 1 || hold, pick != preferred)) {
++		if (!fresh && mt7996_tx8_stay(mdev, active_phy, a, ac, gap <= 1 || hold,
++					       pick != preferred)) {
+ 			if (pick != preferred) {
+ 				u8 other = pick ? p : s;
+ 				u8 key = READ_ONCE(a->wcid.hw_key_idx);
+@@ -1336,7 +1346,7 @@
+ 	}
+ check_pair:
+ 	b = p == s ? NULL : mt7996_tx8_live(mdev, vif, msta, links, pick ? p : s,
+-					    pick ? pair : pair >> 16);
++					    pick ? pair : pair >> 16, NULL);
+ 	if (adaptive && a && b && ac < IEEE80211_NUM_ACS &&
+ 	    !test_bit(MT_WCID_FLAG_PS, &a->wcid.flags) &&
+ 	    !test_bit(MT_WCID_FLAG_PS, &b->wcid.flags)) {
+@@ -1422,8 +1432,8 @@
+ 		return -ENODEV;
+ 
+ 	links = mt7996_tx8_links(vif, msta, valid);
+-	a = mt7996_tx8_live(mdev, vif, msta, links, p, pair);
+-	b = mt7996_tx8_live(mdev, vif, msta, links, s, pair >> 16);
++	a = mt7996_tx8_live(mdev, vif, msta, links, p, pair, NULL);
++	b = mt7996_tx8_live(mdev, vif, msta, links, s, pair >> 16, NULL);
+ 	if (!a || !b || a->wcid.phy_idx == b->wcid.phy_idx || !mt7996_tx8_str(sta, p, s))
+ 		return -ENODEV;
+ 	key = READ_ONCE(a->wcid.hw_key_idx);
+--- a/mt7996/mmio.c
++++ b/mt7996/mmio.c
+@@ -20,7 +20,7 @@
+ MODULE_INFO(w1700k_tx8, "r6");
+ MODULE_INFO(w1700k_mlo, "v3");
+ MODULE_INFO(w1700k_roles, "v2");
+-MODULE_INFO(w1700k_latency, "v3");
++MODULE_INFO(w1700k_latency, "v5");
+ 
+ /* Host TX preferences, not a negotiated TID-to-link agreement. */
+ u8 tx8_third_tids;
+--- a/tx.c
++++ b/tx.c
+@@ -7,7 +7,7 @@
+ 
+ #define MT_TX_PS_GONE_TIMEOUT	HZ
+ 
+-MODULE_INFO(w1700k_latency, "v3");
++MODULE_INFO(w1700k_latency, "v5");
+ 
+ static int
+ mt76_txq_get_qid(struct ieee80211_txq *txq)

@@ -16,6 +16,16 @@ static void *decoder_calloc(size_t count, size_t size)
 #include NL80211_SOURCE
 #undef calloc
 
+/* 2026.12 stores the last error in each VM's registry. Keep the
+ * previous decoder as the TX7 / r5 control. */
+#ifdef W1700K_UCODE_VM_ERROR
+#define CLEAR_ERROR(vm) set_error(vm, 0, NULL)
+#define ERROR_CODE(vm) ucv_int64_get(ucv_array_get(uc_vm_registry_get(vm, "nl80211.error"), 0))
+#else
+#define CLEAR_ERROR(vm) set_error(0, NULL)
+#define ERROR_CODE(vm) last_error.code
+#endif
+
 static void check(int condition, const char *message)
 {
 	if (!condition) {
@@ -37,7 +47,7 @@ static void run_case(uc_vm_t *vm, const char *name, unsigned int messages,
 
 	allocation_call = 0;
 	fail_call = failure;
-	set_error(0, NULL);
+	CLEAR_ERROR(vm);
 	for (unsigned int i = 0; i < messages; i++) {
 		struct nl_msg *msg = nlmsg_alloc();
 		check(msg != NULL, "fixture message allocation failed");
@@ -64,11 +74,11 @@ static void run_case(uc_vm_t *vm, const char *name, unsigned int messages,
 		check(!strcmp(ucv_string_get(mac),
 			      "02:00:00:00:00:42"), "external address was not decoded");
 	}
-	code = last_error.code;
+	code = ERROR_CODE(vm);
 	check(code == ((EXPECT_ERROR && failure) ? NLE_NOMEM : 0), "decoder error propagation failed");
 	error = uc_nl_error(vm, 0);
 	check(!!error == !!code, "public error API lost the decoder failure");
-	check(last_error.code == 0, "public error API did not clear the error");
+	check(ERROR_CODE(vm) == 0, "public error API did not clear the error");
 	record = ucv_object_new(vm);
 	ucv_object_add(record, "name", ucv_string_new(name));
 	ucv_object_add(record, "messages", ucv_uint64_new(messages));

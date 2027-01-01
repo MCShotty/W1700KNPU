@@ -108,6 +108,8 @@ for (fixture in cases) {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', type=Path, default=OUT)
+    parser.add_argument('--decoder', type=Path, default=OUT.with_name('decoder-runtime.json'),
+                        help='Native converter receipt with the old and corrected message arrays')
     args = parser.parse_args()
     source = SOURCE.read_text()
     lock = json.loads((ROOT / 'firmware/source-lock.json').read_text())
@@ -119,7 +121,7 @@ def main():
     old = old.replace(NEW_CHECK, 'type(wdevs) != "array"').replace(NORMALIZE, '')
     old_functions = old[old.index('function mld_macaddr_canonical('):old.index('function mld_add_bss(')]
     assert sha(old_functions.encode()) == OLD_FUNCTIONS_SHA, 'Unexpected changes in the original enumeration function span'
-    native_path = OUT.with_name('decoder-runtime.json')
+    native_path = args.decoder
     native = json.loads(native_path.read_text(encoding='utf-8-sig'))
     def native_cases(variant):
         result = []

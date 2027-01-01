@@ -5,12 +5,12 @@ This extra check runs entirely offline and never starts a radio service.
 """
 
 import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import subprocess
 import tempfile
+from hashlib import sha256
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 WIFI = "package/network/config/wifi-scripts/files-ucode/usr/share/ucode/wifi/"
@@ -24,6 +24,22 @@ HOSTAP_PINS = {
     "src/drivers/driver.h": "9ade37648432fe5db17accd3890144dfb94d47853b8ba115e20d546bcad88445",
 }
 
+# Keep the earlier hostapd layout and the r6 per-BSS layout separate.
+MAINLINE_HOSTAP = {
+    "src/ap/wmm.c": "3cf39bb135350d3e68665a9c09b25d1deecff6f1b4be6c204cce69d988c93f46",
+    "src/common/ieee802_11_defs.h": "e208f27bef2e57a97fe7f61c7f01b75033ded85566919ec4f42a6d8ecccf5090",
+    "src/common/ieee802_11_common.h": "0bd9969ab20d5d826aca4727b6529080c69f49401e8016ed51f07e216a2c5797",
+    "src/ap/ap_config.c": "2b3e34b67bf3dcaaac7d3dbdee51f573f8257715d04fd705ea9b0dc726e2656a",
+    "src/common/ieee802_11_common.c": "100c496f9539cf082d7dce817ca410226725c03ad93c1ef06de767b7e379f6ad",
+    "src/drivers/driver_nl80211.c": "69157824b4f3b29d499f71c26f181c187b33cb90d1011608699d428bd900fdb2",
+    "src/drivers/driver.h": "210b444b6274f76ebfc7996f3a07333410846c18db4c9bf3a562a041b258a93a",
+}
+MAINLINE_WIFI = {
+    WIFI + "common.uc": "8fd436fe9f3dde1cf6bed0e385d60d02361258a9b554d897453f5ab0bc66714e",
+    WIFI + "ap.uc": "28cd35cf7e3b3ed753a7daf74e79fa64948bb67b0bbe7eb96f1f29ab30b66b35",
+    WIFI + "hostapd.uc": "d0fce84726613df13a2182df9b89041e0b29210c06173ed08127e9f4b61a7bb2",
+}
+
 
 def extract(s, first, last):
     start = s.index(first)
@@ -31,13 +47,16 @@ def extract(s, first, last):
     return s[start:stop]
 
 
-def generator(root, ucode, work):
+def channel_program(root, mainline):
     pins = {
         r["path"]: r["sha256"]
         for r in json.loads((ROOT / "firmware/source-lock.json").read_bytes())["openwrt"][
             "changed_files"
         ]
     }
+
+    if mainline:
+        pins = MAINLINE_WIFI
 
     def script(name):
         file = WIFI + name + ".uc"
@@ -57,6 +76,11 @@ let phy_capabilities={ht_capa:0,vht_capa:0,he_phy_cap:[],he_mac_cap:[],eht_phy_c
     for name in ("set_default", "append_raw", "append", "append_vars"):
         code += extract(common, "function " + name + "(", "\n};") + "\n"
     code += extract(device, "function device_htmode_append(", "\n}") + "\n"
+    return code
+
+
+def generator(root, ucode, work, mainline):
+    code = channel_program(root, mainline)
     code += """
 for (let config in [
   {band:'2g',hw_mode:'g',htmode:'EHT20',channel:6},
@@ -76,17 +100,19 @@ for (let config in [
     result = []
     for line in text.splitlines():
         cfg = json.loads(line)
-        burst = re.findall(r"^tx_queue_data2_burst=([\d.]+)$", cfg, re.M)
+        burst = re.findall(r"^tx_queue_data2_burst=([\d.]+)$", cfg, re.MULTILINE)
         assert len(burst) <= 1
         result.append(burst[0] if burst else None)
     assert [float(x or 0) for x in result] == [0, 2, 0, 0, 1.5]
     return result
 
 
-def compile_hostap(src, work):
+def compile_hostap(src, work, mainline):
+    pins = MAINLINE_HOSTAP if mainline else HOSTAP_PINS
+
     def read(name):
         data = (src / name).read_bytes()
-        assert sha256(data).hexdigest() == HOSTAP_PINS[name], name
+        assert sha256(data).hexdigest() == pins[name], name
         return data.decode()
 
     wmm = read("src/ap/wmm.c")
@@ -107,15 +133,28 @@ def compile_hostap(src, work):
         extract(parser, "static int valid_cw(", "\n}"),
         extract(parser, "int hostapd_config_tx_queue(", "\n}"),
     ]
+    if mainline:
+        snippets.append(extract(headers, "#define WLAN_EID_EDCA_PARAM_SET ", "\n"))
     (work / "types.inc").write_text("\n".join(snippets))
     functions = extract(wmm, "static inline u8 wmm_aci_aifsn(", "return pos;\n}")
     definitions = extract(config, "#define ecw2cw(ecw)", "#undef ecw2cw").replace(
         "struct hostapd_bss_config *bss;", ""
     )
-    assigns = extract(config, "conf->wmm_ac_params[0] = ac_be;", "conf->tx_queue[3] = txq_bk;")
+    if mainline:
+        # AP queue defaults are per radio. The values announced to clients
+        # and their change counters moved to individual BSS instances.
+        bss = extract(config, "void hostapd_config_defaults_bss(", "\n}")
+        ac = extract(bss, "const int aCWmin =", "1504 / 32, 0 };")
+        advertised = extract(
+            bss, "bss->wmm_ac_params[0] = ac_be;", "bss->wmm_ac_params[3] = ac_vo;"
+        )
+        assigns = extract(config, "conf->tx_queue[0] = txq_vo;", "conf->tx_queue[3] = txq_bk;")
+        assigns += "\n{\n" + ac + "\n" + advertised + "\n}\n"
+    else:
+        assigns = extract(config, "conf->wmm_ac_params[0] = ac_be;", "conf->tx_queue[3] = txq_bk;")
     (work / "selected.inc").write_text(
         functions
-        + "\nstatic void defaults(void) {\n"
+        + "\nstatic void defaults(struct hostapd_bss_config *bss) {\n"
         + definitions
         + "\nconf = &settings;\n"
         + assigns
@@ -128,6 +167,7 @@ def compile_hostap(src, work):
         [
             "gcc",
             "-std=gnu11",
+            *(["-DPER_BSS_WMM"] if mainline else []),
             "-O2",
             "-Wall",
             "-Werror",
@@ -147,10 +187,12 @@ def compile_hostap(src, work):
 
 def main(args):
     report = json.loads(args.replay.read_bytes())["wmm_factory"]
+    marker = args.openwrt / WIFI / "hostapd.uc"
+    mainline = sha256(marker.read_bytes()).hexdigest() == MAINLINE_WIFI[WIFI + "hostapd.uc"]
     with tempfile.TemporaryDirectory() as temp:
         work = Path(temp)
-        bursts = generator(args.openwrt, args.ucode, work)
-        exe = compile_hostap(args.hostapd, work)
+        bursts = generator(args.openwrt, args.ucode, work, mainline)
+        exe = compile_hostap(args.hostapd, work, mainline)
         result = {}
         for i, key in enumerate(("2g", "5g", "6g", "5g_zero", "5g_custom")):
             control = report["profiles"][key[:2]]
@@ -164,11 +206,15 @@ def main(args):
             result[key] = dict(burst=bursts[i], **raw)
     print(
         json.dumps(
-            dict(
-                profiles=result,
-                sources=HOSTAP_PINS,
-                scope="Selected ucode function with modeled radio capabilities and compiled hostapd extracts. No netlink, physical radio or firmware acknowledgement.",
-            ),
+            {
+                "profiles": result,
+                "sources": MAINLINE_HOSTAP if mainline else HOSTAP_PINS,
+                "per_bss": mainline,
+                "scope": (
+                    "Selected ucode generator and compiled hostapd extracts. "
+                    "Radio capabilities are modeled. No physical radio or firmware acknowledgment."
+                ),
+            },
             indent=2,
         )
     )

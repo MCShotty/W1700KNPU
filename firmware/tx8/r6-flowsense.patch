@@ -1,4 +1,4 @@
-Subject: [PATCH] luci-app-airoha-flowsense: report r6 Wi-Fi handoffs from the existing bind scan
+Subject: [PATCH] FlowSense: stream one PPE dump per dashboard poll and report verified MLO egress
 
 --- a/package/luci-app-airoha-flowsense/Makefile
 +++ b/package/luci-app-airoha-flowsense/Makefile
@@ -7,62 +7,215 @@ Subject: [PATCH] luci-app-airoha-flowsense: report r6 Wi-Fi handoffs from the ex
  
  PKG_VERSION:=1.1.9
 -PKG_RELEASE:=5
-+PKG_RELEASE:=6
++PKG_RELEASE:=8
  PKG_LICENSE:=Apache-2.0
  
  LUCI_TITLE:=LuCI Airoha FlowSense — Offload & PPE Monitor
 --- a/package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense
 +++ b/package/luci-app-airoha-flowsense/root/usr/libexec/rpcd/luci.airoha_flowsense
-@@ -115,12 +115,33 @@
- 		local file="$1" state_filter="$2" limit="$3"
- 		awk -v state_filter="$state_filter" -v limit="$limit" '
- 		BEGIN { total=0; shown=0; n4=0; n6=0 }
-+		# Support the legacy count-only file in the same read.
-+		NF == 1 && $1 ~ /^[0-9]+$/ && state_filter == "" { direct=$1+0; next }
- 		/^[0-9a-fA-F]+ / {
- 			state = $2
- 			if (state_filter != "" && state != state_filter) next
- 			total++
- 			if ($3 == "IPv4") n4++
- 			if ($3 == "IPv6") n6++
-+			# Count every active lease, including those beyond the 25-row
-+			# detail limit. Decimal strings survive both awk and JSON.
-+			if (state=="BND" && NF>=10 && length($1)==5 &&
-+			    $(NF-6) ~ /^path=(wired-to-wifi|wifi-to-wifi)$/ &&
-+			    $(NF-5) ~ /^kind=(bridge|routed)$/ &&
-+			    $(NF-4) ~ /^slot=[0-9]+$/ && substr($(NF-4),6)+0<128 &&
-+			    $(NF-3) ~ /^lease=[1-9][0-9]*$/ && count<128) {
-+				credit=""
-+				if ($NF=="source=npu-cdm4" && $(NF-2) ~ /^packets=[1-9][0-9]*$/ &&
-+				    $(NF-1) ~ /^bytes=[1-9][0-9]*$/)
-+					credit=sprintf(",\"packets\":\"%s\",\"bytes\":\"%s\"",substr($(NF-2),9),substr($(NF-1),7))
-+				# A slot can be reused while a long debugfs read runs.
-+				slot=substr($(NF-4),6)+0
-+				if (!(slot in seen) && (credit!="" || ($NF=="source=unavailable" &&
-+				    $(NF-2)=="packets=n/a" && $(NF-1)=="bytes=n/a"))) {
-+					seen[slot]=1
-+					air[++count]=sprintf("{\"index\":\"%s\",\"path\":\"%s\",\"kind\":\"%s\",\"lease\":\"%s\"%s}",$1,substr($(NF-6),6),substr($(NF-5),6),substr($(NF-3),7),credit)
-+				}
-+			}
- 			if (shown >= limit) next
- 			shown++
- 			if ($3 == "IPv4" || $3 == "IPv6") { type=$3; subtype=$4 }
-@@ -132,8 +153,10 @@
- 			entry[shown]=sprintf("{\"index\":\"%s\",\"state\":\"%s\",\"type\":\"%s\",\"proto\":\"%s\",\"orig\":\"%s\",\"new_flow\":\"%s\",\"eth\":\"%s\"}",$1,state,type,subtype,orig,new_flow,eth)
- 		}
- 		END {
--			printf "{\"total\":%d,\"ipv4\":%d,\"ipv6\":%d,\"entries\":[",total,n4,n6
-+			printf "{\"total\":%d,\"ipv4\":%d,\"ipv6\":%d,\"entries\":[", (total ? total : direct+0),n4,n6
- 			for(i=1;i<=shown;i++){if(i>1)printf ","; printf "%s",entry[i]}
-+			printf "],\"handoffs\":["
-+			for(i=1;i<=count;i++){if(i>1)printf ","; printf "%s",air[i]}
- 			printf "]}"
- 		}
- 		' "$file" 2>/dev/null || echo '{"total":0,"ipv4":0,"ipv6":0,"entries":[]}'
-@@ -142,23 +165,7 @@
- 	local bnd_json unb_json
+@@ -30,10 +30,13 @@
+ 		npu_clock=$(cat /sys/kernel/debug/clk/npu/clk_rate 2>/dev/null || echo 0)
+ 	fi
  
- 	if [ -f "$bind_file" ]; then
+-	local npu_cores=$(grep -c "airoha-npu-wdt" /proc/interrupts 2>/dev/null || echo 0)
+-
+-	local offload_bound=$(cat /sys/kernel/debug/ppe/bind 2>/dev/null | grep -c "^[0-9a-fA-F]")
+-	local offload_total=$(cat /sys/kernel/debug/ppe/entries 2>/dev/null | grep -c "^[0-9a-fA-F]")
++	local npu_cores=$(grep -c "airoha-npu-wdt" /proc/interrupts 2>/dev/null)
++
++	local offload_bound="$1" offload_total="$2"
++	if [ $# -lt 2 ]; then
++		offload_bound=$(grep -c '^[0-9a-fA-F]' /sys/kernel/debug/ppe/bind 2>/dev/null)
++		offload_total=$(grep -c '^[0-9a-fA-F]' /sys/kernel/debug/ppe/entries 2>/dev/null)
++	fi
+ 
+ 	local mem_info=$(dmesg | grep "reserved mem.*npu" | head -4)
+ 	local regions="[]"
+@@ -106,243 +109,219 @@
+ 		"${cpu_cur_freq:-0}" "${cpu_hw_freq:-0}" "${cpu_governor:-unknown}" "${cpu_avail_governors:-}" "${cpu_min_freq:-0}" "${cpu_max_freq:-0}" "${cpu_avail_freqs:-}" "${cpu_count:-0}" "${pll_freq:-0}"
+ }
+ 
++# "iw dev" reports the operating channel for each negotiated link ID.
++# Treat an unknown or ambiguous radio as unassigned, even on a named MLD.
++ap_link_map() {
++	iw dev 2>/dev/null | awk '
++	function flush(   l) {
++		if (!ap || name !~ /^[a-zA-Z0-9_.-]+$/) return
++		if (!mld) {
++			print name, "-", (radio == "" ? 3 : radio)
++			return
++		}
++		if (!links) print name, "?", 3
++		for (l=0; l<15; l++)
++			if (l in bands) print name, l, bands[l]
++	}
++	$1=="Interface" {
++		flush()
++		name=$2; ap=0; mld=0; links=0; id=-1; radio=""
++		for (j in bands) delete bands[j]
++		next
++	}
++	$1=="type" { ap=($2=="AP"); next }
++	$1=="MLD" && $2=="with" { mld=1; next }
++	$1=="-" && $2=="link" {
++		mld=1
++		id=($3=="ID" && $4~/^[0-9]+$/ && $4+0<15) ? $4+0 : -1
++		next
++	}
++	$1=="channel" && $3~/^\([0-9]+$/ {
++		f=substr($3,2)+0
++		b=(f>=2400 && f<2500) ? 0 : (f>=4900 && f<5925) ? 1 : (f>=5925 && f<=7125) ? 2 : 3
++		if (!mld) radio=b
++		else if (id>=0) {
++			if (id in bands && bands[id]!=b) b=3
++			bands[id]=b
++			links++
++		}
++	}
++	END { flush() }'
++}
++
+ get_ppe_entries() {
+-	local bind_file="/sys/kernel/debug/ppe/bind"
+-	local entries_file="/sys/kernel/debug/ppe/entries"
+-
+-	# Parse a PPE file into JSON entries array (awk function reused for both files)
+-	parse_ppe() {
+-		local file="$1" state_filter="$2" limit="$3"
+-		awk -v state_filter="$state_filter" -v limit="$limit" '
+-		BEGIN { total=0; shown=0; n4=0; n6=0 }
+-		/^[0-9a-fA-F]+ / {
+-			state = $2
+-			if (state_filter != "" && state != state_filter) next
+-			total++
+-			if ($3 == "IPv4") n4++
+-			if ($3 == "IPv6") n6++
+-			if (shown >= limit) next
+-			shown++
+-			if ($3 == "IPv4" || $3 == "IPv6") { type=$3; subtype=$4 }
+-			else if ($3 == "L2B" || $4 == "L2B") { type="L2B"; subtype="" }
+-			else { type=$3; subtype=$4 }
+-			orig=""; match($0,/orig=[^ ]+/); if(RSTART>0) orig=substr($0,RSTART+5,RLENGTH-5)
+-			new_flow=""; match($0,/new=[^ ]+/); if(RSTART>0) new_flow=substr($0,RSTART+4,RLENGTH-4)
+-			eth=""; match($0,/eth=[^ ]+/); if(RSTART>0) eth=substr($0,RSTART+4,RLENGTH-4)
+-			entry[shown]=sprintf("{\"index\":\"%s\",\"state\":\"%s\",\"type\":\"%s\",\"proto\":\"%s\",\"orig\":\"%s\",\"new_flow\":\"%s\",\"eth\":\"%s\"}",$1,state,type,subtype,orig,new_flow,eth)
++	local root="/sys/kernel/debug/ppe" radios summary counts payload
++	radios=$(ap_link_map)
++
++	# New kernels expose both BND and UNB in entries. Stream that table
++	# exactly once. Older kernels can have a separate count-only bind file.
++	# Do not put the full dump in a shell variable or on disk.
++	summary=$(
++	{
++		printf '%s\n' "$radios" | awk 'NF==3 && !seen[$1]++ {print $1, ($2=="-" ? $3 : 3), ($2=="-" ? 0 : 1)}' |
++		while read -r dev band multi; do
++			iw dev "$dev" station dump 2>/dev/null |
++				awk -v b="$band" -v ml="$multi" '$1=="Station" {print "@STA", b, $2, ml}'
++		done
++		ip neigh show 2>/dev/null | awk '{for (i=2;i<NF;i++) if ($i=="lladdr") print "@IP", $(i+1), $1}'
++		awk '$4!="*" {print "@NAME", $2, $4}' /tmp/dhcp.leases 2>/dev/null
++		for port in 1 2 3 4; do
++			bridge fdb show dev "lan$port" 2>/dev/null |
++				awk -v p="$port" '!/ self| permanent/ {print "@PORT", p, $1}'
++		done
++		if [ -r "$root/accounting" ] && [ -r "$root/entries" ]; then
++			printf '%s\n' '@ALL'
++			cat "$root/entries" || printf '\n@FAILED\n'
++			# Read cumulative commit counters after the active rows.
++			grep '^mlo_binds=' "$root/accounting"
++		else
++			if [ -r "$root/bind" ]; then
++				printf '%s\n' '@BIND'
++				cat "$root/bind" || printf '\n@FAILED\n'
++				printf '\n'
++			fi
++			if [ -r "$root/entries" ]; then
++				printf '%s\n' '@UNBOUND'
++				cat "$root/entries" || printf '\n@FAILED\n'
++			fi
++		fi
++	} 2>/dev/null | awk '
++	function mac(s) { return length(s)==17 && s~/^[0-9a-f][0-9a-f](:[0-9a-f][0-9a-f])+$/ }
++	function value(k,    v) {
++		if (!match($0, " " k "=[^ \t]+")) return ""
++		v=substr($0,RSTART+length(k)+2,RLENGTH-length(k)-2)
++		return v
++	}
++	function array3(a) { return sprintf("[%d,%d,%d]",a[0],a[1],a[2]) }
++	function emit(st,   i) {
++		printf "{\"total\":%d,\"ipv4\":%d,\"ipv6\":%d,\"entries\":[", total[st],n4[st],n6[st]
++		for(i=1;i<=shown[st];i++) printf "%s%s", (i>1?",":""), entry[st,i]
++		printf "]"
++	}
++	$1=="@FAILED" { failed=1; next }
++	$1=="@STA" {
++		m=tolower($3); if (!mac(m)) next
++		if (!(m in band)) clients[++nc]=m
++		if ($4==1) multi[m]=1
++		if (m in band && band[m]!=$2) band[m]=3
++		else band[m]=$2+0
++		next
++	}
++	$1=="@IP" {
++		m=tolower($2)
++		if (m in band && $3~/^[0-9.]+$/) {
++			if (!(m in ip)) ip[m]=$3
++			addr[$3]=band[m]
+ 		}
+-		END {
+-			printf "{\"total\":%d,\"ipv4\":%d,\"ipv6\":%d,\"entries\":[",total,n4,n6
+-			for(i=1;i<=shown;i++){if(i>1)printf ","; printf "%s",entry[i]}
+-			printf "]}"
++		next
++	}
++	$1=="@NAME" && $3~/^[a-zA-Z0-9._-]+$/ { host[tolower($2)]=substr($3,1,64); next }
++	$1=="@PORT" { m=tolower($3); if (mac(m)) port[m]=$2+0; next }
++	$1=="@ALL" || $1=="@BIND" || $1=="@UNBOUND" { mode=$1; next }
++	mode=="@BIND" && NF==1 && $1~/^[0-9]+$/ { direct=$1+0; next }
++	/^mlo_binds=[0-9]+ mlo_rejected=[0-9]+ band0=[0-9]+ band1=[0-9]+ band2=[0-9]+$/ {
++		split($1,t,"="); split($2,r,"=")
++		split($3,a,"="); split($4,b4,"="); split($5,c,"=")
++		commits=sprintf("{\"total\":\"%s\",\"rejected\":\"%s\",\"bands\":[\"%s\",\"%s\",\"%s\"]}",t[2],r[2],a[2],b4[2],c[2])
++		next
++	}
++	$1~/^[0-9a-fA-F]+$/ && ($2=="BND" || $2=="UNB" || $2=="FIN") {
++		state=$2
++		if (mode=="@UNBOUND" && state!="UNB") next
++		if (mode=="@BIND" && state!="BND") next
++		rows++
++		if (state=="FIN") next
++		total[state]++
++		if ($3=="IPv4") n4[state]++
++		if ($3=="IPv6") n6[state]++
++		eth=tolower(value("eth"))
++		orig=value("orig")
++		if (state=="BND") {
++			split(eth,endpoints,"->")
++			src=endpoints[1]; dst=endpoints[2]
++			if (src in band) cnt[src]++
++			if (src!=dst && dst in band) cnt[dst]++
++			if (src in port) pc[port[src]]++
++			if (dst in port && (!(src in port) || port[dst]!=port[src])) pc[port[dst]]++
++			# Hardware records the egress radio. A client can have several
++			# links, so MAC membership alone never selects an MLO band.
++			radio=value("mlo_band")
++			if (radio~/^[012]$/) {
++				bound[radio]++; active[radio]++
++			} else if (src in band || dst in band) {
++				b=(dst in band ? band[dst] : band[src])
++				if (b<3 && (!(src in band) || band[src]==b)) bound[b]++
++				else unknown++
++			}
++		} else {
++			split(orig,ipport,":")
++			if (ipport[1] in addr && addr[ipport[1]]<3) unbound[addr[ipport[1]]]++
+ 		}
+-		' "$file" 2>/dev/null || echo '{"total":0,"ipv4":0,"ipv6":0,"entries":[]}'
+-	}
+-
+-	local bnd_json unb_json
+-
+-	if [ -f "$bind_file" ]; then
 -		local _bnd_parsed=$(parse_ppe "$bind_file" "" 25)
 -
 -		# The bind file may be a plain-text count ("946\n" or "946" no newline)
@@ -80,12 +233,562 @@ Subject: [PATCH] luci-app-airoha-flowsense: report r6 Wi-Fi handoffs from the ex
 -			# Both external methods gave 0 — trust parse_ppe's own count
 -			bnd_json="$_bnd_parsed"
 -		fi
-+		bnd_json=$(parse_ppe "$bind_file" "" 25)
- 	else
- 		bnd_json='{"total":0,"ipv4":0,"ipv6":0,"entries":[]}'
+-	else
+-		bnd_json='{"total":0,"ipv4":0,"ipv6":0,"entries":[]}'
+-	fi
+-
+-	if [ -f "$entries_file" ]; then
+-		unb_json=$(parse_ppe "$entries_file" "UNB" 25)
+-	else
+-		unb_json='{"total":0,"ipv4":0,"ipv6":0,"entries":[]}'
+-	fi
+-
+-	# Per-band BND counts: collect client MACs per band, match against eth= in bind file
+-	local macs0 macs1 macs2 mldif mldsdir mst mmac
+-	macs0=$(iw dev 2>/dev/null | awk '/Interface phy[0-9]*\.0-/{print $2}' | while read -r iface; do
+-		iw dev "$iface" station dump 2>/dev/null | awk '/^Station/{print $2}'
+-	done)
+-	macs1=$(iw dev 2>/dev/null | awk '/Interface phy[0-9]*\.1-/{print $2}' | while read -r iface; do
+-		iw dev "$iface" station dump 2>/dev/null | awk '/^Station/{print $2}'
+-	done)
+-	macs2=$(iw dev 2>/dev/null | awk '/Interface phy[0-9]*\.2-/{print $2}' | while read -r iface; do
+-		iw dev "$iface" station dump 2>/dev/null | awk '/^Station/{print $2}'
+-	done)
+-	# MLO: MLD clients live on ap-mld* (no phyX.N- name), so the scan above misses
+-	# them and their offloaded flows never set band_bnd -> the frontend never leaves
+-	# the exact byte-rate. Classify each MLD station into every band it has a
+-	# link-N debugfs dir on.
+-	for mldif in $(iw dev 2>/dev/null | awk '/Interface/{i=$2} /type AP/{print i}'); do
+-		case "$mldif" in *-mld*) ;; *) continue ;; esac
+-		mldsdir="/sys/kernel/debug/ieee80211/phy0/netdev:${mldif}/stations"
+-		[ -d "$mldsdir" ] || continue
+-		for mst in "$mldsdir"/*/; do
+-			[ -d "$mst" ] || continue
+-			mmac=$(basename "$mst")
+-			[ -d "${mst}link-0" ] && macs0="${macs0}
+-${mmac}"
+-			[ -d "${mst}link-1" ] && macs1="${macs1}
+-${mmac}"
+-			[ -d "${mst}link-2" ] && macs2="${macs2}
+-${mmac}"
+-		done
+-	done
+-	macs0=$(printf '%s\n' "$macs0" | grep -v '^[[:space:]]*$' | tr '\n' '|' | sed 's/|$//')
+-	macs1=$(printf '%s\n' "$macs1" | grep -v '^[[:space:]]*$' | tr '\n' '|' | sed 's/|$//')
+-	macs2=$(printf '%s\n' "$macs2" | grep -v '^[[:space:]]*$' | tr '\n' '|' | sed 's/|$//')
+-
+-	local band_bnd="[0,0,0]"
+-	if [ -f "$bind_file" ]; then
+-		band_bnd=$(awk -v m0="$macs0" -v m1="$macs1" -v m2="$macs2" '
+-		function has(macs, eth,    n,arr,i,low) {
+-			if (macs == "") return 0
+-			low = tolower(eth)
+-			n = split(macs, arr, "|")
+-			for (i=1; i<=n; i++) if (arr[i] != "" && index(low, tolower(arr[i])) > 0) return 1
+-			return 0
+-		}
+-		/^[0-9a-fA-F]+ BND / {
+-			eth=""; match($0,/eth=[^ \t]+/); if (RSTART>0) eth=substr($0,RSTART+4,RLENGTH-4)
+-			# an MLD client is listed on EVERY band it has a link on, so
+-			# count its flows on each (else-if starved the higher bands)
+-			if (has(m0,eth)) c0++
+-			if (has(m1,eth)) c1++
+-			if (has(m2,eth)) c2++
+-		}
+-		END { printf "[%d,%d,%d]", c0+0, c1+0, c2+0 }
+-		' "$bind_file" 2>/dev/null || printf "[0,0,0]")
+-	fi
+-	bnd_json=$(printf '%s' "$bnd_json" | sed 's/}$/,"band_bnd":'"$band_bnd"'}/')
+-
+-	# Per-band UNB counts: IP-based matching (UNB flows lack eth= MAC info)
+-	# Cross-reference WiFi client MACs with ARP neighbour table to get per-band IPs,
+-	# then match UNB orig= source IP against those sets.
+-	local neigh
+-	neigh=$(ip neigh show 2>/dev/null | grep ' lladdr ')
+-	local ips0 ips1 ips2
+-	ips0=$(printf '%s\n' "$neigh" | awk -v macs="$macs0" '
+-		BEGIN{n=split(macs,a,"|");for(i=1;i<=n;i++)if(a[i]!="")m[tolower(a[i])]=1}
+-		m[tolower($5)]{printf "%s|",$1}' | sed 's/|$//')
+-	ips1=$(printf '%s\n' "$neigh" | awk -v macs="$macs1" '
+-		BEGIN{n=split(macs,a,"|");for(i=1;i<=n;i++)if(a[i]!="")m[tolower(a[i])]=1}
+-		m[tolower($5)]{printf "%s|",$1}' | sed 's/|$//')
+-	ips2=$(printf '%s\n' "$neigh" | awk -v macs="$macs2" '
+-		BEGIN{n=split(macs,a,"|");for(i=1;i<=n;i++)if(a[i]!="")m[tolower(a[i])]=1}
+-		m[tolower($5)]{printf "%s|",$1}' | sed 's/|$//')
+-
+-	local band_unb="[0,0,0]"
+-	if [ -f "$entries_file" ]; then
+-		band_unb=$(awk -v i0="$ips0" -v i1="$ips1" -v i2="$ips2" '
+-		function has(ips, ip,    n,arr,i) {
+-			if (ips == "") return 0
+-			n = split(ips, arr, "|")
+-			for (i=1; i<=n; i++) if (arr[i] == ip) return 1
+-			return 0
+-		}
+-		/^[0-9a-fA-F]+ UNB / {
+-			src=""
+-			match($0,/orig=[^ \t]+/)
+-			if (RSTART>0) {
+-				orig=substr($0,RSTART+5,RLENGTH-5)
+-				if (substr(orig,1,1) != "[") { n=split(orig,p,":"); src=p[1] }
+-			}
+-			if (src != "") {
+-				if (has(i0,src)) c0++
+-				if (has(i1,src)) c1++
+-				if (has(i2,src)) c2++
++		# Count every active lease, including those beyond the 25-row
++		# detail limit. Decimal strings survive both awk and JSON.
++		if (state=="BND" && NF>=10 && length($1)==5 &&
++		    $(NF-6) ~ /^path=(wired-to-wifi|wifi-to-wifi)$/ &&
++		    $(NF-5) ~ /^kind=(bridge|routed)$/ &&
++		    $(NF-4) ~ /^slot=[0-9]+$/ && substr($(NF-4),6)+0<512 &&
++		    $(NF-3) ~ /^lease=[1-9][0-9]*$/ && count<512) {
++			credit=""
++			if ($NF=="source=npu-cdm4" && $(NF-2) ~ /^packets=[1-9][0-9]*$/ &&
++			    $(NF-1) ~ /^bytes=[1-9][0-9]*$/)
++				credit=sprintf(",\"packets\":\"%s\",\"bytes\":\"%s\"",substr($(NF-2),9),substr($(NF-1),7))
++			# A slot can be reused while a long debugfs read runs.
++			slot=substr($(NF-4),6)+0
++			if (!(slot in seen) && (credit!="" || ($NF=="source=unavailable" &&
++			    $(NF-2)=="packets=n/a" && $(NF-1)=="bytes=n/a"))) {
++				seen[slot]=1
++				air[++count]=sprintf("{\"index\":\"%s\",\"path\":\"%s\",\"kind\":\"%s\",\"lease\":\"%s\"%s}",$1,substr($(NF-6),6),substr($(NF-5),6),substr($(NF-3),7),credit)
+ 			}
+ 		}
+-		END { printf "[%d,%d,%d]", c0+0, c1+0, c2+0 }
+-		' "$entries_file" 2>/dev/null || printf "[0,0,0]")
+-	fi
+-	unb_json=$(printf '%s' "$unb_json" | sed 's/}$/,"band_unb":'"$band_unb"'}/')
+-
+-	# Per-port BND counts for LAN ports using bridge FDB learned MACs
+-	local macs_p1 macs_p2 macs_p3 macs_p4
+-	macs_p1=$(bridge fdb show dev lan1 2>/dev/null | grep -v " self\| permanent" | awk '{print $1}' | tr '\n' '|' | sed 's/|$//')
+-	macs_p2=$(bridge fdb show dev lan2 2>/dev/null | grep -v " self\| permanent" | awk '{print $1}' | tr '\n' '|' | sed 's/|$//')
+-	macs_p3=$(bridge fdb show dev lan3 2>/dev/null | grep -v " self\| permanent" | awk '{print $1}' | tr '\n' '|' | sed 's/|$//')
+-	macs_p4=$(bridge fdb show dev lan4 2>/dev/null | grep -v " self\| permanent" | awk '{print $1}' | tr '\n' '|' | sed 's/|$//')
+-
+-	local port_bnd="[0,0,0,0]"
+-	if [ -f "$bind_file" ]; then
+-		port_bnd=$(awk -v m1="$macs_p1" -v m2="$macs_p2" -v m3="$macs_p3" -v m4="$macs_p4" '
+-		function has(macs, eth,    n,arr,i,low) {
+-			if (macs == "") return 0
+-			low = tolower(eth)
+-			n = split(macs, arr, "|")
+-			for (i=1; i<=n; i++) if (arr[i] != "" && index(low, tolower(arr[i])) > 0) return 1
+-			return 0
++		if (shown[state]>=25) next
++		proto=($3=="IPv4" || $3=="IPv6") ? $4 : ""
++		flow=value("new")
++		if (($3 proto orig flow eth) ~ /["\\[:cntrl:]]/) next
++		i=++shown[state]
++		entry[state,i]=sprintf("{\"index\":\"%s\",\"state\":\"%s\",\"type\":\"%s\",\"proto\":\"%s\",\"orig\":\"%s\",\"new_flow\":\"%s\",\"eth\":\"%s\"}",$1,state,$3,proto,orig,flow,eth)
++	}
++	END {
++		if (failed) exit 1
++		if (!total["BND"] && direct) { total["BND"]=direct; rows+=direct }
++		printf "%d %d %d %d %d\n",total["BND"],rows,bound[0],bound[1],bound[2]
++		printf "{\"bnd\":"
++		emit("BND")
++		printf ",\"handoffs\":["
++		for (i=1;i<=count;i++) printf "%s%s", (i>1?",":""), air[i]
++		printf "],\"mlo_active\":%s,\"unassigned\":%d,\"band_bnd\":%s,",array3(active),unknown,array3(bound)
++		printf "\"port_bnd\":[%d,%d,%d,%d],\"client_bnd\":[",pc[1],pc[2],pc[3],pc[4]
++		for (i=1;i<=nc;i++) {
++			m=clients[i]
++			printf "%s{\"mac\":\"%s\",\"band\":%d,\"multi\":%d,\"bnd\":%d,\"ip\":\"%s\",\"host\":\"%s\"}",(i>1?",":""),m,band[m],multi[m],cnt[m],ip[m],host[m]
+ 		}
+-		/^[0-9a-fA-F]+ BND / {
+-			eth=""; match($0,/eth=[^ \t]+/); if (RSTART>0) eth=substr($0,RSTART+4,RLENGTH-4)
+-			if      (has(m1,eth)) c1++
+-			else if (has(m2,eth)) c2++
+-			else if (has(m3,eth)) c3++
+-			else if (has(m4,eth)) c4++
+-		}
+-		END { printf "[%d,%d,%d,%d]", c1+0, c2+0, c3+0, c4+0 }
+-		' "$bind_file" 2>/dev/null || printf "[0,0,0,0]")
+-	fi
+-	bnd_json=$(printf '%s' "$bnd_json" | sed 's/}$/,"port_bnd":'"$port_bnd"'}/')
+-
+-	# Per-client BND counts: for each connected WiFi station, how many bound (offloaded)
+-	# flows carry its MAC in eth=. Reuses the per-band station MAC lists (macs0/1/2) and
+-	# the same eth= match as band_bnd/port_bnd. Counts per station independently (a
+-	# client<->client flow can credit both ends; the common client<->WAN flow matches
+-	# only the client MAC, so no double count in practice).
+-	# Per-client BND counts + IP/hostname. Feeds awk three tagged streams: @NEIGH lines
+-	# (ip neigh) -> mac->ipv4, @LEASE lines (/tmp/dhcp.leases) -> mac->hostname, then the
+-	# raw bind table for the eth= match. Marker prefixes keep them apart (bind rows start
+-	# with a hex index, never @NEIGH/@LEASE). Counts per station; IP/host are best-effort.
+-	local client_bnd="[]"
+-	if [ -f "$bind_file" ]; then
+-		client_bnd=$(
+-		{
+-			printf '%s\n' "$neigh" | sed 's/^/@NEIGH /'
+-			sed 's/^/@LEASE /' /tmp/dhcp.leases 2>/dev/null
+-			cat "$bind_file"
+-		} | awk -v m0="$macs0" -v m1="$macs1" -v m2="$macs2" '
+-		BEGIN {
+-			ntot=0
+-			c=split(m0,a,"|"); for(i=1;i<=c;i++) if(a[i]!=""){ mac[++ntot]=tolower(a[i]); bnd_band[ntot]=0; cnt[ntot]=0 }
+-			c=split(m1,a,"|"); for(i=1;i<=c;i++) if(a[i]!=""){ mac[++ntot]=tolower(a[i]); bnd_band[ntot]=1; cnt[ntot]=0 }
+-			c=split(m2,a,"|"); for(i=1;i<=c;i++) if(a[i]!=""){ mac[++ntot]=tolower(a[i]); bnd_band[ntot]=2; cnt[ntot]=0 }
+-		}
+-		$1=="@NEIGH" { ipx=$2; mcx=tolower($6); if(index(ipx,":")==0 && index(ipx,".")>0 && mcx!="" && !(mcx in mac2ip)) mac2ip[mcx]=ipx; next }
+-		$1=="@LEASE" { lm=tolower($3); lh=$5; gsub(/["\\]/,"",lh); if(lm!="" && lh!="" && lh!="*") mac2host[lm]=lh; next }
+-		/^[0-9a-fA-F]+ BND / {
+-			eth=""; match($0,/eth=[^ \t]+/); if(RSTART>0) eth=tolower(substr($0,RSTART+4,RLENGTH-4))
+-			if(eth=="") next
+-			for(i=1;i<=ntot;i++) if(index(eth,mac[i])>0) cnt[i]++
+-		}
+-		END {
+-			printf "["
+-			for(i=1;i<=ntot;i++){
+-				ip = (mac[i] in mac2ip) ? mac2ip[mac[i]] : ""
+-				host = (mac[i] in mac2host) ? mac2host[mac[i]] : ""
+-				if(i>1)printf ","
+-				printf "{\"mac\":\"%s\",\"ip\":\"%s\",\"host\":\"%s\",\"band\":%d,\"bnd\":%d}",mac[i],ip,host,bnd_band[i],cnt[i]
+-			}
+-			printf "]"
+-		}
+-		' 2>/dev/null || printf "[]")
+-	fi
+-	bnd_json=$(printf '%s' "$bnd_json" | sed 's/}$/,"client_bnd":'"$client_bnd"'}/')
+-
+-	printf '{"bnd":%s,"unb":%s}' "$bnd_json" "$unb_json"
++		printf "]},\"unb\":"
++		emit("UNB")
++		printf ",\"band_unb\":%s},\"mlo_binds\":%s}",array3(unbound),(commits!=""?commits:"null")
++	}')
++	counts=${summary%%'
++'*}
++	payload=${summary#*'
++'}
++	case "$counts" in
++		""|*[!0-9\ ]*) printf '%s' '{"bnd":{},"unb":{},"error":"PPE read failed"}'; return ;;
++	esac
++	if [ "$1" = 1 ]; then
++		# Pass a small tuple of decimal counts to the other dashboard
++		# readers. They keep their independent RPCs for older callers.
++		set -- $counts
++		printf '%s,"status":' "${payload%\}}"
++		get_status "$1" "$2"
++		printf ',"bypass":'
++		get_npu_bypass "$1"
++		printf ',"wifi":'
++		get_wifi_stats "$3" "$4" "$5" "$radios"
++		printf '}'
++	else
++		printf '%s' "$payload"
++	fi
+ }
+ 
+ get_token_info() {
+@@ -533,26 +512,34 @@
+ 	local enabled
+ 	enabled=$(echo "$1" | jsonfilter -e "@.enabled" 2>/dev/null)
+ 
+-	[ -z "$enabled" ] && enabled="0"
+-
+ 	if [ "$enabled" != "0" ] && [ "$enabled" != "1" ]; then
+ 		echo '{"error":"enabled must be 0 or 1"}'
+ 		return
  	fi
+ 
+-	if [ "$enabled" = "1" ]; then
+-		uci set firewall.@defaults[0].flow_offloading='1'
+-		uci set firewall.@defaults[0].flow_offloading_hw='1'
+-	else
+-		uci delete firewall.@defaults[0].flow_offloading 2>/dev/null
+-		uci delete firewall.@defaults[0].flow_offloading_hw 2>/dev/null
+-	fi
+-	uci commit firewall
+-	# Emit the same config.change event rpcd sends after a LuCI commit,
+-	# so procd reloads all firewall subscribers (firewall itself plus
+-	# bridge-hw-offload) instead of only firewall.
+-	ubus call service event '{ "type": "config.change", "data": { "package": "firewall" } }' >/dev/null 2>&1
+-	/etc/init.d/firewall reload >/dev/null 2>&1 &
++	local current
++	current=$(get_flow_offload)
++	if [ "$current" = "{\"enabled\":$enabled}" ]; then
++		printf '{"result":"ok","enabled":%d}' "$enabled"
++		return
++	fi
++
++	# Preserve the bridge preference across changes of routed mode.
++	# The firewall requires both hardware and bridge offload to use it.
++	if ! uci set "firewall.@defaults[0].flow_offloading=$enabled" ||
++	   ! uci set "firewall.@defaults[0].flow_offloading_hw=$enabled" ||
++	   ! uci commit firewall; then
++		printf '{"error":"Could not save flow offload settings"}'
++		return
++	fi
++
++	# procd already reloads the firewall on this event. A second reload
++	# would immediately tear down the flowtables it just created.
++	if ! ubus call service event '{ "type": "config.change", "data": { "package": "firewall" } }' >/dev/null 2>&1 &&
++	   ! /etc/init.d/firewall reload >/dev/null 2>&1; then
++		printf '{"error":"Settings saved but the firewall reload failed"}'
++		return
++	fi
+ 	printf '{"result":"ok","enabled":%d}' "$enabled"
+ }
+ 
+@@ -691,8 +678,13 @@
+ 	fi
+ 
+ 	# Find all AP interfaces
+-	local all_ifaces
+-	all_ifaces=$(iw dev 2>/dev/null | awk '/Interface/{iface=$2} /type AP/{print iface}')
++	local all_ifaces radios
++	if [ $# -ge 4 ]; then
++		radios=$4
++	else
++		radios=$(ap_link_map)
++	fi
++	all_ifaces=$(printf '%s\n' "$radios" | awk 'NF==3 && !seen[$1]++ {print $1}')
+ 
+ 	[ -z "$all_ifaces" ] && { printf '{"available":true,"bands":[]}'; return; }
+ 
+@@ -704,17 +696,20 @@
+ 	local is_mld=0   # set when an MLO (*-mld*) AP interface is present
+ 
+ 	for iface in $all_ifaces; do
+-		# MLO/MLD interface (e.g. ap-mld0): an MLD spans all bands under a
+-		# single netdev, so the phyX.N-apY name trick and the single-channel
+-		# frequency fallback don't apply. Classify each station by its
+-		# per-link debugfs instead (link-0/1/2 = 2.4/5/6 GHz on MT7996).
+-		case "$iface" in
+-		*-mld*)
++		# Match debugfs link directories to this AP's negotiated radio map.
++		local linkmap link spec band_idx
++		linkmap=$(printf '%s\n' "$radios" | awk -v i="$iface" '$1==i {print $2 ":" $3}')
++		case "$linkmap" in
++		-:*) band_idx=${linkmap#-:} ;;
++		*)
+ 			is_mld=1
+ 			local mdbg="/sys/kernel/debug/ieee80211/phy0/netdev:${iface}/stations"
+ 			local mfull b s bmacs bd frag
+ 			mfull=$(iw dev "$iface" station dump 2>/dev/null)
+-			for b in 0 1 2; do
++			for spec in $linkmap; do
++				link=${spec%:*}
++				b=${spec#*:}
++				[ "$b" -lt 3 ] || continue
+ 				case "$b" in
+ 					0) ifaces0="${ifaces0} ${iface}" ;;
+ 					1) ifaces1="${ifaces1} ${iface}" ;;
+@@ -722,12 +717,16 @@
+ 				esac
+ 				bmacs=""; frag=0
+ 				[ -d "$mdbg" ] && for s in "$mdbg"/*/; do
+-					if [ -d "${s}link-${b}" ]; then
++					if [ -d "${s}link-${link}" ]; then
+ 						bmacs="${bmacs} $(basename "$s")"
+-						frag=$((frag + $(cat "${s}link-${b}/rx_fragments" 2>/dev/null || echo 0)))
++						frag=$((frag + $(cat "${s}link-${link}/rx_fragments" 2>/dev/null || echo 0)))
+ 					fi
+ 				done
+-				case "$b" in 0) rxfrag0=$frag ;; 1) rxfrag1=$frag ;; 2) rxfrag2=$frag ;; esac
++				case "$b" in
++					0) rxfrag0=$((rxfrag0 + frag)) ;;
++					1) rxfrag1=$((rxfrag1 + frag)) ;;
++					2) rxfrag2=$((rxfrag2 + frag)) ;;
++				esac
+ 				[ -z "$bmacs" ] && continue
+ 				# Keep the MLD station visible on every linked band for
+ 				# counts/signal/rate, but STRIP its byte counters: iw shows one
+@@ -753,27 +752,7 @@
+ 			;;
+ 		esac
+ 
+-		# Determine band index.
+-		# Primary: parse interface name (phyX.N-apY → N is band index:
+-		#   0=2.4 GHz, 1=5 GHz, 2=6 GHz on MT7996).
+-		# Fallback: read operating frequency from iw dev info.
+-		local band_idx
+-		band_idx=$(printf '%s' "$iface" | sed -n 's/^[^.]*\.\([0-9][0-9]*\)-.*/\1/p')
+-
+-		if [ -z "$band_idx" ]; then
+-			local freq
+-			freq=$(iw dev "$iface" info 2>/dev/null | grep 'channel' | \
+-				grep -oE '[0-9]+' | awk '$0+0>1000{print $0+0; exit}')
+-			if [ -z "$freq" ] || [ "$freq" -le 0 ] 2>/dev/null; then
+-				continue
+-			elif [ "$freq" -ge 5925 ]; then
+-				band_idx=2
+-			elif [ "$freq" -ge 5000 ]; then
+-				band_idx=1
+-			else
+-				band_idx=0
+-			fi
+-		fi
++		[ "$band_idx" -lt 3 ] || continue
+ 
+ 		# Always register interface for tx_bytes tracking (independent of client state)
+ 		case "$band_idx" in
+@@ -823,12 +802,12 @@
+ 	# throughput reads 0 on MT7996 fw, so the gauge needle is driven from these
+ 	# real byte deltas instead. Both directions so uploads light the gauge too.
+ 	local sta_tx0 sta_tx1 sta_tx2 sta_rx0 sta_rx1 sta_rx2
+-	sta_tx0=$(printf '%s\n' "$dump0" | awk '/tx bytes:/{t+=$NF} END{printf "%d",t+0}')
+-	sta_tx1=$(printf '%s\n' "$dump1" | awk '/tx bytes:/{t+=$NF} END{printf "%d",t+0}')
+-	sta_tx2=$(printf '%s\n' "$dump2" | awk '/tx bytes:/{t+=$NF} END{printf "%d",t+0}')
+-	sta_rx0=$(printf '%s\n' "$dump0" | awk '/rx bytes:/{t+=$NF} END{printf "%d",t+0}')
+-	sta_rx1=$(printf '%s\n' "$dump1" | awk '/rx bytes:/{t+=$NF} END{printf "%d",t+0}')
+-	sta_rx2=$(printf '%s\n' "$dump2" | awk '/rx bytes:/{t+=$NF} END{printf "%d",t+0}')
++	sta_tx0=$(printf '%s\n' "$dump0" | awk '/tx bytes:/{t+=$NF} END{printf "%.0f",t+0}')
++	sta_tx1=$(printf '%s\n' "$dump1" | awk '/tx bytes:/{t+=$NF} END{printf "%.0f",t+0}')
++	sta_tx2=$(printf '%s\n' "$dump2" | awk '/tx bytes:/{t+=$NF} END{printf "%.0f",t+0}')
++	sta_rx0=$(printf '%s\n' "$dump0" | awk '/rx bytes:/{t+=$NF} END{printf "%.0f",t+0}')
++	sta_rx1=$(printf '%s\n' "$dump1" | awk '/rx bytes:/{t+=$NF} END{printf "%.0f",t+0}')
++	sta_rx2=$(printf '%s\n' "$dump2" | awk '/rx bytes:/{t+=$NF} END{printf "%.0f",t+0}')
+ 
+ 	# awk reads OLD prev_file and computes Mbps deltas before we overwrite it.
+ 	# prev format: now tx0 tx1 tx2 rx0 rx1 rx2  (7 fields; older 4-field files
+@@ -868,7 +847,7 @@
+ 	# HW (offload-surviving) per-band byte rates — exact where available:
+ 	#  - hwrx (uplink): per-band MAC MIB rx_ampdu_bytes (mt76 band_bytes debugfs,
+ 	#    driver patch 041). Counts at the MAC: sees NPU/WED-offloaded traffic AND
+-	#    every link of an MLD station. u32 accumulators -> modular delta.
++	#    every link of an MLD station. 64-bit accumulators. Rebase on reset.
+ 	#  - hwtx (downlink): sum of per-station fw ADM tx_bytes ('stats' debugfs,
+ 	#    driver patches 038/039). Exact for normal stations and an MLD's setup
+ 	#    link; the fw does not account an MLD's secondary-link DL (air_mbps
+@@ -879,25 +858,27 @@
+ 	if [ -r "$BB" ]; then
+ 		local mib_cur stx0=0 stx1=0 stx2=0 sf sv sb
+ 		mib_cur=$(awk '/Phy band/{b=$3} /rx_ampdu_bytes:/{v[b]=$2} END{printf "%.0f %.0f %.0f", v[0]+0, v[1]+0, v[2]+0}' "$BB" 2>/dev/null)
+-		for sf in /sys/kernel/debug/ieee80211/phy0/netdev:*/stations/*/stats \
+-			  /sys/kernel/debug/ieee80211/phy0/netdev:*/stations/*/link-*/stats; do
+-			[ -r "$sf" ] || continue
+-			case "$sf" in
+-				*/link-0/stats) sb=0 ;;
+-				*/link-1/stats) sb=1 ;;
+-				*/link-2/stats) sb=2 ;;
+-				*netdev:phy0.0-*) sb=0 ;;
+-				*netdev:phy0.1-*) sb=1 ;;
+-				*netdev:phy0.2-*) sb=2 ;;
+-				*) continue ;;
+-			esac
+-			sv=$(awk '/^tx_bytes:/{print $2}' "$sf" 2>/dev/null)
+-			case "$sb" in
+-				0) stx0=$((stx0 + ${sv:-0})) ;;
+-				1) stx1=$((stx1 + ${sv:-0})) ;;
+-				2) stx2=$((stx2 + ${sv:-0})) ;;
+-			esac
+-		done
++		local ap id b station
++		while read -r ap id b; do
++			[ -n "$ap" ] && [ "$b" -lt 3 ] || continue
++			for station in "/sys/kernel/debug/ieee80211/phy0/netdev:${ap}/stations/"*/; do
++				if [ "$id" = - ]; then
++					sf="${station}stats"
++				else
++					sf="${station}link-${id}/stats"
++				fi
++				[ -r "$sf" ] || continue
++				sb=$b
++				sv=$(awk '/^tx_bytes:/ && $2~/^[0-9]+$/ {print $2; exit}' "$sf" 2>/dev/null)
++				case "$sb" in
++					0) stx0=$((stx0 + ${sv:-0})) ;;
++					1) stx1=$((stx1 + ${sv:-0})) ;;
++					2) stx2=$((stx2 + ${sv:-0})) ;;
++				esac
++			done
++		done <<-EOF
++			$radios
++		EOF
+ 		local _hw
+ 		_hw=$(awk -v now="$now" -v m="$mib_cur" -v t0="$stx0" -v t1="$stx1" -v t2="$stx2" '
+ 			BEGIN {
+@@ -920,8 +901,7 @@
+ 					if (pt > 0 && now > pt) {
+ 						for (b = 0; b < 3; b++) {
+ 							d = c[b+1] - a[2+b]
+-							if (d < 0) d += 4294967296       # u32 wrap
+-							if (d < 0 || d > 2147483648) d = 0   # sanity
++							if (d < 0) d = 0   # r6 publishes a 64-bit accumulator
+ 							mb[b] = d * 8 / dt / 1000000
+ 						}
+ 						r0=sprintf("%.1f",mb[0]); r1=sprintf("%.1f",mb[1]); r2=sprintf("%.1f",mb[2])
+@@ -997,14 +977,19 @@
+ 	a0=$(_airsum "$dump0"); a1=$(_airsum "$dump1"); a2=$(_airsum "$dump2")
+ 	# Per-band BND count (gates auto-calibration to non-offloaded bands). Reuse client
+ 	# MACs from the dumps + the bind table (same match as getPpeEntries).
+-	local bn0=0 bn1=0 bn2=0
+-	if [ -f /sys/kernel/debug/ppe/bind ]; then
++	local bn0="${1:-0}" bn1="${2:-0}" bn2="${3:-0}"
++	if [ $# -lt 3 ] && [ -f /sys/kernel/debug/ppe/bind ]; then
+ 		local pm0 pm1 pm2 _bn
+ 		pm0=$(printf '%s\n' "$dump0" | awk '/^Station/{print $2}' | tr '\n' '|' | sed 's/|$//')
+ 		pm1=$(printf '%s\n' "$dump1" | awk '/^Station/{print $2}' | tr '\n' '|' | sed 's/|$//')
+ 		pm2=$(printf '%s\n' "$dump2" | awk '/^Station/{print $2}' | tr '\n' '|' | sed 's/|$//')
+ 		_bn=$(awk -v m0="$pm0" -v m1="$pm1" -v m2="$pm2" '
+ 			function has(macs, eth,   n,arr,i,low){ if(macs=="")return 0; low=tolower(eth); n=split(macs,arr,"|"); for(i=1;i<=n;i++) if(arr[i]!=""&&index(low,tolower(arr[i]))>0)return 1; return 0 }
++			/^[0-9a-fA-F]+ BND / && match($0,/ mlo_band=[012] /) {
++				b=substr($0,RSTART+10,1)+0
++				if (b==0) c0++; else if (b==1) c1++; else c2++
++				next
++			}
+ 			/^[0-9a-fA-F]+ BND /{ eth=""; match($0,/eth=[^ \t]+/); if(RSTART>0)eth=substr($0,RSTART+4,RLENGTH-4); if(has(m0,eth))c0++; if(has(m1,eth))c1++; if(has(m2,eth))c2++ }
+ 			END{printf "%d %d %d", c0+0,c1+0,c2+0}' /sys/kernel/debug/ppe/bind 2>/dev/null)
+ 		bn0=$(echo "$_bn"|awk '{print $1}'); bn1=$(echo "$_bn"|awk '{print $2}'); bn2=$(echo "$_bn"|awk '{print $3}')
+@@ -1145,12 +1130,13 @@
+ 
+ 	# Check UCI for hw offload setting
+ 	local hw_offload
+-	hw_offload=$(uci get firewall.@defaults[0].flow_offloading_hw 2>/dev/null)
++	hw_offload=0
++	[ "$(get_flow_offload)" = '{"enabled":1}' ] && hw_offload=1
+ 
+ 	# Read PPE bound entry count directly from debugfs
+-	local offload_bound=0
++	local offload_bound="${1:-0}"
+ 	local ppe_bind="/sys/kernel/debug/ppe/bind"
+-	if [ -r "$ppe_bind" ]; then
++	if [ $# -eq 0 ] && [ -r "$ppe_bind" ]; then
+ 		offload_bound=$(wc -l < "$ppe_bind" 2>/dev/null || echo 0)
+ 		# Subtract 1 if file has a header line (starts with non-numeric)
+ 		local first
+@@ -1215,7 +1201,8 @@
+ 	# NPU HW offload is ON + CAKE is configured on WAN = NPU bypasses CAKE.
+ 	# Bufferbloat management is inactive for offloaded flows.
+ 	local hw_offload
+-	hw_offload=$(uci get firewall.@defaults[0].flow_offloading_hw 2>/dev/null)
++	hw_offload=0
++	[ "$(get_flow_offload)" = '{"enabled":1}' ] && hw_offload=1
+ 
+ 	local cake_on_wan="false"
+ 	local wan_dev
+@@ -1290,7 +1277,7 @@
+ 
+ case "$1" in
+ 	list)
+-		echo '{"getStatus":{},"getPpeEntries":{},"getTokenInfo":{},"getFrameEngine":{},"getTxStats":{},"getVlanOffload":{},"setVlanOffload":{"enabled":"int"},"getFlowOffload":{},"setFlowOffload":{"enabled":"int"},"getPppoeOffload":{},"setPppoeOffload":{"enabled":"int"},"getDeviceMode":{},"getWanHealth":{},"getJitterResult":{},"getWifiStats":{},"getBridgeStats":{},"getNpuBypass":{},"getConflictAlerts":{},"getEthStats":{}}'
++		echo '{"getStatus":{},"getPpeEntries":{"dashboard":"int"},"getTokenInfo":{},"getFrameEngine":{},"getTxStats":{},"getVlanOffload":{},"setVlanOffload":{"enabled":"int"},"getFlowOffload":{},"setFlowOffload":{"enabled":"int"},"getPppoeOffload":{},"setPppoeOffload":{"enabled":"int"},"getDeviceMode":{},"getWanHealth":{},"getJitterResult":{},"getWifiStats":{},"getBridgeStats":{},"getNpuBypass":{},"getConflictAlerts":{},"getEthStats":{}}'
+ 		;;
+ 	call)
+ 		case "$2" in
+@@ -1298,7 +1285,8 @@
+ 				get_status
+ 				;;
+ 			getPpeEntries)
+-				get_ppe_entries
++				read -r input
++				get_ppe_entries "$(printf '%s' "$input" | jsonfilter -e '@.dashboard' 2>/dev/null)"
+ 				;;
+ 			getTokenInfo)
+ 				get_token_info
 --- a/package/luci-app-airoha-flowsense/htdocs/luci-static/resources/view/airoha_flowsense/status.js
 +++ b/package/luci-app-airoha-flowsense/htdocs/luci-static/resources/view/airoha_flowsense/status.js
+@@ -18,7 +18,7 @@
+ 
+ /* ── RPC Declarations ── */
+ var callNpuStatus        = rpc.declare({ object: 'luci.airoha_flowsense', method: 'getStatus' });
+-var callPpeEntries       = rpc.declare({ object: 'luci.airoha_flowsense', method: 'getPpeEntries' });
++var callPpeEntries       = rpc.declare({ object: 'luci.airoha_flowsense', method: 'getPpeEntries', params: ['dashboard'] });
+ var callTokenInfo        = rpc.declare({ object: 'luci.airoha_flowsense', method: 'getTokenInfo' });
+ var callFrameEngine      = rpc.declare({ object: 'luci.airoha_flowsense', method: 'getFrameEngine' });
+ var callTxStats          = rpc.declare({ object: 'luci.airoha_flowsense', method: 'getTxStats' });
 @@ -495,6 +495,50 @@
  		) + '\n';
  	}
@@ -147,12 +850,129 @@ Subject: [PATCH] luci-app-airoha-flowsense: report r6 Wi-Fi handoffs from the ex
  	}
  
  	var s = '';
-@@ -544,6 +589,8 @@
+@@ -518,7 +563,7 @@
+ 	// (backend matches station MACs from `iw station dump` against eth= in the bind
+ 	// table); self-filters to WiFi clients. Each direction is its own HW slot.
+ 	var clients = (bnd.client_bnd && Array.isArray(bnd.client_bnd)) ? bnd.client_bnd.slice() : [];
+-	var bandLbl = ['2.4 GHz', '5 GHz', '6 GHz'];
++	var bandLbl = ['2.4 GHz', '5 GHz', '6 GHz', 'unknown'];
+ 	clients.sort(function(a, b) { return (b.bnd || 0) - (a.bnd || 0); });
+ 	var offCount = 0, maxBnd = 0;
+ 	clients.forEach(function(c) { if ((c.bnd || 0) > 0) offCount++; if ((c.bnd || 0) > maxBnd) maxBnd = c.bnd || 0; });
+@@ -538,12 +583,32 @@
+ 			var nameStr = c.host || c.ip || '—';
+ 			s += sp(wht, pad(nameStr, CW.name)) + '  ' +
+ 			     sp(grey, pad(c.mac || '?', CW.mac)) + '  ' +
+-			     sp(mute, pad(bandLbl[c.band] || ('band' + c.band), CW.band)) + '  ' +
++			     sp(mute, pad(c.multi ? 'MLO' : (bandLbl[c.band] || 'unknown'), CW.band)) + '  ' +
+ 			     sp(cCol, pad(String(n), CW.bnd)) + '  ' +
+ 			     sp(cCol, '█'.repeat(barLen)) + '\n';
  		});
  	}
  	s += '\n';
++
++	// Egress slots are current, bind decisions are cumulative, and
++	// neither proves RF transmission. Keep the driver's decimal strings.
++	var mlo = ppe.mlo_binds;
++	if (mlo && Array.isArray(mlo.bands) && mlo.bands.length === 3 &&
++	    Array.isArray(bnd.mlo_active) && bnd.mlo_active.length === 3 &&
++	    mlo.bands.concat(mlo.rejected, mlo.total, bnd.mlo_active).every(function(n) {
++		    return /^[0-9]+$/.test(String(n));
++	    })) {
++		s += sp(cyn, '■ MLO EGRESS') + '  ' + sp(wht, mlo.total + ' binds') +
++		     '  ' + sp(mute, mlo.rejected + ' rejected') + '\n';
++		s += sp(sep, divLine) + '\n';
++		s += sp(mute, 'Band       Active slots   Total binds') + '\n';
++		mlo.bands.forEach(function(total, i) {
++			s += sp(wht, pad(bandLbl[i], 11) + pad(String(bnd.mlo_active[i]), 15) + total) + '\n';
++		});
++		s += '\n';
++	}
 +
 +	s += handoffRows();
  
  	// BND section
  	s += sp(cyn,'■ BND') + '  ' + sp(wht, bndTot+' flows');
+@@ -1283,19 +1348,13 @@
+ 	var spLbl    = _ethSpeed(up ? (port.speed || 0) : 0);
+ 	var portClr  = up ? (isWan ? '#00ffff' : '#00ff00') : '#555';
+ 	var dimOp    = up ? '1' : '0.4';
+-	// Footer: WAN shows wired BND (total minus per-band WiFi BND); LAN ports show per-port BND from bridge FDB match
++	// The WAN panel shows system totals. Subtracting station matches cannot identify WAN traffic.
+ 	var footerTxt, footerClr;
+ 	if (isWan) {
+ 		if (up) {
+ 			var bndTotal  = (ppe && ppe.bnd) ? (ppe.bnd.total || 0) : 0;
+-			var bandBnd   = (ppe && ppe.bnd && ppe.bnd.band_bnd) ? ppe.bnd.band_bnd : [0,0,0];
+-			var wifiBnd   = (bandBnd[0]||0) + (bandBnd[1]||0) + (bandBnd[2]||0);
+-			var wiredBnd  = Math.max(0, bndTotal - wifiBnd);
+ 			var unbTotal  = (ppe && ppe.unb) ? (ppe.unb.total || 0) : 0;
+-			var bandUnb   = (ppe && ppe.unb && ppe.unb.band_unb) ? ppe.unb.band_unb : [0,0,0];
+-			var wifiUnb   = (bandUnb[0]||0) + (bandUnb[1]||0) + (bandUnb[2]||0);
+-			var wiredUnb  = Math.max(0, unbTotal - wifiUnb);
+-			footerTxt = 'BND: ' + wiredBnd + '  UNB: ' + wiredUnb;
++			footerTxt = 'PPE BND ' + bndTotal + '  UNB ' + unbTotal;
+ 			footerClr = '#00c8ff';
+ 		} else {
+ 			footerTxt = '';
+@@ -1460,27 +1519,23 @@
+ }
+ 
+ /* ── Main View ── */
++function loadDashboard() {
++	// Share one immutable poll across all panels. Keep the legacy RPC
++	// fallback for older backends during a LuCI package upgrade.
++	var snapshot = callPpeEntries(1);
++	return Promise.all([
++		snapshot.then(function(p) { return p.status || callNpuStatus(); }),
++		snapshot, callTokenInfo(), callFrameEngine(), callGetVlanOffload(),
++		callTxStats(), callGetDeviceMode(),
++		snapshot.then(function(p) { return p.bypass || callGetNpuBypass(); }),
++		callGetWanHealth(), callGetJitterResult(), callGetConflictAlerts(),
++		snapshot.then(function(p) { return p.wifi || callGetWifiStats(); }),
++		callGetBridgeStats(), callGetFlowOffload(), callGetPppoeOffload(), callGetEthStats()
++	]);
++}
++
+ return view.extend({
+-	load: function() {
+-		return Promise.all([
+-			callNpuStatus(),        // d[0]
+-			callPpeEntries(),       // d[1]
+-			callTokenInfo(),        // d[2]
+-			callFrameEngine(),      // d[3]
+-			callGetVlanOffload(),   // d[4]
+-			callTxStats(),          // d[5]
+-			callGetDeviceMode(),    // d[6]
+-			callGetNpuBypass(),     // d[7]
+-			callGetWanHealth(),     // d[8]
+-			callGetJitterResult(),  // d[9]
+-			callGetConflictAlerts(),// d[10]
+-			callGetWifiStats(),     // d[11]
+-			callGetBridgeStats(),   // d[12]
+-			callGetFlowOffload(),   // d[13]
+-			callGetPppoeOffload(),  // d[14]
+-			callGetEthStats()       // d[15]
+-		]);
+-	},
++	load: loadDashboard,
+ 
+ 	render: function(data) {
+ 		injectCSS();
+@@ -1532,15 +1587,7 @@
+ 		]);
+ 
+ 		poll.add(L.bind(function() {
+-			return Promise.all([
+-				callNpuStatus(), callPpeEntries(), callTokenInfo(), callFrameEngine(),
+-				callGetVlanOffload(), callTxStats(),
+-				callGetDeviceMode(), callGetNpuBypass(),
+-				callGetWanHealth(), callGetJitterResult(), callGetConflictAlerts(),
+-				callGetWifiStats(), callGetBridgeStats(),
+-				callGetFlowOffload(), callGetPppoeOffload(),
+-				callGetEthStats()
+-			]).then(L.bind(function(d) {
++			return loadDashboard().then(L.bind(function(d) {
+ 				injectCSS();
+ 				var st=d[0]||{}, ppe=d[1]||{}, ti=d[2]||{}, fe=d[3]||{};
+ 				var vo=d[4]||{}, txs=d[5]||{}, dm=d[6]||{};

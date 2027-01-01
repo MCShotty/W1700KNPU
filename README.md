@@ -2,33 +2,44 @@
 
 Canonical workspace for the **Gemtek MXF-W1700K** (Airoha AN7581 / EN7581 SoC + MediaTek MT7996 tri-band Wi-Fi 7) non-overclocked OpenWrt port and full NPU reverse-engineering and implementation effort.
 
-## TX8 r6 tri-band experiment · December 29, 2026
+## TX8 r6 on OpenWrt main · January 1, 2027
 
-[Third-radio trial and egress accounting](research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) · [Board checks](research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) · [Emulation results](research/checkpoints/2026-12-29-tx8-air-cdm4/CHECKS.json)
+[Build and emulation report](research/checkpoints/2027-01-01-tx8-image/REPORT.md) · [Validation](research/checkpoints/2027-01-01-tx8-image/CHECKS.json) · [Instruction counts](research/checkpoints/2027-01-01-tx8-image/PERFORMANCE.json) · [Image comparison](research/checkpoints/2027-01-01-tx8-image/IMAGE.json) · [Guest results](research/checkpoints/2027-01-01-tx8-image/GUESTS.json) · [Source pins](firmware/tx8/r6-mainline.json)
 
-**Three radio requests can be outstanding for one MLO client in emulation.** A third station ID can stall the MT7996 in power save. The r6 driver keeps two firmware-approved IDs. Optional `tx8_third_tids` steering requires a matching radio acknowledgment for each new path. It defaults to zero. Simultaneous transmission on air still needs a W1700K and a capable client.
+**Use a fresh experimental export.** This version follows OpenWrt main `r39987-dc90bac4ce`, Linux `6.18.71` and mt76 `8ff5a5a1`. The shipping source lock stays on TX7. The r5 comparison is separate. RF delivery, hardware throughput and cold recovery require physical testing.
 
-**Wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi** now have packet and byte counters for eligible routed and bridged PPE flows. The r6 NPU counts successful radio handoffs in up to 128 shared slots. Observation is on by default. FlowSense shows active counts. Use the [snapshot comparison tool](tools/tx8_wifi_delta.py) for isolated bursts. Verify CDM4 flow numbers on hardware before enabling TC deltas.
+| Matched r6 components | Revision |
+| --- | --- |
+| mt76 / mac80211 / hostapd | r18 / r27 / r8 |
+| wifi-scripts / firewall4 / ucode / FlowSense | r15 / r3 / r3 / r8 |
+| Ethernet and radio module tags | `qdma-v10`, `w1700k_mlo=v3`, `w1700k_latency=v5`, `w1700k_roles=v2` |
+| [Checked firmware](firmware/tx8-r6.json) | CDM4 v4, CODE `bd72e29a…`, DATA `833d83cf…` |
 
-[Hardware flow defaults and Wi-Fi 7 multi-link changes](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md) · [Test results](research/checkpoints/2026-12-29-tx8-mlo/CHECKS.json)
+The private development image passed 80 kernel module ABI checks. Its kernel and symbol-bearing board tree matched the local build byte for byte. The [network payload check](tests/npu/tx8/check_offload_build.py) compared 33 files, including 14 driver modules after OpenWrt stripping. This is an offline result. No router was contacted or flashed.
 
-Fresh r6 configurations enable both OpenWrt flow-offload settings. A preserved firewall configuration can override those defaults. Hardware offload can bypass SQM/CAKE. The new AP path passes client restrictions to the radio, handles eMLSR mode updates and selects an awake link before choosing a transmit ring. Use the matched r6 packages together. Physical radio timing, negotiated TID-to-link mapping and eMLMR remain open.
+**Hardware forwarding.** Fresh r6 configurations request routed and trusted LAN bridge hardware offload. Existing UCI settings survive upgrades. LuCI can control LAN bridge offload separately. Offload can bypass SQM/CAKE. Unsupported flows can still use the host. If the bridge hook fails, the firewall retries with routed hardware offload before its normal recovery path.
 
-[Direct G2 and QDMA v4](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) · [Factory G2 investigation](research/checkpoints/2026-12-28-tx8-g2/REPORT.md) · [Wi-Fi flow accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md) · [Radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md) · [Wi-Fi admission and burst results](research/checkpoints/2026-12-28-tx8-admission/REPORT.md) · [Factory replay and r6 results](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) · [Hardware test protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md) · [Matched r6 files](firmware/tx8-r6.json)
+**Adaptive multi-link operation.** The host schedules eligible bursts using the two firmware-approved transmit roles. At PPE admission, the AP can choose an eligible link using current queues, channel occupancy and signal. A bound flow keeps its radio until aging or teardown. No extra per-packet ARM selector runs on the bound path. The 2.4 GHz radio uses group 0. Both 5 and 6 GHz use group 1. All three bands participated in emulation across different pairs. A third simultaneous transmit station ID for one client remains unverified and disabled.
 
-The Gemtek option-5 selector assigns 2.4 GHz to group 0 and **both 5 and 6 GHz to group 1**. TX8 r6 restores two 1,024-entry host rings, separates the downstream radio depths and allows simultaneous 5/6 GHz forwarding for validated destinations. Ambiguous MLO destinations use the host fallback. The firmware and compiled driver tests establish offline behavior. Actual throughput still requires the board.
+The 6,425-decision Clang replay reduced the mean adaptive overhead from **185.02 to 57.99 ARM64 instructions** at 250 Hz. The target uses 100 Hz. Its OpenWrt GCC build measured **82.98 extra instructions**, down from 87.41 in the earlier GCC build. Four overlapping flows took four PPE lookups across 754 packets in each arm. Use `tx8_latency_tids=0xf9` for best effort, voice and video, `0xf0` for voice and video, or `0` for the fixed split. Priorities cannot distinguish applications that share a TID.
+
+**Virtual networking.** The [wired](tests/npu/tx8/virt_net.py) and [Wi-Fi](tests/npu/tx8/virt_wifi.py) guests checked IP forwarding, NAT, bridge offload, PPPoE and VLAN 201. All four wired runs preserved 257 neighboring software flows while retiring 256 for a single peer. All 16 Wi-Fi runs restored traffic after reconnecting. The 20 boots delivered 42,212 test IP packets. The guests use a test initramfs. The optional `--fit` check compares their kernel and packaged files against a trusted local image.
+
+**Link counters.** Run `ucode tx8_mlo_stats.uc <interface> 1000` using the [read-only sampler](tools/tx8_mlo_stats.uc) for a one-second interval on a matched running build. Omit `1000` for cumulative readings. The sampler checks the individual peers before summing and omits their identities from the report.
+
+**Accounting.** The NPU retains 512 shared directional counters for wired-to-Wi-Fi and Wi-Fi-to-Wi-Fi handoffs. A 513th eligible flow can still bind. For observation use `tx8_cdm4_accounting=1`, `tx8_cdm4_limit=512` and `tx8_cdm4_spill=1`. Leave TC credit off pending board validation. FlowSense separates currently bound MLO slots from cumulative bind decisions. The [redacted snapshot tool](tools/tx8_counter_snapshot.sh) and [interval checker](tools/tx8_wifi_delta.py) support `--mlo-binds` and `--all-active 512` in separate runs.
 
 ```sh
-# Requires the two pinned Git object stores described in the r6 report.
+# Use the pinned carrier and mt76 stores described in the mainline report.
 python3 tests/npu/tx8/replay.py --revision r6
 python3 tools/tx8_candidate.py --revision r6 --destination .build/tx8-r6
 ```
 
-Use a fresh r6 export with **mt76 release 12, mac80211 release 22, hostapd release 12, QDMA v5 and FlowSense release 6**. The checked r6 firmware pair has changed. Its optional WMM guard uses radio airtime and host completions. G0/G1 provide 91 flow counters per bank and can include routed Wi-Fi ingress. The opt-in direct G2 mode checks each bank against ordinary counters before permitting up to 126 additional unmetered wired entries. The ARM64 simulation held 434 directional bindings with both banks qualified. Physical attribution and throughput still need a board test.
+**Package check.** For a trusted local r6 build, the [offload checker](tests/npu/tx8/check_offload_build.py) accepts `--openwrt` and `--fit` alongside its kernel and wireless build paths. It compares the selected FIT kernel and network files with Kbuild and unpacked APKs. Run the complete image verifier separately.
 
-The [read-only snapshot tool](tools/tx8_counter_snapshot.sh) reports each bank's progress without client addresses. The older QDMA downlink probes remain separate from the new NPU counters. G2 accounting defaults to off. See the [hardware checks](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md#hardware-validation) before selecting a mode.
+The [RX benchmark](research/checkpoints/2026-12-29-tx8-latency/REPORT.md) covered ten 512-flow workloads. The concentrated case fell from 492.32 to 358.24 RV32 instructions per packet. [G0/G1 and optional G2](research/checkpoints/2026-12-28-tx8-g2-direct/REPORT.md) are separate from the 512 Wi-Fi egress counters. G2 defaults to off. The emulator held 434 directional bindings with both banks qualified. Physical attribution remains open.
 
-The default build stays on TX7. Omitting `--revision` from the TX8 commands selects r5.
+Earlier evidence covers the [upstream guest comparison](research/checkpoints/2027-01-01-tx8-network/REPORT.md), [channel and switch port](research/checkpoints/2026-12-31-tx8-virt/REPORT.md), [mainline admission code](research/checkpoints/2026-12-30-tx8-mainline/REPORT.md), [counter placement](research/checkpoints/2026-12-29-tx8-placement/REPORT.md), [MLD station roles](research/checkpoints/2026-12-29-tx8-scale/REPORT.md), [Wi-Fi 7](research/checkpoints/2026-12-29-tx8-mlo/REPORT.md), [factory G2](research/checkpoints/2026-12-28-tx8-g2/REPORT.md), [accounting](research/checkpoints/2026-12-28-tx8-wifi-accounting/REPORT.md), [radio counters](research/checkpoints/2026-12-28-tx8-counters/REPORT.md), [admission](research/checkpoints/2026-12-28-tx8-admission/REPORT.md), [factory replay](research/checkpoints/2026-12-28-tx8-triband/REPORT.md) and the [hardware protocol](research/checkpoints/2026-12-28-tx8-triband/HARDWARE.md).
 
 ## TX8 r5 development candidate · December 28, 2026
 

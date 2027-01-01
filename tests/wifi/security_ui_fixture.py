@@ -18,6 +18,8 @@ def program(source, form):
     method = form[start:end].replace('\tupdateDefaultValue', 'function updateDefaultValue', 1)
     common = '\n'.join(function(source, name) for name in
                        ['w1700kFormValue', 'eht_compat_default', 'add_dependency_permutations'])
+    if 'w1700kDeviceNames(' in function(source, 'eht_compat_default'):
+        common += '\n' + function(source, 'w1700kDeviceNames')
     start = source.index("o = ss.taboption('encryption', form.Flag, 'gcmp256'")
     end = source.index("o = ss.taboption('encryption', form.Flag, 'transition_disable'", start)
     options = 'function buildOptions(ss) { let o;\n' + source[start:end] + '\n}'

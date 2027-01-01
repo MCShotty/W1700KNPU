@@ -1,0 +1,653 @@
+{
+  "scope": "Unicorn ARM64 instruction counts in the host TXQ selector and its linked helpers, including the native architected timer accessor on the 100 Hz build. Queue demand, counter inputs and delivery are modeled. Fixed PPE flows do not enter this selector per packet.",
+  "physical": false,
+  "compiler": "Clang 21.1.8 -O2",
+  "control_commit": "36a3beba632c83a6e5e54bbd7721f30bdd11f15e",
+  "tested_source": "5e75bda624550e505640e929bb402d6e406b4b8a",
+  "workload_sha256": "4e7d9260daaf21ece22c0847baebff8daa984f371da6f74db15d6a37fd6dd396",
+  "decisions_per_mode": 6425,
+  "runs": {
+    "previous_250": {
+      "objects_sha256": {
+        "mt76": "fdcd7d9dc0e7af3d3f702c75d1c7618e4639f23903620bd89db832dbadd615d3",
+        "mt7996e": "1cca18ac707bc036e6d76a4a5619c888c3f6ea8df65d9a98f7e715b391b96f41"
+      },
+      "timer": {
+        "hz": 250
+      },
+      "preemption": "preemptible",
+      "instructions": {
+        "static": 280.0,
+        "adaptive": 465.021,
+        "difference": 185.021
+      },
+      "by_profile": {
+        "game_be": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 545.677,
+            "p95": 565,
+            "maximum": 605
+          }
+        },
+        "game_vi": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 545.903,
+            "p95": 565,
+            "maximum": 605
+          }
+        },
+        "game_128": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 541.983,
+            "p95": 565,
+            "maximum": 605
+          }
+        },
+        "game_240": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 474.391,
+            "p95": 507,
+            "maximum": 605
+          }
+        },
+        "call_audio": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 546.55,
+            "p95": 565,
+            "maximum": 605
+          }
+        },
+        "call_video": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 538.438,
+            "p95": 565,
+            "maximum": 605
+          }
+        },
+        "background": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          }
+        },
+        "continuous_be": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 427.538,
+            "p95": 435,
+            "maximum": 555
+          }
+        },
+        "mixed": {
+          "static": {
+            "mean": 280.0,
+            "p95": 280,
+            "maximum": 280
+          },
+          "adaptive": {
+            "mean": 516.739,
+            "p95": 603,
+            "maximum": 605
+          }
+        }
+      }
+    },
+    "main_250": {
+      "objects_sha256": {
+        "mt76": "e2b8d5e852deaa86fc9c1a0ca9d65eaeaf2df7e2d145316b9b334011d6b65ade",
+        "mt7996e": "10f78d75fb27a22c9f6722e4977340fea0cbc20da910936dd04915f430a16243"
+      },
+      "timer": {
+        "hz": 250,
+        "preempt": 8
+      },
+      "preemption": "preemptible",
+      "instructions": {
+        "static": 212.0,
+        "adaptive": 273.093,
+        "difference": 61.093
+      },
+      "overhead_reduction_pct": 66.981,
+      "by_profile": {
+        "game_be": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 307.484,
+            "p95": 329,
+            "maximum": 581
+          }
+        },
+        "game_vi": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 305.865,
+            "p95": 329,
+            "maximum": 581
+          }
+        },
+        "game_128": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 303.227,
+            "p95": 329,
+            "maximum": 581
+          }
+        },
+        "game_240": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 277.074,
+            "p95": 293,
+            "maximum": 581
+          }
+        },
+        "call_audio": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 308.906,
+            "p95": 329,
+            "maximum": 581
+          }
+        },
+        "call_video": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 311.312,
+            "p95": 329,
+            "maximum": 585
+          }
+        },
+        "background": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          }
+        },
+        "continuous_be": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 250.839,
+            "p95": 256,
+            "maximum": 540
+          }
+        },
+        "mixed": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 310.701,
+            "p95": 581,
+            "maximum": 581
+          }
+        }
+      }
+    },
+    "main_100": {
+      "objects_sha256": {
+        "mt76": "c6facbd510539ebe657590be7c9bd7575df7d1c6c56a8c4c062fe3d5925bb7f1",
+        "mt7996e": "e570c5b57a22ada900877f135b58ef778c771138e15f4c3851cdc78cad4fa3bf"
+      },
+      "timer": {
+        "hz": 100,
+        "preempt": 16,
+        "timer_sha256": "11218acd79c95cbd53f12b56eaa2d890c38f67f2d6d384c005a947a1e1462970",
+        "modeled_rate_hz": 25000000,
+        "tested_rates_hz": [
+          0,
+          999999,
+          1000000,
+          13000000,
+          25000000,
+          40000000,
+          100000000,
+          4294967295
+        ]
+      },
+      "preemption": "none",
+      "instructions": {
+        "static": 212.0,
+        "adaptive": 289.989,
+        "difference": 77.989
+      },
+      "overhead_reduction_pct": 57.849,
+      "by_profile": {
+        "game_be": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 325.036,
+            "p95": 346,
+            "maximum": 601
+          }
+        },
+        "game_vi": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 323.399,
+            "p95": 346,
+            "maximum": 601
+          }
+        },
+        "game_128": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 320.756,
+            "p95": 346,
+            "maximum": 601
+          }
+        },
+        "game_240": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 294.587,
+            "p95": 310,
+            "maximum": 601
+          }
+        },
+        "call_audio": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 326.469,
+            "p95": 346,
+            "maximum": 601
+          }
+        },
+        "call_video": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 328.917,
+            "p95": 346,
+            "maximum": 605
+          }
+        },
+        "background": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          }
+        },
+        "continuous_be": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 268.089,
+            "p95": 274,
+            "maximum": 560
+          }
+        },
+        "mixed": {
+          "static": {
+            "mean": 212.0,
+            "p95": 212,
+            "maximum": 212
+          },
+          "adaptive": {
+            "mean": 328.396,
+            "p95": 601,
+            "maximum": 601
+          }
+        }
+      }
+    }
+  },
+  "standalone_results_equal_across_builds": {
+    "game_be": {
+      "frame_bytes": 128,
+      "tid": 0,
+      "rate_hz": 60,
+      "bursts": 192,
+      "static": {
+        "mean_selected_outstanding": 44.984,
+        "changes": 0,
+        "busy_selections": 96,
+        "band_5": 192,
+        "band_6": 0
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 3,
+        "changes": 3,
+        "busy_selections": 0,
+        "band_5": 96,
+        "band_6": 96
+      }
+    },
+    "game_vi": {
+      "frame_bytes": 144,
+      "tid": 4,
+      "rate_hz": 90,
+      "bursts": 288,
+      "static": {
+        "mean_selected_outstanding": 45.01,
+        "changes": 0,
+        "busy_selections": 144,
+        "band_5": 288,
+        "band_6": 0
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 3,
+        "changes": 3,
+        "busy_selections": 0,
+        "band_5": 144,
+        "band_6": 144
+      }
+    },
+    "game_128": {
+      "frame_bytes": 144,
+      "tid": 0,
+      "rate_hz": 128,
+      "bursts": 409,
+      "static": {
+        "mean_selected_outstanding": 44.675,
+        "changes": 0,
+        "busy_selections": 203,
+        "band_5": 409,
+        "band_6": 0
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 2.998,
+        "changes": 3,
+        "busy_selections": 0,
+        "band_5": 206,
+        "band_6": 203
+      }
+    },
+    "game_240": {
+      "frame_bytes": 128,
+      "tid": 0,
+      "rate_hz": 240,
+      "bursts": 768,
+      "static": {
+        "mean_selected_outstanding": 45.004,
+        "changes": 0,
+        "busy_selections": 384,
+        "band_5": 768,
+        "band_6": 0
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 3,
+        "changes": 3,
+        "busy_selections": 0,
+        "band_5": 384,
+        "band_6": 384
+      }
+    },
+    "call_audio": {
+      "frame_bytes": 218,
+      "tid": 6,
+      "rate_hz": 50,
+      "bursts": 160,
+      "static": {
+        "mean_selected_outstanding": 45.031,
+        "changes": 0,
+        "busy_selections": 80,
+        "band_5": 160,
+        "band_6": 0
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 2.994,
+        "changes": 3,
+        "busy_selections": 0,
+        "band_5": 80,
+        "band_6": 80
+      }
+    },
+    "call_video": {
+      "frame_bytes": 1200,
+      "tid": 5,
+      "rate_hz": 30,
+      "bursts": 96,
+      "static": {
+        "mean_selected_outstanding": 45.125,
+        "changes": 0,
+        "busy_selections": 48,
+        "band_5": 0,
+        "band_6": 96
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 3,
+        "changes": 3,
+        "busy_selections": 0,
+        "band_5": 48,
+        "band_6": 48
+      }
+    },
+    "background": {
+      "frame_bytes": 1400,
+      "tid": 1,
+      "rate_hz": 60,
+      "bursts": 192,
+      "static": {
+        "mean_selected_outstanding": 45.031,
+        "changes": 0,
+        "busy_selections": 96,
+        "band_5": 0,
+        "band_6": 192
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 45.031,
+        "changes": 0,
+        "busy_selections": 96,
+        "band_5": 0,
+        "band_6": 192
+      }
+    },
+    "continuous_be": {
+      "frame_bytes": 1500,
+      "tid": 0,
+      "rate_hz": 1000,
+      "bursts": 3200,
+      "static": {
+        "mean_selected_outstanding": 45.002,
+        "changes": 0,
+        "busy_selections": 1600,
+        "band_5": 3200,
+        "band_6": 0
+      },
+      "adaptive": {
+        "mean_selected_outstanding": 45.002,
+        "changes": 0,
+        "busy_selections": 1600,
+        "band_5": 3200,
+        "band_6": 0
+      }
+    }
+  },
+  "mixed_results_equal_across_builds": {
+    "static": {
+      "changes": 0,
+      "bursts": 1120,
+      "frames": 2314,
+      "by_tid": {
+        "0": {
+          "mean": 25.421,
+          "p95": 119
+        },
+        "5": {
+          "mean": 46.804,
+          "p95": 168
+        },
+        "6": {
+          "mean": 25.8,
+          "p95": 118
+        }
+      }
+    },
+    "adaptive": {
+      "changes": 57,
+      "bursts": 1120,
+      "frames": 2314,
+      "by_tid": {
+        "0": {
+          "mean": 6.306,
+          "p95": 30
+        },
+        "5": {
+          "mean": 4.121,
+          "p95": 24
+        },
+        "6": {
+          "mean": 4.765,
+          "p95": 26
+        }
+      }
+    }
+  },
+  "ppe_fixture": {
+    "duration_ms": 2000,
+    "window_ms": 100,
+    "host_queue_backlog": 0,
+    "scope": "Per-stream destinations at bind time, with 5 and 6 GHz channel busy fractions reversing halfway through. Band 1 denotes 5 GHz and band 2 denotes 6 GHz. Counts are supplied packets checked at the RV32 handoff.",
+    "results": {
+      "fixed": {
+        "bands": {
+          "game": 1,
+          "audio": 1,
+          "video": 1,
+          "late_video": 2
+        },
+        "packets": {
+          "game": 256,
+          "audio": 90,
+          "video": 288,
+          "late_video": 120
+        },
+        "bind_lookups": 4
+      },
+      "adaptive": {
+        "bands": {
+          "game": 2,
+          "audio": 2,
+          "video": 2,
+          "late_video": 1
+        },
+        "packets": {
+          "game": 256,
+          "audio": 90,
+          "video": 288,
+          "late_video": 120
+        },
+        "bind_lookups": 4
+      }
+    }
+  },
+  "flowsense_poll": {
+    "scope": "strace openat calls to fixture debugfs files for one refresh of the status, entries, bypass and Wi-Fi panels. These opens are not counts of kernel MMIO reads.",
+    "r7": {
+      "bind": 8,
+      "entries": 3
+    },
+    "r8": {
+      "entries": 1,
+      "accounting": 1
+    }
+  }
+}

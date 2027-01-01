@@ -1,0 +1,22 @@
+--- a/VerifyMainline.java
++++ b/VerifyMainline.java
+@@ -30,3 +30,3 @@
+-        "e2dbf4e83d305e9e1a52190bfa579f0920fe2c03cb87997d191d9b8bb5e65423";
+-    private static final long ENTRY = 0x456258;
+-    private static final long TABLE = 0x46fe10;
++        "afce4599d276340be4f32c8cda7a189a0be79a3141c396feed62f0c1efb4c604";
++    private static final long ENTRY = 0x456218;
++    private static final long TABLE = 0x46fdd0;
+@@ -73,6 +73,6 @@
+-        edge(0x45191c, 0x453984);
+-        edge(0x40d770, 0x4268b8);
+-        edge(0x4260c8, 0x426344);
+-        edge(0x426e0c, 0x426344);
+-        edge(0x426bfc, 0x426f10);
+-        edge(0x426484, 0x426f10);
++        edge(0x4518dc, 0x453944);
++        edge(0x40d770, 0x426878);
++        edge(0x426188, 0x426304);
++        edge(0x426dcc, 0x426304);
++        edge(0x426bbc, 0x426ed0);
++        edge(0x426444, 0x426ed0);

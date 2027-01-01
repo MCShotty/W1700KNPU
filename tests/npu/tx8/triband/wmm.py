@@ -12,7 +12,8 @@ def verify(tree, folder):
     mcu = (driver / "mcu.c").read_text()
     main = (driver / "main.c").read_text()
     mac = (driver / "mac.c").read_text()
-    types = [
+    types = [declaration((tree / "mt76.h").read_text(), "struct", "mt76_cntdwn")]
+    types += [
         declaration(header, "struct", k)
         for k in (
             "mt7996_tx8_edca",
@@ -24,17 +25,21 @@ def verify(tree, folder):
     types.append(declaration((driver / "mcu.h").read_text(), "struct", "edca"))
     types.extend(
         declaration((driver / "mcu.h").read_text(), "struct", k)
-        for k in ("mt7996_mcu_rxd", "all_sta_trx_rate", "mt7996_mcu_all_sta_info_event")
+        for k in ("mt7996_mcu_rxd", "all_sta_trx_rate", "all_sta_adm_stat",
+                  "all_sta_adm_stat_ext", "mt7996_mcu_all_sta_info_event")
     )
     types.append(declaration((tree / "mt76.h").read_text(), "struct", "mt76_mib_stats"))
+    types.append(next(line for line in header.splitlines() if line.startswith("#define MT7996_TX_AGG_CNT_NUM")))
     debug = (driver / "debugfs.c").read_text()
     tags = (tree / "mt76_connac_mcu.h").read_text()
     pos = tags.index("UNI_ALL_STA_TXRX_RATE,")
-    types.append(tags[tags.rindex("enum {", 0, pos) : tags.index("};", pos) + 2])
+    types.append(tags[tags.rindex("enum UNI_ALL_STA_INFO_TAG {", 0, pos) : tags.index("};", pos) + 2])
     mapping = (tree / "mt76_connac.h").read_text()
     start = mapping.index("static inline u8 mt76_connac_lmac_mapping(")
     counters = [
         mapping[start : mapping.index("\n}", start) + 2],
+        function(header, "mt7996_ac_to_tid"),
+        function(header, "mt7996_tx8_named"),
         mcu[
             mcu.index("static struct mt7996_tx8_counters *\nmt7996_tx8_counter_owner") : mcu.index(
                 "static void\nmt7996_mcu_rx_all_sta_info_event"
@@ -51,6 +56,7 @@ def verify(tree, folder):
     (folder / "counters.inc").write_text("\n".join(counters))
     (folder / "wmm-types.inc").write_text("\n".join(types))
     funcs = [
+        main[main.index("static const u8 mq_to_aci[]") : main.index("static int\nmt7996_conf_tx")],
         function(main, "mt7996_conf_tx"),
         function(mac, "mt7996_tx8_non_be"),
         function(mac, "mt7996_tx8_clean_queues"),

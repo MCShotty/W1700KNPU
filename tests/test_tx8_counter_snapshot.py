@@ -17,6 +17,7 @@ class SnapshotTests(unittest.TestCase):
                 "other: private\ntx8_dual: 1\ntx8_mib1: tx_success=9000000001\n"
                 "tx8_ac1: mac_ac=2 tx_us=400 address=192.0.2.1\n"
                 "tx8_probe2: trials=3 confirmed=2 matched=9 wrong_band=1 failed=0 stale=0 addr=hidden\n"
+                "tx8_latency: tids=249 load_moves=3 blocked_moves=1 signal_veto=4 restored=1 fade_moves=2 addr=hidden\n"
                 "tx8_probe3: trials=4\n"
             )
             ppe = Path(tmp) / "ppe"
@@ -38,11 +39,59 @@ class SnapshotTests(unittest.TestCase):
                     "tx8_mib1: tx_success=9000000001",
                     "tx8_ac1: mac_ac=2 tx_us=400",
                     "tx8_probe2: trials=3 confirmed=2 matched=9 wrong_band=1 failed=0 stale=0",
+                    "tx8_latency: tids=249 load_moves=3 blocked_moves=1 signal_veto=4 restored=1 fade_moves=2",
                     "ppe lan=1 wan=0 active=1 retired=0 full=0 errors=0 invalid=0",
                     "ppe_slot=000ab packets=0 bytes=18446744073709551614 source=qdma",
                     "ppe_bound=3 qdma_measured=1 unavailable=2",
                 ],
             )
+
+    def test_mlo_choices_commits_and_channel_survey_are_distinct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            radio = Path(tmp) / "ieee80211/phy0/mt76"
+            radio.mkdir(parents=True)
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            picks = "tx8_ppe_mlo: enabled=1 preferred=80 alternate=25"
+            survey = "tx8_survey2: busy_pct=100 age_ticks=14"
+            commits = "mlo_binds=101 mlo_rejected=8 band0=31 band1=35 band2=35"
+            (radio / "npu_state").write_text(
+                f"{picks}\n{picks} address=private\n{survey}\n"
+                "tx8_survey2: busy_pct=101 age_ticks=40\n"
+                "tx8_survey3: busy_pct=99 age_ticks=21\n"
+            )
+            (ppe / "accounting").write_text(f"{commits}\n{commits} ip=private\n")
+            lines = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True).splitlines()
+            self.assertEqual(lines, [picks, survey, "ppe " + commits])
+
+    def test_live_radio_labels_do_not_require_an_accounting_slot(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ppe = Path(tmp) / "ppe"
+            ppe.mkdir()
+            rows = "".join(
+                f"{i:05x} BND IPv4 5T eth=private mlo_band={i % 3} "
+                "packets=n/a bytes=n/a source=unavailable\n"
+                for i in range(513)
+            )
+
+            def collect(extra):
+                (ppe / "bind").write_text(rows + extra)
+                data = subprocess.check_output(["sh", SNAPSHOT, tmp], text=True)
+                self.assertNotIn("private", data)
+                return data.splitlines()[0]
+
+            self.assertEqual(
+                collect("00201 BND IPv4 5T eth=private\n"),
+                "ppe_mlo_active=513 band0=171 band1=171 band2=171",
+            )
+            for extra in (
+                "0000A BND IPv4 mlo_band=1",
+                "08000 BND IPv6 mlo_band=0",
+                "00201 BND IPv4 mlo_band=3",
+                "00201 BND IPv4 mlo_band=private",
+                "00201 BND IPv4 mlo_band=2 mlo_band=2",
+            ):
+                self.assertEqual(collect(extra + "\n"), "ppe_mlo_active=invalid")
 
     def test_wifi_probes_stay_separate_from_confirmed_egress_totals(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -140,10 +189,11 @@ class SnapshotTests(unittest.TestCase):
             radio = Path(tmp) / "ieee80211/phy0/mt76"
             radio.mkdir(parents=True)
             (radio / "npu_state").write_text("tx8_air: third_tids=36 prepared=9 client=hidden\n")
-            status = "cdm4=active mode=1 capacity=128 active=3 wifi=2 bridge=1 full=1 errors=0 rejects=2 retry=1"
+            status = "cdm4=active mode=1 capacity=512 active=3 wifi=2 bridge=1 full=1 errors=0 rejects=2 retry=1"
+            budget = "cdm4_limit=128 limited=3"
             events = "cdm4_seen=14 invalid=0 unmatched=3 changed=1 failed=0"
-            (ppe / "accounting").write_text(status + "\n" + events + "\ncdm4=hidden\n")
-            down = "path=wired-to-wifi kind=routed slot=127 lease=8"
+            (ppe / "accounting").write_text(status + "\n" + budget + "\n" + events + "\ncdm4=hidden\n")
+            down = "path=wired-to-wifi kind=routed slot=511 lease=8"
             relay = "path=wifi-to-wifi kind=bridge slot=0 lease=90"
             pending = "path=wifi-to-wifi kind=routed slot=7 lease=12"
             credit = "packets=42 bytes=18446744073709551614 source=npu-cdm4"
@@ -151,7 +201,7 @@ class SnapshotTests(unittest.TestCase):
                 f"00001 BND IPv4 5T orig=hidden {down} {credit}\n"
                 f"00002 BND IPv6 5T eth=hidden {relay} {credit}\n"
                 f"00003 BND IPv4 5T eth=hidden {pending} packets=n/a bytes=n/a source=unavailable\n"
-                f"00004 BND IPv4 5T {down.replace('127', '128')} {credit}\n"
+                f"00004 BND IPv4 5T {down.replace('511', '512')} {credit}\n"
                 f"00005 BND IPv4 5T {down} packets=0 bytes=12 source=npu-cdm4\n"
                 f"00006 BND IPv4 5T {relay} packets=22 bytes=90 source=qdma-probe\n"
                 f"00007 BND IPv4 5T {relay.replace('90', '91')} {credit}\n"
@@ -161,6 +211,7 @@ class SnapshotTests(unittest.TestCase):
                 [
                     "tx8_air: third_tids=36 prepared=9",
                     "ppe " + status,
+                    "ppe " + budget,
                     "ppe " + events,
                     "ppe_slot=00001 " + down + " " + credit,
                     "ppe_slot=00002 " + relay + " " + credit,

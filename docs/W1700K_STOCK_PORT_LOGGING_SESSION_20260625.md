@@ -1,8 +1,24 @@
 # W1700K Stock-Port Logging Session
 
-## 2026-12-29 - Resume from the r6 STR and accounting checkpoint
+## 2027-01-01 - Resume from the r39987 export
 
-Use the [current report](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) and [hardware protocol](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md). Keep `tx8_third_tids=0` and `tx8_cdm4_accounting=1` for the initial baseline. For an isolated STR experiment, compare the third-radio requests with `tx8_probe0` through `tx8_probe2` and synchronized captures. A status timeout leaves ordinary forwarding available. For accounting, collect two same-boot redacted snapshots after warmup, preserving each flow hash, slot and lease. No board or client was used in this session.
+Check the [r39987 selection](../firmware/tx8-r6.json) and confirm mt76 r18, latency v5 and ucode r3 against the [driver report](../research/checkpoints/2027-01-01-tx8-image/REPORT.md). Log the WAN encapsulation and MTU. Separate new flow placement, established traffic and reassociation. Record whether SQM or hardware forwarding is active. Record the revision, regulatory flags, operating frequencies and module tags. For a stable one-second sample run `ucode tx8_mlo_stats.uc <interface> 1000`. Keep `elapsed_us` and retain unavailable values as unknown. Start a fresh interval after any reassociation. For a new-flow interval, keep `tx8_ppe_mlo`, `tx8_surveyN` and the PPE `mlo_binds` row together. Use `tx8_wifi_delta.py --mlo-binds` before a separate `--all-active 512` run. Record queue, survey and client data on the same timeline. FlowSense reports hardware destinations and observer counts. Verify actual radio usage with synchronized RF captures. Do not publish raw station identifiers, credentials or debugfs dumps.
+
+## 2026-12-29 - Earlier CDM4 v4 and interactive MLO session
+
+Read the [December 29 r6 report](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md). Collect `tx8_latency`, `tx8_mlo`, radio submissions and TXFREE events alongside the v4 counter snapshots. Use `tx8_latency_tids=0` as a static control and `0xf9` for the adaptive run. Keep third-radio trials and TC credit disabled for the first comparison. Separate host TXQs from fixed PPE destinations and synthetic backlog from client latency.
+
+## 2026-12-29 - Earlier CDM4 v3 notes
+
+See the [v3 report](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md). Collect two quiet, same-boot samples around a controlled burst. Check `alternate`, `spill`, `exclusive` and `index_first` along with `limited`, `full` and `retry`. Use `--all-active 512` to catch a stalled lease. Compare with `tx8_cdm4_spill=0` using identical traffic. A busy or retired cell can still delay enrollment. Keep TC credit disabled until the board confirms attribution.
+
+## 2026-12-29 - Earlier 512-counter candidate
+
+Read the [v2 checkpoint](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md) and retain the previous 128-slot export as the comparison. Keep `tx8_cdm4_accounting=1` for observation and `tx8_third_tids=0` in the control. Check `limited` against the requested counter budget, `full` against set pressure and `retry` against handoff races. On the radio, verify link replacement only after a setup reply and requalification after sleep. Report physical results separately.
+
+## 2026-12-29 - Earlier STR and 128-counter checkpoint
+
+Use the [previous report](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) and [hardware protocol](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md). Keep `tx8_third_tids=0` and `tx8_cdm4_accounting=1` for the initial baseline. For an isolated STR experiment, compare the third-radio requests with `tx8_probe0` through `tx8_probe2` and synchronized captures. A status timeout leaves ordinary forwarding available. For accounting, collect two same-boot redacted snapshots after warmup, preserving each flow hash, slot and lease. No board or client was used in this session.
 
 ## 2026-12-29 - Previous MLO stack
 

@@ -1,0 +1,327 @@
+Subject: [PATCH] firewall4: update LAN bridge and routed flowtable ports independently
+
+--- a/root/sbin/fw4
++++ b/root/sbin/fw4
+@@ -30,6 +30,11 @@
+ 
+ 	nft -s -t list table inet fw4 | sed -e '/^[[:space:]]*devices = /d' \
+ 		-e 's/[[:space:]]*# count [0-9]*$//' || return 1
++
++	if grep -qs -e '"flow_offloading_bridge":[[:space:]]*true' -e '^table bridge fw4 {' "$STATE" /var/run/fw4.ruleset &&
++	   nft list flowtable bridge fw4 fb >/dev/null 2>&1; then
++		nft -s -t list table bridge fw4 | sed '/^[[:space:]]*devices = /d' || return 1
++	fi
+ 
+ 	for set in $(cat $SETS 2>/dev/null); do
+ 		nft -s list set inet fw4 "$set" || return 1
+@@ -86,8 +91,18 @@
+ }
+ 
+ load() {
+-	ACTION=start NO_DEVICES=$1 \
++	ACTION=start NO_DEVICES=$1 NO_BRIDGE=$2 \
+ 		utpl -S $MAIN | nft $VERBOSE -f $STDIN
++}
++
++# The previous state is still available under the fw4 lock, even
++# when a reload is about to disable either offload option. Also look
++# at the last kernel snapshot for a rule set with custom includes.
++bridge_state() {
++	unset FW4_BRIDGE
++	if grep -qs -e '"flow_offloading_bridge":[[:space:]]*true' -e '^table bridge fw4 {' "$STATE" "$LOADED" /var/run/fw4.ruleset; then
++		export FW4_BRIDGE=1
++	fi
+ }
+ 
+ start() {
+@@ -96,6 +111,7 @@
+ 	{
+ 		flock -x 1000
+ 
++		bridge_state
+ 		case "$1" in
+ 			start)
+ 				[ -f $STATE ] && die "The fw4 firewall appears to be already loaded."
+@@ -112,6 +128,18 @@
+ 
+ 		load 2>$ERRORS
+ 		rc=$?
++
++		# An optional bridge hook may be refused alongside the routed
++		# hook on the same port. Retry the entire transaction with the
++		# routed hook alone before falling back to empty device lists.
++		if [ $rc != 0 ] && grep -qs -e '"flow_offloading_bridge":[[:space:]]*true' -e '^table bridge fw4 {' "$STATE" /var/run/fw4.ruleset; then
++			rm -f $STATE
++			if load "" 1 2>$NEXT; then
++				rc=0
++				mv -f $NEXT $ERRORS
++				logger -t firewall -p user.warn "The ruleset loaded with bridge flow offloading disabled."
++			fi
++		fi
+ 
+ 		# One device that the flowtable cannot have, because another
+ 		# flowtable of the table has it for example, makes nft refuse
+@@ -169,6 +197,7 @@
+ }
+ 
+ print() {
++	bridge_state
+ 	ACTION=print NO_DEVICES=$1 \
+ 		utpl -S $MAIN
+ }
+@@ -178,6 +207,10 @@
+ 		flock -x 1000
+ 
+ 		nft delete table inet fw4
++		bridge_state
++		if [ -n "$FW4_BRIDGE" ] && nft list flowtable bridge fw4 fb >/dev/null 2>&1; then
++			nft delete table bridge fw4
++		fi
+ 		rm -f $STATE
+ 
+ 	} 1000>$LOCK
+@@ -201,6 +234,8 @@
+ 		flock -x 1000
+ 
+ 		[ -f $STATE ] || return 1
++
++		bridge_state
+ 
+ 		# whether the table is still as the last start or reload left it
+ 		local changed=0 lost=0 rc
+--- a/root/usr/share/firewall4/main.uc
++++ b/root/usr/share/firewall4/main.uc
+@@ -70,44 +70,44 @@
+ 	// with the one that this load left behind.
+ 	let ruleset = render_ruleset(false);
+ 	let same = !+getenv("CHANGED") && fw4.is_loaded_ruleset(ruleset);
+-	let update = fw4.flowtable_update(ruleset);
+-	let removal = length(update.removed)
+-		? `delete flowtable inet fw4 ft {\n	devices = ${fw4.set(update.removed, true)};\n}\n`
+-		: "";
++	let changes = "";
++	let load = ruleset;
++
++	for (let bridge in [ false, true ]) {
++		let target = bridge ? "bridge fw4 fb" : "inet fw4 ft";
++		let update = fw4.flowtable_update(ruleset, bridge);
++		let removal = length(update.removed)
++			? `delete flowtable ${target} {\n	devices = ${fw4.set(update.removed, true)};\n}\n`
++			: "";
++
++		// A full load re-adds missing ports itself. Keep each table
++		// independently when its hardware flag is unchanged.
++		if (!bridge)
++			load = fw4.replace_flowtable_deletes(load, update.keep ? removal : null);
++		else if (update.keep)
++			load = fw4.replace_bridge_delete(load, removal);
++
++		changes += removal;
++		if (!length(update.added))
++			continue;
++
++		// An in-place update replaces the flags. Repeat the loaded ones.
++		changes += `add flowtable ${target} {\n	devices = ${fw4.set(update.added, true)};\n`;
++		if (update.counter)
++			changes += "	counter;\n";
++		if (update.offload)
++			changes += "	flags offload;\n";
++		changes += "}\n";
++	}
+ 
+ 	if (reload && !same) {
+ 		fw4.write_state();
+ 		fw4.save_ruleset(ruleset);
+-
+-		// The ruleset declares the flowtable with all its devices, which
+-		// adds the missing ones to the loaded flowtable and keeps the
+-		// flows in it. Only the hardware offload flag needs a new one.
+-		print(fw4.replace_flowtable_deletes(ruleset, update.keep ? removal : null));
+-
++		print(load);
+ 		return 2;
+ 	}
+ 
+-	// The comparison leaves out the devices of the flowtable. They are
+-	// brought up to date in place even if a reload is due or cannot be
+-	// ruled out, as with includes: the refresh after a wireless
+-	// configuration round is all that adds a late access point.
+-	print(removal);
+-
+-	// an update replaces the flags of the flowtable, so repeat the ones
+-	// it was loaded with
+-	if (length(update.added)) {
+-		print("add flowtable inet fw4 ft {\n");
+-		print(`	devices = ${fw4.set(update.added, true)};\n`);
+-
+-		if (update.counter)
+-			print("	counter;\n");
+-
+-		if (update.offload)
+-			print("	flags offload;\n");
+-
+-		print("}\n");
+-	}
+-
++	print(changes);
+ 	return same ? 0 : 1;
+ }
+ 
+--- a/root/usr/share/firewall4/templates/ruleset.uc
++++ b/root/usr/share/firewall4/templates/ruleset.uc
+@@ -501,5 +501,28 @@
+ 	}
+ {% fw4.includes('table-append') %}
+ }
++{% let had_bridge = (fw4.default_option("flow_offloading_bridge") || getenv("FW4_BRIDGE")) && fw4.has_bridge_flowtable(); %}
++{% if (!getenv("NO_BRIDGE") && length(fw4.bridge_devices)): %}
++table bridge fw4
++flush table bridge fw4
++{%  if (had_bridge): %}
++delete flowtable bridge fw4 fb
++{%  endif %}
++table bridge fw4 {
++	flowtable fb {
++		hook ingress priority 0;
++		devices = {{ fw4.set(fw4.bridge_devices, true) }};
++		counter;
++		flags offload;
++	}
++
++	chain forward {
++		type filter hook forward priority filter; policy accept;
++		meta ibrname "br-lan" meta obrname "br-lan" meta l4proto { tcp, udp } flow offload @fb;
++	}
++}
++{% elif (had_bridge): %}
++delete table bridge fw4
++{% endif %}
+ {% fw4.includes('ruleset-append') %}
+ {% fw4.warn_unused_includes() -%}
+--- a/root/usr/share/ucode/fw4.uc
++++ b/root/usr/share/ucode/fw4.uc
+@@ -654,10 +654,11 @@
+ 	return info || [];
+ }
+ 
+-function nft_try_hw_offload(devices) {
++function nft_try_hw_offload(devices, bridge) {
++	let family = bridge ? "bridge" : "inet";
+ 	let nft_test = `
+-		add table inet fw4-hw-offload-test;
+-		add flowtable inet fw4-hw-offload-test ft {
++		add table ${family} fw4-hw-offload-test;
++		add flowtable ${family} fw4-hw-offload-test ft {
+ 			hook ingress priority 0;
+ 			devices = { "${join('", "', devices)}" };
+ 			flags offload;
+@@ -686,6 +687,7 @@
+ 	},
+ 
+ 	resolve_offload_devices: function() {
++		this.bridge_devices = [];
+ 		if (!this.default_option("flow_offloading"))
+ 			return [];
+ 
+@@ -767,6 +769,23 @@
+ 		    length(devices) && !nft_try_hw_offload(devices)) {
+ 			this.warn('Hardware flow offloading unavailable, falling back to software offloading');
+ 			this.state.defaults.flow_offloading_hw = false;
++		}
++
++		// Only the normal LAN bridge is eligible. Resolve the same late AP,
++		// MLD, WDS and VLAN names as the routed table. A brport sysfs scan
++		// would silently miss them until another full firewall reload.
++		if (this.default_option("flow_offloading_hw") && this.default_option("flow_offloading_bridge") &&
++		    this.state.networks.lan?.physdev == "br-lan" &&
++		    length(filter(this.zones(), z => z.name == "lan" && z.forward == "accept" &&
++			length(filter(z.network, e => !e.invert && e.device == "lan"))))) {
++			let ports = resolve_lower_devices(devstatus, "br-lan", use_prefix);
++
++			if (wireless)
++				push(ports, ...resolve_wireless_ports(wireless, { lan: true }));
++
++			ports = drop_covered_devices(sort(uniq(ports)));
++			if (length(ports) && nft_try_hw_offload(ports, true))
++				this.bridge_devices = ports;
+ 		}
+ 
+ 		return devices;
+@@ -818,6 +837,14 @@
+ 		return names;
+ 	},
+ 
++	has_bridge_flowtable: function() {
++		for (let item in nft_json_command("list", "flowtables", "bridge"))
++			if (item.flowtable?.table == "fw4" && item.flowtable?.name == "fb")
++				return true;
++
++		return false;
++	},
++
+ 	loaded_flowtables: function() {
+ 		let names = [];
+ 
+@@ -855,11 +882,17 @@
+ 		// what gets loaded
+ 		let desc = replace(this.replace_flowtable_deletes(ruleset, ""), /delete set inet fw4 [^ \n]+\n/g, "");
+ 
+-		return this.strip_flowtable_devices(desc);
++		return this.strip_flowtable_devices(this.replace_bridge_delete(desc, ""));
+ 	},
+ 
+ 	strip_flowtable_devices: function(ruleset) {
+-		return replace(ruleset, flowtable_devices_re, "\n");
++		// Only omit the two generated ingress lists. Leave includes alone.
++		return replace(ruleset, /(\n\tflowtable (ft|fb) \{\n\t\thook ingress priority 0;\n)\t\tdevices = \{ [^\n]* \};\n/g,
++			(line, header) => header);
++	},
++
++	replace_bridge_delete: function(ruleset, statement) {
++		return replace(ruleset, "delete flowtable bridge fw4 fb\n", () => statement);
+ 	},
+ 
+ 	// Leave the flowtables from include files loaded, and put "statement"
+@@ -875,7 +908,11 @@
+ 	// A flowtable that is not loaded is left to a reload. "keep" tells
+ 	// whether the rendered ruleset can be loaded onto the flowtable, which
+ 	// cannot change its hardware offload flag.
+-	flowtable_update: function(ruleset) {
++	flowtable_update: function(ruleset, bridge) {
++		// Do not take devices or flags from another flowtable or include.
++		let target = bridge ? "bridge fw4 fb" : "inet fw4 ft";
++		let header = bridge ? "\n\tflowtable fb {\n" : "\n\tflowtable ft {\n";
++		ruleset = split(split(ruleset, header)[1] ?? "", "\t}")[0];
+ 		let names = (list) => list ? map(split(list, ", "), d => trim(d, '"')) : [];
+ 		let devices = names(match(ruleset, flowtable_devices_re)?.[1]);
+ 		let none = { removed: [], added: [] };
+@@ -883,7 +920,7 @@
+ 		if (!length(devices))
+ 			return none;
+ 
+-		let nft = fs.popen("/usr/sbin/nft list flowtable inet fw4 ft 2>/dev/null", "r");
++		let nft = fs.popen(`/usr/sbin/nft list flowtable ${target} 2>/dev/null`, "r");
+ 
+ 		if (!nft)
+ 			return none;
+@@ -892,7 +929,7 @@
+ 
+ 		nft.close();
+ 
+-		if (!match(ft, /\n\tflowtable ft \{\n/))
++		if (index(ft, header) < 0)
+ 			return none;
+ 
+ 		let loaded = names(match(ft, /devices = \{ ([^}]*) \}/)?.[1]);
+@@ -2780,6 +2817,7 @@
+ 			disable_ipv6: [ "bool", null, UNSUPPORTED ],
+ 			flow_offloading: [ "bool", "0" ],
+ 			flow_offloading_hw: [ "bool", "0" ],
++			flow_offloading_bridge: [ "bool", "0" ],
+ 
+ 			auto_includes: [ "bool", "1" ]
+ 		});
+--- /dev/null
++++ b/tests/mocks/fs/popen~_usr_sbin_nft_--terse_--json_list_flowtables_bridge.txt
+@@ -0,0 +1 @@
++{"nftables":[]}

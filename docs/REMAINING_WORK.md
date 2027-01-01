@@ -1,5 +1,26 @@
 # Remaining W1700K Work
 
+## January 1, 2027 · Qualify r39987 on a W1700K
+
+Read the [current build and emulation report](../research/checkpoints/2027-01-01-tx8-image/REPORT.md) and [hardware procedure](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#board-checks). The private development FIT passed offline checks. Before separately authorized hardware work, qualify the intended image and recovery path, retain TX7 and verify the board identity and signing provenance.
+
+- Time the 3,415-request mailbox sequence on the board, including command `cold-17-24`. A simulated final poll 100 µs beyond the nominal interval cannot bound device or scheduler latency. Require actual RX interrupts, descriptor and TXFREE retirement, warm recovery and a fresh boot.
+- Compare `tx8_latency_tids=0` with `0xf9` on the same clients. Test both cold admissions and established flows. Record receiver latency, jitter, goodput and CPU alongside per-radio counters and RF observations. Respect the installation's regulatory limits and `NO_IR`.
+- Repeat after a client reconnect and a link change. Require stale hardware destinations to retire and unrelated leases to advance. In separate trials validate 512 distinct egress leases, forwarding at 513, and VLAN, PPPoE and path MTU behavior against the actual WAN. The [guest regressions](../research/checkpoints/2027-01-01-tx8-image/GUESTS.json) only exercised Linux forwarding.
+- Keep TC credit, G2 qualification and third-WCID experiments separate. A three-link simulator does not establish three simultaneous RF transmit roles.
+
+## December 29, 2026 · Compare v4 RX and MLO under load on the board
+
+Follow the [matched board procedure](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md#board-checks). Recheck 512 stable leases, full-table turnover, actual RX throughput, busy-slot recovery and shared-memory visibility against v3. For AP MLO compare a fixed split and steering on the same two awake links. Measure game and call p95/p99 latency, loss, jitter, per-link completions and bulk goodput, including degraded signal, channel changes and sleep. No synchronized three-radio RF result or physical DMA retirement has been established.
+
+## December 29, 2026 · Earlier v3 checks for turnover
+
+Use the [CDM4 v3 procedure](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md#board-checks) with QDMA v7. Verify actual MSG1 identity, cache and directory visibility, upper SRAM, same-hash reuse and the new lookup order. Measure goodput, packet rate, queue loss, CPU and latency on the same offered traffic with the observer off, local-only and fully enabled. Include replacement at full occupancy. Save both redacted samples and require all 512 leases to advance. Continue the MLO and hardware evidence gates below.
+
+## December 29, 2026 · Measure scaled accounting and station rejoin
+
+For the previous layout, follow the [v2 checks](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md#reproduction-and-board-checks). Compare observer off, 128 and 512 on the same candidate and identical offered flows. Verify upper SRAM access, attribution at live hash reuse, set exhaustion, packet rate and tail latency. Repeat primary loss, simultaneous replacement, rejoin and sleep while a trial is pending. Preserve the two approved TX IDs. Synchronized RF overlap, on-board DMA behavior and live-client throughput remain open.
+
 ## December 29, 2026 · Prove third-radio use and Wi-Fi handoff attribution
 
 Follow the [board checks](../research/checkpoints/2026-12-29-tx8-air-cdm4/BOARD.md) on the matched [r6 candidate](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md). Verify the CDM4 MSG1 identifier against controlled wired and Wi-Fi ingress, including bridging, overflow, queue pressure and binding reuse. Compare observer modes 0 and 1 for forwarding cost before considering TC mode 2. Keep direct third-WCID transmission blocked. Use separate baseline and opt-in STR boots. Require clean trial status and synchronized over-the-air evidence for the same client before claiming three simultaneous transmit links.

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "test_groups": 26,
+  "skipped": 0,
+  "repeat_build": true,
+  "failures": 0,
+  "errors": 0,
+  "source_inputs": {
+    "tests/npu/test_npu_image.py": "928d129c3f63c93472742113f92e3fb773a50bf5f7a233acd32359768fa45331",
+    "tools/npu_image.py": "896ab861357551955b4292c4b70705e3bbf2ad91fad0c6ff65cf0b795ce323cd"
+  },
+  "pairs": {
+    ".local/tx8-latency/tx7-owner/tx7": {
+      "CODE.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "DATA.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "manifest.json": "b8de769db29f85b48e5dadf49de26d57d31f19e81e480e24353ec64e30d0265a"
+    },
+    ".local/tx8-latency/tx7-owner/tx7-repeat": {
+      "CODE.bin": "3b28d3f2e7886e6e6bf1d74efb83b80958ab255d244d1f5be150a9d940f4882b",
+      "DATA.bin": "0d34c8c8107473ef747e31d0eae508bd509bdab2d5fde77657f52ab79ceb17cf",
+      "manifest.json": "14a6d83943666d45bd47a006f45a2fb24be0ee81e7c28b1accf665add423d29d"
+    }
+  }
+}

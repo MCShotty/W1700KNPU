@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import factory
+import interactive
 import tx8_candidate
 from test_host_queue_publication import function
 from unicorn import UC_ARCH_ARM64, UC_HOOK_CODE, UC_MODE_ARM, Uc
@@ -95,7 +96,8 @@ def stock_records(elf):
     return records
 
 
-def verify(tree, folder, elf):
+def compile_selector(tree, folder):
+    """Extract the same driver bodies for native and cross-compiled controls."""
     driver = tree / "mt7996"
     mac = (driver / "mac.c").read_text()
     main = (driver / "main.c").read_text()
@@ -104,7 +106,8 @@ def verify(tree, folder, elf):
     init = (driver / "init.c").read_text()
     assert ".eml_capabilities = IEEE80211_EML_CAP_EMLSR_SUPP," in init
     assert "IEEE80211_EML_CAP_EMLMR_SUPPORT" not in init
-    assert "NL80211_EXT_FEATURE_AP_NEG_TTLM" not in init
+    assert "NL80211_EXT_FEATURE_AP_NEG_TTLM" in init
+    assert "NL80211_EXT_FEATURE_AP_ADV_TTLM" in init
     assert "NL80211_EXT_FEATURE_W1700K_NSTR" in init
     # The scheduler must resolve the station before choosing a queue.
     schedule = function(tx, "mt76_txq_schedule_list")
@@ -132,6 +135,7 @@ def verify(tree, folder, elf):
         function(header, "mt7996_tx8_named"),
         function(header, "mt7996_tx8_air_reset"),
         function(mcu, "mt7996_tx8_pair_result"),
+        function(mcu, "mt7996_tx8_rssi_sample"),
         "\n".join(line[1:] for line in decoder.splitlines()),
         mac[mac.index("static u8\nmt7996_tx8_choose") : mac.index("/* The WLAN_IDX in the TXD")],
         function(mcu, "mt7996_tx8_emlsr_bands"),
@@ -160,6 +164,14 @@ def verify(tree, folder, elf):
         check=True,
     )
     dll = C.CDLL(str(lib))
+    dll.latency_pair.argtypes = [C.c_int, C.c_int, C.c_uint]
+    dll.latency_pair.restype = None
+    dll.latency_select.argtypes = [C.c_uint32, C.c_uint8, C.c_uint, C.c_uint, C.c_uint]
+    return dll
+
+
+def verify(tree, folder, elf):
+    dll = compile_selector(tree, folder)
     dll.record.argtypes = [C.c_uint, C.POINTER(C.c_ubyte)]
     dll.record.restype = None
     records = stock_records(elf)
@@ -171,7 +183,13 @@ def verify(tree, folder, elf):
     assert dll.exercise() == 8192
     assert dll.exercise_air() == 12288
     assert dll.exercise_trials() == 816
+    assert dll.exercise_latency() == 169
+    assert dll.exercise_fade() == 15
     return {
+        "latency_guards": 169,
+        "signal_guards": 15,
+        "interactive": interactive.verify(dll.latency_pair, dll.latency_select),
+        "sensitivity": interactive.sensitivity(dll.latency_pair, dll.latency_select),
         "stock_eht_mld_records": [r.hex() for r in records],
         "link_ids": IDS,
         "tid_and_power_cases": 8192,

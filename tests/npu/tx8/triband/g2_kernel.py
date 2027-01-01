@@ -7,17 +7,19 @@ This optional test requires the exact prepared r6 kernel with DWARF.
 """
 
 import argparse
-from collections import Counter
-from hashlib import sha256
 import json
-from pathlib import Path
 import re
 import struct
 import subprocess
 import tempfile
+from collections import Counter
+from functools import lru_cache
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
 
-from elftools.elf.elffile import ELFFile
 import unicorn as uc
+from elftools.elf.elffile import ELFFile
 from unicorn import arm64_const as arm
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -36,23 +38,44 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def link(kernel, work, *, ethernet=False):
+def link(kernel, work, *, ethernet=False, flowtable=None, text_addr=TEXT):
     src = kernel / "drivers/net/ethernet/airoha"
     spec = json.loads((ROOT / "firmware/tx8-r6.json").read_text())
+    for name, pin in spec["network_files"].items():
+        assert digest(kernel / name) == pin, name
     for name, pin in spec["ppe_sources"].items():
         assert digest(src / name) == pin, name
     obj = src / ("airoha-eth.o" if ethernet else "airoha_ppe.o")
     with obj.open("rb") as f:
         elf = ELFFile(f)
         assert elf["e_machine"] == "EM_AARCH64" and elf.has_dwarf_info()
-        assert b"w1700k_ppe=qdma-v5\0" in elf.get_section_by_name(".modinfo").data()
-        imports = sorted(
+        assert b"w1700k_ppe=qdma-v10\0" in elf.get_section_by_name(".modinfo").data()
+    objects = [obj] + ([flowtable] if flowtable else [])
+    undefined, defined = set(), set()
+    for item in objects:
+        with item.open("rb") as stream:
+            for symbol in ELFFile(stream).get_section_by_name(".symtab").iter_symbols():
+                if not symbol.name or symbol["st_info"]["bind"] == "STB_LOCAL":
+                    continue
+                (undefined if symbol["st_shndx"] == "SHN_UNDEF" else defined).add(symbol.name)
+    imports = sorted(undefined - defined)
+    cfg = (kernel / ".config").read_text()
+    assert "CONFIG_ARM64_4K_PAGES=y" in cfg
+    offsets = (kernel / "include/generated/asm-offsets.h").read_text()
+    (work / "platform.json").write_text(
+        json.dumps(
             {
-                s.name
-                for s in elf.get_section_by_name(".symtab").iter_symbols()
-                if s.name and s["st_shndx"] == "SHN_UNDEF"
+                "inline_bh": "CONFIG_INLINE_SPIN_LOCK_BH=y" in cfg,
+                "nonpreempt": "CONFIG_PREEMPT_NONE=y" in cfg,
+                "preempt": int(
+                    re.search(r"^#define TSK_TI_PREEMPT (\d+)", offsets, re.MULTILINE)[1]
+                ),
+                "va_bits": int(re.search(r"^CONFIG_ARM64_VA_BITS=(\d+)$", cfg, re.MULTILINE)[1]),
+                "hz": int(re.search(r"^CONFIG_HZ=(\d+)$", cfg, re.MULTILINE)[1]),
             }
         )
+    )
+    assert IMPORTS + 32 * len(imports) < STOP
     assert all(re.fullmatch(r"[A-Za-z_][A-Za-z_0-9]*", n) for n in imports)
     addresses = {name: IMPORTS + i * 32 for i, name in enumerate(imports)}
     path = work / "ppe.elf"
@@ -62,9 +85,9 @@ def link(kernel, work, *, ethernet=False):
             "-m",
             "aarch64elf",
             "--entry=airoha_ppe_check_skb",
-            f"-Ttext={TEXT:#x}",
+            f"-Ttext={text_addr:#x}",
             *[f"--defsym={n}={a:#x}" for n, a in addresses.items()],
-            obj,
+            *objects,
             "-o",
             path,
         ],
@@ -73,7 +96,11 @@ def link(kernel, work, *, ethernet=False):
     return path, addresses, digest(obj)
 
 
-def layouts(elf):
+@lru_cache(maxsize=2)
+def layouts(payload):
+    # A stress test can boot dozens of isolated guests with the same
+    # object. Cache only the DWARF offsets, keyed by the complete ELF.
+    elf = ELFFile(BytesIO(payload))
     fields = {}
     for unit in elf.get_dwarf_info().iter_CUs():
         for die in unit.iter_DIEs():
@@ -84,7 +111,13 @@ def layouts(elf):
             ):
                 continue
             name = die.attributes["DW_AT_name"].value.decode()
-            if not name.startswith(
+            if name not in (
+                "page",
+                "device",
+                "resource",
+                "net_device",
+                "possible_net_t",
+            ) and not name.startswith(
                 (
                     "airoha_",
                     "tx8_",
@@ -117,9 +150,11 @@ class Machine:
         u.mem_map(0x200000, 0x300000)
         u.mem_map(IMPORTS, 0x20000)
         u.mem_map(PPE, 0x700000, uc.UC_PROT_READ | uc.UC_PROT_WRITE)
-        with path.open("rb") as file:
+        payload = path.read_bytes()
+        self.fields = layouts(payload)
+        self.platform = json.loads(path.with_name("platform.json").read_bytes())
+        with BytesIO(payload) as file:
             elf = ELFFile(file)
-            self.fields = layouts(elf)
             for segment in elf.iter_segments():
                 if segment["p_type"] == "PT_LOAD":
                     u.mem_write(segment["p_vaddr"], segment.data())
@@ -134,7 +169,7 @@ class Machine:
                 pc = self.symbols[name]
                 self.services[pc] = name
                 u.hook_add(uc.UC_HOOK_CODE, self.service, begin=pc, end=pc)
-        self.held = False
+        self.external_lock = False
         self.rcu = 0
         self.mmio = Counter()
         self.cfg = [0, 0]
@@ -149,7 +184,11 @@ class Machine:
         self.acked = True
         self.ticks = 1000
         u.hook_add(uc.UC_HOOK_CODE, self.service, begin=IMPORTS, end=STOP - 1)
-        u.reg_write(arm.UC_ARM64_REG_SP_EL0, TASK)
+        # TASK holds the modeled NPU device. Keep the CPU's preemption
+        # count and stack canary in a separate task_struct.
+        current = 0x10A4000
+        self.preempt = current + self.platform["preempt"]
+        u.reg_write(arm.UC_ARM64_REG_SP_EL0, current)
         self.put(addresses["jiffies"], 1000)
         self.put(self.symbols["tx8_ppe_counters"], 1, 1)
         self.put(self.symbols["tx8_g2_direct"], mask, 4)
@@ -168,6 +207,20 @@ class Machine:
             self.put(ACCT + self.off("tx8_accounting", "g2") + 8 * b, POOLS[b])
         self.call("tx8_start", PPE)
         assert self.cfg == [1 << 31, 1 << 31]
+
+    @property
+    def held(self):
+        if self.platform["inline_bh"]:
+            return self.get(self.symbols["ppe_lock"], 4) == 1
+        return self.external_lock
+
+    @property
+    def in_rcu(self):
+        # Nonpreemptible RCU uses compiler barriers only. There is no
+        # guest context switch during a synchronous entry point.
+        return self.rcu > 0 or (
+            self.platform["nonpreempt"] and "__rcu_read_lock" not in self.symbols
+        )
 
     def off(self, t, n):
         return self.fields[t][n]
@@ -230,18 +283,31 @@ class Machine:
         result = 0
         if name == "_raw_spin_lock_bh":
             assert not self.held
-            self.held = True
+            self.external_lock = True
         elif name == "_raw_spin_unlock_bh":
             assert self.held
-            self.held = False
+            self.external_lock = False
+        elif name == "__local_bh_enable_ip":
+            count = self.get(self.preempt, 4)
+            assert b == 0x200 and count >= b
+            self.put(self.preempt, count - b, 4)
         elif name == "__rcu_read_lock":
             self.rcu += 1
         elif name == "__rcu_read_unlock":
             assert self.rcu
             self.rcu -= 1
-        elif name == "bcmp":
+        elif name in ("bcmp", "memcmp"):
             assert c <= 80
-            result = int(cpu.mem_read(a, c) != cpu.mem_read(b, c))
+            left, right = cpu.mem_read(a, c), cpu.mem_read(b, c)
+            if name == "bcmp":
+                result = int(left != right)
+            else:
+                result = ((left > right) - (left < right)) & 0xFFFFFFFF
+        elif name == "memset":
+            # GCC calls out for the local L2 key that Clang zeros inline.
+            assert b == 0 and c == 64 and STACK - 4096 <= a <= STACK - c
+            cpu.mem_write(a, bytes(c))
+            result = a
         elif name == "airoha_rmw":
             assert self.held and a in QDMA and b == 0x800 and not c and d == 1 << 31
             self.cfg[QDMA.index(a)] |= d
@@ -258,18 +324,18 @@ class Machine:
         cpu.reg_write(X[0], result)
         cpu.reg_write(arm.UC_ARM64_REG_PC, cpu.reg_read(arm.UC_ARM64_REG_LR))
 
-    def call(self, symbol, *args):
+    def call(self, symbol, *args, budget=120000):
         u = self.u
         u.reg_write(arm.UC_ARM64_REG_SP, STACK)
         u.reg_write(arm.UC_ARM64_REG_LR, STOP)
         for reg, arg in zip(X, args):
             u.reg_write(reg, arg)
         try:
-            u.emu_start(self.symbols[symbol], STOP, count=120000)
+            u.emu_start(self.symbols[symbol], STOP, count=budget)
         except uc.UcError as exc:
             raise AssertionError((symbol, hex(u.reg_read(arm.UC_ARM64_REG_PC)), exc)) from exc
         assert u.reg_read(arm.UC_ARM64_REG_PC) == STOP and u.reg_read(arm.UC_ARM64_REG_SP) == STACK
-        assert not self.held and not self.rcu
+        assert not self.held and not self.rcu and not self.get(self.preempt, 4)
         return u.reg_read(X[0])
 
     def entry(self, h):
@@ -288,9 +354,7 @@ class Machine:
         self.u.mem_write(idx, bytes(256))
         struct.pack_into("<IIII", row, 0, (kind << 25) | (2 << 28), h + 1, 0xCA123456, 0x0700AABB)
         struct.pack_into("<I", row, 0x28, 0x7F0000 | 0x800)
-        struct.pack_into(
-            "<I", row, 0x10 if kind < 2 else 0x2C, (31 << 13) | ((b + 1) << 5) | 0x200
-        )
+        struct.pack_into("<I", row, 0x10 if kind < 2 else 0x2C, (31 << 13) | ((b + 1) << 5) | 0x200)
         self.u.mem_write(idx + self.off("airoha_flow_table_entry", "data"), bytes(row))
         self.put(idx + self.off("airoha_flow_table_entry", "tx8_port"), 1 + b, 1)
         assert self.call("airoha_ppe_foe_flow_commit_entry", PPE, idx) == 0
@@ -315,7 +379,7 @@ class Machine:
         assert self.call("airoha_tx8_snapshot", PPE, h, COPY, STATS, REPORT) == 1
 
         def field(name):
-            return self.get(REPORT + self.off("airoha_tx8_report", name), 1)
+            return self.get(REPORT + self.off("airoha_tx8_report", name), 2 if name == "id" else 1)
 
         return (
             field("valid"),
@@ -392,7 +456,8 @@ class Machine:
         assert old[2] == 65
         stale = ENTRIES + 0xF0000
         self.u.mem_write(
-            stale, bytes(self.u.mem_read(old[1], self.off("airoha_flow_table_entry", "size")))
+            stale,
+            bytes(self.u.mem_read(old[1], self.off("airoha_flow_table_entry", "size"))),
         )
         self.u.mem_write(stale, bytes(16))
         self.remove(old)
@@ -427,10 +492,10 @@ class Machine:
         )
 
 
-def verify(kernel, work):
+def verify(kernel, work, machine=Machine):
     path, addresses, pin = link(kernel, work)
-    result = Machine(path, addresses).exercise()
-    negative = Machine(path, addresses)
+    result = machine(path, addresses).exercise()
+    negative = machine(path, addresses)
     item = negative.bind(0, 6)
     assert item[2] == 1
     negative.traffic(0, 0, 1, 3, 1500)
@@ -442,7 +507,7 @@ def verify(kernel, work):
     negative.train(1)
     # A table that acknowledges the command but drops the tag must
     # preserve the ordinary reference, refuse G2 and allow clean unbind.
-    stripped = Machine(path, addresses)
+    stripped = machine(path, addresses)
     stripped.strip_tag = True
     ref = stripped.bind(0, 8)
     assert ref[2] == 0

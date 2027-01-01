@@ -1,5 +1,57 @@
 ﻿# W1700K Stock-Port Ledger
 
+## 2027-01-01 - r39987 private build, adaptive TXQ and forwarding
+
+- [Selected source](../firmware/tx8-r6.json) on OpenWrt main dc90bac4ce with Linux 6.18.71 and mt76 r18. The [private FIT](../research/checkpoints/2027-01-01-tx8-image/IMAGE.json) contains 218 installed packages. All 80 module ABI checks passed. The extra Kbuild and APK comparison matched 33 network files. No image or key material was published.
+- [ARM64 comparisons](../research/checkpoints/2027-01-01-tx8-image/PERFORMANCE.json) measured 57.99 extra instructions at the original 250 Hz Clang control and 82.98 at 100 Hz with OpenWrt GCC. All four hardware bind decisions together added 916 radio instructions on GCC. Replayed 672 eligible cases, 56 refusals and 256 rules through TC.
+- [Kernel guests](../research/checkpoints/2027-01-01-tx8-image/GUESTS.json) exercised four WAN layouts, software offload, 513 live UDP flows, per-peer cleanup, path MTU, OWE and WPA3 rejoin. The isolated allocator exercised 32,770 allocations and releases per wired boot. Synthetic radio and DMA inputs cannot establish physical performance.
+- [Validation](../research/checkpoints/2027-01-01-tx8-image/CHECKS.json) includes the current provider, RRO guard, Ghidra and virtual deadline tests. The repository suite passed 764 cases, with four historical fixture skips. Shipping TX7 and the r5 control remain unchanged.
+
+## 2027-01-01 - Upstream ucode package split and FIT comparison
+
+- [r39977](../firmware/tx8/r6-mainline.json) keeps the same five feed pins. Applied the local nl80211 decoder patch as ucode r3 after upstream took r2. The fresh configuration adds one disabled entry, `udbg`.
+- The clean archive and linked Clang checks match r39976 apart from the release string. Both firmware builds matched and the activation, traffic and tri-band results were identical. The repository suite passed 756 cases with four legacy fixture skips.
+- Added an optional FIT comparison with a synthetic multi-rootfs control. The checker rejects an incorrect kernel, stale same-version files, missing or aliased paths and execute-bit changes.
+
+## 2027-01-01 - r39976 host selector and network tests
+
+- [Source and checks](../research/checkpoints/2027-01-01-tx8-network/REPORT.md) cover the r6 export, 853 Linux and ten mt76 patches, a repeated checked pair, 6,326 modeled handoffs and 1,025 reset sessions.
+- mt76 r17 and the `w1700k_latency=v4` checks keep the radio selection and queue lookup together. The extra Clang cost was 57.99 instructions at 250 Hz and 73.29 at 100 Hz. All 512 Wi-Fi egress counters remained available.
+- The independent upstream guest exercised virtual WPA3 and OWE links through the Linux forwarding stack, including a deliberate client reconnect. It rejected bridge flow offload and retained routed offload on retry. The r6 guest also checks the peer cleanup callback.
+- Added optional timed nl80211 samples with per-peer validation. No physical interfaces or radio settings changed.
+
+## 2026-12-31 - OpenWrt r39970 and disconnected network guests
+
+- [Mainline r6](../research/checkpoints/2026-12-31-tx8-virt/REPORT.md) follows `c7f7e5c86f` and the five feed pins. Kept the original TX7 lock, the r5 control and the checked CDM4 v4 pair.
+- wifi-scripts r15 aligns fallback centers with the AP, preserves explicit HT40 and HE40 offsets and passes width and center as separate iw arguments. All 857 channel cases and seven invalid controls passed.
+- The Ethernet replay exercised 390 ageing changes and reproduced the stale 8 s and 10 s results in the two reverted controls. The host scheduler still costs 61.09 extra Clang instructions at 250 Hz and 77.99 at 100 Hz.
+- Added full-kernel QEMU tests and a redacted per-link sampler. Physical radio operation, hardware admission, the 500 ms deadline and DMA retirement remain open.
+
+## 2026-12-30 - Mainline r6, adaptive PPE placement and telemetry
+
+- Rebased the isolated candidate onto OpenWrt main `218fac3ebf` and the pinned feeds. Kept the checked v4 firmware pair, r5 control and shipping TX7 lock.
+- The [ARM64 replay](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#host-instruction-cost) gave 61.09 extra instructions per adaptive decision at 250 Hz and 77.99 at the target 100 Hz. The previous comparison was 185.02 at 250 Hz.
+- The [PPE replay](../research/checkpoints/2026-12-30-tx8-mainline/REPORT.md#hardware-admission) admitted 672 eligible cases across the three radios and rejected 56 invalid cases. Fixed stale SAE file reloads, survey discontinuities, bridge recovery and FlowSense double counting. The matched driver reports the verified egress band even on the 513th binding.
+- No device was contacted. RF, link timing, ownership, electrical IRQ delivery, retirement and client performance remain open.
+
+## 2026-12-29 - Faster CDM4 RX and pressure-aware AP MLO
+
+- Reduced the [measured RX instruction count](../research/checkpoints/2026-12-29-tx8-latency/PERFORMANCE.json) on every tested 512-flow workload. A third local set cut the average indexed count from 27.61 to 18.50 in 1,024 modeled full tables. The replacement writer matched 158 native cases, including delayed slots, exhausted budgets, changing inputs and wrap.
+- Added TID-based MLO burst selection across confirmed links, guarded by queue state, peer capability, power save and signal freshness. [Validation](../research/checkpoints/2026-12-29-tx8-latency/CHECKS.json) includes MCU signal decoding, ARM64 dequeue, the RV32 handoff and mixed game, audio and video traffic models.
+- Kept the shipping lock, r5 and the opt-in third-radio policy unchanged. [Board work](../research/checkpoints/2026-12-29-tx8-latency/REPORT.md#board-checks) remains separate.
+
+## 2026-12-29 - All 512 counters available across colliding hashes
+
+- Added the [v3 allocator and hart 2 lookup](../research/checkpoints/2026-12-29-tx8-placement/REPORT.md). The packet path checks at most two local sets and one fixed directory cell. Every live counter stays in its original slot.
+- [Exercised](../research/checkpoints/2026-12-29-tx8-placement/CHECKS.json) all 32,768 valid FOE indices, two complete rounds of replacement at capacity, stale leases and 512 simultaneous snapshot deltas. Both r5 and r6 replays passed. Shipping TX7 reproduced twice.
+- [Compared instruction counts](../research/checkpoints/2026-12-29-tx8-placement/PERFORMANCE.json). The extra work depends on contention and turnover. No board contact or measured line rate.
+
+## 2026-12-29 - 512 Wi-Fi counters and firmware station-role continuity
+
+- Merged PR #5 as `2561a6f`. Built the [next offline r6 candidate](../research/checkpoints/2026-12-29-tx8-scale/REPORT.md). Expanded local CDM4 accounting, preserved full counter widths and enabled controlled coverage comparisons through `tx8_cdm4_limit`.
+- Traced stock station replacement and reproduced a bitmap-only skip after primary rejoin. Synchronized host choices with the acknowledged firmware pair. Revoked trial confirmation on power-save entry.
+- [Checked](../research/checkpoints/2026-12-29-tx8-scale/CHECKS.json) all 512 balanced leases, 110 release timings, 384 binding cases and 224 radio handoffs. The two [TX7 rebuilds](../research/checkpoints/2026-12-29-tx8-scale/TX7_REPEAT.json) matched shipping. No router contact.
+
 ## 2026-12-29 - MCU station lifetime, guarded STR and CDM4
 
 - [Traced the unsafe ID](../research/checkpoints/2026-12-29-tx8-air-cdm4/REPORT.md) through the stock station builder and both transmit descriptors. Preserved the acknowledged pair through link changes and added opt-in third-band requests with per-path MPDU confirmation. Corrected duplicate remapping and rejected invalid progress reads on both queues.

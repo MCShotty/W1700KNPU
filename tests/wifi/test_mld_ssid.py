@@ -51,6 +51,11 @@ function iface_check_mld() { push(operations, 'check'); return true; }
 function iface_config_remove() { push(operations, 'remove-config'); return 0; }
 function iface_reload_config() { push(operations, 'reload'); return true; }
 function iface_update_supplicant_macaddr() {}
+function iface_macaddr_sync() {}
+function iface_macaddr_prune() {}
+function iface_link_reload_cancel() {}
+function iface_link_reload_start() { return false; }
+function mld_links_return() { return false; }
 function iface_restart() { die('Unexpected restart'); }
 function log_exception() { die('Unexpected exception'); }
 ''' + body + r'''
