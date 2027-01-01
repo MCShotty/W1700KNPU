@@ -193,6 +193,36 @@ def write_rules(work, commands, *, wan_vlan=False, wan_pppoe=False):
     return extras
 
 
+TOKEN_BUILD = """obj-m := virt_tokens.o
+NOSTDINC_FLAGS := -I$(MT76) \\
+    -I$(HEADERS)/mac80211-backport/uapi -I$(HEADERS)/mac80211-backport \\
+    -I$(HEADERS)/mac80211/uapi -I$(HEADERS)/mac80211 \\
+    -include backport/autoconf.h -include backport/backport.h
+ccflags-y += -DCONFIG_MT76_LEDS -DCONFIG_MT76_NPU -DCONFIG_MT7996_NPU
+ccflags-y += -DCONFIG_MAC80211_MESH -DCONFIG_MAC80211_DEBUGFS
+"""
+
+
+def token_probe(target, work):
+    """Call mt76's exported TX token helpers on a private guest-only IDR."""
+    module = work / "tokens"
+    module.mkdir()
+    source = Path(__file__).with_name("virt_tokens.c")
+    (module / source.name).write_bytes(source.read_bytes())
+    (module / "Makefile").write_text(TOKEN_BUILD)
+    headers = target.staging / "target-aarch64_cortex-a53_musl/usr/include"
+    symvers = target.kernel.parent / "symvers"
+    symbols = [symvers / name for name in ("mt76.symvers", "mac80211.regular.symvers")]
+    virt_guest.build_module(
+        target,
+        module,
+        f"MT76={target.mt76.resolve()}",
+        f"HEADERS={headers.resolve(strict=True)}",
+        "KBUILD_EXTRA_SYMBOLS=" + " ".join(str(p.resolve(strict=True)) for p in symbols),
+    )
+    return module / "virt_tokens.ko"
+
+
 def make_ramdisk(work, target, commands, *, wan_vlan=False, wan_pppoe=False):
     version = target.version
     root = work / "packages"
@@ -217,8 +247,10 @@ def make_ramdisk(work, target, commands, *, wan_vlan=False, wan_pppoe=False):
     extras = write_rules(work, commands, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe)
     probe = virt_guest.peer_probe(target, work)
     extras[probe.name] = probe
+    tokens = token_probe(target, work)
+    extras[tokens.name] = tokens
     virt_guest.ramdisk(target, work, Path(__file__).with_suffix(".c"), paths, files, extras)
-    return versions, digest(probe), modules
+    return versions, digest(probe), digest(tokens), modules
 
 
 def check_matrix(result, *, wan_vlan=False, wan_pppoe=False):
@@ -245,6 +277,9 @@ def check_forwarding(result, *, wan_vlan=False, wan_pppoe=False):
     assert result["modules"] == len(MODULES) + (len(PPP_MODULES) if wan_pppoe else 0)
     assert result["packets"] == 1292 + 6 * wan_vlan + 8 * wan_pppoe
     assert result["retained"] == 8
+    assert result["token_first"] == 8192 and result["token_last"] == 24575
+    assert result["token_blocked"] == 16320 and result["token_wake"] == 16319
+    assert result["token_allocations"] == result["token_releases"] == 2 * (16384 + 1)
     assert result["added"] == result["replaced"] == result["after_removal"] == 2
     assert result["old_port_active"] == result["replacement_active"] == 0
     assert result["peer_before"] == result["neighbor_before"] == 2
@@ -263,7 +298,7 @@ def verify(openwrt, qemu, ucode, ram_dir, wan_vlan=False, wan_pppoe=False, fit=N
     )
     with tempfile.TemporaryDirectory(dir=target.build / "tmp") as tmp:
         work = Path(tmp).resolve()
-        packages, probe, modules = make_ramdisk(
+        packages, probe, tokens, modules = make_ramdisk(
             work, target, commands, wan_vlan=wan_vlan, wan_pppoe=wan_pppoe
         )
         results = check_forwarding(
@@ -273,6 +308,7 @@ def verify(openwrt, qemu, ucode, ram_dir, wan_vlan=False, wan_pppoe=False, fit=N
             "scope": "Linux software forwarding on isolated TAPs. No physical PPE or Wi-Fi.",
             "packages": packages,
             "peer_probe": probe,
+            "token_probe": tokens,
             "modules": modules,
             "guest": results,
         }

@@ -42,6 +42,7 @@ class Target:
         self.version = version
         self.firewall = firewall
         self.wireless = wireless
+        self.mt76 = mt76
         self.header = {
             "openwrt": spec["version"],
             "kernel": version,

@@ -42,6 +42,12 @@ class VirtualGuests(unittest.TestCase):
     def test_flowtable_requires_observed_bypass_and_retirement(self):
         result = {
             "modules": len(virt_net.MODULES),
+            "token_first": 8192,
+            "token_last": 24575,
+            "token_allocations": 32770,
+            "token_releases": 32770,
+            "token_blocked": 16320,
+            "token_wake": 16319,
             "disabled": 0,
             "control_routed": 192,
             "control_bridged": 128,
@@ -102,6 +108,12 @@ class VirtualGuests(unittest.TestCase):
             with self.subTest(field=field), self.assertRaises(AssertionError):
                 virt_net.check_forwarding(tagged | {field: bad}, wan_vlan=True)
         for name, bad in (
+            ("token_first", 0),
+            ("token_last", 24576),
+            ("token_allocations", 16384),
+            ("token_releases", 32769),
+            ("token_blocked", 16384),
+            ("token_wake", 16320),
             ("flowtable_routed", 192),
             ("flowtable_bridged", 128),
             ("flowtable_bridged", 0),

@@ -32,10 +32,31 @@ static void fresh(int in, int ap, int wan, unsigned client, unsigned base)
 	exchange(in, wan, out, 0, 32);
 }
 
+/* This is separate from the driver load count. The caller uses private
+ * objects. It has no association, device or firmware readiness state. */
+static void check_tokens(void)
+{
+	const char *keys[] = { "first", "last", "blocked", "wake",
+			       "allocations", "releases" };
+	unsigned int data[6];
+	int fd = open("/virt_tokens.ko", O_RDONLY);
+	FILE *f;
+
+	CHECK(fd >= 0 && !syscall(SYS_finit_module, fd, "", 0));
+	close(fd);
+	f = fopen("/sys/module/virt_tokens/parameters/results", "r");
+	CHECK(f && fscanf(f, "%u,%u,%u,%u,%u,%u", &data[0], &data[1],
+			  &data[2], &data[3], &data[4], &data[5]) == 6);
+	fclose(f);
+	for (unsigned i = 0; i < 6; i++)
+		record("token_%s=%u\n", keys[i], data[i]);
+}
+
 static void network(void)
 {
 	int lan, ap, wan, first, second;
 
+	check_tokens();
 	prepare_ports(&lan, &ap, &wan);
 	forward_matrix(lan, ap, wan);
 
