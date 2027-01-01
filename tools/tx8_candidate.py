@@ -22,6 +22,7 @@ AIR_LINK = '916-w1700k-tx8-air-link.patch'
 ROLES = '917-w1700k-mld-station-roles.patch'
 LATENCY = '918-w1700k-mlo-latency.patch'
 MLO_BIND = '919-w1700k-mlo-ppe.patch'
+TXQ_PHY = '920-w1700k-reuse-validated-phy.patch'
 PPE_BIND = '9999-w1700k-zzzzzz-mlo-bind.patch'
 BACKPORTS = '611-w1700k-nstr-link-station.patch'
 PRIORITY = '612-w1700k-ppe-priority.patch'
@@ -45,7 +46,7 @@ RADIO_PATCHES = ((RADIO, 'radio_patch_sha256'), (WMM, 'wmm_patch_sha256'),
                  (COUNTERS, 'counter_patch_sha256'), (MLO, 'mlo_patch_sha256'),
                  (LIFETIME, 'lifetime_patch_sha256'), (AIR_LINK, 'air_patch_sha256'),
                  (ROLES, 'roles_patch_sha256'), (LATENCY, 'latency_patch_sha256'),
-                 (MLO_BIND, 'mlo_bind_patch_sha256'))
+                 (MLO_BIND, 'mlo_bind_patch_sha256'), (TXQ_PHY, 'phy_patch_sha256'))
 R6_PATCHES = RADIO_PATCHES + ((PPE, 'ppe_patch_sha256'), (FIREWALL, 'fw4_patch_sha256'),
                              (BRIDGE, 'bridge_patch_sha256'), (DECODER, 'decoder_patch_sha256'),
                              (BACKPORTS, 'backports_patch_sha256'), (HOSTAPD, 'hostapd_patch_sha256'),
@@ -126,7 +127,7 @@ def select_mainline(root, lock, spec):
             set(source['feeds']) != set(lock['feeds'])):
         raise ValueError('Inconsistent r6 mainline pins')
 
-    # 911-919 contain the complete port onto the new mt76. Applying the
+    # 911-920 contain the complete port onto the new mt76. Applying the
     # old 900 series first would mix two driver ABIs. ucode now needs a VM
     # argument for set_error(), so replace the old decoder patch as well.
     previous = {r['path']: r for r in parent['changed_files']}

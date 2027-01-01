@@ -1,5 +1,5 @@
 {
-  "openwrt": "c7f7e5c86f463c81d583aab0ad1bfd8d4cd9c9d6",
+  "openwrt": "28faa2935cceac26a74835d579a14244a0fcee1b",
   "url": "https://github.com/openwrt/openwrt.git",
   "feeds": {
     "luci": "9e20a76d20622946096bccacbe4557ddcc2adcd2",
@@ -27,7 +27,7 @@
     {
       "path": "package/kernel/mt76/Makefile",
       "mode": "0o644",
-      "sha256": "389ed8e1a39e823ac9b093a09cefb067750b7f217d2af35356a1f68d4e4a4c0c"
+      "sha256": "8f97d07423a234fbea2df4b6f3f31356ef4a9e724b737faae8dc4e65674a44e1"
     },
     {
       "path": "package/network/config/wifi-scripts/Makefile",
