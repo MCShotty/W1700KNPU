@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 import tx8_candidate
+from prepare_build import r6_overlay_directories
 from verify_merged_image import (
     image_versions,
     verify_r6_base_files,
@@ -147,6 +148,10 @@ def audit(root, downloads):
     downloads = downloads or build / "dl"
     if digest(build / ".config") != spec["config_sha256"]:
         raise ValueError("Prepared .config differs from the selected configuration")
+    public_dirs = r6_overlay_directories(root / "firmware/overlay/openwrt", build, lock)
+    for directory in public_dirs:
+        if directory.stat().st_mode & 0o7777 != 0o755:
+            raise ValueError(f"Wrong r6 overlay directory mode: {directory.relative_to(build)}")
     versions = image_versions(root, build, lock)
     report = {"versions": versions, "physical": False, "image_built": False}
     # Defconfig indexes the packages with a full Git ID and a kernel
@@ -167,6 +172,7 @@ def audit(root, downloads):
         build, {k: v for k, v in releases.items() if k in selected}, spec["kernel"], index=True
     )
     report["selected_packages"] = len(selected)
+    report["overlay_directories"] = len(public_dirs)
     for name, tree in {"openwrt": build, "luci": build / "feeds/luci"}.items():
         rows = lock[name]["changed_files"]
         for entry in rows:

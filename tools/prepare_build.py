@@ -49,6 +49,30 @@ def import_carrier(dest, source):
         path.chmod(int(entry['mode'], 8))
 
 
+def r6_overlay_directories(overlay, dest, lock):
+    """Identify parents of public, pinned r6 overlay files in the prepared tree."""
+    if lock.get('tx8_revision') != 'r6':
+        return ()
+    source, target = overlay.resolve(), dest.resolve()
+    parents = set()
+    for entry in lock['openwrt']['changed_files']:
+        name = Path(entry['path'])
+        if name.is_absolute() or '..' in name.parts:
+            raise ValueError('Invalid r6 overlay path')
+        if name.parts[:1] not in (('files',), ('package',), ('target',)):
+            continue
+        if entry['mode'] not in ('0o644', '0o755') or not (source / name).is_file():
+            continue
+        if (source / name).resolve() != source / name:
+            raise ValueError(f'Aliased r6 overlay file: {name}')
+        parents.update(parent for parent in name.parents if parent.parts)
+    directories = [target / parent for parent in sorted(parents)]
+    for directory in directories:
+        if directory.resolve() != directory or not directory.is_dir():
+            raise ValueError(f'Missing or aliased r6 overlay directory: {directory}')
+    return directories
+
+
 def apply(label, dest, lock):
     if label == 'openwrt' and 'carrier_sources' in lock:
         import_carrier(dest, lock['carrier_sources'])
@@ -58,6 +82,12 @@ def apply(label, dest, lock):
     overlay = ROOT / 'firmware/overlay' / label
     if overlay.exists():
         shutil.copytree(overlay, dest, dirs_exist_ok=True)
+        if label == 'openwrt':
+            # Git tracks file modes, not directory permissions. copytree
+            # propagates a private checkout's 0700 even with umask 022.
+            # Never chmod the workspace, file contents or unrelated paths.
+            for directory in r6_overlay_directories(overlay, dest, lock):
+                directory.chmod(0o755)
     for component in lock.get('component_sources', []):
         if component['tree'] != label:
             continue
