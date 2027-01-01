@@ -3,7 +3,8 @@
 Use a trusted local OpenWrt build. The extra hwsim module and the two
 regulatory fixtures exist only inside test initramfs images. The VM has no
 network adapter. Never install the fixture configuration on a real radio.
-This tests host Wi-Fi protocols. It cannot exercise an MT7996, PPE or NPU.
+The associated station exchanges bridged and routed IP packets with private
+TAPs in the VM. No physical MT7996, PPE or NPU is present.
 """
 
 import argparse
@@ -16,9 +17,20 @@ from pathlib import Path
 
 import check_offload_build as checks
 import virt_guest
+import virt_net
 from verify_port import digest
 
-MODULES = ("cmac", "hmac", "drbg", "libsha512", "sha512", "compat", "cfg80211", "mac80211")
+MODULES = (
+    "cmac",
+    "hmac",
+    "drbg",
+    "libsha512",
+    "sha512",
+    "compat",
+    "cfg80211",
+    "mac80211",
+    *virt_net.FLOW_MODULES,
+)
 PACKAGES = (
     "kmod-crypto-cmac",
     "kmod-crypto-hmac",
@@ -43,6 +55,19 @@ PACKAGES = (
     "ucode",
     "ucode-mod-nl80211",
 )
+PACKAGES += tuple(p for p in virt_net.FLOW_PACKAGES if p not in PACKAGES)
+
+# Deliver replies to the station's AF_PACKET socket only. This additional
+# table is entirely inside the VM and separate from both fw4 families.
+STATION = """table inet station {
+    counter replies {}
+    chain rx {
+        type filter hook prerouting priority raw; policy accept;
+        iifname "wlan1" meta l4proto { udp, tcp } counter name "replies"
+        iifname "wlan1" drop
+    }
+}
+"""
 
 KBUILD = """obj-m += mac80211_hwsim.o
 mac80211_hwsim-y := mac80211_hwsim_main.o mac80211_hwsim_nan.o
@@ -140,36 +165,56 @@ def check_links(result, links, *, sae=False):
     assert result["sae_ext_key"] == int(sae)
     assert result["modules"] == len(MODULES)
     assert result["active_mask"] == (1 << links) - 1
-    assert result["enabled"] == links and result["no_ir"] == 3 - links
+    assert result["ap_enabled"] == links and result["no_ir"] == 3 - links
     assert result["frames_each_way"] == 96 and result["batch_each_way"] == 8
+    virt_net.check_matrix(result)
+    assert result["packets"] == 960 and result["station_replies"] == 480
+    assert result["retry_bridged"] == 0 and result["retry_routed"] == 1
     expected = {
         "modules",
         "active_mask",
-        "enabled",
+        "ap_enabled",
         "no_ir",
         "sae_ext_key",
         "frames_each_way",
         "batch_each_way",
+        "disabled",
+        "enabled",
+        "fw4",
+        "refused",
+        "packets",
+        "station_replies",
+        "retry_bridged",
+        "retry_routed",
+        "control_routed",
+        "control_bridged",
+        "flowtable_routed",
+        "flowtable_bridged",
     }
-    for role in ("ap", "client"):
-        prefix = [f"{role}_link{i}" for i in range(links)]
-        assert all(result[n + "_bytes"] > 0 and result[n + "_packets"] > 0 for n in prefix)
-        # Background traffic such as IPv6 neighbor discovery shares the
-        # counters. Even if all extra frames used one link, every active
-        # link must still account for test data in this direction.
-        packets = [result[n + "_packets"] for n in prefix]
-        extra = sum(packets) - result["frames_each_way"]
-        assert 0 <= extra < min(packets), (role, packets, extra)
-        expected.update(name + field for name in prefix for field in ("_packets", "_bytes"))
+    # Background traffic such as IPv6 neighbor discovery shares these
+    # counters. Even if every extra frame used one link, each active link
+    # must account for actual data in each direction and each phase.
+    for stage, frames in (("", result["frames_each_way"]), ("forward_", result["packets"] // 2)):
+        for role in ("ap", "client"):
+            prefix = [f"{stage}{role}_link{i}" for i in range(links)]
+            assert all(result[n + "_bytes"] > 0 for n in prefix)
+            packets = [result[n + "_packets"] for n in prefix]
+            extra = sum(packets) - frames
+            assert 0 <= extra < min(packets), (stage, role, packets, extra)
+            expected.update(name + field for name in prefix for field in ("_packets", "_bytes"))
     assert set(result) == expected
 
 
-def verify(openwrt, qemu, ram_dir):
+def verify(openwrt, qemu, ram_dir, ucode=None):
     target = virt_guest.Target(openwrt)
+    commands = virt_net.transactions(target.firewall, ucode or target.staging / "hostpkg/bin/ucode")
+    commands["station"] = STATION
+    commands["station-counter"] = "list counter inet station replies\n"
     with tempfile.TemporaryDirectory(dir=target.build / "tmp") as tmp:
         work = Path(tmp).resolve()
         root = work / "packages"
         root.mkdir()
+        rules = virt_net.write_rules(work, commands)
         versions = checks.unpack(target.build, root, PACKAGES)
         for name in versions.keys() & target.checked["package_versions"].keys():
             assert versions[name] == target.checked["package_versions"][name]
@@ -188,6 +233,7 @@ def verify(openwrt, qemu, ram_dir):
             "usr/sbin/hostapd",
             "usr/sbin/wpa_supplicant",
             "usr/sbin/iw",
+            "usr/sbin/nft",
         ]
         for folder in ("lib", "usr/lib"):
             files.extend(
@@ -206,6 +252,7 @@ def verify(openwrt, qemu, ram_dir):
             scenarios[method] = {}
             for country, links in (("US", 2), ("SA", 3)):
                 extra = config(work, country, links, sae=sae)
+                extra.update(rules)
                 extra.update({sampler.name: sampler, module.name: module})
                 virt_guest.ramdisk(
                     target,
@@ -238,6 +285,7 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--openwrt", type=Path, required=True)
     cli.add_argument("--qemu", default="qemu-system-aarch64")
+    cli.add_argument("--ucode", help="Host ucode executable, defaults to the staged version")
     cli.add_argument(
         "--ram-dir", type=Path, help="OWE guest RAM, 256 MiB. SAE always uses anonymous memory."
     )

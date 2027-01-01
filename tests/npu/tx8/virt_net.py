@@ -19,7 +19,7 @@ from verify_port import digest
 
 # In load order. Keep the virtual machine independent of procd, kernel
 # autoload and /etc on the build host. These names refer to packaged .ko files.
-MODULES = [
+FLOW_MODULES = [
     "tun",
     "nf_defrag_ipv4",
     "nf_defrag_ipv6",
@@ -36,6 +36,12 @@ MODULES = [
     "nft_masq",
     "nft_chain_nat",
     "nft_nat",
+    "nf_reject_ipv4",
+    "nf_reject_ipv6",
+    "nft_reject",
+    "nft_reject_inet",
+]
+MODULES = FLOW_MODULES + [
     "mt7530",
     "mt7530-mmio",
     "compat",
@@ -47,12 +53,11 @@ MODULES = [
     "mt76-connac-lib",
     "hwmon",
     "mt7996e",
-    "nf_reject_ipv4",
-    "nf_reject_ipv6",
-    "nft_reject",
-    "nft_reject_inet",
 ]
-PACKAGES = tuple(p for p in checks.DRIVER_PACKAGES if "firmware" not in p) + (
+FLOW_PACKAGES = (
+    "kmod-nf-flow",
+    "kmod-nft-offload",
+    "kmod-nft-bridge",
     "kmod-tun",
     "kmod-nf-conntrack",
     "kmod-nfnetlink",
@@ -69,6 +74,10 @@ PACKAGES = tuple(p for p in checks.DRIVER_PACKAGES if "firmware" not in p) + (
     "libnftnl11",
     "libmnl0",
     "jansson4",
+)
+PACKAGES = (
+    tuple(p for p in checks.DRIVER_PACKAGES if "firmware" not in p and p not in FLOW_PACKAGES)
+    + FLOW_PACKAGES
 )
 
 # Count only the original forward chains in this A/B, before installing
@@ -130,11 +139,21 @@ def transactions(firewall, ucode):
     rendered = {}
     bridge.check(firewall, ucode, rendered=rendered)
     commands["start"] = rendered["start"]
+    commands["route_only_retry"] = rendered["route_only_retry"]
     for action, code in (("late", 0), ("replace", 2), ("leave", 0)):
         trailer = f"exit {code}\n"
         assert rendered[action].endswith(trailer)
         commands[action] = rendered[action].removesuffix(trailer)
     return commands
+
+
+def write_rules(work, commands):
+    extras = {}
+    for label, text in commands.items():
+        path = work / (label + ".nft")
+        path.write_text(text)
+        extras[path.name] = path
+    return extras
 
 
 def make_ramdisk(work, target, commands):
@@ -156,25 +175,25 @@ def make_ramdisk(work, target, commands):
         "usr/lib/libmnl.so.0",
         "usr/lib/libnftnl.so.11",
     ]
-    extras = {}
-    for label, text in commands.items():
-        path = work / (label + ".nft")
-        path.write_text(text)
-        extras[path.name] = path
+    extras = write_rules(work, commands)
     virt_guest.ramdisk(target, work, Path(__file__).with_suffix(".c"), paths, files, extras)
     return versions
 
 
-def check_forwarding(result):
-    assert result["modules"] == len(MODULES)
-    assert result["packets"] == 1100 and result["refused"] == 2
-    assert result["disabled"] == 0 and result["enabled"] == 10
-    assert result["fw4"] == result["retained"] == 8
-    assert result["added"] == result["replaced"] == result["after_removal"] == 2
-    assert result["old_port_active"] == result["replacement_active"] == 0
+def check_matrix(result):
+    assert result["refused"] == 2
+    assert result["disabled"] == 0 and result["enabled"] == 10 and result["fw4"] == 8
     for route, count in (("routed", 192), ("bridged", 128)):
         assert result[f"control_{route}"] == count
         assert 0 < result[f"flowtable_{route}"] < count
+
+
+def check_forwarding(result):
+    check_matrix(result)
+    assert result["modules"] == len(MODULES)
+    assert result["packets"] == 1100 and result["retained"] == 8
+    assert result["added"] == result["replaced"] == result["after_removal"] == 2
+    assert result["old_port_active"] == result["replacement_active"] == 0
     return result
 
 

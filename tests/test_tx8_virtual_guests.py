@@ -63,7 +63,19 @@ class VirtualGuests(unittest.TestCase):
         for links in (2, 3):
             result = {
                 "modules": len(virt_wifi.MODULES),
-                "enabled": links,
+                "ap_enabled": links,
+                "disabled": 0,
+                "enabled": 10,
+                "refused": 2,
+                "control_routed": 192,
+                "control_bridged": 128,
+                "flowtable_routed": 15,
+                "flowtable_bridged": 10,
+                "fw4": 8,
+                "packets": 960,
+                "station_replies": 480,
+                "retry_bridged": 0,
+                "retry_routed": 1,
                 "sae_ext_key": 0,
                 "active_mask": (1 << links) - 1,
                 "no_ir": 3 - links,
@@ -74,6 +86,8 @@ class VirtualGuests(unittest.TestCase):
                 for i in range(links):
                     result[f"{role}_link{i}_packets"] = 96 // links
                     result[f"{role}_link{i}_bytes"] = 24240
+                    result[f"forward_{role}_link{i}_packets"] = 480 // links
+                    result[f"forward_{role}_link{i}_bytes"] = 88020
             virt_wifi.check_links(result, links)
             virt_wifi.check_links(result | {"sae_ext_key": 1}, links, sae=True)
             with self.assertRaises(AssertionError):
@@ -89,6 +103,10 @@ class VirtualGuests(unittest.TestCase):
                 virt_wifi.check_links(more | {"ap_link1_packets": 96 // links * 2}, links)
             with self.assertRaises(AssertionError):
                 virt_wifi.check_links(result | {"ap_link0_packets": 1}, links)
+            with self.assertRaises(AssertionError):
+                virt_wifi.check_links(result | {"forward_client_link0_packets": 1}, links)
+            with self.assertRaises(AssertionError):
+                virt_wifi.check_links(result | {"station_replies": 481}, links)
             with self.assertRaises(AssertionError):
                 virt_wifi.check_links(result | {f"ap_link{links}_packets": 1}, links)
 

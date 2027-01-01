@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /* Init for the private QEMU mac80211_hwsim guest. No host or physical NIC. */
-#include "virt_init.h"
-#include <netpacket/packet.h>
+#include "virt_forward.h"
+#include <linux/if_ether.h>
+#include <linux/if_packet.h>
 #include <sys/random.h>
 #include <sys/un.h>
 
@@ -111,6 +112,7 @@ static void verify_security(int sae)
 		     sae ? "\nkey_mgmt=SAE-EXT-KEY\n" : "\nkey_mgmt=OWE\n"));
 	CHECK(strstr(reply, "\npairwise_cipher=CCMP\n"));
 	close(fd);
+	CHECK(!unlink(local.sun_path));
 }
 
 static void associate(int links)
@@ -140,7 +142,7 @@ static void associate(int links)
 	}
 	int ready = events("/ap", "AP-ENABLED");
 	int blocked = events("/ap", "AP-NO_IR");
-	record("enabled=%d\nno_ir=%d\n", ready, blocked);
+	record("ap_enabled=%d\nno_ir=%d\n", ready, blocked);
 	CHECK(ready == links && blocked == LINKS - links);
 	RUN("/client", 0, "/usr/sbin/wpa_supplicant", "-Dnl80211", "-iwlan1",
 	    "-c/supp.conf");
@@ -271,7 +273,8 @@ static void receive(const struct endpoint *dst, const struct endpoint *src,
 	CHECK(seen == (1U << BATCH) - 1);
 }
 
-static void check_deltas(struct endpoint *ep, const char *role, int links)
+static void check_deltas(struct endpoint *ep, const char *role, int links,
+			 unsigned minimum)
 {
 	struct stats after[LINKS] = {};
 	unsigned long long total = 0;
@@ -286,7 +289,49 @@ static void check_deltas(struct endpoint *ep, const char *role, int links)
 		record("%s_link%d_bytes=%llu\n", role, i,
 		       after[i].bytes - ep->before[i].bytes);
 	}
-	CHECK(total >= FRAMES);
+	CHECK(total >= minimum);
+}
+
+/* Send Ethernet frames from the associated station through the AP.
+ * A bound packet socket receives the replies without creating another
+ * local IP address that would bypass the forwarding path.
+ */
+static void forward_wifi(struct endpoint *ap, struct endpoint *sta, int links)
+{
+	int wired, wan, one = 1;
+	struct sockaddr_ll addr = sta->ll;
+	int fd = socket(AF_PACKET, SOCK_RAW | SOCK_CLOEXEC, htons(ETH_P_ALL));
+
+	addr.sll_protocol = htons(ETH_P_ALL);
+	CHECK(fd >= 0 && !setsockopt(fd, SOL_PACKET, PACKET_IGNORE_OUTGOING,
+				     &one, sizeof(one)));
+	CHECK(!bind(fd, (struct sockaddr *)&addr, sizeof(addr)));
+	/* Both radios share a network namespace. Consume station replies
+	 * after AF_PACKET, before the router can forward them a second time.
+	 */
+	CHECK(!rules("/station.nft"));
+	station_mac = sta->mac;
+	prepare_ports(&wired, NULL, &wan);
+	sample(ap, links, ap->before);
+	sample(sta, links, sta->before);
+	forward_matrix(fd, wired, wan);
+
+	/* Install the generated routed-only retry on an existing ruleset.
+	 * Both kinds of packet must still arrive. Only the new routed
+	 * tuple should enter the software flowtable.
+	 */
+	CHECK(!rules("/route_only_retry.nft"));
+	exchange(fd, wired, (struct flow){ .port = 9600 }, 0, 32);
+	exchange(fd, wan, (struct flow){ .routed = 1, .nat = 1, .port = 9700 }, 0, 32);
+	observe("retry_bridged", 9600, 0, 0);
+	observe("retry_routed", 9700, 1, 1);
+	unsigned received = packet_counter("/station-counter.nft");
+	CHECK(received == packet_count / 2);
+	record("station_replies=%u\n", received);
+	record("packets=%u\n", packet_count);
+	check_deltas(ap, "forward_ap", links, packet_count / 2);
+	check_deltas(sta, "forward_client", links, packet_count / 2);
+	close(fd);
 }
 
 static void network(void)
@@ -320,8 +365,10 @@ static void network(void)
 		receive(&ap, &sta, first + 1);
 	}
 	record("batch_each_way=%u\n", BATCH);
-	check_deltas(&ap, "ap", links);
-	check_deltas(&sta, "client", links);
+	check_deltas(&ap, "ap", links, FRAMES);
+	check_deltas(&sta, "client", links, FRAMES);
+	forward_wifi(&ap, &sta, links);
+	verify_security(sae);
 	CHECK(mask("valid_links") == expected &&
 	      mask("active_links") == expected);
 	CHECK(!events("/client", "CTRL-EVENT-DISCONNECTED"));

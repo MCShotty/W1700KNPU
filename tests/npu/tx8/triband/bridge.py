@@ -115,7 +115,13 @@ def check(source, ucode, *, rendered=None):
             # When the frames will run in the guest, permit forwarding
             # from the test LAN to its virtual WAN. The leave transaction
             # follows a replacement, which changed mld0 to mld1.
-            guest = rendered is not None and case in ("start", "late", "leave", "replace")
+            guest = rendered is not None and case in (
+                "start",
+                "late",
+                "leave",
+                "replace",
+                "route_only_retry",
+            )
             wan = {"forwarding": [{"src": "lan", "dest": "wan"}]} if guest else {}
             put("uci/firewall.json", config | wan)
 
