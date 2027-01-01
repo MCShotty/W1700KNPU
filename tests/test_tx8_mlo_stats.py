@@ -27,19 +27,34 @@ class StationCounters(unittest.TestCase):
         self.client = "02:11:22:33:44:55"
         self.row = peer(self.client, 12, tx_bytes64=5000000000, rx_packets=7)
 
-    def sample(self, rows, *, start=None, end=None, reject=False, name="ap-mld0"):
+    def sample(
+        self,
+        rows,
+        *,
+        start=None,
+        end=None,
+        reject=False,
+        name="ap-mld0",
+        second=None,
+        later=None,
+        interval=None,
+    ):
         replies = [
             self.iface if start is None else start,
             rows,
             self.iface if end is None else end,
         ]
+        if second is not None:
+            iface = self.iface if later is None else later
+            replies.extend([iface, second, iface])
+            interval = "1" if interval is None else interval
         # Replace the entire nl80211 import. No real sockets in the test.
         stub = """
 let replies = @DATA@;
 let nl = {
     const: { NL80211_CMD_GET_INTERFACE: 1, NL80211_CMD_GET_STATION: 2, NLM_F_DUMP: 4 },
     request: function(cmd, flags, opts) {
-        let station = length(replies) == 2;
+        let station = length(replies) % 3 == 2;
         if (cmd != (station ? 2 : 1) || flags != (station ? 4 : 0) ||
             opts.dev != "ap-mld0" || !!opts.sta_dump_link_stats != station)
             die("unexpected request");
@@ -51,7 +66,7 @@ let nl = {
         include = "import * as nl from 'nl80211';"
         self.assertEqual(script.count(include), 1)
         run = subprocess.run(
-            ["ucode", "-", name],
+            ["ucode", "-", name] + ([] if interval is None else [interval]),
             input=script.replace(include, stub),
             text=True,
             capture_output=True,
@@ -68,7 +83,8 @@ let nl = {
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertEqual(run.stderr, "")
         lines = run.stdout.splitlines()
-        self.assertTrue(all(s.startswith("mlo_link ") for s in lines))
+        prefix = "mlo_link " if second is None else "mlo_delta "
+        self.assertTrue(lines and all(s.startswith(prefix) for s in lines))
         return [dict(x.split("=", 1) for x in s.split()[1:]) for s in lines]
 
     def test_sparse_ids_and_no_aggregate_duplication(self):
@@ -111,6 +127,54 @@ let nl = {
         ):
             self.sample([self.row], end=self.iface | end, reject=True)
         self.sample([self.row], start={"wdev": 42}, reject=True)
+
+    def test_interval_checked_before_summing_and_redacted(self):
+        before = [
+            self.row,
+            peer(self.client, 2, tx_bytes64=18446744073709551610),
+            peer("other", 12, tx_bytes64=150, rx_packets=15),
+        ]
+        after = [
+            peer("other", 12, tx_bytes64=1100, rx_packets=22),
+            peer(self.client, 2, tx_bytes64=18446744073709551614, rx_duration=200),
+            peer(self.client, 12, tx_bytes64=8000000000, rx_packets=8),
+        ]
+        reversed_iface = self.iface | {"mlo_links": list(reversed(self.iface["mlo_links"]))}
+        small, large = self.sample(before, second=after, later=reversed_iface)
+        self.assertEqual(
+            (small["id"], small["tx_bytes64"], small["rx_duration"]), ("2", "4", "n/a")
+        )
+        self.assertEqual((large["id"], large["peers"], large["rx_packets"]), ("12", "2", "8"))
+        self.assertEqual(large["tx_bytes64"], "3000000950")
+        self.assertGreaterEqual(int(large["elapsed_us"]), 1000)
+        self.assertEqual(small["elapsed_us"], large["elapsed_us"])
+        for change in (
+            after[1:],
+            [*after, peer("extra", 7)],
+            [peer("replacement", 12, tx_bytes64=10000), *after[1:]],
+            [peer("other", 12, tx_bytes64=149), *after[1:]],
+            [after[0], peer(self.client, 2, tx_bytes64=1), after[2]],
+        ):
+            self.sample(before, second=change, reject=True)
+
+    def test_interval_refuses_reassociation_and_channel_changes(self):
+        def active(since, mac):
+            row = peer(self.client, 12, tx_packets=20)
+            row["mlo_links"][0]["mac"] = mac
+            return [row, {"mac": self.client, "sta_info": {"assoc_at_boottime": since}}]
+
+        current = active(100, "linkA")
+        for changed in (active(100, "linkB"), active(101, "linkA"), current[:1]):
+            self.sample(current, second=changed, reject=True)
+        for change in (
+            self.iface | {"wdev": 99},
+            self.iface | {"mlo_links": [self.iface["mlo_links"][0]]},
+            self.iface | {"mlo_links": [x | {"channel_width": 1} for x in self.iface["mlo_links"]]},
+        ):
+            self.sample(current, second=current, later=change, reject=True)
+        self.sample([self.row | {"wdev": 99}], reject=True)
+        for bad in ("-1", "0", "1s", "1.5", "000001", "1000000000"):
+            self.sample(current, second=current, interval=bad, reject=True)
 
     def test_bad_rows_never_leave_partial_output(self):
         for bad in (

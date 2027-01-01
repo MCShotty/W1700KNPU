@@ -188,23 +188,30 @@ static void endpoint(struct endpoint *ep)
 
 /* Use the same read-only nl80211 tool a board operator can run. This
  * simulator supplies TX packets and bytes. Other drivers may omit fields. */
-static void sample(struct endpoint *ep, int links, struct stats *values)
+static void read_stats(int links, struct stats *values, int interval)
 {
 	const unsigned freq[] = { 2412, 5180, 5975 };
+	unsigned long long elapsed = 0;
 	char line[512];
 	unsigned seen = 0;
-
-	CHECK(!RUN("/stats", 1, "/usr/bin/ucode", "/tx8_mlo_stats.uc",
-		   ep->name));
-	FILE *f = fopen("/stats", "r");
+	FILE *f = fopen(interval ? "/window" : "/stats", "r");
 	CHECK(f);
 	while (fgets(line, sizeof(line), f)) {
 		unsigned id, mhz, peers;
 		struct stats s;
+		char kind[16];
 		CHECK(sscanf(line,
-			     "mlo_link id=%u mhz=%u peers=%u tx_bytes64=%llu "
+			     "%15s id=%u mhz=%u peers=%u tx_bytes64=%llu "
 			     "rx_bytes64=%*s tx_packets=%llu",
-			     &id, &mhz, &peers, &s.bytes, &s.packets) == 5);
+			     kind, &id, &mhz, &peers, &s.bytes, &s.packets) == 6);
+		CHECK(!strcmp(kind, interval ? "mlo_delta" : "mlo_link"));
+		if (interval) {
+			unsigned long long time;
+			char *p = strstr(line, " elapsed_us=");
+			CHECK(p && sscanf(p, " elapsed_us=%llu", &time) == 1);
+			CHECK(time >= 100000 && (!elapsed || elapsed == time));
+			elapsed = time;
+		}
 		CHECK(id < LINKS && !(seen & (1U << id)) && mhz == freq[id] &&
 		      peers == 1);
 		values[id] = s;
@@ -212,6 +219,30 @@ static void sample(struct endpoint *ep, int links, struct stats *values)
 	}
 	CHECK(feof(f) && seen == (1U << links) - 1);
 	fclose(f);
+	if (interval)
+		record("window_us=%llu\n", elapsed);
+}
+
+static void sample(struct endpoint *ep, int links, struct stats *values)
+{
+	CHECK(!RUN("/stats", 1, "/usr/bin/ucode", "/tx8_mlo_stats.uc",
+		   ep->name));
+	read_stats(links, values, 0);
+}
+
+static void check_window(pid_t sampler, int links)
+{
+	struct stats values[LINKS] = {};
+	int status;
+
+	CHECK(waitpid(sampler, &status, 0) == sampler && WIFEXITED(status) &&
+	      !WEXITSTATUS(status));
+	read_stats(links, values, 1);
+	for (int i = 0; i < links; i++) {
+		CHECK(values[i].packets && values[i].bytes);
+		record("window_link%d_packets=%llu\n", i, values[i].packets);
+		record("window_link%d_bytes=%llu\n", i, values[i].bytes);
+	}
 }
 
 static unsigned payload(unsigned char *buf, unsigned index)
@@ -358,7 +389,12 @@ static void network(void)
 	endpoint(&sta);
 	sample(&ap, links, ap.before);
 	sample(&sta, links, sta.before);
+	/* Nest the on-device sampler inside the two AP reads. Pace the
+	 * batches using the guest clock so the interval spans traffic. */
+	pid_t sampler = RUN("/window", 0, "/usr/bin/ucode", "/tx8_mlo_stats.uc",
+			    ap.name, "100");
 	for (unsigned first = 0; first < 2 * FRAMES; first += 2 * BATCH) {
+		poll(NULL, 0, 10);
 		for (unsigned j = first; j < first + 2 * BATCH; j += 2) {
 			submit(&ap, &sta, j);
 			submit(&sta, &ap, j + 1);
@@ -366,6 +402,7 @@ static void network(void)
 		receive(&sta, &ap, first);
 		receive(&ap, &sta, first + 1);
 	}
+	check_window(sampler, links);
 	record("batch_each_way=%u\n", BATCH);
 	check_deltas(&ap, "ap", links, FRAMES);
 	check_deltas(&sta, "client", links, FRAMES);

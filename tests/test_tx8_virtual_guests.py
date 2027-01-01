@@ -92,7 +92,11 @@ class VirtualGuests(unittest.TestCase):
                 "no_ir": 3 - links,
                 "frames_each_way": 96,
                 "batch_each_way": 8,
+                "window_us": 100678,
             }
+            for i in range(links):
+                result[f"window_link{i}_packets"] = 8
+                result[f"window_link{i}_bytes"] = 512
             for role in ("ap", "client"):
                 for i in range(links):
                     result[f"{role}_link{i}_packets"] = 96 // links
@@ -106,6 +110,13 @@ class VirtualGuests(unittest.TestCase):
             for field, value in result.items():
                 with self.subTest(links=links, field=field), self.assertRaises(AssertionError):
                     virt_wifi.check_links(result | {field: 0 if value else 1}, links)
+            for key, bad in (
+                ("window_us", 99999),
+                ("window_link0_packets", 99),
+                ("window_link1_bytes", 24241),
+            ):
+                with self.subTest(key=key), self.assertRaises(AssertionError):
+                    virt_wifi.check_links(result | {key: bad}, links)
             # A single neighbor solicitation on an otherwise idle link
             # cannot establish that this link carried a test frame.
             more = result | {"ap_link0_packets": 96 // links + 1}

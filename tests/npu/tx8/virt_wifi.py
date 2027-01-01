@@ -187,6 +187,13 @@ def check_links(result, links, *, sae=False):
             extra = sum(packets) - frames
             assert 0 <= extra < min(packets), (stage, role, packets, extra)
             expected.update(name + field for name in prefix for field in ("_packets", "_bytes"))
+    assert result["window_us"] >= 100_000
+    expected.add("window_us")
+    for link in range(links):
+        for unit in ("packets", "bytes"):
+            name = f"window_link{link}_{unit}"
+            assert 0 < result[name] <= result[f"ap_link{link}_{unit}"]
+            expected.add(name)
     assert set(result) == expected
 
 
