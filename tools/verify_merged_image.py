@@ -437,6 +437,14 @@ def verify_r6_network(dtb):
 
 
 
+def verify_r6_base_files(revision, version, *, index=False):
+    """OpenWrt's index uses a zero release. A built APK has the real commit count."""
+    match = re.fullmatch(r'r[0-9]+-merged-([0-9a-f]{10})-tx8-r6', revision)
+    release = '0' if index else r'[1-9][0-9]*(?:\.[0-9]{5})?'
+    if not match or not re.fullmatch(release + '~' + match[1] + '-r6', version):
+        raise ValueError('Unexpected r6 base-files package version')
+
+
 def verify_r6_package_releases(build, packages, kernel, *, index=False):
     """Bind package identities to the r6 recipes checked by image_versions.
 
@@ -705,6 +713,7 @@ def main():
     if revision.endswith('-tx8-r6'):
         required += ('kmod-airoha-eth', 'kmod-dsa-mt7530', 'kmod-dsa-mt7530-mmio',
                      'kmod-nf-flow', 'kmod-nft-offload', 'kmod-nft-bridge', 'firewall4', 'wifi-scripts')
+        verify_r6_base_files(revision, packages.get('base-files', ''))
         verify_r6_package_releases(BUILD, packages, release)
     assert set(required) <= packages.keys(), sorted(set(required) - packages.keys())
     assert re.split(r'[~-]', packages['kernel'], maxsplit=1)[0] == release

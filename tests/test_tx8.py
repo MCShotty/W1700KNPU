@@ -149,6 +149,34 @@ class CandidateTests(unittest.TestCase):
                     verify_merged_image.verify_radio_revision(name, tag, 'abc-tx8-r6')
             verify_merged_image.verify_radio_revision(name, ['w1700k_mlo=v3'], 'abc-tx8-r6')
 
+    def test_r6_base_files_version_and_install_constraint(self):
+        spec = tx8_candidate.read_spec(ROOT, 'r6')
+        patch = tx8_candidate.mainline_inputs(ROOT, spec)[tx8_candidate.RELEASES].decode()
+        recipe = patch.split('+++ b/package/base-files/Makefile\n', 1)[1].split('--- a/', 1)[0]
+        self.assertIn('+  VERSION:=$(BASE_FILES_APK_VERSION)\n', recipe)
+        self.assertIn('+\techo $(BASE_FILES_APK_VERSION) >$(STAGING_DIR)/base-files.version', recipe)
+        rules = [line[1:] for line in recipe.splitlines() if line.startswith('+BASE_FILES_')]
+        self.assertEqual(len(rules), 2)
+        script = '\n'.join([*rules, 'all:', "\t@echo '$(BASE_FILES_APK_VERSION)'", ''])
+        main = json.loads((ROOT / 'firmware/tx8' / tx8_candidate.MAINLINE).read_bytes())
+        revision = spec['version']
+        commit = main['openwrt'][:10]
+        for count in ('0', '1', '1234', '270101.00001'):
+            for label, suffix in ((revision, '-r6'), ('r12345-' + commit, '')):
+                with self.subTest(count=count, label=label):
+                    value = subprocess.check_output(
+                        ['make', '--no-print-directory', '-sf', '-', 'REVISION=' + label,
+                         'PKG_RELEASE=' + count], input=script, text=True).strip()
+                    self.assertEqual(value, count + '~' + commit + suffix)
+                    if suffix:
+                        verify_merged_image.verify_r6_base_files(revision, value, index=count == '0')
+        for bad in ('', '1~r6', '1~' + commit, '0~' + commit + '-r6',
+                    '1~' + commit + '-r5', '1~' + commit[:-1] + '-r6', '1~nothex-r6'):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'base-files'):
+                verify_merged_image.verify_r6_base_files(revision, bad)
+        with self.assertRaisesRegex(ValueError, 'base-files'):
+            verify_merged_image.verify_r6_base_files(revision, '1~' + commit + '-r6', index=True)
+
     def test_r6_image_rejects_stale_packages_even_with_matching_abi(self):
         root = self.copy_inputs()
         kernel = '6.18.71'

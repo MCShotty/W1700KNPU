@@ -19,7 +19,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "tools"))
 import tx8_candidate
-from verify_merged_image import image_versions, verify_r6_package_releases
+from verify_merged_image import (
+    image_versions,
+    verify_r6_base_files,
+    verify_r6_package_releases,
+)
 
 
 def digest(path):
@@ -101,7 +105,12 @@ def packages(build, downloads, spec):
             count = patch(tree, dirs)
             yield (
                 pkg.name,
-                dict(archive=name, sha256=pin, patches=count, files=verify_files(tree, pins)),
+                {
+                    "archive": name,
+                    "sha256": pin,
+                    "patches": count,
+                    "files": verify_files(tree, pins),
+                },
             )
 
 
@@ -126,7 +135,7 @@ def linux(build, downloads, spec):
             **{f"drivers/net/ethernet/airoha/{k}": v for k, v in spec["ppe_sources"].items()},
             **spec["network_files"],
         }
-        return dict(archive=name, sha256=pin, patches=count, files=verify_files(tree, pins))
+        return {"archive": name, "sha256": pin, "patches": count, "files": verify_files(tree, pins)}
 
 
 def audit(root, downloads):
@@ -149,7 +158,11 @@ def audit(root, downloads):
         match = re.search(r"^Version: (\S+)$", block, re.MULTILINE)
         if match:
             releases[name] = match[1]
-    selected = set(re.findall(r"^CONFIG_PACKAGE_(\S+)=y$", (build / ".config").read_text(), re.M))
+    selected = set(
+        re.findall(r"^CONFIG_PACKAGE_(\S+)=y$", (build / ".config").read_text(), re.MULTILINE)
+    )
+    verify_r6_base_files(spec["version"], releases.get("base-files", ""), index=True)
+    report["base_files_index"] = releases["base-files"]
     verify_r6_package_releases(
         build, {k: v for k, v in releases.items() if k in selected}, spec["kernel"], index=True
     )

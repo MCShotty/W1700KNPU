@@ -54,12 +54,13 @@
   "hostapd_patch_sha256": "5d9db945e64bfb6a6b126847d854980e907579ceecd9d0811d20f38c1454df40",
   "mlo_patch_sha256": "6802926218234fe2f4f204a6fd5673112ed1f6bc592c043ffb764a5470ce898d",
   "recipes": {
+    "package/base-files/Makefile": "a530eb43d1fdfb95bd02646667890df5ff64977415cff0854c2091fd4a954aee",
     "package/kernel/mac80211/Makefile": "4333fc14c6172c9db68f4c8b5d82a33b3ccf4210a01898a87e8182e44b2180e7",
     "package/network/config/firewall4/Makefile": "f5536409d23fc2dd3463c0f30a9d5382d05703afb7044b25f2cca3297962068e",
     "package/network/services/hostapd/Makefile": "95090253e25a0654c93c11c774b986f118df3d34211fc0761f2ca88a1495163d",
     "package/utils/ucode/Makefile": "db2a586f7e814e83f9f26ba92ccaeee036cc797d467d6fc71bc105dc02e7e26e"
   },
-  "recipe_patch_sha256": "49af7aa9a5687c49ef885b006efc3d2d6ac02106cd420b4600bd37573a58214b",
+  "recipe_patch_sha256": "88b31fc23dacf45a2dfd5cd941f1ec0f0996811b2e43c8012ac631711093bbaa",
   "lifetime_patch_sha256": "293a3b8d4df889df55eaec95155a618fe53fa59fcc110056b046a5afc68eb5ca",
   "air_patch_sha256": "a5dbec6c646430fa124027b0c72f689168671be48699b2e30ab4a8c30be61bd3",
   "cdm4_patch_sha256": "79fb61722a6650691123226c6f28bf6cfa37dda6708236263a02e3bbcd0e399a",
