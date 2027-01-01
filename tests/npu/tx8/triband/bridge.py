@@ -62,7 +62,7 @@ calls
     return {"routed_retry": True, "empty_retry": True, "retain_rules": True}
 
 
-def check(source, ucode, *, rendered=None):
+def check(source, ucode, *, rendered=None, wan_vlan=False):
     source = source.resolve()
     spec = json.loads((Path(__file__).resolve().parents[4] / "firmware/tx8-r6.json").read_bytes())
     for name, pin in spec["firewall_files"].items():
@@ -72,6 +72,16 @@ def check(source, ucode, *, rendered=None):
         re.findall(r"^-- File (.+?) --\n(.*?)^-- End --", before, re.DOTALL | re.MULTILINE)
     )
     assert "uci/firewall.json" in files and "ubus/network.interface~dump.json" in files
+    if wan_vlan:
+        # fw4 sees a logical WAN for routing and masquerade. Its ingress
+        # hook must still be on the physical port below that VLAN.
+        key = "ubus/network.interface~dump.json"
+        dump = json.loads(files[key])
+        (interface,) = (i for i in dump["interface"] if i["interface"] == "wan")
+        interface.update(device="eth1.201", l3_device="eth1.201")
+        files[key] = json.dumps(dump)
+        files["fs/opendir~_sys_class_net_eth1_201.json"] = '["lower_eth1"]'
+        files["fs/open~_sys_class_net_eth1_201_uevent.txt"] = "DEVTYPE=vlan\n"
     config = json.loads(files["uci/firewall.json"])
     result = {}
     for case in (

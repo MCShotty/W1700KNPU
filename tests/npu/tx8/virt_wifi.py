@@ -144,14 +144,15 @@ ieee80211w=2
     return {name: work / name for name in files}
 
 
-def check_links(result, links, *, sae=False):
+def check_links(result, links, *, sae=False, wan_vlan=False):
     assert result["sae_ext_key"] == int(sae)
     assert result["modules"] == len(MODULES)
     assert result["active_mask"] == (1 << links) - 1
     assert result["ap_enabled"] == links and result["no_ir"] == 3 - links
     assert result["frames_each_way"] == 96 and result["batch_each_way"] == 8
-    virt_net.check_matrix(result)
-    assert result["packets"] == 960 and result["station_replies"] == 480
+    virt_net.check_matrix(result, wan_vlan=wan_vlan)
+    assert result["packets"] == (966 if wan_vlan else 960)
+    assert result["station_replies"] == result["packets"] // 2
     assert result["retry_bridged"] == 0 and result["retry_routed"] == 1
     assert result["radio_peer_remaining"] == 0
     assert result["rejoin_packets"] == 64
@@ -196,6 +197,8 @@ def check_links(result, links, *, sae=False):
             extra = sum(packets) - frames
             assert 0 <= extra < min(packets), (stage, role, packets, extra)
             expected.update(name + field for name in prefix for field in ("_packets", "_bytes"))
+    if wan_vlan:
+        expected.update(("wan_vlan", "rejected_tags", "after_tag_checks"))
     assert result["window_us"] >= 100_000
     expected.add("window_us")
     for link in range(links):
@@ -206,16 +209,18 @@ def check_links(result, links, *, sae=False):
     assert set(result) == expected
 
 
-def verify(openwrt, qemu, ram_dir, ucode=None):
+def verify(openwrt, qemu, ram_dir, ucode=None, wan_vlan=False):
     target = virt_guest.Target(openwrt)
-    commands = virt_net.transactions(target.firewall, ucode or target.staging / "hostpkg/bin/ucode")
+    commands = virt_net.transactions(
+        target.firewall, ucode or target.staging / "hostpkg/bin/ucode", wan_vlan=wan_vlan
+    )
     commands["station"] = STATION
     commands["station-counter"] = "list counter inet station replies\n"
     with tempfile.TemporaryDirectory(dir=target.build / "tmp") as tmp:
         work = Path(tmp).resolve()
         root = work / "packages"
         root.mkdir()
-        rules = virt_net.write_rules(work, commands)
+        rules = virt_net.write_rules(work, commands, wan_vlan=wan_vlan)
         probe = virt_guest.peer_probe(target, work)
         rules[probe.name] = probe
         versions = checks.unpack(target.build, root, PACKAGES)
@@ -270,7 +275,7 @@ def verify(openwrt, qemu, ram_dir, ucode=None):
                 result = virt_guest.boot(
                     target, qemu, work, ram_dir, virtual_time=True, anonymous=sae
                 )
-                check_links(result, links, sae=sae)
+                check_links(result, links, sae=sae, wan_vlan=wan_vlan)
                 scenarios[method][country] = result
         return target.header | {
             "scope": "Software radios with round-robin link selection. No MT7996 or hardware offload.",
@@ -292,5 +297,8 @@ if __name__ == "__main__":
     cli.add_argument("--ucode", help="Host ucode executable, defaults to the staged version")
     cli.add_argument(
         "--ram-dir", type=Path, help="OWE guest RAM, 256 MiB. SAE always uses anonymous memory."
+    )
+    cli.add_argument(
+        "--wan-vlan", action="store_true", help="Use an isolated 802.1Q WAN on VLAN 201"
     )
     print(json.dumps(verify(**vars(cli.parse_args())), indent=2))

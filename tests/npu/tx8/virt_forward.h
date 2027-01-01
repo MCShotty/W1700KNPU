@@ -4,14 +4,16 @@
 #define TX8_VIRT_FORWARD_H
 #include "virt_init.h"
 #include <linux/if_tun.h>
+#include <linux/if_vlan.h>
 #include <linux/rtnetlink.h>
 #include <linux/sockios.h>
 
 static int ctl;
+
 /* A raw station endpoint needs its own MLD address on Ethernet frames.
  * TAP-only tests use the fixed test addresses for both endpoints. */
 static const unsigned char *station_mac;
-static unsigned packet_count;
+static unsigned packet_count, wan_vid;
 
 /* Invoke the same netfilter API that the driver calls on a key or
  * station transition. This test does not inject an actual device event. */
@@ -329,17 +331,40 @@ static unsigned frame(unsigned char *buf, const struct flow *f, unsigned step,
 	return (unsigned)(l4 - buf) + len;
 }
 
-static int transfer(int in, int out, struct flow *f, unsigned step)
+/* Insert the 802.1Q header at the TAP boundary. The comparison covers
+ * all four bytes, including the VID, on every returned WAN frame. */
+static unsigned tag(unsigned char *frame, unsigned size, unsigned vid)
 {
-	unsigned char sent[1514], want[1514], actual[2048];
+	if (!vid)
+		return size;
+	CHECK(size >= 14 && size <= 1514 && vid < 4095);
+	memmove(frame + 16, frame + 12, size - 12);
+	word(frame + 12, 0x8100);
+	word(frame + 14, vid);
+	return size + 4;
+}
+
+static int transfer_tag(int in, int out, struct flow *f, unsigned step,
+			unsigned reply_vid)
+{
+	unsigned char sent[1518], want[1518], actual[2048];
 	unsigned size = frame(sent, f, step, 0);
 	struct pollfd event = { .fd = out, .events = POLLIN };
 	unsigned layer4 = f->v6 ? 54 : 34;
 
 	CHECK(size == frame(want, f, step, 1));
-	CHECK(write(in, sent, size) == size);
+	/* VLAN headers belong only on the WAN wire. Keep TCP sequence
+	 * arithmetic in terms of the original untagged IP packet. */
+	int reply = step & 1;
+	unsigned out_vid = f->routed && !reply ? wan_vid : 0;
+	unsigned shift = out_vid ? 4 : 0;
+	unsigned expected = tag(want, size, out_vid);
+	unsigned send_size = tag(sent, size, f->routed && reply ? reply_vid : 0);
+	int reject = f->port == 59999 || reply_vid != wan_vid;
+
+	CHECK(write(in, sent, send_size) == send_size);
 	for (int i = 0; i < 64; i++) {
-		int ready = poll(&event, 1, f->port == 59999 ? 150 : 2000);
+		int ready = poll(&event, 1, reject ? 150 : 2000);
 		ssize_t count;
 
 		CHECK(ready >= 0);
@@ -348,18 +373,22 @@ static int transfer(int in, int out, struct flow *f, unsigned step)
 		count = read(out, actual, sizeof(actual));
 		CHECK(count > 0);
 		/* Ignore unsolicited IGMP, ARP and neighbor discovery. */
-		if ((actual[0] & 1) || count < 54 ||
-		    memcmp(actual + 12, want + 12, 2) ||
-		    (f->v6 && actual[20] != want[20]))
+		if ((actual[0] & 1) || count < 54)
 			continue;
-		if (count != size && !(size < 60 && count == 60)) {
-			record("size %zd want %u step %u port %u proto %u got %u last_mac %u\n",
-			       count, size, step, f->port,
-			       want[f->v6 ? 20 : 23], actual[f->v6 ? 20 : 23],
-			       actual[5]);
+		if (reject && !memcmp(actual, want, 6))
+			return 1;
+		if (count < 54 + shift ||
+		    memcmp(actual + 12 + shift, want + 12 + shift, 2) ||
+		    (f->v6 && actual[20 + shift] != want[20 + shift]))
+			continue;
+		if (count != expected && !(expected < 60 && count == 60)) {
+			record("size %zd want %u step %u port %u proto %u got %u\n",
+			       count, expected, step, f->port,
+			       want[shift + (f->v6 ? 20 : 23)],
+			       actual[shift + (f->v6 ? 20 : 23)]);
 			finish(__LINE__);
 		}
-		for (unsigned j = 0; j < size; j++) {
+		for (unsigned j = 0; j < expected; j++) {
 			if (actual[j] != want[j]) {
 				record("port %u step %u byte %u expected %02x found %02x\n",
 				       f->port, step, j, want[j], actual[j]);
@@ -371,6 +400,11 @@ static int transfer(int in, int out, struct flow *f, unsigned step)
 		return 1;
 	}
 	finish(__LINE__);
+}
+
+static int transfer(int in, int out, struct flow *f, unsigned step)
+{
+	return transfer_tag(in, out, f, step, wan_vid);
 }
 
 /* In this guest the flag request reaches nft and conntrack. No device
@@ -507,6 +541,28 @@ static void inspect_hooks(int stage)
 	}
 }
 
+static const char *setup_uplink(void)
+{
+	struct vlan_ioctl_args req = { .cmd = SET_VLAN_NAME_TYPE_CMD };
+	FILE *f = fopen("/wan-vlan", "r");
+
+	if (!f) {
+		CHECK(errno == ENOENT);
+		return "eth1";
+	}
+	CHECK(fscanf(f, "%u", &wan_vid) == 1 && wan_vid == 201);
+	fclose(f);
+	req.u.name_type = VLAN_NAME_TYPE_RAW_PLUS_VID_NO_PAD;
+	CHECK(!ioctl(ctl, SIOCSIFVLAN, &req));
+	req.cmd = ADD_VLAN_CMD;
+	strcpy(req.device1, "eth1");
+	req.u.VID = wan_vid;
+	CHECK(!ioctl(ctl, SIOCSIFVLAN, &req));
+	bring_up("eth1.201", 2);
+	record("wan_vlan=%u\n", wan_vid);
+	return "eth1.201";
+}
+
 /* Pass NULL if hostapd already owns wlan0. The station and the
  * wired peer use different ports of this bridge in the radio test. */
 static void prepare_ports(int *ethernet, int *virtual_ap, int *wan)
@@ -522,15 +578,16 @@ static void prepare_ports(int *ethernet, int *virtual_ap, int *wan)
 	if (virtual_ap)
 		bring_up("wlan0", 4);
 	bring_up("eth1", 2);
+	const char *uplink = setup_uplink();
 	port("eth0");
 	port("wlan0");
 	bring_up("br-lan", 1);
 	address("br-lan", "192.0.2.1", "192.0.2.2", 10);
-	address("eth1", "198.51.100.1", "198.51.100.2", 20);
+	address(uplink, "198.51.100.1", "198.51.100.2", 20);
 	write_knob("/proc/sys/net/ipv4/ip_forward", "1");
 	write_knob("/proc/sys/net/ipv6/conf/all/forwarding", "1");
 	address6("br-lan", "2001:db8:1::1", "2001:db8:1::2", 10);
-	address6("eth1", "2001:db8:2::1", "2001:db8:2::2", 20);
+	address6(uplink, "2001:db8:2::1", "2001:db8:2::2", 20);
 }
 
 static void forward_matrix(int client, int peer, int wan)
@@ -546,6 +603,22 @@ static void forward_matrix(int client, int peer, int wan)
 		counters(on);
 	}
 	record("refused=2\n");
+	if (wan_vid) {
+		/* Keep the tuples fixed. Neither a missing tag nor the wrong
+		 * VID may take a warm accelerated route. Recheck the valid
+		 * path immediately after each pair of negative controls. */
+		const unsigned ports[] = { 9004, 9006, 9010 };
+
+		for (unsigned i = 0; i < 3; i++) {
+			struct flow f = { .routed = 1, .v6 = i == 1, .nat = i == 2,
+					  .port = ports[i] };
+			CHECK(!transfer_tag(wan, client, &f, 33, 0));
+			CHECK(!transfer_tag(wan, client, &f, 33, wan_vid + 1));
+			exchange(client, wan, f, 32, 2);
+		}
+		record("rejected_tags=6\n");
+		observe("after_tag_checks", 9000, 0xcff, 1);
+	}
 
 	/* From here the nft transactions come from the selected fw4 ucode. */
 	CHECK(!rules("/start.nft"));

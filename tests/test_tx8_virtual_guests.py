@@ -52,6 +52,23 @@ class VirtualGuests(unittest.TestCase):
             "original_after": 8,
         }
         self.assertEqual(virt_net.check_forwarding(result), result)
+        tagged = result | {
+            "wan_vlan": 201,
+            "packets": 1298,
+            "rejected_tags": 6,
+            "after_tag_checks": 10,
+        }
+        self.assertEqual(virt_net.check_forwarding(tagged, wan_vlan=True), tagged)
+        with self.assertRaises(AssertionError):
+            virt_net.check_forwarding(tagged)
+        for field, bad in (
+            ("wan_vlan", 0),
+            ("packets", 1292),
+            ("rejected_tags", 5),
+            ("after_tag_checks", 9),
+        ):
+            with self.subTest(field=field), self.assertRaises(AssertionError):
+                virt_net.check_forwarding(tagged | {field: bad}, wan_vlan=True)
         for name, bad in (
             ("flowtable_routed", 192),
             ("flowtable_bridged", 128),
@@ -110,6 +127,24 @@ class VirtualGuests(unittest.TestCase):
                     result[f"rejoin_{role}_link{i}_bytes"] = 7500
             virt_wifi.check_links(result, links)
             virt_wifi.check_links(result | {"sae_ext_key": 1}, links, sae=True)
+            tagged = result | {
+                "wan_vlan": 201,
+                "packets": 966,
+                "station_replies": 483,
+                "rejected_tags": 6,
+                "after_tag_checks": 10,
+            }
+            for role in ("ap", "client"):
+                for i in range(links):
+                    tagged[f"forward_{role}_link{i}_packets"] = (483 + i) // links
+            virt_wifi.check_links(tagged, links, wan_vlan=True)
+            for key, bad in (
+                ("station_replies", 480),
+                ("rejected_tags", 0),
+                ("after_tag_checks", 0),
+            ):
+                with self.subTest(key=key), self.assertRaises(AssertionError):
+                    virt_wifi.check_links(tagged | {key: bad}, links, wan_vlan=True)
             with self.assertRaises(AssertionError):
                 virt_wifi.check_links(result, links, sae=True)
             for field, value in result.items():
